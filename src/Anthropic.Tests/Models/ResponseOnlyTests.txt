@@ -1145,6 +1145,8 @@ src/Anthropic.Tests/Models/Beta/Organization/BetaHumanReviewNotAvailableErrorDet
 src/Anthropic.Tests/Models/Beta/Organization/BetaOrganizationTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/BetaOrganizationNotEligibleErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/BetaOrganizationRoleTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/BetaReportPageTooLargeErrorDetailsTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/BetaTooManyReportGroupsErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ApiKeys/BetaApiKeyTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ApiKeys/BetaApiKeyCreatedByTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ApiKeys/BetaApiKeyOrganizationScopeTest.cs

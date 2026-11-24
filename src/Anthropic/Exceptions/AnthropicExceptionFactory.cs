@@ -489,6 +489,14 @@ public class AnthropicExceptionFactory
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
             },
+        [(400, "report_page_too_large")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaReportPageTooLargeException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+            },
         [(400, "request_body_encoding_invalid")] = (statusCode, responseBody, response) =>
             new AnthropicRequestBodyEncodingInvalidException()
             {
@@ -627,6 +635,14 @@ public class AnthropicExceptionFactory
             },
         [(400, "thread_unsupported_request")] = (statusCode, responseBody, response) =>
             new AnthropicThreadUnsupportedRequestException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+            },
+        [(400, "too_many_report_groups")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaTooManyReportGroupsException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,

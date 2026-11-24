@@ -841,6 +841,20 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaReportPageTooLargeValidationWorks()
+    {
+        ErrorDetails value = new BetaReportPageTooLargeErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaTooManyReportGroupsValidationWorks()
+    {
+        ErrorDetails value = new BetaTooManyReportGroupsErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
     public void BetaSpendLimitsAdminApiWritesNotEnabledValidationWorks()
     {
         ErrorDetails value = new BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails();
@@ -2489,6 +2503,32 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaReportPageTooLargeSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaReportPageTooLargeErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaTooManyReportGroupsSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaTooManyReportGroupsErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
     public void BetaSpendLimitsAdminApiWritesNotEnabledSerializationRoundtripWorks()
     {
         ErrorDetails value = new BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails();
@@ -3651,6 +3691,20 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaReportPageTooLargeErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaReportPageTooLargeErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.ReportPageTooLarge, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaTooManyReportGroupsErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaTooManyReportGroupsErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.TooManyReportGroups, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void BetaSpendLimitsAdminApiWritesNotEnabledErrorCodeWorks()
     {
         ErrorDetails value = new BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails();
@@ -4021,6 +4075,8 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.StorageProfileStillRequired)]
     [InlineData(ErrorDetailsErrorCode.StorageChangedConcurrently)]
     [InlineData(ErrorDetailsErrorCode.WorkspaceChangedConcurrently)]
+    [InlineData(ErrorDetailsErrorCode.ReportPageTooLarge)]
+    [InlineData(ErrorDetailsErrorCode.TooManyReportGroups)]
     [InlineData(ErrorDetailsErrorCode.SpendLimitsAdminApiWritesNotEnabled)]
     [InlineData(ErrorDetailsErrorCode.UnsupportedCharset)]
     [InlineData(ErrorDetailsErrorCode.PluginNameTaken)]
@@ -4387,6 +4443,8 @@ public class ErrorDetailsErrorCodeTest : TestBase
         1043618038,
         "workspace_changed_concurrently"
     )]
+    [InlineData(ErrorDetailsErrorCode.ReportPageTooLarge, 1839073878, "report_page_too_large")]
+    [InlineData(ErrorDetailsErrorCode.TooManyReportGroups, 742100333, "too_many_report_groups")]
     [InlineData(
         ErrorDetailsErrorCode.SpendLimitsAdminApiWritesNotEnabled,
         75,

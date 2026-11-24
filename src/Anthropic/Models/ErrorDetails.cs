@@ -239,6 +239,8 @@ public record class ErrorDetails : ModelBase
                     ErrorDetailsErrorCode.StorageChangedConcurrently,
                 Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ =>
                     ErrorDetailsErrorCode.WorkspaceChangedConcurrently,
+                BetaReportPageTooLargeErrorDetails _ => ErrorDetailsErrorCode.ReportPageTooLarge,
+                BetaTooManyReportGroupsErrorDetails _ => ErrorDetailsErrorCode.TooManyReportGroups,
                 BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ =>
                     ErrorDetailsErrorCode.SpendLimitsAdminApiWritesNotEnabled,
                 BetaUnsupportedCharsetErrorDetails _ => ErrorDetailsErrorCode.UnsupportedCharset,
@@ -401,6 +403,8 @@ public record class ErrorDetails : ModelBase
                 BetaStorageProfileStillRequiredErrorDetails _ => null,
                 BetaStorageChangedConcurrentlyErrorDetails _ => null,
                 Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => null,
+                BetaReportPageTooLargeErrorDetails _ => null,
+                BetaTooManyReportGroupsErrorDetails _ => null,
                 BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => null,
                 BetaUnsupportedCharsetErrorDetails _ => null,
                 Plugins::BetaPluginNameTakenErrorDetails x => x.PluginID,
@@ -546,6 +550,8 @@ public record class ErrorDetails : ModelBase
                 BetaStorageProfileStillRequiredErrorDetails _ => null,
                 BetaStorageChangedConcurrentlyErrorDetails _ => null,
                 Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => null,
+                BetaReportPageTooLargeErrorDetails _ => null,
+                BetaTooManyReportGroupsErrorDetails _ => null,
                 BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => null,
                 BetaUnsupportedCharsetErrorDetails _ => null,
                 Plugins::BetaPluginNameTakenErrorDetails _ => null,
@@ -694,6 +700,8 @@ public record class ErrorDetails : ModelBase
                 BetaStorageProfileStillRequiredErrorDetails _ => null,
                 BetaStorageChangedConcurrentlyErrorDetails _ => null,
                 Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => null,
+                BetaReportPageTooLargeErrorDetails _ => null,
+                BetaTooManyReportGroupsErrorDetails _ => null,
                 BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => null,
                 BetaUnsupportedCharsetErrorDetails _ => null,
                 Plugins::BetaPluginNameTakenErrorDetails _ => null,
@@ -1534,6 +1542,18 @@ public record class ErrorDetails : ModelBase
         Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails value,
         JsonElement? element = null
     )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaReportPageTooLargeErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaTooManyReportGroupsErrorDetails value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -4252,6 +4272,52 @@ public record class ErrorDetails : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaReportPageTooLargeErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaReportPageTooLarge(out var value)) {
+    ///     // `value` is of type `BetaReportPageTooLargeErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaReportPageTooLarge(
+        [NotNullWhen(true)] out BetaReportPageTooLargeErrorDetails? value
+    )
+    {
+        value = this.Value as BetaReportPageTooLargeErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaTooManyReportGroupsErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaTooManyReportGroups(out var value)) {
+    ///     // `value` is of type `BetaTooManyReportGroupsErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaTooManyReportGroups(
+        [NotNullWhen(true)] out BetaTooManyReportGroupsErrorDetails? value
+    )
+    {
+        value = this.Value as BetaTooManyReportGroupsErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
     /// type <see cref="BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
@@ -4924,6 +4990,8 @@ public record class ErrorDetails : ModelBase
     ///     (BetaStorageProfileStillRequiredErrorDetails value) =&gt; {...},
     ///     (BetaStorageChangedConcurrentlyErrorDetails value) =&gt; {...},
     ///     (Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails value) =&gt; {...},
+    ///     (BetaReportPageTooLargeErrorDetails value) =&gt; {...},
+    ///     (BetaTooManyReportGroupsErrorDetails value) =&gt; {...},
     ///     (BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails value) =&gt; {...},
     ///     (BetaUnsupportedCharsetErrorDetails value) =&gt; {...},
     ///     (Plugins::BetaPluginNameTakenErrorDetails value) =&gt; {...},
@@ -5063,6 +5131,8 @@ public record class ErrorDetails : ModelBase
         Action<BetaStorageProfileStillRequiredErrorDetails> betaStorageProfileStillRequired,
         Action<BetaStorageChangedConcurrentlyErrorDetails> betaStorageChangedConcurrently,
         Action<Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails> betaWorkspaceChangedConcurrently,
+        Action<BetaReportPageTooLargeErrorDetails> betaReportPageTooLarge,
+        Action<BetaTooManyReportGroupsErrorDetails> betaTooManyReportGroups,
         Action<BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails> betaSpendLimitsAdminApiWritesNotEnabled,
         Action<BetaUnsupportedCharsetErrorDetails> betaUnsupportedCharset,
         Action<Plugins::BetaPluginNameTakenErrorDetails> betaPluginNameTaken,
@@ -5421,6 +5491,12 @@ public record class ErrorDetails : ModelBase
             case Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails value:
                 betaWorkspaceChangedConcurrently(value);
                 break;
+            case BetaReportPageTooLargeErrorDetails value:
+                betaReportPageTooLarge(value);
+                break;
+            case BetaTooManyReportGroupsErrorDetails value:
+                betaTooManyReportGroups(value);
+                break;
             case BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails value:
                 betaSpendLimitsAdminApiWritesNotEnabled(value);
                 break;
@@ -5625,6 +5701,8 @@ public record class ErrorDetails : ModelBase
     ///     (BetaStorageProfileStillRequiredErrorDetails value) =&gt; {...},
     ///     (BetaStorageChangedConcurrentlyErrorDetails value) =&gt; {...},
     ///     (Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails value) =&gt; {...},
+    ///     (BetaReportPageTooLargeErrorDetails value) =&gt; {...},
+    ///     (BetaTooManyReportGroupsErrorDetails value) =&gt; {...},
     ///     (BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails value) =&gt; {...},
     ///     (BetaUnsupportedCharsetErrorDetails value) =&gt; {...},
     ///     (Plugins::BetaPluginNameTakenErrorDetails value) =&gt; {...},
@@ -5797,6 +5875,8 @@ public record class ErrorDetails : ModelBase
             Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails,
             T
         > betaWorkspaceChangedConcurrently,
+        Func<BetaReportPageTooLargeErrorDetails, T> betaReportPageTooLarge,
+        Func<BetaTooManyReportGroupsErrorDetails, T> betaTooManyReportGroups,
         Func<
             BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails,
             T
@@ -6008,6 +6088,8 @@ public record class ErrorDetails : ModelBase
             ),
             Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails value =>
                 betaWorkspaceChangedConcurrently(value),
+            BetaReportPageTooLargeErrorDetails value => betaReportPageTooLarge(value),
+            BetaTooManyReportGroupsErrorDetails value => betaTooManyReportGroups(value),
             BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails value =>
                 betaSpendLimitsAdminApiWritesNotEnabled(value),
             BetaUnsupportedCharsetErrorDetails value => betaUnsupportedCharset(value),
@@ -6424,6 +6506,12 @@ public record class ErrorDetails : ModelBase
         Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails value
     ) => new(value);
 
+    public static implicit operator ErrorDetails(BetaReportPageTooLargeErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(BetaTooManyReportGroupsErrorDetails value) =>
+        new(value);
+
     public static implicit operator ErrorDetails(
         BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails value
     ) => new(value);
@@ -6642,6 +6730,8 @@ public record class ErrorDetails : ModelBase
             (betaStorageProfileStillRequired) => betaStorageProfileStillRequired.Validate(),
             (betaStorageChangedConcurrently) => betaStorageChangedConcurrently.Validate(),
             (betaWorkspaceChangedConcurrently) => betaWorkspaceChangedConcurrently.Validate(),
+            (betaReportPageTooLarge) => betaReportPageTooLarge.Validate(),
+            (betaTooManyReportGroups) => betaTooManyReportGroups.Validate(),
             (betaSpendLimitsAdminApiWritesNotEnabled) =>
                 betaSpendLimitsAdminApiWritesNotEnabled.Validate(),
             (betaUnsupportedCharset) => betaUnsupportedCharset.Validate(),
@@ -6806,30 +6896,32 @@ public record class ErrorDetails : ModelBase
             BetaStorageProfileStillRequiredErrorDetails _ => 107,
             BetaStorageChangedConcurrentlyErrorDetails _ => 108,
             Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => 109,
-            BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => 110,
-            BetaUnsupportedCharsetErrorDetails _ => 111,
-            Plugins::BetaPluginNameTakenErrorDetails _ => 112,
-            Plugins::BetaSkillNameTakenErrorDetails _ => 113,
-            Plugins::BetaRegistrationPendingErrorDetails _ => 114,
-            Plugins::BetaScanFailedErrorDetails _ => 115,
-            Plugins::BetaScanPendingErrorDetails _ => 116,
-            BetaRequestBodyTimeoutErrorDetails _ => 117,
-            BetaSettingsDocumentLimitExceededErrorDetails _ => 118,
-            BetaSettingsHistoryLimitExceededErrorDetails _ => 119,
-            BetaCmekFeatureUnsupportedErrorDetails _ => 120,
-            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 121,
-            BetaRbacGroupOrderLimitExceededErrorDetails _ => 122,
-            BetaRbacGroupNotFoundErrorDetails _ => 123,
-            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 124,
-            BetaApiKeyScopeMissingErrorDetails _ => 125,
-            BetaClaudeTagWritesNotEnabledErrorDetails _ => 126,
-            BetaComplianceConfigurationRestrictedErrorDetails _ => 127,
-            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 128,
-            Environments::BetaEnvironmentNotFoundErrorDetails _ => 129,
-            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 130,
-            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 131,
-            BetaBundleAttachmentNotSupportedErrorDetails _ => 132,
-            BetaBundleOnCallErrorDetails _ => 133,
+            BetaReportPageTooLargeErrorDetails _ => 110,
+            BetaTooManyReportGroupsErrorDetails _ => 111,
+            BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => 112,
+            BetaUnsupportedCharsetErrorDetails _ => 113,
+            Plugins::BetaPluginNameTakenErrorDetails _ => 114,
+            Plugins::BetaSkillNameTakenErrorDetails _ => 115,
+            Plugins::BetaRegistrationPendingErrorDetails _ => 116,
+            Plugins::BetaScanFailedErrorDetails _ => 117,
+            Plugins::BetaScanPendingErrorDetails _ => 118,
+            BetaRequestBodyTimeoutErrorDetails _ => 119,
+            BetaSettingsDocumentLimitExceededErrorDetails _ => 120,
+            BetaSettingsHistoryLimitExceededErrorDetails _ => 121,
+            BetaCmekFeatureUnsupportedErrorDetails _ => 122,
+            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 123,
+            BetaRbacGroupOrderLimitExceededErrorDetails _ => 124,
+            BetaRbacGroupNotFoundErrorDetails _ => 125,
+            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 126,
+            BetaApiKeyScopeMissingErrorDetails _ => 127,
+            BetaClaudeTagWritesNotEnabledErrorDetails _ => 128,
+            BetaComplianceConfigurationRestrictedErrorDetails _ => 129,
+            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 130,
+            Environments::BetaEnvironmentNotFoundErrorDetails _ => 131,
+            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 132,
+            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 133,
+            BetaBundleAttachmentNotSupportedErrorDetails _ => 134,
+            BetaBundleOnCallErrorDetails _ => 135,
             _ => -1,
         };
     }
@@ -9149,6 +9241,48 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
 
                 return new(element);
             }
+            case "report_page_too_large":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaReportPageTooLargeErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "too_many_report_groups":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaTooManyReportGroupsErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
             case "spend_limits_admin_api_writes_not_enabled":
             {
                 try
@@ -9782,6 +9916,8 @@ public enum ErrorDetailsErrorCode
     StorageProfileStillRequired = 488961029,
     StorageChangedConcurrently = 1131762667,
     WorkspaceChangedConcurrently = 1043618038,
+    ReportPageTooLarge = 1839073878,
+    TooManyReportGroups = 742100333,
     SpendLimitsAdminApiWritesNotEnabled = 75,
     UnsupportedCharset = 76,
     PluginNameTaken = 77,
@@ -9949,6 +10085,8 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
             "storage_profile_still_required" => ErrorDetailsErrorCode.StorageProfileStillRequired,
             "storage_changed_concurrently" => ErrorDetailsErrorCode.StorageChangedConcurrently,
             "workspace_changed_concurrently" => ErrorDetailsErrorCode.WorkspaceChangedConcurrently,
+            "report_page_too_large" => ErrorDetailsErrorCode.ReportPageTooLarge,
+            "too_many_report_groups" => ErrorDetailsErrorCode.TooManyReportGroups,
             "spend_limits_admin_api_writes_not_enabled" =>
                 ErrorDetailsErrorCode.SpendLimitsAdminApiWritesNotEnabled,
             "unsupported_charset" => ErrorDetailsErrorCode.UnsupportedCharset,
@@ -10140,6 +10278,8 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                 ErrorDetailsErrorCode.StorageChangedConcurrently => "storage_changed_concurrently",
                 ErrorDetailsErrorCode.WorkspaceChangedConcurrently =>
                     "workspace_changed_concurrently",
+                ErrorDetailsErrorCode.ReportPageTooLarge => "report_page_too_large",
+                ErrorDetailsErrorCode.TooManyReportGroups => "too_many_report_groups",
                 ErrorDetailsErrorCode.SpendLimitsAdminApiWritesNotEnabled =>
                     "spend_limits_admin_api_writes_not_enabled",
                 ErrorDetailsErrorCode.UnsupportedCharset => "unsupported_charset",
