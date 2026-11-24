@@ -247,17 +247,11 @@ public record class BetaManagedAgentsSessionThreadAgentSkill : ModelBase
 {
     public object? Value { get; } = null;
 
-    JsonElement? _element = null;
+    LazyJsonElement _element;
 
     public JsonElement Json
     {
-        get
-        {
-            return this._element ??= JsonSerializer.SerializeToElement(
-                this.Value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return this._element.Get(this.Value); }
     }
 
     public string SkillID
@@ -639,17 +633,11 @@ public record class BetaManagedAgentsSessionThreadAgentTool : ModelBase
 {
     public object? Value { get; } = null;
 
-    JsonElement? _element = null;
+    LazyJsonElement _element;
 
     public JsonElement Json
     {
-        get
-        {
-            return this._element ??= JsonSerializer.SerializeToElement(
-                this.Value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return this._element.Get(this.Value); }
     }
 
     public ApiEnum<string, BetaManagedAgentsSessionThreadAgentToolType> Type

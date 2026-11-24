@@ -111,17 +111,11 @@ public record class BetaManagedAgentsMcpToolConfigPermissionPolicy : ModelBase
 {
     public object? Value { get; } = null;
 
-    JsonElement? _element = null;
+    LazyJsonElement _element;
 
     public JsonElement Json
     {
-        get
-        {
-            return this._element ??= JsonSerializer.SerializeToElement(
-                this.Value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return this._element.Get(this.Value); }
     }
 
     public ApiEnum<string, BetaManagedAgentsMcpToolConfigPermissionPolicyType> Type
