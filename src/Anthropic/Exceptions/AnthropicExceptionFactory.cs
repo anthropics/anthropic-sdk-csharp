@@ -737,6 +737,14 @@ public class AnthropicExceptionFactory
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
             },
+        [(403, "api_key_requester_unconfirmed")] = (statusCode, responseBody, response) =>
+            new AnthropicApiKeyRequesterUnconfirmedException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+            },
         [(403, "api_key_scope_missing")] = (statusCode, responseBody, response) =>
             new AnthropicBetaApiKeyScopeMissingException()
             {

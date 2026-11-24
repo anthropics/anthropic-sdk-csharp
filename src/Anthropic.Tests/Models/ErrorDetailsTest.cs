@@ -339,6 +339,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void ApiKeyRequesterUnconfirmedValidationWorks()
+    {
+        ErrorDetails value = new ApiKeyRequesterUnconfirmedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
     public void SandboxEgressRestrictedValidationWorks()
     {
         ErrorDetails value = new SandboxEgressRestrictedErrorDetails();
@@ -1568,6 +1575,19 @@ public class ErrorDetailsTest : TestBase
     public void WorkspaceApiKeyLimitExceededSerializationRoundtripWorks()
     {
         ErrorDetails value = new WorkspaceApiKeyLimitExceededErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void ApiKeyRequesterUnconfirmedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new ApiKeyRequesterUnconfirmedErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -3114,6 +3134,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void ApiKeyRequesterUnconfirmedErrorCodeWorks()
+    {
+        ErrorDetails value = new ApiKeyRequesterUnconfirmedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.ApiKeyRequesterUnconfirmed, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void SandboxEgressRestrictedErrorCodeWorks()
     {
         ErrorDetails value = new SandboxEgressRestrictedErrorDetails();
@@ -3927,6 +3954,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.CmekContextUnavailable)]
     [InlineData(ErrorDetailsErrorCode.OrgApiKeyLimitExceeded)]
     [InlineData(ErrorDetailsErrorCode.WorkspaceApiKeyLimitExceeded)]
+    [InlineData(ErrorDetailsErrorCode.ApiKeyRequesterUnconfirmed)]
     [InlineData(ErrorDetailsErrorCode.SandboxEgressRestricted)]
     [InlineData(ErrorDetailsErrorCode.UserProfileNotFound)]
     [InlineData(ErrorDetailsErrorCode.ExternalKeyInWorkspacePolicy)]
@@ -4151,6 +4179,11 @@ public class ErrorDetailsErrorCodeTest : TestBase
         ErrorDetailsErrorCode.WorkspaceApiKeyLimitExceeded,
         40,
         "workspace_api_key_limit_exceeded"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.ApiKeyRequesterUnconfirmed,
+        922615582,
+        "api_key_requester_unconfirmed"
     )]
     [InlineData(ErrorDetailsErrorCode.SandboxEgressRestricted, 41, "sandbox_egress_restricted")]
     [InlineData(ErrorDetailsErrorCode.UserProfileNotFound, 42, "user_profile_not_found")]

@@ -73,6 +73,7 @@ public interface IUserService
     /// Remove a member from the organization.
     /// </summary>
     /// <exception cref="Users::AnthropicCannotRemoveLastMemberException"/>
+    /// <exception cref="AnthropicApiKeyRequesterUnconfirmedException"/>
     /// <exception cref="AnthropicSandboxEgressRestrictedException"/>
     /// <exception cref="AnthropicConcurrentMembershipChangeException"/>
     Task<UserRemoveResponse> Remove(

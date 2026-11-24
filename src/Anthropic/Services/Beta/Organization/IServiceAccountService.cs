@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Anthropic.Core;
 using Anthropic.Models;
 using Anthropic.Models.Beta.Organization.ServiceAccounts;
+using Anthropic.Models.Organization;
 using ServiceAccounts = Anthropic.Services.Beta.Organization.ServiceAccounts;
 
 namespace Anthropic.Services.Beta.Organization;
@@ -127,6 +128,7 @@ public interface IServiceAccountService
     /// still targets this service account, same as issuer archival; archive those rules
     /// first or change their target to another service account.</para>
     /// </summary>
+    /// <exception cref="AnthropicApiKeyRequesterUnconfirmedException"/>
     /// <exception cref="AnthropicSandboxEgressRestrictedException"/>
     Task<BetaServiceAccount> Archive(
         ServiceAccountArchiveParams parameters,

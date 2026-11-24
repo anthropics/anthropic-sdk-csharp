@@ -285,6 +285,7 @@ src/Anthropic.Tests/Models/UserProfiles/UserProfileProgramsTest.cs
 src/Anthropic.Tests/Models/UserProfiles/UserProfileRequiredErrorDetailsTest.cs
 src/Anthropic.Tests/Models/UserProfiles/UserProfileListPageResponseTest.cs
 src/Anthropic.Tests/Models/UserProfiles/ActionUrls/UserProfileActionUrlTest.cs
+src/Anthropic.Tests/Models/Organization/ApiKeyRequesterUnconfirmedErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Organization/ChangeOutcomeUnknownErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Organization/ConcurrentMembershipChangeErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Organization/OrgMemberLimitExceededErrorDetailsTest.cs

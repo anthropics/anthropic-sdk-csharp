@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Anthropic.Core;
 using Anthropic.Models;
 using Anthropic.Models.Beta.Organization.ApiKeys;
+using Anthropic.Models.Organization;
 using ApiKeys = Anthropic.Models.Organization.ApiKeys;
 
 namespace Anthropic.Services.Beta.Organization;
@@ -48,6 +49,7 @@ public interface IApiKeyService
     /// </summary>
     /// <exception cref="ApiKeys::AnthropicOrgApiKeyLimitExceededException"/>
     /// <exception cref="ApiKeys::AnthropicWorkspaceApiKeyLimitExceededException"/>
+    /// <exception cref="AnthropicApiKeyRequesterUnconfirmedException"/>
     /// <exception cref="AnthropicSandboxEgressRestrictedException"/>
     Task<BetaApiKey> Update(
         ApiKeyUpdateParams parameters,
