@@ -159,6 +159,7 @@ public record class ErrorDetails : ModelBase
                     ErrorDetailsErrorCode.WorkspaceCreatedIncomplete,
                 StorageProfileMismatchErrorDetails _ =>
                     ErrorDetailsErrorCode.StorageProfileMismatch,
+                UserProfileClearedErrorDetails _ => ErrorDetailsErrorCode.UserProfileCleared,
                 ChangeOutcomeUnknownErrorDetails _ => ErrorDetailsErrorCode.ChangeOutcomeUnknown,
                 StorageAttachedDuringArchiveErrorDetails _ =>
                     ErrorDetailsErrorCode.StorageAttachedDuringArchive,
@@ -356,6 +357,7 @@ public record class ErrorDetails : ModelBase
                 ExternalKeyChangedErrorDetails _ => null,
                 WorkspaceCreatedIncompleteErrorDetails _ => null,
                 StorageProfileMismatchErrorDetails _ => null,
+                UserProfileClearedErrorDetails _ => null,
                 ChangeOutcomeUnknownErrorDetails _ => null,
                 StorageAttachedDuringArchiveErrorDetails _ => null,
                 WorkspaceMemberLimitExceededErrorDetails _ => null,
@@ -503,6 +505,7 @@ public record class ErrorDetails : ModelBase
                 ExternalKeyChangedErrorDetails _ => null,
                 WorkspaceCreatedIncompleteErrorDetails _ => null,
                 StorageProfileMismatchErrorDetails _ => null,
+                UserProfileClearedErrorDetails _ => null,
                 ChangeOutcomeUnknownErrorDetails _ => null,
                 StorageAttachedDuringArchiveErrorDetails _ => null,
                 WorkspaceMemberLimitExceededErrorDetails _ => null,
@@ -653,6 +656,7 @@ public record class ErrorDetails : ModelBase
                 ExternalKeyChangedErrorDetails _ => null,
                 WorkspaceCreatedIncompleteErrorDetails _ => null,
                 StorageProfileMismatchErrorDetails _ => null,
+                UserProfileClearedErrorDetails _ => null,
                 ChangeOutcomeUnknownErrorDetails _ => null,
                 StorageAttachedDuringArchiveErrorDetails _ => null,
                 WorkspaceMemberLimitExceededErrorDetails _ => null,
@@ -1191,6 +1195,12 @@ public record class ErrorDetails : ModelBase
     }
 
     public ErrorDetails(StorageProfileMismatchErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(UserProfileClearedErrorDetails value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -3195,6 +3205,29 @@ public record class ErrorDetails : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="UserProfileClearedErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickUserProfileCleared(out var value)) {
+    ///     // `value` is of type `UserProfileClearedErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickUserProfileCleared(
+        [NotNullWhen(true)] out UserProfileClearedErrorDetails? value
+    )
+    {
+        value = this.Value as UserProfileClearedErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
     /// type <see cref="ChangeOutcomeUnknownErrorDetails"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
@@ -4943,6 +4976,7 @@ public record class ErrorDetails : ModelBase
     ///     (ExternalKeyChangedErrorDetails value) =&gt; {...},
     ///     (WorkspaceCreatedIncompleteErrorDetails value) =&gt; {...},
     ///     (StorageProfileMismatchErrorDetails value) =&gt; {...},
+    ///     (UserProfileClearedErrorDetails value) =&gt; {...},
     ///     (ChangeOutcomeUnknownErrorDetails value) =&gt; {...},
     ///     (StorageAttachedDuringArchiveErrorDetails value) =&gt; {...},
     ///     (WorkspaceMemberLimitExceededErrorDetails value) =&gt; {...},
@@ -5084,6 +5118,7 @@ public record class ErrorDetails : ModelBase
         Action<ExternalKeyChangedErrorDetails> externalKeyChanged,
         Action<WorkspaceCreatedIncompleteErrorDetails> workspaceCreatedIncomplete,
         Action<StorageProfileMismatchErrorDetails> storageProfileMismatch,
+        Action<UserProfileClearedErrorDetails> userProfileCleared,
         Action<ChangeOutcomeUnknownErrorDetails> changeOutcomeUnknown,
         Action<StorageAttachedDuringArchiveErrorDetails> storageAttachedDuringArchive,
         Action<WorkspaceMemberLimitExceededErrorDetails> workspaceMemberLimitExceeded,
@@ -5349,6 +5384,9 @@ public record class ErrorDetails : ModelBase
                 break;
             case StorageProfileMismatchErrorDetails value:
                 storageProfileMismatch(value);
+                break;
+            case UserProfileClearedErrorDetails value:
+                userProfileCleared(value);
                 break;
             case ChangeOutcomeUnknownErrorDetails value:
                 changeOutcomeUnknown(value);
@@ -5654,6 +5692,7 @@ public record class ErrorDetails : ModelBase
     ///     (ExternalKeyChangedErrorDetails value) =&gt; {...},
     ///     (WorkspaceCreatedIncompleteErrorDetails value) =&gt; {...},
     ///     (StorageProfileMismatchErrorDetails value) =&gt; {...},
+    ///     (UserProfileClearedErrorDetails value) =&gt; {...},
     ///     (ChangeOutcomeUnknownErrorDetails value) =&gt; {...},
     ///     (StorageAttachedDuringArchiveErrorDetails value) =&gt; {...},
     ///     (WorkspaceMemberLimitExceededErrorDetails value) =&gt; {...},
@@ -5807,6 +5846,7 @@ public record class ErrorDetails : ModelBase
         Func<ExternalKeyChangedErrorDetails, T> externalKeyChanged,
         Func<WorkspaceCreatedIncompleteErrorDetails, T> workspaceCreatedIncomplete,
         Func<StorageProfileMismatchErrorDetails, T> storageProfileMismatch,
+        Func<UserProfileClearedErrorDetails, T> userProfileCleared,
         Func<ChangeOutcomeUnknownErrorDetails, T> changeOutcomeUnknown,
         Func<StorageAttachedDuringArchiveErrorDetails, T> storageAttachedDuringArchive,
         Func<WorkspaceMemberLimitExceededErrorDetails, T> workspaceMemberLimitExceeded,
@@ -6014,6 +6054,7 @@ public record class ErrorDetails : ModelBase
             ExternalKeyChangedErrorDetails value => externalKeyChanged(value),
             WorkspaceCreatedIncompleteErrorDetails value => workspaceCreatedIncomplete(value),
             StorageProfileMismatchErrorDetails value => storageProfileMismatch(value),
+            UserProfileClearedErrorDetails value => userProfileCleared(value),
             ChangeOutcomeUnknownErrorDetails value => changeOutcomeUnknown(value),
             StorageAttachedDuringArchiveErrorDetails value => storageAttachedDuringArchive(value),
             WorkspaceMemberLimitExceededErrorDetails value => workspaceMemberLimitExceeded(value),
@@ -6348,6 +6389,9 @@ public record class ErrorDetails : ModelBase
     public static implicit operator ErrorDetails(StorageProfileMismatchErrorDetails value) =>
         new(value);
 
+    public static implicit operator ErrorDetails(UserProfileClearedErrorDetails value) =>
+        new(value);
+
     public static implicit operator ErrorDetails(ChangeOutcomeUnknownErrorDetails value) =>
         new(value);
 
@@ -6680,6 +6724,7 @@ public record class ErrorDetails : ModelBase
             (externalKeyChanged) => externalKeyChanged.Validate(),
             (workspaceCreatedIncomplete) => workspaceCreatedIncomplete.Validate(),
             (storageProfileMismatch) => storageProfileMismatch.Validate(),
+            (userProfileCleared) => userProfileCleared.Validate(),
             (changeOutcomeUnknown) => changeOutcomeUnknown.Validate(),
             (storageAttachedDuringArchive) => storageAttachedDuringArchive.Validate(),
             (workspaceMemberLimitExceeded) => workspaceMemberLimitExceeded.Validate(),
@@ -6849,79 +6894,80 @@ public record class ErrorDetails : ModelBase
             ExternalKeyChangedErrorDetails _ => 60,
             WorkspaceCreatedIncompleteErrorDetails _ => 61,
             StorageProfileMismatchErrorDetails _ => 62,
-            ChangeOutcomeUnknownErrorDetails _ => 63,
-            StorageAttachedDuringArchiveErrorDetails _ => 64,
-            WorkspaceMemberLimitExceededErrorDetails _ => 65,
-            OrganizationTypeNotSupportedErrorDetails _ => 66,
-            ParentOrganizationRequiredErrorDetails _ => 67,
-            RbacRoleNotFoundErrorDetails _ => 68,
-            Environments::BetaEnvironmentCreateDisabledErrorDetails _ => 69,
-            Environments::BetaEnvironmentArchivedErrorDetails _ => 70,
-            Environments::BetaInvalidConfigTypeChangeErrorDetails _ => 71,
-            Environments::BetaEnvironmentUpdateDisabledErrorDetails _ => 72,
-            BetaHeartbeatPreconditionFailedErrorDetails _ => 73,
-            Environments::BetaInvalidMetadataErrorDetails _ => 74,
-            BetaGrantRequiredErrorDetails _ => 75,
-            BetaOrganizationNotEligibleErrorDetails _ => 76,
-            BetaProviderNotAllowedErrorDetails _ => 77,
-            BetaUnsupportedRegionErrorDetails _ => 78,
-            BetaStorageAlreadyRegisteredErrorDetails _ => 79,
-            BetaAuthorizationCheckUnavailableErrorDetails _ => 80,
-            BetaInvalidStorageArnErrorDetails _ => 81,
-            BetaExternalStorageInUseErrorDetails _ => 82,
-            BetaExternalStorageInWorkspacePolicyErrorDetails _ => 83,
-            BetaStorageVerificationFailedErrorDetails _ => 84,
-            BetaCmekNotApprovedErrorDetails _ => 85,
-            BetaExternalKeyNotFoundErrorDetails _ => 86,
-            BetaExternalKeyProviderMismatchErrorDetails _ => 87,
-            BetaGcpProjectNotVerifiedErrorDetails _ => 88,
-            BetaRegionNotSupportedErrorDetails _ => 89,
-            BetaStorageNotApprovedErrorDetails _ => 90,
-            BetaGcpProjectControlledByAnotherOrganizationErrorDetails _ => 91,
-            BetaStorageInUseErrorDetails _ => 92,
-            BetaCannotSignOutPrimaryOwnerErrorDetails _ => 93,
-            BetaCannotSignOutSelfErrorDetails _ => 94,
-            BetaOrganizationNotEnrolledInBetaErrorDetails _ => 95,
-            BetaCannotSignOutManagedMemberErrorDetails _ => 96,
-            BetaCannotSignOutMembershipAdminErrorDetails _ => 97,
-            BetaCannotSignOutOwnerErrorDetails _ => 98,
-            BetaCannotSignOutPrivilegedMemberErrorDetails _ => 99,
-            BetaApprovalRequiredErrorDetails _ => 100,
-            BetaExternalStorageNotAvailableErrorDetails _ => 101,
-            BetaHumanReviewNotAvailableErrorDetails _ => 102,
-            Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => 103,
-            BetaStorageNotAttachableErrorDetails _ => 104,
-            Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => 105,
-            BetaStorageAttachLimitReachedErrorDetails _ => 106,
-            BetaStorageProfileStillRequiredErrorDetails _ => 107,
-            BetaStorageChangedConcurrentlyErrorDetails _ => 108,
-            Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => 109,
-            BetaReportPageTooLargeErrorDetails _ => 110,
-            BetaTooManyReportGroupsErrorDetails _ => 111,
-            BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => 112,
-            BetaUnsupportedCharsetErrorDetails _ => 113,
-            Plugins::BetaPluginNameTakenErrorDetails _ => 114,
-            Plugins::BetaSkillNameTakenErrorDetails _ => 115,
-            Plugins::BetaRegistrationPendingErrorDetails _ => 116,
-            Plugins::BetaScanFailedErrorDetails _ => 117,
-            Plugins::BetaScanPendingErrorDetails _ => 118,
-            BetaRequestBodyTimeoutErrorDetails _ => 119,
-            BetaSettingsDocumentLimitExceededErrorDetails _ => 120,
-            BetaSettingsHistoryLimitExceededErrorDetails _ => 121,
-            BetaCmekFeatureUnsupportedErrorDetails _ => 122,
-            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 123,
-            BetaRbacGroupOrderLimitExceededErrorDetails _ => 124,
-            BetaRbacGroupNotFoundErrorDetails _ => 125,
-            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 126,
-            BetaApiKeyScopeMissingErrorDetails _ => 127,
-            BetaClaudeTagWritesNotEnabledErrorDetails _ => 128,
-            BetaComplianceConfigurationRestrictedErrorDetails _ => 129,
-            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 130,
-            Environments::BetaEnvironmentNotFoundErrorDetails _ => 131,
-            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 132,
-            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 133,
-            BetaBundleAttachmentNotSupportedErrorDetails _ => 134,
-            BetaBundleOnCallErrorDetails _ => 135,
+            UserProfileClearedErrorDetails _ => 63,
+            ChangeOutcomeUnknownErrorDetails _ => 64,
+            StorageAttachedDuringArchiveErrorDetails _ => 65,
+            WorkspaceMemberLimitExceededErrorDetails _ => 66,
+            OrganizationTypeNotSupportedErrorDetails _ => 67,
+            ParentOrganizationRequiredErrorDetails _ => 68,
+            RbacRoleNotFoundErrorDetails _ => 69,
+            Environments::BetaEnvironmentCreateDisabledErrorDetails _ => 70,
+            Environments::BetaEnvironmentArchivedErrorDetails _ => 71,
+            Environments::BetaInvalidConfigTypeChangeErrorDetails _ => 72,
+            Environments::BetaEnvironmentUpdateDisabledErrorDetails _ => 73,
+            BetaHeartbeatPreconditionFailedErrorDetails _ => 74,
+            Environments::BetaInvalidMetadataErrorDetails _ => 75,
+            BetaGrantRequiredErrorDetails _ => 76,
+            BetaOrganizationNotEligibleErrorDetails _ => 77,
+            BetaProviderNotAllowedErrorDetails _ => 78,
+            BetaUnsupportedRegionErrorDetails _ => 79,
+            BetaStorageAlreadyRegisteredErrorDetails _ => 80,
+            BetaAuthorizationCheckUnavailableErrorDetails _ => 81,
+            BetaInvalidStorageArnErrorDetails _ => 82,
+            BetaExternalStorageInUseErrorDetails _ => 83,
+            BetaExternalStorageInWorkspacePolicyErrorDetails _ => 84,
+            BetaStorageVerificationFailedErrorDetails _ => 85,
+            BetaCmekNotApprovedErrorDetails _ => 86,
+            BetaExternalKeyNotFoundErrorDetails _ => 87,
+            BetaExternalKeyProviderMismatchErrorDetails _ => 88,
+            BetaGcpProjectNotVerifiedErrorDetails _ => 89,
+            BetaRegionNotSupportedErrorDetails _ => 90,
+            BetaStorageNotApprovedErrorDetails _ => 91,
+            BetaGcpProjectControlledByAnotherOrganizationErrorDetails _ => 92,
+            BetaStorageInUseErrorDetails _ => 93,
+            BetaCannotSignOutPrimaryOwnerErrorDetails _ => 94,
+            BetaCannotSignOutSelfErrorDetails _ => 95,
+            BetaOrganizationNotEnrolledInBetaErrorDetails _ => 96,
+            BetaCannotSignOutManagedMemberErrorDetails _ => 97,
+            BetaCannotSignOutMembershipAdminErrorDetails _ => 98,
+            BetaCannotSignOutOwnerErrorDetails _ => 99,
+            BetaCannotSignOutPrivilegedMemberErrorDetails _ => 100,
+            BetaApprovalRequiredErrorDetails _ => 101,
+            BetaExternalStorageNotAvailableErrorDetails _ => 102,
+            BetaHumanReviewNotAvailableErrorDetails _ => 103,
+            Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => 104,
+            BetaStorageNotAttachableErrorDetails _ => 105,
+            Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => 106,
+            BetaStorageAttachLimitReachedErrorDetails _ => 107,
+            BetaStorageProfileStillRequiredErrorDetails _ => 108,
+            BetaStorageChangedConcurrentlyErrorDetails _ => 109,
+            Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => 110,
+            BetaReportPageTooLargeErrorDetails _ => 111,
+            BetaTooManyReportGroupsErrorDetails _ => 112,
+            BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => 113,
+            BetaUnsupportedCharsetErrorDetails _ => 114,
+            Plugins::BetaPluginNameTakenErrorDetails _ => 115,
+            Plugins::BetaSkillNameTakenErrorDetails _ => 116,
+            Plugins::BetaRegistrationPendingErrorDetails _ => 117,
+            Plugins::BetaScanFailedErrorDetails _ => 118,
+            Plugins::BetaScanPendingErrorDetails _ => 119,
+            BetaRequestBodyTimeoutErrorDetails _ => 120,
+            BetaSettingsDocumentLimitExceededErrorDetails _ => 121,
+            BetaSettingsHistoryLimitExceededErrorDetails _ => 122,
+            BetaCmekFeatureUnsupportedErrorDetails _ => 123,
+            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 124,
+            BetaRbacGroupOrderLimitExceededErrorDetails _ => 125,
+            BetaRbacGroupNotFoundErrorDetails _ => 126,
+            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 127,
+            BetaApiKeyScopeMissingErrorDetails _ => 128,
+            BetaClaudeTagWritesNotEnabledErrorDetails _ => 129,
+            BetaComplianceConfigurationRestrictedErrorDetails _ => 130,
+            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 131,
+            Environments::BetaEnvironmentNotFoundErrorDetails _ => 132,
+            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 133,
+            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 134,
+            BetaBundleAttachmentNotSupportedErrorDetails _ => 135,
+            BetaBundleOnCallErrorDetails _ => 136,
             _ => -1,
         };
     }
@@ -8248,6 +8294,26 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
                             element,
                             options
                         );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "user_profile_cleared":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<UserProfileClearedErrorDetails>(
+                        element,
+                        options
+                    );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -9869,6 +9935,7 @@ public enum ErrorDetailsErrorCode
     ExternalKeyChanged = 57,
     WorkspaceCreatedIncomplete = 724555190,
     StorageProfileMismatch = 679510682,
+    UserProfileCleared = 1274031717,
     ChangeOutcomeUnknown = 538157612,
     StorageAttachedDuringArchive = 492893123,
     WorkspaceMemberLimitExceeded = 58,
@@ -10031,6 +10098,7 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
             "external_key_changed" => ErrorDetailsErrorCode.ExternalKeyChanged,
             "workspace_created_incomplete" => ErrorDetailsErrorCode.WorkspaceCreatedIncomplete,
             "storage_profile_mismatch" => ErrorDetailsErrorCode.StorageProfileMismatch,
+            "user_profile_cleared" => ErrorDetailsErrorCode.UserProfileCleared,
             "change_outcome_unknown" => ErrorDetailsErrorCode.ChangeOutcomeUnknown,
             "storage_attached_during_archive" => ErrorDetailsErrorCode.StorageAttachedDuringArchive,
             "workspace_member_limit_exceeded" => ErrorDetailsErrorCode.WorkspaceMemberLimitExceeded,
@@ -10215,6 +10283,7 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                 ErrorDetailsErrorCode.ExternalKeyChanged => "external_key_changed",
                 ErrorDetailsErrorCode.WorkspaceCreatedIncomplete => "workspace_created_incomplete",
                 ErrorDetailsErrorCode.StorageProfileMismatch => "storage_profile_mismatch",
+                ErrorDetailsErrorCode.UserProfileCleared => "user_profile_cleared",
                 ErrorDetailsErrorCode.ChangeOutcomeUnknown => "change_outcome_unknown",
                 ErrorDetailsErrorCode.StorageAttachedDuringArchive =>
                     "storage_attached_during_archive",

@@ -483,6 +483,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void UserProfileClearedValidationWorks()
+    {
+        ErrorDetails value = new UserProfileClearedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
     public void ChangeOutcomeUnknownValidationWorks()
     {
         ErrorDetails value = new ChangeOutcomeUnknownErrorDetails();
@@ -1853,6 +1860,19 @@ public class ErrorDetailsTest : TestBase
     public void StorageProfileMismatchSerializationRoundtripWorks()
     {
         ErrorDetails value = new StorageProfileMismatchErrorDetails("field");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void UserProfileClearedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new UserProfileClearedErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -3324,6 +3344,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void UserProfileClearedErrorCodeWorks()
+    {
+        ErrorDetails value = new UserProfileClearedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.UserProfileCleared, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void ChangeOutcomeUnknownErrorCodeWorks()
     {
         ErrorDetails value = new ChangeOutcomeUnknownErrorDetails();
@@ -4028,6 +4055,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.ExternalKeyChanged)]
     [InlineData(ErrorDetailsErrorCode.WorkspaceCreatedIncomplete)]
     [InlineData(ErrorDetailsErrorCode.StorageProfileMismatch)]
+    [InlineData(ErrorDetailsErrorCode.UserProfileCleared)]
     [InlineData(ErrorDetailsErrorCode.ChangeOutcomeUnknown)]
     [InlineData(ErrorDetailsErrorCode.StorageAttachedDuringArchive)]
     [InlineData(ErrorDetailsErrorCode.WorkspaceMemberLimitExceeded)]
@@ -4296,6 +4324,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
         679510682,
         "storage_profile_mismatch"
     )]
+    [InlineData(ErrorDetailsErrorCode.UserProfileCleared, 1274031717, "user_profile_cleared")]
     [InlineData(ErrorDetailsErrorCode.ChangeOutcomeUnknown, 538157612, "change_outcome_unknown")]
     [InlineData(
         ErrorDetailsErrorCode.StorageAttachedDuringArchive,

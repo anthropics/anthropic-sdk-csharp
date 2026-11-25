@@ -689,6 +689,14 @@ public class AnthropicExceptionFactory
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
             },
+        [(400, "user_profile_cleared")] = (statusCode, responseBody, response) =>
+            new AnthropicUserProfileClearedException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+            },
         [(400, "user_profile_not_found")] = (statusCode, responseBody, response) =>
             new AnthropicUserProfileNotFoundException()
             {

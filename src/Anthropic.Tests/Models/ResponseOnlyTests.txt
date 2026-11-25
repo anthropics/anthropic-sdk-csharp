@@ -340,6 +340,7 @@ src/Anthropic.Tests/Models/Organization/Workspaces/DataResidencyTest.cs
 src/Anthropic.Tests/Models/Organization/Workspaces/KeyProfileMismatchErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Organization/Workspaces/StorageAttachedDuringArchiveErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Organization/Workspaces/StorageProfileMismatchErrorDetailsTest.cs
+src/Anthropic.Tests/Models/Organization/Workspaces/UserProfileClearedErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Organization/Workspaces/WorkspaceTest.cs
 src/Anthropic.Tests/Models/Organization/Workspaces/WorkspaceCreatedIncompleteErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Organization/Workspaces/WorkspaceMemberTest.cs
