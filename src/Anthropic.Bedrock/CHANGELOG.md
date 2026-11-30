@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.7](https://github.com/anthropics/anthropic-sdk-csharp/compare/Bedrock-v1.0.6...Bedrock-v1.0.7) (2026-11-30)
+
+### Bug Fixes
+
+* **bedrock:** refuse the Admin API with a clear error
+
 ## [1.0.6](https://github.com/anthropics/anthropic-sdk-csharp/compare/Bedrock-v1.0.5...Bedrock-v1.0.6) (2026-11-20)
 
 ### Bug Fixes

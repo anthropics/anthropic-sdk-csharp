@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.4](https://github.com/anthropics/anthropic-sdk-csharp/compare/Vertex-v1.0.3...Vertex-v1.0.4) (2026-11-30)
+
+### Bug Fixes
+
+* **vertex:** refuse the Admin API with a clear error
+
 ## [1.0.3](https://github.com/anthropics/anthropic-sdk-csharp/compare/Vertex-v1.0.2...Vertex-v1.0.3) (2026-11-16)
 
 ### Bug Fixes
