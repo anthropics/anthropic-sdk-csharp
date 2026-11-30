@@ -489,6 +489,14 @@ public class AnthropicExceptionFactory
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
             },
+        [(400, "report_page_too_large")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaReportPageTooLargeException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+            },
         [(400, "request_body_encoding_invalid")] = (statusCode, responseBody, response) =>
             new AnthropicRequestBodyEncodingInvalidException()
             {
@@ -633,6 +641,14 @@ public class AnthropicExceptionFactory
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
             },
+        [(400, "too_many_report_groups")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaTooManyReportGroupsException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+            },
         [(400, "tool_name_conflict")] = (statusCode, responseBody, response) =>
             new AnthropicToolNameConflictException()
             {
@@ -667,6 +683,14 @@ public class AnthropicExceptionFactory
             },
         [(400, "unsupported_region")] = (statusCode, responseBody, response) =>
             new AnthropicBetaUnsupportedRegionException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+            },
+        [(400, "user_profile_cleared")] = (statusCode, responseBody, response) =>
+            new AnthropicUserProfileClearedException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,
@@ -731,6 +755,14 @@ public class AnthropicExceptionFactory
             },
         [(402, "linked_organization_spend_limit_reached")] = (statusCode, responseBody, response) =>
             new AnthropicLinkedOrganizationSpendLimitReachedException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+            },
+        [(403, "api_key_requester_unconfirmed")] = (statusCode, responseBody, response) =>
+            new AnthropicApiKeyRequesterUnconfirmedException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,

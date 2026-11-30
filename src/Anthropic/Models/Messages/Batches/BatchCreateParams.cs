@@ -538,8 +538,8 @@ public sealed record class Params : JsonModel
     /// <summary>
     /// The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
     ///
-    /// <para>Some models require the `fast-mode-2026-02-01` beta header for any `speed`
-    /// value. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode)
+    /// <para>Some models require the `fast-mode-2026-02-01` beta header when `speed`
+    /// is `"fast"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode)
     /// for which models.</para>
     /// </summary>
     public ApiEnum<string, Speed>? Speed
@@ -879,8 +879,8 @@ sealed class ServiceTierConverter : JsonConverter<ServiceTier>
 /// <summary>
 /// The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
 ///
-/// <para>Some models require the `fast-mode-2026-02-01` beta header for any `speed`
-/// value. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode)
+/// <para>Some models require the `fast-mode-2026-02-01` beta header when `speed`
+/// is `"fast"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode)
 /// for which models.</para>
 /// </summary>
 [JsonConverter(typeof(SpeedConverter))]
@@ -934,17 +934,11 @@ public record class ParamsSystem : ModelBase
 {
     public object? Value { get; } = null;
 
-    JsonElement? _element = null;
+    LazyJsonElement _element;
 
     public JsonElement Json
     {
-        get
-        {
-            return this._element ??= JsonSerializer.SerializeToElement(
-                this.Value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return this._element.Get(this.Value); }
     }
 
     public ParamsSystem(string value, JsonElement? element = null)

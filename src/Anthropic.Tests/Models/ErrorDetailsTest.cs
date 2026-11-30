@@ -339,6 +339,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void ApiKeyRequesterUnconfirmedValidationWorks()
+    {
+        ErrorDetails value = new ApiKeyRequesterUnconfirmedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
     public void SandboxEgressRestrictedValidationWorks()
     {
         ErrorDetails value = new SandboxEgressRestrictedErrorDetails();
@@ -472,6 +479,13 @@ public class ErrorDetailsTest : TestBase
     public void StorageProfileMismatchValidationWorks()
     {
         ErrorDetails value = new StorageProfileMismatchErrorDetails("field");
+        value.Validate();
+    }
+
+    [Fact]
+    public void UserProfileClearedValidationWorks()
+    {
+        ErrorDetails value = new UserProfileClearedErrorDetails();
         value.Validate();
     }
 
@@ -830,6 +844,20 @@ public class ErrorDetailsTest : TestBase
         ErrorDetails value = new BetaWorkspaceChangedConcurrentlyErrorDetails(
             BetaWorkspaceChangedConcurrentlyField.InferenceDataPrivacyHumanReview
         );
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaReportPageTooLargeValidationWorks()
+    {
+        ErrorDetails value = new BetaReportPageTooLargeErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaTooManyReportGroupsValidationWorks()
+    {
+        ErrorDetails value = new BetaTooManyReportGroupsErrorDetails();
         value.Validate();
     }
 
@@ -1578,6 +1606,19 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void ApiKeyRequesterUnconfirmedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new ApiKeyRequesterUnconfirmedErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
     public void SandboxEgressRestrictedSerializationRoundtripWorks()
     {
         ErrorDetails value = new SandboxEgressRestrictedErrorDetails();
@@ -1819,6 +1860,19 @@ public class ErrorDetailsTest : TestBase
     public void StorageProfileMismatchSerializationRoundtripWorks()
     {
         ErrorDetails value = new StorageProfileMismatchErrorDetails("field");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void UserProfileClearedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new UserProfileClearedErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -2459,6 +2513,32 @@ public class ErrorDetailsTest : TestBase
         ErrorDetails value = new BetaWorkspaceChangedConcurrentlyErrorDetails(
             BetaWorkspaceChangedConcurrentlyField.InferenceDataPrivacyHumanReview
         );
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaReportPageTooLargeSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaReportPageTooLargeErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaTooManyReportGroupsSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaTooManyReportGroupsErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -3114,6 +3194,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void ApiKeyRequesterUnconfirmedErrorCodeWorks()
+    {
+        ErrorDetails value = new ApiKeyRequesterUnconfirmedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.ApiKeyRequesterUnconfirmed, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void SandboxEgressRestrictedErrorCodeWorks()
     {
         ErrorDetails value = new SandboxEgressRestrictedErrorDetails();
@@ -3254,6 +3341,13 @@ public class ErrorDetailsTest : TestBase
     {
         ErrorDetails value = new StorageProfileMismatchErrorDetails("field");
         Assert.Equal(ErrorDetailsErrorCode.StorageProfileMismatch, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void UserProfileClearedErrorCodeWorks()
+    {
+        ErrorDetails value = new UserProfileClearedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.UserProfileCleared, value.ErrorCode.Value());
     }
 
     [Fact]
@@ -3624,6 +3718,20 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaReportPageTooLargeErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaReportPageTooLargeErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.ReportPageTooLarge, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaTooManyReportGroupsErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaTooManyReportGroupsErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.TooManyReportGroups, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void BetaSpendLimitsAdminApiWritesNotEnabledErrorCodeWorks()
     {
         ErrorDetails value = new BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails();
@@ -3927,6 +4035,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.CmekContextUnavailable)]
     [InlineData(ErrorDetailsErrorCode.OrgApiKeyLimitExceeded)]
     [InlineData(ErrorDetailsErrorCode.WorkspaceApiKeyLimitExceeded)]
+    [InlineData(ErrorDetailsErrorCode.ApiKeyRequesterUnconfirmed)]
     [InlineData(ErrorDetailsErrorCode.SandboxEgressRestricted)]
     [InlineData(ErrorDetailsErrorCode.UserProfileNotFound)]
     [InlineData(ErrorDetailsErrorCode.ExternalKeyInWorkspacePolicy)]
@@ -3946,6 +4055,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.ExternalKeyChanged)]
     [InlineData(ErrorDetailsErrorCode.WorkspaceCreatedIncomplete)]
     [InlineData(ErrorDetailsErrorCode.StorageProfileMismatch)]
+    [InlineData(ErrorDetailsErrorCode.UserProfileCleared)]
     [InlineData(ErrorDetailsErrorCode.ChangeOutcomeUnknown)]
     [InlineData(ErrorDetailsErrorCode.StorageAttachedDuringArchive)]
     [InlineData(ErrorDetailsErrorCode.WorkspaceMemberLimitExceeded)]
@@ -3993,6 +4103,8 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.StorageProfileStillRequired)]
     [InlineData(ErrorDetailsErrorCode.StorageChangedConcurrently)]
     [InlineData(ErrorDetailsErrorCode.WorkspaceChangedConcurrently)]
+    [InlineData(ErrorDetailsErrorCode.ReportPageTooLarge)]
+    [InlineData(ErrorDetailsErrorCode.TooManyReportGroups)]
     [InlineData(ErrorDetailsErrorCode.SpendLimitsAdminApiWritesNotEnabled)]
     [InlineData(ErrorDetailsErrorCode.UnsupportedCharset)]
     [InlineData(ErrorDetailsErrorCode.PluginNameTaken)]
@@ -4152,6 +4264,11 @@ public class ErrorDetailsErrorCodeTest : TestBase
         40,
         "workspace_api_key_limit_exceeded"
     )]
+    [InlineData(
+        ErrorDetailsErrorCode.ApiKeyRequesterUnconfirmed,
+        922615582,
+        "api_key_requester_unconfirmed"
+    )]
     [InlineData(ErrorDetailsErrorCode.SandboxEgressRestricted, 41, "sandbox_egress_restricted")]
     [InlineData(ErrorDetailsErrorCode.UserProfileNotFound, 42, "user_profile_not_found")]
     [InlineData(
@@ -4207,6 +4324,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
         679510682,
         "storage_profile_mismatch"
     )]
+    [InlineData(ErrorDetailsErrorCode.UserProfileCleared, 1274031717, "user_profile_cleared")]
     [InlineData(ErrorDetailsErrorCode.ChangeOutcomeUnknown, 538157612, "change_outcome_unknown")]
     [InlineData(
         ErrorDetailsErrorCode.StorageAttachedDuringArchive,
@@ -4354,6 +4472,8 @@ public class ErrorDetailsErrorCodeTest : TestBase
         1043618038,
         "workspace_changed_concurrently"
     )]
+    [InlineData(ErrorDetailsErrorCode.ReportPageTooLarge, 1839073878, "report_page_too_large")]
+    [InlineData(ErrorDetailsErrorCode.TooManyReportGroups, 742100333, "too_many_report_groups")]
     [InlineData(
         ErrorDetailsErrorCode.SpendLimitsAdminApiWritesNotEnabled,
         75,

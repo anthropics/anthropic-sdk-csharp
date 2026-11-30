@@ -635,7 +635,7 @@ public class StructuredOutputTest
             {
                 MaxTokens = 1024,
                 Messages = [new UserMessageParam { Content = "" }],
-                Model = Model.ClaudeSonnet4_5,
+                Model = Model.ClaudeSonnet5_5,
             },
             TestContext.Current.CancellationToken
         );
@@ -664,7 +664,7 @@ public class StructuredOutputTest
             {
                 MaxTokens = 1024,
                 Messages = [new UserMessageParam { Content = "" }],
-                Model = Model.ClaudeSonnet4_5,
+                Model = Model.ClaudeSonnet5_5,
             },
             TestContext.Current.CancellationToken
         );
@@ -690,7 +690,7 @@ public class StructuredOutputTest
             {
                 MaxTokens = 1024,
                 Messages = [new BetaUserMessageParam { Content = "" }],
-                Model = Model.ClaudeSonnet4_5,
+                Model = Model.ClaudeSonnet5_5,
             },
             TestContext.Current.CancellationToken
         );
@@ -719,7 +719,7 @@ public class StructuredOutputTest
             {
                 MaxTokens = 1024,
                 Messages = [new BetaUserMessageParam { Content = "" }],
-                Model = Model.ClaudeSonnet4_5,
+                Model = Model.ClaudeSonnet5_5,
             },
             TestContext.Current.CancellationToken
         );
@@ -754,7 +754,7 @@ public class StructuredOutputTest
             {
                 MaxTokens = 1024,
                 Messages = [new UserMessageParam { Content = "" }],
-                Model = Model.ClaudeSonnet4_5,
+                Model = Model.ClaudeSonnet5_5,
             },
             TestContext.Current.CancellationToken
         );
@@ -800,7 +800,7 @@ public class StructuredOutputTest
             {
                 MaxTokens = 1024,
                 Messages = [new BetaUserMessageParam { Content = "" }],
-                Model = Model.ClaudeSonnet4_5,
+                Model = Model.ClaudeSonnet5_5,
             },
             TestContext.Current.CancellationToken
         );

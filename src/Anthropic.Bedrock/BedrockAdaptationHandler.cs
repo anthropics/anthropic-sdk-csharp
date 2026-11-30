@@ -205,6 +205,16 @@ internal sealed class BedrockAdaptationHandler : DelegatingHandler
                 "The UserProfiles resource is not supported on Bedrock."
             );
         }
+
+        if (
+            requestMessage.RequestUri.Segments.Length >= 3
+            && requestMessage.RequestUri.Segments[2].Trim('/') is "organizations"
+        )
+        {
+            throw new NotSupportedException(
+                "The Organization resource is not supported on Bedrock."
+            );
+        }
     }
 
     private static async Task TranslateResponse(

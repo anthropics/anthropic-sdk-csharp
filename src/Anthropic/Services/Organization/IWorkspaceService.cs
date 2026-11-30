@@ -75,6 +75,7 @@ public interface IWorkspaceService
     /// <exception cref="AnthropicExternalKeyValidationTimedOutException"/>
     /// <exception cref="AnthropicKeyProfileMismatchException"/>
     /// <exception cref="AnthropicStorageProfileMismatchException"/>
+    /// <exception cref="AnthropicUserProfileClearedException"/>
     /// <exception cref="AnthropicUserProfileNotFoundException"/>
     /// <exception cref="AnthropicWorkspacePolicyViolationException"/>
     /// <exception cref="AnthropicSandboxEgressRestrictedException"/>

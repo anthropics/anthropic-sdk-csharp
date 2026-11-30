@@ -102,6 +102,7 @@ public interface IWorkspaceService
     /// <exception cref="AnthropicBetaStorageProfileStillRequiredException"/>
     /// <exception cref="AnthropicBetaStorageVerificationFailedException"/>
     /// <exception cref="AnthropicBetaTranscriptsStorageRequiredException"/>
+    /// <exception cref="OrganizationWorkspaces::AnthropicUserProfileClearedException"/>
     /// <exception cref="AnthropicUserProfileNotFoundException"/>
     /// <exception cref="OrganizationWorkspaces::AnthropicWorkspacePolicyViolationException"/>
     /// <exception cref="AnthropicSandboxEgressRestrictedException"/>

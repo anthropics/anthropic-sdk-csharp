@@ -285,6 +285,7 @@ src/Anthropic.Tests/Models/UserProfiles/UserProfileProgramsTest.cs
 src/Anthropic.Tests/Models/UserProfiles/UserProfileRequiredErrorDetailsTest.cs
 src/Anthropic.Tests/Models/UserProfiles/UserProfileListPageResponseTest.cs
 src/Anthropic.Tests/Models/UserProfiles/ActionUrls/UserProfileActionUrlTest.cs
+src/Anthropic.Tests/Models/Organization/ApiKeyRequesterUnconfirmedErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Organization/ChangeOutcomeUnknownErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Organization/ConcurrentMembershipChangeErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Organization/OrgMemberLimitExceededErrorDetailsTest.cs
@@ -339,6 +340,7 @@ src/Anthropic.Tests/Models/Organization/Workspaces/DataResidencyTest.cs
 src/Anthropic.Tests/Models/Organization/Workspaces/KeyProfileMismatchErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Organization/Workspaces/StorageAttachedDuringArchiveErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Organization/Workspaces/StorageProfileMismatchErrorDetailsTest.cs
+src/Anthropic.Tests/Models/Organization/Workspaces/UserProfileClearedErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Organization/Workspaces/WorkspaceTest.cs
 src/Anthropic.Tests/Models/Organization/Workspaces/WorkspaceCreatedIncompleteErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Organization/Workspaces/WorkspaceMemberTest.cs
@@ -1144,6 +1146,8 @@ src/Anthropic.Tests/Models/Beta/Organization/BetaHumanReviewNotAvailableErrorDet
 src/Anthropic.Tests/Models/Beta/Organization/BetaOrganizationTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/BetaOrganizationNotEligibleErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/BetaOrganizationRoleTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/BetaReportPageTooLargeErrorDetailsTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/BetaTooManyReportGroupsErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ApiKeys/BetaApiKeyTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ApiKeys/BetaApiKeyCreatedByTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ApiKeys/BetaApiKeyOrganizationScopeTest.cs

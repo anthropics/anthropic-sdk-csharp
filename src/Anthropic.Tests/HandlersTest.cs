@@ -187,7 +187,7 @@ public class HandlersTest : TestBase
         {
             MaxTokens = 64,
             Messages = [new BetaUserMessageParam { Content = "hello" }],
-            Model = Messages::Model.ClaudeSonnet4_5,
+            Model = Messages::Model.ClaudeSonnet5_5,
         };
 
         // Beta Create derives a per-request client via WithOptions (max_tokens-based

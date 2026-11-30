@@ -35,17 +35,11 @@ public record class ErrorDetails : ModelBase
 {
     public object? Value { get; } = null;
 
-    JsonElement? _element = null;
+    LazyJsonElement _element;
 
     public JsonElement Json
     {
-        get
-        {
-            return this._element ??= JsonSerializer.SerializeToElement(
-                this.Value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return this._element.Get(this.Value); }
     }
 
     public ApiEnum<string, ErrorDetailsErrorCode> ErrorCode
@@ -131,6 +125,8 @@ public record class ErrorDetails : ModelBase
                     ErrorDetailsErrorCode.OrgApiKeyLimitExceeded,
                 ApiKeys::WorkspaceApiKeyLimitExceededErrorDetails _ =>
                     ErrorDetailsErrorCode.WorkspaceApiKeyLimitExceeded,
+                ApiKeyRequesterUnconfirmedErrorDetails _ =>
+                    ErrorDetailsErrorCode.ApiKeyRequesterUnconfirmed,
                 SandboxEgressRestrictedErrorDetails _ =>
                     ErrorDetailsErrorCode.SandboxEgressRestricted,
                 UserProfileNotFoundErrorDetails _ => ErrorDetailsErrorCode.UserProfileNotFound,
@@ -163,6 +159,7 @@ public record class ErrorDetails : ModelBase
                     ErrorDetailsErrorCode.WorkspaceCreatedIncomplete,
                 StorageProfileMismatchErrorDetails _ =>
                     ErrorDetailsErrorCode.StorageProfileMismatch,
+                UserProfileClearedErrorDetails _ => ErrorDetailsErrorCode.UserProfileCleared,
                 ChangeOutcomeUnknownErrorDetails _ => ErrorDetailsErrorCode.ChangeOutcomeUnknown,
                 StorageAttachedDuringArchiveErrorDetails _ =>
                     ErrorDetailsErrorCode.StorageAttachedDuringArchive,
@@ -243,6 +240,8 @@ public record class ErrorDetails : ModelBase
                     ErrorDetailsErrorCode.StorageChangedConcurrently,
                 Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ =>
                     ErrorDetailsErrorCode.WorkspaceChangedConcurrently,
+                BetaReportPageTooLargeErrorDetails _ => ErrorDetailsErrorCode.ReportPageTooLarge,
+                BetaTooManyReportGroupsErrorDetails _ => ErrorDetailsErrorCode.TooManyReportGroups,
                 BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ =>
                     ErrorDetailsErrorCode.SpendLimitsAdminApiWritesNotEnabled,
                 BetaUnsupportedCharsetErrorDetails _ => ErrorDetailsErrorCode.UnsupportedCharset,
@@ -338,6 +337,7 @@ public record class ErrorDetails : ModelBase
                 CmekContextUnavailableErrorDetails _ => null,
                 ApiKeys::OrgApiKeyLimitExceededErrorDetails _ => null,
                 ApiKeys::WorkspaceApiKeyLimitExceededErrorDetails _ => null,
+                ApiKeyRequesterUnconfirmedErrorDetails _ => null,
                 SandboxEgressRestrictedErrorDetails _ => null,
                 UserProfileNotFoundErrorDetails _ => null,
                 ExternalKeyInWorkspacePolicyErrorDetails _ => null,
@@ -357,6 +357,7 @@ public record class ErrorDetails : ModelBase
                 ExternalKeyChangedErrorDetails _ => null,
                 WorkspaceCreatedIncompleteErrorDetails _ => null,
                 StorageProfileMismatchErrorDetails _ => null,
+                UserProfileClearedErrorDetails _ => null,
                 ChangeOutcomeUnknownErrorDetails _ => null,
                 StorageAttachedDuringArchiveErrorDetails _ => null,
                 WorkspaceMemberLimitExceededErrorDetails _ => null,
@@ -404,6 +405,8 @@ public record class ErrorDetails : ModelBase
                 BetaStorageProfileStillRequiredErrorDetails _ => null,
                 BetaStorageChangedConcurrentlyErrorDetails _ => null,
                 Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => null,
+                BetaReportPageTooLargeErrorDetails _ => null,
+                BetaTooManyReportGroupsErrorDetails _ => null,
                 BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => null,
                 BetaUnsupportedCharsetErrorDetails _ => null,
                 Plugins::BetaPluginNameTakenErrorDetails x => x.PluginID,
@@ -482,6 +485,7 @@ public record class ErrorDetails : ModelBase
                 CmekContextUnavailableErrorDetails _ => null,
                 ApiKeys::OrgApiKeyLimitExceededErrorDetails _ => null,
                 ApiKeys::WorkspaceApiKeyLimitExceededErrorDetails _ => null,
+                ApiKeyRequesterUnconfirmedErrorDetails _ => null,
                 SandboxEgressRestrictedErrorDetails _ => null,
                 UserProfileNotFoundErrorDetails _ => null,
                 ExternalKeyInWorkspacePolicyErrorDetails _ => null,
@@ -501,6 +505,7 @@ public record class ErrorDetails : ModelBase
                 ExternalKeyChangedErrorDetails _ => null,
                 WorkspaceCreatedIncompleteErrorDetails _ => null,
                 StorageProfileMismatchErrorDetails _ => null,
+                UserProfileClearedErrorDetails _ => null,
                 ChangeOutcomeUnknownErrorDetails _ => null,
                 StorageAttachedDuringArchiveErrorDetails _ => null,
                 WorkspaceMemberLimitExceededErrorDetails _ => null,
@@ -548,6 +553,8 @@ public record class ErrorDetails : ModelBase
                 BetaStorageProfileStillRequiredErrorDetails _ => null,
                 BetaStorageChangedConcurrentlyErrorDetails _ => null,
                 Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => null,
+                BetaReportPageTooLargeErrorDetails _ => null,
+                BetaTooManyReportGroupsErrorDetails _ => null,
                 BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => null,
                 BetaUnsupportedCharsetErrorDetails _ => null,
                 Plugins::BetaPluginNameTakenErrorDetails _ => null,
@@ -629,6 +636,7 @@ public record class ErrorDetails : ModelBase
                 CmekContextUnavailableErrorDetails _ => null,
                 ApiKeys::OrgApiKeyLimitExceededErrorDetails _ => null,
                 ApiKeys::WorkspaceApiKeyLimitExceededErrorDetails _ => null,
+                ApiKeyRequesterUnconfirmedErrorDetails _ => null,
                 SandboxEgressRestrictedErrorDetails _ => null,
                 UserProfileNotFoundErrorDetails _ => null,
                 ExternalKeyInWorkspacePolicyErrorDetails _ => null,
@@ -648,6 +656,7 @@ public record class ErrorDetails : ModelBase
                 ExternalKeyChangedErrorDetails _ => null,
                 WorkspaceCreatedIncompleteErrorDetails _ => null,
                 StorageProfileMismatchErrorDetails _ => null,
+                UserProfileClearedErrorDetails _ => null,
                 ChangeOutcomeUnknownErrorDetails _ => null,
                 StorageAttachedDuringArchiveErrorDetails _ => null,
                 WorkspaceMemberLimitExceededErrorDetails _ => null,
@@ -695,6 +704,8 @@ public record class ErrorDetails : ModelBase
                 BetaStorageProfileStillRequiredErrorDetails _ => null,
                 BetaStorageChangedConcurrentlyErrorDetails _ => null,
                 Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => null,
+                BetaReportPageTooLargeErrorDetails _ => null,
+                BetaTooManyReportGroupsErrorDetails _ => null,
                 BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => null,
                 BetaUnsupportedCharsetErrorDetails _ => null,
                 Plugins::BetaPluginNameTakenErrorDetails _ => null,
@@ -1060,6 +1071,12 @@ public record class ErrorDetails : ModelBase
         this._element = element;
     }
 
+    public ErrorDetails(ApiKeyRequesterUnconfirmedErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
     public ErrorDetails(SandboxEgressRestrictedErrorDetails value, JsonElement? element = null)
     {
         this.Value = value;
@@ -1178,6 +1195,12 @@ public record class ErrorDetails : ModelBase
     }
 
     public ErrorDetails(StorageProfileMismatchErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(UserProfileClearedErrorDetails value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -1529,6 +1552,18 @@ public record class ErrorDetails : ModelBase
         Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails value,
         JsonElement? element = null
     )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaReportPageTooLargeErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaTooManyReportGroupsErrorDetails value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -2712,6 +2747,29 @@ public record class ErrorDetails : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="ApiKeyRequesterUnconfirmedErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickApiKeyRequesterUnconfirmed(out var value)) {
+    ///     // `value` is of type `ApiKeyRequesterUnconfirmedErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickApiKeyRequesterUnconfirmed(
+        [NotNullWhen(true)] out ApiKeyRequesterUnconfirmedErrorDetails? value
+    )
+    {
+        value = this.Value as ApiKeyRequesterUnconfirmedErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
     /// type <see cref="SandboxEgressRestrictedErrorDetails"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
@@ -3142,6 +3200,29 @@ public record class ErrorDetails : ModelBase
     )
     {
         value = this.Value as StorageProfileMismatchErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="UserProfileClearedErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickUserProfileCleared(out var value)) {
+    ///     // `value` is of type `UserProfileClearedErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickUserProfileCleared(
+        [NotNullWhen(true)] out UserProfileClearedErrorDetails? value
+    )
+    {
+        value = this.Value as UserProfileClearedErrorDetails;
         return value != null;
     }
 
@@ -4224,6 +4305,52 @@ public record class ErrorDetails : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaReportPageTooLargeErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaReportPageTooLarge(out var value)) {
+    ///     // `value` is of type `BetaReportPageTooLargeErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaReportPageTooLarge(
+        [NotNullWhen(true)] out BetaReportPageTooLargeErrorDetails? value
+    )
+    {
+        value = this.Value as BetaReportPageTooLargeErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaTooManyReportGroupsErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaTooManyReportGroups(out var value)) {
+    ///     // `value` is of type `BetaTooManyReportGroupsErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaTooManyReportGroups(
+        [NotNullWhen(true)] out BetaTooManyReportGroupsErrorDetails? value
+    )
+    {
+        value = this.Value as BetaTooManyReportGroupsErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
     /// type <see cref="BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
@@ -4829,6 +4956,7 @@ public record class ErrorDetails : ModelBase
     ///     (CmekContextUnavailableErrorDetails value) =&gt; {...},
     ///     (ApiKeys::OrgApiKeyLimitExceededErrorDetails value) =&gt; {...},
     ///     (ApiKeys::WorkspaceApiKeyLimitExceededErrorDetails value) =&gt; {...},
+    ///     (ApiKeyRequesterUnconfirmedErrorDetails value) =&gt; {...},
     ///     (SandboxEgressRestrictedErrorDetails value) =&gt; {...},
     ///     (UserProfileNotFoundErrorDetails value) =&gt; {...},
     ///     (ExternalKeyInWorkspacePolicyErrorDetails value) =&gt; {...},
@@ -4848,6 +4976,7 @@ public record class ErrorDetails : ModelBase
     ///     (ExternalKeyChangedErrorDetails value) =&gt; {...},
     ///     (WorkspaceCreatedIncompleteErrorDetails value) =&gt; {...},
     ///     (StorageProfileMismatchErrorDetails value) =&gt; {...},
+    ///     (UserProfileClearedErrorDetails value) =&gt; {...},
     ///     (ChangeOutcomeUnknownErrorDetails value) =&gt; {...},
     ///     (StorageAttachedDuringArchiveErrorDetails value) =&gt; {...},
     ///     (WorkspaceMemberLimitExceededErrorDetails value) =&gt; {...},
@@ -4895,6 +5024,8 @@ public record class ErrorDetails : ModelBase
     ///     (BetaStorageProfileStillRequiredErrorDetails value) =&gt; {...},
     ///     (BetaStorageChangedConcurrentlyErrorDetails value) =&gt; {...},
     ///     (Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails value) =&gt; {...},
+    ///     (BetaReportPageTooLargeErrorDetails value) =&gt; {...},
+    ///     (BetaTooManyReportGroupsErrorDetails value) =&gt; {...},
     ///     (BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails value) =&gt; {...},
     ///     (BetaUnsupportedCharsetErrorDetails value) =&gt; {...},
     ///     (Plugins::BetaPluginNameTakenErrorDetails value) =&gt; {...},
@@ -4967,6 +5098,7 @@ public record class ErrorDetails : ModelBase
         Action<CmekContextUnavailableErrorDetails> cmekContextUnavailable,
         Action<ApiKeys::OrgApiKeyLimitExceededErrorDetails> orgApiKeyLimitExceeded,
         Action<ApiKeys::WorkspaceApiKeyLimitExceededErrorDetails> workspaceApiKeyLimitExceeded,
+        Action<ApiKeyRequesterUnconfirmedErrorDetails> apiKeyRequesterUnconfirmed,
         Action<SandboxEgressRestrictedErrorDetails> sandboxEgressRestricted,
         Action<UserProfileNotFoundErrorDetails> userProfileNotFound,
         Action<ExternalKeyInWorkspacePolicyErrorDetails> externalKeyInWorkspacePolicy,
@@ -4986,6 +5118,7 @@ public record class ErrorDetails : ModelBase
         Action<ExternalKeyChangedErrorDetails> externalKeyChanged,
         Action<WorkspaceCreatedIncompleteErrorDetails> workspaceCreatedIncomplete,
         Action<StorageProfileMismatchErrorDetails> storageProfileMismatch,
+        Action<UserProfileClearedErrorDetails> userProfileCleared,
         Action<ChangeOutcomeUnknownErrorDetails> changeOutcomeUnknown,
         Action<StorageAttachedDuringArchiveErrorDetails> storageAttachedDuringArchive,
         Action<WorkspaceMemberLimitExceededErrorDetails> workspaceMemberLimitExceeded,
@@ -5033,6 +5166,8 @@ public record class ErrorDetails : ModelBase
         Action<BetaStorageProfileStillRequiredErrorDetails> betaStorageProfileStillRequired,
         Action<BetaStorageChangedConcurrentlyErrorDetails> betaStorageChangedConcurrently,
         Action<Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails> betaWorkspaceChangedConcurrently,
+        Action<BetaReportPageTooLargeErrorDetails> betaReportPageTooLarge,
+        Action<BetaTooManyReportGroupsErrorDetails> betaTooManyReportGroups,
         Action<BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails> betaSpendLimitsAdminApiWritesNotEnabled,
         Action<BetaUnsupportedCharsetErrorDetails> betaUnsupportedCharset,
         Action<Plugins::BetaPluginNameTakenErrorDetails> betaPluginNameTaken,
@@ -5190,6 +5325,9 @@ public record class ErrorDetails : ModelBase
             case ApiKeys::WorkspaceApiKeyLimitExceededErrorDetails value:
                 workspaceApiKeyLimitExceeded(value);
                 break;
+            case ApiKeyRequesterUnconfirmedErrorDetails value:
+                apiKeyRequesterUnconfirmed(value);
+                break;
             case SandboxEgressRestrictedErrorDetails value:
                 sandboxEgressRestricted(value);
                 break;
@@ -5246,6 +5384,9 @@ public record class ErrorDetails : ModelBase
                 break;
             case StorageProfileMismatchErrorDetails value:
                 storageProfileMismatch(value);
+                break;
+            case UserProfileClearedErrorDetails value:
+                userProfileCleared(value);
                 break;
             case ChangeOutcomeUnknownErrorDetails value:
                 changeOutcomeUnknown(value);
@@ -5388,6 +5529,12 @@ public record class ErrorDetails : ModelBase
             case Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails value:
                 betaWorkspaceChangedConcurrently(value);
                 break;
+            case BetaReportPageTooLargeErrorDetails value:
+                betaReportPageTooLarge(value);
+                break;
+            case BetaTooManyReportGroupsErrorDetails value:
+                betaTooManyReportGroups(value);
+                break;
             case BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails value:
                 betaSpendLimitsAdminApiWritesNotEnabled(value);
                 break;
@@ -5525,6 +5672,7 @@ public record class ErrorDetails : ModelBase
     ///     (CmekContextUnavailableErrorDetails value) =&gt; {...},
     ///     (ApiKeys::OrgApiKeyLimitExceededErrorDetails value) =&gt; {...},
     ///     (ApiKeys::WorkspaceApiKeyLimitExceededErrorDetails value) =&gt; {...},
+    ///     (ApiKeyRequesterUnconfirmedErrorDetails value) =&gt; {...},
     ///     (SandboxEgressRestrictedErrorDetails value) =&gt; {...},
     ///     (UserProfileNotFoundErrorDetails value) =&gt; {...},
     ///     (ExternalKeyInWorkspacePolicyErrorDetails value) =&gt; {...},
@@ -5544,6 +5692,7 @@ public record class ErrorDetails : ModelBase
     ///     (ExternalKeyChangedErrorDetails value) =&gt; {...},
     ///     (WorkspaceCreatedIncompleteErrorDetails value) =&gt; {...},
     ///     (StorageProfileMismatchErrorDetails value) =&gt; {...},
+    ///     (UserProfileClearedErrorDetails value) =&gt; {...},
     ///     (ChangeOutcomeUnknownErrorDetails value) =&gt; {...},
     ///     (StorageAttachedDuringArchiveErrorDetails value) =&gt; {...},
     ///     (WorkspaceMemberLimitExceededErrorDetails value) =&gt; {...},
@@ -5591,6 +5740,8 @@ public record class ErrorDetails : ModelBase
     ///     (BetaStorageProfileStillRequiredErrorDetails value) =&gt; {...},
     ///     (BetaStorageChangedConcurrentlyErrorDetails value) =&gt; {...},
     ///     (Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails value) =&gt; {...},
+    ///     (BetaReportPageTooLargeErrorDetails value) =&gt; {...},
+    ///     (BetaTooManyReportGroupsErrorDetails value) =&gt; {...},
     ///     (BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails value) =&gt; {...},
     ///     (BetaUnsupportedCharsetErrorDetails value) =&gt; {...},
     ///     (Plugins::BetaPluginNameTakenErrorDetails value) =&gt; {...},
@@ -5672,6 +5823,7 @@ public record class ErrorDetails : ModelBase
         Func<CmekContextUnavailableErrorDetails, T> cmekContextUnavailable,
         Func<ApiKeys::OrgApiKeyLimitExceededErrorDetails, T> orgApiKeyLimitExceeded,
         Func<ApiKeys::WorkspaceApiKeyLimitExceededErrorDetails, T> workspaceApiKeyLimitExceeded,
+        Func<ApiKeyRequesterUnconfirmedErrorDetails, T> apiKeyRequesterUnconfirmed,
         Func<SandboxEgressRestrictedErrorDetails, T> sandboxEgressRestricted,
         Func<UserProfileNotFoundErrorDetails, T> userProfileNotFound,
         Func<ExternalKeyInWorkspacePolicyErrorDetails, T> externalKeyInWorkspacePolicy,
@@ -5694,6 +5846,7 @@ public record class ErrorDetails : ModelBase
         Func<ExternalKeyChangedErrorDetails, T> externalKeyChanged,
         Func<WorkspaceCreatedIncompleteErrorDetails, T> workspaceCreatedIncomplete,
         Func<StorageProfileMismatchErrorDetails, T> storageProfileMismatch,
+        Func<UserProfileClearedErrorDetails, T> userProfileCleared,
         Func<ChangeOutcomeUnknownErrorDetails, T> changeOutcomeUnknown,
         Func<StorageAttachedDuringArchiveErrorDetails, T> storageAttachedDuringArchive,
         Func<WorkspaceMemberLimitExceededErrorDetails, T> workspaceMemberLimitExceeded,
@@ -5762,6 +5915,8 @@ public record class ErrorDetails : ModelBase
             Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails,
             T
         > betaWorkspaceChangedConcurrently,
+        Func<BetaReportPageTooLargeErrorDetails, T> betaReportPageTooLarge,
+        Func<BetaTooManyReportGroupsErrorDetails, T> betaTooManyReportGroups,
         Func<
             BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails,
             T
@@ -5876,6 +6031,7 @@ public record class ErrorDetails : ModelBase
             ApiKeys::WorkspaceApiKeyLimitExceededErrorDetails value => workspaceApiKeyLimitExceeded(
                 value
             ),
+            ApiKeyRequesterUnconfirmedErrorDetails value => apiKeyRequesterUnconfirmed(value),
             SandboxEgressRestrictedErrorDetails value => sandboxEgressRestricted(value),
             UserProfileNotFoundErrorDetails value => userProfileNotFound(value),
             ExternalKeyInWorkspacePolicyErrorDetails value => externalKeyInWorkspacePolicy(value),
@@ -5898,6 +6054,7 @@ public record class ErrorDetails : ModelBase
             ExternalKeyChangedErrorDetails value => externalKeyChanged(value),
             WorkspaceCreatedIncompleteErrorDetails value => workspaceCreatedIncomplete(value),
             StorageProfileMismatchErrorDetails value => storageProfileMismatch(value),
+            UserProfileClearedErrorDetails value => userProfileCleared(value),
             ChangeOutcomeUnknownErrorDetails value => changeOutcomeUnknown(value),
             StorageAttachedDuringArchiveErrorDetails value => storageAttachedDuringArchive(value),
             WorkspaceMemberLimitExceededErrorDetails value => workspaceMemberLimitExceeded(value),
@@ -5972,6 +6129,8 @@ public record class ErrorDetails : ModelBase
             ),
             Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails value =>
                 betaWorkspaceChangedConcurrently(value),
+            BetaReportPageTooLargeErrorDetails value => betaReportPageTooLarge(value),
+            BetaTooManyReportGroupsErrorDetails value => betaTooManyReportGroups(value),
             BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails value =>
                 betaSpendLimitsAdminApiWritesNotEnabled(value),
             BetaUnsupportedCharsetErrorDetails value => betaUnsupportedCharset(value),
@@ -6169,6 +6328,9 @@ public record class ErrorDetails : ModelBase
         ApiKeys::WorkspaceApiKeyLimitExceededErrorDetails value
     ) => new(value);
 
+    public static implicit operator ErrorDetails(ApiKeyRequesterUnconfirmedErrorDetails value) =>
+        new(value);
+
     public static implicit operator ErrorDetails(SandboxEgressRestrictedErrorDetails value) =>
         new(value);
 
@@ -6225,6 +6387,9 @@ public record class ErrorDetails : ModelBase
         new(value);
 
     public static implicit operator ErrorDetails(StorageProfileMismatchErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(UserProfileClearedErrorDetails value) =>
         new(value);
 
     public static implicit operator ErrorDetails(ChangeOutcomeUnknownErrorDetails value) =>
@@ -6385,6 +6550,12 @@ public record class ErrorDetails : ModelBase
         Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails value
     ) => new(value);
 
+    public static implicit operator ErrorDetails(BetaReportPageTooLargeErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(BetaTooManyReportGroupsErrorDetails value) =>
+        new(value);
+
     public static implicit operator ErrorDetails(
         BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails value
     ) => new(value);
@@ -6532,6 +6703,7 @@ public record class ErrorDetails : ModelBase
             (cmekContextUnavailable) => cmekContextUnavailable.Validate(),
             (orgApiKeyLimitExceeded) => orgApiKeyLimitExceeded.Validate(),
             (workspaceApiKeyLimitExceeded) => workspaceApiKeyLimitExceeded.Validate(),
+            (apiKeyRequesterUnconfirmed) => apiKeyRequesterUnconfirmed.Validate(),
             (sandboxEgressRestricted) => sandboxEgressRestricted.Validate(),
             (userProfileNotFound) => userProfileNotFound.Validate(),
             (externalKeyInWorkspacePolicy) => externalKeyInWorkspacePolicy.Validate(),
@@ -6552,6 +6724,7 @@ public record class ErrorDetails : ModelBase
             (externalKeyChanged) => externalKeyChanged.Validate(),
             (workspaceCreatedIncomplete) => workspaceCreatedIncomplete.Validate(),
             (storageProfileMismatch) => storageProfileMismatch.Validate(),
+            (userProfileCleared) => userProfileCleared.Validate(),
             (changeOutcomeUnknown) => changeOutcomeUnknown.Validate(),
             (storageAttachedDuringArchive) => storageAttachedDuringArchive.Validate(),
             (workspaceMemberLimitExceeded) => workspaceMemberLimitExceeded.Validate(),
@@ -6602,6 +6775,8 @@ public record class ErrorDetails : ModelBase
             (betaStorageProfileStillRequired) => betaStorageProfileStillRequired.Validate(),
             (betaStorageChangedConcurrently) => betaStorageChangedConcurrently.Validate(),
             (betaWorkspaceChangedConcurrently) => betaWorkspaceChangedConcurrently.Validate(),
+            (betaReportPageTooLarge) => betaReportPageTooLarge.Validate(),
+            (betaTooManyReportGroups) => betaTooManyReportGroups.Validate(),
             (betaSpendLimitsAdminApiWritesNotEnabled) =>
                 betaSpendLimitsAdminApiWritesNotEnabled.Validate(),
             (betaUnsupportedCharset) => betaUnsupportedCharset.Validate(),
@@ -6699,96 +6874,100 @@ public record class ErrorDetails : ModelBase
             CmekContextUnavailableErrorDetails _ => 40,
             ApiKeys::OrgApiKeyLimitExceededErrorDetails _ => 41,
             ApiKeys::WorkspaceApiKeyLimitExceededErrorDetails _ => 42,
-            SandboxEgressRestrictedErrorDetails _ => 43,
-            UserProfileNotFoundErrorDetails _ => 44,
-            ExternalKeyInWorkspacePolicyErrorDetails _ => 45,
-            AlreadyMemberErrorDetails _ => 46,
-            CannotInviteEmailsWithUnverifiedDomainsErrorDetails _ => 47,
-            EmailDomainNotAllowedErrorDetails _ => 48,
-            InviteAlreadyExistsErrorDetails _ => 49,
-            OrgMemberLimitExceededErrorDetails _ => 50,
-            RbacGroupGrantsOwnerAccessErrorDetails _ => 51,
-            RbacGroupOwnerAccessUnconfirmedErrorDetails _ => 52,
-            CannotRemoveLastMemberErrorDetails _ => 53,
-            ConcurrentMembershipChangeErrorDetails _ => 54,
-            ExternalKeyValidationFailedErrorDetails _ => 55,
-            ExternalKeyValidationTimedOutErrorDetails _ => 56,
-            KeyProfileMismatchErrorDetails _ => 57,
-            WorkspacePolicyViolationErrorDetails _ => 58,
-            ExternalKeyChangedErrorDetails _ => 59,
-            WorkspaceCreatedIncompleteErrorDetails _ => 60,
-            StorageProfileMismatchErrorDetails _ => 61,
-            ChangeOutcomeUnknownErrorDetails _ => 62,
-            StorageAttachedDuringArchiveErrorDetails _ => 63,
-            WorkspaceMemberLimitExceededErrorDetails _ => 64,
-            OrganizationTypeNotSupportedErrorDetails _ => 65,
-            ParentOrganizationRequiredErrorDetails _ => 66,
-            RbacRoleNotFoundErrorDetails _ => 67,
-            Environments::BetaEnvironmentCreateDisabledErrorDetails _ => 68,
-            Environments::BetaEnvironmentArchivedErrorDetails _ => 69,
-            Environments::BetaInvalidConfigTypeChangeErrorDetails _ => 70,
-            Environments::BetaEnvironmentUpdateDisabledErrorDetails _ => 71,
-            BetaHeartbeatPreconditionFailedErrorDetails _ => 72,
-            Environments::BetaInvalidMetadataErrorDetails _ => 73,
-            BetaGrantRequiredErrorDetails _ => 74,
-            BetaOrganizationNotEligibleErrorDetails _ => 75,
-            BetaProviderNotAllowedErrorDetails _ => 76,
-            BetaUnsupportedRegionErrorDetails _ => 77,
-            BetaStorageAlreadyRegisteredErrorDetails _ => 78,
-            BetaAuthorizationCheckUnavailableErrorDetails _ => 79,
-            BetaInvalidStorageArnErrorDetails _ => 80,
-            BetaExternalStorageInUseErrorDetails _ => 81,
-            BetaExternalStorageInWorkspacePolicyErrorDetails _ => 82,
-            BetaStorageVerificationFailedErrorDetails _ => 83,
-            BetaCmekNotApprovedErrorDetails _ => 84,
-            BetaExternalKeyNotFoundErrorDetails _ => 85,
-            BetaExternalKeyProviderMismatchErrorDetails _ => 86,
-            BetaGcpProjectNotVerifiedErrorDetails _ => 87,
-            BetaRegionNotSupportedErrorDetails _ => 88,
-            BetaStorageNotApprovedErrorDetails _ => 89,
-            BetaGcpProjectControlledByAnotherOrganizationErrorDetails _ => 90,
-            BetaStorageInUseErrorDetails _ => 91,
-            BetaCannotSignOutPrimaryOwnerErrorDetails _ => 92,
-            BetaCannotSignOutSelfErrorDetails _ => 93,
-            BetaOrganizationNotEnrolledInBetaErrorDetails _ => 94,
-            BetaCannotSignOutManagedMemberErrorDetails _ => 95,
-            BetaCannotSignOutMembershipAdminErrorDetails _ => 96,
-            BetaCannotSignOutOwnerErrorDetails _ => 97,
-            BetaCannotSignOutPrivilegedMemberErrorDetails _ => 98,
-            BetaApprovalRequiredErrorDetails _ => 99,
-            BetaExternalStorageNotAvailableErrorDetails _ => 100,
-            BetaHumanReviewNotAvailableErrorDetails _ => 101,
-            Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => 102,
-            BetaStorageNotAttachableErrorDetails _ => 103,
-            Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => 104,
-            BetaStorageAttachLimitReachedErrorDetails _ => 105,
-            BetaStorageProfileStillRequiredErrorDetails _ => 106,
-            BetaStorageChangedConcurrentlyErrorDetails _ => 107,
-            Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => 108,
-            BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => 109,
-            BetaUnsupportedCharsetErrorDetails _ => 110,
-            Plugins::BetaPluginNameTakenErrorDetails _ => 111,
-            Plugins::BetaSkillNameTakenErrorDetails _ => 112,
-            Plugins::BetaRegistrationPendingErrorDetails _ => 113,
-            Plugins::BetaScanFailedErrorDetails _ => 114,
-            Plugins::BetaScanPendingErrorDetails _ => 115,
-            BetaRequestBodyTimeoutErrorDetails _ => 116,
-            BetaSettingsDocumentLimitExceededErrorDetails _ => 117,
-            BetaSettingsHistoryLimitExceededErrorDetails _ => 118,
-            BetaCmekFeatureUnsupportedErrorDetails _ => 119,
-            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 120,
-            BetaRbacGroupOrderLimitExceededErrorDetails _ => 121,
-            BetaRbacGroupNotFoundErrorDetails _ => 122,
-            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 123,
-            BetaApiKeyScopeMissingErrorDetails _ => 124,
-            BetaClaudeTagWritesNotEnabledErrorDetails _ => 125,
-            BetaComplianceConfigurationRestrictedErrorDetails _ => 126,
-            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 127,
-            Environments::BetaEnvironmentNotFoundErrorDetails _ => 128,
-            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 129,
-            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 130,
-            BetaBundleAttachmentNotSupportedErrorDetails _ => 131,
-            BetaBundleOnCallErrorDetails _ => 132,
+            ApiKeyRequesterUnconfirmedErrorDetails _ => 43,
+            SandboxEgressRestrictedErrorDetails _ => 44,
+            UserProfileNotFoundErrorDetails _ => 45,
+            ExternalKeyInWorkspacePolicyErrorDetails _ => 46,
+            AlreadyMemberErrorDetails _ => 47,
+            CannotInviteEmailsWithUnverifiedDomainsErrorDetails _ => 48,
+            EmailDomainNotAllowedErrorDetails _ => 49,
+            InviteAlreadyExistsErrorDetails _ => 50,
+            OrgMemberLimitExceededErrorDetails _ => 51,
+            RbacGroupGrantsOwnerAccessErrorDetails _ => 52,
+            RbacGroupOwnerAccessUnconfirmedErrorDetails _ => 53,
+            CannotRemoveLastMemberErrorDetails _ => 54,
+            ConcurrentMembershipChangeErrorDetails _ => 55,
+            ExternalKeyValidationFailedErrorDetails _ => 56,
+            ExternalKeyValidationTimedOutErrorDetails _ => 57,
+            KeyProfileMismatchErrorDetails _ => 58,
+            WorkspacePolicyViolationErrorDetails _ => 59,
+            ExternalKeyChangedErrorDetails _ => 60,
+            WorkspaceCreatedIncompleteErrorDetails _ => 61,
+            StorageProfileMismatchErrorDetails _ => 62,
+            UserProfileClearedErrorDetails _ => 63,
+            ChangeOutcomeUnknownErrorDetails _ => 64,
+            StorageAttachedDuringArchiveErrorDetails _ => 65,
+            WorkspaceMemberLimitExceededErrorDetails _ => 66,
+            OrganizationTypeNotSupportedErrorDetails _ => 67,
+            ParentOrganizationRequiredErrorDetails _ => 68,
+            RbacRoleNotFoundErrorDetails _ => 69,
+            Environments::BetaEnvironmentCreateDisabledErrorDetails _ => 70,
+            Environments::BetaEnvironmentArchivedErrorDetails _ => 71,
+            Environments::BetaInvalidConfigTypeChangeErrorDetails _ => 72,
+            Environments::BetaEnvironmentUpdateDisabledErrorDetails _ => 73,
+            BetaHeartbeatPreconditionFailedErrorDetails _ => 74,
+            Environments::BetaInvalidMetadataErrorDetails _ => 75,
+            BetaGrantRequiredErrorDetails _ => 76,
+            BetaOrganizationNotEligibleErrorDetails _ => 77,
+            BetaProviderNotAllowedErrorDetails _ => 78,
+            BetaUnsupportedRegionErrorDetails _ => 79,
+            BetaStorageAlreadyRegisteredErrorDetails _ => 80,
+            BetaAuthorizationCheckUnavailableErrorDetails _ => 81,
+            BetaInvalidStorageArnErrorDetails _ => 82,
+            BetaExternalStorageInUseErrorDetails _ => 83,
+            BetaExternalStorageInWorkspacePolicyErrorDetails _ => 84,
+            BetaStorageVerificationFailedErrorDetails _ => 85,
+            BetaCmekNotApprovedErrorDetails _ => 86,
+            BetaExternalKeyNotFoundErrorDetails _ => 87,
+            BetaExternalKeyProviderMismatchErrorDetails _ => 88,
+            BetaGcpProjectNotVerifiedErrorDetails _ => 89,
+            BetaRegionNotSupportedErrorDetails _ => 90,
+            BetaStorageNotApprovedErrorDetails _ => 91,
+            BetaGcpProjectControlledByAnotherOrganizationErrorDetails _ => 92,
+            BetaStorageInUseErrorDetails _ => 93,
+            BetaCannotSignOutPrimaryOwnerErrorDetails _ => 94,
+            BetaCannotSignOutSelfErrorDetails _ => 95,
+            BetaOrganizationNotEnrolledInBetaErrorDetails _ => 96,
+            BetaCannotSignOutManagedMemberErrorDetails _ => 97,
+            BetaCannotSignOutMembershipAdminErrorDetails _ => 98,
+            BetaCannotSignOutOwnerErrorDetails _ => 99,
+            BetaCannotSignOutPrivilegedMemberErrorDetails _ => 100,
+            BetaApprovalRequiredErrorDetails _ => 101,
+            BetaExternalStorageNotAvailableErrorDetails _ => 102,
+            BetaHumanReviewNotAvailableErrorDetails _ => 103,
+            Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => 104,
+            BetaStorageNotAttachableErrorDetails _ => 105,
+            Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => 106,
+            BetaStorageAttachLimitReachedErrorDetails _ => 107,
+            BetaStorageProfileStillRequiredErrorDetails _ => 108,
+            BetaStorageChangedConcurrentlyErrorDetails _ => 109,
+            Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => 110,
+            BetaReportPageTooLargeErrorDetails _ => 111,
+            BetaTooManyReportGroupsErrorDetails _ => 112,
+            BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => 113,
+            BetaUnsupportedCharsetErrorDetails _ => 114,
+            Plugins::BetaPluginNameTakenErrorDetails _ => 115,
+            Plugins::BetaSkillNameTakenErrorDetails _ => 116,
+            Plugins::BetaRegistrationPendingErrorDetails _ => 117,
+            Plugins::BetaScanFailedErrorDetails _ => 118,
+            Plugins::BetaScanPendingErrorDetails _ => 119,
+            BetaRequestBodyTimeoutErrorDetails _ => 120,
+            BetaSettingsDocumentLimitExceededErrorDetails _ => 121,
+            BetaSettingsHistoryLimitExceededErrorDetails _ => 122,
+            BetaCmekFeatureUnsupportedErrorDetails _ => 123,
+            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 124,
+            BetaRbacGroupOrderLimitExceededErrorDetails _ => 125,
+            BetaRbacGroupNotFoundErrorDetails _ => 126,
+            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 127,
+            BetaApiKeyScopeMissingErrorDetails _ => 128,
+            BetaClaudeTagWritesNotEnabledErrorDetails _ => 129,
+            BetaComplianceConfigurationRestrictedErrorDetails _ => 130,
+            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 131,
+            Environments::BetaEnvironmentNotFoundErrorDetails _ => 132,
+            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 133,
+            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 134,
+            BetaBundleAttachmentNotSupportedErrorDetails _ => 135,
+            BetaBundleOnCallErrorDetails _ => 136,
             _ => -1,
         };
     }
@@ -7712,6 +7891,27 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
 
                 return new(element);
             }
+            case "api_key_requester_unconfirmed":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<ApiKeyRequesterUnconfirmedErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
             case "sandbox_egress_restricted":
             {
                 try
@@ -8094,6 +8294,26 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
                             element,
                             options
                         );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "user_profile_cleared":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<UserProfileClearedErrorDetails>(
+                        element,
+                        options
+                    );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -9087,6 +9307,48 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
 
                 return new(element);
             }
+            case "report_page_too_large":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaReportPageTooLargeErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "too_many_report_groups":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaTooManyReportGroupsErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
             case "spend_limits_admin_api_writes_not_enabled":
             {
                 try
@@ -9653,6 +9915,7 @@ public enum ErrorDetailsErrorCode
     CmekContextUnavailable = 38,
     OrgApiKeyLimitExceeded = 39,
     WorkspaceApiKeyLimitExceeded = 40,
+    ApiKeyRequesterUnconfirmed = 922615582,
     SandboxEgressRestricted = 41,
     UserProfileNotFound = 42,
     ExternalKeyInWorkspacePolicy = 43,
@@ -9672,6 +9935,7 @@ public enum ErrorDetailsErrorCode
     ExternalKeyChanged = 57,
     WorkspaceCreatedIncomplete = 724555190,
     StorageProfileMismatch = 679510682,
+    UserProfileCleared = 1274031717,
     ChangeOutcomeUnknown = 538157612,
     StorageAttachedDuringArchive = 492893123,
     WorkspaceMemberLimitExceeded = 58,
@@ -9719,6 +9983,8 @@ public enum ErrorDetailsErrorCode
     StorageProfileStillRequired = 488961029,
     StorageChangedConcurrently = 1131762667,
     WorkspaceChangedConcurrently = 1043618038,
+    ReportPageTooLarge = 1839073878,
+    TooManyReportGroups = 742100333,
     SpendLimitsAdminApiWritesNotEnabled = 75,
     UnsupportedCharset = 76,
     PluginNameTaken = 77,
@@ -9808,6 +10074,7 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
             "org_api_key_limit_exceeded" => ErrorDetailsErrorCode.OrgApiKeyLimitExceeded,
             "workspace_api_key_limit_exceeded" =>
                 ErrorDetailsErrorCode.WorkspaceApiKeyLimitExceeded,
+            "api_key_requester_unconfirmed" => ErrorDetailsErrorCode.ApiKeyRequesterUnconfirmed,
             "sandbox_egress_restricted" => ErrorDetailsErrorCode.SandboxEgressRestricted,
             "user_profile_not_found" => ErrorDetailsErrorCode.UserProfileNotFound,
             "external_key_in_workspace_policy" =>
@@ -9831,6 +10098,7 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
             "external_key_changed" => ErrorDetailsErrorCode.ExternalKeyChanged,
             "workspace_created_incomplete" => ErrorDetailsErrorCode.WorkspaceCreatedIncomplete,
             "storage_profile_mismatch" => ErrorDetailsErrorCode.StorageProfileMismatch,
+            "user_profile_cleared" => ErrorDetailsErrorCode.UserProfileCleared,
             "change_outcome_unknown" => ErrorDetailsErrorCode.ChangeOutcomeUnknown,
             "storage_attached_during_archive" => ErrorDetailsErrorCode.StorageAttachedDuringArchive,
             "workspace_member_limit_exceeded" => ErrorDetailsErrorCode.WorkspaceMemberLimitExceeded,
@@ -9885,6 +10153,8 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
             "storage_profile_still_required" => ErrorDetailsErrorCode.StorageProfileStillRequired,
             "storage_changed_concurrently" => ErrorDetailsErrorCode.StorageChangedConcurrently,
             "workspace_changed_concurrently" => ErrorDetailsErrorCode.WorkspaceChangedConcurrently,
+            "report_page_too_large" => ErrorDetailsErrorCode.ReportPageTooLarge,
+            "too_many_report_groups" => ErrorDetailsErrorCode.TooManyReportGroups,
             "spend_limits_admin_api_writes_not_enabled" =>
                 ErrorDetailsErrorCode.SpendLimitsAdminApiWritesNotEnabled,
             "unsupported_charset" => ErrorDetailsErrorCode.UnsupportedCharset,
@@ -9987,6 +10257,7 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                 ErrorDetailsErrorCode.OrgApiKeyLimitExceeded => "org_api_key_limit_exceeded",
                 ErrorDetailsErrorCode.WorkspaceApiKeyLimitExceeded =>
                     "workspace_api_key_limit_exceeded",
+                ErrorDetailsErrorCode.ApiKeyRequesterUnconfirmed => "api_key_requester_unconfirmed",
                 ErrorDetailsErrorCode.SandboxEgressRestricted => "sandbox_egress_restricted",
                 ErrorDetailsErrorCode.UserProfileNotFound => "user_profile_not_found",
                 ErrorDetailsErrorCode.ExternalKeyInWorkspacePolicy =>
@@ -10012,6 +10283,7 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                 ErrorDetailsErrorCode.ExternalKeyChanged => "external_key_changed",
                 ErrorDetailsErrorCode.WorkspaceCreatedIncomplete => "workspace_created_incomplete",
                 ErrorDetailsErrorCode.StorageProfileMismatch => "storage_profile_mismatch",
+                ErrorDetailsErrorCode.UserProfileCleared => "user_profile_cleared",
                 ErrorDetailsErrorCode.ChangeOutcomeUnknown => "change_outcome_unknown",
                 ErrorDetailsErrorCode.StorageAttachedDuringArchive =>
                     "storage_attached_during_archive",
@@ -10075,6 +10347,8 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                 ErrorDetailsErrorCode.StorageChangedConcurrently => "storage_changed_concurrently",
                 ErrorDetailsErrorCode.WorkspaceChangedConcurrently =>
                     "workspace_changed_concurrently",
+                ErrorDetailsErrorCode.ReportPageTooLarge => "report_page_too_large",
+                ErrorDetailsErrorCode.TooManyReportGroups => "too_many_report_groups",
                 ErrorDetailsErrorCode.SpendLimitsAdminApiWritesNotEnabled =>
                     "spend_limits_admin_api_writes_not_enabled",
                 ErrorDetailsErrorCode.UnsupportedCharset => "unsupported_charset",

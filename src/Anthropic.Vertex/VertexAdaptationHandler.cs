@@ -163,6 +163,16 @@ internal sealed class VertexAdaptationHandler : DelegatingHandler
             );
         }
 
+        if (
+            requestMessage.RequestUri.Segments.Length >= 3
+            && requestMessage.RequestUri.Segments[2].Trim('/') is "organizations"
+        )
+        {
+            throw new NotSupportedException(
+                "The Organization resource is not supported on Vertex."
+            );
+        }
+
         isCountEndpoint =
             requestMessage.RequestUri.Segments.Length >= 4
             && requestMessage.RequestUri.Segments[2].Trim('/') is "messages"
