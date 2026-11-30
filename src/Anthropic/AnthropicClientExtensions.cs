@@ -425,6 +425,27 @@ public static class AnthropicClientExtensions
         );
 
     /// <summary>
+    /// Gets the options that serialize a tool result into the text of a <c>tool_result</c> block:
+    /// <see cref="AIJsonUtilities.DefaultOptions"/> without indentation.
+    /// </summary>
+    /// <remarks>
+    /// <see cref="AIJsonUtilities.DefaultOptions"/> writes indented JSON. In a tool result that
+    /// whitespace is counted as input tokens on every request that carries the result.
+    /// </remarks>
+    internal static JsonSerializerOptions ToolResultJsonOptions { get; } =
+        CreateToolResultJsonOptions();
+
+    private static JsonSerializerOptions CreateToolResultJsonOptions()
+    {
+        JsonSerializerOptions options = new(AIJsonUtilities.DefaultOptions)
+        {
+            WriteIndented = false,
+        };
+        options.MakeReadOnly();
+        return options;
+    }
+
+    /// <summary>
     /// Gets a shared set of header data to include in requests from the <see cref="IChatClient"/> implementation for Anthropic.
     /// </summary>
     internal static Dictionary<string, JsonElement> MeaiHeaderData { get; } =
@@ -1292,7 +1313,7 @@ public static class AnthropicClientExtensions
                                 _ => new(
                                     JsonSerializer.Serialize(
                                         frc.Result,
-                                        AIJsonUtilities.DefaultOptions.GetTypeInfo(typeof(object))
+                                        ToolResultJsonOptions.GetTypeInfo(typeof(object))
                                     )
                                 ),
                             };
@@ -1417,7 +1438,7 @@ public static class AnthropicClientExtensions
                                                 {
                                                     Text = JsonSerializer.Serialize(
                                                         ac,
-                                                        AIJsonUtilities.DefaultOptions.GetTypeInfo(
+                                                        ToolResultJsonOptions.GetTypeInfo(
                                                             typeof(object)
                                                         )
                                                     ),

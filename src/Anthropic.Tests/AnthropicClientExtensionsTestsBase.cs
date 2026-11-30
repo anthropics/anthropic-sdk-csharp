@@ -1448,6 +1448,157 @@ public abstract class AnthropicClientExtensionsTestsBase
         Assert.NotNull(response);
     }
 
+    [Fact]
+    public async Task GetResponseAsync_FunctionResult_JsonElement_SentAsCompactJson()
+    {
+        using JsonDocument document = JsonDocument.Parse(
+            """
+            {
+                "products": [
+                    { "sku": "NB-001", "name": "Spiral notebook", "available": 12 },
+                    { "sku": "NB-002", "name": "Grid notebook", "available": 3 }
+                ]
+            }
+            """
+        );
+
+        await AssertToolResultContentAsync(
+            document.RootElement,
+            """
+            "{\"products\":[{\"sku\":\"NB-001\",\"name\":\"Spiral notebook\",\"available\":12},{\"sku\":\"NB-002\",\"name\":\"Grid notebook\",\"available\":3}]}"
+            """
+        );
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_FunctionResult_Object_SentAsCompactJson()
+    {
+        await AssertToolResultContentAsync(
+            new Dictionary<string, object?>
+            {
+                ["city"] = "Seattle",
+                ["forecast"] = new Dictionary<string, object?>
+                {
+                    ["high"] = 22,
+                    ["conditions"] = new List<string> { "sunny", "breezy" },
+                },
+            },
+            """
+            "{\"city\":\"Seattle\",\"forecast\":{\"high\":22,\"conditions\":[\"sunny\",\"breezy\"]}}"
+            """
+        );
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_FunctionResult_String_SentUnchanged()
+    {
+        // A string result is the caller's text, whitespace included, and is not reformatted.
+        await AssertToolResultContentAsync(
+            "{\n  \"temperature\": 22\n}",
+            """
+            "{\n  \"temperature\": 22\n}"
+            """
+        );
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_FunctionResult_UnrecognizedAIContent_SentAsCompactJson()
+    {
+        await AssertToolResultContentAsync(
+            new ErrorContent("The lookup timed out.") { ErrorCode = "timeout" },
+            """
+            [{
+                "type": "text",
+                "text": "{\"$type\":\"error\",\"message\":\"The lookup timed out.\",\"errorCode\":\"timeout\"}"
+            }]
+            """
+        );
+    }
+
+    // expectedContentJson is the JSON value expected as the tool_result block's content.
+    private async Task AssertToolResultContentAsync(object result, string expectedContentJson)
+    {
+        VerbatimHttpHandler handler = new(
+            expectedRequest: $$"""
+            {
+                "model": "claude-haiku-4-5",
+                "messages": [
+                    {
+                        "role": "user",
+                        "content": [{
+                            "type": "text",
+                            "text": "What's the weather?"
+                        }]
+                    },
+                    {
+                        "role": "assistant",
+                        "content": [{
+                            "type": "tool_use",
+                            "id": "toolu_12345",
+                            "name": "get_weather",
+                            "input": {
+                                "location": "Seattle"
+                            }
+                        }]
+                    },
+                    {
+                        "role": "user",
+                        "content": [{
+                            "type": "tool_result",
+                            "tool_use_id": "toolu_12345",
+                            "content": {{expectedContentJson}},
+                            "is_error": false
+                        }]
+                    }
+                ],
+                "max_tokens": 1024
+            }
+            """,
+            actualResponse: """
+            {
+                "id": "msg_func_result_01",
+                "type": "message",
+                "role": "assistant",
+                "model": "claude-haiku-4-5",
+                "content": [{
+                    "type": "text",
+                    "text": "It's sunny in Seattle."
+                }],
+                "stop_reason": "end_turn",
+                "usage": {
+                    "input_tokens": 45,
+                    "output_tokens": 20
+                }
+            }
+            """
+        );
+
+        IChatClient chatClient = CreateChatClient(handler, "claude-haiku-4-5");
+
+        List<ChatMessage> messages =
+        [
+            new(ChatRole.User, "What's the weather?"),
+            new(
+                ChatRole.Assistant,
+                [
+                    new FunctionCallContent(
+                        "toolu_12345",
+                        "get_weather",
+                        new Dictionary<string, object?> { ["location"] = "Seattle" }
+                    ),
+                ]
+            ),
+            new(ChatRole.Tool, [new FunctionResultContent("toolu_12345", result)]),
+        ];
+
+        ChatResponse response = await chatClient.GetResponseAsync(
+            messages,
+            new(),
+            TestContext.Current.CancellationToken
+        );
+        Assert.NotNull(response);
+    }
+
     [Theory]
     [InlineData("computer")]
     [InlineData(null)]
