@@ -46,7 +46,7 @@ public static class AnthropicBetaClientExtensions
     /// <code>
     /// var options = new ChatOptions
     /// {
-    ///     ModelId = "claude-sonnet-4-5-20250929",
+    ///     ModelId = "claude-sonnet-5-5",
     ///     MaxOutputTokens = 4096,
     ///     Tools =
     ///     [

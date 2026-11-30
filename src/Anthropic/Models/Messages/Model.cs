@@ -117,22 +117,6 @@ public enum Model
         "Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information."
     )]
     ClaudeOpus4_5_20251101 = 19,
-
-    /// <summary>
-    /// High-performance model for agents and coding
-    /// </summary>
-    [System::Obsolete(
-        "Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information."
-    )]
-    ClaudeSonnet4_5 = 20,
-
-    /// <summary>
-    /// High-performance model for agents and coding
-    /// </summary>
-    [System::Obsolete(
-        "Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information."
-    )]
-    ClaudeSonnet4_5_20250929 = 21,
 }
 
 sealed class ModelConverter : JsonConverter<Model>
@@ -165,8 +149,6 @@ sealed class ModelConverter : JsonConverter<Model>
             "claude-haiku-4-5-20251001" => Model.ClaudeHaiku4_5_20251001,
             "claude-opus-4-5" => Model.ClaudeOpus4_5,
             "claude-opus-4-5-20251101" => Model.ClaudeOpus4_5_20251101,
-            "claude-sonnet-4-5" => Model.ClaudeSonnet4_5,
-            "claude-sonnet-4-5-20250929" => Model.ClaudeSonnet4_5_20250929,
             _ => (Model)(-1),
         };
     }
@@ -197,8 +179,6 @@ sealed class ModelConverter : JsonConverter<Model>
                 Model.ClaudeHaiku4_5_20251001 => "claude-haiku-4-5-20251001",
                 Model.ClaudeOpus4_5 => "claude-opus-4-5",
                 Model.ClaudeOpus4_5_20251101 => "claude-opus-4-5-20251101",
-                Model.ClaudeSonnet4_5 => "claude-sonnet-4-5",
-                Model.ClaudeSonnet4_5_20250929 => "claude-sonnet-4-5-20250929",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

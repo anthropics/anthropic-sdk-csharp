@@ -24,8 +24,6 @@ public class BetaManagedAgentsModelTest : TestBase
     [InlineData(BetaManagedAgentsModel.ClaudeHaiku4_5_20251001)]
     [InlineData(BetaManagedAgentsModel.ClaudeOpus4_5)]
     [InlineData(BetaManagedAgentsModel.ClaudeOpus4_5_20251101)]
-    [InlineData(BetaManagedAgentsModel.ClaudeSonnet4_5)]
-    [InlineData(BetaManagedAgentsModel.ClaudeSonnet4_5_20250929)]
     public void Validation_Works(BetaManagedAgentsModel rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -62,8 +60,6 @@ public class BetaManagedAgentsModelTest : TestBase
     [InlineData(BetaManagedAgentsModel.ClaudeHaiku4_5_20251001, 13, "claude-haiku-4-5-20251001")]
     [InlineData(BetaManagedAgentsModel.ClaudeOpus4_5, 14, "claude-opus-4-5")]
     [InlineData(BetaManagedAgentsModel.ClaudeOpus4_5_20251101, 15, "claude-opus-4-5-20251101")]
-    [InlineData(BetaManagedAgentsModel.ClaudeSonnet4_5, 16, "claude-sonnet-4-5")]
-    [InlineData(BetaManagedAgentsModel.ClaudeSonnet4_5_20250929, 17, "claude-sonnet-4-5-20250929")]
     public void EnumMemberSerializationRoundtrip_Works(
         BetaManagedAgentsModel rawValue,
         int number,

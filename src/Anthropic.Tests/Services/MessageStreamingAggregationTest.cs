@@ -46,7 +46,7 @@ public class MessageStreamingAggregationTest
         {
             MaxTokens = 1024,
             Messages = [new UserMessageParam { Content = new("") }],
-            Model = Model.ClaudeSonnet4_5,
+            Model = Model.ClaudeSonnet5_5,
         };
 
     [Fact]
