@@ -31,6 +31,7 @@ public sealed class AnalyticsService : IAnalyticsService
         _summaries = new(() => new Analytics::SummaryService(client));
         _users = new(() => new Analytics::UserService(client));
         _apps = new(() => new Analytics::AppService(client));
+        _projects = new(() => new Analytics::ProjectService(client));
         _connectors = new(() => new Analytics::ConnectorService(client));
         _plugins = new(() => new Analytics::PluginService(client));
         _skills = new(() => new Analytics::SkillService(client));
@@ -59,6 +60,12 @@ public sealed class AnalyticsService : IAnalyticsService
     public Analytics::IAppService Apps
     {
         get { return _apps.Value; }
+    }
+
+    readonly Lazy<Analytics::IProjectService> _projects;
+    public Analytics::IProjectService Projects
+    {
+        get { return _projects.Value; }
     }
 
     readonly Lazy<Analytics::IConnectorService> _connectors;
@@ -140,6 +147,7 @@ public sealed class AnalyticsServiceWithRawResponse : IAnalyticsServiceWithRawRe
         _summaries = new(() => new Analytics::SummaryServiceWithRawResponse(client));
         _users = new(() => new Analytics::UserServiceWithRawResponse(client));
         _apps = new(() => new Analytics::AppServiceWithRawResponse(client));
+        _projects = new(() => new Analytics::ProjectServiceWithRawResponse(client));
         _connectors = new(() => new Analytics::ConnectorServiceWithRawResponse(client));
         _plugins = new(() => new Analytics::PluginServiceWithRawResponse(client));
         _skills = new(() => new Analytics::SkillServiceWithRawResponse(client));
@@ -168,6 +176,12 @@ public sealed class AnalyticsServiceWithRawResponse : IAnalyticsServiceWithRawRe
     public Analytics::IAppServiceWithRawResponse Apps
     {
         get { return _apps.Value; }
+    }
+
+    readonly Lazy<Analytics::IProjectServiceWithRawResponse> _projects;
+    public Analytics::IProjectServiceWithRawResponse Projects
+    {
+        get { return _projects.Value; }
     }
 
     readonly Lazy<Analytics::IConnectorServiceWithRawResponse> _connectors;

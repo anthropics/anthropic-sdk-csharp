@@ -1,6 +1,6 @@
 using System;
 using Anthropic.Core;
-using Anthropic.Services.Beta.Organization.Analytics.Apps.Chat;
+using Chat = Anthropic.Services.Beta.Organization.Analytics.Apps.Chat;
 
 namespace Anthropic.Services.Beta.Organization.Analytics.Apps;
 
@@ -24,7 +24,7 @@ public interface IChatService
     /// </summary>
     IChatService WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
-    IProjectService Projects { get; }
+    Chat::IProjectService Projects { get; }
 }
 
 /// <summary>
@@ -40,5 +40,5 @@ public interface IChatServiceWithRawResponse
     /// </summary>
     IChatServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
-    IProjectServiceWithRawResponse Projects { get; }
+    Chat::IProjectServiceWithRawResponse Projects { get; }
 }

@@ -961,6 +961,8 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Analytics::BetaAnalyticsProductFilter>(),
             new ApiEnumConverter<string, Analytics::BetaAnalyticsProjectGroupBy>(),
             new ApiEnumConverter<string, Analytics::BetaAnalyticsServiceTier>(),
+            new ApiEnumConverter<string, Analytics::BetaAnalyticsSessionProjectGroupBy>(),
+            new ApiEnumConverter<string, Analytics::BetaAnalyticsSessionProjectStatus>(),
             new ApiEnumConverter<string, Analytics::ShareStatus>(),
             new ApiEnumConverter<string, Analytics::BetaAnalyticsSkillGroupBy>(),
             new ApiEnumConverter<string, Analytics::BetaAnalyticsSpeed>(),
