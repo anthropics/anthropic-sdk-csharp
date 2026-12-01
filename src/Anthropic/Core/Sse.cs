@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Net.Http;
 using System.Net.ServerSentEvents;
 using System.Runtime.CompilerServices;
@@ -36,7 +37,15 @@ static class Sse
                     continue;
                 case "error":
                     throw new AnthropicSseException(
-                        string.Format("SSE error returned from server: '{0}'", item.Data)
+                        AnthropicServiceException.FormatMessage(
+                            null,
+                            WrappedJsonSerializer.ParseOrDefault(item.Data),
+                            item.Data,
+                            response.Headers.TryGetValues("request-id", out var requestIDValues)
+                                ? Enumerable.FirstOrDefault(requestIDValues)
+                                : null,
+                            response.RequestMessage?.RequestUri?.AbsolutePath
+                        )
                     )
                     {
                         Body = WrappedJsonSerializer.ParseOrDefault(item.Data),

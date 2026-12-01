@@ -28,7 +28,7 @@ public class IOExceptionTest : TestBase
 
         public override Uri Url(ClientOptions _options)
         {
-            return new Uri("http://localhost/something");
+            return new Uri("http://localhost/something?query=value");
         }
     }
 

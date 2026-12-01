@@ -107,6 +107,37 @@ public class SseTest : TestBase
     }
 
     [Fact]
+    public async Task SseEventError_MessageHasNoStatus()
+    {
+        var resp = new HttpResponseMessage()
+        {
+            RequestMessage = new HttpRequestMessage(
+                HttpMethod.Post,
+                "http://localhost/something?query=value"
+            ),
+            Content = new StringContent(
+                "event: error\ndata: {\"error\":{\"message\":\"Something went wrong.\",\"details\":{\"error_code\":\"example_error_code_in_body\",\"retry_after\":3},\"type\":\"example_type_in_body\"},\"request_id\":\"example_request_id_in_body\"}\n\n"
+            ),
+        };
+        resp.Headers.Add("request-id", "example_request_id_in_header");
+
+        var exception = await Assert.ThrowsAsync<AnthropicSseException>(async () =>
+        {
+            await foreach (
+                var message in Sse.Enumerate<JsonElement>(
+                    resp,
+                    TestContext.Current.CancellationToken
+                )
+            ) { }
+        });
+
+        Assert.Equal(
+            "Something went wrong. (error_code: example_error_code_in_body, request_id: example_request_id_in_header, path: /something, type: example_type_in_body)\n\n{\n  \"error_code\": \"example_error_code_in_body\",\n  \"retry_after\": 3\n}",
+            exception.Message
+        );
+    }
+
+    [Fact]
     public async Task SseEventError_Works()
     {
         var resp = new HttpResponseMessage()
@@ -124,7 +155,7 @@ public class SseTest : TestBase
             ) { }
         });
 
-        Assert.Equal("SSE error returned from server: 'unspecified error'", exception.Message);
+        Assert.Equal("unspecified error", exception.Message);
     }
 
     [Fact]

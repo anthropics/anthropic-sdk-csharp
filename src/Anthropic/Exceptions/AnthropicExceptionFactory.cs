@@ -44,6 +44,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "approval_required")] = (statusCode, responseBody, response) =>
             new AnthropicBetaApprovalRequiredException()
@@ -52,6 +53,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "available_tools_limit_exceeded")] = (statusCode, responseBody, response) =>
             new AnthropicAvailableToolsLimitExceededException()
@@ -60,6 +62,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "bundle_attachment_not_supported")] = (statusCode, responseBody, response) =>
             new AnthropicBetaBundleAttachmentNotSupportedException()
@@ -68,6 +71,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "bundle_on_call")] = (statusCode, responseBody, response) =>
             new AnthropicBetaBundleOnCallException()
@@ -76,6 +80,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "cannot_invite_emails_with_unverified_domains")] = (
             statusCode,
@@ -88,6 +93,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "cannot_remove_last_member")] = (statusCode, responseBody, response) =>
             new AnthropicCannotRemoveLastMemberException()
@@ -96,6 +102,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "cannot_sign_out_primary_owner")] = (statusCode, responseBody, response) =>
             new AnthropicBetaCannotSignOutPrimaryOwnerException()
@@ -104,6 +111,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "cannot_sign_out_self")] = (statusCode, responseBody, response) =>
             new AnthropicBetaCannotSignOutSelfException()
@@ -112,6 +120,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "claude_code_key_creator_not_member")] = (statusCode, responseBody, response) =>
             new AnthropicClaudeCodeKeyCreatorNotMemberException()
@@ -120,6 +129,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "claude_code_version_too_old")] = (statusCode, responseBody, response) =>
             new AnthropicClaudeCodeVersionTooOldException()
@@ -128,6 +138,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "cmek_feature_unsupported")] = (statusCode, responseBody, response) =>
             new AnthropicBetaCmekFeatureUnsupportedException()
@@ -136,6 +147,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "cmek_key_disabled")] = (statusCode, responseBody, response) =>
             new AnthropicCmekKeyDisabledException()
@@ -144,6 +156,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "cmek_key_network_blocked")] = (statusCode, responseBody, response) =>
             new AnthropicCmekKeyNetworkBlockedException()
@@ -152,6 +165,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "cmek_not_approved")] = (statusCode, responseBody, response) =>
             new AnthropicBetaCmekNotApprovedException()
@@ -160,6 +174,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "compaction_block_ambiguous")] = (statusCode, responseBody, response) =>
             new AnthropicCompactionBlockAmbiguousException()
@@ -168,6 +183,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "compaction_block_misplaced")] = (statusCode, responseBody, response) =>
             new AnthropicCompactionBlockMisplacedException()
@@ -176,6 +192,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "compaction_content_mismatch")] = (statusCode, responseBody, response) =>
             new AnthropicCompactionContentMismatchException()
@@ -184,6 +201,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "compaction_incomplete_turn")] = (statusCode, responseBody, response) =>
             new AnthropicCompactionIncompleteTurnException()
@@ -192,6 +210,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "compaction_nothing_to_summarize")] = (statusCode, responseBody, response) =>
             new AnthropicCompactionNothingToSummarizeException()
@@ -200,6 +219,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "compaction_signature_invalid")] = (statusCode, responseBody, response) =>
             new AnthropicCompactionSignatureInvalidException()
@@ -208,6 +228,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "compaction_too_many_tool_references")] = (statusCode, responseBody, response) =>
             new AnthropicCompactionTooManyToolReferencesException()
@@ -216,6 +237,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "compaction_tool_changes_mismatch")] = (statusCode, responseBody, response) =>
             new AnthropicCompactionToolChangesMismatchException()
@@ -224,6 +246,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "email_domain_not_allowed")] = (statusCode, responseBody, response) =>
             new AnthropicEmailDomainNotAllowedException()
@@ -232,6 +255,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "environment_archived")] = (statusCode, responseBody, response) =>
             new AnthropicBetaEnvironmentArchivedException()
@@ -240,6 +264,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "external_key_in_workspace_policy")] = (statusCode, responseBody, response) =>
             new AnthropicExternalKeyInWorkspacePolicyException()
@@ -248,6 +273,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "external_key_not_found")] = (statusCode, responseBody, response) =>
             new AnthropicBetaExternalKeyNotFoundException()
@@ -256,6 +282,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "external_key_provider_mismatch")] = (statusCode, responseBody, response) =>
             new AnthropicBetaExternalKeyProviderMismatchException()
@@ -264,6 +291,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "external_key_validation_failed")] = (statusCode, responseBody, response) =>
             new AnthropicExternalKeyValidationFailedException()
@@ -272,6 +300,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "external_key_validation_timed_out")] = (statusCode, responseBody, response) =>
             new AnthropicExternalKeyValidationTimedOutException()
@@ -280,6 +309,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "external_storage_in_use")] = (statusCode, responseBody, response) =>
             new AnthropicBetaExternalStorageInUseException()
@@ -288,6 +318,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "external_storage_in_workspace_policy")] = (statusCode, responseBody, response) =>
             new AnthropicBetaExternalStorageInWorkspacePolicyException()
@@ -296,6 +327,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "external_storage_not_available")] = (statusCode, responseBody, response) =>
             new AnthropicBetaExternalStorageNotAvailableException()
@@ -304,6 +336,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "file_not_downloadable")] = (statusCode, responseBody, response) =>
             new AnthropicFileNotDownloadableException()
@@ -312,6 +345,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "gcp_project_not_verified")] = (statusCode, responseBody, response) =>
             new AnthropicBetaGcpProjectNotVerifiedException()
@@ -320,6 +354,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "grant_required")] = (statusCode, responseBody, response) =>
             new AnthropicBetaGrantRequiredException()
@@ -328,6 +363,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "human_review_not_available")] = (statusCode, responseBody, response) =>
             new AnthropicBetaHumanReviewNotAvailableException()
@@ -336,6 +372,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "human_review_on_with_external_storage")] = (statusCode, responseBody, response) =>
             new AnthropicBetaHumanReviewOnWithExternalStorageException()
@@ -344,6 +381,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "image_dimensions_too_large")] = (statusCode, responseBody, response) =>
             new AnthropicImageDimensionsTooLargeException()
@@ -352,6 +390,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "invalid_config_type_change")] = (statusCode, responseBody, response) =>
             new AnthropicBetaInvalidConfigTypeChangeException()
@@ -360,6 +399,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "invalid_metadata")] = (statusCode, responseBody, response) =>
             new AnthropicBetaInvalidMetadataException()
@@ -368,6 +408,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "invalid_storage_arn")] = (statusCode, responseBody, response) =>
             new AnthropicBetaInvalidStorageArnException()
@@ -376,6 +417,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "invite_already_exists")] = (statusCode, responseBody, response) =>
             new AnthropicInviteAlreadyExistsException()
@@ -384,6 +426,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "key_profile_mismatch")] = (statusCode, responseBody, response) =>
             new AnthropicKeyProfileMismatchException()
@@ -392,6 +435,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "org_api_key_limit_exceeded")] = (statusCode, responseBody, response) =>
             new AnthropicOrgApiKeyLimitExceededException()
@@ -400,6 +444,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "org_member_limit_exceeded")] = (statusCode, responseBody, response) =>
             new AnthropicOrgMemberLimitExceededException()
@@ -408,6 +453,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "organization_not_eligible")] = (statusCode, responseBody, response) =>
             new AnthropicBetaOrganizationNotEligibleException()
@@ -416,6 +462,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "organization_not_enrolled_in_beta")] = (statusCode, responseBody, response) =>
             new AnthropicBetaOrganizationNotEnrolledInBetaException()
@@ -424,6 +471,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "organization_on_hold")] = (statusCode, responseBody, response) =>
             new AnthropicOrganizationOnHoldException()
@@ -432,6 +480,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "organization_type_not_supported")] = (statusCode, responseBody, response) =>
             new AnthropicOrganizationTypeNotSupportedException()
@@ -440,6 +489,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "parent_organization_required")] = (statusCode, responseBody, response) =>
             new AnthropicParentOrganizationRequiredException()
@@ -448,6 +498,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "provider_not_allowed")] = (statusCode, responseBody, response) =>
             new AnthropicBetaProviderNotAllowedException()
@@ -456,6 +507,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "rbac_group_grants_owner_access")] = (statusCode, responseBody, response) =>
             new AnthropicRbacGroupGrantsOwnerAccessException()
@@ -464,6 +516,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "rbac_group_order_limit_exceeded")] = (statusCode, responseBody, response) =>
             new AnthropicBetaRbacGroupOrderLimitExceededException()
@@ -472,6 +525,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "rbac_group_owner_access_unconfirmed")] = (statusCode, responseBody, response) =>
             new AnthropicRbacGroupOwnerAccessUnconfirmedException()
@@ -480,6 +534,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "region_not_supported")] = (statusCode, responseBody, response) =>
             new AnthropicBetaRegionNotSupportedException()
@@ -488,6 +543,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "report_page_too_large")] = (statusCode, responseBody, response) =>
             new AnthropicBetaReportPageTooLargeException()
@@ -496,6 +552,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "request_body_encoding_invalid")] = (statusCode, responseBody, response) =>
             new AnthropicRequestBodyEncodingInvalidException()
@@ -504,6 +561,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "request_body_encoding_unsupported")] = (statusCode, responseBody, response) =>
             new AnthropicRequestBodyEncodingUnsupportedException()
@@ -512,6 +570,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "request_body_timeout")] = (statusCode, responseBody, response) =>
             new AnthropicBetaRequestBodyTimeoutException()
@@ -520,6 +579,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "scan_failed")] = (statusCode, responseBody, response) =>
             new AnthropicBetaScanFailedException()
@@ -528,6 +588,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "settings_document_limit_exceeded")] = (statusCode, responseBody, response) =>
             new AnthropicBetaSettingsDocumentLimitExceededException()
@@ -536,6 +597,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "settings_history_limit_exceeded")] = (statusCode, responseBody, response) =>
             new AnthropicBetaSettingsHistoryLimitExceededException()
@@ -544,6 +606,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "slack_channel_set_up_settings_refused")] = (statusCode, responseBody, response) =>
             new AnthropicBetaSlackChannelSetUpSettingsRefusedException()
@@ -552,6 +615,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "storage_attach_limit_reached")] = (statusCode, responseBody, response) =>
             new AnthropicBetaStorageAttachLimitReachedException()
@@ -560,6 +624,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "storage_not_approved")] = (statusCode, responseBody, response) =>
             new AnthropicBetaStorageNotApprovedException()
@@ -568,6 +633,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "storage_not_attachable")] = (statusCode, responseBody, response) =>
             new AnthropicBetaStorageNotAttachableException()
@@ -576,6 +642,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "storage_profile_mismatch")] = (statusCode, responseBody, response) =>
             new AnthropicStorageProfileMismatchException()
@@ -584,6 +651,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "storage_profile_still_required")] = (statusCode, responseBody, response) =>
             new AnthropicBetaStorageProfileStillRequiredException()
@@ -592,6 +660,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "storage_quota_exceeded")] = (statusCode, responseBody, response) =>
             new AnthropicStorageQuotaExceededException()
@@ -600,6 +669,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "storage_verification_failed")] = (statusCode, responseBody, response) =>
             new AnthropicBetaStorageVerificationFailedException()
@@ -608,6 +678,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "thread_already_continued")] = (statusCode, responseBody, response) =>
             new AnthropicThreadAlreadyContinuedException()
@@ -616,6 +687,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "thread_continue_in_flight")] = (statusCode, responseBody, response) =>
             new AnthropicThreadContinueInFlightException()
@@ -624,6 +696,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "thread_fingerprint_mismatch")] = (statusCode, responseBody, response) =>
             new AnthropicThreadFingerprintMismatchException()
@@ -632,6 +705,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "thread_unsupported_request")] = (statusCode, responseBody, response) =>
             new AnthropicThreadUnsupportedRequestException()
@@ -640,6 +714,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "too_many_report_groups")] = (statusCode, responseBody, response) =>
             new AnthropicBetaTooManyReportGroupsException()
@@ -648,6 +723,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "tool_name_conflict")] = (statusCode, responseBody, response) =>
             new AnthropicToolNameConflictException()
@@ -656,6 +732,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "tool_reference_unresolved")] = (statusCode, responseBody, response) =>
             new AnthropicToolReferenceUnresolvedException()
@@ -664,6 +741,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "transcripts_storage_required")] = (statusCode, responseBody, response) =>
             new AnthropicBetaTranscriptsStorageRequiredException()
@@ -672,6 +750,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "unsupported_charset")] = (statusCode, responseBody, response) =>
             new AnthropicBetaUnsupportedCharsetException()
@@ -680,6 +759,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "unsupported_region")] = (statusCode, responseBody, response) =>
             new AnthropicBetaUnsupportedRegionException()
@@ -688,6 +768,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "user_profile_cleared")] = (statusCode, responseBody, response) =>
             new AnthropicUserProfileClearedException()
@@ -696,6 +777,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "user_profile_not_found")] = (statusCode, responseBody, response) =>
             new AnthropicUserProfileNotFoundException()
@@ -704,6 +786,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "user_profile_required")] = (statusCode, responseBody, response) =>
             new AnthropicUserProfileRequiredException()
@@ -712,6 +795,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "workspace_api_key_limit_exceeded")] = (statusCode, responseBody, response) =>
             new AnthropicWorkspaceApiKeyLimitExceededException()
@@ -720,6 +804,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "workspace_human_review_disabled")] = (statusCode, responseBody, response) =>
             new AnthropicWorkspaceHumanReviewDisabledException()
@@ -728,6 +813,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "workspace_member_limit_exceeded")] = (statusCode, responseBody, response) =>
             new AnthropicWorkspaceMemberLimitExceededException()
@@ -736,6 +822,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "workspace_policy_violation")] = (statusCode, responseBody, response) =>
             new AnthropicWorkspacePolicyViolationException()
@@ -744,6 +831,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(402, "linked_organization_billing_unavailable")] = (statusCode, responseBody, response) =>
             new AnthropicLinkedOrganizationBillingUnavailableException()
@@ -752,6 +840,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(402, "linked_organization_spend_limit_reached")] = (statusCode, responseBody, response) =>
             new AnthropicLinkedOrganizationSpendLimitReachedException()
@@ -760,6 +849,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(403, "api_key_requester_unconfirmed")] = (statusCode, responseBody, response) =>
             new AnthropicApiKeyRequesterUnconfirmedException()
@@ -768,6 +858,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(403, "api_key_scope_missing")] = (statusCode, responseBody, response) =>
             new AnthropicBetaApiKeyScopeMissingException()
@@ -776,6 +867,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(403, "cannot_sign_out_managed_member")] = (statusCode, responseBody, response) =>
             new AnthropicBetaCannotSignOutManagedMemberException()
@@ -784,6 +876,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(403, "cannot_sign_out_membership_admin")] = (statusCode, responseBody, response) =>
             new AnthropicBetaCannotSignOutMembershipAdminException()
@@ -792,6 +885,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(403, "cannot_sign_out_owner")] = (statusCode, responseBody, response) =>
             new AnthropicBetaCannotSignOutOwnerException()
@@ -800,6 +894,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(403, "cannot_sign_out_privileged_member")] = (statusCode, responseBody, response) =>
             new AnthropicBetaCannotSignOutPrivilegedMemberException()
@@ -808,6 +903,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(403, "claude_tag_writes_not_enabled")] = (statusCode, responseBody, response) =>
             new AnthropicBetaClaudeTagWritesNotEnabledException()
@@ -816,6 +912,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(403, "compliance_configuration_restricted")] = (statusCode, responseBody, response) =>
             new AnthropicBetaComplianceConfigurationRestrictedException()
@@ -824,6 +921,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(403, "environment_create_disabled")] = (statusCode, responseBody, response) =>
             new AnthropicBetaEnvironmentCreateDisabledException()
@@ -832,6 +930,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(403, "environment_update_disabled")] = (statusCode, responseBody, response) =>
             new AnthropicBetaEnvironmentUpdateDisabledException()
@@ -840,6 +939,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(403, "organization_level_scoped_api_key_required")] = (
             statusCode,
@@ -852,6 +952,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(403, "sandbox_egress_restricted")] = (statusCode, responseBody, response) =>
             new AnthropicSandboxEgressRestrictedException()
@@ -860,6 +961,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(403, "spend_limits_admin_api_writes_not_enabled")] = (
             statusCode,
@@ -872,6 +974,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(403, "user_profile_billing_not_authorized")] = (statusCode, responseBody, response) =>
             new AnthropicUserProfileBillingNotAuthorizedException()
@@ -880,6 +983,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(403, "user_profile_not_billable")] = (statusCode, responseBody, response) =>
             new AnthropicUserProfileNotBillableException()
@@ -888,6 +992,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(404, "environment_not_found")] = (statusCode, responseBody, response) =>
             new AnthropicBetaEnvironmentNotFoundException()
@@ -896,6 +1001,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(404, "file_expired")] = (statusCode, responseBody, response) =>
             new AnthropicFileExpiredException()
@@ -904,6 +1010,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(404, "rbac_group_managed_settings_not_found")] = (statusCode, responseBody, response) =>
             new AnthropicBetaRbacGroupManagedSettingsNotFoundException()
@@ -912,6 +1019,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(404, "rbac_group_not_found")] = (statusCode, responseBody, response) =>
             new AnthropicBetaRbacGroupNotFoundException()
@@ -920,6 +1028,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(404, "rbac_role_not_found")] = (statusCode, responseBody, response) =>
             new AnthropicRbacRoleNotFoundException()
@@ -928,6 +1037,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(404, "slack_channel_set_up_environment_not_found")] = (
             statusCode,
@@ -940,6 +1050,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(404, "thread_not_found")] = (statusCode, responseBody, response) =>
             new AnthropicThreadNotFoundException()
@@ -948,6 +1059,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(409, "concurrent_membership_change")] = (statusCode, responseBody, response) =>
             new AnthropicConcurrentMembershipChangeException()
@@ -956,6 +1068,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(409, "external_key_changed")] = (statusCode, responseBody, response) =>
             new AnthropicExternalKeyChangedException()
@@ -964,6 +1077,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(409, "gcp_project_controlled_by_another_organization")] = (
             statusCode,
@@ -976,6 +1090,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(409, "plugin_name_taken")] = (statusCode, responseBody, response) =>
             new AnthropicBetaPluginNameTakenException()
@@ -984,6 +1099,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(409, "scan_pending")] = (statusCode, responseBody, response) =>
             new AnthropicBetaScanPendingException()
@@ -992,6 +1108,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(409, "skill_name_taken")] = (statusCode, responseBody, response) =>
             new AnthropicBetaSkillNameTakenException()
@@ -1000,6 +1117,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(409, "skill_read_blocked_undecryptable")] = (statusCode, responseBody, response) =>
             new AnthropicSkillReadBlockedUndecryptableException()
@@ -1008,6 +1126,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(409, "slack_channel_set_up_settings_conflict")] = (statusCode, responseBody, response) =>
             new AnthropicBetaSlackChannelSetUpSettingsConflictException()
@@ -1016,6 +1135,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(409, "storage_already_registered")] = (statusCode, responseBody, response) =>
             new AnthropicBetaStorageAlreadyRegisteredException()
@@ -1024,6 +1144,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(409, "storage_attached_during_archive")] = (statusCode, responseBody, response) =>
             new AnthropicStorageAttachedDuringArchiveException()
@@ -1032,6 +1153,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(409, "storage_changed_concurrently")] = (statusCode, responseBody, response) =>
             new AnthropicBetaStorageChangedConcurrentlyException()
@@ -1040,6 +1162,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(409, "storage_in_use")] = (statusCode, responseBody, response) =>
             new AnthropicBetaStorageInUseException()
@@ -1048,6 +1171,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(409, "workspace_changed_concurrently")] = (statusCode, responseBody, response) =>
             new AnthropicBetaWorkspaceChangedConcurrentlyException()
@@ -1056,6 +1180,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(412, "heartbeat_precondition_failed")] = (statusCode, responseBody, response) =>
             new AnthropicBetaHeartbeatPreconditionFailedException()
@@ -1064,6 +1189,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(413, "request_body_too_large_after_decoding")] = (statusCode, responseBody, response) =>
             new AnthropicRequestBodyTooLargeAfterDecodingException()
@@ -1072,6 +1198,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(429, "contract_spend_limit_reached")] = (statusCode, responseBody, response) =>
             new AnthropicContractSpendLimitReachedException()
@@ -1080,6 +1207,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(429, "enforced_spend_limit_reached")] = (statusCode, responseBody, response) =>
             new AnthropicEnforcedSpendLimitReachedException()
@@ -1088,6 +1216,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(429, "ramp_limit_exceeded")] = (statusCode, responseBody, response) =>
             new AnthropicRampLimitExceededException()
@@ -1096,6 +1225,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(503, "authorization_check_unavailable")] = (statusCode, responseBody, response) =>
             new AnthropicBetaAuthorizationCheckUnavailableException()
@@ -1104,6 +1234,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(503, "change_outcome_unknown")] = (statusCode, responseBody, response) =>
             new AnthropicChangeOutcomeUnknownException()
@@ -1112,6 +1243,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(503, "cmek_context_unavailable")] = (statusCode, responseBody, response) =>
             new AnthropicCmekContextUnavailableException()
@@ -1120,6 +1252,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(503, "cmek_key_unreachable")] = (statusCode, responseBody, response) =>
             new AnthropicCmekKeyUnreachableException()
@@ -1128,6 +1261,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(503, "registration_pending")] = (statusCode, responseBody, response) =>
             new AnthropicBetaRegistrationPendingException()
@@ -1136,6 +1270,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(503, "storage_not_ready")] = (statusCode, responseBody, response) =>
             new AnthropicStorageNotReadyException()
@@ -1144,6 +1279,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(503, "workspace_created_incomplete")] = (statusCode, responseBody, response) =>
             new AnthropicWorkspaceCreatedIncompleteException()
@@ -1152,6 +1288,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(529, "compaction_unavailable")] = (statusCode, responseBody, response) =>
             new AnthropicCompactionUnavailableException()
@@ -1160,6 +1297,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
     };
 
@@ -1197,6 +1335,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
             401 => new AnthropicUnauthorizedException()
             {
@@ -1204,6 +1343,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
             402 => new AnthropicPaymentRequiredException()
             {
@@ -1211,6 +1351,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
             403 => new AnthropicForbiddenException()
             {
@@ -1218,6 +1359,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
             404 => new AnthropicNotFoundException()
             {
@@ -1225,6 +1367,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
             408 => new AnthropicRequestTimeoutException()
             {
@@ -1232,6 +1375,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
             409 => new AnthropicConflictException()
             {
@@ -1239,6 +1383,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
             412 => new AnthropicPreconditionFailedException()
             {
@@ -1246,6 +1391,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
             413 => new AnthropicContentTooLargeException()
             {
@@ -1253,6 +1399,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
             422 => new AnthropicUnprocessableEntityException()
             {
@@ -1260,6 +1407,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
             429 => new AnthropicRateLimitException()
             {
@@ -1267,6 +1415,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
             431 => new AnthropicRequestHeaderFieldsTooLargeException()
             {
@@ -1274,6 +1423,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
             499 => new AnthropicClientClosedRequestException()
             {
@@ -1281,6 +1431,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
             501 => new AnthropicNotImplementedException()
             {
@@ -1288,6 +1439,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
             503 => new AnthropicServiceUnavailableException()
             {
@@ -1295,6 +1447,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
             504 => new AnthropicGatewayTimeoutException()
             {
@@ -1302,6 +1455,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
             529 => new AnthropicOverloadedException()
             {
@@ -1309,6 +1463,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
             >= 400 and <= 499 => new Anthropic4xxException()
             {
@@ -1316,6 +1471,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
             >= 500 and <= 599 => new Anthropic5xxException()
             {
@@ -1323,6 +1479,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
             _ => new AnthropicUnexpectedStatusCodeException()
             {
@@ -1330,6 +1487,7 @@ public class AnthropicExceptionFactory
                 ResponseBody = responseBody,
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         };
     }
