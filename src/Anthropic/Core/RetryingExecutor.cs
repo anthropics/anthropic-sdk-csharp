@@ -174,7 +174,10 @@ internal sealed class RetryingExecutor
                 }
                 catch (HttpRequestException e)
                 {
-                    throw new AnthropicIOException("I/O Exception", e);
+                    throw new AnthropicIOException(
+                        response.RawMessage.RequestMessage?.RequestUri,
+                        e
+                    );
                 }
                 finally
                 {
@@ -258,7 +261,7 @@ internal sealed class RetryingExecutor
         }
         catch (HttpRequestException e)
         {
-            throw new AnthropicIOException("I/O exception", e);
+            throw new AnthropicIOException(requestMessage.RequestUri, e);
         }
         catch (OperationCanceledException e)
             when (timeoutCts.IsCancellationRequested && !cancellationToken.IsCancellationRequested)
