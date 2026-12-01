@@ -129,7 +129,7 @@ public record struct ClientOptions
     Lazy<string> _baseUrl = new(() =>
         Environment.GetEnvironmentVariable("ANTHROPIC_BASE_URL") ?? EnvironmentUrl.Production
     );
-    internal bool BaseUrlExplicit { get; private set; }
+    internal bool BaseUrlExplicit { get; set; }
 
     /// <summary>
     /// The base URL to use for every request.
@@ -315,8 +315,9 @@ public record struct ClientOptions
             options._credential = inherited._credential;
             if (!options.BaseUrlExplicit)
             {
-                // Fresh options: the credentials above must not go to another host.
+                // No URL from the modifier: the credentials above must not go to another host.
                 options.BaseUrl = BaseUrl;
+                options.BaseUrlExplicit = BaseUrlExplicit;
             }
         }
         if (isFresh)

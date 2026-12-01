@@ -283,6 +283,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void StorageNotReadyValidationWorks()
+    {
+        ErrorDetails value = new StorageNotReadyErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
     public void CompactionUnavailableValidationWorks()
     {
         ErrorDetails value = new CompactionUnavailableErrorDetails();
@@ -1492,6 +1499,19 @@ public class ErrorDetailsTest : TestBase
     public void CmekKeyUnreachableSerializationRoundtripWorks()
     {
         ErrorDetails value = new CmekKeyUnreachableErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void StorageNotReadySerializationRoundtripWorks()
+    {
+        ErrorDetails value = new StorageNotReadyErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -3138,6 +3158,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void StorageNotReadyErrorCodeWorks()
+    {
+        ErrorDetails value = new StorageNotReadyErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.StorageNotReady, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void CompactionUnavailableErrorCodeWorks()
     {
         ErrorDetails value = new CompactionUnavailableErrorDetails();
@@ -4027,6 +4054,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.EnforcedSpendLimitReached)]
     [InlineData(ErrorDetailsErrorCode.RampLimitExceeded)]
     [InlineData(ErrorDetailsErrorCode.CmekKeyUnreachable)]
+    [InlineData(ErrorDetailsErrorCode.StorageNotReady)]
     [InlineData(ErrorDetailsErrorCode.CompactionUnavailable)]
     [InlineData(ErrorDetailsErrorCode.WorkspaceHumanReviewDisabled)]
     [InlineData(ErrorDetailsErrorCode.StorageQuotaExceeded)]
@@ -4248,6 +4276,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
     )]
     [InlineData(ErrorDetailsErrorCode.RampLimitExceeded, 32, "ramp_limit_exceeded")]
     [InlineData(ErrorDetailsErrorCode.CmekKeyUnreachable, 33, "cmek_key_unreachable")]
+    [InlineData(ErrorDetailsErrorCode.StorageNotReady, 534107173, "storage_not_ready")]
     [InlineData(ErrorDetailsErrorCode.CompactionUnavailable, 34, "compaction_unavailable")]
     [InlineData(
         ErrorDetailsErrorCode.WorkspaceHumanReviewDisabled,

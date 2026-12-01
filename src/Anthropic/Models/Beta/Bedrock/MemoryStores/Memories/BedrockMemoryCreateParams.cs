@@ -1,0 +1,243 @@
+using System;
+using System.Collections.Frozen;
+using System.Collections.Generic;
+using System.Collections.Immutable;
+using System.Diagnostics.CodeAnalysis;
+using System.Net.Http;
+using System.Text.Json;
+using Anthropic.Core;
+using Anthropic.Models.Beta.MemoryStores.Memories;
+using Anthropic.Services.Beta.Bedrock.MemoryStores;
+
+namespace Anthropic.Models.Beta.Bedrock.MemoryStores.Memories;
+
+/// <summary>
+/// Create a Memory
+///
+/// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
+/// breaking changes in non-major versions. We may add new methods in the future that
+/// cause existing derived classes to break.</para>
+/// </summary>
+public record class BedrockMemoryCreateParams : ParamsBase
+{
+    readonly JsonDictionary _rawBodyData = new();
+    public IReadOnlyDictionary<string, JsonElement> RawBodyData
+    {
+        get { return this._rawBodyData.Freeze(); }
+    }
+
+    public string? MemoryStoreID { get; init; }
+
+    /// <summary>
+    /// The UTF-8 text content of the new memory. Pass `""` to create an empty memory.
+    ///
+    /// <para>The maximum size is 100 kB (102,400 bytes).</para>
+    /// </summary>
+    public required string? Content
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<string>("content");
+        }
+        init { this._rawBodyData.Set("content", value); }
+    }
+
+    /// <summary>
+    /// The path of the new memory, such as `/projects/foo/notes.md`. Paths are case-sensitive.
+    ///
+    /// <para>A path starts with `/` and has 1 to 20 segments. A segment can't be
+    /// empty and can't be `.` or `..`. A path can't contain control characters,
+    /// format characters, or the line and paragraph separators U+2028 and U+2029.
+    /// It must be in Unicode Normalization Form C and at most 1,024 bytes long.</para>
+    /// </summary>
+    public required string Path
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNotNullClass<string>("path");
+        }
+        init { this._rawBodyData.Set("path", value); }
+    }
+
+    /// <summary>
+    /// Whether a `memory` or `memory_version` in the response includes its `content`.
+    /// Defaults to `full` on retrieve operations and to `basic` on list, create,
+    /// and update operations.
+    ///
+    /// <para>With `full`, list operations return at most 20 items per page.</para>
+    /// </summary>
+    public ApiEnum<string, BetaManagedAgentsMemoryView>? View
+    {
+        get
+        {
+            this._rawQueryData.Freeze();
+            return this._rawQueryData.GetNullableClass<
+                ApiEnum<string, BetaManagedAgentsMemoryView>
+            >("view");
+        }
+        init
+        {
+            if (value == null)
+            {
+                this._rawQueryData.Remove("view");
+                return;
+            }
+
+            this._rawQueryData.Set("view", value);
+        }
+    }
+
+    /// <summary>
+    /// This endpoint is in beta: requests must send `managed-agents-2026-04-01` in
+    /// this header.
+    /// </summary>
+    public IReadOnlyList<ApiEnum<string, AnthropicBeta>>? Betas
+    {
+        get
+        {
+            this._rawHeaderData.Freeze();
+            return this._rawHeaderData.GetNullableStruct<
+                ImmutableArray<ApiEnum<string, AnthropicBeta>>
+            >("anthropic-beta");
+        }
+        init
+        {
+            if (value == null)
+            {
+                this._rawHeaderData.Remove("anthropic-beta");
+                return;
+            }
+
+            this._rawHeaderData.Set<ImmutableArray<ApiEnum<string, AnthropicBeta>>?>(
+                "anthropic-beta",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    public BedrockMemoryCreateParams() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public BedrockMemoryCreateParams(BedrockMemoryCreateParams bedrockMemoryCreateParams)
+        : base(bedrockMemoryCreateParams)
+    {
+        this.MemoryStoreID = bedrockMemoryCreateParams.MemoryStoreID;
+
+        this._rawBodyData = new(bedrockMemoryCreateParams._rawBodyData);
+    }
+#pragma warning restore CS8618
+
+    public BedrockMemoryCreateParams(
+        IReadOnlyDictionary<string, JsonElement> rawHeaderData,
+        IReadOnlyDictionary<string, JsonElement> rawQueryData,
+        IReadOnlyDictionary<string, JsonElement> rawBodyData
+    )
+    {
+        this._rawHeaderData = new(rawHeaderData);
+        this._rawQueryData = new(rawQueryData);
+        this._rawBodyData = new(rawBodyData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    BedrockMemoryCreateParams(
+        FrozenDictionary<string, JsonElement> rawHeaderData,
+        FrozenDictionary<string, JsonElement> rawQueryData,
+        FrozenDictionary<string, JsonElement> rawBodyData,
+        string memoryStoreID
+    )
+    {
+        this._rawHeaderData = new(rawHeaderData);
+        this._rawQueryData = new(rawQueryData);
+        this._rawBodyData = new(rawBodyData);
+        this.MemoryStoreID = memoryStoreID;
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
+    public static BedrockMemoryCreateParams FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawHeaderData,
+        IReadOnlyDictionary<string, JsonElement> rawQueryData,
+        IReadOnlyDictionary<string, JsonElement> rawBodyData,
+        string memoryStoreID
+    )
+    {
+        return new(
+            FrozenDictionary.ToFrozenDictionary(rawHeaderData),
+            FrozenDictionary.ToFrozenDictionary(rawQueryData),
+            FrozenDictionary.ToFrozenDictionary(rawBodyData),
+            memoryStoreID
+        );
+    }
+
+    public override string ToString() =>
+        JsonSerializer.Serialize(
+            FriendlyJsonPrinter.PrintValue(
+                new Dictionary<string, JsonElement>()
+                {
+                    ["MemoryStoreID"] = JsonSerializer.SerializeToElement(this.MemoryStoreID),
+                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
+                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
+                    ),
+                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
+                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
+                    ),
+                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
+                }
+            ),
+            ModelBase.ToStringSerializerOptions
+        );
+
+    public virtual bool Equals(BedrockMemoryCreateParams? other)
+    {
+        if (other == null)
+        {
+            return false;
+        }
+        return (this.MemoryStoreID?.Equals(other.MemoryStoreID) ?? other.MemoryStoreID == null)
+            && this._rawHeaderData.Equals(other._rawHeaderData)
+            && this._rawQueryData.Equals(other._rawQueryData)
+            && this._rawBodyData.Equals(other._rawBodyData);
+    }
+
+    public override Uri Url(ClientOptions options)
+    {
+        return new UriBuilder(
+            options.BaseUrl.ToString().TrimEnd('/')
+                + string.Format(
+                    "/v1/memory_stores/{0}/memories",
+                    ParamsBase.EncodePathSegment(this.MemoryStoreID, nameof(this.MemoryStoreID))
+                )
+        )
+        {
+            Query = this.QueryString(options),
+        }.Uri;
+    }
+
+    internal override string Route => "/v1/memory_stores/{memory_store_id}/memories";
+
+    internal override IReadOnlyList<string> QueryParams => ["view"];
+
+    internal override HttpContent? BodyContent()
+    {
+        return ParamsBase.JsonBodyContent(this.RawBodyData);
+    }
+
+    internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
+    {
+        ParamsBase.AddDefaultHeaders(request, options);
+        BedrockMemoryService.AddDefaultHeaders(request);
+        foreach (var item in this.RawHeaderData)
+        {
+            ParamsBase.AddHeaderElementToRequest(request, item.Key, item.Value);
+        }
+    }
+
+    public override int GetHashCode()
+    {
+        return 0;
+    }
+}

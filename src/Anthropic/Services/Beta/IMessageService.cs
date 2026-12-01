@@ -79,6 +79,7 @@ public interface IMessageService
     /// <exception cref="AnthropicEnforcedSpendLimitReachedException"/>
     /// <exception cref="AnthropicRampLimitExceededException"/>
     /// <exception cref="AnthropicCmekKeyUnreachableException"/>
+    /// <exception cref="AnthropicStorageNotReadyException"/>
     /// <exception cref="AnthropicCompactionUnavailableException"/>
     Task<Messages::BetaMessage> Create(
         Messages::MessageCreateParams parameters,
@@ -130,6 +131,7 @@ public interface IMessageService
     /// <exception cref="AnthropicEnforcedSpendLimitReachedException"/>
     /// <exception cref="AnthropicRampLimitExceededException"/>
     /// <exception cref="AnthropicCmekKeyUnreachableException"/>
+    /// <exception cref="AnthropicStorageNotReadyException"/>
     /// <exception cref="AnthropicCompactionUnavailableException"/>
     IAsyncEnumerable<Messages::BetaRawMessageStreamEvent> CreateStreaming(
         Messages::MessageCreateParams parameters,

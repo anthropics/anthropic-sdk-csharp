@@ -51,7 +51,15 @@ internal sealed class BedrockAdaptationHandler : DelegatingHandler
         CancellationToken cancellationToken
     )
     {
-        await AdaptRequest(requestMessage, cancellationToken).ConfigureAwait(false);
+        if (Qualifiers.From(requestMessage) is { } qualifiers && qualifiers.ContainsKey("bedrock"))
+        {
+            requestMessage.Headers.TryAddWithoutValidation("Host", requestMessage.RequestUri!.Host);
+            await _credentials.Apply(requestMessage).ConfigureAwait(false);
+        }
+        else
+        {
+            await AdaptRequest(requestMessage, cancellationToken).ConfigureAwait(false);
+        }
         var responseMessage = await base.SendAsync(requestMessage, cancellationToken)
             .ConfigureAwait(false);
         await TranslateResponse(responseMessage, cancellationToken).ConfigureAwait(false);
@@ -63,7 +71,7 @@ internal sealed class BedrockAdaptationHandler : DelegatingHandler
         CancellationToken cancellationToken
     )
     {
-        ValidateRequest(requestMessage);
+        var basePath = ValidateRequest(requestMessage);
 
         // Bedrock takes the API version from the body. A caller's value follows the SDK's own.
         var version = requestMessage.Headers.TryGetValues(HeaderAnthropicVersion, out var values)
@@ -135,7 +143,7 @@ internal sealed class BedrockAdaptationHandler : DelegatingHandler
                 contentStream.Length.ToString()
             );
             var strUri =
-                $"{requestMessage.RequestUri!.Scheme}://{requestMessage.RequestUri.Authority}/model/{model}/{(parsedStreamValue ? "invoke-with-response-stream" : "invoke")}";
+                $"{requestMessage.RequestUri!.Scheme}://{requestMessage.RequestUri.Authority}{basePath}model/{model}/{(parsedStreamValue ? "invoke-with-response-stream" : "invoke")}";
 
 #if NET6_0_OR_GREATER
             // The UriCreationOptions and DangerousDisablePathAndQueryCanonicalization were added in .NET 6 and allows
@@ -169,52 +177,44 @@ internal sealed class BedrockAdaptationHandler : DelegatingHandler
         await _credentials.Apply(requestMessage).ConfigureAwait(false);
     }
 
-    private static void ValidateRequest(HttpRequestMessage requestMessage)
+    /// <returns>The path of the base URL, which ends with a slash.</returns>
+    private static string ValidateRequest(HttpRequestMessage requestMessage)
     {
-        if (requestMessage.RequestUri is null || requestMessage.RequestUri.Segments.Length < 1)
+        var segments = requestMessage.RequestUri?.Segments ?? [];
+        var v1 = Array.LastIndexOf(segments, "v1/");
+        if (v1 < 0)
         {
             throw new AnthropicInvalidDataException(
-                "Request is missing required path segments. Expected > 1 segments, found none."
-            );
-        }
-
-        if (requestMessage.RequestUri.Segments[1].Trim('/') != "v1")
-        {
-            throw new AnthropicInvalidDataException(
-                $"Request is missing required path segments. Expected [0] segment to be 'v1', found {requestMessage.RequestUri.Segments[0]}."
+                $"Request is missing required path segments. Expected a 'v1' segment, found '{requestMessage.RequestUri?.AbsolutePath}'."
             );
         }
 
         if (
-            requestMessage.RequestUri.Segments.Length >= 4
-            && requestMessage.RequestUri.Segments[2].Trim('/') is "messages"
-            && requestMessage.RequestUri.Segments[3].Trim('/') is "batches" or "count_tokens"
+            segments.Length >= v1 + 3
+            && segments[v1 + 1].Trim('/') is "messages"
+            && segments[v1 + 2].Trim('/') is "batches" or "count_tokens"
         )
         {
             throw new AnthropicInvalidDataException(
-                $"The requested endpoint '{requestMessage.RequestUri.Segments[3].Trim('/')}' is not yet supported."
+                $"The requested endpoint '{segments[v1 + 2].Trim('/')}' is not yet supported."
             );
         }
 
-        if (
-            requestMessage.RequestUri.Segments.Length >= 3
-            && requestMessage.RequestUri.Segments[2].Trim('/') is "user_profiles"
-        )
+        if (segments.Length >= v1 + 2 && segments[v1 + 1].Trim('/') is "user_profiles")
         {
             throw new NotSupportedException(
                 "The UserProfiles resource is not supported on Bedrock."
             );
         }
 
-        if (
-            requestMessage.RequestUri.Segments.Length >= 3
-            && requestMessage.RequestUri.Segments[2].Trim('/') is "organizations"
-        )
+        if (segments.Length >= v1 + 2 && segments[v1 + 1].Trim('/') is "organizations")
         {
             throw new NotSupportedException(
                 "The Organization resource is not supported on Bedrock."
             );
         }
+
+        return string.Concat(segments.Take(v1));
     }
 
     private static async Task TranslateResponse(

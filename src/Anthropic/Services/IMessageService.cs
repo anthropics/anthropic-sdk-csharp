@@ -78,6 +78,7 @@ public interface IMessageService
     /// <exception cref="AnthropicEnforcedSpendLimitReachedException"/>
     /// <exception cref="AnthropicRampLimitExceededException"/>
     /// <exception cref="AnthropicCmekKeyUnreachableException"/>
+    /// <exception cref="AnthropicStorageNotReadyException"/>
     /// <exception cref="AnthropicCompactionUnavailableException"/>
     Task<Message> Create(
         MessageCreateParams parameters,
@@ -129,6 +130,7 @@ public interface IMessageService
     /// <exception cref="AnthropicEnforcedSpendLimitReachedException"/>
     /// <exception cref="AnthropicRampLimitExceededException"/>
     /// <exception cref="AnthropicCmekKeyUnreachableException"/>
+    /// <exception cref="AnthropicStorageNotReadyException"/>
     /// <exception cref="AnthropicCompactionUnavailableException"/>
     IAsyncEnumerable<RawMessageStreamEvent> CreateStreaming(
         MessageCreateParams parameters,

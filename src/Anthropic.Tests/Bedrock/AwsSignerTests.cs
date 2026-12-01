@@ -7,6 +7,28 @@ namespace Anthropic.Tests.Bedrock;
 
 public class AwsSignerTests
 {
+    // Requests and signatures of the Signature Version 4 test suite that AWS publishes.
+    [Theory]
+    [InlineData("/", "5fa00fa31553b73ebf1942676e86291e8372ff2a2260956d9b8aae1d763fbf31")]
+    [InlineData(
+        "/?Param2=value2&Param1=value1",
+        "b97d918cfa904a5beff61c982a1b6f458b799221646efd99d3219ec94cdf2500"
+    )]
+    public void GetAuthorizationHeader_SignsTheQuery(string pathAndQuery, string signature)
+    {
+        var authorization = AWSSigner.GetAuthorizationHeader(
+            "service",
+            "us-east-1",
+            "GET",
+            new Uri("https://example.amazonaws.com" + pathAndQuery),
+            new DateTime(2015, 8, 30, 12, 36, 0, DateTimeKind.Utc),
+            "AKIDEXAMPLE",
+            "wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY"
+        );
+
+        Assert.EndsWith("Signature=" + signature, authorization, StringComparison.Ordinal);
+    }
+
     [Theory]
     // The signatures botocore's SigV4Auth gives these requests, whose canonical paths have "%252F" and "%3B".
     [InlineData(
