@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Net;
 using System.Net.Http;
@@ -32,6 +33,34 @@ public class IOExceptionTest : TestBase
         }
     }
 
+    record class UploadParams : ParamsBase
+    {
+        public UploadParams(BinaryContent file)
+        {
+            File = file;
+        }
+
+        public BinaryContent File { get; }
+
+        internal override void AddHeadersToRequest(
+            HttpRequestMessage _request,
+            ClientOptions _options
+        )
+        {
+            // do nothing
+        }
+
+        public override Uri Url(ClientOptions _options)
+        {
+            return new Uri("http://localhost/something");
+        }
+
+        internal override HttpContent? BodyContent() =>
+            MultipartJsonSerializer.Serialize(new Dictionary<string, object> { { "file", File } });
+
+        internal override bool IsBodyRepeatable() => File.IsRepeatable;
+    }
+
     sealed class UnreadableContent : HttpContent
     {
         protected override Task SerializeToStreamAsync(Stream _stream, TransportContext? _context)
@@ -45,6 +74,16 @@ public class IOExceptionTest : TestBase
         {
             length = 0;
             return false;
+        }
+    }
+
+    sealed class UnreadableStream : MemoryStream
+    {
+        public IOException ReadFailure { get; } = new("unreadable");
+
+        public override int Read(byte[] _buffer, int _offset, int _count)
+        {
+            throw ReadFailure;
         }
     }
 
@@ -124,6 +163,168 @@ public class IOExceptionTest : TestBase
             "Connection to localhost failed: The proxy tunnel request to proxy 'http://proxy.example.com:8080/' failed with status code '407'.",
             exception.Message
         );
+    }
+
+    [Fact]
+    public async Task Message_OfUnreadableUploadStream_HasNoHostOrCause()
+    {
+        var stream = new UnreadableStream();
+
+        var handlerMock = new Mock<HttpMessageHandler>();
+        handlerMock
+            .Protected()
+            .Setup<Task<HttpResponseMessage>>(
+                "SendAsync",
+                ItExpr.IsAny<HttpRequestMessage>(),
+                ItExpr.IsAny<CancellationToken>()
+            )
+            .Returns<HttpRequestMessage, CancellationToken>(
+                async (req, ct) =>
+                {
+                    await req.Content!.ReadAsStringAsync(
+#if NET
+                        ct
+#endif
+                    );
+                    return new HttpResponseMessage();
+                }
+            );
+
+        AnthropicClient client = new()
+        {
+            HttpClient = new HttpClient(handlerMock.Object),
+            MaxRetries = 0,
+        };
+
+        var exception = await Assert.ThrowsAsync<AnthropicIOException>(async () =>
+        {
+            using var response = await client.WithRawResponse.Execute(
+                new HttpRequest<UploadParams>
+                {
+                    Method = HttpMethod.Post,
+                    Params = new(new BinaryContent { Stream = stream }),
+                },
+                TestContext.Current.CancellationToken
+            );
+            await response.Deserialize<JsonElement>(TestContext.Current.CancellationToken);
+        });
+
+        Assert.Equal("I/O exception", exception.Message);
+        Assert.Same(stream.ReadFailure, exception.InnerException.InnerException);
+    }
+
+    [Fact]
+    public async Task Message_OfRefusedStreamUpload_HasHostAndCause()
+    {
+        var cause = new HttpRequestException("outer", new SocketException());
+
+        var handlerMock = new Mock<HttpMessageHandler>();
+        handlerMock
+            .Protected()
+            .Setup<Task<HttpResponseMessage>>(
+                "SendAsync",
+                ItExpr.IsAny<HttpRequestMessage>(),
+                ItExpr.IsAny<CancellationToken>()
+            )
+            .ThrowsAsync(cause);
+
+        AnthropicClient client = new()
+        {
+            HttpClient = new HttpClient(handlerMock.Object),
+            MaxRetries = 0,
+        };
+
+        var exception = await Assert.ThrowsAsync<AnthropicIOException>(async () =>
+        {
+            using var response = await client.WithRawResponse.Execute(
+                new HttpRequest<UploadParams>
+                {
+                    Method = HttpMethod.Post,
+                    Params = new(new BinaryContent { Stream = new MemoryStream() }),
+                },
+                TestContext.Current.CancellationToken
+            );
+            await response.Deserialize<JsonElement>(TestContext.Current.CancellationToken);
+        });
+
+        Assert.Equal(
+            $"Connection to localhost failed: {cause.GetBaseException().Message}",
+            exception.Message
+        );
+    }
+
+    [Fact]
+    public async Task Message_OfFailedWriteOfStreamUpload_HasHostAndInnermostCause()
+    {
+        var cause = new HttpRequestException(
+            "outer",
+            new IOException("middle", new SocketException())
+        );
+
+        var handlerMock = new Mock<HttpMessageHandler>();
+        handlerMock
+            .Protected()
+            .Setup<Task<HttpResponseMessage>>(
+                "SendAsync",
+                ItExpr.IsAny<HttpRequestMessage>(),
+                ItExpr.IsAny<CancellationToken>()
+            )
+            .ThrowsAsync(cause);
+
+        AnthropicClient client = new()
+        {
+            HttpClient = new HttpClient(handlerMock.Object),
+            MaxRetries = 0,
+        };
+
+        var exception = await Assert.ThrowsAsync<AnthropicIOException>(async () =>
+        {
+            using var response = await client.WithRawResponse.Execute(
+                new HttpRequest<UploadParams>
+                {
+                    Method = HttpMethod.Post,
+                    Params = new(new BinaryContent { Stream = new MemoryStream() }),
+                },
+                TestContext.Current.CancellationToken
+            );
+            await response.Deserialize<JsonElement>(TestContext.Current.CancellationToken);
+        });
+
+        Assert.Equal(
+            $"Connection to localhost failed: {cause.GetBaseException().Message}",
+            exception.Message
+        );
+    }
+
+    [Fact]
+    public async Task Message_OfCutConnectionWithoutUploadStream_HasHostAndCause()
+    {
+        var handlerMock = new Mock<HttpMessageHandler>();
+        handlerMock
+            .Protected()
+            .Setup<Task<HttpResponseMessage>>(
+                "SendAsync",
+                ItExpr.IsAny<HttpRequestMessage>(),
+                ItExpr.IsAny<CancellationToken>()
+            )
+            .ThrowsAsync(new HttpRequestException("outer", new IOException("cut")));
+
+        AnthropicClient client = new()
+        {
+            HttpClient = new HttpClient(handlerMock.Object),
+            MaxRetries = 0,
+        };
+
+        var exception = await Assert.ThrowsAsync<AnthropicIOException>(async () =>
+        {
+            using var response = await client.WithRawResponse.Execute(
+                new HttpRequest<BlankParams> { Method = HttpMethod.Get, Params = new() },
+                TestContext.Current.CancellationToken
+            );
+            await response.Deserialize<JsonElement>(TestContext.Current.CancellationToken);
+        });
+
+        Assert.Equal("Connection to localhost failed: cut", exception.Message);
     }
 
     [Theory]

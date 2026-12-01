@@ -260,6 +260,15 @@ internal sealed class RetryingExecutor
                 .ConfigureAwait(false);
         }
         catch (HttpRequestException e)
+            when (!request.Params.IsBodyRepeatable()
+                && e.InnerException is IOException { InnerException: null }
+            )
+        {
+            // A caller's stream that fails to read isn't a connection failure. A failed write to the connection
+            // carries a SocketException, so it doesn't match.
+            throw new AnthropicIOException("I/O exception", e);
+        }
+        catch (HttpRequestException e)
         {
             throw new AnthropicIOException(requestMessage.RequestUri, e);
         }
