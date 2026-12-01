@@ -1137,6 +1137,14 @@ public class AnthropicExceptionFactory
                 RequestID = response?.RequestID,
                 WorkspaceID = response?.WorkspaceID,
             },
+        [(503, "storage_not_ready")] = (statusCode, responseBody, response) =>
+            new AnthropicStorageNotReadyException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+            },
         [(503, "workspace_created_incomplete")] = (statusCode, responseBody, response) =>
             new AnthropicWorkspaceCreatedIncompleteException()
             {

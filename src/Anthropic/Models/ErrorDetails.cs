@@ -110,6 +110,7 @@ public record class ErrorDetails : ModelBase
                     ErrorDetailsErrorCode.EnforcedSpendLimitReached,
                 RampLimitExceededErrorDetails _ => ErrorDetailsErrorCode.RampLimitExceeded,
                 CmekKeyUnreachableErrorDetails _ => ErrorDetailsErrorCode.CmekKeyUnreachable,
+                StorageNotReadyErrorDetails _ => ErrorDetailsErrorCode.StorageNotReady,
                 Messages::CompactionUnavailableErrorDetails _ =>
                     ErrorDetailsErrorCode.CompactionUnavailable,
                 WorkspaceHumanReviewDisabledErrorDetails _ =>
@@ -329,6 +330,7 @@ public record class ErrorDetails : ModelBase
                 EnforcedSpendLimitReachedErrorDetails _ => null,
                 RampLimitExceededErrorDetails _ => null,
                 CmekKeyUnreachableErrorDetails _ => null,
+                StorageNotReadyErrorDetails _ => null,
                 Messages::CompactionUnavailableErrorDetails _ => null,
                 WorkspaceHumanReviewDisabledErrorDetails _ => null,
                 Files::StorageQuotaExceededErrorDetails _ => null,
@@ -477,6 +479,7 @@ public record class ErrorDetails : ModelBase
                 EnforcedSpendLimitReachedErrorDetails _ => null,
                 RampLimitExceededErrorDetails _ => null,
                 CmekKeyUnreachableErrorDetails _ => null,
+                StorageNotReadyErrorDetails _ => null,
                 Messages::CompactionUnavailableErrorDetails _ => null,
                 WorkspaceHumanReviewDisabledErrorDetails _ => null,
                 Files::StorageQuotaExceededErrorDetails _ => null,
@@ -628,6 +631,7 @@ public record class ErrorDetails : ModelBase
                 EnforcedSpendLimitReachedErrorDetails _ => null,
                 RampLimitExceededErrorDetails _ => null,
                 CmekKeyUnreachableErrorDetails _ => null,
+                StorageNotReadyErrorDetails _ => null,
                 Messages::CompactionUnavailableErrorDetails _ => null,
                 WorkspaceHumanReviewDisabledErrorDetails _ => null,
                 Files::StorageQuotaExceededErrorDetails _ => null,
@@ -1009,6 +1013,12 @@ public record class ErrorDetails : ModelBase
     }
 
     public ErrorDetails(CmekKeyUnreachableErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(StorageNotReadyErrorDetails value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -2560,6 +2570,27 @@ public record class ErrorDetails : ModelBase
     )
     {
         value = this.Value as CmekKeyUnreachableErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="StorageNotReadyErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickStorageNotReady(out var value)) {
+    ///     // `value` is of type `StorageNotReadyErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickStorageNotReady([NotNullWhen(true)] out StorageNotReadyErrorDetails? value)
+    {
+        value = this.Value as StorageNotReadyErrorDetails;
         return value != null;
     }
 
@@ -4948,6 +4979,7 @@ public record class ErrorDetails : ModelBase
     ///     (EnforcedSpendLimitReachedErrorDetails value) =&gt; {...},
     ///     (RampLimitExceededErrorDetails value) =&gt; {...},
     ///     (CmekKeyUnreachableErrorDetails value) =&gt; {...},
+    ///     (StorageNotReadyErrorDetails value) =&gt; {...},
     ///     (Messages::CompactionUnavailableErrorDetails value) =&gt; {...},
     ///     (WorkspaceHumanReviewDisabledErrorDetails value) =&gt; {...},
     ///     (Files::StorageQuotaExceededErrorDetails value) =&gt; {...},
@@ -5090,6 +5122,7 @@ public record class ErrorDetails : ModelBase
         Action<EnforcedSpendLimitReachedErrorDetails> enforcedSpendLimitReached,
         Action<RampLimitExceededErrorDetails> rampLimitExceeded,
         Action<CmekKeyUnreachableErrorDetails> cmekKeyUnreachable,
+        Action<StorageNotReadyErrorDetails> storageNotReady,
         Action<Messages::CompactionUnavailableErrorDetails> compactionUnavailable,
         Action<WorkspaceHumanReviewDisabledErrorDetails> workspaceHumanReviewDisabled,
         Action<Files::StorageQuotaExceededErrorDetails> storageQuotaExceeded,
@@ -5300,6 +5333,9 @@ public record class ErrorDetails : ModelBase
                 break;
             case CmekKeyUnreachableErrorDetails value:
                 cmekKeyUnreachable(value);
+                break;
+            case StorageNotReadyErrorDetails value:
+                storageNotReady(value);
                 break;
             case Messages::CompactionUnavailableErrorDetails value:
                 compactionUnavailable(value);
@@ -5664,6 +5700,7 @@ public record class ErrorDetails : ModelBase
     ///     (EnforcedSpendLimitReachedErrorDetails value) =&gt; {...},
     ///     (RampLimitExceededErrorDetails value) =&gt; {...},
     ///     (CmekKeyUnreachableErrorDetails value) =&gt; {...},
+    ///     (StorageNotReadyErrorDetails value) =&gt; {...},
     ///     (Messages::CompactionUnavailableErrorDetails value) =&gt; {...},
     ///     (WorkspaceHumanReviewDisabledErrorDetails value) =&gt; {...},
     ///     (Files::StorageQuotaExceededErrorDetails value) =&gt; {...},
@@ -5815,6 +5852,7 @@ public record class ErrorDetails : ModelBase
         Func<EnforcedSpendLimitReachedErrorDetails, T> enforcedSpendLimitReached,
         Func<RampLimitExceededErrorDetails, T> rampLimitExceeded,
         Func<CmekKeyUnreachableErrorDetails, T> cmekKeyUnreachable,
+        Func<StorageNotReadyErrorDetails, T> storageNotReady,
         Func<Messages::CompactionUnavailableErrorDetails, T> compactionUnavailable,
         Func<WorkspaceHumanReviewDisabledErrorDetails, T> workspaceHumanReviewDisabled,
         Func<Files::StorageQuotaExceededErrorDetails, T> storageQuotaExceeded,
@@ -6021,6 +6059,7 @@ public record class ErrorDetails : ModelBase
             EnforcedSpendLimitReachedErrorDetails value => enforcedSpendLimitReached(value),
             RampLimitExceededErrorDetails value => rampLimitExceeded(value),
             CmekKeyUnreachableErrorDetails value => cmekKeyUnreachable(value),
+            StorageNotReadyErrorDetails value => storageNotReady(value),
             Messages::CompactionUnavailableErrorDetails value => compactionUnavailable(value),
             WorkspaceHumanReviewDisabledErrorDetails value => workspaceHumanReviewDisabled(value),
             Files::StorageQuotaExceededErrorDetails value => storageQuotaExceeded(value),
@@ -6300,6 +6339,8 @@ public record class ErrorDetails : ModelBase
 
     public static implicit operator ErrorDetails(CmekKeyUnreachableErrorDetails value) =>
         new(value);
+
+    public static implicit operator ErrorDetails(StorageNotReadyErrorDetails value) => new(value);
 
     public static implicit operator ErrorDetails(
         Messages::CompactionUnavailableErrorDetails value
@@ -6695,6 +6736,7 @@ public record class ErrorDetails : ModelBase
             (enforcedSpendLimitReached) => enforcedSpendLimitReached.Validate(),
             (rampLimitExceeded) => rampLimitExceeded.Validate(),
             (cmekKeyUnreachable) => cmekKeyUnreachable.Validate(),
+            (storageNotReady) => storageNotReady.Validate(),
             (compactionUnavailable) => compactionUnavailable.Validate(),
             (workspaceHumanReviewDisabled) => workspaceHumanReviewDisabled.Validate(),
             (storageQuotaExceeded) => storageQuotaExceeded.Validate(),
@@ -6866,108 +6908,109 @@ public record class ErrorDetails : ModelBase
             EnforcedSpendLimitReachedErrorDetails _ => 32,
             RampLimitExceededErrorDetails _ => 33,
             CmekKeyUnreachableErrorDetails _ => 34,
-            Messages::CompactionUnavailableErrorDetails _ => 35,
-            WorkspaceHumanReviewDisabledErrorDetails _ => 36,
-            Files::StorageQuotaExceededErrorDetails _ => 37,
-            Files::FileNotDownloadableErrorDetails _ => 38,
-            Files::FileExpiredErrorDetails _ => 39,
-            CmekContextUnavailableErrorDetails _ => 40,
-            ApiKeys::OrgApiKeyLimitExceededErrorDetails _ => 41,
-            ApiKeys::WorkspaceApiKeyLimitExceededErrorDetails _ => 42,
-            ApiKeyRequesterUnconfirmedErrorDetails _ => 43,
-            SandboxEgressRestrictedErrorDetails _ => 44,
-            UserProfileNotFoundErrorDetails _ => 45,
-            ExternalKeyInWorkspacePolicyErrorDetails _ => 46,
-            AlreadyMemberErrorDetails _ => 47,
-            CannotInviteEmailsWithUnverifiedDomainsErrorDetails _ => 48,
-            EmailDomainNotAllowedErrorDetails _ => 49,
-            InviteAlreadyExistsErrorDetails _ => 50,
-            OrgMemberLimitExceededErrorDetails _ => 51,
-            RbacGroupGrantsOwnerAccessErrorDetails _ => 52,
-            RbacGroupOwnerAccessUnconfirmedErrorDetails _ => 53,
-            CannotRemoveLastMemberErrorDetails _ => 54,
-            ConcurrentMembershipChangeErrorDetails _ => 55,
-            ExternalKeyValidationFailedErrorDetails _ => 56,
-            ExternalKeyValidationTimedOutErrorDetails _ => 57,
-            KeyProfileMismatchErrorDetails _ => 58,
-            WorkspacePolicyViolationErrorDetails _ => 59,
-            ExternalKeyChangedErrorDetails _ => 60,
-            WorkspaceCreatedIncompleteErrorDetails _ => 61,
-            StorageProfileMismatchErrorDetails _ => 62,
-            UserProfileClearedErrorDetails _ => 63,
-            ChangeOutcomeUnknownErrorDetails _ => 64,
-            StorageAttachedDuringArchiveErrorDetails _ => 65,
-            WorkspaceMemberLimitExceededErrorDetails _ => 66,
-            OrganizationTypeNotSupportedErrorDetails _ => 67,
-            ParentOrganizationRequiredErrorDetails _ => 68,
-            RbacRoleNotFoundErrorDetails _ => 69,
-            Environments::BetaEnvironmentCreateDisabledErrorDetails _ => 70,
-            Environments::BetaEnvironmentArchivedErrorDetails _ => 71,
-            Environments::BetaInvalidConfigTypeChangeErrorDetails _ => 72,
-            Environments::BetaEnvironmentUpdateDisabledErrorDetails _ => 73,
-            BetaHeartbeatPreconditionFailedErrorDetails _ => 74,
-            Environments::BetaInvalidMetadataErrorDetails _ => 75,
-            BetaGrantRequiredErrorDetails _ => 76,
-            BetaOrganizationNotEligibleErrorDetails _ => 77,
-            BetaProviderNotAllowedErrorDetails _ => 78,
-            BetaUnsupportedRegionErrorDetails _ => 79,
-            BetaStorageAlreadyRegisteredErrorDetails _ => 80,
-            BetaAuthorizationCheckUnavailableErrorDetails _ => 81,
-            BetaInvalidStorageArnErrorDetails _ => 82,
-            BetaExternalStorageInUseErrorDetails _ => 83,
-            BetaExternalStorageInWorkspacePolicyErrorDetails _ => 84,
-            BetaStorageVerificationFailedErrorDetails _ => 85,
-            BetaCmekNotApprovedErrorDetails _ => 86,
-            BetaExternalKeyNotFoundErrorDetails _ => 87,
-            BetaExternalKeyProviderMismatchErrorDetails _ => 88,
-            BetaGcpProjectNotVerifiedErrorDetails _ => 89,
-            BetaRegionNotSupportedErrorDetails _ => 90,
-            BetaStorageNotApprovedErrorDetails _ => 91,
-            BetaGcpProjectControlledByAnotherOrganizationErrorDetails _ => 92,
-            BetaStorageInUseErrorDetails _ => 93,
-            BetaCannotSignOutPrimaryOwnerErrorDetails _ => 94,
-            BetaCannotSignOutSelfErrorDetails _ => 95,
-            BetaOrganizationNotEnrolledInBetaErrorDetails _ => 96,
-            BetaCannotSignOutManagedMemberErrorDetails _ => 97,
-            BetaCannotSignOutMembershipAdminErrorDetails _ => 98,
-            BetaCannotSignOutOwnerErrorDetails _ => 99,
-            BetaCannotSignOutPrivilegedMemberErrorDetails _ => 100,
-            BetaApprovalRequiredErrorDetails _ => 101,
-            BetaExternalStorageNotAvailableErrorDetails _ => 102,
-            BetaHumanReviewNotAvailableErrorDetails _ => 103,
-            Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => 104,
-            BetaStorageNotAttachableErrorDetails _ => 105,
-            Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => 106,
-            BetaStorageAttachLimitReachedErrorDetails _ => 107,
-            BetaStorageProfileStillRequiredErrorDetails _ => 108,
-            BetaStorageChangedConcurrentlyErrorDetails _ => 109,
-            Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => 110,
-            BetaReportPageTooLargeErrorDetails _ => 111,
-            BetaTooManyReportGroupsErrorDetails _ => 112,
-            BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => 113,
-            BetaUnsupportedCharsetErrorDetails _ => 114,
-            Plugins::BetaPluginNameTakenErrorDetails _ => 115,
-            Plugins::BetaSkillNameTakenErrorDetails _ => 116,
-            Plugins::BetaRegistrationPendingErrorDetails _ => 117,
-            Plugins::BetaScanFailedErrorDetails _ => 118,
-            Plugins::BetaScanPendingErrorDetails _ => 119,
-            BetaRequestBodyTimeoutErrorDetails _ => 120,
-            BetaSettingsDocumentLimitExceededErrorDetails _ => 121,
-            BetaSettingsHistoryLimitExceededErrorDetails _ => 122,
-            BetaCmekFeatureUnsupportedErrorDetails _ => 123,
-            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 124,
-            BetaRbacGroupOrderLimitExceededErrorDetails _ => 125,
-            BetaRbacGroupNotFoundErrorDetails _ => 126,
-            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 127,
-            BetaApiKeyScopeMissingErrorDetails _ => 128,
-            BetaClaudeTagWritesNotEnabledErrorDetails _ => 129,
-            BetaComplianceConfigurationRestrictedErrorDetails _ => 130,
-            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 131,
-            Environments::BetaEnvironmentNotFoundErrorDetails _ => 132,
-            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 133,
-            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 134,
-            BetaBundleAttachmentNotSupportedErrorDetails _ => 135,
-            BetaBundleOnCallErrorDetails _ => 136,
+            StorageNotReadyErrorDetails _ => 35,
+            Messages::CompactionUnavailableErrorDetails _ => 36,
+            WorkspaceHumanReviewDisabledErrorDetails _ => 37,
+            Files::StorageQuotaExceededErrorDetails _ => 38,
+            Files::FileNotDownloadableErrorDetails _ => 39,
+            Files::FileExpiredErrorDetails _ => 40,
+            CmekContextUnavailableErrorDetails _ => 41,
+            ApiKeys::OrgApiKeyLimitExceededErrorDetails _ => 42,
+            ApiKeys::WorkspaceApiKeyLimitExceededErrorDetails _ => 43,
+            ApiKeyRequesterUnconfirmedErrorDetails _ => 44,
+            SandboxEgressRestrictedErrorDetails _ => 45,
+            UserProfileNotFoundErrorDetails _ => 46,
+            ExternalKeyInWorkspacePolicyErrorDetails _ => 47,
+            AlreadyMemberErrorDetails _ => 48,
+            CannotInviteEmailsWithUnverifiedDomainsErrorDetails _ => 49,
+            EmailDomainNotAllowedErrorDetails _ => 50,
+            InviteAlreadyExistsErrorDetails _ => 51,
+            OrgMemberLimitExceededErrorDetails _ => 52,
+            RbacGroupGrantsOwnerAccessErrorDetails _ => 53,
+            RbacGroupOwnerAccessUnconfirmedErrorDetails _ => 54,
+            CannotRemoveLastMemberErrorDetails _ => 55,
+            ConcurrentMembershipChangeErrorDetails _ => 56,
+            ExternalKeyValidationFailedErrorDetails _ => 57,
+            ExternalKeyValidationTimedOutErrorDetails _ => 58,
+            KeyProfileMismatchErrorDetails _ => 59,
+            WorkspacePolicyViolationErrorDetails _ => 60,
+            ExternalKeyChangedErrorDetails _ => 61,
+            WorkspaceCreatedIncompleteErrorDetails _ => 62,
+            StorageProfileMismatchErrorDetails _ => 63,
+            UserProfileClearedErrorDetails _ => 64,
+            ChangeOutcomeUnknownErrorDetails _ => 65,
+            StorageAttachedDuringArchiveErrorDetails _ => 66,
+            WorkspaceMemberLimitExceededErrorDetails _ => 67,
+            OrganizationTypeNotSupportedErrorDetails _ => 68,
+            ParentOrganizationRequiredErrorDetails _ => 69,
+            RbacRoleNotFoundErrorDetails _ => 70,
+            Environments::BetaEnvironmentCreateDisabledErrorDetails _ => 71,
+            Environments::BetaEnvironmentArchivedErrorDetails _ => 72,
+            Environments::BetaInvalidConfigTypeChangeErrorDetails _ => 73,
+            Environments::BetaEnvironmentUpdateDisabledErrorDetails _ => 74,
+            BetaHeartbeatPreconditionFailedErrorDetails _ => 75,
+            Environments::BetaInvalidMetadataErrorDetails _ => 76,
+            BetaGrantRequiredErrorDetails _ => 77,
+            BetaOrganizationNotEligibleErrorDetails _ => 78,
+            BetaProviderNotAllowedErrorDetails _ => 79,
+            BetaUnsupportedRegionErrorDetails _ => 80,
+            BetaStorageAlreadyRegisteredErrorDetails _ => 81,
+            BetaAuthorizationCheckUnavailableErrorDetails _ => 82,
+            BetaInvalidStorageArnErrorDetails _ => 83,
+            BetaExternalStorageInUseErrorDetails _ => 84,
+            BetaExternalStorageInWorkspacePolicyErrorDetails _ => 85,
+            BetaStorageVerificationFailedErrorDetails _ => 86,
+            BetaCmekNotApprovedErrorDetails _ => 87,
+            BetaExternalKeyNotFoundErrorDetails _ => 88,
+            BetaExternalKeyProviderMismatchErrorDetails _ => 89,
+            BetaGcpProjectNotVerifiedErrorDetails _ => 90,
+            BetaRegionNotSupportedErrorDetails _ => 91,
+            BetaStorageNotApprovedErrorDetails _ => 92,
+            BetaGcpProjectControlledByAnotherOrganizationErrorDetails _ => 93,
+            BetaStorageInUseErrorDetails _ => 94,
+            BetaCannotSignOutPrimaryOwnerErrorDetails _ => 95,
+            BetaCannotSignOutSelfErrorDetails _ => 96,
+            BetaOrganizationNotEnrolledInBetaErrorDetails _ => 97,
+            BetaCannotSignOutManagedMemberErrorDetails _ => 98,
+            BetaCannotSignOutMembershipAdminErrorDetails _ => 99,
+            BetaCannotSignOutOwnerErrorDetails _ => 100,
+            BetaCannotSignOutPrivilegedMemberErrorDetails _ => 101,
+            BetaApprovalRequiredErrorDetails _ => 102,
+            BetaExternalStorageNotAvailableErrorDetails _ => 103,
+            BetaHumanReviewNotAvailableErrorDetails _ => 104,
+            Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => 105,
+            BetaStorageNotAttachableErrorDetails _ => 106,
+            Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => 107,
+            BetaStorageAttachLimitReachedErrorDetails _ => 108,
+            BetaStorageProfileStillRequiredErrorDetails _ => 109,
+            BetaStorageChangedConcurrentlyErrorDetails _ => 110,
+            Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => 111,
+            BetaReportPageTooLargeErrorDetails _ => 112,
+            BetaTooManyReportGroupsErrorDetails _ => 113,
+            BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => 114,
+            BetaUnsupportedCharsetErrorDetails _ => 115,
+            Plugins::BetaPluginNameTakenErrorDetails _ => 116,
+            Plugins::BetaSkillNameTakenErrorDetails _ => 117,
+            Plugins::BetaRegistrationPendingErrorDetails _ => 118,
+            Plugins::BetaScanFailedErrorDetails _ => 119,
+            Plugins::BetaScanPendingErrorDetails _ => 120,
+            BetaRequestBodyTimeoutErrorDetails _ => 121,
+            BetaSettingsDocumentLimitExceededErrorDetails _ => 122,
+            BetaSettingsHistoryLimitExceededErrorDetails _ => 123,
+            BetaCmekFeatureUnsupportedErrorDetails _ => 124,
+            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 125,
+            BetaRbacGroupOrderLimitExceededErrorDetails _ => 126,
+            BetaRbacGroupNotFoundErrorDetails _ => 127,
+            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 128,
+            BetaApiKeyScopeMissingErrorDetails _ => 129,
+            BetaClaudeTagWritesNotEnabledErrorDetails _ => 130,
+            BetaComplianceConfigurationRestrictedErrorDetails _ => 131,
+            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 132,
+            Environments::BetaEnvironmentNotFoundErrorDetails _ => 133,
+            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 134,
+            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 135,
+            BetaBundleAttachmentNotSupportedErrorDetails _ => 136,
+            BetaBundleOnCallErrorDetails _ => 137,
             _ => -1,
         };
     }
@@ -7709,6 +7752,26 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
                 try
                 {
                     var deserialized = JsonSerializer.Deserialize<CmekKeyUnreachableErrorDetails>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "storage_not_ready":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<StorageNotReadyErrorDetails>(
                         element,
                         options
                     );
@@ -9907,6 +9970,7 @@ public enum ErrorDetailsErrorCode
     EnforcedSpendLimitReached = 31,
     RampLimitExceeded = 32,
     CmekKeyUnreachable = 33,
+    StorageNotReady = 534107173,
     CompactionUnavailable = 34,
     WorkspaceHumanReviewDisabled = 668512369,
     StorageQuotaExceeded = 35,
@@ -10065,6 +10129,7 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
             "enforced_spend_limit_reached" => ErrorDetailsErrorCode.EnforcedSpendLimitReached,
             "ramp_limit_exceeded" => ErrorDetailsErrorCode.RampLimitExceeded,
             "cmek_key_unreachable" => ErrorDetailsErrorCode.CmekKeyUnreachable,
+            "storage_not_ready" => ErrorDetailsErrorCode.StorageNotReady,
             "compaction_unavailable" => ErrorDetailsErrorCode.CompactionUnavailable,
             "workspace_human_review_disabled" => ErrorDetailsErrorCode.WorkspaceHumanReviewDisabled,
             "storage_quota_exceeded" => ErrorDetailsErrorCode.StorageQuotaExceeded,
@@ -10247,6 +10312,7 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                 ErrorDetailsErrorCode.EnforcedSpendLimitReached => "enforced_spend_limit_reached",
                 ErrorDetailsErrorCode.RampLimitExceeded => "ramp_limit_exceeded",
                 ErrorDetailsErrorCode.CmekKeyUnreachable => "cmek_key_unreachable",
+                ErrorDetailsErrorCode.StorageNotReady => "storage_not_ready",
                 ErrorDetailsErrorCode.CompactionUnavailable => "compaction_unavailable",
                 ErrorDetailsErrorCode.WorkspaceHumanReviewDisabled =>
                     "workspace_human_review_disabled",
