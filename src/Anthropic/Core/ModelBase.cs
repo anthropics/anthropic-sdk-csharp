@@ -3,6 +3,9 @@ using System.Text.Json;
 using Anthropic.Exceptions;
 using Anthropic.Models;
 using Anthropic.Models.Beta;
+using Anthropic.Models.Beta.Bedrock.MemoryStores;
+using Anthropic.Models.Beta.Bedrock.MemoryStores.MemoryVersions;
+using Anthropic.Models.Beta.Bedrock.Sessions.Threads;
 using Anthropic.Models.Beta.Compliance.Review;
 using Anthropic.Models.Beta.Compliance.Review.Items;
 using Anthropic.Models.Beta.Environments.Work;
@@ -42,6 +45,8 @@ using Agents = Anthropic.Models.Beta.Agents;
 using Analytics = Anthropic.Models.Beta.Organization.Analytics;
 using ApiKeys = Anthropic.Models.Organization.ApiKeys;
 using Batches = Anthropic.Models.Messages.Batches;
+using BedrockAgents = Anthropic.Models.Beta.Bedrock.Agents;
+using BedrockSessions = Anthropic.Models.Beta.Bedrock.Sessions;
 using BetaFiles = Anthropic.Models.Beta.Files;
 using BetaSkills = Anthropic.Models.Beta.Skills;
 using Cases = Anthropic.Models.Beta.Compliance.Review.Cases;
@@ -78,6 +83,7 @@ using RateLimits = Anthropic.Models.Organization.Workspaces.RateLimits;
 using RbacGroups = Anthropic.Models.Organization.RbacGroups;
 using ServiceAccounts = Anthropic.Models.Organization.ServiceAccounts;
 using Sessions = Anthropic.Models.Beta.Sessions;
+using SessionsEvents = Anthropic.Models.Beta.Bedrock.Sessions.Events;
 using Shares = Anthropic.Models.Beta.Organization.Plugins.Shares;
 using Skills = Anthropic.Models.Skills;
 using SpendLimits = Anthropic.Models.Organization.SpendLimits;
@@ -1052,6 +1058,154 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, BetaClaudeTagSettingSourceType>(),
             new ApiEnumConverter<string, BetaClaudeTagBundleTargetType>(),
             new ApiEnumConverter<string, BetaClaudeTagBundleTargetCreateType>(),
+            new ApiEnumConverter<string, BedrockAgents::BetaManagedAgentsBedrockAgentToolType>(),
+            new ApiEnumConverter<
+                string,
+                BedrockAgents::BetaManagedAgentsBedrockAgentToolParamsType
+            >(),
+            new ApiEnumConverter<
+                string,
+                BedrockAgents::BetaManagedAgentsBedrockExecutionIdentityType
+            >(),
+            new ApiEnumConverter<
+                string,
+                BedrockAgents::BetaManagedAgentsBedrockExecutionIdentityParamsType
+            >(),
+            new ApiEnumConverter<string, BedrockAgents::BetaManagedAgentsEffortLevel>(),
+            new ApiEnumConverter<string, BedrockAgents::BetaManagedAgentsBedrockMultiagentType>(),
+            new ApiEnumConverter<
+                string,
+                BedrockAgents::BetaManagedAgentsBedrockMultiagentParamsType
+            >(),
+            new ApiEnumConverter<
+                string,
+                BedrockAgents::BetaManagedAgentsBedrockMultiagentRosterEntryType
+            >(),
+            new ApiEnumConverter<string, BedrockAgents::BetaManagedAgentsCallerIdentityType>(),
+            new ApiEnumConverter<string, BedrockAgents::BetaManagedAgentsGatewayMcpServerType>(),
+            new ApiEnumConverter<
+                string,
+                BedrockAgents::BetaManagedAgentsGatewayMcpServerParamsType
+            >(),
+            new ApiEnumConverter<string, BedrockAgents::PermissionPolicyType>(),
+            new ApiEnumConverter<
+                string,
+                BedrockAgents::BetaManagedAgentsMemoryToolConfigParamsPermissionPolicyType
+            >(),
+            new ApiEnumConverter<string, BedrockAgents::BetaManagedAgentsMemoryToolName>(),
+            new ApiEnumConverter<string, BedrockAgents::BetaManagedAgentsSandboxSkillType>(),
+            new ApiEnumConverter<string, BedrockAgents::BetaManagedAgentsSandboxSkillParamsType>(),
+            new ApiEnumConverter<string, BedrockSessions::BetaManagedAgentsBedrockDeltaType>(),
+            new ApiEnumConverter<string, BedrockSessions::Access>(),
+            new ApiEnumConverter<string, BedrockSessions::BetaManagedAgentsBedrockSessionStatus>(),
+            new ApiEnumConverter<
+                string,
+                BedrockSessions::BetaManagedAgentsBedrockSessionInitialEventParamsType
+            >(),
+            new ApiEnumConverter<
+                string,
+                BedrockSessions::BetaManagedAgentsBedrockSessionListItemStatus
+            >(),
+            new ApiEnumConverter<
+                string,
+                BedrockSessions::BetaManagedAgentsBedrockSessionListItemResourceType
+            >(),
+            new ApiEnumConverter<
+                string,
+                BedrockSessions::BetaManagedAgentsBedrockSessionMultiagentType
+            >(),
+            new ApiEnumConverter<
+                string,
+                BedrockSessions::BetaManagedAgentsBedrockSessionResourceType
+            >(),
+            new ApiEnumConverter<
+                string,
+                BedrockSessions::BetaManagedAgentsBedrockSessionResourceParamsType
+            >(),
+            new ApiEnumConverter<
+                string,
+                BedrockSessions::BetaManagedAgentsBedrockSessionRosterEntryType
+            >(),
+            new ApiEnumConverter<string, BedrockSessions::MountAs>(),
+            new ApiEnumConverter<
+                string,
+                BedrockSessions::BetaManagedAgentsS3MountResourceParamsMountAs
+            >(),
+            new ApiEnumConverter<string, BedrockSessions::Order>(),
+            new ApiEnumConverter<string, BedrockSessions::Status>(),
+            new ApiEnumConverter<string, SessionsEvents::ContentType>(),
+            new ApiEnumConverter<
+                string,
+                SessionsEvents::BetaManagedAgentsBedrockAgentToolResultEventContentType
+            >(),
+            new ApiEnumConverter<
+                string,
+                SessionsEvents::BetaManagedAgentsBedrockDocumentSourceType
+            >(),
+            new ApiEnumConverter<string, SessionsEvents::BetaManagedAgentsBedrockEventParamsType>(),
+            new ApiEnumConverter<string, SessionsEvents::BetaManagedAgentsBedrockImageSourceType>(),
+            new ApiEnumConverter<string, SessionsEvents::BetaManagedAgentsBedrockInputEventType>(),
+            new ApiEnumConverter<
+                string,
+                SessionsEvents::BetaManagedAgentsBedrockMcpElicitationRequestType
+            >(),
+            new ApiEnumConverter<
+                string,
+                SessionsEvents::BetaManagedAgentsBedrockMcpElicitationResponseType
+            >(),
+            new ApiEnumConverter<string, SessionsEvents::ErrorType>(),
+            new ApiEnumConverter<
+                string,
+                SessionsEvents::BetaManagedAgentsBedrockSessionEventTypeValue
+            >(),
+            new ApiEnumConverter<
+                string,
+                SessionsEvents::BetaManagedAgentsBedrockSessionEventType
+            >(),
+            new ApiEnumConverter<
+                string,
+                SessionsEvents::BetaManagedAgentsBedrockUserContentBlockType
+            >(),
+            new ApiEnumConverter<
+                string,
+                SessionsEvents::BetaManagedAgentsBedrockUserCustomToolResultEventContentType
+            >(),
+            new ApiEnumConverter<string, SessionsEvents::RubricType>(),
+            new ApiEnumConverter<
+                string,
+                SessionsEvents::BetaManagedAgentsBedrockUserMessageEventContentType
+            >(),
+            new ApiEnumConverter<string, SessionsEvents::Result>(),
+            new ApiEnumConverter<string, SessionsEvents::RetryStatusType>(),
+            new ApiEnumConverter<
+                string,
+                SessionsEvents::BetaManagedAgentsS3AccessDeniedErrorObjectRetryStatusType
+            >(),
+            new ApiEnumConverter<
+                string,
+                SessionsEvents::BetaManagedAgentsS3CopyErrorObjectRetryStatusType
+            >(),
+            new ApiEnumConverter<
+                string,
+                SessionsEvents::BetaManagedAgentsS3MountErrorObjectRetryStatusType
+            >(),
+            new ApiEnumConverter<
+                string,
+                SessionsEvents::BetaManagedAgentsS3NotFoundErrorObjectRetryStatusType
+            >(),
+            new ApiEnumConverter<
+                string,
+                SessionsEvents::BetaManagedAgentsStreamBedrockSessionEventsType
+            >(),
+            new ApiEnumConverter<
+                string,
+                SessionsEvents::BetaManagedAgentsWorkingDirectoryErrorObjectRetryStatusType
+            >(),
+            new ApiEnumConverter<string, SessionsEvents::Order>(),
+            new ApiEnumConverter<string, BetaManagedAgentsBedrockSessionThreadAgentEntryType>(),
+            new ApiEnumConverter<string, BetaManagedAgentsStreamBedrockSessionThreadEventsType>(),
+            new ApiEnumConverter<string, BetaManagedAgentsMemoryStoreBackendType>(),
+            new ApiEnumConverter<string, BetaManagedAgentsBedrockMemoryActorType>(),
         },
     };
 

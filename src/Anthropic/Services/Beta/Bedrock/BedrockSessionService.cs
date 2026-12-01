@@ -1,0 +1,498 @@
+using System;
+using System.Collections.Generic;
+using System.Net.Http;
+using System.Threading;
+using System.Threading.Tasks;
+using Anthropic.Core;
+using Anthropic.Exceptions;
+using Anthropic.Models.Beta.Bedrock.Sessions;
+using Anthropic.Models.Beta.Sessions;
+using Anthropic.Services.Beta.Bedrock.Sessions;
+
+namespace Anthropic.Services.Beta.Bedrock;
+
+/// <inheritdoc/>
+public sealed class BedrockSessionService : IBedrockSessionService
+{
+    internal static void AddDefaultHeaders(HttpRequestMessage request)
+    {
+        request.Headers.Add("anthropic-beta", "managed-agents-2026-04-01");
+    }
+
+    readonly Lazy<IBedrockSessionServiceWithRawResponse> _withRawResponse;
+
+    /// <inheritdoc/>
+    public IBedrockSessionServiceWithRawResponse WithRawResponse
+    {
+        get { return _withRawResponse.Value; }
+    }
+
+    readonly IAnthropicClient _client;
+
+    /// <inheritdoc/>
+    public IBedrockSessionService WithOptions(Func<ClientOptions, ClientOptions> modifier)
+    {
+        return new BedrockSessionService(this._client.WithOptions(modifier));
+    }
+
+    public BedrockSessionService(IAnthropicClient client)
+    {
+        _client = client;
+
+        _withRawResponse = new(() =>
+            new BedrockSessionServiceWithRawResponse(client.WithRawResponse)
+        );
+        _events = new(() => new BedrockEventService(client));
+        _threads = new(() => new BedrockThreadService(client));
+    }
+
+    readonly Lazy<IBedrockEventService> _events;
+    public IBedrockEventService Events
+    {
+        get { return _events.Value; }
+    }
+
+    readonly Lazy<IBedrockThreadService> _threads;
+    public IBedrockThreadService Threads
+    {
+        get { return _threads.Value; }
+    }
+
+    /// <inheritdoc/>
+    public async Task<BetaManagedAgentsBedrockSession> Create(
+        BedrockSessionCreateParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.Create(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public async Task<BetaManagedAgentsBedrockSession> Retrieve(
+        BedrockSessionRetrieveParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.Retrieve(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public Task<BetaManagedAgentsBedrockSession> Retrieve(
+        string sessionID,
+        BedrockSessionRetrieveParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.Retrieve(parameters with { SessionID = sessionID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public async Task<BetaManagedAgentsBedrockSession> Update(
+        BedrockSessionUpdateParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.Update(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public Task<BetaManagedAgentsBedrockSession> Update(
+        string sessionID,
+        BedrockSessionUpdateParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.Update(parameters with { SessionID = sessionID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public async Task<BedrockSessionListPage> List(
+        BedrockSessionListParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.List(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public async Task<BetaManagedAgentsDeletedSession> Delete(
+        BedrockSessionDeleteParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.Delete(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public Task<BetaManagedAgentsDeletedSession> Delete(
+        string sessionID,
+        BedrockSessionDeleteParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.Delete(parameters with { SessionID = sessionID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public async Task<BetaManagedAgentsBedrockSession> Archive(
+        BedrockSessionArchiveParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.Archive(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public Task<BetaManagedAgentsBedrockSession> Archive(
+        string sessionID,
+        BedrockSessionArchiveParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.Archive(parameters with { SessionID = sessionID }, cancellationToken);
+    }
+}
+
+/// <inheritdoc/>
+public sealed class BedrockSessionServiceWithRawResponse : IBedrockSessionServiceWithRawResponse
+{
+    readonly IAnthropicClientWithRawResponse _client;
+
+    /// <inheritdoc/>
+    public IBedrockSessionServiceWithRawResponse WithOptions(
+        Func<ClientOptions, ClientOptions> modifier
+    )
+    {
+        return new BedrockSessionServiceWithRawResponse(this._client.WithOptions(modifier));
+    }
+
+    public BedrockSessionServiceWithRawResponse(IAnthropicClientWithRawResponse client)
+    {
+        _client = client;
+
+        _events = new(() => new BedrockEventServiceWithRawResponse(client));
+        _threads = new(() => new BedrockThreadServiceWithRawResponse(client));
+    }
+
+    readonly Lazy<IBedrockEventServiceWithRawResponse> _events;
+    public IBedrockEventServiceWithRawResponse Events
+    {
+        get { return _events.Value; }
+    }
+
+    readonly Lazy<IBedrockThreadServiceWithRawResponse> _threads;
+    public IBedrockThreadServiceWithRawResponse Threads
+    {
+        get { return _threads.Value; }
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<BetaManagedAgentsBedrockSession>> Create(
+        BedrockSessionCreateParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        HttpRequest<BedrockSessionCreateParams> request = new()
+        {
+            Method = HttpMethod.Post,
+            Params = parameters,
+            Qualifiers = new Dictionary<string, string>()
+            {
+                ["beta"] = "true",
+                ["bedrock"] = "true",
+            },
+            SpanName = "anthropic.sessions.create",
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var betaManagedAgentsBedrockSession = await response
+                    .Deserialize<BetaManagedAgentsBedrockSession>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    betaManagedAgentsBedrockSession.Validate();
+                }
+                Tracing.SetCreatedId(
+                    response.Span,
+                    "anthropic.session.id",
+                    betaManagedAgentsBedrockSession,
+                    static created => created.ID
+                );
+                return betaManagedAgentsBedrockSession;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<BetaManagedAgentsBedrockSession>> Retrieve(
+        BedrockSessionRetrieveParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (parameters.SessionID == null)
+        {
+            throw new AnthropicInvalidDataException("'parameters.SessionID' cannot be null");
+        }
+
+        HttpRequest<BedrockSessionRetrieveParams> request = new()
+        {
+            Method = HttpMethod.Get,
+            Params = parameters,
+            Qualifiers = new Dictionary<string, string>()
+            {
+                ["beta"] = "true",
+                ["bedrock"] = "true",
+            },
+            SpanName = "anthropic.sessions.retrieve",
+            SpanResourceIds = [new("anthropic.session.id", parameters.SessionID)],
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var betaManagedAgentsBedrockSession = await response
+                    .Deserialize<BetaManagedAgentsBedrockSession>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    betaManagedAgentsBedrockSession.Validate();
+                }
+                return betaManagedAgentsBedrockSession;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse<BetaManagedAgentsBedrockSession>> Retrieve(
+        string sessionID,
+        BedrockSessionRetrieveParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.Retrieve(parameters with { SessionID = sessionID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<BetaManagedAgentsBedrockSession>> Update(
+        BedrockSessionUpdateParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (parameters.SessionID == null)
+        {
+            throw new AnthropicInvalidDataException("'parameters.SessionID' cannot be null");
+        }
+
+        HttpRequest<BedrockSessionUpdateParams> request = new()
+        {
+            Method = HttpMethod.Post,
+            Params = parameters,
+            Qualifiers = new Dictionary<string, string>()
+            {
+                ["beta"] = "true",
+                ["bedrock"] = "true",
+            },
+            SpanName = "anthropic.sessions.update",
+            SpanResourceIds = [new("anthropic.session.id", parameters.SessionID)],
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var betaManagedAgentsBedrockSession = await response
+                    .Deserialize<BetaManagedAgentsBedrockSession>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    betaManagedAgentsBedrockSession.Validate();
+                }
+                return betaManagedAgentsBedrockSession;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse<BetaManagedAgentsBedrockSession>> Update(
+        string sessionID,
+        BedrockSessionUpdateParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.Update(parameters with { SessionID = sessionID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<BedrockSessionListPage>> List(
+        BedrockSessionListParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        HttpRequest<BedrockSessionListParams> request = new()
+        {
+            Method = HttpMethod.Get,
+            Params = parameters,
+            Qualifiers = new Dictionary<string, string>()
+            {
+                ["beta"] = "true",
+                ["bedrock"] = "true",
+            },
+            SpanName = "anthropic.sessions.list",
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var page = await response
+                    .Deserialize<BedrockSessionListPageResponse>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    page.Validate();
+                }
+                return new BedrockSessionListPage(this, parameters, page);
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<BetaManagedAgentsDeletedSession>> Delete(
+        BedrockSessionDeleteParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (parameters.SessionID == null)
+        {
+            throw new AnthropicInvalidDataException("'parameters.SessionID' cannot be null");
+        }
+
+        HttpRequest<BedrockSessionDeleteParams> request = new()
+        {
+            Method = HttpMethod.Delete,
+            Params = parameters,
+            Qualifiers = new Dictionary<string, string>()
+            {
+                ["beta"] = "true",
+                ["bedrock"] = "true",
+            },
+            SpanName = "anthropic.sessions.delete",
+            SpanResourceIds = [new("anthropic.session.id", parameters.SessionID)],
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var betaManagedAgentsDeletedSession = await response
+                    .Deserialize<BetaManagedAgentsDeletedSession>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    betaManagedAgentsDeletedSession.Validate();
+                }
+                return betaManagedAgentsDeletedSession;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse<BetaManagedAgentsDeletedSession>> Delete(
+        string sessionID,
+        BedrockSessionDeleteParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.Delete(parameters with { SessionID = sessionID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<BetaManagedAgentsBedrockSession>> Archive(
+        BedrockSessionArchiveParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (parameters.SessionID == null)
+        {
+            throw new AnthropicInvalidDataException("'parameters.SessionID' cannot be null");
+        }
+
+        HttpRequest<BedrockSessionArchiveParams> request = new()
+        {
+            Method = HttpMethod.Post,
+            Params = parameters,
+            Qualifiers = new Dictionary<string, string>()
+            {
+                ["beta"] = "true",
+                ["bedrock"] = "true",
+            },
+            SpanName = "anthropic.sessions.archive",
+            SpanResourceIds = [new("anthropic.session.id", parameters.SessionID)],
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var betaManagedAgentsBedrockSession = await response
+                    .Deserialize<BetaManagedAgentsBedrockSession>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    betaManagedAgentsBedrockSession.Validate();
+                }
+                return betaManagedAgentsBedrockSession;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse<BetaManagedAgentsBedrockSession>> Archive(
+        string sessionID,
+        BedrockSessionArchiveParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.Archive(parameters with { SessionID = sessionID }, cancellationToken);
+    }
+}
