@@ -1,5 +1,12 @@
 # Changelog
 
+## [13.16.0](https://github.com/anthropics/anthropic-sdk-csharp/compare/Anthropic-v13.15.0...Anthropic-v13.16.0) (2026-12-01)
+
+### Features
+
+* **api:** add support for Claude Managed Agents on Amazon Bedrock
+* **api:** add the storage_not_ready error code
+
 ## [13.15.0](https://github.com/anthropics/anthropic-sdk-csharp/compare/Anthropic-v13.14.0...Anthropic-v13.15.0) (2026-11-30)
 
 ### Features

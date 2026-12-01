@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.0](https://github.com/anthropics/anthropic-sdk-csharp/compare/Bedrock-v1.0.7...Bedrock-v1.1.0) (2026-12-01)
+
+### Features
+
+* **api:** add support for Claude Managed Agents on Amazon Bedrock
+
 ## [1.0.7](https://github.com/anthropics/anthropic-sdk-csharp/compare/Bedrock-v1.0.6...Bedrock-v1.0.7) (2026-11-30)
 
 ### Bug Fixes
