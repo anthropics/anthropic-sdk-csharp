@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
 using System.Text.Json;
 using Anthropic.Core;
 using Anthropic.Exceptions;
@@ -2888,6 +2891,59 @@ public class ErrorDetailsTest : TestBase
         );
 
         Assert.Equal(value, deserialized);
+    }
+
+#if NET
+    [Fact]
+    public void OrganizationOnHoldSerializationWithoutCopyWorks()
+    {
+        string text = new('a', 1_000_000);
+        using var writer = new Utf8JsonWriter(Stream.Null);
+        // Grows the writer's buffer, so that its growth isn't counted below.
+        JsonSerializer.Serialize(
+            writer,
+            new ErrorDetails(
+                new OrganizationOnHoldErrorDetails() { AppealUrl = "appeal_url" } with
+                {
+                    AppealUrl = text,
+                }
+            ),
+            ModelBase.SerializerOptions
+        );
+        writer.Reset();
+        ErrorDetails value = new(
+            new OrganizationOnHoldErrorDetails() { AppealUrl = "appeal_url" } with
+            {
+                AppealUrl = text,
+            }
+        );
+        long allocatedBefore = GC.GetAllocatedBytesForCurrentThread();
+
+        JsonSerializer.Serialize(writer, value, ModelBase.SerializerOptions);
+
+        Assert.InRange(
+            GC.GetAllocatedBytesForCurrentThread() - allocatedBefore,
+            0,
+            text.Length - 1
+        );
+    }
+#endif
+
+    [Fact]
+    public void AvailableToolsLimitExceededSerializationAfterDocumentDisposalWorks()
+    {
+        var document = JsonDocument.Parse("true");
+        ErrorDetails value = new(
+            AvailableToolsLimitExceededErrorDetails.FromRawUnchecked(
+                new Dictionary<string, JsonElement> { { "property", document.RootElement } }
+            ) with
+            { }
+        );
+        string expected = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+
+        document.Dispose();
+
+        Assert.Equal(expected, JsonSerializer.Serialize(value, ModelBase.SerializerOptions));
     }
 
     [Fact]

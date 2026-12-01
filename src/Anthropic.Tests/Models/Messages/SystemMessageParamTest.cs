@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
 using System.Text.Json;
 using Anthropic.Core;
 using Anthropic.Models.Messages;
@@ -148,5 +151,97 @@ public class SystemMessageParamContentTest : TestBase
         );
 
         Assert.Equal(value, deserialized);
+    }
+
+#if NET
+    [Fact]
+    public void BlocksSerializationWithoutCopyWorks()
+    {
+        string text = new('a', 1_000_000);
+        using var writer = new Utf8JsonWriter(Stream.Null);
+        // Grows the writer's buffer, so that its growth isn't counted below.
+        JsonSerializer.Serialize(
+            writer,
+            new SystemMessageParamContent(
+                new List<TextBlockParam>
+                {
+                    new TextBlockParam()
+                    {
+                        Text = "x",
+                        CacheControl = new() { Ttl = Ttl.Ttl5m },
+                        Citations =
+                        [
+                            new CitationCharLocationParam()
+                            {
+                                CitedText = "The grass is green. The sky is blue.",
+                                DocumentIndex = 0,
+                                DocumentTitle = "x",
+                                EndCharIndex = 0,
+                                StartCharIndex = 0,
+                            },
+                        ],
+                    } with
+                    {
+                        Text = text,
+                    },
+                }
+            ),
+            ModelBase.SerializerOptions
+        );
+        writer.Reset();
+        SystemMessageParamContent value = new(
+            new List<TextBlockParam>
+            {
+                new TextBlockParam()
+                {
+                    Text = "x",
+                    CacheControl = new() { Ttl = Ttl.Ttl5m },
+                    Citations =
+                    [
+                        new CitationCharLocationParam()
+                        {
+                            CitedText = "The grass is green. The sky is blue.",
+                            DocumentIndex = 0,
+                            DocumentTitle = "x",
+                            EndCharIndex = 0,
+                            StartCharIndex = 0,
+                        },
+                    ],
+                } with
+                {
+                    Text = text,
+                },
+            }
+        );
+        long allocatedBefore = GC.GetAllocatedBytesForCurrentThread();
+
+        JsonSerializer.Serialize(writer, value, ModelBase.SerializerOptions);
+
+        Assert.InRange(
+            GC.GetAllocatedBytesForCurrentThread() - allocatedBefore,
+            0,
+            text.Length - 1
+        );
+    }
+#endif
+
+    [Fact]
+    public void BlocksSerializationAfterDocumentDisposalWorks()
+    {
+        var document = JsonDocument.Parse("true");
+        SystemMessageParamContent value = new(
+            new List<TextBlockParam>
+            {
+                TextBlockParam.FromRawUnchecked(
+                    new Dictionary<string, JsonElement> { { "property", document.RootElement } }
+                ) with
+                { },
+            }
+        );
+        string expected = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+
+        document.Dispose();
+
+        Assert.Equal(expected, JsonSerializer.Serialize(value, ModelBase.SerializerOptions));
     }
 }
