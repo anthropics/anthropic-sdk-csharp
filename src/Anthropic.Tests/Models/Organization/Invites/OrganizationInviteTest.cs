@@ -17,7 +17,7 @@ public class OrganizationInviteTest : TestBase
         {
             ID = "invite_015gWxCN9Hfg2QhZwTK7Mdeu",
             AcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Email = "user@emaildomain.com",
+            Email = "user@example.com",
             ExpiresAt = DateTimeOffset.Parse("2024-11-20T23:58:27.427722Z"),
             InvitedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
             RbacGroupIds = ["string"],
@@ -27,7 +27,7 @@ public class OrganizationInviteTest : TestBase
 
         string expectedID = "invite_015gWxCN9Hfg2QhZwTK7Mdeu";
         DateTimeOffset expectedAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        string expectedEmail = "user@emaildomain.com";
+        string expectedEmail = "user@example.com";
         DateTimeOffset expectedExpiresAt = DateTimeOffset.Parse("2024-11-20T23:58:27.427722Z");
         DateTimeOffset expectedInvitedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z");
         List<string> expectedRbacGroupIds = ["string"];
@@ -57,7 +57,7 @@ public class OrganizationInviteTest : TestBase
         {
             ID = "invite_015gWxCN9Hfg2QhZwTK7Mdeu",
             AcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Email = "user@emaildomain.com",
+            Email = "user@example.com",
             ExpiresAt = DateTimeOffset.Parse("2024-11-20T23:58:27.427722Z"),
             InvitedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
             RbacGroupIds = ["string"],
@@ -81,7 +81,7 @@ public class OrganizationInviteTest : TestBase
         {
             ID = "invite_015gWxCN9Hfg2QhZwTK7Mdeu",
             AcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Email = "user@emaildomain.com",
+            Email = "user@example.com",
             ExpiresAt = DateTimeOffset.Parse("2024-11-20T23:58:27.427722Z"),
             InvitedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
             RbacGroupIds = ["string"],
@@ -98,7 +98,7 @@ public class OrganizationInviteTest : TestBase
 
         string expectedID = "invite_015gWxCN9Hfg2QhZwTK7Mdeu";
         DateTimeOffset expectedAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        string expectedEmail = "user@emaildomain.com";
+        string expectedEmail = "user@example.com";
         DateTimeOffset expectedExpiresAt = DateTimeOffset.Parse("2024-11-20T23:58:27.427722Z");
         DateTimeOffset expectedInvitedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z");
         List<string> expectedRbacGroupIds = ["string"];
@@ -128,7 +128,7 @@ public class OrganizationInviteTest : TestBase
         {
             ID = "invite_015gWxCN9Hfg2QhZwTK7Mdeu",
             AcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Email = "user@emaildomain.com",
+            Email = "user@example.com",
             ExpiresAt = DateTimeOffset.Parse("2024-11-20T23:58:27.427722Z"),
             InvitedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
             RbacGroupIds = ["string"],
@@ -146,7 +146,7 @@ public class OrganizationInviteTest : TestBase
         {
             ID = "invite_015gWxCN9Hfg2QhZwTK7Mdeu",
             AcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Email = "user@emaildomain.com",
+            Email = "user@example.com",
             ExpiresAt = DateTimeOffset.Parse("2024-11-20T23:58:27.427722Z"),
             InvitedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
             RbacGroupIds = ["string"],

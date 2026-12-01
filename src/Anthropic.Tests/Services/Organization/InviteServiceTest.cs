@@ -9,7 +9,7 @@ public class InviteServiceTest : TestBase
     public async Task Create_Works()
     {
         var organizationInvite = await this.client.Organization.Invites.Create(
-            new() { Email = "user@emaildomain.com", Role = Role.User },
+            new() { Email = "user@example.com", Role = Role.User },
             TestContext.Current.CancellationToken
         );
         organizationInvite.Validate();

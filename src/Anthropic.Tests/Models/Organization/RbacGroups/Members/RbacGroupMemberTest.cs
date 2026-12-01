@@ -13,13 +13,13 @@ public class RbacGroupMemberTest : TestBase
         var model = new RbacGroupMember
         {
             CreatedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
-            Email = "user@emaildomain.com",
+            Email = "user@example.com",
             RbacGroupID = "rbac_group_012rppKaSVsmTo6NqRDXQXNF",
             UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
         };
 
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z");
-        string expectedEmail = "user@emaildomain.com";
+        string expectedEmail = "user@example.com";
         string expectedRbacGroupID = "rbac_group_012rppKaSVsmTo6NqRDXQXNF";
         JsonElement expectedType = JsonSerializer.SerializeToElement("rbac_group_member");
         string expectedUserID = "user_01WxYzAbCdEfGhJkMnPqRsTu";
@@ -37,7 +37,7 @@ public class RbacGroupMemberTest : TestBase
         var model = new RbacGroupMember
         {
             CreatedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
-            Email = "user@emaildomain.com",
+            Email = "user@example.com",
             RbacGroupID = "rbac_group_012rppKaSVsmTo6NqRDXQXNF",
             UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
         };
@@ -57,7 +57,7 @@ public class RbacGroupMemberTest : TestBase
         var model = new RbacGroupMember
         {
             CreatedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
-            Email = "user@emaildomain.com",
+            Email = "user@example.com",
             RbacGroupID = "rbac_group_012rppKaSVsmTo6NqRDXQXNF",
             UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
         };
@@ -70,7 +70,7 @@ public class RbacGroupMemberTest : TestBase
         Assert.NotNull(deserialized);
 
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z");
-        string expectedEmail = "user@emaildomain.com";
+        string expectedEmail = "user@example.com";
         string expectedRbacGroupID = "rbac_group_012rppKaSVsmTo6NqRDXQXNF";
         JsonElement expectedType = JsonSerializer.SerializeToElement("rbac_group_member");
         string expectedUserID = "user_01WxYzAbCdEfGhJkMnPqRsTu";
@@ -88,7 +88,7 @@ public class RbacGroupMemberTest : TestBase
         var model = new RbacGroupMember
         {
             CreatedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
-            Email = "user@emaildomain.com",
+            Email = "user@example.com",
             RbacGroupID = "rbac_group_012rppKaSVsmTo6NqRDXQXNF",
             UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
         };
@@ -102,7 +102,7 @@ public class RbacGroupMemberTest : TestBase
         var model = new RbacGroupMember
         {
             CreatedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
-            Email = "user@emaildomain.com",
+            Email = "user@example.com",
             RbacGroupID = "rbac_group_012rppKaSVsmTo6NqRDXQXNF",
             UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
         };

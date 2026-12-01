@@ -24,7 +24,7 @@ public class UsageListPageResponseTest : TestBase
                         Actor = new BetaAnalyticsReportUserActor()
                         {
                             Deleted = false,
-                            EmailAddress = "user@emaildomain.com",
+                            EmailAddress = "user@example.com",
                             Name = "Jane Doe",
                             UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                         },
@@ -80,7 +80,7 @@ public class UsageListPageResponseTest : TestBase
                     Actor = new BetaAnalyticsReportUserActor()
                     {
                         Deleted = false,
-                        EmailAddress = "user@emaildomain.com",
+                        EmailAddress = "user@example.com",
                         Name = "Jane Doe",
                         UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                     },
@@ -150,7 +150,7 @@ public class UsageListPageResponseTest : TestBase
                         Actor = new BetaAnalyticsReportUserActor()
                         {
                             Deleted = false,
-                            EmailAddress = "user@emaildomain.com",
+                            EmailAddress = "user@example.com",
                             Name = "Jane Doe",
                             UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                         },
@@ -220,7 +220,7 @@ public class UsageListPageResponseTest : TestBase
                         Actor = new BetaAnalyticsReportUserActor()
                         {
                             Deleted = false,
-                            EmailAddress = "user@emaildomain.com",
+                            EmailAddress = "user@example.com",
                             Name = "Jane Doe",
                             UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                         },
@@ -283,7 +283,7 @@ public class UsageListPageResponseTest : TestBase
                     Actor = new BetaAnalyticsReportUserActor()
                     {
                         Deleted = false,
-                        EmailAddress = "user@emaildomain.com",
+                        EmailAddress = "user@example.com",
                         Name = "Jane Doe",
                         UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                     },
@@ -353,7 +353,7 @@ public class UsageListPageResponseTest : TestBase
                         Actor = new BetaAnalyticsReportUserActor()
                         {
                             Deleted = false,
-                            EmailAddress = "user@emaildomain.com",
+                            EmailAddress = "user@example.com",
                             Name = "Jane Doe",
                             UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                         },
@@ -417,7 +417,7 @@ public class UsageListPageResponseTest : TestBase
                         Actor = new BetaAnalyticsReportUserActor()
                         {
                             Deleted = false,
-                            EmailAddress = "user@emaildomain.com",
+                            EmailAddress = "user@example.com",
                             Name = "Jane Doe",
                             UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                         },
