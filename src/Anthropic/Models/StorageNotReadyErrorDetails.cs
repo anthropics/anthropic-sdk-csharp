@@ -10,7 +10,7 @@ namespace Anthropic.Models;
 
 /// <summary>
 /// This workspace isn't ready yet: it's still being connected to its storage. Try
-/// again in a few minutes.
+/// again in a minute.
 /// </summary>
 [JsonConverter(
     typeof(JsonModelConverter<StorageNotReadyErrorDetails, StorageNotReadyErrorDetailsFromRaw>)
