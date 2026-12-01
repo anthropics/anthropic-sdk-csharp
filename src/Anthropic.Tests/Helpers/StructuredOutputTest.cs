@@ -673,6 +673,19 @@ public class StructuredOutputTest
     }
 
     [Fact]
+    public void Parsed_NamesTheFailingPropertyWhenContentIsTruncated()
+    {
+        var block = new StructuredContentBlock<SimpleModel>(
+            new TextBlock { Text = """{"name":"Alice","age":""", Citations = null }
+        );
+
+        var exception = Assert.Throws<AnthropicInvalidDataException>(() => block.Parsed());
+
+        var inner = Assert.IsType<JsonException>(exception.InnerException);
+        Assert.Equal("$.age", inner.Path);
+    }
+
+    [Fact]
     public async Task BetaParsed_ReturnsTypedResult()
     {
         var mockService = new Mock<Anthropic.Services.Beta.IMessageService>();
@@ -725,6 +738,19 @@ public class StructuredOutputTest
         );
 
         Assert.Throws<AnthropicInvalidDataException>(() => message.Content[0].Parsed());
+    }
+
+    [Fact]
+    public void BetaParsed_NamesTheFailingPropertyWhenContentIsTruncated()
+    {
+        var block = new BetaStructuredContentBlock<SimpleModel>(
+            new BetaTextBlock { Text = """{"name":"Alice","age":""", Citations = null }
+        );
+
+        var exception = Assert.Throws<AnthropicInvalidDataException>(() => block.Parsed());
+
+        var inner = Assert.IsType<JsonException>(exception.InnerException);
+        Assert.Equal("$.age", inner.Path);
     }
 
     // =========================================================================
