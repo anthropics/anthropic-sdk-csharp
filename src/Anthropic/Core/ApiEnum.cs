@@ -115,7 +115,18 @@ public record class ApiEnum<TRaw, TEnum>
 
     [return: NotNullIfNotNull("value")]
     public static implicit operator TRaw?(ApiEnum<TRaw, TEnum>? value) =>
-        value is null ? default : value.Raw();
+        value is null
+            ? (
+                // TRaw has no constraint, so when it's a value type such as double, TRaw? is plain TRaw and can't be null.
+                // Throw instead of returning default, which would silently turn a null ApiEnum into 0 or false.
+                typeof(TRaw).IsValueType
+                    ? throw new ArgumentNullException(
+                        nameof(value),
+                        $"Cannot convert a null ApiEnum to {typeof(TRaw).Name}. Check for null first, or use ?.Raw() to get a nullable {typeof(TRaw).Name}."
+                    )
+                    : default(TRaw)
+            )
+            : value.Raw();
 
     public static implicit operator TEnum(ApiEnum<TRaw, TEnum> value) => value.Value();
 
