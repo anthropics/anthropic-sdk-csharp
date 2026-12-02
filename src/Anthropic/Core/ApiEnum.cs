@@ -128,7 +128,17 @@ public record class ApiEnum<TRaw, TEnum>
             )
             : value.Raw();
 
-    public static implicit operator TEnum(ApiEnum<TRaw, TEnum> value) => value.Value();
+    public static implicit operator TEnum(ApiEnum<TRaw, TEnum> value) =>
+        (
+            value
+            ?? throw new ArgumentNullException(
+                nameof(value),
+                $"Cannot convert a null ApiEnum to {typeof(TEnum).Name}. Check for null first, or assign it to a nullable {typeof(TEnum).Name} instead."
+            )
+        ).Value();
+
+    [return: NotNullIfNotNull("value")]
+    public static implicit operator TEnum?(ApiEnum<TRaw, TEnum>? value) => value?.Value();
 
     public static implicit operator ApiEnum<TRaw, TEnum>(TRaw value) =>
         new(JsonSerializer.SerializeToElement(value, ModelBase.SerializerOptions));
