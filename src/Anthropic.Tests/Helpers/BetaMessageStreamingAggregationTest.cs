@@ -11,7 +11,7 @@ using Moq;
 using static Anthropic.Tests.TestHelpers.ReflectionTripwire;
 using Messages = Anthropic.Models.Messages;
 
-namespace Anthropic.Tests.Services.Beta;
+namespace Anthropic.Tests.Helpers;
 
 public class BetaMessageStreamingAggregationTest
 {
