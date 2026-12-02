@@ -77,14 +77,38 @@ public class IOExceptionTest : TestBase
         }
     }
 
-    sealed class UnreadableStream : MemoryStream
+    sealed class UnreadableStream : Stream
     {
         public IOException ReadFailure { get; } = new("unreadable");
+
+        public override bool CanRead => true;
+
+        public override bool CanSeek => false;
+
+        public override bool CanWrite => false;
+
+        public override long Length => throw new NotSupportedException();
+
+        public override long Position
+        {
+            get => throw new NotSupportedException();
+            set => throw new NotSupportedException();
+        }
 
         public override int Read(byte[] _buffer, int _offset, int _count)
         {
             throw ReadFailure;
         }
+
+        public override void Flush() => throw new NotSupportedException();
+
+        public override long Seek(long _offset, SeekOrigin _origin) =>
+            throw new NotSupportedException();
+
+        public override void SetLength(long _value) => throw new NotSupportedException();
+
+        public override void Write(byte[] _buffer, int _offset, int _count) =>
+            throw new NotSupportedException();
     }
 
     [Fact]
