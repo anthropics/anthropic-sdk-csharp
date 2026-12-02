@@ -601,7 +601,7 @@ public class AnthropicBedrockMantleClientTests : IDisposable
         );
 
         Assert.Equal("msg_x", message.ID);
-        Assert.Equal("?tag%5b%5d=b&tag%5b%5d=a", gateway.VerifiedRequestUris.Single().Query);
+        Assert.Equal("?tag%5B%5D=b&tag%5B%5D=a", gateway.VerifiedRequestUris.Single().Query);
     }
 
     [Fact]

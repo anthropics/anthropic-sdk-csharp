@@ -145,7 +145,7 @@ public class ExternalStorageListParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.anthropic.com/v1/organizations/external_storage?limit=1&page=page&user_profile_ids%5b%5d=string"
+                    "https://api.anthropic.com/v1/organizations/external_storage?limit=1&page=page&user_profile_ids%5B%5D=string"
                 ),
                 url
             )

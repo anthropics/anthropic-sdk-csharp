@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Globalization;
 using System.Linq;
+using System.Net;
 using System.Net.Http;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
-using System.Web;
 using Anthropic.Exceptions;
 
 namespace Anthropic.Core;
@@ -222,9 +222,9 @@ public abstract record class ParamsBase
                     sb.Append('&');
                 }
                 first = false;
-                sb.Append(HttpUtility.UrlEncode(key));
+                sb.Append(WebUtility.UrlEncode(key));
                 sb.Append('=');
-                sb.Append(HttpUtility.UrlEncode(value));
+                sb.Append(WebUtility.UrlEncode(value));
             }
         }
         return sb.ToString().Replace("+", "%20");
