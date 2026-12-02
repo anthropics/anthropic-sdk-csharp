@@ -106,6 +106,53 @@ public class SseTest : TestBase
         }
     }
 
+    /// <summary>A body whose connection drops before any of it arrives.</summary>
+    sealed class DroppedStream : System.IO.Stream
+    {
+        public override bool CanRead => true;
+
+        public override bool CanSeek => false;
+
+        public override bool CanWrite => false;
+
+        public override long Length => throw new System.NotSupportedException();
+
+        public override long Position
+        {
+            get => throw new System.NotSupportedException();
+            set => throw new System.NotSupportedException();
+        }
+
+        public override void Flush() { }
+
+        public override int Read(byte[] buffer, int offset, int count) =>
+            throw new System.IO.IOException("Connection reset");
+
+        public override long Seek(long offset, System.IO.SeekOrigin origin) =>
+            throw new System.NotSupportedException();
+
+        public override void SetLength(long value) => throw new System.NotSupportedException();
+
+        public override void Write(byte[] buffer, int offset, int count) =>
+            throw new System.NotSupportedException();
+    }
+
+    [Fact]
+    public async Task SseDroppedConnection_RaisesIOException()
+    {
+        var resp = new HttpResponseMessage() { Content = new StreamContent(new DroppedStream()) };
+
+        await Assert.ThrowsAsync<AnthropicIOException>(async () =>
+        {
+            await foreach (
+                var message in Sse.Enumerate<JsonElement>(
+                    resp,
+                    TestContext.Current.CancellationToken
+                )
+            ) { }
+        });
+    }
+
     [Fact]
     public async Task SseEventError_MessageHasNoStatus()
     {
