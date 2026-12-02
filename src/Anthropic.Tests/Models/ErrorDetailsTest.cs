@@ -143,6 +143,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void OrganizationUrlFetchDisabledValidationWorks()
+    {
+        ErrorDetails value = new OrganizationUrlFetchDisabledErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
     public void RequestBodyEncodingInvalidValidationWorks()
     {
         ErrorDetails value = new RequestBodyEncodingInvalidErrorDetails();
@@ -1239,6 +1246,19 @@ public class ErrorDetailsTest : TestBase
     public void OrganizationOnHoldSerializationRoundtripWorks()
     {
         ErrorDetails value = new OrganizationOnHoldErrorDetails() { AppealUrl = "appeal_url" };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void OrganizationUrlFetchDisabledSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new OrganizationUrlFetchDisabledErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -3059,6 +3079,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void OrganizationUrlFetchDisabledErrorCodeWorks()
+    {
+        ErrorDetails value = new OrganizationUrlFetchDisabledErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.OrganizationUrlFetchDisabled, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void RequestBodyEncodingInvalidErrorCodeWorks()
     {
         ErrorDetails value = new RequestBodyEncodingInvalidErrorDetails();
@@ -4090,6 +4117,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.CompactionToolChangesMismatch)]
     [InlineData(ErrorDetailsErrorCode.ImageDimensionsTooLarge)]
     [InlineData(ErrorDetailsErrorCode.OrganizationOnHold)]
+    [InlineData(ErrorDetailsErrorCode.OrganizationUrlFetchDisabled)]
     [InlineData(ErrorDetailsErrorCode.RequestBodyEncodingInvalid)]
     [InlineData(ErrorDetailsErrorCode.RequestBodyEncodingUnsupported)]
     [InlineData(ErrorDetailsErrorCode.ThreadAlreadyContinued)]
@@ -4276,6 +4304,11 @@ public class ErrorDetailsErrorCodeTest : TestBase
         "image_dimensions_too_large"
     )]
     [InlineData(ErrorDetailsErrorCode.OrganizationOnHold, 13, "organization_on_hold")]
+    [InlineData(
+        ErrorDetailsErrorCode.OrganizationUrlFetchDisabled,
+        1454133132,
+        "organization_url_fetch_disabled"
+    )]
     [InlineData(
         ErrorDetailsErrorCode.RequestBodyEncodingInvalid,
         14,

@@ -21,6 +21,7 @@ src/Anthropic.Tests/Models/LinkedOrganizationSpendLimitReachedErrorDetailsTest.c
 src/Anthropic.Tests/Models/NotFoundErrorTest.cs
 src/Anthropic.Tests/Models/OrganizationOnHoldErrorDetailsTest.cs
 src/Anthropic.Tests/Models/OrganizationTypeNotSupportedErrorDetailsTest.cs
+src/Anthropic.Tests/Models/OrganizationUrlFetchDisabledErrorDetailsTest.cs
 src/Anthropic.Tests/Models/OverloadedErrorTest.cs
 src/Anthropic.Tests/Models/ParentOrganizationRequiredErrorDetailsTest.cs
 src/Anthropic.Tests/Models/PermissionErrorTest.cs

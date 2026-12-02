@@ -491,6 +491,15 @@ public class AnthropicExceptionFactory
                 WorkspaceID = response?.WorkspaceID,
                 RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
+        [(400, "organization_url_fetch_disabled")] = (statusCode, responseBody, response) =>
+            new AnthropicOrganizationUrlFetchDisabledException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
         [(400, "parent_organization_required")] = (statusCode, responseBody, response) =>
             new AnthropicParentOrganizationRequiredException()
             {
