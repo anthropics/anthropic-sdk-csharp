@@ -10,8 +10,7 @@ namespace Anthropic.Models.Organization.RbacGroups;
 
 /// <summary>
 /// Update an RBAC Group's name. Groups provisioned by an identity provider (source
-/// type `"scim"`) cannot be modified via the API while an organization in the tenant
-/// uses SCIM provisioning.
+/// type `"scim"`) cannot be modified via the API.
 ///
 /// <para>The RBAC Groups API is available to Claude Enterprise organizations only.</para>
 ///
