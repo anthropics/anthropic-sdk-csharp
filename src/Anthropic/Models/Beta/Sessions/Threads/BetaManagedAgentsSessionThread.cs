@@ -199,6 +199,9 @@ public sealed record class BetaManagedAgentsSessionThread : JsonModel
         _ = this.WorkflowRunID;
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(json, "mcp_servers.url");
+
     public BetaManagedAgentsSessionThread()
     {
         this.Type = JsonSerializer.SerializeToElement("session_thread");
@@ -570,9 +573,12 @@ public record class Agent : ModelBase
     }
 
     public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(this.Json),
-            ModelBase.ToStringSerializerOptions
+        FriendlyJsonPrinter.Redact(
+            JsonSerializer.Serialize(
+                FriendlyJsonPrinter.PrintValue(this.Json),
+                ModelBase.ToStringSerializerOptions
+            ),
+            "mcp_servers.url"
         );
 
     internal override bool OwnsJson() => this._element.OwnsJson(this.Value);

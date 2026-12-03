@@ -38,6 +38,9 @@ public sealed record class BetaOrganizationWebhookEndpointSigningSecret : JsonMo
         _ = this.SigningSecret;
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(json, "signing_secret");
+
     public BetaOrganizationWebhookEndpointSigningSecret() { }
 
 #pragma warning disable CS8618

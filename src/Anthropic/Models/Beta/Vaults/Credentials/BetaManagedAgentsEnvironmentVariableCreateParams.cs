@@ -113,6 +113,9 @@ public sealed record class BetaManagedAgentsEnvironmentVariableCreateParams : Js
         this.InjectionLocation?.Validate();
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(json, "secret_value");
+
     public BetaManagedAgentsEnvironmentVariableCreateParams()
     {
         this.Type = JsonSerializer.SerializeToElement("environment_variable");

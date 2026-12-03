@@ -76,6 +76,9 @@ public sealed record class BetaManagedAgentsMcpOAuthRefreshUpdateParams : JsonMo
         this.TokenEndpointAuth?.Validate();
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(json, "refresh_token", "token_endpoint_auth.client_secret");
+
     public BetaManagedAgentsMcpOAuthRefreshUpdateParams() { }
 
 #pragma warning disable CS8618
@@ -367,9 +370,12 @@ public record class BetaManagedAgentsMcpOAuthRefreshUpdateParamsTokenEndpointAut
     }
 
     public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(this.Json),
-            ModelBase.ToStringSerializerOptions
+        FriendlyJsonPrinter.Redact(
+            JsonSerializer.Serialize(
+                FriendlyJsonPrinter.PrintValue(this.Json),
+                ModelBase.ToStringSerializerOptions
+            ),
+            "client_secret"
         );
 
     internal override bool OwnsJson() => this._element.OwnsJson(this.Value);

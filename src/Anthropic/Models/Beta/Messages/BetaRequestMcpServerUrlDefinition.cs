@@ -81,6 +81,9 @@ public sealed record class BetaRequestMcpServerUrlDefinition : JsonModel
         this.ToolConfiguration?.Validate();
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(json, "url", "authorization_token");
+
     public BetaRequestMcpServerUrlDefinition()
     {
         this.Type = JsonSerializer.SerializeToElement("url");

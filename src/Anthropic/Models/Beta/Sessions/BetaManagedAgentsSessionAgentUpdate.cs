@@ -93,6 +93,9 @@ public sealed record class BetaManagedAgentsSessionAgentUpdate : JsonModel
         }
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(json, "mcp_servers.url");
+
     public BetaManagedAgentsSessionAgentUpdate() { }
 
 #pragma warning disable CS8618

@@ -87,6 +87,8 @@ public sealed record class WebhookListPageResponse : JsonModel
         _ = this.LastID;
     }
 
+    internal override string Redact(string json) => FriendlyJsonPrinter.Redact(json, "data.url");
+
     public WebhookListPageResponse() { }
 
 #pragma warning disable CS8618

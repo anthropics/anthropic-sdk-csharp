@@ -67,6 +67,9 @@ public sealed record class BetaManagedAgentsStaticBearerCreateParams : JsonModel
         }
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(json, "token", "mcp_server_url");
+
     public BetaManagedAgentsStaticBearerCreateParams()
     {
         this.Type = JsonSerializer.SerializeToElement("static_bearer");

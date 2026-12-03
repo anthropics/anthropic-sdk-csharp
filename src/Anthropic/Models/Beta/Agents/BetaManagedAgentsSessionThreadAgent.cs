@@ -194,6 +194,9 @@ public sealed record class BetaManagedAgentsSessionThreadAgent : JsonModel
         _ = this.Version;
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(json, "mcp_servers.url");
+
     public BetaManagedAgentsSessionThreadAgent()
     {
         this.Type = JsonSerializer.SerializeToElement("agent");

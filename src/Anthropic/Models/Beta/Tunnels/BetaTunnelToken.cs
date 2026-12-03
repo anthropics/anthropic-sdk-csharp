@@ -61,6 +61,9 @@ public sealed record class BetaTunnelToken : JsonModel
         }
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(json, "tunnel_token");
+
     public BetaTunnelToken()
     {
         this.Type = JsonSerializer.SerializeToElement("tunnel_token");

@@ -159,6 +159,9 @@ public sealed record class BetaManagedAgentsCredential : JsonModel
         _ = this.DisplayName;
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(json, "auth.mcp_server_url", "refresh.token_endpoint");
+
     public BetaManagedAgentsCredential()
     {
         this.Type = JsonSerializer.SerializeToElement("vault_credential");
@@ -499,9 +502,13 @@ public record class BetaManagedAgentsCredentialAuth : ModelBase
     }
 
     public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(this.Json),
-            ModelBase.ToStringSerializerOptions
+        FriendlyJsonPrinter.Redact(
+            JsonSerializer.Serialize(
+                FriendlyJsonPrinter.PrintValue(this.Json),
+                ModelBase.ToStringSerializerOptions
+            ),
+            "mcp_server_url",
+            "refresh.token_endpoint"
         );
 
     internal override bool OwnsJson() => this._element.OwnsJson(this.Value);

@@ -110,6 +110,9 @@ public sealed record class BetaManagedAgentsGitHubRepositoryResourceParams : Jso
         _ = this.MountPath;
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(json, "authorization_token");
+
     public BetaManagedAgentsGitHubRepositoryResourceParams()
     {
         this.Type = JsonSerializer.SerializeToElement("github_repository");

@@ -167,6 +167,9 @@ public sealed record class BetaManagedAgentsInlineAgent : JsonModel
         }
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(json, "mcp_servers.url");
+
     public BetaManagedAgentsInlineAgent()
     {
         this.Type = JsonSerializer.SerializeToElement("inline");

@@ -79,6 +79,9 @@ public sealed record class SessionListPageResponse : JsonModel
         _ = this.PrevPage;
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(json, "mcp_servers.url");
+
     public SessionListPageResponse() { }
 
 #pragma warning disable CS8618

@@ -217,6 +217,9 @@ public sealed record class BetaManagedAgentsAgentWithOverridesParams : JsonModel
         _ = this.Version;
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(json, "mcp_servers.url");
+
     public BetaManagedAgentsAgentWithOverridesParams()
     {
         this.Type = JsonSerializer.SerializeToElement("agent_with_overrides");

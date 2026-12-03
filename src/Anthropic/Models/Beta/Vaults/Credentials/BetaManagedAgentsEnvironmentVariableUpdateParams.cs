@@ -98,6 +98,9 @@ public sealed record class BetaManagedAgentsEnvironmentVariableUpdateParams : Js
         _ = this.SecretValue;
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(json, "secret_value");
+
     public BetaManagedAgentsEnvironmentVariableUpdateParams()
     {
         this.Type = JsonSerializer.SerializeToElement("environment_variable");

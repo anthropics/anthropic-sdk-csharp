@@ -73,6 +73,8 @@ public sealed record class BetaUserProfileActionUrl : JsonModel
         _ = this.Url;
     }
 
+    internal override string Redact(string json) => FriendlyJsonPrinter.Redact(json, "url");
+
     public BetaUserProfileActionUrl()
     {
         this.Type = JsonSerializer.SerializeToElement("user_profile_action_url");
