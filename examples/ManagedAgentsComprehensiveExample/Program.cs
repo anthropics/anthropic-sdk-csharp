@@ -24,6 +24,8 @@ var githubToken =
         "GITHUB_TOKEN is required (use a fine-grained PAT with public-repo read only)"
     );
 
+using var skillStream = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "greeting-SKILL.md"));
+
 // Create an environment
 var environment = await client.Beta.Environments.Create(
     new EnvironmentCreateParams { Name = "comprehensive-example-environment" }
@@ -52,7 +54,6 @@ Console.WriteLine($"Created credential: {credential.ID}");
 
 // Upload a custom skill
 var skillTitle = $"comprehensive-greeting-{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}";
-using var skillStream = File.OpenRead("greeting-SKILL.md");
 var skill = await client.Skills.Create(
     new SkillCreateParams
     {
