@@ -31,8 +31,8 @@ public sealed record class BetaComplianceReviewItem : JsonModel
     }
 
     /// <summary>
-    /// For a message, who sent it. Null when no sender was recorded. New types can
-    /// appear, so accept a type that you don't know.
+    /// For a message, who it is attributed to. Null when no sender was recorded.
+    /// New types can appear, so accept a type that you don't know.
     /// </summary>
     public required BetaComplianceReviewActor? Actor
     {
