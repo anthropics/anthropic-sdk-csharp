@@ -121,7 +121,7 @@ public class HttpResponse : IDisposable
         }
         catch (HttpRequestException e)
         {
-            throw new AnthropicIOException("I/O Exception", e);
+            throw new AnthropicIOException(this.RawMessage.RequestMessage?.RequestUri, e);
         }
     }
 

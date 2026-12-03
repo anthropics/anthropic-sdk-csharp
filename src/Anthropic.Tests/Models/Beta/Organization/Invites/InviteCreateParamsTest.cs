@@ -14,12 +14,12 @@ public class InviteCreateParamsTest : TestBase
     {
         var parameters = new InviteCreateParams
         {
-            Email = "user@emaildomain.com",
+            Email = "user@example.com",
             Role = Role.User,
             RbacGroupIds = ["string"],
         };
 
-        string expectedEmail = "user@emaildomain.com";
+        string expectedEmail = "user@example.com";
         ApiEnum<string, Role> expectedRole = Role.User;
         List<string> expectedRbacGroupIds = ["string"];
 
@@ -36,11 +36,7 @@ public class InviteCreateParamsTest : TestBase
     [Fact]
     public void OptionalNonNullableParamsUnsetAreNotSet_Works()
     {
-        var parameters = new InviteCreateParams
-        {
-            Email = "user@emaildomain.com",
-            Role = Role.User,
-        };
+        var parameters = new InviteCreateParams { Email = "user@example.com", Role = Role.User };
 
         Assert.Null(parameters.RbacGroupIds);
         Assert.False(parameters.RawBodyData.ContainsKey("rbac_group_ids"));
@@ -51,7 +47,7 @@ public class InviteCreateParamsTest : TestBase
     {
         var parameters = new InviteCreateParams
         {
-            Email = "user@emaildomain.com",
+            Email = "user@example.com",
             Role = Role.User,
 
             // Null should be interpreted as omitted for these properties
@@ -67,7 +63,7 @@ public class InviteCreateParamsTest : TestBase
     {
         var parameters = new InviteCreateParams
         {
-            Email = "user@emaildomain.com",
+            Email = "user@example.com",
             Role = Role.User,
             RbacGroupIds = ["string"],
         } with
@@ -83,7 +79,7 @@ public class InviteCreateParamsTest : TestBase
     [Fact]
     public void Url_Works()
     {
-        InviteCreateParams parameters = new() { Email = "user@emaildomain.com", Role = Role.User };
+        InviteCreateParams parameters = new() { Email = "user@example.com", Role = Role.User };
 
         var url = parameters.Url(new() { ApiKey = "my-anthropic-api-key" });
 
@@ -97,7 +93,7 @@ public class InviteCreateParamsTest : TestBase
     {
         var parameters = new InviteCreateParams
         {
-            Email = "user@emaildomain.com",
+            Email = "user@example.com",
             Role = Role.User,
             RbacGroupIds = ["string"],
         };

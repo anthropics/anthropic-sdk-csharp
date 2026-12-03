@@ -14,12 +14,12 @@ public class TunnelCreateParamsTest : TestBase
     {
         var parameters = new TunnelCreateParams
         {
-            DisplayName = "x",
+            DisplayName = "Internal MCP servers",
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
             WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
         };
 
-        string expectedDisplayName = "x";
+        string expectedDisplayName = "Internal MCP servers";
         List<ApiEnum<string, AnthropicBeta>> expectedBetas = [AnthropicBeta.ComputerUse2024_10_22];
         string expectedWorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy";
 
@@ -36,7 +36,7 @@ public class TunnelCreateParamsTest : TestBase
     [Fact]
     public void OptionalNonNullableParamsUnsetAreNotSet_Works()
     {
-        var parameters = new TunnelCreateParams { DisplayName = "x" };
+        var parameters = new TunnelCreateParams { DisplayName = "Internal MCP servers" };
 
         Assert.Null(parameters.Betas);
         Assert.False(parameters.RawHeaderData.ContainsKey("anthropic-beta"));
@@ -49,7 +49,7 @@ public class TunnelCreateParamsTest : TestBase
     {
         var parameters = new TunnelCreateParams
         {
-            DisplayName = "x",
+            DisplayName = "Internal MCP servers",
 
             // Null should be interpreted as omitted for these properties
             Betas = null,
@@ -67,7 +67,7 @@ public class TunnelCreateParamsTest : TestBase
     {
         var parameters = new TunnelCreateParams
         {
-            DisplayName = "x",
+            DisplayName = "Internal MCP servers",
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
             WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
         } with
@@ -148,7 +148,7 @@ public class TunnelCreateParamsTest : TestBase
     {
         var parameters = new TunnelCreateParams
         {
-            DisplayName = "x",
+            DisplayName = "Internal MCP servers",
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
             WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
         };

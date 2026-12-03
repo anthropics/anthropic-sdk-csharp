@@ -375,6 +375,11 @@ public record class BetaManagedAgentsMcpToolsetDefaultConfigParamsPermissionPoli
             ModelBase.ToStringSerializerOptions
         );
 
+    internal override bool OwnsJson() => this._element.OwnsJson(this.Value);
+
+    internal void WriteTo(Utf8JsonWriter writer, JsonSerializerOptions options) =>
+        this._element.WriteTo(this.Value, writer, options);
+
     int VariantIndex()
     {
         return this.Value switch
@@ -483,7 +488,13 @@ sealed class BetaManagedAgentsMcpToolsetDefaultConfigParamsPermissionPolicyConve
         JsonSerializerOptions options
     )
     {
-        JsonSerializer.Serialize(writer, value?.Json, options);
+        if (value == null)
+        {
+            writer.WriteNullValue();
+            return;
+        }
+
+        value.WriteTo(writer, options);
     }
 }
 

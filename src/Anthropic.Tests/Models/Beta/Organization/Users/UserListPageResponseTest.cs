@@ -20,7 +20,7 @@ public class UserListPageResponseTest : TestBase
                 {
                     ID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                     AddedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
-                    Email = "user@emaildomain.com",
+                    Email = "user@example.com",
                     Name = "Jane Doe",
                     Role = BetaOrganizationRole.Admin,
                 },
@@ -36,7 +36,7 @@ public class UserListPageResponseTest : TestBase
             {
                 ID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                 AddedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
-                Email = "user@emaildomain.com",
+                Email = "user@example.com",
                 Name = "Jane Doe",
                 Role = BetaOrganizationRole.Admin,
             },
@@ -66,7 +66,7 @@ public class UserListPageResponseTest : TestBase
                 {
                     ID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                     AddedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
-                    Email = "user@emaildomain.com",
+                    Email = "user@example.com",
                     Name = "Jane Doe",
                     Role = BetaOrganizationRole.Admin,
                 },
@@ -96,7 +96,7 @@ public class UserListPageResponseTest : TestBase
                 {
                     ID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                     AddedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
-                    Email = "user@emaildomain.com",
+                    Email = "user@example.com",
                     Name = "Jane Doe",
                     Role = BetaOrganizationRole.Admin,
                 },
@@ -119,7 +119,7 @@ public class UserListPageResponseTest : TestBase
             {
                 ID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                 AddedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
-                Email = "user@emaildomain.com",
+                Email = "user@example.com",
                 Name = "Jane Doe",
                 Role = BetaOrganizationRole.Admin,
             },
@@ -149,7 +149,7 @@ public class UserListPageResponseTest : TestBase
                 {
                     ID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                     AddedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
-                    Email = "user@emaildomain.com",
+                    Email = "user@example.com",
                     Name = "Jane Doe",
                     Role = BetaOrganizationRole.Admin,
                 },
@@ -173,7 +173,7 @@ public class UserListPageResponseTest : TestBase
                 {
                     ID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                     AddedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
-                    Email = "user@emaildomain.com",
+                    Email = "user@example.com",
                     Name = "Jane Doe",
                     Role = BetaOrganizationRole.Admin,
                 },

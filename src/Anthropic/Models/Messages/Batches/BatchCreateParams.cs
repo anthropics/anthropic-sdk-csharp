@@ -303,8 +303,9 @@ public sealed record class Params : JsonModel
     /// <summary>
     /// The maximum number of tokens to generate before stopping.
     ///
-    /// <para>Note that our models may stop _before_ reaching this maximum. This parameter
-    /// only specifies the absolute maximum number of tokens to generate.</para>
+    /// <para>Note that our models may stop _before_ reaching this maximum. The limit
+    /// applies to each call to the requested model. A request that uses server tools
+    /// can call the model more than once, so `usage.output_tokens` can exceed `max_tokens`.</para>
     ///
     /// <para>Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pre-warming-the-cache)
     /// without generating a response.</para>
@@ -1127,6 +1128,11 @@ public record class ParamsSystem : ModelBase
             ModelBase.ToStringSerializerOptions
         );
 
+    internal override bool OwnsJson() => this._element.OwnsJson(this.Value);
+
+    internal void WriteTo(Utf8JsonWriter writer, JsonSerializerOptions options) =>
+        this._element.WriteTo(this.Value, writer, options);
+
     int VariantIndex()
     {
         return this.Value switch
@@ -1186,6 +1192,6 @@ sealed class ParamsSystemConverter : JsonConverter<ParamsSystem>
         JsonSerializerOptions options
     )
     {
-        JsonSerializer.Serialize(writer, value.Json, options);
+        value.WriteTo(writer, options);
     }
 }

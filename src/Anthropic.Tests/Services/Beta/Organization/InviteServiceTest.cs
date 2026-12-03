@@ -11,7 +11,7 @@ public class InviteServiceTest : TestBase
         var betaOrganizationInvite = await this
             .client.WithQuery("beta=true")
             .Beta.Organization.Invites.Create(
-                new() { Email = "user@emaildomain.com", Role = Role.User },
+                new() { Email = "user@example.com", Role = Role.User },
                 TestContext.Current.CancellationToken
             );
         betaOrganizationInvite.Validate();

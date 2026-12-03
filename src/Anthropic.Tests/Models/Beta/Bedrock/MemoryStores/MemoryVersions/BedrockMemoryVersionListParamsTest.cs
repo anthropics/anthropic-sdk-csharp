@@ -234,7 +234,7 @@ public class BedrockMemoryVersionListParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.anthropic.com/v1/memory_stores/memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd/memory_versions?created_at%5bgte%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at%5blte%5d=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_by_me=true&limit=0&memory_id=memory_id&operation=created&page=page&session_id=session_id&session_thread_id=session_thread_id&tool_use_id=tool_use_id&view=basic"
+                    "https://api.anthropic.com/v1/memory_stores/memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd/memory_versions?created_at%5Bgte%5D=2019-12-27T18%3A11%3A19.117%2B00%3A00&created_at%5Blte%5D=2019-12-27T18%3A11%3A19.117%2B00%3A00&created_by_me=true&limit=0&memory_id=memory_id&operation=created&page=page&session_id=session_id&session_thread_id=session_thread_id&tool_use_id=tool_use_id&view=basic"
                 ),
                 url
             )

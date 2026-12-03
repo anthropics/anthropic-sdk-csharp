@@ -32,7 +32,7 @@ public class SlackWorkspaceServiceTest : TestBase
                         Enabled = true,
                         EnvironmentID = "x",
                         GuestPolicy = new BetaClaudeTagGuestPolicyAllow(),
-                        Instructions = "instructions",
+                        Instructions = "Keep replies short.",
                         Model = "x",
                         ReplyMode = new BetaClaudeTagReplyModeAutomatic(),
                     },

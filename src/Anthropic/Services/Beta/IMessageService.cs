@@ -59,6 +59,7 @@ public interface IMessageService
     /// <exception cref="AnthropicCompactionToolChangesMismatchException"/>
     /// <exception cref="AnthropicImageDimensionsTooLargeException"/>
     /// <exception cref="AnthropicOrganizationOnHoldException"/>
+    /// <exception cref="AnthropicOrganizationUrlFetchDisabledException"/>
     /// <exception cref="AnthropicRequestBodyEncodingInvalidException"/>
     /// <exception cref="AnthropicRequestBodyEncodingUnsupportedException"/>
     /// <exception cref="AnthropicThreadAlreadyContinuedException"/>
@@ -111,6 +112,7 @@ public interface IMessageService
     /// <exception cref="AnthropicCompactionToolChangesMismatchException"/>
     /// <exception cref="AnthropicImageDimensionsTooLargeException"/>
     /// <exception cref="AnthropicOrganizationOnHoldException"/>
+    /// <exception cref="AnthropicOrganizationUrlFetchDisabledException"/>
     /// <exception cref="AnthropicRequestBodyEncodingInvalidException"/>
     /// <exception cref="AnthropicRequestBodyEncodingUnsupportedException"/>
     /// <exception cref="AnthropicThreadAlreadyContinuedException"/>
@@ -156,6 +158,7 @@ public interface IMessageService
     /// <exception cref="AnthropicCompactionSignatureInvalidException"/>
     /// <exception cref="AnthropicCompactionToolChangesMismatchException"/>
     /// <exception cref="AnthropicOrganizationOnHoldException"/>
+    /// <exception cref="AnthropicOrganizationUrlFetchDisabledException"/>
     /// <exception cref="AnthropicRequestBodyEncodingInvalidException"/>
     /// <exception cref="AnthropicRequestBodyEncodingUnsupportedException"/>
     /// <exception cref="AnthropicToolNameConflictException"/>
