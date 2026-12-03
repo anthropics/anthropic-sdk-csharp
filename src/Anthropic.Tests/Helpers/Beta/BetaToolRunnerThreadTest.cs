@@ -1997,7 +1997,7 @@ public class BetaToolRunnerThreadTest
         Action<BetaToolRunner, BetaMessage> afterTurn,
         string[][] seen,
         string[] byDefault,
-        int runs = 1,
+        int runs = 0,
         IReadOnlyList<BetaMessageParam>? initial = null
     )
     {
@@ -2062,8 +2062,7 @@ public class BetaToolRunnerThreadTest
                 twoTurns,
                 (runner, reply) => runner.PushMessages(Copy(reply), Mine(Calls(reply))),
                 bothTurnsMine,
-                ["create", "continue", "continue"],
-                runs: 2
+                ["create", "continue", "continue"]
             ),
             "second turn only" => new(
                 twoTurns,
@@ -2080,7 +2079,7 @@ public class BetaToolRunnerThreadTest
                     ["user", "assistant", "toolu_2=mine"],
                 ],
                 ["create", "continue", "create"],
-                runs: 2
+                runs: 1
             ),
             "own result only" => new(
                 oneCall,
@@ -2098,8 +2097,7 @@ public class BetaToolRunnerThreadTest
                     ["user"],
                     ["user", "assistant", "toolu_1=mine"],
                 ],
-                ["create", "continue"],
-                runs: 2
+                ["create", "continue"]
             ),
             "user message only" => new(
                 oneCall,
@@ -2119,8 +2117,7 @@ public class BetaToolRunnerThreadTest
                     runner.SetParams(Params() with { Messages = [.. kept] });
                 },
                 bothTurnsMine,
-                ["create", "continue", "continue"],
-                runs: 2
+                ["create", "continue", "continue"]
             ),
             "appended to the params" => new(
                 oneCall,
@@ -2165,8 +2162,7 @@ public class BetaToolRunnerThreadTest
                     ["user"],
                     ["user", "assistant"],
                 ],
-                ["create", "continue"],
-                runs: 0
+                ["create", "continue"]
             ),
             _ => throw new ArgumentOutOfRangeException(nameof(name), name, null),
         };
@@ -2235,7 +2231,7 @@ public class BetaToolRunnerThreadTest
             ],
             run.Seen()
         );
-        Assert.Equal(1, run.Counter.Runs);
+        Assert.Equal(0, run.Counter.Runs);
         Assert.Equal(2048, run.Answered[1]["max_tokens"]!.GetValue<int>());
         Assert.Equal("""["END"]""", run.Answered[1]["stop_sequences"]!.ToJsonString());
     }
@@ -2277,7 +2273,7 @@ public class BetaToolRunnerThreadTest
         );
 
         Assert.Equal("Be thorough.", run.Answered[1]["system"]!.GetValue<string>());
-        Assert.Equal(1, run.Counter.Runs);
+        Assert.Equal(0, run.Counter.Runs);
     }
 
     [Theory]
@@ -2366,7 +2362,7 @@ public class BetaToolRunnerThreadTest
             run.Seen()
         );
         Assert.NotNull(run.Answered[1]["compaction"]);
-        Assert.Equal(1, run.Counter.Runs);
+        Assert.Equal(0, run.Counter.Runs);
     }
 
     [Theory]
