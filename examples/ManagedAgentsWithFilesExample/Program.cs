@@ -9,6 +9,8 @@ using Anthropic.Models.Beta.Sessions.Events;
 // Configured using the ANTHROPIC_API_KEY environment variable
 var client = new AnthropicClient();
 
+using var fileStream = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "data.csv"));
+
 // Create an environment
 var environment = await client.Beta.Environments.Create(
     new EnvironmentCreateParams { Name = "files-example-environment" }
@@ -37,7 +39,6 @@ var agent = await client.Beta.Agents.Create(
 Console.WriteLine($"Created agent: {agent.ID}");
 
 // Upload a file using the Files API
-using var fileStream = File.OpenRead("data.csv");
 var file = await client.Beta.Files.Upload(
     new FileUploadParams
     {
