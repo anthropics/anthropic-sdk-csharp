@@ -432,7 +432,7 @@ sealed class AttachmentConverter : JsonConverter<Attachment>
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {
@@ -850,7 +850,7 @@ sealed class BetaExternalKeyProviderConfigConverter : JsonConverter<BetaExternal
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {

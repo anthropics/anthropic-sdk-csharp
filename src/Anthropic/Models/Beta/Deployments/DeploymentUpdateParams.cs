@@ -643,7 +643,7 @@ sealed class DeploymentUpdateParamsAgentConverter : JsonConverter<DeploymentUpda
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {
@@ -1029,7 +1029,7 @@ sealed class DeploymentUpdateParamsResourceConverter : JsonConverter<DeploymentU
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {

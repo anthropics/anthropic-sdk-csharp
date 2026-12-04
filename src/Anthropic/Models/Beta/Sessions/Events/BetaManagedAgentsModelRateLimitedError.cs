@@ -427,7 +427,7 @@ sealed class BetaManagedAgentsModelRateLimitedErrorRetryStatusConverter
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {

@@ -581,7 +581,7 @@ sealed class SkillConverter : JsonConverter<global::Anthropic.Models.Beta.Agents
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {
@@ -994,7 +994,7 @@ sealed class BetaManagedAgentsAgentToolConverter : JsonConverter<BetaManagedAgen
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {

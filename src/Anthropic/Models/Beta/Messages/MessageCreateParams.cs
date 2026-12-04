@@ -1046,7 +1046,7 @@ sealed class ContainerConverter : JsonConverter<Container?>
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         try
         {
             var deserialized = JsonSerializer.Deserialize<BetaContainerParams>(element, options);
@@ -1331,7 +1331,7 @@ sealed class FallbackCreditTokenConverter : JsonConverter<FallbackCreditToken?>
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         try
         {
             var deserialized = JsonSerializer.Deserialize<BetaFallbackCreditTokenParam>(
@@ -1712,7 +1712,7 @@ sealed class MessageCreateParamsSystemConverter : JsonConverter<MessageCreatePar
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         try
         {
             var deserialized = JsonSerializer.Deserialize<string>(element, options);

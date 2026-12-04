@@ -1714,7 +1714,7 @@ sealed class BetaBrowserToolUseBlockConverter : JsonConverter<BetaBrowserToolUse
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? name;
         try
         {

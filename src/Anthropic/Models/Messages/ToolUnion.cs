@@ -1352,7 +1352,7 @@ sealed class ToolUnionConverter : JsonConverter<ToolUnion>
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         try
         {
             var deserialized = JsonSerializer.Deserialize<Tool>(element, options);

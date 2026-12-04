@@ -236,7 +236,7 @@ sealed class BetaMessageContentParamConverter : JsonConverter<BetaMessageContent
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         try
         {
             var deserialized = JsonSerializer.Deserialize<string>(element, options);
