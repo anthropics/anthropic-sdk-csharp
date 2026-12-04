@@ -8,6 +8,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Anthropic.Core;
+using Anthropic.Exceptions;
 #if !NET
 using System.Runtime.InteropServices;
 #endif
@@ -223,7 +224,7 @@ public sealed class CredentialsFileProvider : IAccessTokenProvider
         }
         catch (HttpRequestException ex)
         {
-            throw new WorkloadIdentityException("Failed to connect to token endpoint.", ex);
+            throw new AnthropicIOException(request.RequestUri, ex);
         }
         catch (OperationCanceledException ex) when (!cancellationToken.IsCancellationRequested)
         {

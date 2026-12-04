@@ -10,6 +10,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Anthropic.Credentials;
+using Anthropic.Exceptions;
 
 namespace Anthropic.Tests.Credentials;
 
@@ -191,6 +192,68 @@ public class CredentialsFileProviderTests : IDisposable
             await provider.GetTokenAsync()
         );
         Assert.Equal(HttpStatusCode.TemporaryRedirect, ex.StatusCode);
+    }
+
+    [Fact]
+    public async Task Refresh_DroppedConnection_ThrowsIOException()
+    {
+        var path = WriteCredentialsFile(
+            new
+            {
+                version = "1.0",
+                type = "oauth_token",
+                access_token = "expired-token",
+                expires_at = DateTimeOffset.UtcNow.ToUnixTimeSeconds() - 100,
+                refresh_token = "refresh-tok",
+            }
+        );
+
+        var cause = new HttpRequestException("reset");
+        using var httpClient = new HttpClient(
+            new FakeHandler(_ => Task.FromException<HttpResponseMessage>(cause))
+        );
+        using var provider = new CredentialsFileProvider(
+            path,
+            "https://api.anthropic.com",
+            httpClient: httpClient
+        );
+
+        var ex = await Assert.ThrowsAsync<AnthropicIOException>(async () =>
+            await provider.GetTokenAsync(cancellationToken: TestContext.Current.CancellationToken)
+        );
+        Assert.Same(cause, ex.InnerException);
+    }
+
+    [Fact]
+    public async Task Refresh_DroppedResponseBody_ThrowsIOException()
+    {
+        var path = WriteCredentialsFile(
+            new
+            {
+                version = "1.0",
+                type = "oauth_token",
+                access_token = "expired-token",
+                expires_at = DateTimeOffset.UtcNow.ToUnixTimeSeconds() - 100,
+                refresh_token = "refresh-tok",
+            }
+        );
+
+        using var httpClient = new HttpClient(
+            new FakeHandler(_ =>
+                Task.FromResult(
+                    new HttpResponseMessage(HttpStatusCode.OK) { Content = new DroppedContent() }
+                )
+            )
+        );
+        using var provider = new CredentialsFileProvider(
+            path,
+            "https://api.anthropic.com",
+            httpClient: httpClient
+        );
+
+        await Assert.ThrowsAsync<AnthropicIOException>(async () =>
+            await provider.GetTokenAsync(cancellationToken: TestContext.Current.CancellationToken)
+        );
     }
 
     [Fact]

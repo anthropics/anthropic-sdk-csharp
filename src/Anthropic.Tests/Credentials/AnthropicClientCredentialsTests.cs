@@ -1392,6 +1392,43 @@ public class AnthropicClientCredentialsTests
     }
 
     [Fact]
+    public async Task TokenRequest_DroppedConnection_IsRetried()
+    {
+        var tokenHandler = new FakeHandler(
+            (_, callNumber) =>
+                callNumber == 1
+                    ? throw new HttpRequestException("reset")
+                    : new HttpResponseMessage(HttpStatusCode.OK)
+                    {
+                        Content = new StringContent("{\"access_token\": \"tok\"}"),
+                    }
+        );
+        var handler = new FakeHandler();
+
+        using var client = new AnthropicClient(
+            new ClientOptions
+            {
+                Credentials = new WorkloadIdentityCredentials(
+                    new WorkloadIdentityOptions
+                    {
+                        FederationRuleId = "fdrl_01test",
+                        IdentityTokenProvider = new StaticIdentityTokenProvider("jwt"),
+                        BaseUrl = "https://api.anthropic.com",
+                        HttpClient = new HttpClient(tokenHandler),
+                    }
+                ),
+                HttpClient = new HttpClient(handler),
+                MaxRetries = 1,
+            }
+        );
+
+        await client.Messages.Create(TestParams(), TestContext.Current.CancellationToken);
+
+        Assert.Equal(2, tokenHandler.Requests.Count);
+        Assert.Equal("tok", handler.Requests.Single().Headers.Authorization!.Parameter);
+    }
+
+    [Fact]
     public async Task UnauthorizedResponse_ForceRefreshesAndRetriesOnce()
     {
         // First call → token-A → server says 401.

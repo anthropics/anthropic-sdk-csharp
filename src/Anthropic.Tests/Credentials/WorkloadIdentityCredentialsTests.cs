@@ -9,6 +9,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Anthropic.Credentials;
+using Anthropic.Exceptions;
 
 namespace Anthropic.Tests.Credentials;
 
@@ -356,6 +357,53 @@ public class WorkloadIdentityCredentialsTests
         Assert.DoesNotContain("Ensure your federation rule", ex.Message);
         Assert.DoesNotContain("ANTHROPIC_WORKSPACE_ID", ex.Message);
         Assert.DoesNotContain("View your authentication events", ex.Message);
+    }
+
+    [Fact]
+    public async Task ExchangeToken_DroppedConnection_ThrowsIOException()
+    {
+        var cause = new HttpRequestException("reset");
+        using var httpClient = new HttpClient(
+            new FakeHandler(_ => Task.FromException<HttpResponseMessage>(cause))
+        );
+        using var creds = new WorkloadIdentityCredentials(
+            new WorkloadIdentityOptions
+            {
+                FederationRuleId = "fdrl_01test",
+                IdentityTokenProvider = new StaticIdentityTokenProvider("jwt"),
+                BaseUrl = "https://api.anthropic.com",
+                HttpClient = httpClient,
+            }
+        );
+
+        var ex = await Assert.ThrowsAsync<AnthropicIOException>(async () =>
+            await creds.GetTokenAsync(cancellationToken: TestContext.Current.CancellationToken)
+        );
+        Assert.Same(cause, ex.InnerException);
+    }
+
+    [Fact]
+    public async Task ExchangeToken_DroppedResponseBody_ThrowsIOException()
+    {
+        using var httpClient = new HttpClient(
+            new FakeHandler(_ => new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new DroppedContent(),
+            })
+        );
+        using var creds = new WorkloadIdentityCredentials(
+            new WorkloadIdentityOptions
+            {
+                FederationRuleId = "fdrl_01test",
+                IdentityTokenProvider = new StaticIdentityTokenProvider("jwt"),
+                BaseUrl = "https://api.anthropic.com",
+                HttpClient = httpClient,
+            }
+        );
+
+        await Assert.ThrowsAsync<AnthropicIOException>(async () =>
+            await creds.GetTokenAsync(cancellationToken: TestContext.Current.CancellationToken)
+        );
     }
 
     [Fact]
