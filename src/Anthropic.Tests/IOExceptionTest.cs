@@ -353,24 +353,20 @@ public class IOExceptionTest : TestBase
 
     [Theory]
     [InlineData(
-        HttpStatusCode.BadRequest,
         "https://example.com/something?key=value",
         "Connection to example.com failed: reset"
     )]
     [InlineData(
-        HttpStatusCode.BadRequest,
         "https://example.com:8443/something",
         "Connection to example.com:8443 failed: reset"
     )]
     [InlineData(
-        HttpStatusCode.BadRequest,
         "https://user:password@example.com/something",
         "Connection to example.com failed: reset"
     )]
-    [InlineData(HttpStatusCode.BadRequest, "something", "Connection failed: reset")]
-    [InlineData(HttpStatusCode.OK, null, "Connection failed: reset")]
+    [InlineData("something", "Connection failed: reset")]
+    [InlineData(null, "Connection failed: reset")]
     public async Task Message_OfUnreadableBody_HasHostOfAbsoluteUrlAndNetworkCause(
-        HttpStatusCode statusCode,
         string? requestUrl,
         string expectedMessage
     )
@@ -384,7 +380,7 @@ public class IOExceptionTest : TestBase
                 ItExpr.IsAny<CancellationToken>()
             )
             .ReturnsAsync(
-                new HttpResponseMessage(statusCode)
+                new HttpResponseMessage()
                 {
                     Content = new UnreadableContent(),
                     RequestMessage =
@@ -410,5 +406,67 @@ public class IOExceptionTest : TestBase
         });
 
         Assert.Equal(expectedMessage, exception.Message);
+    }
+
+    [Fact]
+    public async Task UnreadableErrorBody_ThrowsExceptionOfStatus()
+    {
+        var handlerMock = new Mock<HttpMessageHandler>();
+        handlerMock
+            .Protected()
+            .Setup<Task<HttpResponseMessage>>(
+                "SendAsync",
+                ItExpr.IsAny<HttpRequestMessage>(),
+                ItExpr.IsAny<CancellationToken>()
+            )
+            .ReturnsAsync(
+                new HttpResponseMessage(HttpStatusCode.BadRequest)
+                {
+                    Content = new UnreadableContent(),
+                }
+            );
+
+        AnthropicClient client = new()
+        {
+            HttpClient = new HttpClient(handlerMock.Object),
+            MaxRetries = 0,
+        };
+
+        var exception = await Assert.ThrowsAnyAsync<AnthropicApiException>(async () =>
+        {
+            using var response = await client.WithRawResponse.Execute(
+                new HttpRequest<BlankParams> { Method = HttpMethod.Get, Params = new() },
+                TestContext.Current.CancellationToken
+            );
+            await response.Deserialize<JsonElement>(TestContext.Current.CancellationToken);
+        });
+
+        Assert.Equal(HttpStatusCode.BadRequest, exception.StatusCode);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task ReadingBody_OfDroppedConnection_ThrowsIOException(bool asStream)
+    {
+        using var response = new HttpResponse
+        {
+            RawMessage = new() { Content = new StreamContent(new UnreadableStream()) },
+        };
+
+        await Assert.ThrowsAsync<AnthropicIOException>(async () =>
+        {
+            if (asStream)
+            {
+                using var stream = await response.ReadAsStream(
+                    TestContext.Current.CancellationToken
+                );
+                await stream.CopyToAsync(Stream.Null, 1024, TestContext.Current.CancellationToken);
+            }
+            else
+            {
+                await response.ReadAsString(TestContext.Current.CancellationToken);
+            }
+        });
     }
 }

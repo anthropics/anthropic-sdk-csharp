@@ -164,24 +164,25 @@ internal sealed class RetryingExecutor
                     return response;
                 }
 
-                try
+                using (response)
                 {
+                    string responseBody;
+                    try
+                    {
+                        responseBody = await response
+                            .ReadAsString(cancellationToken)
+                            .ConfigureAwait(false);
+                    }
+                    catch (AnthropicIOException)
+                    {
+                        // The status arrived, so the call failed with that, whatever became of the body.
+                        responseBody = "";
+                    }
                     throw AnthropicExceptionFactory.CreateApiException(
                         response.StatusCode,
-                        await response.ReadAsString(cancellationToken).ConfigureAwait(false),
+                        responseBody,
                         response
                     );
-                }
-                catch (HttpRequestException e)
-                {
-                    throw new AnthropicIOException(
-                        response.RawMessage.RequestMessage?.RequestUri,
-                        e
-                    );
-                }
-                finally
-                {
-                    response.Dispose();
                 }
             }
 
