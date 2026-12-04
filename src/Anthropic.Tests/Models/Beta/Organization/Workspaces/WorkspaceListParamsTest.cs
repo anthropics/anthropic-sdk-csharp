@@ -20,6 +20,7 @@ public class WorkspaceListParamsTest : TestBase
             IncludeArchived = true,
             IncludeDefault = true,
             Limit = 1,
+            UserProfileIds = ["string"],
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
         };
 
@@ -29,6 +30,7 @@ public class WorkspaceListParamsTest : TestBase
         bool expectedIncludeArchived = true;
         bool expectedIncludeDefault = true;
         long expectedLimit = 1;
+        List<string> expectedUserProfileIds = ["string"];
         List<ApiEnum<string, AnthropicBeta>> expectedBetas = [AnthropicBeta.ComputerUse2024_10_22];
 
         Assert.Equal(expectedAfterID, parameters.AfterID);
@@ -42,6 +44,12 @@ public class WorkspaceListParamsTest : TestBase
         Assert.Equal(expectedIncludeArchived, parameters.IncludeArchived);
         Assert.Equal(expectedIncludeDefault, parameters.IncludeDefault);
         Assert.Equal(expectedLimit, parameters.Limit);
+        Assert.NotNull(parameters.UserProfileIds);
+        Assert.Equal(expectedUserProfileIds.Count, parameters.UserProfileIds.Count);
+        for (int i = 0; i < expectedUserProfileIds.Count; i++)
+        {
+            Assert.Equal(expectedUserProfileIds[i], parameters.UserProfileIds[i]);
+        }
         Assert.NotNull(parameters.Betas);
         Assert.Equal(expectedBetas.Count, parameters.Betas.Count);
         for (int i = 0; i < expectedBetas.Count; i++)
@@ -67,6 +75,8 @@ public class WorkspaceListParamsTest : TestBase
         Assert.False(parameters.RawQueryData.ContainsKey("include_default"));
         Assert.Null(parameters.Limit);
         Assert.False(parameters.RawQueryData.ContainsKey("limit"));
+        Assert.Null(parameters.UserProfileIds);
+        Assert.False(parameters.RawQueryData.ContainsKey("user_profile_ids"));
         Assert.Null(parameters.Betas);
         Assert.False(parameters.RawHeaderData.ContainsKey("anthropic-beta"));
     }
@@ -83,6 +93,7 @@ public class WorkspaceListParamsTest : TestBase
             IncludeArchived = null,
             IncludeDefault = null,
             Limit = null,
+            UserProfileIds = null,
             Betas = null,
         };
 
@@ -98,6 +109,8 @@ public class WorkspaceListParamsTest : TestBase
         Assert.False(parameters.RawQueryData.ContainsKey("include_default"));
         Assert.Null(parameters.Limit);
         Assert.False(parameters.RawQueryData.ContainsKey("limit"));
+        Assert.Null(parameters.UserProfileIds);
+        Assert.False(parameters.RawQueryData.ContainsKey("user_profile_ids"));
         Assert.Null(parameters.Betas);
         Assert.False(parameters.RawHeaderData.ContainsKey("anthropic-beta"));
     }
@@ -113,6 +126,7 @@ public class WorkspaceListParamsTest : TestBase
             IncludeArchived = true,
             IncludeDefault = true,
             Limit = 1,
+            UserProfileIds = ["string"],
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
         } with
         {
@@ -123,6 +137,7 @@ public class WorkspaceListParamsTest : TestBase
             IncludeArchived = null,
             IncludeDefault = null,
             Limit = null,
+            UserProfileIds = null,
             Betas = null,
         };
 
@@ -138,6 +153,8 @@ public class WorkspaceListParamsTest : TestBase
         Assert.False(parameters.RawQueryData.ContainsKey("include_default"));
         Assert.Null(parameters.Limit);
         Assert.False(parameters.RawQueryData.ContainsKey("limit"));
+        Assert.Null(parameters.UserProfileIds);
+        Assert.False(parameters.RawQueryData.ContainsKey("user_profile_ids"));
         Assert.Null(parameters.Betas);
         Assert.False(parameters.RawHeaderData.ContainsKey("anthropic-beta"));
     }
@@ -153,6 +170,7 @@ public class WorkspaceListParamsTest : TestBase
             IncludeArchived = true,
             IncludeDefault = true,
             Limit = 1,
+            UserProfileIds = ["string"],
         };
 
         var url = parameters.Url(new() { ApiKey = "my-anthropic-api-key" });
@@ -160,7 +178,7 @@ public class WorkspaceListParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.anthropic.com/v1/organizations/workspaces?after_id=after_id&before_id=before_id&ids%5B%5D=string&include_archived=true&include_default=true&limit=1"
+                    "https://api.anthropic.com/v1/organizations/workspaces?after_id=after_id&before_id=before_id&ids%5B%5D=string&include_archived=true&include_default=true&limit=1&user_profile_ids%5B%5D=string"
                 ),
                 url
             )
@@ -192,6 +210,7 @@ public class WorkspaceListParamsTest : TestBase
             IncludeArchived = true,
             IncludeDefault = true,
             Limit = 1,
+            UserProfileIds = ["string"],
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
         };
 
