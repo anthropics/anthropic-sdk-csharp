@@ -817,6 +817,15 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaStorageCapacityReachedValidationWorks()
+    {
+        ErrorDetails value = new ExternalStorage::BetaStorageCapacityReachedErrorDetails(
+            "inference_data_privacy.safeguards_storage"
+        );
+        value.Validate();
+    }
+
+    [Fact]
     public void BetaStorageNotAttachableValidationWorks()
     {
         ErrorDetails value = new ExternalStorage::BetaStorageNotAttachableErrorDetails(
@@ -2482,6 +2491,21 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaStorageCapacityReachedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new ExternalStorage::BetaStorageCapacityReachedErrorDetails(
+            "inference_data_privacy.safeguards_storage"
+        );
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
     public void BetaStorageNotAttachableSerializationRoundtripWorks()
     {
         ErrorDetails value = new ExternalStorage::BetaStorageNotAttachableErrorDetails(
@@ -3780,6 +3804,15 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaStorageCapacityReachedErrorCodeWorks()
+    {
+        ErrorDetails value = new ExternalStorage::BetaStorageCapacityReachedErrorDetails(
+            "inference_data_privacy.safeguards_storage"
+        );
+        Assert.Equal(ErrorDetailsErrorCode.StorageCapacityReached, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void BetaStorageNotAttachableErrorCodeWorks()
     {
         ErrorDetails value = new ExternalStorage::BetaStorageNotAttachableErrorDetails(
@@ -4209,6 +4242,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.ExternalStorageNotAvailable)]
     [InlineData(ErrorDetailsErrorCode.HumanReviewNotAvailable)]
     [InlineData(ErrorDetailsErrorCode.HumanReviewOnWithExternalStorage)]
+    [InlineData(ErrorDetailsErrorCode.StorageCapacityReached)]
     [InlineData(ErrorDetailsErrorCode.StorageNotAttachable)]
     [InlineData(ErrorDetailsErrorCode.TranscriptsStorageRequired)]
     [InlineData(ErrorDetailsErrorCode.StorageAttachLimitReached)]
@@ -4563,6 +4597,11 @@ public class ErrorDetailsErrorCodeTest : TestBase
         ErrorDetailsErrorCode.HumanReviewOnWithExternalStorage,
         1172875179,
         "human_review_on_with_external_storage"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.StorageCapacityReached,
+        2081805101,
+        "storage_capacity_reached"
     )]
     [InlineData(ErrorDetailsErrorCode.StorageNotAttachable, 681479952, "storage_not_attachable")]
     [InlineData(

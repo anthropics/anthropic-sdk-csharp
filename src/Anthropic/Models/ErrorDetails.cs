@@ -231,6 +231,8 @@ public record class ErrorDetails : ModelBase
                     ErrorDetailsErrorCode.HumanReviewNotAvailable,
                 Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ =>
                     ErrorDetailsErrorCode.HumanReviewOnWithExternalStorage,
+                BetaStorageCapacityReachedErrorDetails _ =>
+                    ErrorDetailsErrorCode.StorageCapacityReached,
                 BetaStorageNotAttachableErrorDetails _ =>
                     ErrorDetailsErrorCode.StorageNotAttachable,
                 Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ =>
@@ -404,6 +406,7 @@ public record class ErrorDetails : ModelBase
                 BetaExternalStorageNotAvailableErrorDetails _ => null,
                 BetaHumanReviewNotAvailableErrorDetails _ => null,
                 Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => null,
+                BetaStorageCapacityReachedErrorDetails _ => null,
                 BetaStorageNotAttachableErrorDetails _ => null,
                 Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => null,
                 BetaStorageAttachLimitReachedErrorDetails _ => null,
@@ -554,6 +557,7 @@ public record class ErrorDetails : ModelBase
                 BetaExternalStorageNotAvailableErrorDetails _ => null,
                 BetaHumanReviewNotAvailableErrorDetails _ => null,
                 Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => null,
+                BetaStorageCapacityReachedErrorDetails _ => null,
                 BetaStorageNotAttachableErrorDetails _ => null,
                 Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => null,
                 BetaStorageAttachLimitReachedErrorDetails _ => null,
@@ -707,6 +711,7 @@ public record class ErrorDetails : ModelBase
                 BetaExternalStorageNotAvailableErrorDetails _ => null,
                 BetaHumanReviewNotAvailableErrorDetails _ => null,
                 Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => null,
+                BetaStorageCapacityReachedErrorDetails _ => null,
                 BetaStorageNotAttachableErrorDetails _ => null,
                 Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => null,
                 BetaStorageAttachLimitReachedErrorDetails _ => null,
@@ -1522,6 +1527,12 @@ public record class ErrorDetails : ModelBase
         Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails value,
         JsonElement? element = null
     )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaStorageCapacityReachedErrorDetails value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -4232,6 +4243,29 @@ public record class ErrorDetails : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaStorageCapacityReachedErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaStorageCapacityReached(out var value)) {
+    ///     // `value` is of type `BetaStorageCapacityReachedErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaStorageCapacityReached(
+        [NotNullWhen(true)] out BetaStorageCapacityReachedErrorDetails? value
+    )
+    {
+        value = this.Value as BetaStorageCapacityReachedErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
     /// type <see cref="BetaStorageNotAttachableErrorDetails"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
@@ -5085,6 +5119,7 @@ public record class ErrorDetails : ModelBase
     ///     (BetaExternalStorageNotAvailableErrorDetails value) =&gt; {...},
     ///     (BetaHumanReviewNotAvailableErrorDetails value) =&gt; {...},
     ///     (Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails value) =&gt; {...},
+    ///     (BetaStorageCapacityReachedErrorDetails value) =&gt; {...},
     ///     (BetaStorageNotAttachableErrorDetails value) =&gt; {...},
     ///     (Workspaces::BetaTranscriptsStorageRequiredErrorDetails value) =&gt; {...},
     ///     (BetaStorageAttachLimitReachedErrorDetails value) =&gt; {...},
@@ -5229,6 +5264,7 @@ public record class ErrorDetails : ModelBase
         Action<BetaExternalStorageNotAvailableErrorDetails> betaExternalStorageNotAvailable,
         Action<BetaHumanReviewNotAvailableErrorDetails> betaHumanReviewNotAvailable,
         Action<Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails> betaHumanReviewOnWithExternalStorage,
+        Action<BetaStorageCapacityReachedErrorDetails> betaStorageCapacityReached,
         Action<BetaStorageNotAttachableErrorDetails> betaStorageNotAttachable,
         Action<Workspaces::BetaTranscriptsStorageRequiredErrorDetails> betaTranscriptsStorageRequired,
         Action<BetaStorageAttachLimitReachedErrorDetails> betaStorageAttachLimitReached,
@@ -5586,6 +5622,9 @@ public record class ErrorDetails : ModelBase
             case Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails value:
                 betaHumanReviewOnWithExternalStorage(value);
                 break;
+            case BetaStorageCapacityReachedErrorDetails value:
+                betaStorageCapacityReached(value);
+                break;
             case BetaStorageNotAttachableErrorDetails value:
                 betaStorageNotAttachable(value);
                 break;
@@ -5811,6 +5850,7 @@ public record class ErrorDetails : ModelBase
     ///     (BetaExternalStorageNotAvailableErrorDetails value) =&gt; {...},
     ///     (BetaHumanReviewNotAvailableErrorDetails value) =&gt; {...},
     ///     (Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails value) =&gt; {...},
+    ///     (BetaStorageCapacityReachedErrorDetails value) =&gt; {...},
     ///     (BetaStorageNotAttachableErrorDetails value) =&gt; {...},
     ///     (Workspaces::BetaTranscriptsStorageRequiredErrorDetails value) =&gt; {...},
     ///     (BetaStorageAttachLimitReachedErrorDetails value) =&gt; {...},
@@ -5982,6 +6022,7 @@ public record class ErrorDetails : ModelBase
             Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails,
             T
         > betaHumanReviewOnWithExternalStorage,
+        Func<BetaStorageCapacityReachedErrorDetails, T> betaStorageCapacityReached,
         Func<BetaStorageNotAttachableErrorDetails, T> betaStorageNotAttachable,
         Func<
             Workspaces::BetaTranscriptsStorageRequiredErrorDetails,
@@ -6198,6 +6239,7 @@ public record class ErrorDetails : ModelBase
             BetaHumanReviewNotAvailableErrorDetails value => betaHumanReviewNotAvailable(value),
             Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails value =>
                 betaHumanReviewOnWithExternalStorage(value),
+            BetaStorageCapacityReachedErrorDetails value => betaStorageCapacityReached(value),
             BetaStorageNotAttachableErrorDetails value => betaStorageNotAttachable(value),
             Workspaces::BetaTranscriptsStorageRequiredErrorDetails value =>
                 betaTranscriptsStorageRequired(value),
@@ -6614,6 +6656,9 @@ public record class ErrorDetails : ModelBase
         Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails value
     ) => new(value);
 
+    public static implicit operator ErrorDetails(BetaStorageCapacityReachedErrorDetails value) =>
+        new(value);
+
     public static implicit operator ErrorDetails(BetaStorageNotAttachableErrorDetails value) =>
         new(value);
 
@@ -6857,6 +6902,7 @@ public record class ErrorDetails : ModelBase
             (betaHumanReviewNotAvailable) => betaHumanReviewNotAvailable.Validate(),
             (betaHumanReviewOnWithExternalStorage) =>
                 betaHumanReviewOnWithExternalStorage.Validate(),
+            (betaStorageCapacityReached) => betaStorageCapacityReached.Validate(),
             (betaStorageNotAttachable) => betaStorageNotAttachable.Validate(),
             (betaTranscriptsStorageRequired) => betaTranscriptsStorageRequired.Validate(),
             (betaStorageAttachLimitReached) => betaStorageAttachLimitReached.Validate(),
@@ -7031,38 +7077,39 @@ public record class ErrorDetails : ModelBase
             BetaExternalStorageNotAvailableErrorDetails _ => 104,
             BetaHumanReviewNotAvailableErrorDetails _ => 105,
             Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => 106,
-            BetaStorageNotAttachableErrorDetails _ => 107,
-            Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => 108,
-            BetaStorageAttachLimitReachedErrorDetails _ => 109,
-            BetaStorageProfileStillRequiredErrorDetails _ => 110,
-            BetaStorageChangedConcurrentlyErrorDetails _ => 111,
-            Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => 112,
-            BetaReportPageTooLargeErrorDetails _ => 113,
-            BetaTooManyReportGroupsErrorDetails _ => 114,
-            BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => 115,
-            BetaUnsupportedCharsetErrorDetails _ => 116,
-            Plugins::BetaPluginNameTakenErrorDetails _ => 117,
-            Plugins::BetaSkillNameTakenErrorDetails _ => 118,
-            Plugins::BetaRegistrationPendingErrorDetails _ => 119,
-            Plugins::BetaScanFailedErrorDetails _ => 120,
-            Plugins::BetaScanPendingErrorDetails _ => 121,
-            BetaRequestBodyTimeoutErrorDetails _ => 122,
-            BetaSettingsDocumentLimitExceededErrorDetails _ => 123,
-            BetaSettingsHistoryLimitExceededErrorDetails _ => 124,
-            BetaCmekFeatureUnsupportedErrorDetails _ => 125,
-            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 126,
-            BetaRbacGroupOrderLimitExceededErrorDetails _ => 127,
-            BetaRbacGroupNotFoundErrorDetails _ => 128,
-            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 129,
-            BetaApiKeyScopeMissingErrorDetails _ => 130,
-            BetaClaudeTagWritesNotEnabledErrorDetails _ => 131,
-            BetaComplianceConfigurationRestrictedErrorDetails _ => 132,
-            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 133,
-            Environments::BetaEnvironmentNotFoundErrorDetails _ => 134,
-            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 135,
-            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 136,
-            BetaBundleAttachmentNotSupportedErrorDetails _ => 137,
-            BetaBundleOnCallErrorDetails _ => 138,
+            BetaStorageCapacityReachedErrorDetails _ => 107,
+            BetaStorageNotAttachableErrorDetails _ => 108,
+            Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => 109,
+            BetaStorageAttachLimitReachedErrorDetails _ => 110,
+            BetaStorageProfileStillRequiredErrorDetails _ => 111,
+            BetaStorageChangedConcurrentlyErrorDetails _ => 112,
+            Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => 113,
+            BetaReportPageTooLargeErrorDetails _ => 114,
+            BetaTooManyReportGroupsErrorDetails _ => 115,
+            BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => 116,
+            BetaUnsupportedCharsetErrorDetails _ => 117,
+            Plugins::BetaPluginNameTakenErrorDetails _ => 118,
+            Plugins::BetaSkillNameTakenErrorDetails _ => 119,
+            Plugins::BetaRegistrationPendingErrorDetails _ => 120,
+            Plugins::BetaScanFailedErrorDetails _ => 121,
+            Plugins::BetaScanPendingErrorDetails _ => 122,
+            BetaRequestBodyTimeoutErrorDetails _ => 123,
+            BetaSettingsDocumentLimitExceededErrorDetails _ => 124,
+            BetaSettingsHistoryLimitExceededErrorDetails _ => 125,
+            BetaCmekFeatureUnsupportedErrorDetails _ => 126,
+            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 127,
+            BetaRbacGroupOrderLimitExceededErrorDetails _ => 128,
+            BetaRbacGroupNotFoundErrorDetails _ => 129,
+            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 130,
+            BetaApiKeyScopeMissingErrorDetails _ => 131,
+            BetaClaudeTagWritesNotEnabledErrorDetails _ => 132,
+            BetaComplianceConfigurationRestrictedErrorDetails _ => 133,
+            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 134,
+            Environments::BetaEnvironmentNotFoundErrorDetails _ => 135,
+            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 136,
+            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 137,
+            BetaBundleAttachmentNotSupportedErrorDetails _ => 138,
+            BetaBundleOnCallErrorDetails _ => 139,
             _ => -1,
         };
     }
@@ -9317,6 +9364,27 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
 
                 return new(element);
             }
+            case "storage_capacity_reached":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaStorageCapacityReachedErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
             case "storage_not_attachable":
             {
                 try
@@ -10115,6 +10183,7 @@ public enum ErrorDetailsErrorCode
     ExternalStorageNotAvailable = 1659550957,
     HumanReviewNotAvailable = 42139857,
     HumanReviewOnWithExternalStorage = 1172875179,
+    StorageCapacityReached = 2081805101,
     StorageNotAttachable = 681479952,
     TranscriptsStorageRequired = 1311301351,
     StorageAttachLimitReached = 1233466145,
@@ -10287,6 +10356,7 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
             "human_review_not_available" => ErrorDetailsErrorCode.HumanReviewNotAvailable,
             "human_review_on_with_external_storage" =>
                 ErrorDetailsErrorCode.HumanReviewOnWithExternalStorage,
+            "storage_capacity_reached" => ErrorDetailsErrorCode.StorageCapacityReached,
             "storage_not_attachable" => ErrorDetailsErrorCode.StorageNotAttachable,
             "transcripts_storage_required" => ErrorDetailsErrorCode.TranscriptsStorageRequired,
             "storage_attach_limit_reached" => ErrorDetailsErrorCode.StorageAttachLimitReached,
@@ -10482,6 +10552,7 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                 ErrorDetailsErrorCode.HumanReviewNotAvailable => "human_review_not_available",
                 ErrorDetailsErrorCode.HumanReviewOnWithExternalStorage =>
                     "human_review_on_with_external_storage",
+                ErrorDetailsErrorCode.StorageCapacityReached => "storage_capacity_reached",
                 ErrorDetailsErrorCode.StorageNotAttachable => "storage_not_attachable",
                 ErrorDetailsErrorCode.TranscriptsStorageRequired => "transcripts_storage_required",
                 ErrorDetailsErrorCode.StorageAttachLimitReached => "storage_attach_limit_reached",

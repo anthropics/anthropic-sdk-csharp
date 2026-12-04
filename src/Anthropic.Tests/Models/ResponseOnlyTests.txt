@@ -1197,6 +1197,7 @@ src/Anthropic.Tests/Models/Beta/Organization/ExternalStorage/BetaPendingConfigur
 src/Anthropic.Tests/Models/Beta/Organization/ExternalStorage/BetaProviderNotAllowedErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ExternalStorage/BetaStorageAlreadyRegisteredErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ExternalStorage/BetaStorageAttachLimitReachedErrorDetailsTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/ExternalStorage/BetaStorageCapacityReachedErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ExternalStorage/BetaStorageChangedConcurrentlyErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ExternalStorage/BetaStorageNotAttachableErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ExternalStorage/BetaStorageProfileStillRequiredErrorDetailsTest.cs

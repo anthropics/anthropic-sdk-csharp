@@ -53,6 +53,7 @@ public interface IWorkspaceService
     /// <exception cref="AnthropicBetaInvalidStorageArnException"/>
     /// <exception cref="OrganizationWorkspaces::AnthropicKeyProfileMismatchException"/>
     /// <exception cref="AnthropicBetaOrganizationNotEligibleException"/>
+    /// <exception cref="AnthropicBetaStorageCapacityReachedException"/>
     /// <exception cref="AnthropicBetaStorageNotAttachableException"/>
     /// <exception cref="OrganizationWorkspaces::AnthropicStorageProfileMismatchException"/>
     /// <exception cref="AnthropicBetaStorageVerificationFailedException"/>
@@ -97,6 +98,7 @@ public interface IWorkspaceService
     /// <exception cref="OrganizationWorkspaces::AnthropicKeyProfileMismatchException"/>
     /// <exception cref="AnthropicBetaOrganizationNotEligibleException"/>
     /// <exception cref="AnthropicBetaStorageAttachLimitReachedException"/>
+    /// <exception cref="AnthropicBetaStorageCapacityReachedException"/>
     /// <exception cref="AnthropicBetaStorageNotAttachableException"/>
     /// <exception cref="OrganizationWorkspaces::AnthropicStorageProfileMismatchException"/>
     /// <exception cref="AnthropicBetaStorageProfileStillRequiredException"/>

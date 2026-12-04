@@ -635,6 +635,15 @@ public class AnthropicExceptionFactory
                 WorkspaceID = response?.WorkspaceID,
                 RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
+        [(400, "storage_capacity_reached")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaStorageCapacityReachedException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
         [(400, "storage_not_approved")] = (statusCode, responseBody, response) =>
             new AnthropicBetaStorageNotApprovedException()
             {
