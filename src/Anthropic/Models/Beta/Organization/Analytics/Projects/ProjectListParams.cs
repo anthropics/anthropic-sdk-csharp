@@ -16,8 +16,7 @@ namespace Anthropic.Models.Beta.Organization.Analytics.Projects;
 /// sorted by project ID. Classic projects are reported by `/apps/chat/projects` instead.
 /// Use `group_by[]` to break projects out per member or per RBAC group, and `filter[]`
 /// to scope results; the parameter descriptions list the supported dimensions. Available
-/// to organizations on a Claude Enterprise plan that have these projects turned on;
-/// other organizations get a 404. Requires an API key with the `read:analytics` scope.</para>
+/// to organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.</para>
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
