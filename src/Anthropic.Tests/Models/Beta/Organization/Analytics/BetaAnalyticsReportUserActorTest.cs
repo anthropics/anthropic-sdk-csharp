@@ -12,13 +12,13 @@ public class BetaAnalyticsReportUserActorTest : TestBase
         var model = new BetaAnalyticsReportUserActor
         {
             Deleted = false,
-            EmailAddress = "user@emaildomain.com",
+            EmailAddress = "user@example.com",
             Name = "Jane Doe",
             UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
         };
 
         bool expectedDeleted = false;
-        string expectedEmailAddress = "user@emaildomain.com";
+        string expectedEmailAddress = "user@example.com";
         string expectedName = "Jane Doe";
         JsonElement expectedType = JsonSerializer.SerializeToElement("user_actor");
         string expectedUserID = "user_01WxYzAbCdEfGhJkMnPqRsTu";
@@ -36,7 +36,7 @@ public class BetaAnalyticsReportUserActorTest : TestBase
         var model = new BetaAnalyticsReportUserActor
         {
             Deleted = false,
-            EmailAddress = "user@emaildomain.com",
+            EmailAddress = "user@example.com",
             Name = "Jane Doe",
             UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
         };
@@ -56,7 +56,7 @@ public class BetaAnalyticsReportUserActorTest : TestBase
         var model = new BetaAnalyticsReportUserActor
         {
             Deleted = false,
-            EmailAddress = "user@emaildomain.com",
+            EmailAddress = "user@example.com",
             Name = "Jane Doe",
             UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
         };
@@ -69,7 +69,7 @@ public class BetaAnalyticsReportUserActorTest : TestBase
         Assert.NotNull(deserialized);
 
         bool expectedDeleted = false;
-        string expectedEmailAddress = "user@emaildomain.com";
+        string expectedEmailAddress = "user@example.com";
         string expectedName = "Jane Doe";
         JsonElement expectedType = JsonSerializer.SerializeToElement("user_actor");
         string expectedUserID = "user_01WxYzAbCdEfGhJkMnPqRsTu";
@@ -87,7 +87,7 @@ public class BetaAnalyticsReportUserActorTest : TestBase
         var model = new BetaAnalyticsReportUserActor
         {
             Deleted = false,
-            EmailAddress = "user@emaildomain.com",
+            EmailAddress = "user@example.com",
             Name = "Jane Doe",
             UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
         };
@@ -101,7 +101,7 @@ public class BetaAnalyticsReportUserActorTest : TestBase
         var model = new BetaAnalyticsReportUserActor
         {
             Deleted = false,
-            EmailAddress = "user@emaildomain.com",
+            EmailAddress = "user@example.com",
             Name = "Jane Doe",
             UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
         };

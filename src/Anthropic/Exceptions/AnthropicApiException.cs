@@ -43,13 +43,10 @@ public class AnthropicApiException : AnthropicServiceException
     /// </summary>
     public string? WorkspaceID { get; init; }
 
+    internal string? RequestPath { get; init; }
+
     public override string Message
     {
-        get
-        {
-            return ResponseBody.Length == 0
-                ? string.Format("Status Code: {0}", StatusCode)
-                : string.Format("Status Code: {0}\n{1}", StatusCode, ResponseBody);
-        }
+        get { return FormatMessage((int)StatusCode, Body, ResponseBody, RequestID, RequestPath); }
     }
 }

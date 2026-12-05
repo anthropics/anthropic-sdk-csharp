@@ -1,6 +1,6 @@
 using System;
 using Anthropic.Core;
-using Anthropic.Services.Beta.Organization.Analytics.Apps.Chat;
+using Chat = Anthropic.Services.Beta.Organization.Analytics.Apps.Chat;
 
 namespace Anthropic.Services.Beta.Organization.Analytics.Apps;
 
@@ -28,11 +28,11 @@ public sealed class ChatService : IChatService
         _client = client;
 
         _withRawResponse = new(() => new ChatServiceWithRawResponse(client.WithRawResponse));
-        _projects = new(() => new ProjectService(client));
+        _projects = new(() => new Chat::ProjectService(client));
     }
 
-    readonly Lazy<IProjectService> _projects;
-    public IProjectService Projects
+    readonly Lazy<Chat::IProjectService> _projects;
+    public Chat::IProjectService Projects
     {
         get { return _projects.Value; }
     }
@@ -53,11 +53,11 @@ public sealed class ChatServiceWithRawResponse : IChatServiceWithRawResponse
     {
         _client = client;
 
-        _projects = new(() => new ProjectServiceWithRawResponse(client));
+        _projects = new(() => new Chat::ProjectServiceWithRawResponse(client));
     }
 
-    readonly Lazy<IProjectServiceWithRawResponse> _projects;
-    public IProjectServiceWithRawResponse Projects
+    readonly Lazy<Chat::IProjectServiceWithRawResponse> _projects;
+    public Chat::IProjectServiceWithRawResponse Projects
     {
         get { return _projects.Value; }
     }

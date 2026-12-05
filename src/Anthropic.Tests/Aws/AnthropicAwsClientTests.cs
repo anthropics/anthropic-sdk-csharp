@@ -691,7 +691,7 @@ public class AnthropicAwsClientTests : IDisposable
         );
 
         Assert.Empty(page.Items);
-        Assert.Equal("?ids%5b%5d=file_a", gateway.VerifiedRequestUris.Single().Query);
+        Assert.Equal("?ids%5B%5D=file_a", gateway.VerifiedRequestUris.Single().Query);
     }
 
     [Fact]
@@ -707,7 +707,7 @@ public class AnthropicAwsClientTests : IDisposable
 
         Assert.Empty(page.Items);
         Assert.Equal(
-            "?ids%5b%5d=file_a&ids%5b%5d=file_b",
+            "?ids%5B%5D=file_a&ids%5B%5D=file_b",
             gateway.VerifiedRequestUris.Single().Query
         );
     }

@@ -364,6 +364,11 @@ public record class ClearToolInputs : ModelBase
             ModelBase.ToStringSerializerOptions
         );
 
+    internal override bool OwnsJson() => this._element.OwnsJson(this.Value);
+
+    internal void WriteTo(Utf8JsonWriter writer, JsonSerializerOptions options) =>
+        this._element.WriteTo(this.Value, writer, options);
+
     int VariantIndex()
     {
         return this.Value switch
@@ -415,7 +420,13 @@ sealed class ClearToolInputsConverter : JsonConverter<ClearToolInputs?>
         JsonSerializerOptions options
     )
     {
-        JsonSerializer.Serialize(writer, value?.Json, options);
+        if (value == null)
+        {
+            writer.WriteNullValue();
+            return;
+        }
+
+        value.WriteTo(writer, options);
     }
 }
 
@@ -640,6 +651,11 @@ public record class Trigger : ModelBase
             ModelBase.ToStringSerializerOptions
         );
 
+    internal override bool OwnsJson() => this._element.OwnsJson(this.Value);
+
+    internal void WriteTo(Utf8JsonWriter writer, JsonSerializerOptions options) =>
+        this._element.WriteTo(this.Value, writer, options);
+
     int VariantIndex()
     {
         return this.Value switch
@@ -721,7 +737,7 @@ sealed class TriggerConverter : JsonConverter<Trigger>
 
     public override void Write(Utf8JsonWriter writer, Trigger value, JsonSerializerOptions options)
     {
-        JsonSerializer.Serialize(writer, value.Json, options);
+        value.WriteTo(writer, options);
     }
 }
 

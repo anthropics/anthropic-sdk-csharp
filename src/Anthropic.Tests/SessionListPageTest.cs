@@ -1,6 +1,6 @@
 using Anthropic.Models.Beta.Sessions;
 
-namespace Anthropic.Tests.Models.Beta.Sessions;
+namespace Anthropic.Tests;
 
 public class SessionListPageTest
 {

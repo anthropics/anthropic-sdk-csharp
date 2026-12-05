@@ -24,13 +24,30 @@ static class Jsonl
             .ConfigureAwait(false);
         using var reader = new StreamReader(stream);
 
-        string? line;
-        while ((line = await reader.ReadLineAsync(
+        while (true)
+        {
+            string? line;
+            try
+            {
+                line = await reader.ReadLineAsync(
 #if NET
                     cancellationToken
 #endif
-                ).ConfigureAwait(false)) != null)
-        {
+                ).ConfigureAwait(false);
+            }
+            catch (IOException e)
+            {
+                throw new AnthropicIOException(
+                    response.RequestMessage?.RequestUri,
+                    new HttpRequestException(e.Message, e)
+                );
+            }
+
+            if (line == null)
+            {
+                yield break;
+            }
+
             if (line.Length == 0)
             {
                 continue;

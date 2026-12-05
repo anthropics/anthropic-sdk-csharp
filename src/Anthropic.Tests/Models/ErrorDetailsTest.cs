@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
 using System.Text.Json;
 using Anthropic.Core;
 using Anthropic.Exceptions;
@@ -136,6 +139,13 @@ public class ErrorDetailsTest : TestBase
     public void OrganizationOnHoldValidationWorks()
     {
         ErrorDetails value = new OrganizationOnHoldErrorDetails() { AppealUrl = "appeal_url" };
+        value.Validate();
+    }
+
+    [Fact]
+    public void OrganizationUrlFetchDisabledValidationWorks()
+    {
+        ErrorDetails value = new OrganizationUrlFetchDisabledErrorDetails();
         value.Validate();
     }
 
@@ -1236,6 +1246,19 @@ public class ErrorDetailsTest : TestBase
     public void OrganizationOnHoldSerializationRoundtripWorks()
     {
         ErrorDetails value = new OrganizationOnHoldErrorDetails() { AppealUrl = "appeal_url" };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void OrganizationUrlFetchDisabledSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new OrganizationUrlFetchDisabledErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -2890,6 +2913,59 @@ public class ErrorDetailsTest : TestBase
         Assert.Equal(value, deserialized);
     }
 
+#if NET
+    [Fact]
+    public void OrganizationOnHoldSerializationWithoutCopyWorks()
+    {
+        string text = new('a', 1_000_000);
+        using var writer = new Utf8JsonWriter(Stream.Null);
+        // Grows the writer's buffer, so that its growth isn't counted below.
+        JsonSerializer.Serialize(
+            writer,
+            new ErrorDetails(
+                new OrganizationOnHoldErrorDetails() { AppealUrl = "appeal_url" } with
+                {
+                    AppealUrl = text,
+                }
+            ),
+            ModelBase.SerializerOptions
+        );
+        writer.Reset();
+        ErrorDetails value = new(
+            new OrganizationOnHoldErrorDetails() { AppealUrl = "appeal_url" } with
+            {
+                AppealUrl = text,
+            }
+        );
+        long allocatedBefore = GC.GetAllocatedBytesForCurrentThread();
+
+        JsonSerializer.Serialize(writer, value, ModelBase.SerializerOptions);
+
+        Assert.InRange(
+            GC.GetAllocatedBytesForCurrentThread() - allocatedBefore,
+            0,
+            text.Length - 1
+        );
+    }
+#endif
+
+    [Fact]
+    public void AvailableToolsLimitExceededSerializationAfterDocumentDisposalWorks()
+    {
+        var document = JsonDocument.Parse("true");
+        ErrorDetails value = new(
+            AvailableToolsLimitExceededErrorDetails.FromRawUnchecked(
+                new Dictionary<string, JsonElement> { { "property", document.RootElement } }
+            ) with
+            { }
+        );
+        string expected = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+
+        document.Dispose();
+
+        Assert.Equal(expected, JsonSerializer.Serialize(value, ModelBase.SerializerOptions));
+    }
+
     [Fact]
     public void AvailableToolsLimitExceededErrorCodeWorks()
     {
@@ -3000,6 +3076,13 @@ public class ErrorDetailsTest : TestBase
     {
         ErrorDetails value = new OrganizationOnHoldErrorDetails() { AppealUrl = "appeal_url" };
         Assert.Equal(ErrorDetailsErrorCode.OrganizationOnHold, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void OrganizationUrlFetchDisabledErrorCodeWorks()
+    {
+        ErrorDetails value = new OrganizationUrlFetchDisabledErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.OrganizationUrlFetchDisabled, value.ErrorCode.Value());
     }
 
     [Fact]
@@ -4034,6 +4117,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.CompactionToolChangesMismatch)]
     [InlineData(ErrorDetailsErrorCode.ImageDimensionsTooLarge)]
     [InlineData(ErrorDetailsErrorCode.OrganizationOnHold)]
+    [InlineData(ErrorDetailsErrorCode.OrganizationUrlFetchDisabled)]
     [InlineData(ErrorDetailsErrorCode.RequestBodyEncodingInvalid)]
     [InlineData(ErrorDetailsErrorCode.RequestBodyEncodingUnsupported)]
     [InlineData(ErrorDetailsErrorCode.ThreadAlreadyContinued)]
@@ -4220,6 +4304,11 @@ public class ErrorDetailsErrorCodeTest : TestBase
         "image_dimensions_too_large"
     )]
     [InlineData(ErrorDetailsErrorCode.OrganizationOnHold, 13, "organization_on_hold")]
+    [InlineData(
+        ErrorDetailsErrorCode.OrganizationUrlFetchDisabled,
+        1454133132,
+        "organization_url_fetch_disabled"
+    )]
     [InlineData(
         ErrorDetailsErrorCode.RequestBodyEncodingInvalid,
         14,

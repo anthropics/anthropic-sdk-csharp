@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using Anthropic.Exceptions;
@@ -959,6 +961,8 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Analytics::BetaAnalyticsProductFilter>(),
             new ApiEnumConverter<string, Analytics::BetaAnalyticsProjectGroupBy>(),
             new ApiEnumConverter<string, Analytics::BetaAnalyticsServiceTier>(),
+            new ApiEnumConverter<string, Analytics::BetaAnalyticsSessionProjectGroupBy>(),
+            new ApiEnumConverter<string, Analytics::BetaAnalyticsSessionProjectStatus>(),
             new ApiEnumConverter<string, Analytics::ShareStatus>(),
             new ApiEnumConverter<string, Analytics::BetaAnalyticsSkillGroupBy>(),
             new ApiEnumConverter<string, Analytics::BetaAnalyticsSpeed>(),
@@ -1227,4 +1231,19 @@ public abstract record class ModelBase
     /// </exception>
     /// </summary>
     public abstract void Validate();
+
+    /// <summary>
+    /// True only when writing the instance later gives the same JSON as writing it
+    /// now, because it holds nothing that a caller can dispose or change.
+    /// </summary>
+    internal virtual bool OwnsJson() => false;
+
+    internal static bool VariantOwnsJson(object? variant) =>
+        variant switch
+        {
+            string => true,
+            ModelBase model => model.OwnsJson(),
+            IReadOnlyList<object?> items => Enumerable.All(items, VariantOwnsJson),
+            _ => false,
+        };
 }

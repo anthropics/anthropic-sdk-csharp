@@ -39,6 +39,8 @@ public abstract record class JsonModel : ModelBase
     }
 
     public override int GetHashCode() => this._rawData.GetHashCode();
+
+    internal override bool OwnsJson() => this._rawData.OwnsElements;
 }
 
 /// <summary>

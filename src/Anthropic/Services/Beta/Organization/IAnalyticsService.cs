@@ -30,6 +30,8 @@ public interface IAnalyticsService
 
     Analytics::IAppService Apps { get; }
 
+    Analytics::IProjectService Projects { get; }
+
     Analytics::IConnectorService Connectors { get; }
 
     Analytics::IPluginService Plugins { get; }
@@ -69,6 +71,8 @@ public interface IAnalyticsServiceWithRawResponse
     Analytics::IUserServiceWithRawResponse Users { get; }
 
     Analytics::IAppServiceWithRawResponse Apps { get; }
+
+    Analytics::IProjectServiceWithRawResponse Projects { get; }
 
     Analytics::IConnectorServiceWithRawResponse Connectors { get; }
 

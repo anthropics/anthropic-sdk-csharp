@@ -144,7 +144,7 @@ public class UserProfileListParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.anthropic.com/v1/user_profiles?enforcement_status%5b%5d=unrestricted&limit=0&order=asc&order_by=created_at&page=page"
+                    "https://api.anthropic.com/v1/user_profiles?enforcement_status%5B%5D=unrestricted&limit=0&order=asc&order_by=created_at&page=page"
                 ),
                 url
             )

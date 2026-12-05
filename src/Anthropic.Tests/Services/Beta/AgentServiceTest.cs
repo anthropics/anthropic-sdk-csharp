@@ -11,7 +11,17 @@ public class AgentServiceTest : TestBase
         var betaManagedAgentsAgent = await this
             .client.WithQuery("beta=true")
             .Beta.Agents.Create(
-                new() { Model = BetaManagedAgentsModel.ClaudeOpus5_5, Name = "My First Agent" },
+                new()
+                {
+                    Model = new BetaManagedAgentsModelConfigParams()
+                    {
+                        ID = BetaManagedAgentsModel.ClaudeOpus5_5,
+                        Effort = BetaManagedAgentsEffortLevel.High,
+                        InferenceGeo = "inference_geo",
+                        Speed = BetaManagedAgentsModelConfigParamsSpeed.Standard,
+                    },
+                    Name = "My First Agent",
+                },
                 TestContext.Current.CancellationToken
             );
         betaManagedAgentsAgent.Validate();

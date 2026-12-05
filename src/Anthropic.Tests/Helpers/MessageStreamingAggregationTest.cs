@@ -11,7 +11,7 @@ using Anthropic.Services;
 using Moq;
 using static Anthropic.Tests.TestHelpers.ReflectionTripwire;
 
-namespace Anthropic.Tests.Services;
+namespace Anthropic.Tests.Helpers;
 
 public class MessageStreamingAggregationTest
 {

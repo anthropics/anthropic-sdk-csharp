@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Text.Json;
 using Anthropic.Core;
 using Anthropic.Models.Messages;
@@ -113,5 +115,67 @@ public class ToolsetToolUseBlockTest : TestBase
         );
 
         Assert.Equal(value, deserialized);
+    }
+
+#if NET
+    [Fact]
+    public void BrowserSerializationWithoutCopyWorks()
+    {
+        string text = new('a', 1_000_000);
+        using var writer = new Utf8JsonWriter(Stream.Null);
+        // Grows the writer's buffer, so that its growth isn't counted below.
+        JsonSerializer.Serialize(
+            writer,
+            new ToolsetToolUseBlock(
+                new BrowserToolUseBlock(
+                    new BrowserNavigateToolUseBlock()
+                    {
+                        ID = "id",
+                        Caller = new DirectCaller(),
+                        Input = new() { Url = "url", TabID = "tab_id" },
+                    } with
+                    {
+                        ID = text,
+                    }
+                )
+            ),
+            ModelBase.SerializerOptions
+        );
+        writer.Reset();
+        ToolsetToolUseBlock value = new(
+            new BrowserToolUseBlock(
+                new BrowserNavigateToolUseBlock()
+                {
+                    ID = "id",
+                    Caller = new DirectCaller(),
+                    Input = new() { Url = "url", TabID = "tab_id" },
+                } with
+                {
+                    ID = text,
+                }
+            )
+        );
+        long allocatedBefore = GC.GetAllocatedBytesForCurrentThread();
+
+        JsonSerializer.Serialize(writer, value, ModelBase.SerializerOptions);
+
+        Assert.InRange(
+            GC.GetAllocatedBytesForCurrentThread() - allocatedBefore,
+            0,
+            text.Length - 1
+        );
+    }
+#endif
+
+    [Fact]
+    public void BrowserSerializationAfterDocumentDisposalWorks()
+    {
+        var document = JsonDocument.Parse("true");
+        ToolsetToolUseBlock value = new(new BrowserToolUseBlock(document.RootElement));
+        string expected = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+
+        document.Dispose();
+
+        Assert.Equal(expected, JsonSerializer.Serialize(value, ModelBase.SerializerOptions));
     }
 }

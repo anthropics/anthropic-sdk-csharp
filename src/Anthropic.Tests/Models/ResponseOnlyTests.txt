@@ -21,6 +21,7 @@ src/Anthropic.Tests/Models/LinkedOrganizationSpendLimitReachedErrorDetailsTest.c
 src/Anthropic.Tests/Models/NotFoundErrorTest.cs
 src/Anthropic.Tests/Models/OrganizationOnHoldErrorDetailsTest.cs
 src/Anthropic.Tests/Models/OrganizationTypeNotSupportedErrorDetailsTest.cs
+src/Anthropic.Tests/Models/OrganizationUrlFetchDisabledErrorDetailsTest.cs
 src/Anthropic.Tests/Models/OverloadedErrorTest.cs
 src/Anthropic.Tests/Models/ParentOrganizationRequiredErrorDetailsTest.cs
 src/Anthropic.Tests/Models/PermissionErrorTest.cs
@@ -1311,10 +1312,13 @@ src/Anthropic.Tests/Models/Beta/Organization/Analytics/BetaAnalyticsPluginChatCo
 src/Anthropic.Tests/Models/Beta/Organization/Analytics/BetaAnalyticsPluginClaudeCodeMetricsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/Analytics/BetaAnalyticsPluginCoworkMetricsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/Analytics/BetaAnalyticsProjectActivityTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/Analytics/BetaAnalyticsProjectCreatorActorTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/Analytics/BetaAnalyticsReportUserActorTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/Analytics/BetaAnalyticsScienceMetricsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/Analytics/BetaAnalyticsServerToolUseTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/Analytics/BetaAnalyticsServiceAccountActorTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/Analytics/BetaAnalyticsSessionProjectActivityTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/Analytics/BetaAnalyticsSessionProjectStatusTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/Analytics/BetaAnalyticsSingleDayActivitySummaryTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/Analytics/BetaAnalyticsSkillActivityTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/Analytics/BetaAnalyticsSkillChatCoworkUnifiedChatMetricsTest.cs
@@ -1338,6 +1342,7 @@ src/Anthropic.Tests/Models/Beta/Organization/Analytics/BetaAnalyticsUserActorTes
 src/Anthropic.Tests/Models/Beta/Organization/Analytics/Summaries/SummaryListPageResponseTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/Analytics/Users/UserListPageResponseTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/Analytics/Apps/Chat/Projects/ProjectListPageResponseTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/Analytics/Projects/ProjectListPageResponseTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/Analytics/Connectors/ConnectorListPageResponseTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/Analytics/Plugins/PluginListPageResponseTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/Analytics/Skills/SkillListPageResponseTest.cs

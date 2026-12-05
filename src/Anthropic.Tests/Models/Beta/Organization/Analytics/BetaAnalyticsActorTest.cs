@@ -13,7 +13,7 @@ public class BetaAnalyticsActorTest : TestBase
         BetaAnalyticsActor value = new BetaAnalyticsReportUserActor()
         {
             Deleted = false,
-            EmailAddress = "user@emaildomain.com",
+            EmailAddress = "user@example.com",
             Name = "Jane Doe",
             UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
         };
@@ -57,7 +57,7 @@ public class BetaAnalyticsActorTest : TestBase
         BetaAnalyticsActor value = new BetaAnalyticsReportUserActor()
         {
             Deleted = false,
-            EmailAddress = "user@emaildomain.com",
+            EmailAddress = "user@example.com",
             Name = "Jane Doe",
             UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
         };
@@ -125,7 +125,7 @@ public class BetaAnalyticsActorTest : TestBase
         BetaAnalyticsActor value = new BetaAnalyticsReportUserActor()
         {
             Deleted = false,
-            EmailAddress = "user@emaildomain.com",
+            EmailAddress = "user@example.com",
             Name = "Jane Doe",
             UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
         };

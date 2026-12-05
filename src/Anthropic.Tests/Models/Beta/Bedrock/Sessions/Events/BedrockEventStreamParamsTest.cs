@@ -109,7 +109,7 @@ public class BedrockEventStreamParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.anthropic.com/v1/sessions/sesn_011CZkZAtmR3yMPDzynEDxu7/events/stream?event_deltas%5b%5d=agent.message"
+                    "https://api.anthropic.com/v1/sessions/sesn_011CZkZAtmR3yMPDzynEDxu7/events/stream?event_deltas%5B%5D=agent.message"
                 ),
                 url
             )
