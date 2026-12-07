@@ -15,6 +15,7 @@ src/Anthropic.Tests/Models/ErrorObjectTest.cs
 src/Anthropic.Tests/Models/ErrorResponseTest.cs
 src/Anthropic.Tests/Models/ErrorTypeTest.cs
 src/Anthropic.Tests/Models/GatewayTimeoutErrorTest.cs
+src/Anthropic.Tests/Models/InferenceGeoRequiredErrorDetailsTest.cs
 src/Anthropic.Tests/Models/InvalidRequestErrorTest.cs
 src/Anthropic.Tests/Models/LinkedOrganizationBillingUnavailableErrorDetailsTest.cs
 src/Anthropic.Tests/Models/LinkedOrganizationSpendLimitReachedErrorDetailsTest.cs

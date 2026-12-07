@@ -58,6 +58,7 @@ public interface IMessageService
     /// <exception cref="AnthropicCompactionTooManyToolReferencesException"/>
     /// <exception cref="AnthropicCompactionToolChangesMismatchException"/>
     /// <exception cref="AnthropicImageDimensionsTooLargeException"/>
+    /// <exception cref="AnthropicInferenceGeoRequiredException"/>
     /// <exception cref="AnthropicOrganizationOnHoldException"/>
     /// <exception cref="AnthropicOrganizationUrlFetchDisabledException"/>
     /// <exception cref="AnthropicRequestBodyEncodingInvalidException"/>
@@ -111,6 +112,7 @@ public interface IMessageService
     /// <exception cref="AnthropicCompactionTooManyToolReferencesException"/>
     /// <exception cref="AnthropicCompactionToolChangesMismatchException"/>
     /// <exception cref="AnthropicImageDimensionsTooLargeException"/>
+    /// <exception cref="AnthropicInferenceGeoRequiredException"/>
     /// <exception cref="AnthropicOrganizationOnHoldException"/>
     /// <exception cref="AnthropicOrganizationUrlFetchDisabledException"/>
     /// <exception cref="AnthropicRequestBodyEncodingInvalidException"/>

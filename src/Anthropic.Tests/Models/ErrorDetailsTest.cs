@@ -137,6 +137,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void InferenceGeoRequiredValidationWorks()
+    {
+        ErrorDetails value = new InferenceGeoRequiredErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
     public void OrganizationOnHoldValidationWorks()
     {
         ErrorDetails value = new OrganizationOnHoldErrorDetails() { AppealUrl = "appeal_url" };
@@ -1257,6 +1264,19 @@ public class ErrorDetailsTest : TestBase
             MaxSideLengthPixels = 0,
             Paths = ["string"],
         };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InferenceGeoRequiredSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new InferenceGeoRequiredErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -3137,6 +3157,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void InferenceGeoRequiredErrorCodeWorks()
+    {
+        ErrorDetails value = new InferenceGeoRequiredErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.InferenceGeoRequired, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void OrganizationOnHoldErrorCodeWorks()
     {
         ErrorDetails value = new OrganizationOnHoldErrorDetails() { AppealUrl = "appeal_url" };
@@ -4204,6 +4231,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.CompactionTooManyToolReferences)]
     [InlineData(ErrorDetailsErrorCode.CompactionToolChangesMismatch)]
     [InlineData(ErrorDetailsErrorCode.ImageDimensionsTooLarge)]
+    [InlineData(ErrorDetailsErrorCode.InferenceGeoRequired)]
     [InlineData(ErrorDetailsErrorCode.OrganizationOnHold)]
     [InlineData(ErrorDetailsErrorCode.OrganizationUrlFetchDisabled)]
     [InlineData(ErrorDetailsErrorCode.RequestBodyEncodingInvalid)]
@@ -4394,6 +4422,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
         643211828,
         "image_dimensions_too_large"
     )]
+    [InlineData(ErrorDetailsErrorCode.InferenceGeoRequired, 1184471430, "inference_geo_required")]
     [InlineData(ErrorDetailsErrorCode.OrganizationOnHold, 13, "organization_on_hold")]
     [InlineData(
         ErrorDetailsErrorCode.OrganizationUrlFetchDisabled,

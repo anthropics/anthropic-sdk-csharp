@@ -393,6 +393,15 @@ public class AnthropicExceptionFactory
                 WorkspaceID = response?.WorkspaceID,
                 RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
+        [(400, "inference_geo_required")] = (statusCode, responseBody, response) =>
+            new AnthropicInferenceGeoRequiredException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
         [(400, "invalid_config_type_change")] = (statusCode, responseBody, response) =>
             new AnthropicBetaInvalidConfigTypeChangeException()
             {
