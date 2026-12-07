@@ -99,7 +99,11 @@ public sealed class UserUsageReportServiceWithRawResponse : IUserUsageReportServ
                 {
                     page.Validate();
                 }
-                return new UserUsageReportListPage(this, parameters, page);
+                return new UserUsageReportListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

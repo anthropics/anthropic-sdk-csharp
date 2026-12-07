@@ -364,7 +364,11 @@ public sealed class WorkspaceServiceWithRawResponse : IWorkspaceServiceWithRawRe
                 {
                     page.Validate();
                 }
-                return new WorkspaceListPage(this, parameters, page);
+                return new WorkspaceListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

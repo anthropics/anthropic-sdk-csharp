@@ -298,7 +298,11 @@ public sealed class UserServiceWithRawResponse : IUserServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new UserListPage(this, parameters, page);
+                return new UserListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

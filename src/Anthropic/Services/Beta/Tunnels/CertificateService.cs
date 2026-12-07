@@ -303,7 +303,11 @@ public sealed class CertificateServiceWithRawResponse : ICertificateServiceWithR
                 {
                     page.Validate();
                 }
-                return new CertificateListPage(this, parameters, page);
+                return new CertificateListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

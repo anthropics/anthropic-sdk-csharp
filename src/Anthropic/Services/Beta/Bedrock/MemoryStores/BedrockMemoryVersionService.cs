@@ -252,7 +252,11 @@ public sealed class BedrockMemoryVersionServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new BedrockMemoryVersionListPage(this, parameters, page);
+                return new BedrockMemoryVersionListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

@@ -168,7 +168,11 @@ public sealed class InstallationSettingServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new InstallationSettingListPage(this, parameters, page);
+                return new InstallationSettingListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

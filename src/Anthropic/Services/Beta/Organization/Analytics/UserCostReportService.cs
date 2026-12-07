@@ -99,7 +99,11 @@ public sealed class UserCostReportServiceWithRawResponse : IUserCostReportServic
                 {
                     page.Validate();
                 }
-                return new UserCostReportListPage(this, parameters, page);
+                return new UserCostReportListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

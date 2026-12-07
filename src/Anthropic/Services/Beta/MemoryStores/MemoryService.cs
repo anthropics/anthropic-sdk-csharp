@@ -378,7 +378,11 @@ public sealed class MemoryServiceWithRawResponse : IMemoryServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new MemoryListPage(this, parameters, page);
+                return new MemoryListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

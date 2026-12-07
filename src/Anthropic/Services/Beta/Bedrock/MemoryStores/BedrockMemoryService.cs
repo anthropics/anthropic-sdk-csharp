@@ -401,7 +401,11 @@ public sealed class BedrockMemoryServiceWithRawResponse : IBedrockMemoryServiceW
                 {
                     page.Validate();
                 }
-                return new BedrockMemoryListPage(this, parameters, page);
+                return new BedrockMemoryListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

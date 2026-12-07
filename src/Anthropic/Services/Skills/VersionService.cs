@@ -288,7 +288,11 @@ public sealed class VersionServiceWithRawResponse : IVersionServiceWithRawRespon
                 {
                     page.Validate();
                 }
-                return new VersionListPage(this, parameters, page);
+                return new VersionListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

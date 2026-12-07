@@ -323,7 +323,11 @@ public sealed class TunnelServiceWithRawResponse : ITunnelServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new TunnelListPage(this, parameters, page);
+                return new TunnelListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

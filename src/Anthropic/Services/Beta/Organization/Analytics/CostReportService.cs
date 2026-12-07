@@ -97,7 +97,11 @@ public sealed class CostReportServiceWithRawResponse : ICostReportServiceWithRaw
                 {
                     page.Validate();
                 }
-                return new CostReportListPage(this, parameters, page);
+                return new CostReportListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

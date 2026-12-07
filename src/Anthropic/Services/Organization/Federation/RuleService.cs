@@ -376,7 +376,11 @@ public sealed class RuleServiceWithRawResponse : IRuleServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new RuleListPage(this, parameters, page);
+                return new RuleListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

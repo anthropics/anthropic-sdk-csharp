@@ -387,7 +387,11 @@ public sealed class WorkServiceWithRawResponse : IWorkServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new WorkListPage(this, parameters, page);
+                return new WorkListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

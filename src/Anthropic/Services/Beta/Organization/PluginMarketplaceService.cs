@@ -292,7 +292,11 @@ public sealed class PluginMarketplaceServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new PluginMarketplaceListPage(this, parameters, page);
+                return new PluginMarketplaceListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

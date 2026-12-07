@@ -93,7 +93,11 @@ public sealed class PluginServiceWithRawResponse : IPluginServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new PluginListPage(this, parameters, page);
+                return new PluginListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

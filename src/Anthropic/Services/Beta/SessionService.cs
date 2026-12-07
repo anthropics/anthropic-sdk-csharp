@@ -410,7 +410,11 @@ public sealed class SessionServiceWithRawResponse : ISessionServiceWithRawRespon
                 {
                     page.Validate();
                 }
-                return new SessionListPage(this, parameters, page);
+                return new SessionListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

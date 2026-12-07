@@ -391,7 +391,11 @@ public sealed class TelemetryDestinationServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new TelemetryDestinationListPage(this, parameters, page);
+                return new TelemetryDestinationListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

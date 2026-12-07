@@ -13,12 +13,38 @@ namespace Anthropic.Models.Beta.Organization.Analytics.Usage;
 /// <summary>
 /// A single page from the paginated endpoint that <see cref="IUsageService.List(UsageListParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class UsageListPage(
-    IUsageServiceWithRawResponse service,
-    UsageListParams parameters,
-    UsageListPageResponse response
-) : IPage<BetaAnalyticsUsageItem>
+public sealed class UsageListPage : IPage<BetaAnalyticsUsageItem>
 {
+    readonly UsageListParams parameters;
+    readonly UsageListPageResponse response;
+    readonly Func<UsageListParams, CancellationToken, Task<UsageListPage>> getPage;
+
+    public UsageListPage(
+        IUsageServiceWithRawResponse service,
+        UsageListParams parameters,
+        UsageListPageResponse response
+    )
+        : this(
+            parameters,
+            response,
+            async (next, token) =>
+            {
+                using var nextResponse = await service.List(next, token).ConfigureAwait(false);
+                return await nextResponse.Deserialize(token).ConfigureAwait(false);
+            }
+        ) { }
+
+    internal UsageListPage(
+        UsageListParams parameters,
+        UsageListPageResponse response,
+        Func<UsageListParams, CancellationToken, Task<UsageListPage>> getPage
+    )
+    {
+        this.parameters = parameters;
+        this.response = response;
+        this.getPage = getPage;
+    }
+
     /// <inheritdoc/>
     public IReadOnlyList<BetaAnalyticsUsageItem> Items
     {
@@ -54,10 +80,8 @@ public sealed class UsageListPage(
     {
         var nextCursor =
             response.NextPage ?? throw new InvalidOperationException("Cannot request next page");
-        using var nextResponse = await service
-            .List(parameters with { Page = nextCursor }, cancellationToken)
+        return await getPage(parameters with { Page = nextCursor }, cancellationToken)
             .ConfigureAwait(false);
-        return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

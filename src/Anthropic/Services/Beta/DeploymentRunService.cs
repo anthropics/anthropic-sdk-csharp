@@ -198,7 +198,11 @@ public sealed class DeploymentRunServiceWithRawResponse : IDeploymentRunServiceW
                 {
                     page.Validate();
                 }
-                return new DeploymentRunListPage(this, parameters, page);
+                return new DeploymentRunListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

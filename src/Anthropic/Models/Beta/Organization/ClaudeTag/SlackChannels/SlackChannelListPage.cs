@@ -13,12 +13,38 @@ namespace Anthropic.Models.Beta.Organization.ClaudeTag.SlackChannels;
 /// <summary>
 /// A single page from the paginated endpoint that <see cref="ISlackChannelService.List(SlackChannelListParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class SlackChannelListPage(
-    ISlackChannelServiceWithRawResponse service,
-    SlackChannelListParams parameters,
-    SlackChannelListPageResponse response
-) : IPage<BetaClaudeTagSlackChannel>
+public sealed class SlackChannelListPage : IPage<BetaClaudeTagSlackChannel>
 {
+    readonly SlackChannelListParams parameters;
+    readonly SlackChannelListPageResponse response;
+    readonly Func<SlackChannelListParams, CancellationToken, Task<SlackChannelListPage>> getPage;
+
+    public SlackChannelListPage(
+        ISlackChannelServiceWithRawResponse service,
+        SlackChannelListParams parameters,
+        SlackChannelListPageResponse response
+    )
+        : this(
+            parameters,
+            response,
+            async (next, token) =>
+            {
+                using var nextResponse = await service.List(next, token).ConfigureAwait(false);
+                return await nextResponse.Deserialize(token).ConfigureAwait(false);
+            }
+        ) { }
+
+    internal SlackChannelListPage(
+        SlackChannelListParams parameters,
+        SlackChannelListPageResponse response,
+        Func<SlackChannelListParams, CancellationToken, Task<SlackChannelListPage>> getPage
+    )
+    {
+        this.parameters = parameters;
+        this.response = response;
+        this.getPage = getPage;
+    }
+
     /// <inheritdoc/>
     public IReadOnlyList<BetaClaudeTagSlackChannel> Items
     {
@@ -50,10 +76,8 @@ public sealed class SlackChannelListPage(
     {
         var nextCursor =
             response.NextPage ?? throw new InvalidOperationException("Cannot request next page");
-        using var nextResponse = await service
-            .List(parameters with { Page = nextCursor }, cancellationToken)
+        return await getPage(parameters with { Page = nextCursor }, cancellationToken)
             .ConfigureAwait(false);
-        return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

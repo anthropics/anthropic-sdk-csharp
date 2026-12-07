@@ -256,7 +256,11 @@ public sealed class IncreaseRequestServiceWithRawResponse : IIncreaseRequestServ
                 {
                     page.Validate();
                 }
-                return new IncreaseRequestListPage(this, parameters, page);
+                return new IncreaseRequestListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

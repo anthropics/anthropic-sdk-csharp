@@ -117,7 +117,11 @@ public sealed class ShareServiceWithRawResponse : IShareServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new ShareListPage(this, parameters, page);
+                return new ShareListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

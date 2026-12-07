@@ -93,7 +93,11 @@ public sealed class SkillServiceWithRawResponse : ISkillServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new SkillListPage(this, parameters, page);
+                return new SkillListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

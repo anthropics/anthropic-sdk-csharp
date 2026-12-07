@@ -336,7 +336,11 @@ public sealed class RbacGroupServiceWithRawResponse : IRbacGroupServiceWithRawRe
                 {
                     page.Validate();
                 }
-                return new RbacGroupListPage(this, parameters, page);
+                return new RbacGroupListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

@@ -234,7 +234,11 @@ public sealed class ThreadServiceWithRawResponse : IThreadServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new ThreadListPage(this, parameters, page);
+                return new ThreadListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

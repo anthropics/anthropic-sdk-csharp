@@ -13,12 +13,38 @@ namespace Anthropic.Models.Beta.Compliance.Review.Cases;
 /// <summary>
 /// A single page from the paginated endpoint that <see cref="ICaseService.List(CaseListParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class CaseListPage(
-    ICaseServiceWithRawResponse service,
-    CaseListParams parameters,
-    CaseListPageResponse response
-) : IPage<BetaComplianceReviewCase>
+public sealed class CaseListPage : IPage<BetaComplianceReviewCase>
 {
+    readonly CaseListParams parameters;
+    readonly CaseListPageResponse response;
+    readonly Func<CaseListParams, CancellationToken, Task<CaseListPage>> getPage;
+
+    public CaseListPage(
+        ICaseServiceWithRawResponse service,
+        CaseListParams parameters,
+        CaseListPageResponse response
+    )
+        : this(
+            parameters,
+            response,
+            async (next, token) =>
+            {
+                using var nextResponse = await service.List(next, token).ConfigureAwait(false);
+                return await nextResponse.Deserialize(token).ConfigureAwait(false);
+            }
+        ) { }
+
+    internal CaseListPage(
+        CaseListParams parameters,
+        CaseListPageResponse response,
+        Func<CaseListParams, CancellationToken, Task<CaseListPage>> getPage
+    )
+    {
+        this.parameters = parameters;
+        this.response = response;
+        this.getPage = getPage;
+    }
+
     /// <inheritdoc/>
     public IReadOnlyList<BetaComplianceReviewCase> Items
     {
@@ -50,10 +76,8 @@ public sealed class CaseListPage(
     {
         var nextCursor =
             response.NextPage ?? throw new InvalidOperationException("Cannot request next page");
-        using var nextResponse = await service
-            .List(parameters with { Page = nextCursor }, cancellationToken)
+        return await getPage(parameters with { Page = nextCursor }, cancellationToken)
             .ConfigureAwait(false);
-        return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

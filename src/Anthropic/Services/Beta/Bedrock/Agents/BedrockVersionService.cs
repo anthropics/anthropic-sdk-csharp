@@ -127,7 +127,11 @@ public sealed class BedrockVersionServiceWithRawResponse : IBedrockVersionServic
                 {
                     page.Validate();
                 }
-                return new BedrockVersionListPage(this, parameters, page);
+                return new BedrockVersionListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

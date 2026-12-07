@@ -391,7 +391,11 @@ public sealed class ServiceAccountServiceWithRawResponse : IServiceAccountServic
                 {
                     page.Validate();
                 }
-                return new ServiceAccountListPage(this, parameters, page);
+                return new ServiceAccountListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

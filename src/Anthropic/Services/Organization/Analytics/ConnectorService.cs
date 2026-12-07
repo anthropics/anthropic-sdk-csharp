@@ -95,7 +95,11 @@ public sealed class ConnectorServiceWithRawResponse : IConnectorServiceWithRawRe
                 {
                     page.Validate();
                 }
-                return new ConnectorListPage(this, parameters, page);
+                return new ConnectorListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

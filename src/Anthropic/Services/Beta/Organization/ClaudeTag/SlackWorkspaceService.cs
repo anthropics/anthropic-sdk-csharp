@@ -267,7 +267,11 @@ public sealed class SlackWorkspaceServiceWithRawResponse : ISlackWorkspaceServic
                 {
                     page.Validate();
                 }
-                return new SlackWorkspaceListPage(this, parameters, page);
+                return new SlackWorkspaceListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

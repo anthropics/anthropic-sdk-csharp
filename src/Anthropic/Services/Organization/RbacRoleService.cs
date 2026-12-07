@@ -186,7 +186,11 @@ public sealed class RbacRoleServiceWithRawResponse : IRbacRoleServiceWithRawResp
                 {
                     page.Validate();
                 }
-                return new RbacRoleListPage(this, parameters, page);
+                return new RbacRoleListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

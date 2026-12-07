@@ -242,7 +242,11 @@ public sealed class ApiKeyServiceWithRawResponse : IApiKeyServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new ApiKeyListPage(this, parameters, page);
+                return new ApiKeyListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

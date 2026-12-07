@@ -114,7 +114,11 @@ public sealed class PermissionServiceWithRawResponse : IPermissionServiceWithRaw
                 {
                     page.Validate();
                 }
-                return new PermissionListPage(this, parameters, page);
+                return new PermissionListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

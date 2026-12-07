@@ -275,7 +275,11 @@ public sealed class DreamServiceWithRawResponse : IDreamServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new DreamListPage(this, parameters, page);
+                return new DreamListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

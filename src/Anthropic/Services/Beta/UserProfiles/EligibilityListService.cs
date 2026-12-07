@@ -228,7 +228,11 @@ public sealed class EligibilityListServiceWithRawResponse : IEligibilityListServ
                 {
                     page.Validate();
                 }
-                return new EligibilityListListPage(this, parameters, page);
+                return new EligibilityListListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

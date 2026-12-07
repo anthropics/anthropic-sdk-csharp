@@ -13,12 +13,38 @@ namespace Anthropic.Models.Skills;
 /// <summary>
 /// A single page from the paginated endpoint that <see cref="ISkillService.List(SkillListParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class SkillListPage(
-    ISkillServiceWithRawResponse service,
-    SkillListParams parameters,
-    SkillListPageResponse response
-) : IPage<Skill>
+public sealed class SkillListPage : IPage<Skill>
 {
+    readonly SkillListParams parameters;
+    readonly SkillListPageResponse response;
+    readonly Func<SkillListParams, CancellationToken, Task<SkillListPage>> getPage;
+
+    public SkillListPage(
+        ISkillServiceWithRawResponse service,
+        SkillListParams parameters,
+        SkillListPageResponse response
+    )
+        : this(
+            parameters,
+            response,
+            async (next, token) =>
+            {
+                using var nextResponse = await service.List(next, token).ConfigureAwait(false);
+                return await nextResponse.Deserialize(token).ConfigureAwait(false);
+            }
+        ) { }
+
+    internal SkillListPage(
+        SkillListParams parameters,
+        SkillListPageResponse response,
+        Func<SkillListParams, CancellationToken, Task<SkillListPage>> getPage
+    )
+    {
+        this.parameters = parameters;
+        this.response = response;
+        this.getPage = getPage;
+    }
+
     /// <inheritdoc/>
     public IReadOnlyList<Skill> Items
     {
@@ -49,10 +75,8 @@ public sealed class SkillListPage(
     {
         var nextCursor =
             response.NextPage ?? throw new InvalidOperationException("Cannot request next page");
-        using var nextResponse = await service
-            .List(parameters with { Page = nextCursor }, cancellationToken)
+        return await getPage(parameters with { Page = nextCursor }, cancellationToken)
             .ConfigureAwait(false);
-        return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

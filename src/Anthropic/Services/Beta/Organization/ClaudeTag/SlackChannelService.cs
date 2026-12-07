@@ -344,7 +344,11 @@ public sealed class SlackChannelServiceWithRawResponse : ISlackChannelServiceWit
                 {
                     page.Validate();
                 }
-                return new SlackChannelListPage(this, parameters, page);
+                return new SlackChannelListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

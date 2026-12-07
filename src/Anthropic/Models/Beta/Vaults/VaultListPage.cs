@@ -13,12 +13,38 @@ namespace Anthropic.Models.Beta.Vaults;
 /// <summary>
 /// A single page from the paginated endpoint that <see cref="IVaultService.List(VaultListParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class VaultListPage(
-    IVaultServiceWithRawResponse service,
-    VaultListParams parameters,
-    VaultListPageResponse response
-) : IPage<BetaManagedAgentsVault>
+public sealed class VaultListPage : IPage<BetaManagedAgentsVault>
 {
+    readonly VaultListParams parameters;
+    readonly VaultListPageResponse response;
+    readonly Func<VaultListParams, CancellationToken, Task<VaultListPage>> getPage;
+
+    public VaultListPage(
+        IVaultServiceWithRawResponse service,
+        VaultListParams parameters,
+        VaultListPageResponse response
+    )
+        : this(
+            parameters,
+            response,
+            async (next, token) =>
+            {
+                using var nextResponse = await service.List(next, token).ConfigureAwait(false);
+                return await nextResponse.Deserialize(token).ConfigureAwait(false);
+            }
+        ) { }
+
+    internal VaultListPage(
+        VaultListParams parameters,
+        VaultListPageResponse response,
+        Func<VaultListParams, CancellationToken, Task<VaultListPage>> getPage
+    )
+    {
+        this.parameters = parameters;
+        this.response = response;
+        this.getPage = getPage;
+    }
+
     /// <inheritdoc/>
     public IReadOnlyList<BetaManagedAgentsVault> Items
     {
@@ -50,10 +76,8 @@ public sealed class VaultListPage(
     {
         var nextCursor =
             response.NextPage ?? throw new InvalidOperationException("Cannot request next page");
-        using var nextResponse = await service
-            .List(parameters with { Page = nextCursor }, cancellationToken)
+        return await getPage(parameters with { Page = nextCursor }, cancellationToken)
             .ConfigureAwait(false);
-        return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

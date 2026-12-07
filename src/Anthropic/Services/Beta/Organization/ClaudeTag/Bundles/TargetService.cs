@@ -299,7 +299,11 @@ public sealed class TargetServiceWithRawResponse : ITargetServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new TargetListPage(this, parameters, page);
+                return new TargetListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

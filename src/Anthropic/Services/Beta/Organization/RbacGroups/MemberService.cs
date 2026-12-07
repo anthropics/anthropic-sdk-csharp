@@ -156,7 +156,11 @@ public sealed class MemberServiceWithRawResponse : IMemberServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new MemberListPage(this, parameters, page);
+                return new MemberListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

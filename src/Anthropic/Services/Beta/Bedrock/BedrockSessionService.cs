@@ -415,7 +415,11 @@ public sealed class BedrockSessionServiceWithRawResponse : IBedrockSessionServic
                 {
                     page.Validate();
                 }
-                return new BedrockSessionListPage(this, parameters, page);
+                return new BedrockSessionListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

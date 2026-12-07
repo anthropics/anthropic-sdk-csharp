@@ -362,7 +362,11 @@ public sealed class ExternalKeyServiceWithRawResponse : IExternalKeyServiceWithR
                 {
                     page.Validate();
                 }
-                return new ExternalKeyListPage(this, parameters, page);
+                return new ExternalKeyListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

@@ -13,12 +13,38 @@ namespace Anthropic.Models.Beta.Models;
 /// <summary>
 /// A single page from the paginated endpoint that <see cref="IModelService.List(ModelListParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class ModelListPage(
-    IModelServiceWithRawResponse service,
-    ModelListParams parameters,
-    ModelListPageResponse response
-) : IPage<BetaModelInfo>
+public sealed class ModelListPage : IPage<BetaModelInfo>
 {
+    readonly ModelListParams parameters;
+    readonly ModelListPageResponse response;
+    readonly Func<ModelListParams, CancellationToken, Task<ModelListPage>> getPage;
+
+    public ModelListPage(
+        IModelServiceWithRawResponse service,
+        ModelListParams parameters,
+        ModelListPageResponse response
+    )
+        : this(
+            parameters,
+            response,
+            async (next, token) =>
+            {
+                using var nextResponse = await service.List(next, token).ConfigureAwait(false);
+                return await nextResponse.Deserialize(token).ConfigureAwait(false);
+            }
+        ) { }
+
+    internal ModelListPage(
+        ModelListParams parameters,
+        ModelListPageResponse response,
+        Func<ModelListParams, CancellationToken, Task<ModelListPage>> getPage
+    )
+    {
+        this.parameters = parameters;
+        this.response = response;
+        this.getPage = getPage;
+    }
+
     /// <inheritdoc/>
     public IReadOnlyList<BetaModelInfo> Items
     {
@@ -60,17 +86,13 @@ public sealed class ModelListPage(
         {
             var previousCursor =
                 response.FirstID ?? throw new InvalidOperationException("Cannot request next page");
-            using var previousResponse = await service
-                .List(parameters with { BeforeID = previousCursor }, cancellationToken)
+            return await getPage(parameters with { BeforeID = previousCursor }, cancellationToken)
                 .ConfigureAwait(false);
-            return await previousResponse.Deserialize(cancellationToken).ConfigureAwait(false);
         }
         var nextCursor =
             response.LastID ?? throw new InvalidOperationException("Cannot request next page");
-        using var nextResponse = await service
-            .List(parameters with { AfterID = nextCursor }, cancellationToken)
+        return await getPage(parameters with { AfterID = nextCursor }, cancellationToken)
             .ConfigureAwait(false);
-        return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

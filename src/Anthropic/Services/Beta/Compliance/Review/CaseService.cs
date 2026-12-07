@@ -197,7 +197,11 @@ public sealed class CaseServiceWithRawResponse : ICaseServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new CaseListPage(this, parameters, page);
+                return new CaseListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

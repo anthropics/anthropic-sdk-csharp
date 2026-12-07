@@ -93,7 +93,11 @@ public sealed class ArtifactServiceWithRawResponse : IArtifactServiceWithRawResp
                 {
                     page.Validate();
                 }
-                return new ArtifactListPage(this, parameters, page);
+                return new ArtifactListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

@@ -13,12 +13,38 @@ namespace Anthropic.Models.Beta.Files;
 /// <summary>
 /// A single page from the paginated endpoint that <see cref="IFileService.List(FileListParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class FileListPage(
-    IFileServiceWithRawResponse service,
-    FileListParams parameters,
-    FileListPageResponse response
-) : IPage<BetaFileMetadata>
+public sealed class FileListPage : IPage<BetaFileMetadata>
 {
+    readonly FileListParams parameters;
+    readonly FileListPageResponse response;
+    readonly Func<FileListParams, CancellationToken, Task<FileListPage>> getPage;
+
+    public FileListPage(
+        IFileServiceWithRawResponse service,
+        FileListParams parameters,
+        FileListPageResponse response
+    )
+        : this(
+            parameters,
+            response,
+            async (next, token) =>
+            {
+                using var nextResponse = await service.List(next, token).ConfigureAwait(false);
+                return await nextResponse.Deserialize(token).ConfigureAwait(false);
+            }
+        ) { }
+
+    internal FileListPage(
+        FileListParams parameters,
+        FileListPageResponse response,
+        Func<FileListParams, CancellationToken, Task<FileListPage>> getPage
+    )
+    {
+        this.parameters = parameters;
+        this.response = response;
+        this.getPage = getPage;
+    }
+
     /// <inheritdoc/>
     public IReadOnlyList<BetaFileMetadata> Items
     {
@@ -50,10 +76,8 @@ public sealed class FileListPage(
     {
         var nextCursor =
             response.NextPage ?? throw new InvalidOperationException("Cannot request next page");
-        using var nextResponse = await service
-            .List(parameters with { Page = nextCursor }, cancellationToken)
+        return await getPage(parameters with { Page = nextCursor }, cancellationToken)
             .ConfigureAwait(false);
-        return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

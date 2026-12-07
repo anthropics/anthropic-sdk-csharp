@@ -373,7 +373,11 @@ public sealed class IssuerServiceWithRawResponse : IIssuerServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new IssuerListPage(this, parameters, page);
+                return new IssuerListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

@@ -408,7 +408,11 @@ public sealed class WebhookServiceWithRawResponse : IWebhookServiceWithRawRespon
                 {
                     page.Validate();
                 }
-                return new WebhookListPage(this, parameters, page);
+                return new WebhookListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

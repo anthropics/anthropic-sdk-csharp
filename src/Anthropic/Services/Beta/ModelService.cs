@@ -175,7 +175,11 @@ public sealed class ModelServiceWithRawResponse : IModelServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new ModelListPage(this, parameters, page);
+                return new ModelListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

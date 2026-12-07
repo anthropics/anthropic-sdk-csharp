@@ -91,7 +91,11 @@ public sealed class SummaryServiceWithRawResponse : ISummaryServiceWithRawRespon
                 {
                     page.Validate();
                 }
-                return new SummaryListPage(this, parameters, page);
+                return new SummaryListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

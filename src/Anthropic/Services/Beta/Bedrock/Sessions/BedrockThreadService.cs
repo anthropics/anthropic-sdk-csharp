@@ -249,7 +249,11 @@ public sealed class BedrockThreadServiceWithRawResponse : IBedrockThreadServiceW
                 {
                     page.Validate();
                 }
-                return new BedrockThreadListPage(this, parameters, page);
+                return new BedrockThreadListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

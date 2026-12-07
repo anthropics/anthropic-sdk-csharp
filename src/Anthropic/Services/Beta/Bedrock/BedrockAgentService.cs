@@ -376,7 +376,11 @@ public sealed class BedrockAgentServiceWithRawResponse : IBedrockAgentServiceWit
                 {
                     page.Validate();
                 }
-                return new BedrockAgentListPage(this, parameters, page);
+                return new BedrockAgentListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

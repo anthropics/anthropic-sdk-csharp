@@ -98,7 +98,11 @@ public sealed class UsageServiceWithRawResponse : IUsageServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new UsageListPage(this, parameters, page);
+                return new UsageListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

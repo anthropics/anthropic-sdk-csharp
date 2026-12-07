@@ -95,7 +95,11 @@ public sealed class RateLimitServiceWithRawResponse : IRateLimitServiceWithRawRe
                 {
                     page.Validate();
                 }
-                return new RateLimitListPage(this, parameters, page);
+                return new RateLimitListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

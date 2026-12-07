@@ -378,7 +378,11 @@ public sealed class VaultServiceWithRawResponse : IVaultServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new VaultListPage(this, parameters, page);
+                return new VaultListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

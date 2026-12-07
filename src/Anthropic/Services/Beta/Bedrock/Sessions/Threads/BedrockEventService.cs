@@ -171,7 +171,11 @@ public sealed class BedrockEventServiceWithRawResponse : IBedrockEventServiceWit
                 {
                     page.Validate();
                 }
-                return new BedrockEventListPage(this, parameters, page);
+                return new BedrockEventListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

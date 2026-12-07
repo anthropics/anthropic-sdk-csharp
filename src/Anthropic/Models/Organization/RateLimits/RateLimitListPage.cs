@@ -13,12 +13,38 @@ namespace Anthropic.Models.Organization.RateLimits;
 /// <summary>
 /// A single page from the paginated endpoint that <see cref="IRateLimitService.List(RateLimitListParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class RateLimitListPage(
-    IRateLimitServiceWithRawResponse service,
-    RateLimitListParams parameters,
-    RateLimitListPageResponse response
-) : IPage<OrganizationRateLimit>
+public sealed class RateLimitListPage : IPage<OrganizationRateLimit>
 {
+    readonly RateLimitListParams parameters;
+    readonly RateLimitListPageResponse response;
+    readonly Func<RateLimitListParams, CancellationToken, Task<RateLimitListPage>> getPage;
+
+    public RateLimitListPage(
+        IRateLimitServiceWithRawResponse service,
+        RateLimitListParams parameters,
+        RateLimitListPageResponse response
+    )
+        : this(
+            parameters,
+            response,
+            async (next, token) =>
+            {
+                using var nextResponse = await service.List(next, token).ConfigureAwait(false);
+                return await nextResponse.Deserialize(token).ConfigureAwait(false);
+            }
+        ) { }
+
+    internal RateLimitListPage(
+        RateLimitListParams parameters,
+        RateLimitListPageResponse response,
+        Func<RateLimitListParams, CancellationToken, Task<RateLimitListPage>> getPage
+    )
+    {
+        this.parameters = parameters;
+        this.response = response;
+        this.getPage = getPage;
+    }
+
     /// <inheritdoc/>
     public IReadOnlyList<OrganizationRateLimit> Items
     {
@@ -50,10 +76,8 @@ public sealed class RateLimitListPage(
     {
         var nextCursor =
             response.NextPage ?? throw new InvalidOperationException("Cannot request next page");
-        using var nextResponse = await service
-            .List(parameters with { Page = nextCursor }, cancellationToken)
+        return await getPage(parameters with { Page = nextCursor }, cancellationToken)
             .ConfigureAwait(false);
-        return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

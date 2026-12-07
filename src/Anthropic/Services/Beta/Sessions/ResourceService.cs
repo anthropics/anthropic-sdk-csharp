@@ -319,7 +319,11 @@ public sealed class ResourceServiceWithRawResponse : IResourceServiceWithRawResp
                 {
                     page.Validate();
                 }
-                return new ResourceListPage(this, parameters, page);
+                return new ResourceListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

@@ -281,7 +281,11 @@ public sealed class BundleServiceWithRawResponse : IBundleServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new BundleListPage(this, parameters, page);
+                return new BundleListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

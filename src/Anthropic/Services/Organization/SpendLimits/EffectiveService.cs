@@ -95,7 +95,11 @@ public sealed class EffectiveServiceWithRawResponse : IEffectiveServiceWithRawRe
                 {
                     page.Validate();
                 }
-                return new EffectiveListPage(this, parameters, page);
+                return new EffectiveListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

@@ -432,7 +432,11 @@ public sealed class CredentialServiceWithRawResponse : ICredentialServiceWithRaw
                 {
                     page.Validate();
                 }
-                return new CredentialListPage(this, parameters, page);
+                return new CredentialListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

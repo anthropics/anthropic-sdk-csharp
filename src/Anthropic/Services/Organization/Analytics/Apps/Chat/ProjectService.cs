@@ -93,7 +93,11 @@ public sealed class ProjectServiceWithRawResponse : IProjectServiceWithRawRespon
                 {
                     page.Validate();
                 }
-                return new ProjectListPage(this, parameters, page);
+                return new ProjectListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

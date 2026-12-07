@@ -333,7 +333,11 @@ public sealed class BatchServiceWithRawResponse : IBatchServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new BatchListPage(this, parameters, page);
+                return new BatchListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

@@ -95,7 +95,11 @@ public sealed class NoticeServiceWithRawResponse : INoticeServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new NoticeListPage(this, parameters, page);
+                return new NoticeListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

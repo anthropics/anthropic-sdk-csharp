@@ -175,7 +175,11 @@ public sealed class FileServiceWithRawResponse : IFileServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new FileListPage(this, parameters, page);
+                return new FileListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

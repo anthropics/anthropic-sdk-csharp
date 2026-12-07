@@ -242,7 +242,11 @@ public sealed class MemoryVersionServiceWithRawResponse : IMemoryVersionServiceW
                 {
                     page.Validate();
                 }
-                return new MemoryVersionListPage(this, parameters, page);
+                return new MemoryVersionListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

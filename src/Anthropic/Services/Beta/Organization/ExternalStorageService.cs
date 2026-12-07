@@ -410,7 +410,11 @@ public sealed class ExternalStorageServiceWithRawResponse : IExternalStorageServ
                 {
                     page.Validate();
                 }
-                return new ExternalStorageListPage(this, parameters, page);
+                return new ExternalStorageListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

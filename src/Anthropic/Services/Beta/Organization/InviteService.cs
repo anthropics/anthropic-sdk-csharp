@@ -254,7 +254,11 @@ public sealed class InviteServiceWithRawResponse : IInviteServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new InviteListPage(this, parameters, page);
+                return new InviteListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

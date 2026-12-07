@@ -382,7 +382,11 @@ public sealed class EnvironmentServiceWithRawResponse : IEnvironmentServiceWithR
                 {
                     page.Validate();
                 }
-                return new EnvironmentListPage(this, parameters, page);
+                return new EnvironmentListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }
