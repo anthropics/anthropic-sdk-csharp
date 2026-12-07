@@ -9,8 +9,8 @@ using Anthropic.Exceptions;
 namespace Anthropic.Models.Beta.Organization.Plugins;
 
 /// <summary>
-/// One of the Plugin's skills has the name of an organization skill. `skill_name`
-/// is that name.
+/// One of the Plugin's skills has the name of an organization skill that this API
+/// does not list. `skill_name` is that name.
 /// </summary>
 [JsonConverter(
     typeof(JsonModelConverter<
