@@ -36,7 +36,7 @@ public interface ITelemetryDestinationService
     /// most 10 destinations, including disabled ones.</para>
     ///
     /// <para>See the [OpenTelemetry export
-    /// guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#add-a-destination)
+    /// guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#add-a-destination)
     /// to learn more about adding a destination.</para>
     /// </summary>
     Task<BetaTelemetryDestination> Create(
@@ -48,7 +48,7 @@ public interface ITelemetryDestinationService
     /// Read a destination's configuration, state, and most recent delivery results.
     ///
     /// <para>See the [OpenTelemetry export
-    /// guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-and-health)
+    /// guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health)
     /// to learn how the API delivers spans and when it disables a destination.</para>
     /// </summary>
     Task<BetaTelemetryDestination> Retrieve(
@@ -78,7 +78,7 @@ public interface ITelemetryDestinationService
     /// update.</para>
     ///
     /// <para>See the [OpenTelemetry export
-    /// guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-and-health)
+    /// guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health)
     /// to learn more about changing a destination.</para>
     /// </summary>
     Task<BetaTelemetryDestination> Update(
@@ -98,8 +98,8 @@ public interface ITelemetryDestinationService
     /// cover given workspaces.
     ///
     /// <para>See the [OpenTelemetry export
-    /// guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#set-up-api-tracing)
-    /// to learn more about destinations.</para>
+    /// guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api) to
+    /// learn more about destinations.</para>
     /// </summary>
     Task<TelemetryDestinationListPage> List(
         TelemetryDestinationListParams? parameters = null,
@@ -114,7 +114,7 @@ public interface ITelemetryDestinationService
     /// deleted destination can't be read, listed, or restored.</para>
     ///
     /// <para>See the [OpenTelemetry export
-    /// guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-and-health)
+    /// guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health)
     /// to learn more about managing a destination.</para>
     /// </summary>
     Task<BetaDeletedTelemetryDestination> Delete(

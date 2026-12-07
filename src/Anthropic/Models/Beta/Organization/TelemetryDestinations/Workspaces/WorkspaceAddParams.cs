@@ -22,7 +22,7 @@ namespace Anthropic.Models.Beta.Organization.TelemetryDestinations.Workspaces;
 /// the API returns 400. To change which workspaces such a destination covers, update
 /// its `workspaces`.</para>
 ///
-/// <para>See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-workspaces-for-a-destination)
+/// <para>See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination)
 /// to learn more about choosing the workspaces of a destination.</para>
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with

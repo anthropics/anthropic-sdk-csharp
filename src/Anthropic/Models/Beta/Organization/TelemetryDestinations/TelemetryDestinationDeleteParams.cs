@@ -17,7 +17,7 @@ namespace Anthropic.Models.Beta.Organization.TelemetryDestinations;
 /// it covered still go to the other destinations that cover them. A deleted destination
 /// can't be read, listed, or restored.</para>
 ///
-/// <para>See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-and-health)
+/// <para>See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health)
 /// to learn more about managing a destination.</para>
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with

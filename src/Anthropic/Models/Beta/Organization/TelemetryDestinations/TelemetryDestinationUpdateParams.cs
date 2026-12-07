@@ -21,7 +21,7 @@ namespace Anthropic.Models.Beta.Organization.TelemetryDestinations;
 /// <para>If another request changes the destination while the update runs, the API
 /// returns a 409 `conflict_error`. Read the destination again, then retry the update.</para>
 ///
-/// <para>See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-and-health)
+/// <para>See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health)
 /// to learn more about changing a destination.</para>
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with

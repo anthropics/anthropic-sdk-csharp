@@ -16,7 +16,7 @@ namespace Anthropic.Models.Beta.Organization.TelemetryDestinations;
 /// <para>The destination starts in state `enabled`. An organization can have at most
 /// 10 destinations, including disabled ones.</para>
 ///
-/// <para>See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#add-a-destination)
+/// <para>See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#add-a-destination)
 /// to learn more about adding a destination.</para>
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
