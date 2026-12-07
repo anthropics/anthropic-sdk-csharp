@@ -17,7 +17,7 @@ public sealed class DreamService : IDreamService
         request.Headers.Add("anthropic-beta", "dreaming-2026-04-21");
     }
 
-    readonly Lazy<IDreamServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<DreamServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IDreamServiceWithRawResponse WithRawResponse
@@ -46,10 +46,10 @@ public sealed class DreamService : IDreamService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Create(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.CreateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -58,10 +58,10 @@ public sealed class DreamService : IDreamService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -82,10 +82,10 @@ public sealed class DreamService : IDreamService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -94,10 +94,10 @@ public sealed class DreamService : IDreamService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Archive(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ArchiveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -118,10 +118,10 @@ public sealed class DreamService : IDreamService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Cancel(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.CancelCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -159,6 +159,11 @@ public sealed class DreamServiceWithRawResponse : IDreamServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.CreateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<DreamCreateParams, BetaDream> CreateCall(DreamCreateParams parameters)
+    {
         HttpRequest<DreamCreateParams> request = new()
         {
             Method = HttpMethod.Post,
@@ -166,10 +171,10 @@ public sealed class DreamServiceWithRawResponse : IDreamServiceWithRawResponse
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.dreams.create",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaDream = await response.Deserialize<BetaDream>(token).ConfigureAwait(false);
                 if (this._client.ResponseValidation)
@@ -193,6 +198,11 @@ public sealed class DreamServiceWithRawResponse : IDreamServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<DreamRetrieveParams, BetaDream> RetrieveCall(DreamRetrieveParams parameters)
+    {
         if (parameters.DreamID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.DreamID' cannot be null");
@@ -206,10 +216,10 @@ public sealed class DreamServiceWithRawResponse : IDreamServiceWithRawResponse
             SpanName = "anthropic.dreams.retrieve",
             SpanResourceIds = [new("anthropic.dream.id", parameters.DreamID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaDream = await response.Deserialize<BetaDream>(token).ConfigureAwait(false);
                 if (this._client.ResponseValidation)
@@ -239,6 +249,11 @@ public sealed class DreamServiceWithRawResponse : IDreamServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<DreamListParams, DreamListPage> ListCall(DreamListParams? parameters)
+    {
         parameters ??= new();
 
         HttpRequest<DreamListParams> request = new()
@@ -248,10 +263,10 @@ public sealed class DreamServiceWithRawResponse : IDreamServiceWithRawResponse
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.dreams.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<DreamListPageResponse>(token)
@@ -271,6 +286,11 @@ public sealed class DreamServiceWithRawResponse : IDreamServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ArchiveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<DreamArchiveParams, BetaDream> ArchiveCall(DreamArchiveParams parameters)
+    {
         if (parameters.DreamID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.DreamID' cannot be null");
@@ -284,10 +304,10 @@ public sealed class DreamServiceWithRawResponse : IDreamServiceWithRawResponse
             SpanName = "anthropic.dreams.archive",
             SpanResourceIds = [new("anthropic.dream.id", parameters.DreamID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaDream = await response.Deserialize<BetaDream>(token).ConfigureAwait(false);
                 if (this._client.ResponseValidation)
@@ -317,6 +337,11 @@ public sealed class DreamServiceWithRawResponse : IDreamServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.CancelCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<DreamCancelParams, BetaDream> CancelCall(DreamCancelParams parameters)
+    {
         if (parameters.DreamID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.DreamID' cannot be null");
@@ -330,10 +355,10 @@ public sealed class DreamServiceWithRawResponse : IDreamServiceWithRawResponse
             SpanName = "anthropic.dreams.cancel",
             SpanResourceIds = [new("anthropic.dream.id", parameters.DreamID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaDream = await response.Deserialize<BetaDream>(token).ConfigureAwait(false);
                 if (this._client.ResponseValidation)

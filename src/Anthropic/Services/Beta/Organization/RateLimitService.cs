@@ -11,7 +11,7 @@ namespace Anthropic.Services.Beta.Organization;
 /// <inheritdoc/>
 public sealed class RateLimitService : IRateLimitService
 {
-    readonly Lazy<IRateLimitServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<RateLimitServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IRateLimitServiceWithRawResponse WithRawResponse
@@ -40,10 +40,10 @@ public sealed class RateLimitService : IRateLimitService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 }
 
@@ -69,6 +69,13 @@ public sealed class RateLimitServiceWithRawResponse : IRateLimitServiceWithRawRe
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<RateLimitListParams, RateLimitListPage> ListCall(
+        RateLimitListParams? parameters
+    )
+    {
         parameters ??= new();
 
         HttpRequest<RateLimitListParams> request = new()
@@ -78,10 +85,10 @@ public sealed class RateLimitServiceWithRawResponse : IRateLimitServiceWithRawRe
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.organization.rate_limits.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<RateLimitListPageResponse>(token)

@@ -18,7 +18,7 @@ public sealed class MemoryStoreService : IMemoryStoreService
         request.Headers.Add("anthropic-beta", "agent-memory-2026-07-22");
     }
 
-    readonly Lazy<IMemoryStoreServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<MemoryStoreServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IMemoryStoreServiceWithRawResponse WithRawResponse
@@ -61,10 +61,10 @@ public sealed class MemoryStoreService : IMemoryStoreService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Create(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.CreateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -73,10 +73,10 @@ public sealed class MemoryStoreService : IMemoryStoreService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -97,10 +97,10 @@ public sealed class MemoryStoreService : IMemoryStoreService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Update(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.UpdateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -121,10 +121,10 @@ public sealed class MemoryStoreService : IMemoryStoreService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -133,10 +133,10 @@ public sealed class MemoryStoreService : IMemoryStoreService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Delete(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.DeleteCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -157,10 +157,10 @@ public sealed class MemoryStoreService : IMemoryStoreService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Archive(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ArchiveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -215,6 +215,13 @@ public sealed class MemoryStoreServiceWithRawResponse : IMemoryStoreServiceWithR
         CancellationToken cancellationToken = default
     )
     {
+        return await this.CreateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<MemoryStoreCreateParams, BetaManagedAgentsMemoryStore> CreateCall(
+        MemoryStoreCreateParams parameters
+    )
+    {
         HttpRequest<MemoryStoreCreateParams> request = new()
         {
             Method = HttpMethod.Post,
@@ -222,10 +229,10 @@ public sealed class MemoryStoreServiceWithRawResponse : IMemoryStoreServiceWithR
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.memory_stores.create",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsMemoryStore = await response
                     .Deserialize<BetaManagedAgentsMemoryStore>(token)
@@ -251,6 +258,13 @@ public sealed class MemoryStoreServiceWithRawResponse : IMemoryStoreServiceWithR
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<MemoryStoreRetrieveParams, BetaManagedAgentsMemoryStore> RetrieveCall(
+        MemoryStoreRetrieveParams parameters
+    )
+    {
         if (parameters.MemoryStoreID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.MemoryStoreID' cannot be null");
@@ -264,10 +278,10 @@ public sealed class MemoryStoreServiceWithRawResponse : IMemoryStoreServiceWithR
             SpanName = "anthropic.memory_stores.retrieve",
             SpanResourceIds = [new("gen_ai.memory.store.id", parameters.MemoryStoreID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsMemoryStore = await response
                     .Deserialize<BetaManagedAgentsMemoryStore>(token)
@@ -299,6 +313,13 @@ public sealed class MemoryStoreServiceWithRawResponse : IMemoryStoreServiceWithR
         CancellationToken cancellationToken = default
     )
     {
+        return await this.UpdateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<MemoryStoreUpdateParams, BetaManagedAgentsMemoryStore> UpdateCall(
+        MemoryStoreUpdateParams parameters
+    )
+    {
         if (parameters.MemoryStoreID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.MemoryStoreID' cannot be null");
@@ -312,10 +333,10 @@ public sealed class MemoryStoreServiceWithRawResponse : IMemoryStoreServiceWithR
             SpanName = "anthropic.memory_stores.update",
             SpanResourceIds = [new("gen_ai.memory.store.id", parameters.MemoryStoreID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsMemoryStore = await response
                     .Deserialize<BetaManagedAgentsMemoryStore>(token)
@@ -347,6 +368,13 @@ public sealed class MemoryStoreServiceWithRawResponse : IMemoryStoreServiceWithR
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<MemoryStoreListParams, MemoryStoreListPage> ListCall(
+        MemoryStoreListParams? parameters
+    )
+    {
         parameters ??= new();
 
         HttpRequest<MemoryStoreListParams> request = new()
@@ -356,10 +384,10 @@ public sealed class MemoryStoreServiceWithRawResponse : IMemoryStoreServiceWithR
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.memory_stores.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<MemoryStoreListPageResponse>(token)
@@ -379,6 +407,13 @@ public sealed class MemoryStoreServiceWithRawResponse : IMemoryStoreServiceWithR
         CancellationToken cancellationToken = default
     )
     {
+        return await this.DeleteCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<MemoryStoreDeleteParams, BetaManagedAgentsDeletedMemoryStore> DeleteCall(
+        MemoryStoreDeleteParams parameters
+    )
+    {
         if (parameters.MemoryStoreID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.MemoryStoreID' cannot be null");
@@ -392,10 +427,10 @@ public sealed class MemoryStoreServiceWithRawResponse : IMemoryStoreServiceWithR
             SpanName = "anthropic.memory_stores.delete",
             SpanResourceIds = [new("gen_ai.memory.store.id", parameters.MemoryStoreID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsDeletedMemoryStore = await response
                     .Deserialize<BetaManagedAgentsDeletedMemoryStore>(token)
@@ -427,6 +462,13 @@ public sealed class MemoryStoreServiceWithRawResponse : IMemoryStoreServiceWithR
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ArchiveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<MemoryStoreArchiveParams, BetaManagedAgentsMemoryStore> ArchiveCall(
+        MemoryStoreArchiveParams parameters
+    )
+    {
         if (parameters.MemoryStoreID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.MemoryStoreID' cannot be null");
@@ -440,10 +482,10 @@ public sealed class MemoryStoreServiceWithRawResponse : IMemoryStoreServiceWithR
             SpanName = "anthropic.memory_stores.archive",
             SpanResourceIds = [new("gen_ai.memory.store.id", parameters.MemoryStoreID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsMemoryStore = await response
                     .Deserialize<BetaManagedAgentsMemoryStore>(token)

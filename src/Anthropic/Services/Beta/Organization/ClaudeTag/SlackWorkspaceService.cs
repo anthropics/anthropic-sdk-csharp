@@ -17,7 +17,7 @@ public sealed class SlackWorkspaceService : ISlackWorkspaceService
         request.Headers.Add("anthropic-beta", "experimental-claude-tag-2026-10-21");
     }
 
-    readonly Lazy<ISlackWorkspaceServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<SlackWorkspaceServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public ISlackWorkspaceServiceWithRawResponse WithRawResponse
@@ -48,10 +48,10 @@ public sealed class SlackWorkspaceService : ISlackWorkspaceService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -72,10 +72,10 @@ public sealed class SlackWorkspaceService : ISlackWorkspaceService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Update(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.UpdateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -94,10 +94,10 @@ public sealed class SlackWorkspaceService : ISlackWorkspaceService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 }
 
@@ -125,6 +125,13 @@ public sealed class SlackWorkspaceServiceWithRawResponse : ISlackWorkspaceServic
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<SlackWorkspaceRetrieveParams, BetaClaudeTagSlackWorkspace> RetrieveCall(
+        SlackWorkspaceRetrieveParams parameters
+    )
+    {
         if (parameters.ID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.ID' cannot be null");
@@ -141,10 +148,10 @@ public sealed class SlackWorkspaceServiceWithRawResponse : ISlackWorkspaceServic
                 new("anthropic.organization.claude_tag.slack_workspace.id", parameters.ID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaClaudeTagSlackWorkspace = await response
                     .Deserialize<BetaClaudeTagSlackWorkspace>(token)
@@ -176,6 +183,13 @@ public sealed class SlackWorkspaceServiceWithRawResponse : ISlackWorkspaceServic
         CancellationToken cancellationToken = default
     )
     {
+        return await this.UpdateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<SlackWorkspaceUpdateParams, BetaClaudeTagSlackWorkspace> UpdateCall(
+        SlackWorkspaceUpdateParams parameters
+    )
+    {
         if (parameters.ID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.ID' cannot be null");
@@ -192,10 +206,10 @@ public sealed class SlackWorkspaceServiceWithRawResponse : ISlackWorkspaceServic
                 new("anthropic.organization.claude_tag.slack_workspace.id", parameters.ID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaClaudeTagSlackWorkspace = await response
                     .Deserialize<BetaClaudeTagSlackWorkspace>(token)
@@ -225,6 +239,13 @@ public sealed class SlackWorkspaceServiceWithRawResponse : ISlackWorkspaceServic
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<SlackWorkspaceListParams, SlackWorkspaceListPage> ListCall(
+        SlackWorkspaceListParams? parameters
+    )
+    {
         parameters ??= new();
 
         HttpRequest<SlackWorkspaceListParams> request = new()
@@ -234,10 +255,10 @@ public sealed class SlackWorkspaceServiceWithRawResponse : ISlackWorkspaceServic
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.organization.claude_tag.slack_workspaces.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<SlackWorkspaceListPageResponse>(token)

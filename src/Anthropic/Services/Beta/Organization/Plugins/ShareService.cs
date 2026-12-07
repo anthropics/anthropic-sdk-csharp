@@ -17,7 +17,7 @@ public sealed class ShareService : IShareService
         request.Headers.Add("anthropic-beta", "ce-plugins-2026-09-01");
     }
 
-    readonly Lazy<IShareServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<ShareServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IShareServiceWithRawResponse WithRawResponse
@@ -46,10 +46,10 @@ public sealed class ShareService : IShareService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -87,6 +87,11 @@ public sealed class ShareServiceWithRawResponse : IShareServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ShareListParams, ShareListPage> ListCall(ShareListParams parameters)
+    {
         if (parameters.PluginID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.PluginID' cannot be null");
@@ -100,10 +105,10 @@ public sealed class ShareServiceWithRawResponse : IShareServiceWithRawResponse
             SpanName = "anthropic.organization.plugins.shares.list",
             SpanResourceIds = [new("anthropic.organization.plugin.id", parameters.PluginID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<ShareListPageResponse>(token)

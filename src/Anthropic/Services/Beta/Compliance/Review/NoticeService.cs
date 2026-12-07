@@ -11,7 +11,7 @@ namespace Anthropic.Services.Beta.Compliance.Review;
 /// <inheritdoc/>
 public sealed class NoticeService : INoticeService
 {
-    readonly Lazy<INoticeServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<NoticeServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public INoticeServiceWithRawResponse WithRawResponse
@@ -40,10 +40,10 @@ public sealed class NoticeService : INoticeService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 }
 
@@ -69,6 +69,11 @@ public sealed class NoticeServiceWithRawResponse : INoticeServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<NoticeListParams, NoticeListPage> ListCall(NoticeListParams? parameters)
+    {
         parameters ??= new();
 
         HttpRequest<NoticeListParams> request = new()
@@ -78,10 +83,10 @@ public sealed class NoticeServiceWithRawResponse : INoticeServiceWithRawResponse
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.compliance.review.notices.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<NoticeListPageResponse>(token)

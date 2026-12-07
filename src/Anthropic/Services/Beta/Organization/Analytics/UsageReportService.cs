@@ -11,7 +11,7 @@ namespace Anthropic.Services.Beta.Organization.Analytics;
 /// <inheritdoc/>
 public sealed class UsageReportService : IUsageReportService
 {
-    readonly Lazy<IUsageReportServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<UsageReportServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IUsageReportServiceWithRawResponse WithRawResponse
@@ -40,10 +40,10 @@ public sealed class UsageReportService : IUsageReportService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 }
 
@@ -71,6 +71,13 @@ public sealed class UsageReportServiceWithRawResponse : IUsageReportServiceWithR
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<UsageReportListParams, UsageReportListPage> ListCall(
+        UsageReportListParams parameters
+    )
+    {
         HttpRequest<UsageReportListParams> request = new()
         {
             Method = HttpMethod.Get,
@@ -78,10 +85,10 @@ public sealed class UsageReportServiceWithRawResponse : IUsageReportServiceWithR
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.organization.analytics.usage_report.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<UsageReportListPageResponse>(token)

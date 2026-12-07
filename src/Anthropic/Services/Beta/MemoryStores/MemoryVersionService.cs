@@ -17,7 +17,7 @@ public sealed class MemoryVersionService : IMemoryVersionService
         request.Headers.Add("anthropic-beta", "agent-memory-2026-07-22");
     }
 
-    readonly Lazy<IMemoryVersionServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<MemoryVersionServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IMemoryVersionServiceWithRawResponse WithRawResponse
@@ -48,10 +48,10 @@ public sealed class MemoryVersionService : IMemoryVersionService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -76,10 +76,10 @@ public sealed class MemoryVersionService : IMemoryVersionService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -100,10 +100,10 @@ public sealed class MemoryVersionService : IMemoryVersionService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Redact(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RedactCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -147,6 +147,13 @@ public sealed class MemoryVersionServiceWithRawResponse : IMemoryVersionServiceW
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<MemoryVersionRetrieveParams, BetaManagedAgentsMemoryVersion> RetrieveCall(
+        MemoryVersionRetrieveParams parameters
+    )
+    {
         if (parameters.MemoryVersionID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.MemoryVersionID' cannot be null");
@@ -164,10 +171,10 @@ public sealed class MemoryVersionServiceWithRawResponse : IMemoryVersionServiceW
                 new("anthropic.memory_store.memory_version.id", parameters.MemoryVersionID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsMemoryVersion = await response
                     .Deserialize<BetaManagedAgentsMemoryVersion>(token)
@@ -203,6 +210,13 @@ public sealed class MemoryVersionServiceWithRawResponse : IMemoryVersionServiceW
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<MemoryVersionListParams, MemoryVersionListPage> ListCall(
+        MemoryVersionListParams parameters
+    )
+    {
         if (parameters.MemoryStoreID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.MemoryStoreID' cannot be null");
@@ -216,10 +230,10 @@ public sealed class MemoryVersionServiceWithRawResponse : IMemoryVersionServiceW
             SpanName = "anthropic.memory_stores.memory_versions.list",
             SpanResourceIds = [new("gen_ai.memory.store.id", parameters.MemoryStoreID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<MemoryVersionListPageResponse>(token)
@@ -251,6 +265,13 @@ public sealed class MemoryVersionServiceWithRawResponse : IMemoryVersionServiceW
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RedactCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<MemoryVersionRedactParams, BetaManagedAgentsMemoryVersion> RedactCall(
+        MemoryVersionRedactParams parameters
+    )
+    {
         if (parameters.MemoryVersionID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.MemoryVersionID' cannot be null");
@@ -268,10 +289,10 @@ public sealed class MemoryVersionServiceWithRawResponse : IMemoryVersionServiceW
                 new("anthropic.memory_store.memory_version.id", parameters.MemoryVersionID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsMemoryVersion = await response
                     .Deserialize<BetaManagedAgentsMemoryVersion>(token)

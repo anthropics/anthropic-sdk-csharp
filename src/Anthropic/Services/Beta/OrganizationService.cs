@@ -12,7 +12,7 @@ namespace Anthropic.Services.Beta;
 /// <inheritdoc/>
 public sealed class OrganizationService : IOrganizationService
 {
-    readonly Lazy<IOrganizationServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<OrganizationServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IOrganizationServiceWithRawResponse WithRawResponse
@@ -190,10 +190,10 @@ public sealed class OrganizationService : IOrganizationService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 }
 
@@ -379,6 +379,13 @@ public sealed class OrganizationServiceWithRawResponse : IOrganizationServiceWit
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<OrganizationRetrieveParams, BetaOrganization> RetrieveCall(
+        OrganizationRetrieveParams? parameters
+    )
+    {
         parameters ??= new();
 
         HttpRequest<OrganizationRetrieveParams> request = new()
@@ -388,10 +395,10 @@ public sealed class OrganizationServiceWithRawResponse : IOrganizationServiceWit
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.organization.retrieve",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaOrganization = await response
                     .Deserialize<BetaOrganization>(token)

@@ -20,7 +20,7 @@ public sealed class DataControlService : IDataControlService
         );
     }
 
-    readonly Lazy<IDataControlServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<DataControlServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IDataControlServiceWithRawResponse WithRawResponse
@@ -49,10 +49,10 @@ public sealed class DataControlService : IDataControlService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -73,10 +73,10 @@ public sealed class DataControlService : IDataControlService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Update(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.UpdateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -116,6 +116,13 @@ public sealed class DataControlServiceWithRawResponse : IDataControlServiceWithR
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<DataControlRetrieveParams, BetaGoogleManagedDataControls> RetrieveCall(
+        DataControlRetrieveParams parameters
+    )
+    {
         if (parameters.UserProfileID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.UserProfileID' cannot be null");
@@ -129,10 +136,10 @@ public sealed class DataControlServiceWithRawResponse : IDataControlServiceWithR
             SpanName = "anthropic.user_profiles.providers.google.data_controls.retrieve",
             SpanResourceIds = [new("anthropic.user_profile.id", parameters.UserProfileID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaGoogleManagedDataControls = await response
                     .Deserialize<BetaGoogleManagedDataControls>(token)
@@ -164,6 +171,13 @@ public sealed class DataControlServiceWithRawResponse : IDataControlServiceWithR
         CancellationToken cancellationToken = default
     )
     {
+        return await this.UpdateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<DataControlUpdateParams, BetaGoogleManagedDataControls> UpdateCall(
+        DataControlUpdateParams parameters
+    )
+    {
         if (parameters.UserProfileID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.UserProfileID' cannot be null");
@@ -177,10 +191,10 @@ public sealed class DataControlServiceWithRawResponse : IDataControlServiceWithR
             SpanName = "anthropic.user_profiles.providers.google.data_controls.update",
             SpanResourceIds = [new("anthropic.user_profile.id", parameters.UserProfileID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaGoogleManagedDataControls = await response
                     .Deserialize<BetaGoogleManagedDataControls>(token)

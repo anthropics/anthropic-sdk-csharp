@@ -11,7 +11,7 @@ namespace Anthropic.Services;
 /// <inheritdoc/>
 public sealed class FileService : IFileService
 {
-    readonly Lazy<IFileServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<FileServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IFileServiceWithRawResponse WithRawResponse
@@ -40,10 +40,10 @@ public sealed class FileService : IFileService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -52,10 +52,10 @@ public sealed class FileService : IFileService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Delete(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.DeleteCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -97,10 +97,10 @@ public sealed class FileService : IFileService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.RetrieveMetadata(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveMetadataCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -121,10 +121,10 @@ public sealed class FileService : IFileService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Upload(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.UploadCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 }
 
@@ -150,6 +150,11 @@ public sealed class FileServiceWithRawResponse : IFileServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<FileListParams, FileListPage> ListCall(FileListParams? parameters)
+    {
         parameters ??= new();
 
         HttpRequest<FileListParams> request = new()
@@ -158,10 +163,10 @@ public sealed class FileServiceWithRawResponse : IFileServiceWithRawResponse
             Params = parameters,
             SpanName = "anthropic.files.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<FileListPageResponse>(token)
@@ -181,6 +186,11 @@ public sealed class FileServiceWithRawResponse : IFileServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.DeleteCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<FileDeleteParams, DeletedFile> DeleteCall(FileDeleteParams parameters)
+    {
         if (parameters.FileID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.FileID' cannot be null");
@@ -193,10 +203,10 @@ public sealed class FileServiceWithRawResponse : IFileServiceWithRawResponse
             SpanName = "anthropic.files.delete",
             SpanResourceIds = [new("anthropic.file.id", parameters.FileID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var deletedFile = await response
                     .Deserialize<DeletedFile>(token)
@@ -261,6 +271,15 @@ public sealed class FileServiceWithRawResponse : IFileServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveMetadataCall(parameters)
+            .Send(cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    internal HttpCall<FileRetrieveMetadataParams, FileMetadata> RetrieveMetadataCall(
+        FileRetrieveMetadataParams parameters
+    )
+    {
         if (parameters.FileID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.FileID' cannot be null");
@@ -273,10 +292,10 @@ public sealed class FileServiceWithRawResponse : IFileServiceWithRawResponse
             SpanName = "anthropic.files.retrieve_metadata",
             SpanResourceIds = [new("anthropic.file.id", parameters.FileID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var fileMetadata = await response
                     .Deserialize<FileMetadata>(token)
@@ -308,16 +327,21 @@ public sealed class FileServiceWithRawResponse : IFileServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.UploadCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<FileUploadParams, FileMetadata> UploadCall(FileUploadParams parameters)
+    {
         HttpRequest<FileUploadParams> request = new()
         {
             Method = HttpMethod.Post,
             Params = parameters,
             SpanName = "anthropic.files.upload",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var fileMetadata = await response
                     .Deserialize<FileMetadata>(token)

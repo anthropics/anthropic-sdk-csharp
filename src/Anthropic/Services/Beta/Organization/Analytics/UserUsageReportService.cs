@@ -11,7 +11,7 @@ namespace Anthropic.Services.Beta.Organization.Analytics;
 /// <inheritdoc/>
 public sealed class UserUsageReportService : IUserUsageReportService
 {
-    readonly Lazy<IUserUsageReportServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<UserUsageReportServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IUserUsageReportServiceWithRawResponse WithRawResponse
@@ -42,10 +42,10 @@ public sealed class UserUsageReportService : IUserUsageReportService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 }
 
@@ -73,6 +73,13 @@ public sealed class UserUsageReportServiceWithRawResponse : IUserUsageReportServ
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<UserUsageReportListParams, UserUsageReportListPage> ListCall(
+        UserUsageReportListParams parameters
+    )
+    {
         HttpRequest<UserUsageReportListParams> request = new()
         {
             Method = HttpMethod.Get,
@@ -80,10 +87,10 @@ public sealed class UserUsageReportServiceWithRawResponse : IUserUsageReportServ
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.organization.analytics.user_usage_report.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<UserUsageReportListPageResponse>(token)

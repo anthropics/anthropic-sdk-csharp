@@ -13,7 +13,7 @@ namespace Anthropic.Services.Beta;
 /// <inheritdoc/>
 public sealed class UserProfileService : IUserProfileService
 {
-    readonly Lazy<IUserProfileServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<UserProfileServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IUserProfileServiceWithRawResponse WithRawResponse
@@ -63,10 +63,10 @@ public sealed class UserProfileService : IUserProfileService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Create(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.CreateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -75,10 +75,10 @@ public sealed class UserProfileService : IUserProfileService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -99,10 +99,10 @@ public sealed class UserProfileService : IUserProfileService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Update(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.UpdateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -123,10 +123,10 @@ public sealed class UserProfileService : IUserProfileService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -135,10 +135,10 @@ public sealed class UserProfileService : IUserProfileService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Delete(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.DeleteCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -159,10 +159,10 @@ public sealed class UserProfileService : IUserProfileService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.CreateEnrollmentUrl(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.CreateEnrollmentUrlCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -230,6 +230,13 @@ public sealed class UserProfileServiceWithRawResponse : IUserProfileServiceWithR
         CancellationToken cancellationToken = default
     )
     {
+        return await this.CreateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<UserProfileCreateParams, BetaUserProfile> CreateCall(
+        UserProfileCreateParams? parameters
+    )
+    {
         parameters ??= new();
 
         HttpRequest<UserProfileCreateParams> request = new()
@@ -239,10 +246,10 @@ public sealed class UserProfileServiceWithRawResponse : IUserProfileServiceWithR
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.user_profiles.create",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaUserProfile = await response
                     .Deserialize<BetaUserProfile>(token)
@@ -268,6 +275,13 @@ public sealed class UserProfileServiceWithRawResponse : IUserProfileServiceWithR
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<UserProfileRetrieveParams, BetaUserProfile> RetrieveCall(
+        UserProfileRetrieveParams parameters
+    )
+    {
         if (parameters.UserProfileID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.UserProfileID' cannot be null");
@@ -281,10 +295,10 @@ public sealed class UserProfileServiceWithRawResponse : IUserProfileServiceWithR
             SpanName = "anthropic.user_profiles.retrieve",
             SpanResourceIds = [new("anthropic.user_profile.id", parameters.UserProfileID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaUserProfile = await response
                     .Deserialize<BetaUserProfile>(token)
@@ -316,6 +330,13 @@ public sealed class UserProfileServiceWithRawResponse : IUserProfileServiceWithR
         CancellationToken cancellationToken = default
     )
     {
+        return await this.UpdateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<UserProfileUpdateParams, BetaUserProfile> UpdateCall(
+        UserProfileUpdateParams parameters
+    )
+    {
         if (parameters.UserProfileID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.UserProfileID' cannot be null");
@@ -329,10 +350,10 @@ public sealed class UserProfileServiceWithRawResponse : IUserProfileServiceWithR
             SpanName = "anthropic.user_profiles.update",
             SpanResourceIds = [new("anthropic.user_profile.id", parameters.UserProfileID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaUserProfile = await response
                     .Deserialize<BetaUserProfile>(token)
@@ -364,6 +385,13 @@ public sealed class UserProfileServiceWithRawResponse : IUserProfileServiceWithR
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<UserProfileListParams, UserProfileListPage> ListCall(
+        UserProfileListParams? parameters
+    )
+    {
         parameters ??= new();
 
         HttpRequest<UserProfileListParams> request = new()
@@ -373,10 +401,10 @@ public sealed class UserProfileServiceWithRawResponse : IUserProfileServiceWithR
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.user_profiles.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<UserProfileListPageResponse>(token)
@@ -396,6 +424,13 @@ public sealed class UserProfileServiceWithRawResponse : IUserProfileServiceWithR
         CancellationToken cancellationToken = default
     )
     {
+        return await this.DeleteCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<UserProfileDeleteParams, BetaDeletedUserProfile> DeleteCall(
+        UserProfileDeleteParams parameters
+    )
+    {
         if (parameters.UserProfileID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.UserProfileID' cannot be null");
@@ -409,10 +444,10 @@ public sealed class UserProfileServiceWithRawResponse : IUserProfileServiceWithR
             SpanName = "anthropic.user_profiles.delete",
             SpanResourceIds = [new("anthropic.user_profile.id", parameters.UserProfileID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaDeletedUserProfile = await response
                     .Deserialize<BetaDeletedUserProfile>(token)
@@ -444,6 +479,16 @@ public sealed class UserProfileServiceWithRawResponse : IUserProfileServiceWithR
         CancellationToken cancellationToken = default
     )
     {
+        return await this.CreateEnrollmentUrlCall(parameters)
+            .Send(cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    internal HttpCall<
+        UserProfileCreateEnrollmentUrlParams,
+        BetaUserProfileEnrollmentUrl
+    > CreateEnrollmentUrlCall(UserProfileCreateEnrollmentUrlParams parameters)
+    {
         if (parameters.UserProfileID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.UserProfileID' cannot be null");
@@ -457,10 +502,10 @@ public sealed class UserProfileServiceWithRawResponse : IUserProfileServiceWithR
             SpanName = "anthropic.user_profiles.create_enrollment_url",
             SpanResourceIds = [new("anthropic.user_profile.id", parameters.UserProfileID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaUserProfileEnrollmentUrl = await response
                     .Deserialize<BetaUserProfileEnrollmentUrl>(token)

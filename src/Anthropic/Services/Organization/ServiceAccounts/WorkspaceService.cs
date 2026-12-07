@@ -12,7 +12,7 @@ namespace Anthropic.Services.Organization.ServiceAccounts;
 /// <inheritdoc/>
 public sealed class WorkspaceService : IWorkspaceService
 {
-    readonly Lazy<IWorkspaceServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<WorkspaceServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IWorkspaceServiceWithRawResponse WithRawResponse
@@ -41,10 +41,10 @@ public sealed class WorkspaceService : IWorkspaceService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -71,10 +71,10 @@ public sealed class WorkspaceService : IWorkspaceService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Add(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.AddCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -93,10 +93,10 @@ public sealed class WorkspaceService : IWorkspaceService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Remove(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RemoveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -132,6 +132,13 @@ public sealed class WorkspaceServiceWithRawResponse : IWorkspaceServiceWithRawRe
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<WorkspaceListParams, WorkspaceListPage> ListCall(
+        WorkspaceListParams parameters
+    )
+    {
         if (parameters.ServiceAccountID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.ServiceAccountID' cannot be null");
@@ -147,10 +154,10 @@ public sealed class WorkspaceServiceWithRawResponse : IWorkspaceServiceWithRawRe
                 new("anthropic.organization.service_account.id", parameters.ServiceAccountID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<WorkspaceListPageResponse>(token)
@@ -188,6 +195,13 @@ public sealed class WorkspaceServiceWithRawResponse : IWorkspaceServiceWithRawRe
         CancellationToken cancellationToken = default
     )
     {
+        return await this.AddCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<WorkspaceAddParams, ServiceAccountWorkspaceMember> AddCall(
+        WorkspaceAddParams parameters
+    )
+    {
         if (parameters.ServiceAccountID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.ServiceAccountID' cannot be null");
@@ -203,10 +217,10 @@ public sealed class WorkspaceServiceWithRawResponse : IWorkspaceServiceWithRawRe
                 new("anthropic.organization.service_account.id", parameters.ServiceAccountID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var serviceAccountWorkspaceMember = await response
                     .Deserialize<ServiceAccountWorkspaceMember>(token)
@@ -242,6 +256,13 @@ public sealed class WorkspaceServiceWithRawResponse : IWorkspaceServiceWithRawRe
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RemoveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<WorkspaceRemoveParams, WorkspaceRemoveResponse> RemoveCall(
+        WorkspaceRemoveParams parameters
+    )
+    {
         if (parameters.WorkspaceID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.WorkspaceID' cannot be null");
@@ -258,10 +279,10 @@ public sealed class WorkspaceServiceWithRawResponse : IWorkspaceServiceWithRawRe
                 new("anthropic.organization.service_account.workspace.id", parameters.WorkspaceID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var workspace = await response
                     .Deserialize<WorkspaceRemoveResponse>(token)

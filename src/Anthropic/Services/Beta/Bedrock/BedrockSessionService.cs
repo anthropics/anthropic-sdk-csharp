@@ -19,7 +19,7 @@ public sealed class BedrockSessionService : IBedrockSessionService
         request.Headers.Add("anthropic-beta", "managed-agents-2026-04-01");
     }
 
-    readonly Lazy<IBedrockSessionServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<BedrockSessionServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IBedrockSessionServiceWithRawResponse WithRawResponse
@@ -64,10 +64,10 @@ public sealed class BedrockSessionService : IBedrockSessionService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Create(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.CreateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -76,10 +76,10 @@ public sealed class BedrockSessionService : IBedrockSessionService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -100,10 +100,10 @@ public sealed class BedrockSessionService : IBedrockSessionService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Update(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.UpdateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -124,10 +124,10 @@ public sealed class BedrockSessionService : IBedrockSessionService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -136,10 +136,10 @@ public sealed class BedrockSessionService : IBedrockSessionService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Delete(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.DeleteCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -160,10 +160,10 @@ public sealed class BedrockSessionService : IBedrockSessionService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Archive(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ArchiveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -218,6 +218,13 @@ public sealed class BedrockSessionServiceWithRawResponse : IBedrockSessionServic
         CancellationToken cancellationToken = default
     )
     {
+        return await this.CreateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<BedrockSessionCreateParams, BetaManagedAgentsBedrockSession> CreateCall(
+        BedrockSessionCreateParams parameters
+    )
+    {
         HttpRequest<BedrockSessionCreateParams> request = new()
         {
             Method = HttpMethod.Post,
@@ -229,10 +236,10 @@ public sealed class BedrockSessionServiceWithRawResponse : IBedrockSessionServic
             },
             SpanName = "anthropic.sessions.create",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsBedrockSession = await response
                     .Deserialize<BetaManagedAgentsBedrockSession>(token)
@@ -258,6 +265,13 @@ public sealed class BedrockSessionServiceWithRawResponse : IBedrockSessionServic
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<BedrockSessionRetrieveParams, BetaManagedAgentsBedrockSession> RetrieveCall(
+        BedrockSessionRetrieveParams parameters
+    )
+    {
         if (parameters.SessionID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.SessionID' cannot be null");
@@ -275,10 +289,10 @@ public sealed class BedrockSessionServiceWithRawResponse : IBedrockSessionServic
             SpanName = "anthropic.sessions.retrieve",
             SpanResourceIds = [new("anthropic.session.id", parameters.SessionID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsBedrockSession = await response
                     .Deserialize<BetaManagedAgentsBedrockSession>(token)
@@ -310,6 +324,13 @@ public sealed class BedrockSessionServiceWithRawResponse : IBedrockSessionServic
         CancellationToken cancellationToken = default
     )
     {
+        return await this.UpdateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<BedrockSessionUpdateParams, BetaManagedAgentsBedrockSession> UpdateCall(
+        BedrockSessionUpdateParams parameters
+    )
+    {
         if (parameters.SessionID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.SessionID' cannot be null");
@@ -327,10 +348,10 @@ public sealed class BedrockSessionServiceWithRawResponse : IBedrockSessionServic
             SpanName = "anthropic.sessions.update",
             SpanResourceIds = [new("anthropic.session.id", parameters.SessionID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsBedrockSession = await response
                     .Deserialize<BetaManagedAgentsBedrockSession>(token)
@@ -362,6 +383,13 @@ public sealed class BedrockSessionServiceWithRawResponse : IBedrockSessionServic
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<BedrockSessionListParams, BedrockSessionListPage> ListCall(
+        BedrockSessionListParams? parameters
+    )
+    {
         parameters ??= new();
 
         HttpRequest<BedrockSessionListParams> request = new()
@@ -375,10 +403,10 @@ public sealed class BedrockSessionServiceWithRawResponse : IBedrockSessionServic
             },
             SpanName = "anthropic.sessions.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<BedrockSessionListPageResponse>(token)
@@ -398,6 +426,13 @@ public sealed class BedrockSessionServiceWithRawResponse : IBedrockSessionServic
         CancellationToken cancellationToken = default
     )
     {
+        return await this.DeleteCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<BedrockSessionDeleteParams, BetaManagedAgentsDeletedSession> DeleteCall(
+        BedrockSessionDeleteParams parameters
+    )
+    {
         if (parameters.SessionID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.SessionID' cannot be null");
@@ -415,10 +450,10 @@ public sealed class BedrockSessionServiceWithRawResponse : IBedrockSessionServic
             SpanName = "anthropic.sessions.delete",
             SpanResourceIds = [new("anthropic.session.id", parameters.SessionID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsDeletedSession = await response
                     .Deserialize<BetaManagedAgentsDeletedSession>(token)
@@ -450,6 +485,13 @@ public sealed class BedrockSessionServiceWithRawResponse : IBedrockSessionServic
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ArchiveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<BedrockSessionArchiveParams, BetaManagedAgentsBedrockSession> ArchiveCall(
+        BedrockSessionArchiveParams parameters
+    )
+    {
         if (parameters.SessionID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.SessionID' cannot be null");
@@ -467,10 +509,10 @@ public sealed class BedrockSessionServiceWithRawResponse : IBedrockSessionServic
             SpanName = "anthropic.sessions.archive",
             SpanResourceIds = [new("anthropic.session.id", parameters.SessionID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsBedrockSession = await response
                     .Deserialize<BetaManagedAgentsBedrockSession>(token)

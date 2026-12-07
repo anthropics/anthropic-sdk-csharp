@@ -11,7 +11,7 @@ namespace Anthropic.Services.Beta.Organization.Analytics;
 /// <inheritdoc/>
 public sealed class ArtifactService : IArtifactService
 {
-    readonly Lazy<IArtifactServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<ArtifactServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IArtifactServiceWithRawResponse WithRawResponse
@@ -40,10 +40,10 @@ public sealed class ArtifactService : IArtifactService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 }
 
@@ -69,6 +69,11 @@ public sealed class ArtifactServiceWithRawResponse : IArtifactServiceWithRawResp
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ArtifactListParams, ArtifactListPage> ListCall(ArtifactListParams parameters)
+    {
         HttpRequest<ArtifactListParams> request = new()
         {
             Method = HttpMethod.Get,
@@ -76,10 +81,10 @@ public sealed class ArtifactServiceWithRawResponse : IArtifactServiceWithRawResp
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.organization.analytics.artifacts.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<ArtifactListPageResponse>(token)

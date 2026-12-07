@@ -17,7 +17,7 @@ public sealed class WorkService : IWorkService
         request.Headers.Add("anthropic-beta", "managed-agents-2026-04-01");
     }
 
-    readonly Lazy<IWorkServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<WorkServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IWorkServiceWithRawResponse WithRawResponse
@@ -46,10 +46,10 @@ public sealed class WorkService : IWorkService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -68,10 +68,10 @@ public sealed class WorkService : IWorkService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Update(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.UpdateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -90,10 +90,10 @@ public sealed class WorkService : IWorkService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -114,10 +114,10 @@ public sealed class WorkService : IWorkService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Ack(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.AckCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -136,10 +136,10 @@ public sealed class WorkService : IWorkService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Heartbeat(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.HeartbeatCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -158,10 +158,10 @@ public sealed class WorkService : IWorkService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Poll(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.PollCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -182,10 +182,10 @@ public sealed class WorkService : IWorkService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Stats(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.StatsCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -206,10 +206,10 @@ public sealed class WorkService : IWorkService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Stop(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.StopCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -245,6 +245,13 @@ public sealed class WorkServiceWithRawResponse : IWorkServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<WorkRetrieveParams, BetaSelfHostedWork> RetrieveCall(
+        WorkRetrieveParams parameters
+    )
+    {
         if (parameters.WorkID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.WorkID' cannot be null");
@@ -262,10 +269,10 @@ public sealed class WorkServiceWithRawResponse : IWorkServiceWithRawResponse
                 new("anthropic.environment.work.id", parameters.WorkID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaSelfHostedWork = await response
                     .Deserialize<BetaSelfHostedWork>(token)
@@ -295,6 +302,11 @@ public sealed class WorkServiceWithRawResponse : IWorkServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.UpdateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<WorkUpdateParams, BetaSelfHostedWork> UpdateCall(WorkUpdateParams parameters)
+    {
         if (parameters.WorkID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.WorkID' cannot be null");
@@ -312,10 +324,10 @@ public sealed class WorkServiceWithRawResponse : IWorkServiceWithRawResponse
                 new("anthropic.environment.work.id", parameters.WorkID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaSelfHostedWork = await response
                     .Deserialize<BetaSelfHostedWork>(token)
@@ -345,6 +357,11 @@ public sealed class WorkServiceWithRawResponse : IWorkServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<WorkListParams, WorkListPage> ListCall(WorkListParams parameters)
+    {
         if (parameters.EnvironmentID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.EnvironmentID' cannot be null");
@@ -358,10 +375,10 @@ public sealed class WorkServiceWithRawResponse : IWorkServiceWithRawResponse
             SpanName = "anthropic.environments.work.list",
             SpanResourceIds = [new("anthropic.environment.id", parameters.EnvironmentID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<BetaSelfHostedWorkListResponse>(token)
@@ -393,6 +410,11 @@ public sealed class WorkServiceWithRawResponse : IWorkServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.AckCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<WorkAckParams, BetaSelfHostedWork> AckCall(WorkAckParams parameters)
+    {
         if (parameters.WorkID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.WorkID' cannot be null");
@@ -410,10 +432,10 @@ public sealed class WorkServiceWithRawResponse : IWorkServiceWithRawResponse
                 new("anthropic.environment.work.id", parameters.WorkID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaSelfHostedWork = await response
                     .Deserialize<BetaSelfHostedWork>(token)
@@ -443,6 +465,13 @@ public sealed class WorkServiceWithRawResponse : IWorkServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.HeartbeatCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<WorkHeartbeatParams, BetaSelfHostedWorkHeartbeatResponse> HeartbeatCall(
+        WorkHeartbeatParams parameters
+    )
+    {
         if (parameters.WorkID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.WorkID' cannot be null");
@@ -460,10 +489,10 @@ public sealed class WorkServiceWithRawResponse : IWorkServiceWithRawResponse
                 new("anthropic.environment.work.id", parameters.WorkID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaSelfHostedWorkHeartbeatResponse = await response
                     .Deserialize<BetaSelfHostedWorkHeartbeatResponse>(token)
@@ -493,6 +522,11 @@ public sealed class WorkServiceWithRawResponse : IWorkServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.PollCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<WorkPollParams, BetaSelfHostedWork?> PollCall(WorkPollParams parameters)
+    {
         if (parameters.EnvironmentID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.EnvironmentID' cannot be null");
@@ -506,10 +540,10 @@ public sealed class WorkServiceWithRawResponse : IWorkServiceWithRawResponse
             SpanName = "anthropic.environments.work.poll",
             SpanResourceIds = [new("anthropic.environment.id", parameters.EnvironmentID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaSelfHostedWork = await response
                     .DeserializeNullable<BetaSelfHostedWork?>(token)
@@ -541,6 +575,13 @@ public sealed class WorkServiceWithRawResponse : IWorkServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.StatsCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<WorkStatsParams, BetaSelfHostedWorkQueueStats> StatsCall(
+        WorkStatsParams parameters
+    )
+    {
         if (parameters.EnvironmentID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.EnvironmentID' cannot be null");
@@ -554,10 +595,10 @@ public sealed class WorkServiceWithRawResponse : IWorkServiceWithRawResponse
             SpanName = "anthropic.environments.work.stats",
             SpanResourceIds = [new("anthropic.environment.id", parameters.EnvironmentID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaSelfHostedWorkQueueStats = await response
                     .Deserialize<BetaSelfHostedWorkQueueStats>(token)
@@ -589,6 +630,11 @@ public sealed class WorkServiceWithRawResponse : IWorkServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.StopCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<WorkStopParams, BetaSelfHostedWork> StopCall(WorkStopParams parameters)
+    {
         if (parameters.WorkID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.WorkID' cannot be null");
@@ -606,10 +652,10 @@ public sealed class WorkServiceWithRawResponse : IWorkServiceWithRawResponse
                 new("anthropic.environment.work.id", parameters.WorkID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaSelfHostedWork = await response
                     .Deserialize<BetaSelfHostedWork>(token)

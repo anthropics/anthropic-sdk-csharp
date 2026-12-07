@@ -18,7 +18,7 @@ public sealed class EnvironmentService : IEnvironmentService
         request.Headers.Add("anthropic-beta", "managed-agents-2026-04-01");
     }
 
-    readonly Lazy<IEnvironmentServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<EnvironmentServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IEnvironmentServiceWithRawResponse WithRawResponse
@@ -54,10 +54,10 @@ public sealed class EnvironmentService : IEnvironmentService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Create(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.CreateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -66,10 +66,10 @@ public sealed class EnvironmentService : IEnvironmentService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -90,10 +90,10 @@ public sealed class EnvironmentService : IEnvironmentService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Update(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.UpdateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -114,10 +114,10 @@ public sealed class EnvironmentService : IEnvironmentService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -126,10 +126,10 @@ public sealed class EnvironmentService : IEnvironmentService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Delete(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.DeleteCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -150,10 +150,10 @@ public sealed class EnvironmentService : IEnvironmentService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Archive(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ArchiveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -201,6 +201,13 @@ public sealed class EnvironmentServiceWithRawResponse : IEnvironmentServiceWithR
         CancellationToken cancellationToken = default
     )
     {
+        return await this.CreateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<EnvironmentCreateParams, BetaEnvironment> CreateCall(
+        EnvironmentCreateParams parameters
+    )
+    {
         HttpRequest<EnvironmentCreateParams> request = new()
         {
             Method = HttpMethod.Post,
@@ -208,10 +215,10 @@ public sealed class EnvironmentServiceWithRawResponse : IEnvironmentServiceWithR
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.environments.create",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaEnvironment = await response
                     .Deserialize<BetaEnvironment>(token)
@@ -237,6 +244,13 @@ public sealed class EnvironmentServiceWithRawResponse : IEnvironmentServiceWithR
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<EnvironmentRetrieveParams, BetaEnvironment> RetrieveCall(
+        EnvironmentRetrieveParams parameters
+    )
+    {
         if (parameters.EnvironmentID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.EnvironmentID' cannot be null");
@@ -250,10 +264,10 @@ public sealed class EnvironmentServiceWithRawResponse : IEnvironmentServiceWithR
             SpanName = "anthropic.environments.retrieve",
             SpanResourceIds = [new("anthropic.environment.id", parameters.EnvironmentID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaEnvironment = await response
                     .Deserialize<BetaEnvironment>(token)
@@ -285,6 +299,13 @@ public sealed class EnvironmentServiceWithRawResponse : IEnvironmentServiceWithR
         CancellationToken cancellationToken = default
     )
     {
+        return await this.UpdateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<EnvironmentUpdateParams, BetaEnvironment> UpdateCall(
+        EnvironmentUpdateParams parameters
+    )
+    {
         if (parameters.EnvironmentID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.EnvironmentID' cannot be null");
@@ -298,10 +319,10 @@ public sealed class EnvironmentServiceWithRawResponse : IEnvironmentServiceWithR
             SpanName = "anthropic.environments.update",
             SpanResourceIds = [new("anthropic.environment.id", parameters.EnvironmentID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaEnvironment = await response
                     .Deserialize<BetaEnvironment>(token)
@@ -333,6 +354,13 @@ public sealed class EnvironmentServiceWithRawResponse : IEnvironmentServiceWithR
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<EnvironmentListParams, EnvironmentListPage> ListCall(
+        EnvironmentListParams? parameters
+    )
+    {
         parameters ??= new();
 
         HttpRequest<EnvironmentListParams> request = new()
@@ -342,10 +370,10 @@ public sealed class EnvironmentServiceWithRawResponse : IEnvironmentServiceWithR
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.environments.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<EnvironmentListPageResponse>(token)
@@ -365,6 +393,13 @@ public sealed class EnvironmentServiceWithRawResponse : IEnvironmentServiceWithR
         CancellationToken cancellationToken = default
     )
     {
+        return await this.DeleteCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<EnvironmentDeleteParams, BetaEnvironmentDeleteResponse> DeleteCall(
+        EnvironmentDeleteParams parameters
+    )
+    {
         if (parameters.EnvironmentID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.EnvironmentID' cannot be null");
@@ -378,10 +413,10 @@ public sealed class EnvironmentServiceWithRawResponse : IEnvironmentServiceWithR
             SpanName = "anthropic.environments.delete",
             SpanResourceIds = [new("anthropic.environment.id", parameters.EnvironmentID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaEnvironmentDeleteResponse = await response
                     .Deserialize<BetaEnvironmentDeleteResponse>(token)
@@ -413,6 +448,13 @@ public sealed class EnvironmentServiceWithRawResponse : IEnvironmentServiceWithR
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ArchiveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<EnvironmentArchiveParams, BetaEnvironment> ArchiveCall(
+        EnvironmentArchiveParams parameters
+    )
+    {
         if (parameters.EnvironmentID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.EnvironmentID' cannot be null");
@@ -426,10 +468,10 @@ public sealed class EnvironmentServiceWithRawResponse : IEnvironmentServiceWithR
             SpanName = "anthropic.environments.archive",
             SpanResourceIds = [new("anthropic.environment.id", parameters.EnvironmentID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaEnvironment = await response
                     .Deserialize<BetaEnvironment>(token)

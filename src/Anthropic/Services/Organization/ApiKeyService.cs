@@ -11,7 +11,7 @@ namespace Anthropic.Services.Organization;
 /// <inheritdoc/>
 public sealed class ApiKeyService : IApiKeyService
 {
-    readonly Lazy<IApiKeyServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<ApiKeyServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IApiKeyServiceWithRawResponse WithRawResponse
@@ -40,10 +40,10 @@ public sealed class ApiKeyService : IApiKeyService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -64,10 +64,10 @@ public sealed class ApiKeyService : IApiKeyService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Update(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.UpdateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -88,10 +88,10 @@ public sealed class ApiKeyService : IApiKeyService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 }
 
@@ -117,6 +117,11 @@ public sealed class ApiKeyServiceWithRawResponse : IApiKeyServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ApiKeyRetrieveParams, ApiKey> RetrieveCall(ApiKeyRetrieveParams parameters)
+    {
         if (parameters.ApiKeyID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.ApiKeyID' cannot be null");
@@ -129,10 +134,10 @@ public sealed class ApiKeyServiceWithRawResponse : IApiKeyServiceWithRawResponse
             SpanName = "anthropic.organization.api_keys.retrieve",
             SpanResourceIds = [new("anthropic.organization.api_key.id", parameters.ApiKeyID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var apiKey = await response.Deserialize<ApiKey>(token).ConfigureAwait(false);
                 if (this._client.ResponseValidation)
@@ -162,6 +167,11 @@ public sealed class ApiKeyServiceWithRawResponse : IApiKeyServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.UpdateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ApiKeyUpdateParams, ApiKey> UpdateCall(ApiKeyUpdateParams parameters)
+    {
         if (parameters.ApiKeyID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.ApiKeyID' cannot be null");
@@ -174,10 +184,10 @@ public sealed class ApiKeyServiceWithRawResponse : IApiKeyServiceWithRawResponse
             SpanName = "anthropic.organization.api_keys.update",
             SpanResourceIds = [new("anthropic.organization.api_key.id", parameters.ApiKeyID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var apiKey = await response.Deserialize<ApiKey>(token).ConfigureAwait(false);
                 if (this._client.ResponseValidation)
@@ -207,6 +217,11 @@ public sealed class ApiKeyServiceWithRawResponse : IApiKeyServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ApiKeyListParams, ApiKeyListPage> ListCall(ApiKeyListParams? parameters)
+    {
         parameters ??= new();
 
         HttpRequest<ApiKeyListParams> request = new()
@@ -215,10 +230,10 @@ public sealed class ApiKeyServiceWithRawResponse : IApiKeyServiceWithRawResponse
             Params = parameters,
             SpanName = "anthropic.organization.api_keys.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<ApiKeyListPageResponse>(token)

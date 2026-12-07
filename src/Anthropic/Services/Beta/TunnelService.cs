@@ -18,7 +18,7 @@ public sealed class TunnelService : ITunnelService
         request.Headers.Add("anthropic-beta", "mcp-tunnels-2026-06-22");
     }
 
-    readonly Lazy<ITunnelServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<TunnelServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public ITunnelServiceWithRawResponse WithRawResponse
@@ -54,10 +54,10 @@ public sealed class TunnelService : ITunnelService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Create(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.CreateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -66,10 +66,10 @@ public sealed class TunnelService : ITunnelService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -90,10 +90,10 @@ public sealed class TunnelService : ITunnelService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -102,10 +102,10 @@ public sealed class TunnelService : ITunnelService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Archive(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ArchiveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -126,10 +126,10 @@ public sealed class TunnelService : ITunnelService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.RevealToken(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RevealTokenCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -150,10 +150,10 @@ public sealed class TunnelService : ITunnelService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.RotateToken(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RotateTokenCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -199,6 +199,11 @@ public sealed class TunnelServiceWithRawResponse : ITunnelServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.CreateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<TunnelCreateParams, BetaTunnel> CreateCall(TunnelCreateParams? parameters)
+    {
         parameters ??= new();
 
         HttpRequest<TunnelCreateParams> request = new()
@@ -208,10 +213,10 @@ public sealed class TunnelServiceWithRawResponse : ITunnelServiceWithRawResponse
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.tunnels.create",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaTunnel = await response
                     .Deserialize<BetaTunnel>(token)
@@ -237,6 +242,13 @@ public sealed class TunnelServiceWithRawResponse : ITunnelServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<TunnelRetrieveParams, BetaTunnel> RetrieveCall(
+        TunnelRetrieveParams parameters
+    )
+    {
         if (parameters.TunnelID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.TunnelID' cannot be null");
@@ -250,10 +262,10 @@ public sealed class TunnelServiceWithRawResponse : ITunnelServiceWithRawResponse
             SpanName = "anthropic.tunnels.retrieve",
             SpanResourceIds = [new("anthropic.tunnel.id", parameters.TunnelID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaTunnel = await response
                     .Deserialize<BetaTunnel>(token)
@@ -285,6 +297,11 @@ public sealed class TunnelServiceWithRawResponse : ITunnelServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<TunnelListParams, TunnelListPage> ListCall(TunnelListParams? parameters)
+    {
         parameters ??= new();
 
         HttpRequest<TunnelListParams> request = new()
@@ -294,10 +311,10 @@ public sealed class TunnelServiceWithRawResponse : ITunnelServiceWithRawResponse
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.tunnels.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<TunnelListPageResponse>(token)
@@ -317,6 +334,11 @@ public sealed class TunnelServiceWithRawResponse : ITunnelServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ArchiveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<TunnelArchiveParams, BetaTunnel> ArchiveCall(TunnelArchiveParams parameters)
+    {
         if (parameters.TunnelID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.TunnelID' cannot be null");
@@ -330,10 +352,10 @@ public sealed class TunnelServiceWithRawResponse : ITunnelServiceWithRawResponse
             SpanName = "anthropic.tunnels.archive",
             SpanResourceIds = [new("anthropic.tunnel.id", parameters.TunnelID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaTunnel = await response
                     .Deserialize<BetaTunnel>(token)
@@ -365,6 +387,13 @@ public sealed class TunnelServiceWithRawResponse : ITunnelServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RevealTokenCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<TunnelRevealTokenParams, BetaTunnelToken> RevealTokenCall(
+        TunnelRevealTokenParams parameters
+    )
+    {
         if (parameters.TunnelID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.TunnelID' cannot be null");
@@ -378,10 +407,10 @@ public sealed class TunnelServiceWithRawResponse : ITunnelServiceWithRawResponse
             SpanName = "anthropic.tunnels.reveal_token",
             SpanResourceIds = [new("anthropic.tunnel.id", parameters.TunnelID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaTunnelToken = await response
                     .Deserialize<BetaTunnelToken>(token)
@@ -413,6 +442,13 @@ public sealed class TunnelServiceWithRawResponse : ITunnelServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RotateTokenCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<TunnelRotateTokenParams, BetaTunnelToken> RotateTokenCall(
+        TunnelRotateTokenParams parameters
+    )
+    {
         if (parameters.TunnelID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.TunnelID' cannot be null");
@@ -426,10 +462,10 @@ public sealed class TunnelServiceWithRawResponse : ITunnelServiceWithRawResponse
             SpanName = "anthropic.tunnels.rotate_token",
             SpanResourceIds = [new("anthropic.tunnel.id", parameters.TunnelID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaTunnelToken = await response
                     .Deserialize<BetaTunnelToken>(token)

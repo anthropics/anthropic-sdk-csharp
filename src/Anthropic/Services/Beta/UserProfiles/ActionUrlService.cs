@@ -12,7 +12,7 @@ namespace Anthropic.Services.Beta.UserProfiles;
 /// <inheritdoc/>
 public sealed class ActionUrlService : IActionUrlService
 {
-    readonly Lazy<IActionUrlServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<ActionUrlServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IActionUrlServiceWithRawResponse WithRawResponse
@@ -41,10 +41,10 @@ public sealed class ActionUrlService : IActionUrlService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Create(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.CreateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -80,6 +80,13 @@ public sealed class ActionUrlServiceWithRawResponse : IActionUrlServiceWithRawRe
         CancellationToken cancellationToken = default
     )
     {
+        return await this.CreateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ActionUrlCreateParams, BetaUserProfileActionUrl> CreateCall(
+        ActionUrlCreateParams parameters
+    )
+    {
         if (parameters.UserProfileID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.UserProfileID' cannot be null");
@@ -93,10 +100,10 @@ public sealed class ActionUrlServiceWithRawResponse : IActionUrlServiceWithRawRe
             SpanName = "anthropic.user_profiles.action_urls.create",
             SpanResourceIds = [new("anthropic.user_profile.id", parameters.UserProfileID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaUserProfileActionUrl = await response
                     .Deserialize<BetaUserProfileActionUrl>(token)

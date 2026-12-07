@@ -12,7 +12,7 @@ namespace Anthropic.Services.Organization.Federation;
 /// <inheritdoc/>
 public sealed class RuleService : IRuleService
 {
-    readonly Lazy<IRuleServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<RuleServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IRuleServiceWithRawResponse WithRawResponse
@@ -48,10 +48,10 @@ public sealed class RuleService : IRuleService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Create(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.CreateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -60,10 +60,10 @@ public sealed class RuleService : IRuleService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -90,10 +90,10 @@ public sealed class RuleService : IRuleService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Update(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.UpdateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -120,10 +120,10 @@ public sealed class RuleService : IRuleService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -132,10 +132,10 @@ public sealed class RuleService : IRuleService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Archive(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ArchiveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -187,16 +187,21 @@ public sealed class RuleServiceWithRawResponse : IRuleServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.CreateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<RuleCreateParams, FederationRule> CreateCall(RuleCreateParams parameters)
+    {
         HttpRequest<RuleCreateParams> request = new()
         {
             Method = HttpMethod.Post,
             Params = parameters,
             SpanName = "anthropic.organization.federation.rules.create",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var federationRule = await response
                     .Deserialize<FederationRule>(token)
@@ -222,6 +227,13 @@ public sealed class RuleServiceWithRawResponse : IRuleServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<RuleRetrieveParams, FederationRule> RetrieveCall(
+        RuleRetrieveParams parameters
+    )
+    {
         if (parameters.FederationRuleID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.FederationRuleID' cannot be null");
@@ -237,10 +249,10 @@ public sealed class RuleServiceWithRawResponse : IRuleServiceWithRawResponse
                 new("anthropic.organization.federation_rule.id", parameters.FederationRuleID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var federationRule = await response
                     .Deserialize<FederationRule>(token)
@@ -278,6 +290,11 @@ public sealed class RuleServiceWithRawResponse : IRuleServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.UpdateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<RuleUpdateParams, FederationRule> UpdateCall(RuleUpdateParams parameters)
+    {
         if (parameters.FederationRuleID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.FederationRuleID' cannot be null");
@@ -293,10 +310,10 @@ public sealed class RuleServiceWithRawResponse : IRuleServiceWithRawResponse
                 new("anthropic.organization.federation_rule.id", parameters.FederationRuleID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var federationRule = await response
                     .Deserialize<FederationRule>(token)
@@ -334,6 +351,11 @@ public sealed class RuleServiceWithRawResponse : IRuleServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<RuleListParams, RuleListPage> ListCall(RuleListParams? parameters)
+    {
         parameters ??= new();
 
         HttpRequest<RuleListParams> request = new()
@@ -342,10 +364,10 @@ public sealed class RuleServiceWithRawResponse : IRuleServiceWithRawResponse
             Params = parameters,
             SpanName = "anthropic.organization.federation.rules.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<RuleListPageResponse>(token)
@@ -365,6 +387,11 @@ public sealed class RuleServiceWithRawResponse : IRuleServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ArchiveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<RuleArchiveParams, FederationRule> ArchiveCall(RuleArchiveParams parameters)
+    {
         if (parameters.FederationRuleID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.FederationRuleID' cannot be null");
@@ -380,10 +407,10 @@ public sealed class RuleServiceWithRawResponse : IRuleServiceWithRawResponse
                 new("anthropic.organization.federation_rule.id", parameters.FederationRuleID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var federationRule = await response
                     .Deserialize<FederationRule>(token)

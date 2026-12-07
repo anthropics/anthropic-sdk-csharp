@@ -17,7 +17,7 @@ public sealed class TargetService : ITargetService
         request.Headers.Add("anthropic-beta", "experimental-claude-tag-2026-10-21");
     }
 
-    readonly Lazy<ITargetServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<TargetServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public ITargetServiceWithRawResponse WithRawResponse
@@ -46,10 +46,10 @@ public sealed class TargetService : ITargetService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Create(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.CreateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -68,10 +68,10 @@ public sealed class TargetService : ITargetService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -90,10 +90,10 @@ public sealed class TargetService : ITargetService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -114,10 +114,10 @@ public sealed class TargetService : ITargetService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Delete(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.DeleteCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -153,6 +153,13 @@ public sealed class TargetServiceWithRawResponse : ITargetServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.CreateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<TargetCreateParams, BetaClaudeTagBundleTarget> CreateCall(
+        TargetCreateParams parameters
+    )
+    {
         if (parameters.BundleID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.BundleID' cannot be null");
@@ -169,10 +176,10 @@ public sealed class TargetServiceWithRawResponse : ITargetServiceWithRawResponse
                 new("anthropic.organization.claude_tag.bundle.id", parameters.BundleID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaClaudeTagBundleTarget = await response
                     .Deserialize<BetaClaudeTagBundleTarget>(token)
@@ -202,6 +209,13 @@ public sealed class TargetServiceWithRawResponse : ITargetServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<TargetRetrieveParams, BetaClaudeTagBundleTarget> RetrieveCall(
+        TargetRetrieveParams parameters
+    )
+    {
         if (parameters.TargetID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.TargetID' cannot be null");
@@ -219,10 +233,10 @@ public sealed class TargetServiceWithRawResponse : ITargetServiceWithRawResponse
                 new("anthropic.organization.claude_tag.bundle.target.id", parameters.TargetID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaClaudeTagBundleTarget = await response
                     .Deserialize<BetaClaudeTagBundleTarget>(token)
@@ -252,6 +266,11 @@ public sealed class TargetServiceWithRawResponse : ITargetServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<TargetListParams, TargetListPage> ListCall(TargetListParams parameters)
+    {
         if (parameters.BundleID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.BundleID' cannot be null");
@@ -268,10 +287,10 @@ public sealed class TargetServiceWithRawResponse : ITargetServiceWithRawResponse
                 new("anthropic.organization.claude_tag.bundle.id", parameters.BundleID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<TargetListPageResponse>(token)
@@ -303,6 +322,13 @@ public sealed class TargetServiceWithRawResponse : ITargetServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.DeleteCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<TargetDeleteParams, BetaClaudeTagDeletedBundleTarget> DeleteCall(
+        TargetDeleteParams parameters
+    )
+    {
         if (parameters.TargetID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.TargetID' cannot be null");
@@ -320,10 +346,10 @@ public sealed class TargetServiceWithRawResponse : ITargetServiceWithRawResponse
                 new("anthropic.organization.claude_tag.bundle.target.id", parameters.TargetID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaClaudeTagDeletedBundleTarget = await response
                     .Deserialize<BetaClaudeTagDeletedBundleTarget>(token)

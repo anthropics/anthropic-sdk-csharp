@@ -12,7 +12,7 @@ namespace Anthropic.Services.Beta.Compliance.Review;
 /// <inheritdoc/>
 public sealed class CaseService : ICaseService
 {
-    readonly Lazy<ICaseServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<CaseServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public ICaseServiceWithRawResponse WithRawResponse
@@ -41,10 +41,10 @@ public sealed class CaseService : ICaseService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -65,10 +65,10 @@ public sealed class CaseService : ICaseService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -77,10 +77,10 @@ public sealed class CaseService : ICaseService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Respond(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RespondCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -116,6 +116,13 @@ public sealed class CaseServiceWithRawResponse : ICaseServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<CaseRetrieveParams, BetaComplianceReviewCase> RetrieveCall(
+        CaseRetrieveParams parameters
+    )
+    {
         if (parameters.CaseID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.CaseID' cannot be null");
@@ -129,10 +136,10 @@ public sealed class CaseServiceWithRawResponse : ICaseServiceWithRawResponse
             SpanName = "anthropic.compliance.review.cases.retrieve",
             SpanResourceIds = [new("anthropic.compliance.review.case.id", parameters.CaseID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaComplianceReviewCase = await response
                     .Deserialize<BetaComplianceReviewCase>(token)
@@ -164,6 +171,11 @@ public sealed class CaseServiceWithRawResponse : ICaseServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<CaseListParams, CaseListPage> ListCall(CaseListParams? parameters)
+    {
         parameters ??= new();
 
         HttpRequest<CaseListParams> request = new()
@@ -173,10 +185,10 @@ public sealed class CaseServiceWithRawResponse : ICaseServiceWithRawResponse
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.compliance.review.cases.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<CaseListPageResponse>(token)
@@ -196,6 +208,13 @@ public sealed class CaseServiceWithRawResponse : ICaseServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RespondCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<CaseRespondParams, BetaComplianceReviewCase> RespondCall(
+        CaseRespondParams parameters
+    )
+    {
         if (parameters.CaseID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.CaseID' cannot be null");
@@ -209,10 +228,10 @@ public sealed class CaseServiceWithRawResponse : ICaseServiceWithRawResponse
             SpanName = "anthropic.compliance.review.cases.respond",
             SpanResourceIds = [new("anthropic.compliance.review.case.id", parameters.CaseID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaComplianceReviewCase = await response
                     .Deserialize<BetaComplianceReviewCase>(token)

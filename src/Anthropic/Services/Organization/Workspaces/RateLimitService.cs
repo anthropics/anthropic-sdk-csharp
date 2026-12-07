@@ -11,7 +11,7 @@ namespace Anthropic.Services.Organization.Workspaces;
 /// <inheritdoc/>
 public sealed class RateLimitService : IRateLimitService
 {
-    readonly Lazy<IRateLimitServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<RateLimitServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IRateLimitServiceWithRawResponse WithRawResponse
@@ -40,10 +40,10 @@ public sealed class RateLimitService : IRateLimitService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Update(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.UpdateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -62,10 +62,10 @@ public sealed class RateLimitService : IRateLimitService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -103,6 +103,13 @@ public sealed class RateLimitServiceWithRawResponse : IRateLimitServiceWithRawRe
         CancellationToken cancellationToken = default
     )
     {
+        return await this.UpdateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<RateLimitUpdateParams, WorkspaceRateLimit> UpdateCall(
+        RateLimitUpdateParams parameters
+    )
+    {
         if (parameters.RateLimitID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.RateLimitID' cannot be null");
@@ -119,10 +126,10 @@ public sealed class RateLimitServiceWithRawResponse : IRateLimitServiceWithRawRe
                 new("anthropic.organization.workspace.rate_limit.id", parameters.RateLimitID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var workspaceRateLimit = await response
                     .Deserialize<WorkspaceRateLimit>(token)
@@ -152,6 +159,13 @@ public sealed class RateLimitServiceWithRawResponse : IRateLimitServiceWithRawRe
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<RateLimitListParams, RateLimitListPage> ListCall(
+        RateLimitListParams parameters
+    )
+    {
         if (parameters.WorkspaceID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.WorkspaceID' cannot be null");
@@ -164,10 +178,10 @@ public sealed class RateLimitServiceWithRawResponse : IRateLimitServiceWithRawRe
             SpanName = "anthropic.organization.workspaces.rate_limits.list",
             SpanResourceIds = [new("anthropic.organization.workspace.id", parameters.WorkspaceID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<RateLimitListPageResponse>(token)

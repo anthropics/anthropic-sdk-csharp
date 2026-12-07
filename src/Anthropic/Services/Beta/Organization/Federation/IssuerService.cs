@@ -12,7 +12,7 @@ namespace Anthropic.Services.Beta.Organization.Federation;
 /// <inheritdoc/>
 public sealed class IssuerService : IIssuerService
 {
-    readonly Lazy<IIssuerServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<IssuerServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IIssuerServiceWithRawResponse WithRawResponse
@@ -41,10 +41,10 @@ public sealed class IssuerService : IIssuerService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Create(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.CreateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -53,10 +53,10 @@ public sealed class IssuerService : IIssuerService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -83,10 +83,10 @@ public sealed class IssuerService : IIssuerService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Update(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.UpdateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -113,10 +113,10 @@ public sealed class IssuerService : IIssuerService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -125,10 +125,10 @@ public sealed class IssuerService : IIssuerService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Archive(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ArchiveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -172,6 +172,13 @@ public sealed class IssuerServiceWithRawResponse : IIssuerServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.CreateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<IssuerCreateParams, BetaFederationIssuer> CreateCall(
+        IssuerCreateParams parameters
+    )
+    {
         HttpRequest<IssuerCreateParams> request = new()
         {
             Method = HttpMethod.Post,
@@ -179,10 +186,10 @@ public sealed class IssuerServiceWithRawResponse : IIssuerServiceWithRawResponse
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.organization.federation.issuers.create",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaFederationIssuer = await response
                     .Deserialize<BetaFederationIssuer>(token)
@@ -208,6 +215,13 @@ public sealed class IssuerServiceWithRawResponse : IIssuerServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<IssuerRetrieveParams, BetaFederationIssuer> RetrieveCall(
+        IssuerRetrieveParams parameters
+    )
+    {
         if (parameters.FederationIssuerID == null)
         {
             throw new AnthropicInvalidDataException(
@@ -226,10 +240,10 @@ public sealed class IssuerServiceWithRawResponse : IIssuerServiceWithRawResponse
                 new("anthropic.organization.federation_issuer.id", parameters.FederationIssuerID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaFederationIssuer = await response
                     .Deserialize<BetaFederationIssuer>(token)
@@ -267,6 +281,13 @@ public sealed class IssuerServiceWithRawResponse : IIssuerServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.UpdateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<IssuerUpdateParams, BetaFederationIssuer> UpdateCall(
+        IssuerUpdateParams parameters
+    )
+    {
         if (parameters.FederationIssuerID == null)
         {
             throw new AnthropicInvalidDataException(
@@ -285,10 +306,10 @@ public sealed class IssuerServiceWithRawResponse : IIssuerServiceWithRawResponse
                 new("anthropic.organization.federation_issuer.id", parameters.FederationIssuerID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaFederationIssuer = await response
                     .Deserialize<BetaFederationIssuer>(token)
@@ -326,6 +347,11 @@ public sealed class IssuerServiceWithRawResponse : IIssuerServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<IssuerListParams, IssuerListPage> ListCall(IssuerListParams? parameters)
+    {
         parameters ??= new();
 
         HttpRequest<IssuerListParams> request = new()
@@ -335,10 +361,10 @@ public sealed class IssuerServiceWithRawResponse : IIssuerServiceWithRawResponse
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.organization.federation.issuers.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<IssuerListPageResponse>(token)
@@ -356,6 +382,13 @@ public sealed class IssuerServiceWithRawResponse : IIssuerServiceWithRawResponse
     public async Task<HttpResponse<BetaFederationIssuer>> Archive(
         IssuerArchiveParams parameters,
         CancellationToken cancellationToken = default
+    )
+    {
+        return await this.ArchiveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<IssuerArchiveParams, BetaFederationIssuer> ArchiveCall(
+        IssuerArchiveParams parameters
     )
     {
         if (parameters.FederationIssuerID == null)
@@ -376,10 +409,10 @@ public sealed class IssuerServiceWithRawResponse : IIssuerServiceWithRawResponse
                 new("anthropic.organization.federation_issuer.id", parameters.FederationIssuerID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaFederationIssuer = await response
                     .Deserialize<BetaFederationIssuer>(token)

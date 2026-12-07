@@ -12,7 +12,7 @@ namespace Anthropic.Services.Beta.Organization;
 /// <inheritdoc/>
 public sealed class UserService : IUserService
 {
-    readonly Lazy<IUserServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<UserServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IUserServiceWithRawResponse WithRawResponse
@@ -41,10 +41,10 @@ public sealed class UserService : IUserService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -65,10 +65,10 @@ public sealed class UserService : IUserService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Update(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.UpdateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -87,10 +87,10 @@ public sealed class UserService : IUserService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -99,10 +99,10 @@ public sealed class UserService : IUserService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Remove(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RemoveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -123,10 +123,10 @@ public sealed class UserService : IUserService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.SignOut(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.SignOutCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -164,6 +164,13 @@ public sealed class UserServiceWithRawResponse : IUserServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<UserRetrieveParams, BetaOrganizationUser> RetrieveCall(
+        UserRetrieveParams parameters
+    )
+    {
         if (parameters.UserID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.UserID' cannot be null");
@@ -177,10 +184,10 @@ public sealed class UserServiceWithRawResponse : IUserServiceWithRawResponse
             SpanName = "anthropic.organization.users.retrieve",
             SpanResourceIds = [new("anthropic.organization.user.id", parameters.UserID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaOrganizationUser = await response
                     .Deserialize<BetaOrganizationUser>(token)
@@ -212,6 +219,13 @@ public sealed class UserServiceWithRawResponse : IUserServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.UpdateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<UserUpdateParams, BetaOrganizationUser> UpdateCall(
+        UserUpdateParams parameters
+    )
+    {
         if (parameters.UserID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.UserID' cannot be null");
@@ -225,10 +239,10 @@ public sealed class UserServiceWithRawResponse : IUserServiceWithRawResponse
             SpanName = "anthropic.organization.users.update",
             SpanResourceIds = [new("anthropic.organization.user.id", parameters.UserID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaOrganizationUser = await response
                     .Deserialize<BetaOrganizationUser>(token)
@@ -258,6 +272,11 @@ public sealed class UserServiceWithRawResponse : IUserServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<UserListParams, UserListPage> ListCall(UserListParams? parameters)
+    {
         parameters ??= new();
 
         HttpRequest<UserListParams> request = new()
@@ -267,10 +286,10 @@ public sealed class UserServiceWithRawResponse : IUserServiceWithRawResponse
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.organization.users.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<UserListPageResponse>(token)
@@ -290,6 +309,11 @@ public sealed class UserServiceWithRawResponse : IUserServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RemoveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<UserRemoveParams, UserRemoveResponse> RemoveCall(UserRemoveParams parameters)
+    {
         if (parameters.UserID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.UserID' cannot be null");
@@ -303,10 +327,10 @@ public sealed class UserServiceWithRawResponse : IUserServiceWithRawResponse
             SpanName = "anthropic.organization.users.remove",
             SpanResourceIds = [new("anthropic.organization.user.id", parameters.UserID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var user = await response
                     .Deserialize<UserRemoveResponse>(token)
@@ -338,6 +362,13 @@ public sealed class UserServiceWithRawResponse : IUserServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.SignOutCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<UserSignOutParams, BetaOrganizationUser> SignOutCall(
+        UserSignOutParams parameters
+    )
+    {
         if (parameters.UserID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.UserID' cannot be null");
@@ -351,10 +382,10 @@ public sealed class UserServiceWithRawResponse : IUserServiceWithRawResponse
             SpanName = "anthropic.organization.users.sign_out",
             SpanResourceIds = [new("anthropic.organization.user.id", parameters.UserID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaOrganizationUser = await response
                     .Deserialize<BetaOrganizationUser>(token)

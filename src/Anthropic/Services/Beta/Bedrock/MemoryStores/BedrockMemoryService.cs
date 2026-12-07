@@ -18,7 +18,7 @@ public sealed class BedrockMemoryService : IBedrockMemoryService
         request.Headers.Add("anthropic-beta", "managed-agents-2026-04-01");
     }
 
-    readonly Lazy<IBedrockMemoryServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<BedrockMemoryServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IBedrockMemoryServiceWithRawResponse WithRawResponse
@@ -49,10 +49,10 @@ public sealed class BedrockMemoryService : IBedrockMemoryService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Create(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.CreateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -71,10 +71,10 @@ public sealed class BedrockMemoryService : IBedrockMemoryService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -93,10 +93,10 @@ public sealed class BedrockMemoryService : IBedrockMemoryService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Update(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.UpdateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -115,10 +115,10 @@ public sealed class BedrockMemoryService : IBedrockMemoryService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -139,10 +139,10 @@ public sealed class BedrockMemoryService : IBedrockMemoryService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Delete(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.DeleteCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -180,6 +180,13 @@ public sealed class BedrockMemoryServiceWithRawResponse : IBedrockMemoryServiceW
         CancellationToken cancellationToken = default
     )
     {
+        return await this.CreateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<BedrockMemoryCreateParams, BetaManagedAgentsMemory> CreateCall(
+        BedrockMemoryCreateParams parameters
+    )
+    {
         if (parameters.MemoryStoreID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.MemoryStoreID' cannot be null");
@@ -197,10 +204,10 @@ public sealed class BedrockMemoryServiceWithRawResponse : IBedrockMemoryServiceW
             SpanName = "anthropic.memory_stores.memories.create",
             SpanResourceIds = [new("gen_ai.memory.store.id", parameters.MemoryStoreID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsMemory = await response
                     .Deserialize<BetaManagedAgentsMemory>(token)
@@ -236,6 +243,13 @@ public sealed class BedrockMemoryServiceWithRawResponse : IBedrockMemoryServiceW
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<BedrockMemoryRetrieveParams, BetaManagedAgentsMemory> RetrieveCall(
+        BedrockMemoryRetrieveParams parameters
+    )
+    {
         if (parameters.MemoryID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.MemoryID' cannot be null");
@@ -257,10 +271,10 @@ public sealed class BedrockMemoryServiceWithRawResponse : IBedrockMemoryServiceW
                 new("gen_ai.memory.record.id", parameters.MemoryID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsMemory = await response
                     .Deserialize<BetaManagedAgentsMemory>(token)
@@ -290,6 +304,13 @@ public sealed class BedrockMemoryServiceWithRawResponse : IBedrockMemoryServiceW
         CancellationToken cancellationToken = default
     )
     {
+        return await this.UpdateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<BedrockMemoryUpdateParams, BetaManagedAgentsMemory> UpdateCall(
+        BedrockMemoryUpdateParams parameters
+    )
+    {
         if (parameters.MemoryID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.MemoryID' cannot be null");
@@ -311,10 +332,10 @@ public sealed class BedrockMemoryServiceWithRawResponse : IBedrockMemoryServiceW
                 new("gen_ai.memory.record.id", parameters.MemoryID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsMemory = await response
                     .Deserialize<BetaManagedAgentsMemory>(token)
@@ -344,6 +365,13 @@ public sealed class BedrockMemoryServiceWithRawResponse : IBedrockMemoryServiceW
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<BedrockMemoryListParams, BedrockMemoryListPage> ListCall(
+        BedrockMemoryListParams parameters
+    )
+    {
         if (parameters.MemoryStoreID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.MemoryStoreID' cannot be null");
@@ -361,10 +389,10 @@ public sealed class BedrockMemoryServiceWithRawResponse : IBedrockMemoryServiceW
             SpanName = "anthropic.memory_stores.memories.list",
             SpanResourceIds = [new("gen_ai.memory.store.id", parameters.MemoryStoreID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<BedrockMemoryListPageResponse>(token)
@@ -396,6 +424,13 @@ public sealed class BedrockMemoryServiceWithRawResponse : IBedrockMemoryServiceW
         CancellationToken cancellationToken = default
     )
     {
+        return await this.DeleteCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<BedrockMemoryDeleteParams, BetaManagedAgentsDeletedMemory> DeleteCall(
+        BedrockMemoryDeleteParams parameters
+    )
+    {
         if (parameters.MemoryID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.MemoryID' cannot be null");
@@ -417,10 +452,10 @@ public sealed class BedrockMemoryServiceWithRawResponse : IBedrockMemoryServiceW
                 new("gen_ai.memory.record.id", parameters.MemoryID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsDeletedMemory = await response
                     .Deserialize<BetaManagedAgentsDeletedMemory>(token)

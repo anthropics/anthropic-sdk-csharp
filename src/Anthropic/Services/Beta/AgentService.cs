@@ -18,7 +18,7 @@ public sealed class AgentService : IAgentService
         request.Headers.Add("anthropic-beta", "managed-agents-2026-04-01");
     }
 
-    readonly Lazy<IAgentServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<AgentServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IAgentServiceWithRawResponse WithRawResponse
@@ -54,10 +54,10 @@ public sealed class AgentService : IAgentService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Create(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.CreateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -66,10 +66,10 @@ public sealed class AgentService : IAgentService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -90,10 +90,10 @@ public sealed class AgentService : IAgentService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Update(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.UpdateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -114,10 +114,10 @@ public sealed class AgentService : IAgentService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -126,10 +126,10 @@ public sealed class AgentService : IAgentService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Archive(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ArchiveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -175,6 +175,13 @@ public sealed class AgentServiceWithRawResponse : IAgentServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.CreateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<AgentCreateParams, BetaManagedAgentsAgent> CreateCall(
+        AgentCreateParams parameters
+    )
+    {
         HttpRequest<AgentCreateParams> request = new()
         {
             Method = HttpMethod.Post,
@@ -182,10 +189,10 @@ public sealed class AgentServiceWithRawResponse : IAgentServiceWithRawResponse
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.agents.create",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsAgent = await response
                     .Deserialize<BetaManagedAgentsAgent>(token)
@@ -211,6 +218,13 @@ public sealed class AgentServiceWithRawResponse : IAgentServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<AgentRetrieveParams, BetaManagedAgentsAgent> RetrieveCall(
+        AgentRetrieveParams parameters
+    )
+    {
         if (parameters.AgentID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.AgentID' cannot be null");
@@ -224,10 +238,10 @@ public sealed class AgentServiceWithRawResponse : IAgentServiceWithRawResponse
             SpanName = "anthropic.agents.retrieve",
             SpanResourceIds = [new("gen_ai.agent.id", parameters.AgentID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsAgent = await response
                     .Deserialize<BetaManagedAgentsAgent>(token)
@@ -259,6 +273,13 @@ public sealed class AgentServiceWithRawResponse : IAgentServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.UpdateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<AgentUpdateParams, BetaManagedAgentsAgent> UpdateCall(
+        AgentUpdateParams parameters
+    )
+    {
         if (parameters.AgentID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.AgentID' cannot be null");
@@ -272,10 +293,10 @@ public sealed class AgentServiceWithRawResponse : IAgentServiceWithRawResponse
             SpanName = "anthropic.agents.update",
             SpanResourceIds = [new("gen_ai.agent.id", parameters.AgentID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsAgent = await response
                     .Deserialize<BetaManagedAgentsAgent>(token)
@@ -307,6 +328,11 @@ public sealed class AgentServiceWithRawResponse : IAgentServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<AgentListParams, AgentListPage> ListCall(AgentListParams? parameters)
+    {
         parameters ??= new();
 
         HttpRequest<AgentListParams> request = new()
@@ -316,10 +342,10 @@ public sealed class AgentServiceWithRawResponse : IAgentServiceWithRawResponse
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.agents.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<AgentListPageResponse>(token)
@@ -339,6 +365,13 @@ public sealed class AgentServiceWithRawResponse : IAgentServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ArchiveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<AgentArchiveParams, BetaManagedAgentsAgent> ArchiveCall(
+        AgentArchiveParams parameters
+    )
+    {
         if (parameters.AgentID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.AgentID' cannot be null");
@@ -352,10 +385,10 @@ public sealed class AgentServiceWithRawResponse : IAgentServiceWithRawResponse
             SpanName = "anthropic.agents.archive",
             SpanResourceIds = [new("gen_ai.agent.id", parameters.AgentID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsAgent = await response
                     .Deserialize<BetaManagedAgentsAgent>(token)
