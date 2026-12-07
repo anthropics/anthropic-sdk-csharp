@@ -15,6 +15,7 @@ using Anthropic.Models.Beta.Organization.SpendLimits;
 using Anthropic.Models.Beta.Organization.Users;
 using Anthropic.Models.Beta.UserProfiles.EligibilityLists;
 using Anthropic.Models.Organization;
+using Anthropic.Models.Organization.ComplianceSettings;
 using Anthropic.Models.Organization.ExternalKeys;
 using Anthropic.Models.Organization.Invites;
 using Anthropic.Models.Organization.RbacGroups;
@@ -170,6 +171,7 @@ public record class ErrorDetails : ModelBase
                     ErrorDetailsErrorCode.StorageAttachedDuringArchive,
                 WorkspaceMemberLimitExceededErrorDetails _ =>
                     ErrorDetailsErrorCode.WorkspaceMemberLimitExceeded,
+                ComplianceApiInUseErrorDetails _ => ErrorDetailsErrorCode.ComplianceApiInUse,
                 OrganizationTypeNotSupportedErrorDetails _ =>
                     ErrorDetailsErrorCode.OrganizationTypeNotSupported,
                 ParentOrganizationRequiredErrorDetails _ =>
@@ -375,6 +377,7 @@ public record class ErrorDetails : ModelBase
                 ChangeOutcomeUnknownErrorDetails _ => null,
                 StorageAttachedDuringArchiveErrorDetails _ => null,
                 WorkspaceMemberLimitExceededErrorDetails _ => null,
+                ComplianceApiInUseErrorDetails _ => null,
                 OrganizationTypeNotSupportedErrorDetails _ => null,
                 ParentOrganizationRequiredErrorDetails _ => null,
                 RbacRoleNotFoundErrorDetails _ => null,
@@ -529,6 +532,7 @@ public record class ErrorDetails : ModelBase
                 ChangeOutcomeUnknownErrorDetails _ => null,
                 StorageAttachedDuringArchiveErrorDetails _ => null,
                 WorkspaceMemberLimitExceededErrorDetails _ => null,
+                ComplianceApiInUseErrorDetails _ => null,
                 OrganizationTypeNotSupportedErrorDetails _ => null,
                 ParentOrganizationRequiredErrorDetails _ => null,
                 RbacRoleNotFoundErrorDetails _ => null,
@@ -686,6 +690,7 @@ public record class ErrorDetails : ModelBase
                 ChangeOutcomeUnknownErrorDetails _ => null,
                 StorageAttachedDuringArchiveErrorDetails _ => null,
                 WorkspaceMemberLimitExceededErrorDetails _ => null,
+                ComplianceApiInUseErrorDetails _ => null,
                 OrganizationTypeNotSupportedErrorDetails _ => null,
                 ParentOrganizationRequiredErrorDetails _ => null,
                 RbacRoleNotFoundErrorDetails _ => null,
@@ -1266,6 +1271,12 @@ public record class ErrorDetails : ModelBase
     }
 
     public ErrorDetails(WorkspaceMemberLimitExceededErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(ComplianceApiInUseErrorDetails value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -3432,6 +3443,29 @@ public record class ErrorDetails : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="ComplianceApiInUseErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickComplianceApiInUse(out var value)) {
+    ///     // `value` is of type `ComplianceApiInUseErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickComplianceApiInUse(
+        [NotNullWhen(true)] out ComplianceApiInUseErrorDetails? value
+    )
+    {
+        value = this.Value as ComplianceApiInUseErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
     /// type <see cref="OrganizationTypeNotSupportedErrorDetails"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
@@ -5187,6 +5221,7 @@ public record class ErrorDetails : ModelBase
     ///     (ChangeOutcomeUnknownErrorDetails value) =&gt; {...},
     ///     (StorageAttachedDuringArchiveErrorDetails value) =&gt; {...},
     ///     (WorkspaceMemberLimitExceededErrorDetails value) =&gt; {...},
+    ///     (ComplianceApiInUseErrorDetails value) =&gt; {...},
     ///     (OrganizationTypeNotSupportedErrorDetails value) =&gt; {...},
     ///     (ParentOrganizationRequiredErrorDetails value) =&gt; {...},
     ///     (RbacRoleNotFoundErrorDetails value) =&gt; {...},
@@ -5335,6 +5370,7 @@ public record class ErrorDetails : ModelBase
         Action<ChangeOutcomeUnknownErrorDetails> changeOutcomeUnknown,
         Action<StorageAttachedDuringArchiveErrorDetails> storageAttachedDuringArchive,
         Action<WorkspaceMemberLimitExceededErrorDetails> workspaceMemberLimitExceeded,
+        Action<ComplianceApiInUseErrorDetails> complianceApiInUse,
         Action<OrganizationTypeNotSupportedErrorDetails> organizationTypeNotSupported,
         Action<ParentOrganizationRequiredErrorDetails> parentOrganizationRequired,
         Action<RbacRoleNotFoundErrorDetails> rbacRoleNotFound,
@@ -5621,6 +5657,9 @@ public record class ErrorDetails : ModelBase
                 break;
             case WorkspaceMemberLimitExceededErrorDetails value:
                 workspaceMemberLimitExceeded(value);
+                break;
+            case ComplianceApiInUseErrorDetails value:
+                complianceApiInUse(value);
                 break;
             case OrganizationTypeNotSupportedErrorDetails value:
                 organizationTypeNotSupported(value);
@@ -5933,6 +5972,7 @@ public record class ErrorDetails : ModelBase
     ///     (ChangeOutcomeUnknownErrorDetails value) =&gt; {...},
     ///     (StorageAttachedDuringArchiveErrorDetails value) =&gt; {...},
     ///     (WorkspaceMemberLimitExceededErrorDetails value) =&gt; {...},
+    ///     (ComplianceApiInUseErrorDetails value) =&gt; {...},
     ///     (OrganizationTypeNotSupportedErrorDetails value) =&gt; {...},
     ///     (ParentOrganizationRequiredErrorDetails value) =&gt; {...},
     ///     (RbacRoleNotFoundErrorDetails value) =&gt; {...},
@@ -6093,6 +6133,7 @@ public record class ErrorDetails : ModelBase
         Func<ChangeOutcomeUnknownErrorDetails, T> changeOutcomeUnknown,
         Func<StorageAttachedDuringArchiveErrorDetails, T> storageAttachedDuringArchive,
         Func<WorkspaceMemberLimitExceededErrorDetails, T> workspaceMemberLimitExceeded,
+        Func<ComplianceApiInUseErrorDetails, T> complianceApiInUse,
         Func<OrganizationTypeNotSupportedErrorDetails, T> organizationTypeNotSupported,
         Func<ParentOrganizationRequiredErrorDetails, T> parentOrganizationRequired,
         Func<RbacRoleNotFoundErrorDetails, T> rbacRoleNotFound,
@@ -6307,6 +6348,7 @@ public record class ErrorDetails : ModelBase
             ChangeOutcomeUnknownErrorDetails value => changeOutcomeUnknown(value),
             StorageAttachedDuringArchiveErrorDetails value => storageAttachedDuringArchive(value),
             WorkspaceMemberLimitExceededErrorDetails value => workspaceMemberLimitExceeded(value),
+            ComplianceApiInUseErrorDetails value => complianceApiInUse(value),
             OrganizationTypeNotSupportedErrorDetails value => organizationTypeNotSupported(value),
             ParentOrganizationRequiredErrorDetails value => parentOrganizationRequired(value),
             RbacRoleNotFoundErrorDetails value => rbacRoleNotFound(value),
@@ -6663,6 +6705,9 @@ public record class ErrorDetails : ModelBase
     public static implicit operator ErrorDetails(WorkspaceMemberLimitExceededErrorDetails value) =>
         new(value);
 
+    public static implicit operator ErrorDetails(ComplianceApiInUseErrorDetails value) =>
+        new(value);
+
     public static implicit operator ErrorDetails(OrganizationTypeNotSupportedErrorDetails value) =>
         new(value);
 
@@ -7003,6 +7048,7 @@ public record class ErrorDetails : ModelBase
             (changeOutcomeUnknown) => changeOutcomeUnknown.Validate(),
             (storageAttachedDuringArchive) => storageAttachedDuringArchive.Validate(),
             (workspaceMemberLimitExceeded) => workspaceMemberLimitExceeded.Validate(),
+            (complianceApiInUse) => complianceApiInUse.Validate(),
             (organizationTypeNotSupported) => organizationTypeNotSupported.Validate(),
             (parentOrganizationRequired) => parentOrganizationRequired.Validate(),
             (rbacRoleNotFound) => rbacRoleNotFound.Validate(),
@@ -7184,79 +7230,80 @@ public record class ErrorDetails : ModelBase
             ChangeOutcomeUnknownErrorDetails _ => 67,
             StorageAttachedDuringArchiveErrorDetails _ => 68,
             WorkspaceMemberLimitExceededErrorDetails _ => 69,
-            OrganizationTypeNotSupportedErrorDetails _ => 70,
-            ParentOrganizationRequiredErrorDetails _ => 71,
-            RbacRoleNotFoundErrorDetails _ => 72,
-            Environments::BetaEnvironmentCreateDisabledErrorDetails _ => 73,
-            Environments::BetaEnvironmentArchivedErrorDetails _ => 74,
-            Environments::BetaInvalidConfigTypeChangeErrorDetails _ => 75,
-            Environments::BetaEnvironmentUpdateDisabledErrorDetails _ => 76,
-            BetaHeartbeatPreconditionFailedErrorDetails _ => 77,
-            Environments::BetaInvalidMetadataErrorDetails _ => 78,
-            BetaAuthorizationCheckUnavailableErrorDetails _ => 79,
-            BetaEligibilityListNotFoundErrorDetails _ => 80,
-            BetaEligibilityListFileRetiredErrorDetails _ => 81,
-            BetaGrantRequiredErrorDetails _ => 82,
-            BetaOrganizationNotEligibleErrorDetails _ => 83,
-            BetaProviderNotAllowedErrorDetails _ => 84,
-            BetaUnsupportedRegionErrorDetails _ => 85,
-            BetaStorageAlreadyRegisteredErrorDetails _ => 86,
-            BetaInvalidStorageArnErrorDetails _ => 87,
-            BetaExternalStorageInUseErrorDetails _ => 88,
-            BetaExternalStorageInWorkspacePolicyErrorDetails _ => 89,
-            BetaStorageVerificationFailedErrorDetails _ => 90,
-            BetaCmekNotApprovedErrorDetails _ => 91,
-            BetaExternalKeyNotFoundErrorDetails _ => 92,
-            BetaExternalKeyProviderMismatchErrorDetails _ => 93,
-            BetaGcpProjectNotVerifiedErrorDetails _ => 94,
-            BetaRegionNotSupportedErrorDetails _ => 95,
-            BetaStorageNotApprovedErrorDetails _ => 96,
-            BetaGcpProjectControlledByAnotherOrganizationErrorDetails _ => 97,
-            BetaStorageInUseErrorDetails _ => 98,
-            BetaCannotSignOutPrimaryOwnerErrorDetails _ => 99,
-            BetaCannotSignOutSelfErrorDetails _ => 100,
-            BetaOrganizationNotEnrolledInBetaErrorDetails _ => 101,
-            BetaCannotSignOutManagedMemberErrorDetails _ => 102,
-            BetaCannotSignOutMembershipAdminErrorDetails _ => 103,
-            BetaCannotSignOutOwnerErrorDetails _ => 104,
-            BetaCannotSignOutPrivilegedMemberErrorDetails _ => 105,
-            BetaApprovalRequiredErrorDetails _ => 106,
-            BetaExternalStorageNotAvailableErrorDetails _ => 107,
-            BetaHumanReviewNotAvailableErrorDetails _ => 108,
-            Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => 109,
-            BetaStorageCapacityReachedErrorDetails _ => 110,
-            BetaStorageNotAttachableErrorDetails _ => 111,
-            Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => 112,
-            BetaStorageAttachLimitReachedErrorDetails _ => 113,
-            BetaStorageProfileStillRequiredErrorDetails _ => 114,
-            BetaStorageChangedConcurrentlyErrorDetails _ => 115,
-            Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => 116,
-            BetaReportPageTooLargeErrorDetails _ => 117,
-            BetaTooManyReportGroupsErrorDetails _ => 118,
-            BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => 119,
-            BetaUnsupportedCharsetErrorDetails _ => 120,
-            Plugins::BetaPluginNameTakenErrorDetails _ => 121,
-            Plugins::BetaSkillNameTakenErrorDetails _ => 122,
-            Plugins::BetaRegistrationPendingErrorDetails _ => 123,
-            Plugins::BetaScanFailedErrorDetails _ => 124,
-            Plugins::BetaScanPendingErrorDetails _ => 125,
-            BetaRequestBodyTimeoutErrorDetails _ => 126,
-            BetaSettingsDocumentLimitExceededErrorDetails _ => 127,
-            BetaSettingsHistoryLimitExceededErrorDetails _ => 128,
-            BetaCmekFeatureUnsupportedErrorDetails _ => 129,
-            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 130,
-            BetaRbacGroupOrderLimitExceededErrorDetails _ => 131,
-            BetaRbacGroupNotFoundErrorDetails _ => 132,
-            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 133,
-            BetaApiKeyScopeMissingErrorDetails _ => 134,
-            BetaClaudeTagWritesNotEnabledErrorDetails _ => 135,
-            BetaComplianceConfigurationRestrictedErrorDetails _ => 136,
-            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 137,
-            Environments::BetaEnvironmentNotFoundErrorDetails _ => 138,
-            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 139,
-            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 140,
-            BetaBundleAttachmentNotSupportedErrorDetails _ => 141,
-            BetaBundleOnCallErrorDetails _ => 142,
+            ComplianceApiInUseErrorDetails _ => 70,
+            OrganizationTypeNotSupportedErrorDetails _ => 71,
+            ParentOrganizationRequiredErrorDetails _ => 72,
+            RbacRoleNotFoundErrorDetails _ => 73,
+            Environments::BetaEnvironmentCreateDisabledErrorDetails _ => 74,
+            Environments::BetaEnvironmentArchivedErrorDetails _ => 75,
+            Environments::BetaInvalidConfigTypeChangeErrorDetails _ => 76,
+            Environments::BetaEnvironmentUpdateDisabledErrorDetails _ => 77,
+            BetaHeartbeatPreconditionFailedErrorDetails _ => 78,
+            Environments::BetaInvalidMetadataErrorDetails _ => 79,
+            BetaAuthorizationCheckUnavailableErrorDetails _ => 80,
+            BetaEligibilityListNotFoundErrorDetails _ => 81,
+            BetaEligibilityListFileRetiredErrorDetails _ => 82,
+            BetaGrantRequiredErrorDetails _ => 83,
+            BetaOrganizationNotEligibleErrorDetails _ => 84,
+            BetaProviderNotAllowedErrorDetails _ => 85,
+            BetaUnsupportedRegionErrorDetails _ => 86,
+            BetaStorageAlreadyRegisteredErrorDetails _ => 87,
+            BetaInvalidStorageArnErrorDetails _ => 88,
+            BetaExternalStorageInUseErrorDetails _ => 89,
+            BetaExternalStorageInWorkspacePolicyErrorDetails _ => 90,
+            BetaStorageVerificationFailedErrorDetails _ => 91,
+            BetaCmekNotApprovedErrorDetails _ => 92,
+            BetaExternalKeyNotFoundErrorDetails _ => 93,
+            BetaExternalKeyProviderMismatchErrorDetails _ => 94,
+            BetaGcpProjectNotVerifiedErrorDetails _ => 95,
+            BetaRegionNotSupportedErrorDetails _ => 96,
+            BetaStorageNotApprovedErrorDetails _ => 97,
+            BetaGcpProjectControlledByAnotherOrganizationErrorDetails _ => 98,
+            BetaStorageInUseErrorDetails _ => 99,
+            BetaCannotSignOutPrimaryOwnerErrorDetails _ => 100,
+            BetaCannotSignOutSelfErrorDetails _ => 101,
+            BetaOrganizationNotEnrolledInBetaErrorDetails _ => 102,
+            BetaCannotSignOutManagedMemberErrorDetails _ => 103,
+            BetaCannotSignOutMembershipAdminErrorDetails _ => 104,
+            BetaCannotSignOutOwnerErrorDetails _ => 105,
+            BetaCannotSignOutPrivilegedMemberErrorDetails _ => 106,
+            BetaApprovalRequiredErrorDetails _ => 107,
+            BetaExternalStorageNotAvailableErrorDetails _ => 108,
+            BetaHumanReviewNotAvailableErrorDetails _ => 109,
+            Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => 110,
+            BetaStorageCapacityReachedErrorDetails _ => 111,
+            BetaStorageNotAttachableErrorDetails _ => 112,
+            Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => 113,
+            BetaStorageAttachLimitReachedErrorDetails _ => 114,
+            BetaStorageProfileStillRequiredErrorDetails _ => 115,
+            BetaStorageChangedConcurrentlyErrorDetails _ => 116,
+            Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => 117,
+            BetaReportPageTooLargeErrorDetails _ => 118,
+            BetaTooManyReportGroupsErrorDetails _ => 119,
+            BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => 120,
+            BetaUnsupportedCharsetErrorDetails _ => 121,
+            Plugins::BetaPluginNameTakenErrorDetails _ => 122,
+            Plugins::BetaSkillNameTakenErrorDetails _ => 123,
+            Plugins::BetaRegistrationPendingErrorDetails _ => 124,
+            Plugins::BetaScanFailedErrorDetails _ => 125,
+            Plugins::BetaScanPendingErrorDetails _ => 126,
+            BetaRequestBodyTimeoutErrorDetails _ => 127,
+            BetaSettingsDocumentLimitExceededErrorDetails _ => 128,
+            BetaSettingsHistoryLimitExceededErrorDetails _ => 129,
+            BetaCmekFeatureUnsupportedErrorDetails _ => 130,
+            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 131,
+            BetaRbacGroupOrderLimitExceededErrorDetails _ => 132,
+            BetaRbacGroupNotFoundErrorDetails _ => 133,
+            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 134,
+            BetaApiKeyScopeMissingErrorDetails _ => 135,
+            BetaClaudeTagWritesNotEnabledErrorDetails _ => 136,
+            BetaComplianceConfigurationRestrictedErrorDetails _ => 137,
+            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 138,
+            Environments::BetaEnvironmentNotFoundErrorDetails _ => 139,
+            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 140,
+            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 141,
+            BetaBundleAttachmentNotSupportedErrorDetails _ => 142,
+            BetaBundleOnCallErrorDetails _ => 143,
             _ => -1,
         };
     }
@@ -8726,6 +8773,26 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
                             element,
                             options
                         );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "compliance_api_in_use":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<ComplianceApiInUseErrorDetails>(
+                        element,
+                        options
+                    );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -10355,6 +10422,7 @@ public enum ErrorDetailsErrorCode
     ChangeOutcomeUnknown = 538157612,
     StorageAttachedDuringArchive = 492893123,
     WorkspaceMemberLimitExceeded = 58,
+    ComplianceApiInUse = 319972089,
     OrganizationTypeNotSupported = 59,
     ParentOrganizationRequired = 60,
     RbacRoleNotFound = 61,
@@ -10524,6 +10592,7 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
             "change_outcome_unknown" => ErrorDetailsErrorCode.ChangeOutcomeUnknown,
             "storage_attached_during_archive" => ErrorDetailsErrorCode.StorageAttachedDuringArchive,
             "workspace_member_limit_exceeded" => ErrorDetailsErrorCode.WorkspaceMemberLimitExceeded,
+            "compliance_api_in_use" => ErrorDetailsErrorCode.ComplianceApiInUse,
             "organization_type_not_supported" => ErrorDetailsErrorCode.OrganizationTypeNotSupported,
             "parent_organization_required" => ErrorDetailsErrorCode.ParentOrganizationRequired,
             "rbac_role_not_found" => ErrorDetailsErrorCode.RbacRoleNotFound,
@@ -10718,6 +10787,7 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                     "storage_attached_during_archive",
                 ErrorDetailsErrorCode.WorkspaceMemberLimitExceeded =>
                     "workspace_member_limit_exceeded",
+                ErrorDetailsErrorCode.ComplianceApiInUse => "compliance_api_in_use",
                 ErrorDetailsErrorCode.OrganizationTypeNotSupported =>
                     "organization_type_not_supported",
                 ErrorDetailsErrorCode.ParentOrganizationRequired => "parent_organization_required",

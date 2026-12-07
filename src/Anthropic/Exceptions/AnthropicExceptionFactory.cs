@@ -21,6 +21,7 @@ using Anthropic.Models.Files;
 using Anthropic.Models.Messages;
 using Anthropic.Models.Organization;
 using Anthropic.Models.Organization.ApiKeys;
+using Anthropic.Models.Organization.ComplianceSettings;
 using Anthropic.Models.Organization.ExternalKeys;
 using Anthropic.Models.Organization.Invites;
 using Anthropic.Models.Organization.RbacGroups;
@@ -242,6 +243,15 @@ public class AnthropicExceptionFactory
             },
         [(400, "compaction_tool_changes_mismatch")] = (statusCode, responseBody, response) =>
             new AnthropicCompactionToolChangesMismatchException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "compliance_api_in_use")] = (statusCode, responseBody, response) =>
+            new AnthropicComplianceApiInUseException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,

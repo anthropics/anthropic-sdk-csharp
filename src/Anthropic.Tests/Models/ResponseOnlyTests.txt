@@ -369,6 +369,7 @@ src/Anthropic.Tests/Models/Organization/RateLimits/OrganizationRateLimitTokenCou
 src/Anthropic.Tests/Models/Organization/RateLimits/OrganizationRateLimitValueTest.cs
 src/Anthropic.Tests/Models/Organization/RateLimits/OrganizationRateLimitWebSearchGroupTest.cs
 src/Anthropic.Tests/Models/Organization/RateLimits/RateLimitListPageResponseTest.cs
+src/Anthropic.Tests/Models/Organization/ComplianceSettings/ComplianceApiInUseErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Organization/ComplianceSettings/ComplianceSettingsStateTest.cs
 src/Anthropic.Tests/Models/Organization/ComplianceSettings/ComplianceSettingsStateDisabledTest.cs
 src/Anthropic.Tests/Models/Organization/ComplianceSettings/ComplianceSettingsStateEnabledTest.cs

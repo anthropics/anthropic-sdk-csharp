@@ -21,6 +21,7 @@ using Anthropic.Models.Files;
 using Anthropic.Models.Messages;
 using Anthropic.Models.Organization;
 using Anthropic.Models.Organization.ApiKeys;
+using Anthropic.Models.Organization.ComplianceSettings;
 using Anthropic.Models.Organization.ExternalKeys;
 using Anthropic.Models.Organization.Invites;
 using Anthropic.Models.Organization.RbacGroups;
@@ -532,6 +533,13 @@ public class ErrorDetailsTest : TestBase
     public void WorkspaceMemberLimitExceededValidationWorks()
     {
         ErrorDetails value = new WorkspaceMemberLimitExceededErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void ComplianceApiInUseValidationWorks()
+    {
+        ErrorDetails value = new ComplianceApiInUseErrorDetails();
         value.Validate();
     }
 
@@ -1999,6 +2007,19 @@ public class ErrorDetailsTest : TestBase
     public void WorkspaceMemberLimitExceededSerializationRoundtripWorks()
     {
         ErrorDetails value = new WorkspaceMemberLimitExceededErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void ComplianceApiInUseSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new ComplianceApiInUseErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -3574,6 +3595,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void ComplianceApiInUseErrorCodeWorks()
+    {
+        ErrorDetails value = new ComplianceApiInUseErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.ComplianceApiInUse, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void OrganizationTypeNotSupportedErrorCodeWorks()
     {
         ErrorDetails value = new OrganizationTypeNotSupportedErrorDetails();
@@ -4287,6 +4315,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.ChangeOutcomeUnknown)]
     [InlineData(ErrorDetailsErrorCode.StorageAttachedDuringArchive)]
     [InlineData(ErrorDetailsErrorCode.WorkspaceMemberLimitExceeded)]
+    [InlineData(ErrorDetailsErrorCode.ComplianceApiInUse)]
     [InlineData(ErrorDetailsErrorCode.OrganizationTypeNotSupported)]
     [InlineData(ErrorDetailsErrorCode.ParentOrganizationRequired)]
     [InlineData(ErrorDetailsErrorCode.RbacRoleNotFound)]
@@ -4574,6 +4603,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
         58,
         "workspace_member_limit_exceeded"
     )]
+    [InlineData(ErrorDetailsErrorCode.ComplianceApiInUse, 319972089, "compliance_api_in_use")]
     [InlineData(
         ErrorDetailsErrorCode.OrganizationTypeNotSupported,
         59,
