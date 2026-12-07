@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.1](https://github.com/anthropics/anthropic-sdk-csharp/compare/Bedrock-v1.1.0...Bedrock-v1.1.1) (2026-12-07)
+
+### Bug Fixes
+
+* **deps:** require System.Text.Json 10.0.13
+
+  An app that pins System.Text.Json below 10.0.13 gets build error NU1605 until it raises the pin.
+
 ## [1.1.0](https://github.com/anthropics/anthropic-sdk-csharp/compare/Bedrock-v1.0.7...Bedrock-v1.1.0) (2026-12-01)
 
 ### Features

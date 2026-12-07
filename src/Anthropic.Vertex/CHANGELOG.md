@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.5](https://github.com/anthropics/anthropic-sdk-csharp/compare/Vertex-v1.0.4...Vertex-v1.0.5) (2026-12-07)
+
+### Bug Fixes
+
+* **deps:** require System.Text.Json 10.0.13
+
+  An app that pins System.Text.Json below 10.0.13 gets build error NU1605 until it raises the pin.
+
 ## [1.0.4](https://github.com/anthropics/anthropic-sdk-csharp/compare/Vertex-v1.0.3...Vertex-v1.0.4) (2026-11-30)
 
 ### Bug Fixes

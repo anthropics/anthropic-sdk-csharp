@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.1](https://github.com/anthropics/anthropic-sdk-csharp/compare/Foundry-v1.0.0...Foundry-v1.0.1) (2026-12-07)
+
+### Bug Fixes
+
+* **deps:** require System.Text.Json 10.0.13
+
+  An app that pins System.Text.Json below 10.0.13 gets build error NU1605 until it raises the pin.
+
 ## [1.0.0](https://github.com/anthropics/anthropic-sdk-csharp/compare/Foundry-v0.8.0...Foundry-v1.0.0) (2026-10-21)
 
 ### ⚠ BREAKING CHANGES
