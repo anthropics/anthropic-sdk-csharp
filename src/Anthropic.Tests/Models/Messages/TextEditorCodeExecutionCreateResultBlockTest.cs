@@ -9,9 +9,9 @@ public class TextEditorCodeExecutionCreateResultBlockTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new TextEditorCodeExecutionCreateResultBlock { IsFileUpdate = true };
+        var model = new TextEditorCodeExecutionCreateResultBlock { IsFileUpdate = false };
 
-        bool expectedIsFileUpdate = true;
+        bool expectedIsFileUpdate = false;
         JsonElement expectedType = JsonSerializer.SerializeToElement(
             "text_editor_code_execution_create_result"
         );
@@ -23,7 +23,7 @@ public class TextEditorCodeExecutionCreateResultBlockTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new TextEditorCodeExecutionCreateResultBlock { IsFileUpdate = true };
+        var model = new TextEditorCodeExecutionCreateResultBlock { IsFileUpdate = false };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<TextEditorCodeExecutionCreateResultBlock>(
@@ -37,7 +37,7 @@ public class TextEditorCodeExecutionCreateResultBlockTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new TextEditorCodeExecutionCreateResultBlock { IsFileUpdate = true };
+        var model = new TextEditorCodeExecutionCreateResultBlock { IsFileUpdate = false };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<TextEditorCodeExecutionCreateResultBlock>(
@@ -46,7 +46,7 @@ public class TextEditorCodeExecutionCreateResultBlockTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        bool expectedIsFileUpdate = true;
+        bool expectedIsFileUpdate = false;
         JsonElement expectedType = JsonSerializer.SerializeToElement(
             "text_editor_code_execution_create_result"
         );
@@ -58,7 +58,7 @@ public class TextEditorCodeExecutionCreateResultBlockTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new TextEditorCodeExecutionCreateResultBlock { IsFileUpdate = true };
+        var model = new TextEditorCodeExecutionCreateResultBlock { IsFileUpdate = false };
 
         model.Validate();
     }
@@ -66,7 +66,7 @@ public class TextEditorCodeExecutionCreateResultBlockTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new TextEditorCodeExecutionCreateResultBlock { IsFileUpdate = true };
+        var model = new TextEditorCodeExecutionCreateResultBlock { IsFileUpdate = false };
 
         TextEditorCodeExecutionCreateResultBlock copied = new(model);
 

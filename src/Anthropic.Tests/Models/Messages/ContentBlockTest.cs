@@ -20,7 +20,7 @@ public class ContentBlockTest : TestBase
                     CitedText = "The grass is green. The sky is blue.",
                     DocumentIndex = 0,
                     DocumentTitle = "My Document",
-                    EndCharIndex = 0,
+                    EndCharIndex = 36,
                     FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
                     StartCharIndex = 0,
                 },
@@ -83,7 +83,18 @@ public class ContentBlockTest : TestBase
         ContentBlock value = new WebSearchToolResultBlock()
         {
             Caller = new DirectCaller(),
-            Content = new WebSearchToolResultError(WebSearchToolResultErrorCode.InvalidToolInput),
+            Content = new(
+                [
+                    new WebSearchResultBlock()
+                    {
+                        EncryptedContent =
+                            "EqgfCioIARgBIiQ3YTAwMjY1Mi1mZjM5LTQ1NGUtODgxNC1kNjNjNTk1ZWI3Y2M",
+                        PageAge = "April 30, 2025",
+                        Title = "Claude Shannon - Wikipedia",
+                        Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+                    },
+                ]
+            ),
             ToolUseID = "srvtoolu_c",
         };
         value.Validate();
@@ -95,9 +106,19 @@ public class ContentBlockTest : TestBase
         ContentBlock value = new WebFetchToolResultBlock()
         {
             Caller = new DirectCaller(),
-            Content = new WebFetchToolResultErrorBlock(
-                WebFetchToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new WebFetchBlock()
+            {
+                Content = new()
+                {
+                    Citations = new(true),
+                    Source = new PlainTextSource(
+                        "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                    ),
+                    Title = "Claude Shannon - Wikipedia",
+                },
+                RetrievedAt = "2025-08-25T10:30:00Z",
+                Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+            },
             ToolUseID = "srvtoolu_c",
         };
         value.Validate();
@@ -108,9 +129,13 @@ public class ContentBlockTest : TestBase
     {
         ContentBlock value = new CodeExecutionToolResultBlock()
         {
-            Content = new CodeExecutionToolResultError(
-                CodeExecutionToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new CodeExecutionResultBlock()
+            {
+                Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+                ReturnCode = 0,
+                Stderr = "",
+                Stdout = "Mean: 5.5\nStandard deviation: 2.87\nSaved histogram.png\n",
+            },
             ToolUseID = "srvtoolu_c",
         };
         value.Validate();
@@ -121,9 +146,13 @@ public class ContentBlockTest : TestBase
     {
         ContentBlock value = new BashCodeExecutionToolResultBlock()
         {
-            Content = new BashCodeExecutionToolResultError(
-                BashCodeExecutionToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new BashCodeExecutionResultBlock()
+            {
+                Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+                ReturnCode = 0,
+                Stderr = "",
+                Stdout = "Wrote 120 rows to report.csv\n",
+            },
             ToolUseID = "srvtoolu_c",
         };
         value.Validate();
@@ -134,10 +163,13 @@ public class ContentBlockTest : TestBase
     {
         ContentBlock value = new TextEditorCodeExecutionToolResultBlock()
         {
-            Content = new TextEditorCodeExecutionToolResultError()
+            Content = new TextEditorCodeExecutionViewResultBlock()
             {
-                ErrorCode = TextEditorCodeExecutionToolResultErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
+                Content = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}",
+                FileType = FileType.Text,
+                NumLines = 4,
+                StartLine = 1,
+                TotalLines = 4,
             },
             ToolUseID = "srvtoolu_c",
         };
@@ -149,11 +181,7 @@ public class ContentBlockTest : TestBase
     {
         ContentBlock value = new ToolSearchToolResultBlock()
         {
-            Content = new ToolSearchToolResultError()
-            {
-                ErrorCode = ToolSearchToolResultErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
-            },
+            Content = new ToolSearchToolSearchResultBlock([new("get_weather")]),
             ToolUseID = "srvtoolu_c",
         };
         value.Validate();
@@ -178,7 +206,7 @@ public class ContentBlockTest : TestBase
                     CitedText = "The grass is green. The sky is blue.",
                     DocumentIndex = 0,
                     DocumentTitle = "My Document",
-                    EndCharIndex = 0,
+                    EndCharIndex = 36,
                     FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
                     StartCharIndex = 0,
                 },
@@ -271,7 +299,18 @@ public class ContentBlockTest : TestBase
         ContentBlock value = new WebSearchToolResultBlock()
         {
             Caller = new DirectCaller(),
-            Content = new WebSearchToolResultError(WebSearchToolResultErrorCode.InvalidToolInput),
+            Content = new(
+                [
+                    new WebSearchResultBlock()
+                    {
+                        EncryptedContent =
+                            "EqgfCioIARgBIiQ3YTAwMjY1Mi1mZjM5LTQ1NGUtODgxNC1kNjNjNTk1ZWI3Y2M",
+                        PageAge = "April 30, 2025",
+                        Title = "Claude Shannon - Wikipedia",
+                        Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+                    },
+                ]
+            ),
             ToolUseID = "srvtoolu_c",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -289,9 +328,19 @@ public class ContentBlockTest : TestBase
         ContentBlock value = new WebFetchToolResultBlock()
         {
             Caller = new DirectCaller(),
-            Content = new WebFetchToolResultErrorBlock(
-                WebFetchToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new WebFetchBlock()
+            {
+                Content = new()
+                {
+                    Citations = new(true),
+                    Source = new PlainTextSource(
+                        "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                    ),
+                    Title = "Claude Shannon - Wikipedia",
+                },
+                RetrievedAt = "2025-08-25T10:30:00Z",
+                Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+            },
             ToolUseID = "srvtoolu_c",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -308,9 +357,13 @@ public class ContentBlockTest : TestBase
     {
         ContentBlock value = new CodeExecutionToolResultBlock()
         {
-            Content = new CodeExecutionToolResultError(
-                CodeExecutionToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new CodeExecutionResultBlock()
+            {
+                Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+                ReturnCode = 0,
+                Stderr = "",
+                Stdout = "Mean: 5.5\nStandard deviation: 2.87\nSaved histogram.png\n",
+            },
             ToolUseID = "srvtoolu_c",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -327,9 +380,13 @@ public class ContentBlockTest : TestBase
     {
         ContentBlock value = new BashCodeExecutionToolResultBlock()
         {
-            Content = new BashCodeExecutionToolResultError(
-                BashCodeExecutionToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new BashCodeExecutionResultBlock()
+            {
+                Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+                ReturnCode = 0,
+                Stderr = "",
+                Stdout = "Wrote 120 rows to report.csv\n",
+            },
             ToolUseID = "srvtoolu_c",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -346,10 +403,13 @@ public class ContentBlockTest : TestBase
     {
         ContentBlock value = new TextEditorCodeExecutionToolResultBlock()
         {
-            Content = new TextEditorCodeExecutionToolResultError()
+            Content = new TextEditorCodeExecutionViewResultBlock()
             {
-                ErrorCode = TextEditorCodeExecutionToolResultErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
+                Content = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}",
+                FileType = FileType.Text,
+                NumLines = 4,
+                StartLine = 1,
+                TotalLines = 4,
             },
             ToolUseID = "srvtoolu_c",
         };
@@ -367,11 +427,7 @@ public class ContentBlockTest : TestBase
     {
         ContentBlock value = new ToolSearchToolResultBlock()
         {
-            Content = new ToolSearchToolResultError()
-            {
-                ErrorCode = ToolSearchToolResultErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
-            },
+            Content = new ToolSearchToolSearchResultBlock([new("get_weather")]),
             ToolUseID = "srvtoolu_c",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -408,7 +464,7 @@ public class ContentBlockTest : TestBase
                     CitedText = "The grass is green. The sky is blue.",
                     DocumentIndex = 0,
                     DocumentTitle = "My Document",
-                    EndCharIndex = 0,
+                    EndCharIndex = 36,
                     FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
                     StartCharIndex = 0,
                 },
@@ -471,7 +527,18 @@ public class ContentBlockTest : TestBase
         ContentBlock value = new WebSearchToolResultBlock()
         {
             Caller = new DirectCaller(),
-            Content = new WebSearchToolResultError(WebSearchToolResultErrorCode.InvalidToolInput),
+            Content = new(
+                [
+                    new WebSearchResultBlock()
+                    {
+                        EncryptedContent =
+                            "EqgfCioIARgBIiQ3YTAwMjY1Mi1mZjM5LTQ1NGUtODgxNC1kNjNjNTk1ZWI3Y2M",
+                        PageAge = "April 30, 2025",
+                        Title = "Claude Shannon - Wikipedia",
+                        Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+                    },
+                ]
+            ),
             ToolUseID = "srvtoolu_c",
         };
         Assert.Equal(ContentBlockType.WebSearchToolResult, value.Type.Value());
@@ -483,9 +550,19 @@ public class ContentBlockTest : TestBase
         ContentBlock value = new WebFetchToolResultBlock()
         {
             Caller = new DirectCaller(),
-            Content = new WebFetchToolResultErrorBlock(
-                WebFetchToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new WebFetchBlock()
+            {
+                Content = new()
+                {
+                    Citations = new(true),
+                    Source = new PlainTextSource(
+                        "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                    ),
+                    Title = "Claude Shannon - Wikipedia",
+                },
+                RetrievedAt = "2025-08-25T10:30:00Z",
+                Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+            },
             ToolUseID = "srvtoolu_c",
         };
         Assert.Equal(ContentBlockType.WebFetchToolResult, value.Type.Value());
@@ -496,9 +573,13 @@ public class ContentBlockTest : TestBase
     {
         ContentBlock value = new CodeExecutionToolResultBlock()
         {
-            Content = new CodeExecutionToolResultError(
-                CodeExecutionToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new CodeExecutionResultBlock()
+            {
+                Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+                ReturnCode = 0,
+                Stderr = "",
+                Stdout = "Mean: 5.5\nStandard deviation: 2.87\nSaved histogram.png\n",
+            },
             ToolUseID = "srvtoolu_c",
         };
         Assert.Equal(ContentBlockType.CodeExecutionToolResult, value.Type.Value());
@@ -509,9 +590,13 @@ public class ContentBlockTest : TestBase
     {
         ContentBlock value = new BashCodeExecutionToolResultBlock()
         {
-            Content = new BashCodeExecutionToolResultError(
-                BashCodeExecutionToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new BashCodeExecutionResultBlock()
+            {
+                Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+                ReturnCode = 0,
+                Stderr = "",
+                Stdout = "Wrote 120 rows to report.csv\n",
+            },
             ToolUseID = "srvtoolu_c",
         };
         Assert.Equal(ContentBlockType.BashCodeExecutionToolResult, value.Type.Value());
@@ -522,10 +607,13 @@ public class ContentBlockTest : TestBase
     {
         ContentBlock value = new TextEditorCodeExecutionToolResultBlock()
         {
-            Content = new TextEditorCodeExecutionToolResultError()
+            Content = new TextEditorCodeExecutionViewResultBlock()
             {
-                ErrorCode = TextEditorCodeExecutionToolResultErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
+                Content = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}",
+                FileType = FileType.Text,
+                NumLines = 4,
+                StartLine = 1,
+                TotalLines = 4,
             },
             ToolUseID = "srvtoolu_c",
         };
@@ -537,11 +625,7 @@ public class ContentBlockTest : TestBase
     {
         ContentBlock value = new ToolSearchToolResultBlock()
         {
-            Content = new ToolSearchToolResultError()
-            {
-                ErrorCode = ToolSearchToolResultErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
-            },
+            Content = new ToolSearchToolSearchResultBlock([new("get_weather")]),
             ToolUseID = "srvtoolu_c",
         };
         Assert.Equal(ContentBlockType.ToolSearchToolResult, value.Type.Value());

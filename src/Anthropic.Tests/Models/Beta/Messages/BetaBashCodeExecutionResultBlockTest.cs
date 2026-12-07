@@ -12,16 +12,19 @@ public class BetaBashCodeExecutionResultBlockTest : TestBase
     {
         var model = new BetaBashCodeExecutionResultBlock
         {
-            Content = [new("file_id")],
+            Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
             ReturnCode = 0,
-            Stderr = "stderr",
-            Stdout = "stdout",
+            Stderr = "",
+            Stdout = "Wrote 120 rows to report.csv\n",
         };
 
-        List<BetaBashCodeExecutionOutputBlock> expectedContent = [new("file_id")];
+        List<BetaBashCodeExecutionOutputBlock> expectedContent =
+        [
+            new("file_011CNha8iCJcU1wXNR6q4V8w"),
+        ];
         long expectedReturnCode = 0;
-        string expectedStderr = "stderr";
-        string expectedStdout = "stdout";
+        string expectedStderr = "";
+        string expectedStdout = "Wrote 120 rows to report.csv\n";
         JsonElement expectedType = JsonSerializer.SerializeToElement("bash_code_execution_result");
 
         Assert.Equal(expectedContent.Count, model.Content.Count);
@@ -40,10 +43,10 @@ public class BetaBashCodeExecutionResultBlockTest : TestBase
     {
         var model = new BetaBashCodeExecutionResultBlock
         {
-            Content = [new("file_id")],
+            Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
             ReturnCode = 0,
-            Stderr = "stderr",
-            Stdout = "stdout",
+            Stderr = "",
+            Stdout = "Wrote 120 rows to report.csv\n",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -60,10 +63,10 @@ public class BetaBashCodeExecutionResultBlockTest : TestBase
     {
         var model = new BetaBashCodeExecutionResultBlock
         {
-            Content = [new("file_id")],
+            Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
             ReturnCode = 0,
-            Stderr = "stderr",
-            Stdout = "stdout",
+            Stderr = "",
+            Stdout = "Wrote 120 rows to report.csv\n",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -73,10 +76,13 @@ public class BetaBashCodeExecutionResultBlockTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        List<BetaBashCodeExecutionOutputBlock> expectedContent = [new("file_id")];
+        List<BetaBashCodeExecutionOutputBlock> expectedContent =
+        [
+            new("file_011CNha8iCJcU1wXNR6q4V8w"),
+        ];
         long expectedReturnCode = 0;
-        string expectedStderr = "stderr";
-        string expectedStdout = "stdout";
+        string expectedStderr = "";
+        string expectedStdout = "Wrote 120 rows to report.csv\n";
         JsonElement expectedType = JsonSerializer.SerializeToElement("bash_code_execution_result");
 
         Assert.Equal(expectedContent.Count, deserialized.Content.Count);
@@ -95,10 +101,10 @@ public class BetaBashCodeExecutionResultBlockTest : TestBase
     {
         var model = new BetaBashCodeExecutionResultBlock
         {
-            Content = [new("file_id")],
+            Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
             ReturnCode = 0,
-            Stderr = "stderr",
-            Stdout = "stdout",
+            Stderr = "",
+            Stdout = "Wrote 120 rows to report.csv\n",
         };
 
         model.Validate();
@@ -109,10 +115,10 @@ public class BetaBashCodeExecutionResultBlockTest : TestBase
     {
         var model = new BetaBashCodeExecutionResultBlock
         {
-            Content = [new("file_id")],
+            Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
             ReturnCode = 0,
-            Stderr = "stderr",
-            Stdout = "stdout",
+            Stderr = "",
+            Stdout = "Wrote 120 rows to report.csv\n",
         };
 
         BetaBashCodeExecutionResultBlock copied = new(model);

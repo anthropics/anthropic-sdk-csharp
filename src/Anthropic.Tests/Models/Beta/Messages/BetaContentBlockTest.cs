@@ -21,7 +21,7 @@ public class BetaContentBlockTest : TestBase
                     CitedText = "The grass is green. The sky is blue.",
                     DocumentIndex = 0,
                     DocumentTitle = "My Document",
-                    EndCharIndex = 0,
+                    EndCharIndex = 36,
                     FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
                     StartCharIndex = 0,
                 },
@@ -87,8 +87,17 @@ public class BetaContentBlockTest : TestBase
     {
         BetaContentBlock value = new BetaWebSearchToolResultBlock()
         {
-            Content = new BetaWebSearchToolResultError(
-                BetaWebSearchToolResultErrorCode.InvalidToolInput
+            Content = new(
+                [
+                    new BetaWebSearchResultBlock()
+                    {
+                        EncryptedContent =
+                            "EqgfCioIARgBIiQ3YTAwMjY1Mi1mZjM5LTQ1NGUtODgxNC1kNjNjNTk1ZWI3Y2M",
+                        PageAge = "April 30, 2025",
+                        Title = "Claude Shannon - Wikipedia",
+                        Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+                    },
+                ]
             ),
             ToolUseID = "srvtoolu_c",
             Caller = new BetaDirectCaller(),
@@ -101,9 +110,19 @@ public class BetaContentBlockTest : TestBase
     {
         BetaContentBlock value = new BetaWebFetchToolResultBlock()
         {
-            Content = new BetaWebFetchToolResultErrorBlock(
-                BetaWebFetchToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new BetaWebFetchBlock()
+            {
+                Content = new()
+                {
+                    Citations = new(true),
+                    Source = new BetaPlainTextSource(
+                        "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                    ),
+                    Title = "Claude Shannon - Wikipedia",
+                },
+                RetrievedAt = "2025-08-25T10:30:00Z",
+                Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+            },
             ToolUseID = "srvtoolu_c",
             Caller = new BetaDirectCaller(),
         };
@@ -115,7 +134,12 @@ public class BetaContentBlockTest : TestBase
     {
         BetaContentBlock value = new BetaAdvisorToolResultBlock()
         {
-            Content = new BetaAdvisorToolResultError(ErrorCode.MaxUsesExceeded),
+            Content = new BetaAdvisorResultBlock()
+            {
+                StopReason = "end_turn",
+                Text =
+                    "Use a channel-based coordination pattern. Close the input channel first, then wait on a WaitGroup so that in-flight work drains before shutdown.",
+            },
             ToolUseID = "srvtoolu_c",
         };
         value.Validate();
@@ -126,9 +150,13 @@ public class BetaContentBlockTest : TestBase
     {
         BetaContentBlock value = new BetaCodeExecutionToolResultBlock()
         {
-            Content = new BetaCodeExecutionToolResultError(
-                BetaCodeExecutionToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new BetaCodeExecutionResultBlock()
+            {
+                Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+                ReturnCode = 0,
+                Stderr = "",
+                Stdout = "Mean: 5.5\nStandard deviation: 2.87\nSaved histogram.png\n",
+            },
             ToolUseID = "srvtoolu_c",
         };
         value.Validate();
@@ -139,9 +167,13 @@ public class BetaContentBlockTest : TestBase
     {
         BetaContentBlock value = new BetaBashCodeExecutionToolResultBlock()
         {
-            Content = new BetaBashCodeExecutionToolResultError(
-                BetaBashCodeExecutionToolResultErrorErrorCode.InvalidToolInput
-            ),
+            Content = new BetaBashCodeExecutionResultBlock()
+            {
+                Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+                ReturnCode = 0,
+                Stderr = "",
+                Stdout = "Wrote 120 rows to report.csv\n",
+            },
             ToolUseID = "srvtoolu_c",
         };
         value.Validate();
@@ -152,10 +184,13 @@ public class BetaContentBlockTest : TestBase
     {
         BetaContentBlock value = new BetaTextEditorCodeExecutionToolResultBlock()
         {
-            Content = new BetaTextEditorCodeExecutionToolResultError()
+            Content = new BetaTextEditorCodeExecutionViewResultBlock()
             {
-                ErrorCode = BetaTextEditorCodeExecutionToolResultErrorErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
+                Content = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}",
+                FileType = FileType.Text,
+                NumLines = 4,
+                StartLine = 1,
+                TotalLines = 4,
             },
             ToolUseID = "srvtoolu_c",
         };
@@ -167,11 +202,7 @@ public class BetaContentBlockTest : TestBase
     {
         BetaContentBlock value = new BetaToolSearchToolResultBlock()
         {
-            Content = new BetaToolSearchToolResultError()
-            {
-                ErrorCode = BetaToolSearchToolResultErrorErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
-            },
+            Content = new BetaToolSearchToolSearchResultBlock([new("get_weather")]),
             ToolUseID = "srvtoolu_c",
         };
         value.Validate();
@@ -274,7 +305,7 @@ public class BetaContentBlockTest : TestBase
                     CitedText = "The grass is green. The sky is blue.",
                     DocumentIndex = 0,
                     DocumentTitle = "My Document",
-                    EndCharIndex = 0,
+                    EndCharIndex = 36,
                     FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
                     StartCharIndex = 0,
                 },
@@ -370,8 +401,17 @@ public class BetaContentBlockTest : TestBase
     {
         BetaContentBlock value = new BetaWebSearchToolResultBlock()
         {
-            Content = new BetaWebSearchToolResultError(
-                BetaWebSearchToolResultErrorCode.InvalidToolInput
+            Content = new(
+                [
+                    new BetaWebSearchResultBlock()
+                    {
+                        EncryptedContent =
+                            "EqgfCioIARgBIiQ3YTAwMjY1Mi1mZjM5LTQ1NGUtODgxNC1kNjNjNTk1ZWI3Y2M",
+                        PageAge = "April 30, 2025",
+                        Title = "Claude Shannon - Wikipedia",
+                        Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+                    },
+                ]
             ),
             ToolUseID = "srvtoolu_c",
             Caller = new BetaDirectCaller(),
@@ -390,9 +430,19 @@ public class BetaContentBlockTest : TestBase
     {
         BetaContentBlock value = new BetaWebFetchToolResultBlock()
         {
-            Content = new BetaWebFetchToolResultErrorBlock(
-                BetaWebFetchToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new BetaWebFetchBlock()
+            {
+                Content = new()
+                {
+                    Citations = new(true),
+                    Source = new BetaPlainTextSource(
+                        "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                    ),
+                    Title = "Claude Shannon - Wikipedia",
+                },
+                RetrievedAt = "2025-08-25T10:30:00Z",
+                Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+            },
             ToolUseID = "srvtoolu_c",
             Caller = new BetaDirectCaller(),
         };
@@ -410,7 +460,12 @@ public class BetaContentBlockTest : TestBase
     {
         BetaContentBlock value = new BetaAdvisorToolResultBlock()
         {
-            Content = new BetaAdvisorToolResultError(ErrorCode.MaxUsesExceeded),
+            Content = new BetaAdvisorResultBlock()
+            {
+                StopReason = "end_turn",
+                Text =
+                    "Use a channel-based coordination pattern. Close the input channel first, then wait on a WaitGroup so that in-flight work drains before shutdown.",
+            },
             ToolUseID = "srvtoolu_c",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -427,9 +482,13 @@ public class BetaContentBlockTest : TestBase
     {
         BetaContentBlock value = new BetaCodeExecutionToolResultBlock()
         {
-            Content = new BetaCodeExecutionToolResultError(
-                BetaCodeExecutionToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new BetaCodeExecutionResultBlock()
+            {
+                Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+                ReturnCode = 0,
+                Stderr = "",
+                Stdout = "Mean: 5.5\nStandard deviation: 2.87\nSaved histogram.png\n",
+            },
             ToolUseID = "srvtoolu_c",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -446,9 +505,13 @@ public class BetaContentBlockTest : TestBase
     {
         BetaContentBlock value = new BetaBashCodeExecutionToolResultBlock()
         {
-            Content = new BetaBashCodeExecutionToolResultError(
-                BetaBashCodeExecutionToolResultErrorErrorCode.InvalidToolInput
-            ),
+            Content = new BetaBashCodeExecutionResultBlock()
+            {
+                Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+                ReturnCode = 0,
+                Stderr = "",
+                Stdout = "Wrote 120 rows to report.csv\n",
+            },
             ToolUseID = "srvtoolu_c",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -465,10 +528,13 @@ public class BetaContentBlockTest : TestBase
     {
         BetaContentBlock value = new BetaTextEditorCodeExecutionToolResultBlock()
         {
-            Content = new BetaTextEditorCodeExecutionToolResultError()
+            Content = new BetaTextEditorCodeExecutionViewResultBlock()
             {
-                ErrorCode = BetaTextEditorCodeExecutionToolResultErrorErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
+                Content = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}",
+                FileType = FileType.Text,
+                NumLines = 4,
+                StartLine = 1,
+                TotalLines = 4,
             },
             ToolUseID = "srvtoolu_c",
         };
@@ -486,11 +552,7 @@ public class BetaContentBlockTest : TestBase
     {
         BetaContentBlock value = new BetaToolSearchToolResultBlock()
         {
-            Content = new BetaToolSearchToolResultError()
-            {
-                ErrorCode = BetaToolSearchToolResultErrorErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
-            },
+            Content = new BetaToolSearchToolSearchResultBlock([new("get_weather")]),
             ToolUseID = "srvtoolu_c",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -635,7 +697,7 @@ public class BetaContentBlockTest : TestBase
                     CitedText = "The grass is green. The sky is blue.",
                     DocumentIndex = 0,
                     DocumentTitle = "My Document",
-                    EndCharIndex = 0,
+                    EndCharIndex = 36,
                     FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
                     StartCharIndex = 0,
                 },
@@ -701,8 +763,17 @@ public class BetaContentBlockTest : TestBase
     {
         BetaContentBlock value = new BetaWebSearchToolResultBlock()
         {
-            Content = new BetaWebSearchToolResultError(
-                BetaWebSearchToolResultErrorCode.InvalidToolInput
+            Content = new(
+                [
+                    new BetaWebSearchResultBlock()
+                    {
+                        EncryptedContent =
+                            "EqgfCioIARgBIiQ3YTAwMjY1Mi1mZjM5LTQ1NGUtODgxNC1kNjNjNTk1ZWI3Y2M",
+                        PageAge = "April 30, 2025",
+                        Title = "Claude Shannon - Wikipedia",
+                        Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+                    },
+                ]
             ),
             ToolUseID = "srvtoolu_c",
             Caller = new BetaDirectCaller(),
@@ -715,9 +786,19 @@ public class BetaContentBlockTest : TestBase
     {
         BetaContentBlock value = new BetaWebFetchToolResultBlock()
         {
-            Content = new BetaWebFetchToolResultErrorBlock(
-                BetaWebFetchToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new BetaWebFetchBlock()
+            {
+                Content = new()
+                {
+                    Citations = new(true),
+                    Source = new BetaPlainTextSource(
+                        "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                    ),
+                    Title = "Claude Shannon - Wikipedia",
+                },
+                RetrievedAt = "2025-08-25T10:30:00Z",
+                Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+            },
             ToolUseID = "srvtoolu_c",
             Caller = new BetaDirectCaller(),
         };
@@ -729,7 +810,12 @@ public class BetaContentBlockTest : TestBase
     {
         BetaContentBlock value = new BetaAdvisorToolResultBlock()
         {
-            Content = new BetaAdvisorToolResultError(ErrorCode.MaxUsesExceeded),
+            Content = new BetaAdvisorResultBlock()
+            {
+                StopReason = "end_turn",
+                Text =
+                    "Use a channel-based coordination pattern. Close the input channel first, then wait on a WaitGroup so that in-flight work drains before shutdown.",
+            },
             ToolUseID = "srvtoolu_c",
         };
         Assert.Equal(BetaContentBlockType.AdvisorToolResult, value.Type.Value());
@@ -740,9 +826,13 @@ public class BetaContentBlockTest : TestBase
     {
         BetaContentBlock value = new BetaCodeExecutionToolResultBlock()
         {
-            Content = new BetaCodeExecutionToolResultError(
-                BetaCodeExecutionToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new BetaCodeExecutionResultBlock()
+            {
+                Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+                ReturnCode = 0,
+                Stderr = "",
+                Stdout = "Mean: 5.5\nStandard deviation: 2.87\nSaved histogram.png\n",
+            },
             ToolUseID = "srvtoolu_c",
         };
         Assert.Equal(BetaContentBlockType.CodeExecutionToolResult, value.Type.Value());
@@ -753,9 +843,13 @@ public class BetaContentBlockTest : TestBase
     {
         BetaContentBlock value = new BetaBashCodeExecutionToolResultBlock()
         {
-            Content = new BetaBashCodeExecutionToolResultError(
-                BetaBashCodeExecutionToolResultErrorErrorCode.InvalidToolInput
-            ),
+            Content = new BetaBashCodeExecutionResultBlock()
+            {
+                Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+                ReturnCode = 0,
+                Stderr = "",
+                Stdout = "Wrote 120 rows to report.csv\n",
+            },
             ToolUseID = "srvtoolu_c",
         };
         Assert.Equal(BetaContentBlockType.BashCodeExecutionToolResult, value.Type.Value());
@@ -766,10 +860,13 @@ public class BetaContentBlockTest : TestBase
     {
         BetaContentBlock value = new BetaTextEditorCodeExecutionToolResultBlock()
         {
-            Content = new BetaTextEditorCodeExecutionToolResultError()
+            Content = new BetaTextEditorCodeExecutionViewResultBlock()
             {
-                ErrorCode = BetaTextEditorCodeExecutionToolResultErrorErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
+                Content = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}",
+                FileType = FileType.Text,
+                NumLines = 4,
+                StartLine = 1,
+                TotalLines = 4,
             },
             ToolUseID = "srvtoolu_c",
         };
@@ -781,11 +878,7 @@ public class BetaContentBlockTest : TestBase
     {
         BetaContentBlock value = new BetaToolSearchToolResultBlock()
         {
-            Content = new BetaToolSearchToolResultError()
-            {
-                ErrorCode = BetaToolSearchToolResultErrorErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
-            },
+            Content = new BetaToolSearchToolSearchResultBlock([new("get_weather")]),
             ToolUseID = "srvtoolu_c",
         };
         Assert.Equal(BetaContentBlockType.ToolSearchToolResult, value.Type.Value());

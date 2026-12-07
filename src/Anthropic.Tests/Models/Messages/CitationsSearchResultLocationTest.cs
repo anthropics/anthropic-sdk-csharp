@@ -12,19 +12,19 @@ public class CitationsSearchResultLocationTest : TestBase
         var model = new CitationsSearchResultLocation
         {
             CitedText = "The grass is green. The sky is blue.",
-            EndBlockIndex = 0,
+            EndBlockIndex = 1,
             SearchResultIndex = 0,
-            Source = "source",
+            Source = "https://example.com/colors-of-nature",
             StartBlockIndex = 0,
-            Title = "title",
+            Title = "Colors of nature",
         };
 
         string expectedCitedText = "The grass is green. The sky is blue.";
-        long expectedEndBlockIndex = 0;
+        long expectedEndBlockIndex = 1;
         long expectedSearchResultIndex = 0;
-        string expectedSource = "source";
+        string expectedSource = "https://example.com/colors-of-nature";
         long expectedStartBlockIndex = 0;
-        string expectedTitle = "title";
+        string expectedTitle = "Colors of nature";
         JsonElement expectedType = JsonSerializer.SerializeToElement("search_result_location");
 
         Assert.Equal(expectedCitedText, model.CitedText);
@@ -42,11 +42,11 @@ public class CitationsSearchResultLocationTest : TestBase
         var model = new CitationsSearchResultLocation
         {
             CitedText = "The grass is green. The sky is blue.",
-            EndBlockIndex = 0,
+            EndBlockIndex = 1,
             SearchResultIndex = 0,
-            Source = "source",
+            Source = "https://example.com/colors-of-nature",
             StartBlockIndex = 0,
-            Title = "title",
+            Title = "Colors of nature",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -64,11 +64,11 @@ public class CitationsSearchResultLocationTest : TestBase
         var model = new CitationsSearchResultLocation
         {
             CitedText = "The grass is green. The sky is blue.",
-            EndBlockIndex = 0,
+            EndBlockIndex = 1,
             SearchResultIndex = 0,
-            Source = "source",
+            Source = "https://example.com/colors-of-nature",
             StartBlockIndex = 0,
-            Title = "title",
+            Title = "Colors of nature",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -79,11 +79,11 @@ public class CitationsSearchResultLocationTest : TestBase
         Assert.NotNull(deserialized);
 
         string expectedCitedText = "The grass is green. The sky is blue.";
-        long expectedEndBlockIndex = 0;
+        long expectedEndBlockIndex = 1;
         long expectedSearchResultIndex = 0;
-        string expectedSource = "source";
+        string expectedSource = "https://example.com/colors-of-nature";
         long expectedStartBlockIndex = 0;
-        string expectedTitle = "title";
+        string expectedTitle = "Colors of nature";
         JsonElement expectedType = JsonSerializer.SerializeToElement("search_result_location");
 
         Assert.Equal(expectedCitedText, deserialized.CitedText);
@@ -101,11 +101,11 @@ public class CitationsSearchResultLocationTest : TestBase
         var model = new CitationsSearchResultLocation
         {
             CitedText = "The grass is green. The sky is blue.",
-            EndBlockIndex = 0,
+            EndBlockIndex = 1,
             SearchResultIndex = 0,
-            Source = "source",
+            Source = "https://example.com/colors-of-nature",
             StartBlockIndex = 0,
-            Title = "title",
+            Title = "Colors of nature",
         };
 
         model.Validate();
@@ -117,11 +117,11 @@ public class CitationsSearchResultLocationTest : TestBase
         var model = new CitationsSearchResultLocation
         {
             CitedText = "The grass is green. The sky is blue.",
-            EndBlockIndex = 0,
+            EndBlockIndex = 1,
             SearchResultIndex = 0,
-            Source = "source",
+            Source = "https://example.com/colors-of-nature",
             StartBlockIndex = 0,
-            Title = "title",
+            Title = "Colors of nature",
         };
 
         CitationsSearchResultLocation copied = new(model);

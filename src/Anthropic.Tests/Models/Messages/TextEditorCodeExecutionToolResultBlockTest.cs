@@ -12,19 +12,25 @@ public class TextEditorCodeExecutionToolResultBlockTest : TestBase
     {
         var model = new TextEditorCodeExecutionToolResultBlock
         {
-            Content = new TextEditorCodeExecutionToolResultError()
+            Content = new TextEditorCodeExecutionViewResultBlock()
             {
-                ErrorCode = TextEditorCodeExecutionToolResultErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
+                Content = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}",
+                FileType = FileType.Text,
+                NumLines = 4,
+                StartLine = 1,
+                TotalLines = 4,
             },
             ToolUseID = "srvtoolu_c",
         };
 
         TextEditorCodeExecutionToolResultBlockContent expectedContent =
-            new TextEditorCodeExecutionToolResultError()
+            new TextEditorCodeExecutionViewResultBlock()
             {
-                ErrorCode = TextEditorCodeExecutionToolResultErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
+                Content = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}",
+                FileType = FileType.Text,
+                NumLines = 4,
+                StartLine = 1,
+                TotalLines = 4,
             };
         string expectedToolUseID = "srvtoolu_c";
         JsonElement expectedType = JsonSerializer.SerializeToElement(
@@ -41,10 +47,13 @@ public class TextEditorCodeExecutionToolResultBlockTest : TestBase
     {
         var model = new TextEditorCodeExecutionToolResultBlock
         {
-            Content = new TextEditorCodeExecutionToolResultError()
+            Content = new TextEditorCodeExecutionViewResultBlock()
             {
-                ErrorCode = TextEditorCodeExecutionToolResultErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
+                Content = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}",
+                FileType = FileType.Text,
+                NumLines = 4,
+                StartLine = 1,
+                TotalLines = 4,
             },
             ToolUseID = "srvtoolu_c",
         };
@@ -63,10 +72,13 @@ public class TextEditorCodeExecutionToolResultBlockTest : TestBase
     {
         var model = new TextEditorCodeExecutionToolResultBlock
         {
-            Content = new TextEditorCodeExecutionToolResultError()
+            Content = new TextEditorCodeExecutionViewResultBlock()
             {
-                ErrorCode = TextEditorCodeExecutionToolResultErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
+                Content = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}",
+                FileType = FileType.Text,
+                NumLines = 4,
+                StartLine = 1,
+                TotalLines = 4,
             },
             ToolUseID = "srvtoolu_c",
         };
@@ -79,10 +91,13 @@ public class TextEditorCodeExecutionToolResultBlockTest : TestBase
         Assert.NotNull(deserialized);
 
         TextEditorCodeExecutionToolResultBlockContent expectedContent =
-            new TextEditorCodeExecutionToolResultError()
+            new TextEditorCodeExecutionViewResultBlock()
             {
-                ErrorCode = TextEditorCodeExecutionToolResultErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
+                Content = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}",
+                FileType = FileType.Text,
+                NumLines = 4,
+                StartLine = 1,
+                TotalLines = 4,
             };
         string expectedToolUseID = "srvtoolu_c";
         JsonElement expectedType = JsonSerializer.SerializeToElement(
@@ -99,10 +114,13 @@ public class TextEditorCodeExecutionToolResultBlockTest : TestBase
     {
         var model = new TextEditorCodeExecutionToolResultBlock
         {
-            Content = new TextEditorCodeExecutionToolResultError()
+            Content = new TextEditorCodeExecutionViewResultBlock()
             {
-                ErrorCode = TextEditorCodeExecutionToolResultErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
+                Content = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}",
+                FileType = FileType.Text,
+                NumLines = 4,
+                StartLine = 1,
+                TotalLines = 4,
             },
             ToolUseID = "srvtoolu_c",
         };
@@ -115,10 +133,13 @@ public class TextEditorCodeExecutionToolResultBlockTest : TestBase
     {
         var model = new TextEditorCodeExecutionToolResultBlock
         {
-            Content = new TextEditorCodeExecutionToolResultError()
+            Content = new TextEditorCodeExecutionViewResultBlock()
             {
-                ErrorCode = TextEditorCodeExecutionToolResultErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
+                Content = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}",
+                FileType = FileType.Text,
+                NumLines = 4,
+                StartLine = 1,
+                TotalLines = 4,
             },
             ToolUseID = "srvtoolu_c",
         };
@@ -149,11 +170,11 @@ public class TextEditorCodeExecutionToolResultBlockContentTest : TestBase
         TextEditorCodeExecutionToolResultBlockContent value =
             new TextEditorCodeExecutionViewResultBlock()
             {
-                Content = "content",
+                Content = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}",
                 FileType = FileType.Text,
-                NumLines = 0,
-                StartLine = 0,
-                TotalLines = 0,
+                NumLines = 4,
+                StartLine = 1,
+                TotalLines = 4,
             };
         value.Validate();
     }
@@ -162,7 +183,7 @@ public class TextEditorCodeExecutionToolResultBlockContentTest : TestBase
     public void TextEditorCodeExecutionCreateResultBlockValidationWorks()
     {
         TextEditorCodeExecutionToolResultBlockContent value =
-            new TextEditorCodeExecutionCreateResultBlock(true);
+            new TextEditorCodeExecutionCreateResultBlock(false);
         value.Validate();
     }
 
@@ -172,11 +193,11 @@ public class TextEditorCodeExecutionToolResultBlockContentTest : TestBase
         TextEditorCodeExecutionToolResultBlockContent value =
             new TextEditorCodeExecutionStrReplaceResultBlock()
             {
-                Lines = ["string"],
-                NewLines = 0,
-                NewStart = 0,
-                OldLines = 0,
-                OldStart = 0,
+                Lines = ["-  \"debug\": true", "+  \"debug\": false"],
+                NewLines = 1,
+                NewStart = 3,
+                OldLines = 1,
+                OldStart = 3,
             };
         value.Validate();
     }
@@ -206,11 +227,11 @@ public class TextEditorCodeExecutionToolResultBlockContentTest : TestBase
         TextEditorCodeExecutionToolResultBlockContent value =
             new TextEditorCodeExecutionViewResultBlock()
             {
-                Content = "content",
+                Content = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}",
                 FileType = FileType.Text,
-                NumLines = 0,
-                StartLine = 0,
-                TotalLines = 0,
+                NumLines = 4,
+                StartLine = 1,
+                TotalLines = 4,
             };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized =
@@ -226,7 +247,7 @@ public class TextEditorCodeExecutionToolResultBlockContentTest : TestBase
     public void TextEditorCodeExecutionCreateResultBlockSerializationRoundtripWorks()
     {
         TextEditorCodeExecutionToolResultBlockContent value =
-            new TextEditorCodeExecutionCreateResultBlock(true);
+            new TextEditorCodeExecutionCreateResultBlock(false);
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized =
             JsonSerializer.Deserialize<TextEditorCodeExecutionToolResultBlockContent>(
@@ -243,11 +264,11 @@ public class TextEditorCodeExecutionToolResultBlockContentTest : TestBase
         TextEditorCodeExecutionToolResultBlockContent value =
             new TextEditorCodeExecutionStrReplaceResultBlock()
             {
-                Lines = ["string"],
-                NewLines = 0,
-                NewStart = 0,
-                OldLines = 0,
-                OldStart = 0,
+                Lines = ["-  \"debug\": true", "+  \"debug\": false"],
+                NewLines = 1,
+                NewStart = 3,
+                OldLines = 1,
+                OldStart = 3,
             };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized =

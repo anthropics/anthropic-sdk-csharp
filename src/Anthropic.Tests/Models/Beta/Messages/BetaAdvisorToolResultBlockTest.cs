@@ -12,11 +12,21 @@ public class BetaAdvisorToolResultBlockTest : TestBase
     {
         var model = new BetaAdvisorToolResultBlock
         {
-            Content = new BetaAdvisorToolResultError(ErrorCode.MaxUsesExceeded),
+            Content = new BetaAdvisorResultBlock()
+            {
+                StopReason = "end_turn",
+                Text =
+                    "Use a channel-based coordination pattern. Close the input channel first, then wait on a WaitGroup so that in-flight work drains before shutdown.",
+            },
             ToolUseID = "srvtoolu_c",
         };
 
-        Content expectedContent = new BetaAdvisorToolResultError(ErrorCode.MaxUsesExceeded);
+        Content expectedContent = new BetaAdvisorResultBlock()
+        {
+            StopReason = "end_turn",
+            Text =
+                "Use a channel-based coordination pattern. Close the input channel first, then wait on a WaitGroup so that in-flight work drains before shutdown.",
+        };
         string expectedToolUseID = "srvtoolu_c";
         JsonElement expectedType = JsonSerializer.SerializeToElement("advisor_tool_result");
 
@@ -30,7 +40,12 @@ public class BetaAdvisorToolResultBlockTest : TestBase
     {
         var model = new BetaAdvisorToolResultBlock
         {
-            Content = new BetaAdvisorToolResultError(ErrorCode.MaxUsesExceeded),
+            Content = new BetaAdvisorResultBlock()
+            {
+                StopReason = "end_turn",
+                Text =
+                    "Use a channel-based coordination pattern. Close the input channel first, then wait on a WaitGroup so that in-flight work drains before shutdown.",
+            },
             ToolUseID = "srvtoolu_c",
         };
 
@@ -48,7 +63,12 @@ public class BetaAdvisorToolResultBlockTest : TestBase
     {
         var model = new BetaAdvisorToolResultBlock
         {
-            Content = new BetaAdvisorToolResultError(ErrorCode.MaxUsesExceeded),
+            Content = new BetaAdvisorResultBlock()
+            {
+                StopReason = "end_turn",
+                Text =
+                    "Use a channel-based coordination pattern. Close the input channel first, then wait on a WaitGroup so that in-flight work drains before shutdown.",
+            },
             ToolUseID = "srvtoolu_c",
         };
 
@@ -59,7 +79,12 @@ public class BetaAdvisorToolResultBlockTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        Content expectedContent = new BetaAdvisorToolResultError(ErrorCode.MaxUsesExceeded);
+        Content expectedContent = new BetaAdvisorResultBlock()
+        {
+            StopReason = "end_turn",
+            Text =
+                "Use a channel-based coordination pattern. Close the input channel first, then wait on a WaitGroup so that in-flight work drains before shutdown.",
+        };
         string expectedToolUseID = "srvtoolu_c";
         JsonElement expectedType = JsonSerializer.SerializeToElement("advisor_tool_result");
 
@@ -73,7 +98,12 @@ public class BetaAdvisorToolResultBlockTest : TestBase
     {
         var model = new BetaAdvisorToolResultBlock
         {
-            Content = new BetaAdvisorToolResultError(ErrorCode.MaxUsesExceeded),
+            Content = new BetaAdvisorResultBlock()
+            {
+                StopReason = "end_turn",
+                Text =
+                    "Use a channel-based coordination pattern. Close the input channel first, then wait on a WaitGroup so that in-flight work drains before shutdown.",
+            },
             ToolUseID = "srvtoolu_c",
         };
 
@@ -85,7 +115,12 @@ public class BetaAdvisorToolResultBlockTest : TestBase
     {
         var model = new BetaAdvisorToolResultBlock
         {
-            Content = new BetaAdvisorToolResultError(ErrorCode.MaxUsesExceeded),
+            Content = new BetaAdvisorResultBlock()
+            {
+                StopReason = "end_turn",
+                Text =
+                    "Use a channel-based coordination pattern. Close the input channel first, then wait on a WaitGroup so that in-flight work drains before shutdown.",
+            },
             ToolUseID = "srvtoolu_c",
         };
 
@@ -107,7 +142,12 @@ public class ContentTest : TestBase
     [Fact]
     public void BetaAdvisorResultBlockValidationWorks()
     {
-        Content value = new BetaAdvisorResultBlock() { StopReason = "stop_reason", Text = "text" };
+        Content value = new BetaAdvisorResultBlock()
+        {
+            StopReason = "end_turn",
+            Text =
+                "Use a channel-based coordination pattern. Close the input channel first, then wait on a WaitGroup so that in-flight work drains before shutdown.",
+        };
         value.Validate();
     }
 
@@ -116,8 +156,8 @@ public class ContentTest : TestBase
     {
         Content value = new BetaAdvisorRedactedResultBlock()
         {
-            EncryptedContent = "encrypted_content",
-            StopReason = "stop_reason",
+            EncryptedContent = "EqQBCkYIBRgCIiQ5ZjE0N2M2OC0yYWIxLTRkZTktYjA3ZC1hZTUyMzkxYjhkMmU",
+            StopReason = "end_turn",
         };
         value.Validate();
     }
@@ -138,7 +178,12 @@ public class ContentTest : TestBase
     [Fact]
     public void BetaAdvisorResultBlockSerializationRoundtripWorks()
     {
-        Content value = new BetaAdvisorResultBlock() { StopReason = "stop_reason", Text = "text" };
+        Content value = new BetaAdvisorResultBlock()
+        {
+            StopReason = "end_turn",
+            Text =
+                "Use a channel-based coordination pattern. Close the input channel first, then wait on a WaitGroup so that in-flight work drains before shutdown.",
+        };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<Content>(
             element,
@@ -153,8 +198,8 @@ public class ContentTest : TestBase
     {
         Content value = new BetaAdvisorRedactedResultBlock()
         {
-            EncryptedContent = "encrypted_content",
-            StopReason = "stop_reason",
+            EncryptedContent = "EqQBCkYIBRgCIiQ5ZjE0N2M2OC0yYWIxLTRkZTktYjA3ZC1hZTUyMzkxYjhkMmU",
+            StopReason = "end_turn",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<Content>(
@@ -173,7 +218,7 @@ public class ContentTest : TestBase
                 """
                 {
                   "type": "advisor_tool_result_error",
-                  "stop_reason": "stop_reason"
+                  "stop_reason": "end_turn"
                 }
                 """
             )
@@ -181,7 +226,7 @@ public class ContentTest : TestBase
         Assert.Throws<AnthropicInvalidDataException>(() => value.Validate());
 
         JsonElement expectedType = JsonSerializer.SerializeToElement("advisor_tool_result_error");
-        string expectedStopReason = "stop_reason";
+        string expectedStopReason = "end_turn";
 
         Assert.True(JsonElement.DeepEquals(expectedType, value.Type));
         Assert.Equal(expectedStopReason, value.StopReason);

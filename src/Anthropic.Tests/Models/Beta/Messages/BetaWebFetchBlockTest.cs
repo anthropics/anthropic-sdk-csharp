@@ -14,22 +14,26 @@ public class BetaWebFetchBlockTest : TestBase
             Content = new()
             {
                 Citations = new(true),
-                Source = new BetaBase64PdfSource("U3RhaW5sZXNzIHJvY2tz"),
-                Title = "title",
+                Source = new BetaPlainTextSource(
+                    "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                ),
+                Title = "Claude Shannon - Wikipedia",
             },
-            RetrievedAt = "retrieved_at",
-            Url = "url",
+            RetrievedAt = "2025-08-25T10:30:00Z",
+            Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
         };
 
         BetaDocumentBlock expectedContent = new()
         {
             Citations = new(true),
-            Source = new BetaBase64PdfSource("U3RhaW5sZXNzIHJvY2tz"),
-            Title = "title",
+            Source = new BetaPlainTextSource(
+                "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+            ),
+            Title = "Claude Shannon - Wikipedia",
         };
-        string expectedRetrievedAt = "retrieved_at";
+        string expectedRetrievedAt = "2025-08-25T10:30:00Z";
         JsonElement expectedType = JsonSerializer.SerializeToElement("web_fetch_result");
-        string expectedUrl = "url";
+        string expectedUrl = "https://en.wikipedia.org/wiki/Claude_Shannon";
 
         Assert.Equal(expectedContent, model.Content);
         Assert.Equal(expectedRetrievedAt, model.RetrievedAt);
@@ -45,11 +49,13 @@ public class BetaWebFetchBlockTest : TestBase
             Content = new()
             {
                 Citations = new(true),
-                Source = new BetaBase64PdfSource("U3RhaW5sZXNzIHJvY2tz"),
-                Title = "title",
+                Source = new BetaPlainTextSource(
+                    "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                ),
+                Title = "Claude Shannon - Wikipedia",
             },
-            RetrievedAt = "retrieved_at",
-            Url = "url",
+            RetrievedAt = "2025-08-25T10:30:00Z",
+            Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -69,11 +75,13 @@ public class BetaWebFetchBlockTest : TestBase
             Content = new()
             {
                 Citations = new(true),
-                Source = new BetaBase64PdfSource("U3RhaW5sZXNzIHJvY2tz"),
-                Title = "title",
+                Source = new BetaPlainTextSource(
+                    "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                ),
+                Title = "Claude Shannon - Wikipedia",
             },
-            RetrievedAt = "retrieved_at",
-            Url = "url",
+            RetrievedAt = "2025-08-25T10:30:00Z",
+            Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -86,12 +94,14 @@ public class BetaWebFetchBlockTest : TestBase
         BetaDocumentBlock expectedContent = new()
         {
             Citations = new(true),
-            Source = new BetaBase64PdfSource("U3RhaW5sZXNzIHJvY2tz"),
-            Title = "title",
+            Source = new BetaPlainTextSource(
+                "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+            ),
+            Title = "Claude Shannon - Wikipedia",
         };
-        string expectedRetrievedAt = "retrieved_at";
+        string expectedRetrievedAt = "2025-08-25T10:30:00Z";
         JsonElement expectedType = JsonSerializer.SerializeToElement("web_fetch_result");
-        string expectedUrl = "url";
+        string expectedUrl = "https://en.wikipedia.org/wiki/Claude_Shannon";
 
         Assert.Equal(expectedContent, deserialized.Content);
         Assert.Equal(expectedRetrievedAt, deserialized.RetrievedAt);
@@ -107,11 +117,13 @@ public class BetaWebFetchBlockTest : TestBase
             Content = new()
             {
                 Citations = new(true),
-                Source = new BetaBase64PdfSource("U3RhaW5sZXNzIHJvY2tz"),
-                Title = "title",
+                Source = new BetaPlainTextSource(
+                    "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                ),
+                Title = "Claude Shannon - Wikipedia",
             },
-            RetrievedAt = "retrieved_at",
-            Url = "url",
+            RetrievedAt = "2025-08-25T10:30:00Z",
+            Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
         };
 
         model.Validate();
@@ -125,11 +137,13 @@ public class BetaWebFetchBlockTest : TestBase
             Content = new()
             {
                 Citations = new(true),
-                Source = new BetaBase64PdfSource("U3RhaW5sZXNzIHJvY2tz"),
-                Title = "title",
+                Source = new BetaPlainTextSource(
+                    "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                ),
+                Title = "Claude Shannon - Wikipedia",
             },
-            RetrievedAt = "retrieved_at",
-            Url = "url",
+            RetrievedAt = "2025-08-25T10:30:00Z",
+            Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
         };
 
         BetaWebFetchBlock copied = new(model);
