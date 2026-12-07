@@ -30,10 +30,6 @@ public sealed class ApiKeyListPage(
     {
         try
         {
-            if (this.Items.Count == 0)
-            {
-                return false;
-            }
             if (response.HasMore == false)
             {
                 return false;
