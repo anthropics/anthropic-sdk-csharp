@@ -1097,6 +1097,8 @@ src/Anthropic.Tests/Models/Beta/UserProfiles/UserProfileListPageResponseTest.cs
 src/Anthropic.Tests/Models/Beta/UserProfiles/ActionUrls/BetaUserProfileActionUrlTest.cs
 src/Anthropic.Tests/Models/Beta/UserProfiles/EligibilityLists/BetaEligibilityListTest.cs
 src/Anthropic.Tests/Models/Beta/UserProfiles/EligibilityLists/BetaEligibilityListFileTest.cs
+src/Anthropic.Tests/Models/Beta/UserProfiles/EligibilityLists/BetaEligibilityListFileRetiredErrorDetailsTest.cs
+src/Anthropic.Tests/Models/Beta/UserProfiles/EligibilityLists/BetaEligibilityListNotFoundErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/UserProfiles/EligibilityLists/EligibilityListListPageResponseTest.cs
 src/Anthropic.Tests/Models/Beta/UserProfiles/Providers/Google/DataControls/BetaGoogleManagedCmekControlTest.cs
 src/Anthropic.Tests/Models/Beta/UserProfiles/Providers/Google/DataControls/BetaGoogleManagedCmekDisabledTest.cs

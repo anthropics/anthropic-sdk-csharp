@@ -2,6 +2,7 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using Anthropic.Core;
+using Anthropic.Models.Beta.Organization;
 using Anthropic.Models.Beta.UserProfiles.EligibilityLists;
 
 namespace Anthropic.Services.Beta.UserProfiles;
@@ -30,6 +31,8 @@ public interface IEligibilityListService
     /// Read one version of an eligibility list. Only platforms that Anthropic has
     /// approved for this can call it.
     /// </summary>
+    /// <exception cref="AnthropicBetaEligibilityListNotFoundException"/>
+    /// <exception cref="AnthropicBetaAuthorizationCheckUnavailableException"/>
     Task<BetaEligibilityList> Retrieve(
         EligibilityListRetrieveParams parameters,
         CancellationToken cancellationToken = default
@@ -48,6 +51,7 @@ public interface IEligibilityListService
     /// `limit=1` and compare the `id`. Only platforms that Anthropic has approved for
     /// this can call it.
     /// </summary>
+    /// <exception cref="AnthropicBetaAuthorizationCheckUnavailableException"/>
     Task<EligibilityListListPage> List(
         EligibilityListListParams parameters,
         CancellationToken cancellationToken = default
@@ -61,6 +65,9 @@ public interface IEligibilityListService
     ///
     /// <para>It's the caller's responsibility to dispose the returned response.</para>
     /// </summary>
+    /// <exception cref="AnthropicBetaEligibilityListFileRetiredException"/>
+    /// <exception cref="AnthropicBetaEligibilityListNotFoundException"/>
+    /// <exception cref="AnthropicBetaAuthorizationCheckUnavailableException"/>
     Task<HttpResponse> Download(
         EligibilityListDownloadParams parameters,
         CancellationToken cancellationToken = default

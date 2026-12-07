@@ -16,6 +16,7 @@ using Anthropic.Models.Beta.Organization.RbacGroups;
 using Anthropic.Models.Beta.Organization.SpendLimits;
 using Anthropic.Models.Beta.Organization.Users;
 using Anthropic.Models.Beta.Organization.Workspaces;
+using Anthropic.Models.Beta.UserProfiles.EligibilityLists;
 using Anthropic.Models.Files;
 using Anthropic.Models.Messages;
 using Anthropic.Models.Organization;
@@ -1005,6 +1006,24 @@ public class AnthropicExceptionFactory
             },
         [(403, "user_profile_not_billable")] = (statusCode, responseBody, response) =>
             new AnthropicUserProfileNotBillableException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(404, "eligibility_list_file_retired")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaEligibilityListFileRetiredException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(404, "eligibility_list_not_found")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaEligibilityListNotFoundException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,
