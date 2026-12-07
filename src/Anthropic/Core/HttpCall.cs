@@ -34,10 +34,29 @@ internal sealed class HttpCall<P, T>
         return new(response, (token) => this._read(response, token));
     }
 
-    /// <summary>Returns the parsed response.</summary>
-    internal async Task<T> Read(CancellationToken cancellationToken)
+    /// <summary>Returns the parsed response. Reading the body is a part of each attempt.</summary>
+    internal Task<T> Read(CancellationToken cancellationToken) =>
+        this._client.Execute(this._request, this._read, cancellationToken);
+}
+
+internal static class ClientExtensions
+{
+    // An extension, because .NET Standard 2.0 has no interface methods with a default body.
+    internal static async Task<T> Execute<P, T>(
+        this IAnthropicClientWithRawResponse client,
+        HttpRequest<P> request,
+        Func<HttpResponse, CancellationToken, Task<T>> read,
+        CancellationToken cancellationToken
+    )
+        where P : ParamsBase
     {
-        using var response = await this.Send(cancellationToken).ConfigureAwait(false);
+        if (client is AnthropicClientWithRawResponse sdkClient)
+        {
+            return await sdkClient.Execute(request, read, cancellationToken).ConfigureAwait(false);
+        }
+
+        var rawResponse = await client.Execute(request, cancellationToken).ConfigureAwait(false);
+        using HttpResponse<T> response = new(rawResponse, (token) => read(rawResponse, token));
         return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 }

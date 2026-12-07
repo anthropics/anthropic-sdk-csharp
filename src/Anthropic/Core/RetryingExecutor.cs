@@ -37,11 +37,16 @@ internal sealed class RetryingExecutor
         _client = client;
     }
 
-    internal async Task<HttpResponse> Execute<T>(
-        HttpRequest<T> request,
+    /// <summary>
+    /// Sends the request, and returns what <paramref name="read"/> makes of the response. Each
+    /// attempt covers both, so a connection that drops while the body is read is retried too.
+    /// </summary>
+    internal async Task<T> Execute<P, T>(
+        HttpRequest<P> request,
+        Func<HttpResponse, CancellationToken, Task<T>> read,
         CancellationToken cancellationToken
     )
-        where T : ParamsBase
+        where P : ParamsBase
     {
         // One span covers every attempt of the call, and ends when its response has been read.
         // A request that was not made through an SDK method has no span name, and no span. The
@@ -58,146 +63,107 @@ internal sealed class RetryingExecutor
                         this._client.Options.OpenTelemetrySource
                     )
             );
-        if (span == null)
-        {
-            return await this.ExecuteWithRetries(request, null, cancellationToken)
-                .ConfigureAwait(false);
-        }
-        HttpResponse response;
         try
         {
-            response = await this.ExecuteWithRetries(request, span, cancellationToken)
+            return await this.ExecuteWithRetries(request, read, span, cancellationToken)
                 .ConfigureAwait(false);
         }
-        catch (Exception e)
+        catch (Exception e) when (span != null)
         {
             Tracing.EndApiCallSpan(span, e, cancellationToken);
             throw;
         }
-        response.Span = span;
-        return response;
     }
 
-    async Task<HttpResponse> ExecuteWithRetries<T>(
-        HttpRequest<T> request,
+    async Task<T> ExecuteWithRetries<P, T>(
+        HttpRequest<P> request,
+        Func<HttpResponse, CancellationToken, Task<T>> read,
         Activity? span,
         CancellationToken cancellationToken
     )
-        where T : ParamsBase
+        where P : ParamsBase
     {
         // A body that reads from a caller's stream can only be sent once, so such a request gets no retries.
         var maxRetries = request.Params.IsBodyRepeatable()
             ? this._client.Options.MaxRetries ?? ClientOptions.DefaultMaxRetries
             : 0;
-        var retries = 0;
         var authRetryConsumed = false;
-        while (true)
+        for (var retries = 0; ; retries++)
         {
             HttpResponse? response = null;
             try
             {
                 response = await ExecuteOnce(request, retries, span, cancellationToken)
                     .ConfigureAwait(false);
+
+                // 401 with token credentials: force-refresh the token and retry once.
+                // Gated on retries == 0 so an auth retry never stacks on top of a transport
+                // retry, and on IsBodyRepeatable because a multipart body reads from the caller's
+                // streams, which the first attempt has already consumed.
+                if (
+                    response.StatusCode == HttpStatusCode.Unauthorized
+                    && this._client.ActiveTokenCache is { } tokenCache
+                )
+                {
+                    if (!authRetryConsumed && retries == 0 && request.Params.IsBodyRepeatable())
+                    {
+                        authRetryConsumed = true;
+                        var failedToken = tokenCache.Cached?.Token;
+                        // Prime the cache so the retry's BeforeSend picks up the fresh token.
+                        var fresh = await tokenCache
+                            .GetTokenAsync(forceRefresh: true, cancellationToken)
+                            .ConfigureAwait(false);
+                        // Only retry if the refresh actually produced a different token —
+                        // StaticTokenCredentials / ANTHROPIC_AUTH_TOKEN can't change, so
+                        // skipping avoids one wasted round-trip.
+                        if (!string.Equals(fresh.Token, failedToken, StringComparison.Ordinal))
+                        {
+                            response.Dispose();
+                            continue;
+                        }
+                    }
+                    else
+                    {
+                        // Not retrying — invalidate so the caller's next request fetches fresh.
+                        tokenCache.Invalidate();
+                    }
+                }
+
+                if (retries >= maxRetries || !ShouldRetry(response))
+                {
+                    if (span != null)
+                    {
+                        // The span records the final attempt's response.
+                        SpanAttributes.SetResponseHeaderAttributes(span, response.RawMessage);
+                        Tracing.SetResponseStatusCode(span, response.RawMessage);
+                        response.Span = span;
+                    }
+                    return response.IsSuccessStatusCode
+                        ? await read(response, cancellationToken).ConfigureAwait(false)
+                        : throw await ToException(response, cancellationToken)
+                            .ConfigureAwait(false);
+                }
             }
             catch (Exception e)
             {
-                if (++retries > maxRetries || !ShouldRetry(e, cancellationToken))
+                if (retries >= maxRetries || !ShouldRetry(e, response, cancellationToken))
                 {
+                    // Disposing of the response itself would end the call's span.
+                    response?.RawMessage.Dispose();
                     throw;
                 }
-            }
 
-            // 401 with token credentials: force-refresh the token and retry once.
-            // Gated on retries == 0 so an auth retry never stacks on top of a transport
-            // retry, and on IsBodyRepeatable because a multipart body reads from the caller's
-            // streams, which the first attempt has already consumed.
-            if (
-                response?.StatusCode == HttpStatusCode.Unauthorized
-                && this._client.ActiveTokenCache is { } tokenCache
-            )
-            {
-                if (!authRetryConsumed && retries == 0 && request.Params.IsBodyRepeatable())
-                {
-                    authRetryConsumed = true;
-                    var failedToken = tokenCache.Cached?.Token;
-                    // Prime the cache so the retry's BeforeSend picks up the fresh token.
-                    AccessToken fresh;
-                    try
-                    {
-                        fresh = await tokenCache
-                            .GetTokenAsync(forceRefresh: true, cancellationToken)
-                            .ConfigureAwait(false);
-                    }
-                    catch
-                    {
-                        // A failed refresh abandons the 401 response, so release it here.
-                        response.Dispose();
-                        throw;
-                    }
-                    // Only retry if the refresh actually produced a different token —
-                    // StaticTokenCredentials / ANTHROPIC_AUTH_TOKEN can't change, so
-                    // skipping avoids one wasted round-trip.
-                    if (!string.Equals(fresh.Token, failedToken, StringComparison.Ordinal))
-                    {
-                        response.Dispose();
-                        retries++;
-                        continue;
-                    }
-                }
-                else
-                {
-                    // Not retrying — invalidate so the caller's next request fetches fresh.
-                    tokenCache.Invalidate();
-                }
-            }
-
-            if (response != null && (++retries > maxRetries || !ShouldRetry(response)))
-            {
                 if (span != null)
                 {
-                    // The span records the final attempt's response.
-                    SpanAttributes.SetResponseHeaderAttributes(span, response.RawMessage);
-                    Tracing.SetResponseStatusCode(span, response.RawMessage);
-                }
-                if (response.IsSuccessStatusCode)
-                {
-                    return response;
-                }
-
-                using (response)
-                {
-                    string responseBody;
-                    try
-                    {
-                        responseBody = await response
-                            .ReadAsString(cancellationToken)
-                            .ConfigureAwait(false);
-                    }
-                    catch (AnthropicIOException)
-                    {
-                        // The status arrived, so the call failed with that, whatever became of the body.
-                        responseBody = "";
-                    }
-                    throw AnthropicExceptionFactory.CreateApiException(
-                        response.StatusCode,
-                        responseBody,
-                        response
-                    );
+                    // This attempt was not the final one.
+                    SpanAttributes.SetResponseHeaderAttributes(span, null);
+                    Tracing.SetResponseStatusCode(span, null);
                 }
             }
 
-            TimeSpan backoff;
-            try
-            {
-                backoff = ComputeRetryBackoff(retries, response);
-            }
-            finally
-            {
-                // The response being retried is abandoned whether or not the computation
-                // succeeds.
-                response?.Dispose();
-            }
-            await Task.Delay(backoff, cancellationToken).ConfigureAwait(false);
+            response?.RawMessage.Dispose();
+            await Task.Delay(ComputeRetryBackoff(retries + 1, response), cancellationToken)
+                .ConfigureAwait(false);
         }
     }
 
@@ -290,6 +256,28 @@ internal sealed class RetryingExecutor
         // compatibility mode (and is inert everywhere else). Body reads are governed by the
         // tokens handed to them instead.
         return new() { RawMessage = responseMessage };
+    }
+
+    static async Task<Exception> ToException(
+        HttpResponse response,
+        CancellationToken cancellationToken
+    )
+    {
+        string responseBody;
+        try
+        {
+            responseBody = await response.ReadAsString(cancellationToken).ConfigureAwait(false);
+        }
+        catch (AnthropicIOException)
+        {
+            // The status arrived, so the call failed with that, whatever became of the body.
+            responseBody = "";
+        }
+        return AnthropicExceptionFactory.CreateApiException(
+            response.StatusCode,
+            responseBody,
+            response
+        );
     }
 
     static TimeSpan ComputeRetryBackoff(int retries, HttpResponse? response)
@@ -392,37 +380,43 @@ internal sealed class RetryingExecutor
 
     static bool ShouldRetry(HttpResponse response)
     {
-        if (
-            response.TryGetHeaderValues("X-Should-Retry", out var headerValues)
-            && bool.TryParse(Enumerable.FirstOrDefault(headerValues), out var shouldRetry)
-        )
-        {
-            // If the server explicitly says whether to retry, then we obey.
-            return shouldRetry;
-        }
-
-        return (int)response.StatusCode switch
-        {
-            // Retry on request timeouts
-            408
-            or
-            // Retry on lock timeouts
-            409
-            or
-            // Retry on rate limits
-            429
-            or
-            // Retry internal errors
-            >= 500 => true,
-            _ => false,
-        };
+        // If the server explicitly says whether to retry, then we obey.
+        return ServerAllowsRetry(response)
+            ?? (int)response.StatusCode switch
+            {
+                // Retry on request timeouts
+                408
+                or
+                // Retry on lock timeouts
+                409
+                or
+                // Retry on rate limits
+                429
+                or
+                // Retry internal errors
+                >= 500 => true,
+                _ => false,
+            };
     }
 
-    static bool ShouldRetry(Exception e, CancellationToken cancellationToken)
+    static bool ShouldRetry(
+        Exception e,
+        HttpResponse? response,
+        CancellationToken cancellationToken
+    )
     {
         if (cancellationToken.IsCancellationRequested)
         {
             // The caller cancelled the request, so don't retry.
+            return false;
+        }
+
+        if (
+            response != null
+            && (!response.IsSuccessStatusCode || ServerAllowsRetry(response) == false)
+        )
+        {
+            // The response itself says not to retry, whatever became of its body.
             return false;
         }
 
@@ -435,4 +429,10 @@ internal sealed class RetryingExecutor
             || e is AnthropicIOException
             || e is OperationCanceledException;
     }
+
+    static bool? ServerAllowsRetry(HttpResponse response) =>
+        response.TryGetHeaderValues("X-Should-Retry", out var headerValues)
+        && bool.TryParse(Enumerable.FirstOrDefault(headerValues), out var shouldRetry)
+            ? shouldRetry
+            : null;
 }

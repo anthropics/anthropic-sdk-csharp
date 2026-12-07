@@ -509,12 +509,12 @@ static class Tracing
 
     /// <summary>
     /// Sets <c>http.response.status_code</c> on <paramref name="span"/>, the call span of an API
-    /// call, from <paramref name="response"/>, the response of the call's final attempt. An attempt
-    /// that the client retries is not final. The client sets it as soon as that response arrives,
-    /// so that a call that fails on its status has it too.
+    /// call, from <paramref name="response"/>, the response of the call's final attempt, and removes
+    /// it when there is none. An attempt that the client retries is not final. The client sets it as
+    /// soon as that response arrives, so that a call that fails on its status has it too.
     /// </summary>
-    internal static void SetResponseStatusCode(Activity span, HttpResponseMessage response) =>
-        span.SetTag(AttributeHttpResponseStatusCode, (int)response.StatusCode);
+    internal static void SetResponseStatusCode(Activity span, HttpResponseMessage? response) =>
+        span.SetTag(AttributeHttpResponseStatusCode, (int?)response?.StatusCode);
 
     /// <summary>
     /// Sets on <paramref name="span"/>, the call span of an API call that created

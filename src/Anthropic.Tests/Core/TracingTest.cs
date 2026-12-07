@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -9,6 +10,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Anthropic;
 using Anthropic.Core;
+using Anthropic.Models.Messages;
 
 namespace Anthropic.Tests.Core;
 
@@ -126,6 +128,101 @@ public sealed class TracingTest : IDisposable
 
         Assert.False(HasTraceContext(Assert.Single(handler.Requests)));
         Assert.Single(_spans);
+    }
+
+    [Fact]
+    public async Task BodyThatIsNotJson_LeavesItsResponseOnTheSpan()
+    {
+        var span = await FailedCall(() =>
+            new(HttpStatusCode.OK) { Content = new StringContent("<html>") }
+        );
+
+        Assert.Equal(200, span.GetTagItem("http.response.status_code"));
+    }
+
+    [Fact]
+    public async Task BodyDroppedOnEveryAttempt_LeavesTheLastResponseOnTheSpan()
+    {
+        var span = await FailedCall(
+            () =>
+                new(HttpStatusCode.OK)
+                {
+                    Headers =
+                    {
+                        { "request-id", "value" },
+                        { "anthropic-organization-id", "value" },
+                        { "anthropic-workspace-id", "value" },
+                    },
+                    Content = new StreamContent(
+                        new RetriesTest.StubStream(_ => throw new IOException("Connection reset"))
+                    ),
+                },
+            () =>
+                new(HttpStatusCode.Created)
+                {
+                    Headers =
+                    {
+                        { "request-id", "value" },
+                        { "anthropic-organization-id", "value" },
+                        { "anthropic-workspace-id", "value" },
+                    },
+                    Content = new StreamContent(
+                        new RetriesTest.StubStream(_ => throw new IOException("Connection reset"))
+                    ),
+                }
+        );
+
+        Assert.Equal(201, span.GetTagItem("http.response.status_code"));
+    }
+
+    [Fact]
+    public async Task RetryWithoutResponse_LeavesNoResponseOnTheSpan()
+    {
+        var span = await FailedCall(
+            () =>
+                new(HttpStatusCode.OK)
+                {
+                    Headers =
+                    {
+                        { "request-id", "value" },
+                        { "anthropic-organization-id", "value" },
+                        { "anthropic-workspace-id", "value" },
+                    },
+                    Content = new StreamContent(
+                        new RetriesTest.StubStream(_ => throw new IOException("Connection reset"))
+                    ),
+                },
+            () => throw new HttpRequestException("Connection refused")
+        );
+
+        Assert.Null(span.GetTagItem("http.response.status_code"));
+        Assert.Null(span.GetTagItem("anthropic.request.id"));
+        Assert.Null(span.GetTagItem("anthropic.organization.id"));
+        Assert.Null(span.GetTagItem("anthropic.workspace.id"));
+    }
+
+    async Task<Activity> FailedCall(params Func<HttpResponseMessage>[] responses)
+    {
+        AnthropicClient client = new()
+        {
+            HttpClient = new HttpClient(new RetriesTest.StubHandler(responses)),
+            MaxRetries = 1,
+            ApiKey = "my-anthropic-api-key",
+        };
+
+        await Assert.ThrowsAnyAsync<Exception>(() =>
+            client.Messages.Create(
+                new()
+                {
+                    MaxTokens = 1024,
+                    Messages = [new UserMessageParam("Hello, Claude")],
+                    Model = Model.ClaudeOpus5_5,
+                },
+                TestContext.Current.CancellationToken
+            )
+        );
+
+        return Assert.Single(_spans);
     }
 
     async Task Check(
