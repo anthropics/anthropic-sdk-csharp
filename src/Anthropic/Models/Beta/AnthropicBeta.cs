@@ -97,6 +97,7 @@ public enum AnthropicBeta
     CEClaudeCodeManagedSettings2026_10_06 = 56,
     Efs2026_10_01 = 79987699,
     GoogleManagedDataControls2026_09_01 = 106673710,
+    PlatformEfsAttestation2026_11_05 = 937348647,
     UserProfilesBilling2026_10_01 = 57,
 }
 
@@ -176,6 +177,7 @@ sealed class AnthropicBetaConverter : JsonConverter<AnthropicBeta>
             "efs-2026-10-01" => AnthropicBeta.Efs2026_10_01,
             "google-managed-data-controls-2026-09-01" =>
                 AnthropicBeta.GoogleManagedDataControls2026_09_01,
+            "platform-efs-attestation-2026-11-05" => AnthropicBeta.PlatformEfsAttestation2026_11_05,
             "user-profiles-billing-2026-10-01" => AnthropicBeta.UserProfilesBilling2026_10_01,
             _ => (AnthropicBeta)(-1),
         };
@@ -260,6 +262,8 @@ sealed class AnthropicBetaConverter : JsonConverter<AnthropicBeta>
                 AnthropicBeta.Efs2026_10_01 => "efs-2026-10-01",
                 AnthropicBeta.GoogleManagedDataControls2026_09_01 =>
                     "google-managed-data-controls-2026-09-01",
+                AnthropicBeta.PlatformEfsAttestation2026_11_05 =>
+                    "platform-efs-attestation-2026-11-05",
                 AnthropicBeta.UserProfilesBilling2026_10_01 => "user-profiles-billing-2026-10-01",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

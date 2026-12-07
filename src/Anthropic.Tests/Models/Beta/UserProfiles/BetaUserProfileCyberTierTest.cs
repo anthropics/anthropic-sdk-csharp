@@ -5,12 +5,12 @@ using Anthropic.Models.Beta.UserProfiles;
 
 namespace Anthropic.Tests.Models.Beta.UserProfiles;
 
-public class BetaUserProfileTrustGrantTest : TestBase
+public class BetaUserProfileCyberTierTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new BetaUserProfileTrustGrant { Status = Status.Active };
+        var model = new BetaUserProfileCyberTier { Status = Status.Active };
 
         ApiEnum<string, Status> expectedStatus = Status.Active;
 
@@ -20,10 +20,10 @@ public class BetaUserProfileTrustGrantTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new BetaUserProfileTrustGrant { Status = Status.Active };
+        var model = new BetaUserProfileCyberTier { Status = Status.Active };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BetaUserProfileTrustGrant>(
+        var deserialized = JsonSerializer.Deserialize<BetaUserProfileCyberTier>(
             json,
             ModelBase.SerializerOptions
         );
@@ -34,10 +34,10 @@ public class BetaUserProfileTrustGrantTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new BetaUserProfileTrustGrant { Status = Status.Active };
+        var model = new BetaUserProfileCyberTier { Status = Status.Active };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BetaUserProfileTrustGrant>(
+        var deserialized = JsonSerializer.Deserialize<BetaUserProfileCyberTier>(
             element,
             ModelBase.SerializerOptions
         );
@@ -51,7 +51,7 @@ public class BetaUserProfileTrustGrantTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new BetaUserProfileTrustGrant { Status = Status.Active };
+        var model = new BetaUserProfileCyberTier { Status = Status.Active };
 
         model.Validate();
     }
@@ -59,9 +59,9 @@ public class BetaUserProfileTrustGrantTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new BetaUserProfileTrustGrant { Status = Status.Active };
+        var model = new BetaUserProfileCyberTier { Status = Status.Active };
 
-        BetaUserProfileTrustGrant copied = new(model);
+        BetaUserProfileCyberTier copied = new(model);
 
         Assert.Equal(model, copied);
     }
@@ -71,8 +71,7 @@ public class StatusTest : TestBase
 {
     [Theory]
     [InlineData(Status.Active)]
-    [InlineData(Status.Pending)]
-    [InlineData(Status.Rejected)]
+    [InlineData(Status.Inactive)]
     public void Validation_Works(Status rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -94,8 +93,7 @@ public class StatusTest : TestBase
 
     [Theory]
     [InlineData(Status.Active, 0, "active")]
-    [InlineData(Status.Pending, 1, "pending")]
-    [InlineData(Status.Rejected, 2, "rejected")]
+    [InlineData(Status.Inactive, 1387831472, "inactive")]
     public void EnumMemberSerializationRoundtrip_Works(Status rawValue, int number, string apiValue)
     {
         // force implicit conversion because Theory can't do that for us

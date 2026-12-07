@@ -32,6 +32,8 @@ public interface IUserProfileService
 
     IActionUrlService ActionUrls { get; }
 
+    IEligibilityListService EligibilityLists { get; }
+
     IProviderService Providers { get; }
 
     /// <summary>
@@ -153,6 +155,8 @@ public interface IUserProfileServiceWithRawResponse
     IUserProfileServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     IActionUrlServiceWithRawResponse ActionUrls { get; }
+
+    IEligibilityListServiceWithRawResponse EligibilityLists { get; }
 
     IProviderServiceWithRawResponse Providers { get; }
 

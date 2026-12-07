@@ -67,6 +67,7 @@ public class AnthropicBetaTest : TestBase
     [InlineData(AnthropicBeta.CEClaudeCodeManagedSettings2026_10_06)]
     [InlineData(AnthropicBeta.Efs2026_10_01)]
     [InlineData(AnthropicBeta.GoogleManagedDataControls2026_09_01)]
+    [InlineData(AnthropicBeta.PlatformEfsAttestation2026_11_05)]
     [InlineData(AnthropicBeta.UserProfilesBilling2026_10_01)]
     public void Validation_Works(AnthropicBeta rawValue)
     {
@@ -190,6 +191,11 @@ public class AnthropicBetaTest : TestBase
         AnthropicBeta.GoogleManagedDataControls2026_09_01,
         106673710,
         "google-managed-data-controls-2026-09-01"
+    )]
+    [InlineData(
+        AnthropicBeta.PlatformEfsAttestation2026_11_05,
+        937348647,
+        "platform-efs-attestation-2026-11-05"
     )]
     [InlineData(
         AnthropicBeta.UserProfilesBilling2026_10_01,

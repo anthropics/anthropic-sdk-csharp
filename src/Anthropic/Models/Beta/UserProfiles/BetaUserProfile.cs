@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -33,6 +34,22 @@ public sealed record class BetaUserProfile : JsonModel
     }
 
     /// <summary>
+    /// How the platform uses the API for this entity: `application` (default) or
+    /// `passthrough`. Absent under the legacy `user-profiles-2026-03-24` beta header.
+    /// </summary>
+    public required ApiEnum<string, BetaUserProfileAccessType> AccessType
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<ApiEnum<string, BetaUserProfileAccessType>>(
+                "access_type"
+            );
+        }
+        init { this._rawData.Set("access_type", value); }
+    }
+
+    /// <summary>
     /// When this user profile was created, in RFC 3339 format.
     /// </summary>
     public required DateTimeOffset CreatedAt
@@ -43,6 +60,68 @@ public sealed record class BetaUserProfile : JsonModel
             return this._rawData.GetNotNullStruct<DateTimeOffset>("created_at");
         }
         init { this._rawData.Set("created_at", value); }
+    }
+
+    /// <summary>
+    /// The enforcement actions open on this profile; empty when none is open. Absent
+    /// under the `user-profiles-2026-09-04` and earlier beta headers.
+    /// </summary>
+    public required IReadOnlyList<BetaUserProfileEnforcementAction> EnforcementActions
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<ImmutableArray<BetaUserProfileEnforcementAction>>(
+                "enforcement_actions"
+            );
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<BetaUserProfileEnforcementAction>>(
+                "enforcement_actions",
+                ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
+    /// Anthropic's enforcement status of this profile, from its open enforcement
+    /// actions and any identity check under review, by the first rule that applies:
+    /// `banned` while any open action is a `ban`; `pending` while a restriction that
+    /// an identity check can clear is open, the end user has submitted that check,
+    /// Anthropic's review of it has not ended, and no open action's `reason` is `account_compromise`;
+    /// `restricted` while any action is open; `unrestricted` while none is. Absent
+    /// under the `user-profiles-2026-09-04` and earlier beta headers.
+    /// </summary>
+    public required ApiEnum<string, BetaUserProfileEnforcementStatus> EnforcementStatus
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<ApiEnum<string, BetaUserProfileEnforcementStatus>>(
+                "enforcement_status"
+            );
+        }
+        init { this._rawData.Set("enforcement_status", value); }
+    }
+
+    /// <summary>
+    /// Details about the entity this profile represents, as the platform states them;
+    /// not verified by Anthropic. Every field is present, `null` until the platform
+    /// supplies a value. Absent under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18`
+    /// beta headers, which serve `reference_id` as the top-level `external_id` and,
+    /// under `user-profiles-2026-08-18`, `onboarded_at` as `external_user_onboarded_at`.
+    /// </summary>
+    public required BetaUserProfileExternalUserDetails ExternalUserDetails
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<BetaUserProfileExternalUserDetails>(
+                "external_user_details"
+            );
+        }
+        init { this._rawData.Set("external_user_details", value); }
     }
 
     /// <summary>
@@ -81,25 +160,43 @@ public sealed record class BetaUserProfile : JsonModel
     }
 
     /// <summary>
-    /// Trust grants for this profile, keyed by grant name. Key omitted when no grant
-    /// is active or in flight.
+    /// Policy attestations recorded on this profile, keyed by attestation key (for
+    /// example `efs_edc_20261119`). Each value says how the platform established
+    /// the attestation. Send the `platform-efs-attestation-2026-11-05` beta header
+    /// to read these; without that header this can be `{}` whatever the profile holds.
     /// </summary>
-    public required IReadOnlyDictionary<string, BetaUserProfileTrustGrant> TrustGrants
+    public required IReadOnlyDictionary<string, BetaUserProfilePolicyAttestation> PolicyAttestations
     {
         get
         {
             this._rawData.Freeze();
             return this._rawData.GetNotNullClass<
-                FrozenDictionary<string, BetaUserProfileTrustGrant>
-            >("trust_grants");
+                FrozenDictionary<string, BetaUserProfilePolicyAttestation>
+            >("policy_attestations");
         }
         init
         {
-            this._rawData.Set<FrozenDictionary<string, BetaUserProfileTrustGrant>>(
-                "trust_grants",
+            this._rawData.Set<FrozenDictionary<string, BetaUserProfilePolicyAttestation>>(
+                "policy_attestations",
                 FrozenDictionary.ToFrozenDictionary(value)
             );
         }
+    }
+
+    /// <summary>
+    /// The profile's standing in each Anthropic program, such as the Cyber Verification
+    /// Program. Present when the request sends no user-profiles beta header; absent
+    /// under the `user-profiles-2026-09-04` and earlier beta headers, which serve
+    /// `trust_grants` instead.
+    /// </summary>
+    public required BetaUserProfilePrograms Programs
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<BetaUserProfilePrograms>("programs");
+        }
+        init { this._rawData.Set("programs", value); }
     }
 
     /// <summary>
@@ -131,110 +228,30 @@ public sealed record class BetaUserProfile : JsonModel
         init { this._rawData.Set("updated_at", value); }
     }
 
-    /// <summary>
-    /// How the platform uses the API for this entity: `application` (default) or
-    /// `passthrough`. Absent under the legacy `user-profiles-2026-03-24` beta header.
-    /// </summary>
-    public ApiEnum<string, BetaUserProfileAccessType>? AccessType
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiEnum<string, BetaUserProfileAccessType>>(
-                "access_type"
-            );
-        }
-        init
-        {
-            if (value == null)
-            {
-                this._rawData.Remove("access_type");
-                return;
-            }
-
-            this._rawData.Set("access_type", value);
-        }
-    }
-
-    /// <summary>
-    /// Platform's own identifier for this user. Not enforced unique. Legacy field,
-    /// present only under the `user-profiles-2026-03-24` and `user-profiles-2026-08-18`
-    /// beta headers; without one of them, the value is `external_user_details.reference_id`.
-    /// </summary>
-    public string? ExternalID
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("external_id");
-        }
-        init { this._rawData.Set("external_id", value); }
-    }
-
-    /// <summary>
-    /// Details about the entity this profile represents, as the platform states them;
-    /// not verified by Anthropic. Every field is present, `null` until the platform
-    /// supplies a value. Absent under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18`
-    /// beta headers, which serve `reference_id` as the top-level `external_id` and,
-    /// under `user-profiles-2026-08-18`, `onboarded_at` as `external_user_onboarded_at`.
-    /// </summary>
-    public BetaUserProfileExternalUserDetails? ExternalUserDetails
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableClass<BetaUserProfileExternalUserDetails>(
-                "external_user_details"
-            );
-        }
-        init
-        {
-            if (value == null)
-            {
-                this._rawData.Remove("external_user_details");
-                return;
-            }
-
-            this._rawData.Set("external_user_details", value);
-        }
-    }
-
-    /// <summary>
-    /// When the entity this profile represents opened its account with the platform,
-    /// as stated by the platform, in RFC 3339 format (UTC). `null` until the platform
-    /// supplies one. Legacy field, present only under the `user-profiles-2026-08-18`
-    /// beta header; without a legacy header, the value is `external_user_details.onboarded_at`.
-    /// </summary>
-    public DateTimeOffset? ExternalUserOnboardedAt
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<DateTimeOffset>("external_user_onboarded_at");
-        }
-        init { this._rawData.Set("external_user_onboarded_at", value); }
-    }
-
     /// <inheritdoc/>
     public override void Validate()
     {
         _ = this.ID;
+        this.AccessType.Validate();
         _ = this.CreatedAt;
-        _ = this.Metadata;
-        _ = this.Name;
-        foreach (var item in this.TrustGrants.Values)
+        foreach (var item in this.EnforcementActions)
         {
             item.Validate();
         }
+        this.EnforcementStatus.Validate();
+        this.ExternalUserDetails.Validate();
+        _ = this.Metadata;
+        _ = this.Name;
+        foreach (var item in this.PolicyAttestations.Values)
+        {
+            item.Validate();
+        }
+        this.Programs.Validate();
         if (!JsonElement.DeepEquals(this.Type, JsonSerializer.SerializeToElement("user_profile")))
         {
             throw new AnthropicInvalidDataException("Invalid value given for constant");
         }
         _ = this.UpdatedAt;
-        this.AccessType?.Validate();
-        _ = this.ExternalID;
-        this.ExternalUserDetails?.Validate();
-        _ = this.ExternalUserOnboardedAt;
     }
 
     public BetaUserProfile()

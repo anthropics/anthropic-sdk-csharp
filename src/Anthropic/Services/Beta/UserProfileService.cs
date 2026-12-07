@@ -13,11 +13,6 @@ namespace Anthropic.Services.Beta;
 /// <inheritdoc/>
 public sealed class UserProfileService : IUserProfileService
 {
-    internal static void AddDefaultHeaders(HttpRequestMessage request)
-    {
-        request.Headers.Add("anthropic-beta", "user-profiles-2026-08-18");
-    }
-
     readonly Lazy<IUserProfileServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
@@ -40,6 +35,7 @@ public sealed class UserProfileService : IUserProfileService
 
         _withRawResponse = new(() => new UserProfileServiceWithRawResponse(client.WithRawResponse));
         _actionUrls = new(() => new ActionUrlService(client));
+        _eligibilityLists = new(() => new EligibilityListService(client));
         _providers = new(() => new ProviderService(client));
     }
 
@@ -47,6 +43,12 @@ public sealed class UserProfileService : IUserProfileService
     public IActionUrlService ActionUrls
     {
         get { return _actionUrls.Value; }
+    }
+
+    readonly Lazy<IEligibilityListService> _eligibilityLists;
+    public IEligibilityListService EligibilityLists
+    {
+        get { return _eligibilityLists.Value; }
     }
 
     readonly Lazy<IProviderService> _providers;
@@ -200,6 +202,7 @@ public sealed class UserProfileServiceWithRawResponse : IUserProfileServiceWithR
         _client = client;
 
         _actionUrls = new(() => new ActionUrlServiceWithRawResponse(client));
+        _eligibilityLists = new(() => new EligibilityListServiceWithRawResponse(client));
         _providers = new(() => new ProviderServiceWithRawResponse(client));
     }
 
@@ -207,6 +210,12 @@ public sealed class UserProfileServiceWithRawResponse : IUserProfileServiceWithR
     public IActionUrlServiceWithRawResponse ActionUrls
     {
         get { return _actionUrls.Value; }
+    }
+
+    readonly Lazy<IEligibilityListServiceWithRawResponse> _eligibilityLists;
+    public IEligibilityListServiceWithRawResponse EligibilityLists
+    {
+        get { return _eligibilityLists.Value; }
     }
 
     readonly Lazy<IProviderServiceWithRawResponse> _providers;

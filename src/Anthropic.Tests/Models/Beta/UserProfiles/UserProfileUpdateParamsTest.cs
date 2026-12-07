@@ -18,7 +18,6 @@ public class UserProfileUpdateParamsTest : TestBase
         {
             UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
             AccessType = UserProfileUpdateParamsAccessType.Application,
-            ExternalID = "x",
             ExternalUserDetails = new()
             {
                 AccountStatus = BetaUserProfileExternalUserDetailsParamsAccountStatus.Suspended,
@@ -29,9 +28,12 @@ public class UserProfileUpdateParamsTest : TestBase
                 OnboardedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ReferenceID = "x",
             },
-            ExternalUserOnboardedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "x",
+            PolicyAttestations = new Dictionary<string, BetaUserProfilePolicyAttestationParams?>()
+            {
+                { "foo", new BetaUserProfilePolicyAttestationListMatch("eligibility_list_id") },
+            },
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
             WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
         };
@@ -39,7 +41,6 @@ public class UserProfileUpdateParamsTest : TestBase
         string expectedUserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9";
         ApiEnum<string, UserProfileUpdateParamsAccessType> expectedAccessType =
             UserProfileUpdateParamsAccessType.Application;
-        string expectedExternalID = "x";
         BetaUserProfileExternalUserDetailsParams expectedExternalUserDetails = new()
         {
             AccountStatus = BetaUserProfileExternalUserDetailsParamsAccountStatus.Suspended,
@@ -50,19 +51,19 @@ public class UserProfileUpdateParamsTest : TestBase
             OnboardedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ReferenceID = "x",
         };
-        DateTimeOffset expectedExternalUserOnboardedAt = DateTimeOffset.Parse(
-            "2019-12-27T18:11:19.117Z"
-        );
         Dictionary<string, string> expectedMetadata = new() { { "foo", "string" } };
         string expectedName = "x";
+        Dictionary<string, BetaUserProfilePolicyAttestationParams?> expectedPolicyAttestations =
+            new()
+            {
+                { "foo", new BetaUserProfilePolicyAttestationListMatch("eligibility_list_id") },
+            };
         List<ApiEnum<string, AnthropicBeta>> expectedBetas = [AnthropicBeta.ComputerUse2024_10_22];
         string expectedWorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy";
 
         Assert.Equal(expectedUserProfileID, parameters.UserProfileID);
         Assert.Equal(expectedAccessType, parameters.AccessType);
-        Assert.Equal(expectedExternalID, parameters.ExternalID);
         Assert.Equal(expectedExternalUserDetails, parameters.ExternalUserDetails);
-        Assert.Equal(expectedExternalUserOnboardedAt, parameters.ExternalUserOnboardedAt);
         Assert.NotNull(parameters.Metadata);
         Assert.Equal(expectedMetadata.Count, parameters.Metadata.Count);
         foreach (var item in expectedMetadata)
@@ -72,6 +73,14 @@ public class UserProfileUpdateParamsTest : TestBase
             Assert.Equal(value, parameters.Metadata[item.Key]);
         }
         Assert.Equal(expectedName, parameters.Name);
+        Assert.NotNull(parameters.PolicyAttestations);
+        Assert.Equal(expectedPolicyAttestations.Count, parameters.PolicyAttestations.Count);
+        foreach (var item in expectedPolicyAttestations)
+        {
+            Assert.True(parameters.PolicyAttestations.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(value, parameters.PolicyAttestations[item.Key]);
+        }
         Assert.NotNull(parameters.Betas);
         Assert.Equal(expectedBetas.Count, parameters.Betas.Count);
         for (int i = 0; i < expectedBetas.Count; i++)
@@ -88,16 +97,15 @@ public class UserProfileUpdateParamsTest : TestBase
         {
             UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
             AccessType = UserProfileUpdateParamsAccessType.Application,
-            ExternalID = "x",
             Name = "x",
         };
 
         Assert.Null(parameters.ExternalUserDetails);
         Assert.False(parameters.RawBodyData.ContainsKey("external_user_details"));
-        Assert.Null(parameters.ExternalUserOnboardedAt);
-        Assert.False(parameters.RawBodyData.ContainsKey("external_user_onboarded_at"));
         Assert.Null(parameters.Metadata);
         Assert.False(parameters.RawBodyData.ContainsKey("metadata"));
+        Assert.Null(parameters.PolicyAttestations);
+        Assert.False(parameters.RawBodyData.ContainsKey("policy_attestations"));
         Assert.Null(parameters.Betas);
         Assert.False(parameters.RawHeaderData.ContainsKey("anthropic-beta"));
         Assert.Null(parameters.WorkspaceID);
@@ -111,23 +119,22 @@ public class UserProfileUpdateParamsTest : TestBase
         {
             UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
             AccessType = UserProfileUpdateParamsAccessType.Application,
-            ExternalID = "x",
             Name = "x",
 
             // Null should be interpreted as omitted for these properties
             ExternalUserDetails = null,
-            ExternalUserOnboardedAt = null,
             Metadata = null,
+            PolicyAttestations = null,
             Betas = null,
             WorkspaceID = null,
         };
 
         Assert.Null(parameters.ExternalUserDetails);
         Assert.False(parameters.RawBodyData.ContainsKey("external_user_details"));
-        Assert.Null(parameters.ExternalUserOnboardedAt);
-        Assert.False(parameters.RawBodyData.ContainsKey("external_user_onboarded_at"));
         Assert.Null(parameters.Metadata);
         Assert.False(parameters.RawBodyData.ContainsKey("metadata"));
+        Assert.Null(parameters.PolicyAttestations);
+        Assert.False(parameters.RawBodyData.ContainsKey("policy_attestations"));
         Assert.Null(parameters.Betas);
         Assert.False(parameters.RawHeaderData.ContainsKey("anthropic-beta"));
         Assert.Null(parameters.WorkspaceID);
@@ -141,7 +148,6 @@ public class UserProfileUpdateParamsTest : TestBase
         {
             UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
             AccessType = UserProfileUpdateParamsAccessType.Application,
-            ExternalID = "x",
             ExternalUserDetails = new()
             {
                 AccountStatus = BetaUserProfileExternalUserDetailsParamsAccountStatus.Suspended,
@@ -152,27 +158,30 @@ public class UserProfileUpdateParamsTest : TestBase
                 OnboardedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ReferenceID = "x",
             },
-            ExternalUserOnboardedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "x",
+            PolicyAttestations = new Dictionary<string, BetaUserProfilePolicyAttestationParams?>()
+            {
+                { "foo", new BetaUserProfilePolicyAttestationListMatch("eligibility_list_id") },
+            },
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
             WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
         } with
         {
             // Null should be interpreted as omitted for these properties
             ExternalUserDetails = null,
-            ExternalUserOnboardedAt = null,
             Metadata = null,
+            PolicyAttestations = null,
             Betas = null,
             WorkspaceID = null,
         };
 
         Assert.Null(parameters.ExternalUserDetails);
         Assert.False(parameters.RawBodyData.ContainsKey("external_user_details"));
-        Assert.Null(parameters.ExternalUserOnboardedAt);
-        Assert.False(parameters.RawBodyData.ContainsKey("external_user_onboarded_at"));
         Assert.Null(parameters.Metadata);
         Assert.False(parameters.RawBodyData.ContainsKey("metadata"));
+        Assert.Null(parameters.PolicyAttestations);
+        Assert.False(parameters.RawBodyData.ContainsKey("policy_attestations"));
         Assert.Null(parameters.Betas);
         Assert.False(parameters.RawHeaderData.ContainsKey("anthropic-beta"));
         Assert.Null(parameters.WorkspaceID);
@@ -195,16 +204,17 @@ public class UserProfileUpdateParamsTest : TestBase
                 OnboardedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ReferenceID = "x",
             },
-            ExternalUserOnboardedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
+            PolicyAttestations = new Dictionary<string, BetaUserProfilePolicyAttestationParams?>()
+            {
+                { "foo", new BetaUserProfilePolicyAttestationListMatch("eligibility_list_id") },
+            },
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
             WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
         };
 
         Assert.Null(parameters.AccessType);
         Assert.False(parameters.RawBodyData.ContainsKey("access_type"));
-        Assert.Null(parameters.ExternalID);
-        Assert.False(parameters.RawBodyData.ContainsKey("external_id"));
         Assert.Null(parameters.Name);
         Assert.False(parameters.RawBodyData.ContainsKey("name"));
     }
@@ -225,20 +235,20 @@ public class UserProfileUpdateParamsTest : TestBase
                 OnboardedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ReferenceID = "x",
             },
-            ExternalUserOnboardedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
+            PolicyAttestations = new Dictionary<string, BetaUserProfilePolicyAttestationParams?>()
+            {
+                { "foo", new BetaUserProfilePolicyAttestationListMatch("eligibility_list_id") },
+            },
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
             WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
 
             AccessType = null,
-            ExternalID = null,
             Name = null,
         };
 
         Assert.Null(parameters.AccessType);
         Assert.True(parameters.RawBodyData.ContainsKey("access_type"));
-        Assert.Null(parameters.ExternalID);
-        Assert.True(parameters.RawBodyData.ContainsKey("external_id"));
         Assert.Null(parameters.Name);
         Assert.True(parameters.RawBodyData.ContainsKey("name"));
     }
@@ -277,7 +287,7 @@ public class UserProfileUpdateParamsTest : TestBase
         parameters.AddHeadersToRequest(requestMessage, new() { ApiKey = "my-anthropic-api-key" });
 
         Assert.Equal(
-            ["computer-use-2024-10-22,user-profiles-2026-08-18"],
+            ["computer-use-2024-10-22"],
             requestMessage.Headers.GetValues("anthropic-beta")
         );
         Assert.Equal(
@@ -293,7 +303,6 @@ public class UserProfileUpdateParamsTest : TestBase
         {
             UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
             AccessType = UserProfileUpdateParamsAccessType.Application,
-            ExternalID = "x",
             ExternalUserDetails = new()
             {
                 AccountStatus = BetaUserProfileExternalUserDetailsParamsAccountStatus.Suspended,
@@ -304,9 +313,12 @@ public class UserProfileUpdateParamsTest : TestBase
                 OnboardedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ReferenceID = "x",
             },
-            ExternalUserOnboardedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Name = "x",
+            PolicyAttestations = new Dictionary<string, BetaUserProfilePolicyAttestationParams?>()
+            {
+                { "foo", new BetaUserProfilePolicyAttestationListMatch("eligibility_list_id") },
+            },
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
             WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
         };

@@ -1,0 +1,146 @@
+using System;
+using System.Collections.Generic;
+using System.Net.Http;
+using Anthropic.Core;
+using Anthropic.Models.Beta;
+using Anthropic.Models.Beta.UserProfiles.EligibilityLists;
+
+namespace Anthropic.Tests.Models.Beta.UserProfiles.EligibilityLists;
+
+public class EligibilityListDownloadParamsTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var parameters = new EligibilityListDownloadParams
+        {
+            EligibilityListID = "elst_011CZkZEw1jJdr7oATSiWoB2",
+            Betas = [AnthropicBeta.ComputerUse2024_10_22],
+            WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+        };
+
+        string expectedEligibilityListID = "elst_011CZkZEw1jJdr7oATSiWoB2";
+        List<ApiEnum<string, AnthropicBeta>> expectedBetas = [AnthropicBeta.ComputerUse2024_10_22];
+        string expectedWorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy";
+
+        Assert.Equal(expectedEligibilityListID, parameters.EligibilityListID);
+        Assert.NotNull(parameters.Betas);
+        Assert.Equal(expectedBetas.Count, parameters.Betas.Count);
+        for (int i = 0; i < expectedBetas.Count; i++)
+        {
+            Assert.Equal(expectedBetas[i], parameters.Betas[i]);
+        }
+        Assert.Equal(expectedWorkspaceID, parameters.WorkspaceID);
+    }
+
+    [Fact]
+    public void OptionalNonNullableParamsUnsetAreNotSet_Works()
+    {
+        var parameters = new EligibilityListDownloadParams
+        {
+            EligibilityListID = "elst_011CZkZEw1jJdr7oATSiWoB2",
+        };
+
+        Assert.Null(parameters.Betas);
+        Assert.False(parameters.RawHeaderData.ContainsKey("anthropic-beta"));
+        Assert.Null(parameters.WorkspaceID);
+        Assert.False(parameters.RawHeaderData.ContainsKey("anthropic-workspace-id"));
+    }
+
+    [Fact]
+    public void OptionalNonNullableParamsSetToNullAreNotSet_Works()
+    {
+        var parameters = new EligibilityListDownloadParams
+        {
+            EligibilityListID = "elst_011CZkZEw1jJdr7oATSiWoB2",
+
+            // Null should be interpreted as omitted for these properties
+            Betas = null,
+            WorkspaceID = null,
+        };
+
+        Assert.Null(parameters.Betas);
+        Assert.False(parameters.RawHeaderData.ContainsKey("anthropic-beta"));
+        Assert.Null(parameters.WorkspaceID);
+        Assert.False(parameters.RawHeaderData.ContainsKey("anthropic-workspace-id"));
+    }
+
+    [Fact]
+    public void OptionalNonNullableParamsSetToNullInWithAreUnset_Works()
+    {
+        var parameters = new EligibilityListDownloadParams
+        {
+            EligibilityListID = "elst_011CZkZEw1jJdr7oATSiWoB2",
+            Betas = [AnthropicBeta.ComputerUse2024_10_22],
+            WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+        } with
+        {
+            // Null should be interpreted as omitted for these properties
+            Betas = null,
+            WorkspaceID = null,
+        };
+
+        Assert.Null(parameters.Betas);
+        Assert.False(parameters.RawHeaderData.ContainsKey("anthropic-beta"));
+        Assert.Null(parameters.WorkspaceID);
+        Assert.False(parameters.RawHeaderData.ContainsKey("anthropic-workspace-id"));
+    }
+
+    [Fact]
+    public void Url_Works()
+    {
+        EligibilityListDownloadParams parameters = new()
+        {
+            EligibilityListID = "elst_011CZkZEw1jJdr7oATSiWoB2",
+        };
+
+        var url = parameters.Url(new() { ApiKey = "my-anthropic-api-key" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri(
+                    "https://api.anthropic.com/v1/user_profiles/eligibility_lists/elst_011CZkZEw1jJdr7oATSiWoB2/content"
+                ),
+                url
+            )
+        );
+    }
+
+    [Fact]
+    public void AddHeadersToRequest_Works()
+    {
+        HttpRequestMessage requestMessage = new();
+        EligibilityListDownloadParams parameters = new()
+        {
+            EligibilityListID = "elst_011CZkZEw1jJdr7oATSiWoB2",
+            Betas = [AnthropicBeta.ComputerUse2024_10_22],
+            WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+        };
+
+        parameters.AddHeadersToRequest(requestMessage, new() { ApiKey = "my-anthropic-api-key" });
+
+        Assert.Equal(
+            ["computer-use-2024-10-22,platform-efs-attestation-2026-11-05"],
+            requestMessage.Headers.GetValues("anthropic-beta")
+        );
+        Assert.Equal(
+            ["wrkspc_011CZkZaBF1tNoB5wlCeusgy"],
+            requestMessage.Headers.GetValues("anthropic-workspace-id")
+        );
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var parameters = new EligibilityListDownloadParams
+        {
+            EligibilityListID = "elst_011CZkZEw1jJdr7oATSiWoB2",
+            Betas = [AnthropicBeta.ComputerUse2024_10_22],
+            WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+        };
+
+        EligibilityListDownloadParams copied = new(parameters);
+
+        Assert.Equal(parameters, copied);
+    }
+}

@@ -10,16 +10,17 @@ using Anthropic.Exceptions;
 namespace Anthropic.Models.Beta.UserProfiles;
 
 /// <summary>
-/// The status of one trust grant on a user profile, listed in the profile's `trust_grants`
-/// map under the grant's name.
+/// One tier of the Cyber Verification Program.
 /// </summary>
 [JsonConverter(
-    typeof(JsonModelConverter<BetaUserProfileTrustGrant, BetaUserProfileTrustGrantFromRaw>)
+    typeof(JsonModelConverter<BetaUserProfileCyberTier, BetaUserProfileCyberTierFromRaw>)
 )]
-public sealed record class BetaUserProfileTrustGrant : JsonModel
+public sealed record class BetaUserProfileCyberTier : JsonModel
 {
     /// <summary>
-    /// Status of the trust grant.
+    /// `active` when the tier applies to the profile, otherwise `inactive`. The response
+    /// does not say why a tier is `inactive`: it can be in review, declined, withdrawn,
+    /// never applied for, or approved but not applied to this profile.
     /// </summary>
     public required ApiEnum<string, Status> Status
     {
@@ -37,29 +38,29 @@ public sealed record class BetaUserProfileTrustGrant : JsonModel
         this.Status.Validate();
     }
 
-    public BetaUserProfileTrustGrant() { }
+    public BetaUserProfileCyberTier() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public BetaUserProfileTrustGrant(BetaUserProfileTrustGrant betaUserProfileTrustGrant)
-        : base(betaUserProfileTrustGrant) { }
+    public BetaUserProfileCyberTier(BetaUserProfileCyberTier betaUserProfileCyberTier)
+        : base(betaUserProfileCyberTier) { }
 #pragma warning restore CS8618
 
-    public BetaUserProfileTrustGrant(IReadOnlyDictionary<string, JsonElement> rawData)
+    public BetaUserProfileCyberTier(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    BetaUserProfileTrustGrant(FrozenDictionary<string, JsonElement> rawData)
+    BetaUserProfileCyberTier(FrozenDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="BetaUserProfileTrustGrantFromRaw.FromRawUnchecked"/>
-    public static BetaUserProfileTrustGrant FromRawUnchecked(
+    /// <inheritdoc cref="BetaUserProfileCyberTierFromRaw.FromRawUnchecked"/>
+    public static BetaUserProfileCyberTier FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -67,30 +68,31 @@ public sealed record class BetaUserProfileTrustGrant : JsonModel
     }
 
     [SetsRequiredMembers]
-    public BetaUserProfileTrustGrant(ApiEnum<string, Status> status)
+    public BetaUserProfileCyberTier(ApiEnum<string, Status> status)
         : this()
     {
         this.Status = status;
     }
 }
 
-class BetaUserProfileTrustGrantFromRaw : IFromRawJson<BetaUserProfileTrustGrant>
+class BetaUserProfileCyberTierFromRaw : IFromRawJson<BetaUserProfileCyberTier>
 {
     /// <inheritdoc/>
-    public BetaUserProfileTrustGrant FromRawUnchecked(
+    public BetaUserProfileCyberTier FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => BetaUserProfileTrustGrant.FromRawUnchecked(rawData);
+    ) => BetaUserProfileCyberTier.FromRawUnchecked(rawData);
 }
 
 /// <summary>
-/// Status of the trust grant.
+/// `active` when the tier applies to the profile, otherwise `inactive`. The response
+/// does not say why a tier is `inactive`: it can be in review, declined, withdrawn,
+/// never applied for, or approved but not applied to this profile.
 /// </summary>
 [JsonConverter(typeof(StatusConverter))]
 public enum Status
 {
     Active = 0,
-    Pending = 1,
-    Rejected = 2,
+    Inactive = 1387831472,
 }
 
 sealed class StatusConverter : JsonConverter<Status>
@@ -104,8 +106,7 @@ sealed class StatusConverter : JsonConverter<Status>
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
             "active" => Status.Active,
-            "pending" => Status.Pending,
-            "rejected" => Status.Rejected,
+            "inactive" => Status.Inactive,
             _ => (Status)(-1),
         };
     }
@@ -117,8 +118,7 @@ sealed class StatusConverter : JsonConverter<Status>
             value switch
             {
                 Status.Active => "active",
-                Status.Pending => "pending",
-                Status.Rejected => "rejected",
+                Status.Inactive => "inactive",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
