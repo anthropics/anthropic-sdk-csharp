@@ -49,8 +49,8 @@ public record class RbacGroupSetParams : ParamsBase
 
     /// <summary>
     /// The whole settings document, a JSON object of Claude Code managed settings.
-    /// It replaces any stored document. At most 1 MiB as the server stores it, which
-    /// can be larger than the request body.
+    /// It replaces any stored document. At most 1 MiB, measured as compact JSON with
+    /// non-ASCII characters written as Unicode escapes.
     /// </summary>
     public required IReadOnlyDictionary<string, JsonElement> Settings
     {

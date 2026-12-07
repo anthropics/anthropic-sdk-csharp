@@ -193,21 +193,30 @@ public record class CredentialCreateParams : ParamsBase
     }
 
     public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(
-                new Dictionary<string, JsonElement>()
-                {
-                    ["VaultID"] = JsonSerializer.SerializeToElement(this.VaultID),
-                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
-                    ),
-                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
-                    ),
-                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
-                }
+        FriendlyJsonPrinter.Redact(
+            JsonSerializer.Serialize(
+                FriendlyJsonPrinter.PrintValue(
+                    new Dictionary<string, JsonElement>()
+                    {
+                        ["VaultID"] = JsonSerializer.SerializeToElement(this.VaultID),
+                        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
+                            JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
+                        ),
+                        ["QueryData"] = FriendlyJsonPrinter.PrintValue(
+                            JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
+                        ),
+                        ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
+                    }
+                ),
+                ModelBase.ToStringSerializerOptions
             ),
-            ModelBase.ToStringSerializerOptions
+            "auth.access_token",
+            "auth.mcp_server_url",
+            "refresh.refresh_token",
+            "refresh.token_endpoint",
+            "token_endpoint_auth.client_secret",
+            "auth.token",
+            "auth.secret_value"
         );
 
     public virtual bool Equals(CredentialCreateParams? other)
@@ -535,9 +544,18 @@ public record class Auth : ModelBase
     }
 
     public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(this.Json),
-            ModelBase.ToStringSerializerOptions
+        FriendlyJsonPrinter.Redact(
+            JsonSerializer.Serialize(
+                FriendlyJsonPrinter.PrintValue(this.Json),
+                ModelBase.ToStringSerializerOptions
+            ),
+            "access_token",
+            "mcp_server_url",
+            "refresh.refresh_token",
+            "refresh.token_endpoint",
+            "token_endpoint_auth.client_secret",
+            "token",
+            "secret_value"
         );
 
     internal override bool OwnsJson() => this._element.OwnsJson(this.Value);
@@ -565,7 +583,7 @@ sealed class AuthConverter : JsonConverter<Auth>
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {

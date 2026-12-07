@@ -16,6 +16,7 @@ public class UserProfileListParamsTest : TestBase
     {
         var parameters = new UserProfileListParams
         {
+            EnforcementStatus = [BetaUserProfileEnforcementStatus.Unrestricted],
             Limit = 0,
             Order = Order.Asc,
             OrderBy = OrderBy.CreatedAt,
@@ -24,6 +25,10 @@ public class UserProfileListParamsTest : TestBase
             WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
         };
 
+        List<ApiEnum<string, BetaUserProfileEnforcementStatus>> expectedEnforcementStatus =
+        [
+            BetaUserProfileEnforcementStatus.Unrestricted,
+        ];
         int expectedLimit = 0;
         ApiEnum<string, Order> expectedOrder = Order.Asc;
         ApiEnum<string, OrderBy> expectedOrderBy = OrderBy.CreatedAt;
@@ -31,6 +36,12 @@ public class UserProfileListParamsTest : TestBase
         List<ApiEnum<string, AnthropicBeta>> expectedBetas = [AnthropicBeta.ComputerUse2024_10_22];
         string expectedWorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy";
 
+        Assert.NotNull(parameters.EnforcementStatus);
+        Assert.Equal(expectedEnforcementStatus.Count, parameters.EnforcementStatus.Count);
+        for (int i = 0; i < expectedEnforcementStatus.Count; i++)
+        {
+            Assert.Equal(expectedEnforcementStatus[i], parameters.EnforcementStatus[i]);
+        }
         Assert.Equal(expectedLimit, parameters.Limit);
         Assert.Equal(expectedOrder, parameters.Order);
         Assert.Equal(expectedOrderBy, parameters.OrderBy);
@@ -49,6 +60,8 @@ public class UserProfileListParamsTest : TestBase
     {
         var parameters = new UserProfileListParams { };
 
+        Assert.Null(parameters.EnforcementStatus);
+        Assert.False(parameters.RawQueryData.ContainsKey("enforcement_status"));
         Assert.Null(parameters.Limit);
         Assert.False(parameters.RawQueryData.ContainsKey("limit"));
         Assert.Null(parameters.Order);
@@ -69,6 +82,7 @@ public class UserProfileListParamsTest : TestBase
         var parameters = new UserProfileListParams
         {
             // Null should be interpreted as omitted for these properties
+            EnforcementStatus = null,
             Limit = null,
             Order = null,
             OrderBy = null,
@@ -77,6 +91,8 @@ public class UserProfileListParamsTest : TestBase
             WorkspaceID = null,
         };
 
+        Assert.Null(parameters.EnforcementStatus);
+        Assert.False(parameters.RawQueryData.ContainsKey("enforcement_status"));
         Assert.Null(parameters.Limit);
         Assert.False(parameters.RawQueryData.ContainsKey("limit"));
         Assert.Null(parameters.Order);
@@ -96,6 +112,7 @@ public class UserProfileListParamsTest : TestBase
     {
         var parameters = new UserProfileListParams
         {
+            EnforcementStatus = [BetaUserProfileEnforcementStatus.Unrestricted],
             Limit = 0,
             Order = Order.Asc,
             OrderBy = OrderBy.CreatedAt,
@@ -105,6 +122,7 @@ public class UserProfileListParamsTest : TestBase
         } with
         {
             // Null should be interpreted as omitted for these properties
+            EnforcementStatus = null,
             Limit = null,
             Order = null,
             OrderBy = null,
@@ -113,6 +131,8 @@ public class UserProfileListParamsTest : TestBase
             WorkspaceID = null,
         };
 
+        Assert.Null(parameters.EnforcementStatus);
+        Assert.False(parameters.RawQueryData.ContainsKey("enforcement_status"));
         Assert.Null(parameters.Limit);
         Assert.False(parameters.RawQueryData.ContainsKey("limit"));
         Assert.Null(parameters.Order);
@@ -132,6 +152,7 @@ public class UserProfileListParamsTest : TestBase
     {
         UserProfileListParams parameters = new()
         {
+            EnforcementStatus = [BetaUserProfileEnforcementStatus.Unrestricted],
             Limit = 0,
             Order = Order.Asc,
             OrderBy = OrderBy.CreatedAt,
@@ -143,7 +164,7 @@ public class UserProfileListParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.anthropic.com/v1/user_profiles?limit=0&order=asc&order_by=created_at&page=page"
+                    "https://api.anthropic.com/v1/user_profiles?enforcement_status%5B%5D=unrestricted&limit=0&order=asc&order_by=created_at&page=page"
                 ),
                 url
             )
@@ -163,7 +184,7 @@ public class UserProfileListParamsTest : TestBase
         parameters.AddHeadersToRequest(requestMessage, new() { ApiKey = "my-anthropic-api-key" });
 
         Assert.Equal(
-            ["computer-use-2024-10-22,user-profiles-2026-08-18"],
+            ["computer-use-2024-10-22"],
             requestMessage.Headers.GetValues("anthropic-beta")
         );
         Assert.Equal(
@@ -177,6 +198,7 @@ public class UserProfileListParamsTest : TestBase
     {
         var parameters = new UserProfileListParams
         {
+            EnforcementStatus = [BetaUserProfileEnforcementStatus.Unrestricted],
             Limit = 0,
             Order = Order.Asc,
             OrderBy = OrderBy.CreatedAt,

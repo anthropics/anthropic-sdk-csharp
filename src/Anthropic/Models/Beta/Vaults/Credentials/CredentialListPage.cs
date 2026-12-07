@@ -63,9 +63,13 @@ public sealed class CredentialListPage(
     }
 
     public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this.Items)),
-            ModelBase.ToStringSerializerOptions
+        FriendlyJsonPrinter.Redact(
+            JsonSerializer.Serialize(
+                FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this.Items)),
+                ModelBase.ToStringSerializerOptions
+            ),
+            "auth.mcp_server_url",
+            "refresh.token_endpoint"
         );
 
     public override bool Equals(object? obj)

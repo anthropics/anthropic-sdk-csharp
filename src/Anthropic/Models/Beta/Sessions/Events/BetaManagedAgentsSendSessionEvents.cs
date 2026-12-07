@@ -654,7 +654,7 @@ sealed class DataConverter : JsonConverter<Data>
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {

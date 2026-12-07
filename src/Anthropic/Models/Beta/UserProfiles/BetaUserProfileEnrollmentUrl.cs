@@ -68,6 +68,8 @@ public sealed record class BetaUserProfileEnrollmentUrl : JsonModel
         _ = this.Url;
     }
 
+    internal override string Redact(string json) => FriendlyJsonPrinter.Redact(json, "url");
+
     public BetaUserProfileEnrollmentUrl()
     {
         this.Type = JsonSerializer.SerializeToElement("enrollment_url");

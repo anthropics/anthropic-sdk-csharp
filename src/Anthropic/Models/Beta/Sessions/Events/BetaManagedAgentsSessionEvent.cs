@@ -2993,9 +2993,12 @@ public record class BetaManagedAgentsSessionEvent : ModelBase
     }
 
     public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(this.Json),
-            ModelBase.ToStringSerializerOptions
+        FriendlyJsonPrinter.Redact(
+            JsonSerializer.Serialize(
+                FriendlyJsonPrinter.PrintValue(this.Json),
+                ModelBase.ToStringSerializerOptions
+            ),
+            "mcp_servers.url"
         );
 
     internal override bool OwnsJson() => this._element.OwnsJson(this.Value);
@@ -3062,7 +3065,7 @@ sealed class BetaManagedAgentsSessionEventConverter : JsonConverter<BetaManagedA
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {

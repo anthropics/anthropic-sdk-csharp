@@ -799,6 +799,12 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, BetaSkills::Type>(),
             new ApiEnumConverter<string, BetaWebhookEventDataType>(),
             new ApiEnumConverter<string, UserProfiles::BetaUserProfileAccessType>(),
+            new ApiEnumConverter<string, UserProfiles::Status>(),
+            new ApiEnumConverter<string, UserProfiles::BetaUserProfileEfsFeatureStatus>(),
+            new ApiEnumConverter<string, UserProfiles::BetaUserProfileEnforcementActionType>(),
+            new ApiEnumConverter<string, UserProfiles::BetaUserProfileEnforcementActionNextStep>(),
+            new ApiEnumConverter<string, UserProfiles::BetaUserProfileEnforcementActionReason>(),
+            new ApiEnumConverter<string, UserProfiles::BetaUserProfileEnforcementStatus>(),
             new ApiEnumConverter<string, UserProfiles::AccountStatus>(),
             new ApiEnumConverter<string, UserProfiles::EntityType>(),
             new ApiEnumConverter<
@@ -809,7 +815,12 @@ public abstract record class ModelBase
                 string,
                 UserProfiles::BetaUserProfileExternalUserDetailsParamsEntityType
             >(),
-            new ApiEnumConverter<string, UserProfiles::Status>(),
+            new ApiEnumConverter<string, UserProfiles::BetaUserProfilePolicyAttestationType>(),
+            new ApiEnumConverter<
+                string,
+                UserProfiles::BetaUserProfilePolicyAttestationParamsType
+            >(),
+            new ApiEnumConverter<string, UserProfiles::BetaUserProfileProgramStatus>(),
             new ApiEnumConverter<string, UserProfiles::AccessType>(),
             new ApiEnumConverter<string, UserProfiles::UserProfileUpdateParamsAccessType>(),
             new ApiEnumConverter<string, UserProfiles::Order>(),

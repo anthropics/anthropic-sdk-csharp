@@ -347,21 +347,24 @@ public record class DeploymentUpdateParams : ParamsBase
     }
 
     public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(
-                new Dictionary<string, JsonElement>()
-                {
-                    ["DeploymentID"] = JsonSerializer.SerializeToElement(this.DeploymentID),
-                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
-                    ),
-                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
-                    ),
-                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
-                }
+        FriendlyJsonPrinter.Redact(
+            JsonSerializer.Serialize(
+                FriendlyJsonPrinter.PrintValue(
+                    new Dictionary<string, JsonElement>()
+                    {
+                        ["DeploymentID"] = JsonSerializer.SerializeToElement(this.DeploymentID),
+                        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
+                            JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
+                        ),
+                        ["QueryData"] = FriendlyJsonPrinter.PrintValue(
+                            JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
+                        ),
+                        ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
+                    }
+                ),
+                ModelBase.ToStringSerializerOptions
             ),
-            ModelBase.ToStringSerializerOptions
+            "resources.authorization_token"
         );
 
     public virtual bool Equals(DeploymentUpdateParams? other)
@@ -640,7 +643,7 @@ sealed class DeploymentUpdateParamsAgentConverter : JsonConverter<DeploymentUpda
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {
@@ -993,9 +996,12 @@ public record class DeploymentUpdateParamsResource : ModelBase
     }
 
     public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(this.Json),
-            ModelBase.ToStringSerializerOptions
+        FriendlyJsonPrinter.Redact(
+            JsonSerializer.Serialize(
+                FriendlyJsonPrinter.PrintValue(this.Json),
+                ModelBase.ToStringSerializerOptions
+            ),
+            "authorization_token"
         );
 
     internal override bool OwnsJson() => this._element.OwnsJson(this.Value);
@@ -1023,7 +1029,7 @@ sealed class DeploymentUpdateParamsResourceConverter : JsonConverter<DeploymentU
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {

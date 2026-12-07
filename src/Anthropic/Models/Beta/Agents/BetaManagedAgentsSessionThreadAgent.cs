@@ -194,6 +194,9 @@ public sealed record class BetaManagedAgentsSessionThreadAgent : JsonModel
         _ = this.Version;
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(json, "mcp_servers.url");
+
     public BetaManagedAgentsSessionThreadAgent()
     {
         this.Type = JsonSerializer.SerializeToElement("agent");
@@ -515,7 +518,7 @@ sealed class BetaManagedAgentsSessionThreadAgentSkillConverter
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {
@@ -933,7 +936,7 @@ sealed class BetaManagedAgentsSessionThreadAgentToolConverter
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {

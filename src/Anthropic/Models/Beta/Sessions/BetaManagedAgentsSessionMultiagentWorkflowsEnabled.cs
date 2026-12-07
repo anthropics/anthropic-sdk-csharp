@@ -82,6 +82,9 @@ public sealed record class BetaManagedAgentsSessionMultiagentWorkflowsEnabled : 
         }
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(json, "mcp_servers.url");
+
     public BetaManagedAgentsSessionMultiagentWorkflowsEnabled()
     {
         this.Type = JsonSerializer.SerializeToElement("enabled");

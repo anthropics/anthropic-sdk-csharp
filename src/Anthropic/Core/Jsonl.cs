@@ -15,33 +15,18 @@ static class Jsonl
         [EnumeratorCancellation] CancellationToken cancellationToken = default
     )
     {
-        using var stream = await response
-            .Content.ReadAsStreamAsync(
-#if NET
-                cancellationToken
-#endif
-            )
+        using var stream = await ResponseStream
+            .Open(response, cancellationToken)
             .ConfigureAwait(false);
         using var reader = new StreamReader(stream);
 
         while (true)
         {
-            string? line;
-            try
-            {
-                line = await reader.ReadLineAsync(
+            var line = await reader.ReadLineAsync(
 #if NET
-                    cancellationToken
+                cancellationToken
 #endif
-                ).ConfigureAwait(false);
-            }
-            catch (IOException e)
-            {
-                throw new AnthropicIOException(
-                    response.RequestMessage?.RequestUri,
-                    new HttpRequestException(e.Message, e)
-                );
-            }
+            ).ConfigureAwait(false);
 
             if (line == null)
             {

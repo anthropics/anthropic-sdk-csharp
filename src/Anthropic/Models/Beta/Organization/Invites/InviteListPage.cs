@@ -30,10 +30,6 @@ public sealed class InviteListPage(
     {
         try
         {
-            if (this.Items.Count == 0)
-            {
-                return false;
-            }
             if (response.HasMore == false)
             {
                 return false;

@@ -14,7 +14,7 @@ namespace Anthropic.Models.Beta.Organization.TelemetryDestinations;
 /// on its own in some cases. The `reason` of the disabled state says whether a caller
 /// or the API disabled the destination and, when the API did, why.</para>
 ///
-/// <para>See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-and-health)
+/// <para>See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health)
 /// to learn when the API disables a destination.</para>
 /// </summary>
 [JsonConverter(typeof(BetaTelemetryDestinationStateConverter))]
@@ -257,7 +257,7 @@ sealed class BetaTelemetryDestinationStateConverter : JsonConverter<BetaTelemetr
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {

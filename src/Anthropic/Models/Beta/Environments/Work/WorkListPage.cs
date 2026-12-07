@@ -63,9 +63,12 @@ public sealed class WorkListPage(
     }
 
     public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this.Items)),
-            ModelBase.ToStringSerializerOptions
+        FriendlyJsonPrinter.Redact(
+            JsonSerializer.Serialize(
+                FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this.Items)),
+                ModelBase.ToStringSerializerOptions
+            ),
+            "secret"
         );
 
     public override bool Equals(object? obj)

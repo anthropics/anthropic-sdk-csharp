@@ -64,6 +64,9 @@ public sealed record class ThreadListPageResponse : JsonModel
         _ = this.NextPage;
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(json, "mcp_servers.url");
+
     public ThreadListPageResponse() { }
 
 #pragma warning disable CS8618

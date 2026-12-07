@@ -56,6 +56,9 @@ public sealed record class AgentListPageResponse : JsonModel
         _ = this.NextPage;
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(json, "mcp_servers.url");
+
     public AgentListPageResponse() { }
 
 #pragma warning disable CS8618

@@ -482,7 +482,7 @@ sealed class ModelConverter : JsonConverter<global::Anthropic.Models.Beta.Bedroc
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         try
         {
             var deserialized =

@@ -14,7 +14,7 @@ namespace Anthropic.Models.Beta.Organization.TelemetryDestinations;
 /// List the organization's destinations, newest first, optionally only those that
 /// cover given workspaces.
 ///
-/// <para>See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#set-up-api-tracing)
+/// <para>See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api)
 /// to learn more about destinations.</para>
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with

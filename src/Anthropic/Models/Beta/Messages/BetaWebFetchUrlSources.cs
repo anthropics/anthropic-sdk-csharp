@@ -477,7 +477,7 @@ sealed class ClientToolResultsConverter : JsonConverter<ClientToolResults>
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {
@@ -980,7 +980,7 @@ sealed class ServerToolResultsConverter : JsonConverter<ServerToolResults>
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {
@@ -1376,7 +1376,7 @@ sealed class UserInputConverter : JsonConverter<UserInput>
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {

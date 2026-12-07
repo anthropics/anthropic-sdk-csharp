@@ -16,6 +16,7 @@ using Anthropic.Models.Beta.Organization.RbacGroups;
 using Anthropic.Models.Beta.Organization.SpendLimits;
 using Anthropic.Models.Beta.Organization.Users;
 using Anthropic.Models.Beta.Organization.Workspaces;
+using Anthropic.Models.Beta.UserProfiles.EligibilityLists;
 using Anthropic.Models.Files;
 using Anthropic.Models.Messages;
 using Anthropic.Models.Organization;
@@ -599,6 +600,27 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaAuthorizationCheckUnavailableValidationWorks()
+    {
+        ErrorDetails value = new BetaAuthorizationCheckUnavailableErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaEligibilityListNotFoundValidationWorks()
+    {
+        ErrorDetails value = new BetaEligibilityListNotFoundErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaEligibilityListFileRetiredValidationWorks()
+    {
+        ErrorDetails value = new BetaEligibilityListFileRetiredErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
     public void BetaGrantRequiredValidationWorks()
     {
         ErrorDetails value = new ExternalStorage::BetaGrantRequiredErrorDetails();
@@ -630,13 +652,6 @@ public class ErrorDetailsTest : TestBase
     public void BetaStorageAlreadyRegisteredValidationWorks()
     {
         ErrorDetails value = new ExternalStorage::BetaStorageAlreadyRegisteredErrorDetails();
-        value.Validate();
-    }
-
-    [Fact]
-    public void BetaAuthorizationCheckUnavailableValidationWorks()
-    {
-        ErrorDetails value = new BetaAuthorizationCheckUnavailableErrorDetails();
         value.Validate();
     }
 
@@ -813,6 +828,15 @@ public class ErrorDetailsTest : TestBase
     public void BetaHumanReviewOnWithExternalStorageValidationWorks()
     {
         ErrorDetails value = new BetaHumanReviewOnWithExternalStorageErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaStorageCapacityReachedValidationWorks()
+    {
+        ErrorDetails value = new ExternalStorage::BetaStorageCapacityReachedErrorDetails(
+            "inference_data_privacy.safeguards_storage"
+        );
         value.Validate();
     }
 
@@ -2090,6 +2114,45 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaAuthorizationCheckUnavailableSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaAuthorizationCheckUnavailableErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaEligibilityListNotFoundSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaEligibilityListNotFoundErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaEligibilityListFileRetiredSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaEligibilityListFileRetiredErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
     public void BetaGrantRequiredSerializationRoundtripWorks()
     {
         ErrorDetails value = new ExternalStorage::BetaGrantRequiredErrorDetails();
@@ -2145,19 +2208,6 @@ public class ErrorDetailsTest : TestBase
     public void BetaStorageAlreadyRegisteredSerializationRoundtripWorks()
     {
         ErrorDetails value = new ExternalStorage::BetaStorageAlreadyRegisteredErrorDetails();
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
-            element,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void BetaAuthorizationCheckUnavailableSerializationRoundtripWorks()
-    {
-        ErrorDetails value = new BetaAuthorizationCheckUnavailableErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -2472,6 +2522,21 @@ public class ErrorDetailsTest : TestBase
     public void BetaHumanReviewOnWithExternalStorageSerializationRoundtripWorks()
     {
         ErrorDetails value = new BetaHumanReviewOnWithExternalStorageErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaStorageCapacityReachedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new ExternalStorage::BetaStorageCapacityReachedErrorDetails(
+            "inference_data_privacy.safeguards_storage"
+        );
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -3553,6 +3618,27 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaAuthorizationCheckUnavailableErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaAuthorizationCheckUnavailableErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.AuthorizationCheckUnavailable, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaEligibilityListNotFoundErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaEligibilityListNotFoundErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.EligibilityListNotFound, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaEligibilityListFileRetiredErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaEligibilityListFileRetiredErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.EligibilityListFileRetired, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void BetaGrantRequiredErrorCodeWorks()
     {
         ErrorDetails value = new ExternalStorage::BetaGrantRequiredErrorDetails();
@@ -3585,13 +3671,6 @@ public class ErrorDetailsTest : TestBase
     {
         ErrorDetails value = new ExternalStorage::BetaStorageAlreadyRegisteredErrorDetails();
         Assert.Equal(ErrorDetailsErrorCode.StorageAlreadyRegistered, value.ErrorCode.Value());
-    }
-
-    [Fact]
-    public void BetaAuthorizationCheckUnavailableErrorCodeWorks()
-    {
-        ErrorDetails value = new BetaAuthorizationCheckUnavailableErrorDetails();
-        Assert.Equal(ErrorDetailsErrorCode.AuthorizationCheckUnavailable, value.ErrorCode.Value());
     }
 
     [Fact]
@@ -3777,6 +3856,15 @@ public class ErrorDetailsTest : TestBase
             ErrorDetailsErrorCode.HumanReviewOnWithExternalStorage,
             value.ErrorCode.Value()
         );
+    }
+
+    [Fact]
+    public void BetaStorageCapacityReachedErrorCodeWorks()
+    {
+        ErrorDetails value = new ExternalStorage::BetaStorageCapacityReachedErrorDetails(
+            "inference_data_privacy.safeguards_storage"
+        );
+        Assert.Equal(ErrorDetailsErrorCode.StorageCapacityReached, value.ErrorCode.Value());
     }
 
     [Fact]
@@ -4180,12 +4268,14 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.EnvironmentUpdateDisabled)]
     [InlineData(ErrorDetailsErrorCode.HeartbeatPreconditionFailed)]
     [InlineData(ErrorDetailsErrorCode.InvalidMetadata)]
+    [InlineData(ErrorDetailsErrorCode.AuthorizationCheckUnavailable)]
+    [InlineData(ErrorDetailsErrorCode.EligibilityListNotFound)]
+    [InlineData(ErrorDetailsErrorCode.EligibilityListFileRetired)]
     [InlineData(ErrorDetailsErrorCode.GrantRequired)]
     [InlineData(ErrorDetailsErrorCode.OrganizationNotEligible)]
     [InlineData(ErrorDetailsErrorCode.ProviderNotAllowed)]
     [InlineData(ErrorDetailsErrorCode.UnsupportedRegion)]
     [InlineData(ErrorDetailsErrorCode.StorageAlreadyRegistered)]
-    [InlineData(ErrorDetailsErrorCode.AuthorizationCheckUnavailable)]
     [InlineData(ErrorDetailsErrorCode.InvalidStorageArn)]
     [InlineData(ErrorDetailsErrorCode.ExternalStorageInUse)]
     [InlineData(ErrorDetailsErrorCode.ExternalStorageInWorkspacePolicy)]
@@ -4209,6 +4299,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.ExternalStorageNotAvailable)]
     [InlineData(ErrorDetailsErrorCode.HumanReviewNotAvailable)]
     [InlineData(ErrorDetailsErrorCode.HumanReviewOnWithExternalStorage)]
+    [InlineData(ErrorDetailsErrorCode.StorageCapacityReached)]
     [InlineData(ErrorDetailsErrorCode.StorageNotAttachable)]
     [InlineData(ErrorDetailsErrorCode.TranscriptsStorageRequired)]
     [InlineData(ErrorDetailsErrorCode.StorageAttachLimitReached)]
@@ -4475,6 +4566,21 @@ public class ErrorDetailsErrorCodeTest : TestBase
         "heartbeat_precondition_failed"
     )]
     [InlineData(ErrorDetailsErrorCode.InvalidMetadata, 67, "invalid_metadata")]
+    [InlineData(
+        ErrorDetailsErrorCode.AuthorizationCheckUnavailable,
+        479660100,
+        "authorization_check_unavailable"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.EligibilityListNotFound,
+        805478569,
+        "eligibility_list_not_found"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.EligibilityListFileRetired,
+        1167985769,
+        "eligibility_list_file_retired"
+    )]
     [InlineData(ErrorDetailsErrorCode.GrantRequired, 1832381458, "grant_required")]
     [InlineData(
         ErrorDetailsErrorCode.OrganizationNotEligible,
@@ -4487,11 +4593,6 @@ public class ErrorDetailsErrorCodeTest : TestBase
         ErrorDetailsErrorCode.StorageAlreadyRegistered,
         1005495766,
         "storage_already_registered"
-    )]
-    [InlineData(
-        ErrorDetailsErrorCode.AuthorizationCheckUnavailable,
-        479660100,
-        "authorization_check_unavailable"
     )]
     [InlineData(ErrorDetailsErrorCode.InvalidStorageArn, 2026729190, "invalid_storage_arn")]
     [InlineData(ErrorDetailsErrorCode.ExternalStorageInUse, 1557296840, "external_storage_in_use")]
@@ -4563,6 +4664,11 @@ public class ErrorDetailsErrorCodeTest : TestBase
         ErrorDetailsErrorCode.HumanReviewOnWithExternalStorage,
         1172875179,
         "human_review_on_with_external_storage"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.StorageCapacityReached,
+        2081805101,
+        "storage_capacity_reached"
     )]
     [InlineData(ErrorDetailsErrorCode.StorageNotAttachable, 681479952, "storage_not_attachable")]
     [InlineData(

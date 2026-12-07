@@ -94,6 +94,9 @@ public sealed record class BetaManagedAgentsMcpOAuthRefreshResponse : JsonModel
         _ = this.Scope;
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(json, "token_endpoint");
+
     public BetaManagedAgentsMcpOAuthRefreshResponse() { }
 
 #pragma warning disable CS8618
@@ -447,7 +450,7 @@ sealed class BetaManagedAgentsMcpOAuthRefreshResponseTokenEndpointAuthConverter
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {

@@ -242,7 +242,7 @@ sealed class BetaFallbacksParamConverter : JsonConverter<BetaFallbacksParam?>
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         try
         {
             var deserialized = JsonSerializer.Deserialize<Default>(element, options);

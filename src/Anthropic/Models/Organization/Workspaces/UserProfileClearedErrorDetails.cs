@@ -9,8 +9,9 @@ using Anthropic.Exceptions;
 namespace Anthropic.Models.Organization.Workspaces;
 
 /// <summary>
-/// Deleting a user profile removed it from the Workspace, and a user profile can't
-/// be attached to that Workspace again. Create a new Workspace for the user profile.
+/// An earlier delete of a user profile removed it from the Workspace, and a user
+/// profile can't be attached to that Workspace again. Create a new Workspace for
+/// the user profile.
 /// </summary>
 [JsonConverter(
     typeof(JsonModelConverter<

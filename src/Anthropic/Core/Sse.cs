@@ -1,6 +1,4 @@
-using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Net.ServerSentEvents;
@@ -18,21 +16,11 @@ static class Sse
         [EnumeratorCancellation] CancellationToken cancellationToken = default
     )
     {
-        using var stream = await response
-            .Content.ReadAsStreamAsync(
-#if NET
-                cancellationToken
-#endif
-            )
+        using var stream = await ResponseStream
+            .Open(response, cancellationToken)
             .ConfigureAwait(false);
 
-        await foreach (
-            var item in Read(
-                SseParser.Create(stream).EnumerateAsync(cancellationToken),
-                response.RequestMessage?.RequestUri,
-                cancellationToken
-            )
-        )
+        await foreach (var item in SseParser.Create(stream).EnumerateAsync(cancellationToken))
         {
             switch (
                 ReferenceEquals(item.EventType, default(SseItem<string>).EventType)
@@ -84,46 +72,6 @@ static class Sse
                         ?? throw new AnthropicInvalidDataException("Message cannot be null");
                     break;
             }
-        }
-    }
-
-    /// <summary>
-    /// Yields the items, and raises the connection error when the connection drops part-way through
-    /// the stream.
-    /// </summary>
-    static async IAsyncEnumerable<TItem> Read<TItem>(
-        IAsyncEnumerable<TItem> items,
-        Uri? requestUri,
-        [EnumeratorCancellation] CancellationToken cancellationToken = default
-    )
-    {
-        var enumerator = items.GetAsyncEnumerator(cancellationToken);
-        try
-        {
-            while (true)
-            {
-                bool hasNext;
-                try
-                {
-                    hasNext = await enumerator.MoveNextAsync().ConfigureAwait(false);
-                }
-                catch (IOException e)
-                {
-                    throw new AnthropicIOException(
-                        requestUri,
-                        new HttpRequestException(e.Message, e)
-                    );
-                }
-                if (!hasNext)
-                {
-                    yield break;
-                }
-                yield return enumerator.Current;
-            }
-        }
-        finally
-        {
-            await enumerator.DisposeAsync().ConfigureAwait(false);
         }
     }
 }

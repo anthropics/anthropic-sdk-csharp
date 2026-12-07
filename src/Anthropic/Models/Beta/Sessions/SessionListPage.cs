@@ -83,9 +83,12 @@ public sealed class SessionListPage(
     }
 
     public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this.Items)),
-            ModelBase.ToStringSerializerOptions
+        FriendlyJsonPrinter.Redact(
+            JsonSerializer.Serialize(
+                FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this.Items)),
+                ModelBase.ToStringSerializerOptions
+            ),
+            "mcp_servers.url"
         );
 
     public override bool Equals(object? obj)

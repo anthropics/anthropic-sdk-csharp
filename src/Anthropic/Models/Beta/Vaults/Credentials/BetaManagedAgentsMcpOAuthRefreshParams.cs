@@ -108,6 +108,14 @@ public sealed record class BetaManagedAgentsMcpOAuthRefreshParams : JsonModel
         _ = this.Scope;
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(
+            json,
+            "refresh_token",
+            "token_endpoint",
+            "token_endpoint_auth.client_secret"
+        );
+
     public BetaManagedAgentsMcpOAuthRefreshParams() { }
 
 #pragma warning disable CS8618
@@ -444,9 +452,12 @@ public record class TokenEndpointAuth : ModelBase
     }
 
     public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(this.Json),
-            ModelBase.ToStringSerializerOptions
+        FriendlyJsonPrinter.Redact(
+            JsonSerializer.Serialize(
+                FriendlyJsonPrinter.PrintValue(this.Json),
+                ModelBase.ToStringSerializerOptions
+            ),
+            "client_secret"
         );
 
     internal override bool OwnsJson() => this._element.OwnsJson(this.Value);
@@ -474,7 +485,7 @@ sealed class TokenEndpointAuthConverter : JsonConverter<TokenEndpointAuth>
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {

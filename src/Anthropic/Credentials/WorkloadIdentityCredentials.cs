@@ -6,6 +6,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using Anthropic.Exceptions;
 
 namespace Anthropic.Credentials;
 
@@ -117,7 +118,7 @@ public sealed class WorkloadIdentityCredentials : IAccessTokenProvider
         }
         catch (HttpRequestException ex)
         {
-            throw new WorkloadIdentityException("Failed to connect to token endpoint.", ex);
+            throw new AnthropicIOException(request.RequestUri, ex);
         }
         catch (OperationCanceledException ex) when (!cancellationToken.IsCancellationRequested)
         {

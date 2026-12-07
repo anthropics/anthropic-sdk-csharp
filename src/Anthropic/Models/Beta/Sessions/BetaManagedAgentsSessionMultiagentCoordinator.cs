@@ -66,6 +66,9 @@ public sealed record class BetaManagedAgentsSessionMultiagentCoordinator : JsonM
         }
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(json, "mcp_servers.url");
+
     public BetaManagedAgentsSessionMultiagentCoordinator()
     {
         this.Type = JsonSerializer.SerializeToElement("coordinator");
@@ -345,9 +348,12 @@ public record class BetaManagedAgentsSessionMultiagentCoordinatorAgent : ModelBa
     }
 
     public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(this.Json),
-            ModelBase.ToStringSerializerOptions
+        FriendlyJsonPrinter.Redact(
+            JsonSerializer.Serialize(
+                FriendlyJsonPrinter.PrintValue(this.Json),
+                ModelBase.ToStringSerializerOptions
+            ),
+            "mcp_servers.url"
         );
 
     internal override bool OwnsJson() => this._element.OwnsJson(this.Value);
@@ -375,7 +381,7 @@ sealed class BetaManagedAgentsSessionMultiagentCoordinatorAgentConverter
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {

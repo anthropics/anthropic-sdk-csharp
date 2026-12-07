@@ -1,5 +1,4 @@
 using System;
-using System.Net.Http;
 using Anthropic.Core;
 using Anthropic.Services.Beta.UserProfiles.Providers.Google;
 
@@ -8,11 +7,6 @@ namespace Anthropic.Services.Beta.UserProfiles.Providers;
 /// <inheritdoc/>
 public sealed class GoogleService : IGoogleService
 {
-    internal static void AddDefaultHeaders(HttpRequestMessage request)
-    {
-        request.Headers.Add("anthropic-beta", "user-profiles-2026-08-18");
-    }
-
     readonly Lazy<IGoogleServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>

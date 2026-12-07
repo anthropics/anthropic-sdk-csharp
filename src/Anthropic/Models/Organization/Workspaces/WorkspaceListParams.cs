@@ -158,6 +158,33 @@ public record class WorkspaceListParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Only the Workspaces with one of these user profiles (`uprof_...`) attached.
+    /// At most 10 IDs. `before_id` isn't accepted with this filter; page forward
+    /// with `after_id`.
+    /// </summary>
+    public IReadOnlyList<string>? UserProfileIds
+    {
+        get
+        {
+            this._rawQueryData.Freeze();
+            return this._rawQueryData.GetNullableStruct<ImmutableArray<string>>("user_profile_ids");
+        }
+        init
+        {
+            if (value == null)
+            {
+                this._rawQueryData.Remove("user_profile_ids");
+                return;
+            }
+
+            this._rawQueryData.Set<ImmutableArray<string>?>(
+                "user_profile_ids",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
     public WorkspaceListParams() { }
 
 #pragma warning disable CS8618
@@ -238,7 +265,15 @@ public record class WorkspaceListParams : ParamsBase
     internal override string Route => "/v1/organizations/workspaces";
 
     internal override IReadOnlyList<string> QueryParams =>
-        ["after_id", "before_id", "ids", "include_archived", "include_default", "limit"];
+        [
+            "after_id",
+            "before_id",
+            "ids",
+            "include_archived",
+            "include_default",
+            "limit",
+            "user_profile_ids",
+        ];
 
     internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
     {

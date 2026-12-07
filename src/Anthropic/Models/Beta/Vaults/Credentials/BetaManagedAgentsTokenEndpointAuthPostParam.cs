@@ -57,6 +57,9 @@ public sealed record class BetaManagedAgentsTokenEndpointAuthPostParam : JsonMod
         }
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(json, "client_secret");
+
     public BetaManagedAgentsTokenEndpointAuthPostParam()
     {
         this.Type = JsonSerializer.SerializeToElement("client_secret_post");

@@ -9,7 +9,7 @@ using Anthropic.Exceptions;
 namespace Anthropic.Models.Beta.Compliance.Review.Items;
 
 /// <summary>
-/// An API key.
+/// An API key, when the message is attributed to no user or service account.
 /// </summary>
 [JsonConverter(
     typeof(JsonModelConverter<BetaComplianceReviewApiActor, BetaComplianceReviewApiActorFromRaw>)

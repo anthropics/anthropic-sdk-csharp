@@ -13,6 +13,7 @@ using Anthropic.Models.Beta.Organization.ExternalStorage;
 using Anthropic.Models.Beta.Organization.RbacGroups;
 using Anthropic.Models.Beta.Organization.SpendLimits;
 using Anthropic.Models.Beta.Organization.Users;
+using Anthropic.Models.Beta.UserProfiles.EligibilityLists;
 using Anthropic.Models.Organization;
 using Anthropic.Models.Organization.ExternalKeys;
 using Anthropic.Models.Organization.Invites;
@@ -185,6 +186,12 @@ public record class ErrorDetails : ModelBase
                     ErrorDetailsErrorCode.HeartbeatPreconditionFailed,
                 Environments::BetaInvalidMetadataErrorDetails _ =>
                     ErrorDetailsErrorCode.InvalidMetadata,
+                BetaAuthorizationCheckUnavailableErrorDetails _ =>
+                    ErrorDetailsErrorCode.AuthorizationCheckUnavailable,
+                BetaEligibilityListNotFoundErrorDetails _ =>
+                    ErrorDetailsErrorCode.EligibilityListNotFound,
+                BetaEligibilityListFileRetiredErrorDetails _ =>
+                    ErrorDetailsErrorCode.EligibilityListFileRetired,
                 BetaGrantRequiredErrorDetails _ => ErrorDetailsErrorCode.GrantRequired,
                 BetaOrganizationNotEligibleErrorDetails _ =>
                     ErrorDetailsErrorCode.OrganizationNotEligible,
@@ -192,8 +199,6 @@ public record class ErrorDetails : ModelBase
                 BetaUnsupportedRegionErrorDetails _ => ErrorDetailsErrorCode.UnsupportedRegion,
                 BetaStorageAlreadyRegisteredErrorDetails _ =>
                     ErrorDetailsErrorCode.StorageAlreadyRegistered,
-                BetaAuthorizationCheckUnavailableErrorDetails _ =>
-                    ErrorDetailsErrorCode.AuthorizationCheckUnavailable,
                 BetaInvalidStorageArnErrorDetails _ => ErrorDetailsErrorCode.InvalidStorageArn,
                 BetaExternalStorageInUseErrorDetails _ =>
                     ErrorDetailsErrorCode.ExternalStorageInUse,
@@ -231,6 +236,8 @@ public record class ErrorDetails : ModelBase
                     ErrorDetailsErrorCode.HumanReviewNotAvailable,
                 Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ =>
                     ErrorDetailsErrorCode.HumanReviewOnWithExternalStorage,
+                BetaStorageCapacityReachedErrorDetails _ =>
+                    ErrorDetailsErrorCode.StorageCapacityReached,
                 BetaStorageNotAttachableErrorDetails _ =>
                     ErrorDetailsErrorCode.StorageNotAttachable,
                 Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ =>
@@ -375,12 +382,14 @@ public record class ErrorDetails : ModelBase
                 Environments::BetaEnvironmentUpdateDisabledErrorDetails _ => null,
                 BetaHeartbeatPreconditionFailedErrorDetails _ => null,
                 Environments::BetaInvalidMetadataErrorDetails _ => null,
+                BetaAuthorizationCheckUnavailableErrorDetails _ => null,
+                BetaEligibilityListNotFoundErrorDetails _ => null,
+                BetaEligibilityListFileRetiredErrorDetails _ => null,
                 BetaGrantRequiredErrorDetails _ => null,
                 BetaOrganizationNotEligibleErrorDetails _ => null,
                 BetaProviderNotAllowedErrorDetails _ => null,
                 BetaUnsupportedRegionErrorDetails _ => null,
                 BetaStorageAlreadyRegisteredErrorDetails _ => null,
-                BetaAuthorizationCheckUnavailableErrorDetails _ => null,
                 BetaInvalidStorageArnErrorDetails _ => null,
                 BetaExternalStorageInUseErrorDetails _ => null,
                 BetaExternalStorageInWorkspacePolicyErrorDetails _ => null,
@@ -404,6 +413,7 @@ public record class ErrorDetails : ModelBase
                 BetaExternalStorageNotAvailableErrorDetails _ => null,
                 BetaHumanReviewNotAvailableErrorDetails _ => null,
                 Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => null,
+                BetaStorageCapacityReachedErrorDetails _ => null,
                 BetaStorageNotAttachableErrorDetails _ => null,
                 Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => null,
                 BetaStorageAttachLimitReachedErrorDetails _ => null,
@@ -525,12 +535,14 @@ public record class ErrorDetails : ModelBase
                 Environments::BetaEnvironmentUpdateDisabledErrorDetails _ => null,
                 BetaHeartbeatPreconditionFailedErrorDetails _ => null,
                 Environments::BetaInvalidMetadataErrorDetails _ => null,
+                BetaAuthorizationCheckUnavailableErrorDetails _ => null,
+                BetaEligibilityListNotFoundErrorDetails _ => null,
+                BetaEligibilityListFileRetiredErrorDetails _ => null,
                 BetaGrantRequiredErrorDetails _ => null,
                 BetaOrganizationNotEligibleErrorDetails _ => null,
                 BetaProviderNotAllowedErrorDetails _ => null,
                 BetaUnsupportedRegionErrorDetails _ => null,
                 BetaStorageAlreadyRegisteredErrorDetails _ => null,
-                BetaAuthorizationCheckUnavailableErrorDetails _ => null,
                 BetaInvalidStorageArnErrorDetails _ => null,
                 BetaExternalStorageInUseErrorDetails _ => null,
                 BetaExternalStorageInWorkspacePolicyErrorDetails _ => null,
@@ -554,6 +566,7 @@ public record class ErrorDetails : ModelBase
                 BetaExternalStorageNotAvailableErrorDetails _ => null,
                 BetaHumanReviewNotAvailableErrorDetails _ => null,
                 Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => null,
+                BetaStorageCapacityReachedErrorDetails _ => null,
                 BetaStorageNotAttachableErrorDetails _ => null,
                 Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => null,
                 BetaStorageAttachLimitReachedErrorDetails _ => null,
@@ -678,12 +691,14 @@ public record class ErrorDetails : ModelBase
                 Environments::BetaEnvironmentUpdateDisabledErrorDetails _ => null,
                 BetaHeartbeatPreconditionFailedErrorDetails _ => null,
                 Environments::BetaInvalidMetadataErrorDetails _ => null,
+                BetaAuthorizationCheckUnavailableErrorDetails _ => null,
+                BetaEligibilityListNotFoundErrorDetails _ => null,
+                BetaEligibilityListFileRetiredErrorDetails _ => null,
                 BetaGrantRequiredErrorDetails _ => null,
                 BetaOrganizationNotEligibleErrorDetails _ => null,
                 BetaProviderNotAllowedErrorDetails _ => null,
                 BetaUnsupportedRegionErrorDetails _ => null,
                 BetaStorageAlreadyRegisteredErrorDetails _ => null,
-                BetaAuthorizationCheckUnavailableErrorDetails _ => null,
                 BetaInvalidStorageArnErrorDetails _ => null,
                 BetaExternalStorageInUseErrorDetails _ => null,
                 BetaExternalStorageInWorkspacePolicyErrorDetails _ => null,
@@ -707,6 +722,7 @@ public record class ErrorDetails : ModelBase
                 BetaExternalStorageNotAvailableErrorDetails _ => null,
                 BetaHumanReviewNotAvailableErrorDetails _ => null,
                 Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => null,
+                BetaStorageCapacityReachedErrorDetails _ => null,
                 BetaStorageNotAttachableErrorDetails _ => null,
                 Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => null,
                 BetaStorageAttachLimitReachedErrorDetails _ => null,
@@ -1317,6 +1333,30 @@ public record class ErrorDetails : ModelBase
         this._element = element;
     }
 
+    public ErrorDetails(
+        BetaAuthorizationCheckUnavailableErrorDetails value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaEligibilityListNotFoundErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(
+        BetaEligibilityListFileRetiredErrorDetails value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
     public ErrorDetails(BetaGrantRequiredErrorDetails value, JsonElement? element = null)
     {
         this.Value = value;
@@ -1342,15 +1382,6 @@ public record class ErrorDetails : ModelBase
     }
 
     public ErrorDetails(BetaStorageAlreadyRegisteredErrorDetails value, JsonElement? element = null)
-    {
-        this.Value = value;
-        this._element = element;
-    }
-
-    public ErrorDetails(
-        BetaAuthorizationCheckUnavailableErrorDetails value,
-        JsonElement? element = null
-    )
     {
         this.Value = value;
         this._element = element;
@@ -1522,6 +1553,12 @@ public record class ErrorDetails : ModelBase
         Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails value,
         JsonElement? element = null
     )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaStorageCapacityReachedErrorDetails value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -3567,6 +3604,75 @@ public record class ErrorDetails : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaAuthorizationCheckUnavailableErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaAuthorizationCheckUnavailable(out var value)) {
+    ///     // `value` is of type `BetaAuthorizationCheckUnavailableErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaAuthorizationCheckUnavailable(
+        [NotNullWhen(true)] out BetaAuthorizationCheckUnavailableErrorDetails? value
+    )
+    {
+        value = this.Value as BetaAuthorizationCheckUnavailableErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaEligibilityListNotFoundErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaEligibilityListNotFound(out var value)) {
+    ///     // `value` is of type `BetaEligibilityListNotFoundErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaEligibilityListNotFound(
+        [NotNullWhen(true)] out BetaEligibilityListNotFoundErrorDetails? value
+    )
+    {
+        value = this.Value as BetaEligibilityListNotFoundErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaEligibilityListFileRetiredErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaEligibilityListFileRetired(out var value)) {
+    ///     // `value` is of type `BetaEligibilityListFileRetiredErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaEligibilityListFileRetired(
+        [NotNullWhen(true)] out BetaEligibilityListFileRetiredErrorDetails? value
+    )
+    {
+        value = this.Value as BetaEligibilityListFileRetiredErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
     /// type <see cref="BetaGrantRequiredErrorDetails"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
@@ -3677,29 +3783,6 @@ public record class ErrorDetails : ModelBase
     )
     {
         value = this.Value as BetaStorageAlreadyRegisteredErrorDetails;
-        return value != null;
-    }
-
-    /// <summary>
-    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="BetaAuthorizationCheckUnavailableErrorDetails"/>.
-    ///
-    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
-    ///
-    /// <example>
-    /// <code>
-    /// if (instance.TryPickBetaAuthorizationCheckUnavailable(out var value)) {
-    ///     // `value` is of type `BetaAuthorizationCheckUnavailableErrorDetails`
-    ///     Console.WriteLine(value);
-    /// }
-    /// </code>
-    /// </example>
-    /// </summary>
-    public bool TryPickBetaAuthorizationCheckUnavailable(
-        [NotNullWhen(true)] out BetaAuthorizationCheckUnavailableErrorDetails? value
-    )
-    {
-        value = this.Value as BetaAuthorizationCheckUnavailableErrorDetails;
         return value != null;
     }
 
@@ -4227,6 +4310,29 @@ public record class ErrorDetails : ModelBase
     )
     {
         value = this.Value as Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaStorageCapacityReachedErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaStorageCapacityReached(out var value)) {
+    ///     // `value` is of type `BetaStorageCapacityReachedErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaStorageCapacityReached(
+        [NotNullWhen(true)] out BetaStorageCapacityReachedErrorDetails? value
+    )
+    {
+        value = this.Value as BetaStorageCapacityReachedErrorDetails;
         return value != null;
     }
 
@@ -5056,12 +5162,14 @@ public record class ErrorDetails : ModelBase
     ///     (Environments::BetaEnvironmentUpdateDisabledErrorDetails value) =&gt; {...},
     ///     (BetaHeartbeatPreconditionFailedErrorDetails value) =&gt; {...},
     ///     (Environments::BetaInvalidMetadataErrorDetails value) =&gt; {...},
+    ///     (BetaAuthorizationCheckUnavailableErrorDetails value) =&gt; {...},
+    ///     (BetaEligibilityListNotFoundErrorDetails value) =&gt; {...},
+    ///     (BetaEligibilityListFileRetiredErrorDetails value) =&gt; {...},
     ///     (BetaGrantRequiredErrorDetails value) =&gt; {...},
     ///     (BetaOrganizationNotEligibleErrorDetails value) =&gt; {...},
     ///     (BetaProviderNotAllowedErrorDetails value) =&gt; {...},
     ///     (BetaUnsupportedRegionErrorDetails value) =&gt; {...},
     ///     (BetaStorageAlreadyRegisteredErrorDetails value) =&gt; {...},
-    ///     (BetaAuthorizationCheckUnavailableErrorDetails value) =&gt; {...},
     ///     (BetaInvalidStorageArnErrorDetails value) =&gt; {...},
     ///     (BetaExternalStorageInUseErrorDetails value) =&gt; {...},
     ///     (BetaExternalStorageInWorkspacePolicyErrorDetails value) =&gt; {...},
@@ -5085,6 +5193,7 @@ public record class ErrorDetails : ModelBase
     ///     (BetaExternalStorageNotAvailableErrorDetails value) =&gt; {...},
     ///     (BetaHumanReviewNotAvailableErrorDetails value) =&gt; {...},
     ///     (Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails value) =&gt; {...},
+    ///     (BetaStorageCapacityReachedErrorDetails value) =&gt; {...},
     ///     (BetaStorageNotAttachableErrorDetails value) =&gt; {...},
     ///     (Workspaces::BetaTranscriptsStorageRequiredErrorDetails value) =&gt; {...},
     ///     (BetaStorageAttachLimitReachedErrorDetails value) =&gt; {...},
@@ -5200,12 +5309,14 @@ public record class ErrorDetails : ModelBase
         Action<Environments::BetaEnvironmentUpdateDisabledErrorDetails> betaEnvironmentUpdateDisabled,
         Action<BetaHeartbeatPreconditionFailedErrorDetails> betaHeartbeatPreconditionFailed,
         Action<Environments::BetaInvalidMetadataErrorDetails> betaInvalidMetadata,
+        Action<BetaAuthorizationCheckUnavailableErrorDetails> betaAuthorizationCheckUnavailable,
+        Action<BetaEligibilityListNotFoundErrorDetails> betaEligibilityListNotFound,
+        Action<BetaEligibilityListFileRetiredErrorDetails> betaEligibilityListFileRetired,
         Action<BetaGrantRequiredErrorDetails> betaGrantRequired,
         Action<BetaOrganizationNotEligibleErrorDetails> betaOrganizationNotEligible,
         Action<BetaProviderNotAllowedErrorDetails> betaProviderNotAllowed,
         Action<BetaUnsupportedRegionErrorDetails> betaUnsupportedRegion,
         Action<BetaStorageAlreadyRegisteredErrorDetails> betaStorageAlreadyRegistered,
-        Action<BetaAuthorizationCheckUnavailableErrorDetails> betaAuthorizationCheckUnavailable,
         Action<BetaInvalidStorageArnErrorDetails> betaInvalidStorageArn,
         Action<BetaExternalStorageInUseErrorDetails> betaExternalStorageInUse,
         Action<BetaExternalStorageInWorkspacePolicyErrorDetails> betaExternalStorageInWorkspacePolicy,
@@ -5229,6 +5340,7 @@ public record class ErrorDetails : ModelBase
         Action<BetaExternalStorageNotAvailableErrorDetails> betaExternalStorageNotAvailable,
         Action<BetaHumanReviewNotAvailableErrorDetails> betaHumanReviewNotAvailable,
         Action<Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails> betaHumanReviewOnWithExternalStorage,
+        Action<BetaStorageCapacityReachedErrorDetails> betaStorageCapacityReached,
         Action<BetaStorageNotAttachableErrorDetails> betaStorageNotAttachable,
         Action<Workspaces::BetaTranscriptsStorageRequiredErrorDetails> betaTranscriptsStorageRequired,
         Action<BetaStorageAttachLimitReachedErrorDetails> betaStorageAttachLimitReached,
@@ -5499,6 +5611,15 @@ public record class ErrorDetails : ModelBase
             case Environments::BetaInvalidMetadataErrorDetails value:
                 betaInvalidMetadata(value);
                 break;
+            case BetaAuthorizationCheckUnavailableErrorDetails value:
+                betaAuthorizationCheckUnavailable(value);
+                break;
+            case BetaEligibilityListNotFoundErrorDetails value:
+                betaEligibilityListNotFound(value);
+                break;
+            case BetaEligibilityListFileRetiredErrorDetails value:
+                betaEligibilityListFileRetired(value);
+                break;
             case BetaGrantRequiredErrorDetails value:
                 betaGrantRequired(value);
                 break;
@@ -5513,9 +5634,6 @@ public record class ErrorDetails : ModelBase
                 break;
             case BetaStorageAlreadyRegisteredErrorDetails value:
                 betaStorageAlreadyRegistered(value);
-                break;
-            case BetaAuthorizationCheckUnavailableErrorDetails value:
-                betaAuthorizationCheckUnavailable(value);
                 break;
             case BetaInvalidStorageArnErrorDetails value:
                 betaInvalidStorageArn(value);
@@ -5585,6 +5703,9 @@ public record class ErrorDetails : ModelBase
                 break;
             case Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails value:
                 betaHumanReviewOnWithExternalStorage(value);
+                break;
+            case BetaStorageCapacityReachedErrorDetails value:
+                betaStorageCapacityReached(value);
                 break;
             case BetaStorageNotAttachableErrorDetails value:
                 betaStorageNotAttachable(value);
@@ -5782,12 +5903,14 @@ public record class ErrorDetails : ModelBase
     ///     (Environments::BetaEnvironmentUpdateDisabledErrorDetails value) =&gt; {...},
     ///     (BetaHeartbeatPreconditionFailedErrorDetails value) =&gt; {...},
     ///     (Environments::BetaInvalidMetadataErrorDetails value) =&gt; {...},
+    ///     (BetaAuthorizationCheckUnavailableErrorDetails value) =&gt; {...},
+    ///     (BetaEligibilityListNotFoundErrorDetails value) =&gt; {...},
+    ///     (BetaEligibilityListFileRetiredErrorDetails value) =&gt; {...},
     ///     (BetaGrantRequiredErrorDetails value) =&gt; {...},
     ///     (BetaOrganizationNotEligibleErrorDetails value) =&gt; {...},
     ///     (BetaProviderNotAllowedErrorDetails value) =&gt; {...},
     ///     (BetaUnsupportedRegionErrorDetails value) =&gt; {...},
     ///     (BetaStorageAlreadyRegisteredErrorDetails value) =&gt; {...},
-    ///     (BetaAuthorizationCheckUnavailableErrorDetails value) =&gt; {...},
     ///     (BetaInvalidStorageArnErrorDetails value) =&gt; {...},
     ///     (BetaExternalStorageInUseErrorDetails value) =&gt; {...},
     ///     (BetaExternalStorageInWorkspacePolicyErrorDetails value) =&gt; {...},
@@ -5811,6 +5934,7 @@ public record class ErrorDetails : ModelBase
     ///     (BetaExternalStorageNotAvailableErrorDetails value) =&gt; {...},
     ///     (BetaHumanReviewNotAvailableErrorDetails value) =&gt; {...},
     ///     (Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails value) =&gt; {...},
+    ///     (BetaStorageCapacityReachedErrorDetails value) =&gt; {...},
     ///     (BetaStorageNotAttachableErrorDetails value) =&gt; {...},
     ///     (Workspaces::BetaTranscriptsStorageRequiredErrorDetails value) =&gt; {...},
     ///     (BetaStorageAttachLimitReachedErrorDetails value) =&gt; {...},
@@ -5944,12 +6068,14 @@ public record class ErrorDetails : ModelBase
         > betaEnvironmentUpdateDisabled,
         Func<BetaHeartbeatPreconditionFailedErrorDetails, T> betaHeartbeatPreconditionFailed,
         Func<Environments::BetaInvalidMetadataErrorDetails, T> betaInvalidMetadata,
+        Func<BetaAuthorizationCheckUnavailableErrorDetails, T> betaAuthorizationCheckUnavailable,
+        Func<BetaEligibilityListNotFoundErrorDetails, T> betaEligibilityListNotFound,
+        Func<BetaEligibilityListFileRetiredErrorDetails, T> betaEligibilityListFileRetired,
         Func<BetaGrantRequiredErrorDetails, T> betaGrantRequired,
         Func<BetaOrganizationNotEligibleErrorDetails, T> betaOrganizationNotEligible,
         Func<BetaProviderNotAllowedErrorDetails, T> betaProviderNotAllowed,
         Func<BetaUnsupportedRegionErrorDetails, T> betaUnsupportedRegion,
         Func<BetaStorageAlreadyRegisteredErrorDetails, T> betaStorageAlreadyRegistered,
-        Func<BetaAuthorizationCheckUnavailableErrorDetails, T> betaAuthorizationCheckUnavailable,
         Func<BetaInvalidStorageArnErrorDetails, T> betaInvalidStorageArn,
         Func<BetaExternalStorageInUseErrorDetails, T> betaExternalStorageInUse,
         Func<
@@ -5982,6 +6108,7 @@ public record class ErrorDetails : ModelBase
             Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails,
             T
         > betaHumanReviewOnWithExternalStorage,
+        Func<BetaStorageCapacityReachedErrorDetails, T> betaStorageCapacityReached,
         Func<BetaStorageNotAttachableErrorDetails, T> betaStorageNotAttachable,
         Func<
             Workspaces::BetaTranscriptsStorageRequiredErrorDetails,
@@ -6155,13 +6282,17 @@ public record class ErrorDetails : ModelBase
                 value
             ),
             Environments::BetaInvalidMetadataErrorDetails value => betaInvalidMetadata(value),
+            BetaAuthorizationCheckUnavailableErrorDetails value =>
+                betaAuthorizationCheckUnavailable(value),
+            BetaEligibilityListNotFoundErrorDetails value => betaEligibilityListNotFound(value),
+            BetaEligibilityListFileRetiredErrorDetails value => betaEligibilityListFileRetired(
+                value
+            ),
             BetaGrantRequiredErrorDetails value => betaGrantRequired(value),
             BetaOrganizationNotEligibleErrorDetails value => betaOrganizationNotEligible(value),
             BetaProviderNotAllowedErrorDetails value => betaProviderNotAllowed(value),
             BetaUnsupportedRegionErrorDetails value => betaUnsupportedRegion(value),
             BetaStorageAlreadyRegisteredErrorDetails value => betaStorageAlreadyRegistered(value),
-            BetaAuthorizationCheckUnavailableErrorDetails value =>
-                betaAuthorizationCheckUnavailable(value),
             BetaInvalidStorageArnErrorDetails value => betaInvalidStorageArn(value),
             BetaExternalStorageInUseErrorDetails value => betaExternalStorageInUse(value),
             BetaExternalStorageInWorkspacePolicyErrorDetails value =>
@@ -6198,6 +6329,7 @@ public record class ErrorDetails : ModelBase
             BetaHumanReviewNotAvailableErrorDetails value => betaHumanReviewNotAvailable(value),
             Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails value =>
                 betaHumanReviewOnWithExternalStorage(value),
+            BetaStorageCapacityReachedErrorDetails value => betaStorageCapacityReached(value),
             BetaStorageNotAttachableErrorDetails value => betaStorageNotAttachable(value),
             Workspaces::BetaTranscriptsStorageRequiredErrorDetails value =>
                 betaTranscriptsStorageRequired(value),
@@ -6519,6 +6651,17 @@ public record class ErrorDetails : ModelBase
         Environments::BetaInvalidMetadataErrorDetails value
     ) => new(value);
 
+    public static implicit operator ErrorDetails(
+        BetaAuthorizationCheckUnavailableErrorDetails value
+    ) => new(value);
+
+    public static implicit operator ErrorDetails(BetaEligibilityListNotFoundErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(
+        BetaEligibilityListFileRetiredErrorDetails value
+    ) => new(value);
+
     public static implicit operator ErrorDetails(BetaGrantRequiredErrorDetails value) => new(value);
 
     public static implicit operator ErrorDetails(BetaOrganizationNotEligibleErrorDetails value) =>
@@ -6532,10 +6675,6 @@ public record class ErrorDetails : ModelBase
 
     public static implicit operator ErrorDetails(BetaStorageAlreadyRegisteredErrorDetails value) =>
         new(value);
-
-    public static implicit operator ErrorDetails(
-        BetaAuthorizationCheckUnavailableErrorDetails value
-    ) => new(value);
 
     public static implicit operator ErrorDetails(BetaInvalidStorageArnErrorDetails value) =>
         new(value);
@@ -6613,6 +6752,9 @@ public record class ErrorDetails : ModelBase
     public static implicit operator ErrorDetails(
         Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails value
     ) => new(value);
+
+    public static implicit operator ErrorDetails(BetaStorageCapacityReachedErrorDetails value) =>
+        new(value);
 
     public static implicit operator ErrorDetails(BetaStorageNotAttachableErrorDetails value) =>
         new(value);
@@ -6825,12 +6967,14 @@ public record class ErrorDetails : ModelBase
             (betaEnvironmentUpdateDisabled) => betaEnvironmentUpdateDisabled.Validate(),
             (betaHeartbeatPreconditionFailed) => betaHeartbeatPreconditionFailed.Validate(),
             (betaInvalidMetadata) => betaInvalidMetadata.Validate(),
+            (betaAuthorizationCheckUnavailable) => betaAuthorizationCheckUnavailable.Validate(),
+            (betaEligibilityListNotFound) => betaEligibilityListNotFound.Validate(),
+            (betaEligibilityListFileRetired) => betaEligibilityListFileRetired.Validate(),
             (betaGrantRequired) => betaGrantRequired.Validate(),
             (betaOrganizationNotEligible) => betaOrganizationNotEligible.Validate(),
             (betaProviderNotAllowed) => betaProviderNotAllowed.Validate(),
             (betaUnsupportedRegion) => betaUnsupportedRegion.Validate(),
             (betaStorageAlreadyRegistered) => betaStorageAlreadyRegistered.Validate(),
-            (betaAuthorizationCheckUnavailable) => betaAuthorizationCheckUnavailable.Validate(),
             (betaInvalidStorageArn) => betaInvalidStorageArn.Validate(),
             (betaExternalStorageInUse) => betaExternalStorageInUse.Validate(),
             (betaExternalStorageInWorkspacePolicy) =>
@@ -6857,6 +7001,7 @@ public record class ErrorDetails : ModelBase
             (betaHumanReviewNotAvailable) => betaHumanReviewNotAvailable.Validate(),
             (betaHumanReviewOnWithExternalStorage) =>
                 betaHumanReviewOnWithExternalStorage.Validate(),
+            (betaStorageCapacityReached) => betaStorageCapacityReached.Validate(),
             (betaStorageNotAttachable) => betaStorageNotAttachable.Validate(),
             (betaTranscriptsStorageRequired) => betaTranscriptsStorageRequired.Validate(),
             (betaStorageAttachLimitReached) => betaStorageAttachLimitReached.Validate(),
@@ -7002,67 +7147,70 @@ public record class ErrorDetails : ModelBase
             Environments::BetaEnvironmentUpdateDisabledErrorDetails _ => 75,
             BetaHeartbeatPreconditionFailedErrorDetails _ => 76,
             Environments::BetaInvalidMetadataErrorDetails _ => 77,
-            BetaGrantRequiredErrorDetails _ => 78,
-            BetaOrganizationNotEligibleErrorDetails _ => 79,
-            BetaProviderNotAllowedErrorDetails _ => 80,
-            BetaUnsupportedRegionErrorDetails _ => 81,
-            BetaStorageAlreadyRegisteredErrorDetails _ => 82,
-            BetaAuthorizationCheckUnavailableErrorDetails _ => 83,
-            BetaInvalidStorageArnErrorDetails _ => 84,
-            BetaExternalStorageInUseErrorDetails _ => 85,
-            BetaExternalStorageInWorkspacePolicyErrorDetails _ => 86,
-            BetaStorageVerificationFailedErrorDetails _ => 87,
-            BetaCmekNotApprovedErrorDetails _ => 88,
-            BetaExternalKeyNotFoundErrorDetails _ => 89,
-            BetaExternalKeyProviderMismatchErrorDetails _ => 90,
-            BetaGcpProjectNotVerifiedErrorDetails _ => 91,
-            BetaRegionNotSupportedErrorDetails _ => 92,
-            BetaStorageNotApprovedErrorDetails _ => 93,
-            BetaGcpProjectControlledByAnotherOrganizationErrorDetails _ => 94,
-            BetaStorageInUseErrorDetails _ => 95,
-            BetaCannotSignOutPrimaryOwnerErrorDetails _ => 96,
-            BetaCannotSignOutSelfErrorDetails _ => 97,
-            BetaOrganizationNotEnrolledInBetaErrorDetails _ => 98,
-            BetaCannotSignOutManagedMemberErrorDetails _ => 99,
-            BetaCannotSignOutMembershipAdminErrorDetails _ => 100,
-            BetaCannotSignOutOwnerErrorDetails _ => 101,
-            BetaCannotSignOutPrivilegedMemberErrorDetails _ => 102,
-            BetaApprovalRequiredErrorDetails _ => 103,
-            BetaExternalStorageNotAvailableErrorDetails _ => 104,
-            BetaHumanReviewNotAvailableErrorDetails _ => 105,
-            Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => 106,
-            BetaStorageNotAttachableErrorDetails _ => 107,
-            Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => 108,
-            BetaStorageAttachLimitReachedErrorDetails _ => 109,
-            BetaStorageProfileStillRequiredErrorDetails _ => 110,
-            BetaStorageChangedConcurrentlyErrorDetails _ => 111,
-            Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => 112,
-            BetaReportPageTooLargeErrorDetails _ => 113,
-            BetaTooManyReportGroupsErrorDetails _ => 114,
-            BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => 115,
-            BetaUnsupportedCharsetErrorDetails _ => 116,
-            Plugins::BetaPluginNameTakenErrorDetails _ => 117,
-            Plugins::BetaSkillNameTakenErrorDetails _ => 118,
-            Plugins::BetaRegistrationPendingErrorDetails _ => 119,
-            Plugins::BetaScanFailedErrorDetails _ => 120,
-            Plugins::BetaScanPendingErrorDetails _ => 121,
-            BetaRequestBodyTimeoutErrorDetails _ => 122,
-            BetaSettingsDocumentLimitExceededErrorDetails _ => 123,
-            BetaSettingsHistoryLimitExceededErrorDetails _ => 124,
-            BetaCmekFeatureUnsupportedErrorDetails _ => 125,
-            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 126,
-            BetaRbacGroupOrderLimitExceededErrorDetails _ => 127,
-            BetaRbacGroupNotFoundErrorDetails _ => 128,
-            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 129,
-            BetaApiKeyScopeMissingErrorDetails _ => 130,
-            BetaClaudeTagWritesNotEnabledErrorDetails _ => 131,
-            BetaComplianceConfigurationRestrictedErrorDetails _ => 132,
-            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 133,
-            Environments::BetaEnvironmentNotFoundErrorDetails _ => 134,
-            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 135,
-            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 136,
-            BetaBundleAttachmentNotSupportedErrorDetails _ => 137,
-            BetaBundleOnCallErrorDetails _ => 138,
+            BetaAuthorizationCheckUnavailableErrorDetails _ => 78,
+            BetaEligibilityListNotFoundErrorDetails _ => 79,
+            BetaEligibilityListFileRetiredErrorDetails _ => 80,
+            BetaGrantRequiredErrorDetails _ => 81,
+            BetaOrganizationNotEligibleErrorDetails _ => 82,
+            BetaProviderNotAllowedErrorDetails _ => 83,
+            BetaUnsupportedRegionErrorDetails _ => 84,
+            BetaStorageAlreadyRegisteredErrorDetails _ => 85,
+            BetaInvalidStorageArnErrorDetails _ => 86,
+            BetaExternalStorageInUseErrorDetails _ => 87,
+            BetaExternalStorageInWorkspacePolicyErrorDetails _ => 88,
+            BetaStorageVerificationFailedErrorDetails _ => 89,
+            BetaCmekNotApprovedErrorDetails _ => 90,
+            BetaExternalKeyNotFoundErrorDetails _ => 91,
+            BetaExternalKeyProviderMismatchErrorDetails _ => 92,
+            BetaGcpProjectNotVerifiedErrorDetails _ => 93,
+            BetaRegionNotSupportedErrorDetails _ => 94,
+            BetaStorageNotApprovedErrorDetails _ => 95,
+            BetaGcpProjectControlledByAnotherOrganizationErrorDetails _ => 96,
+            BetaStorageInUseErrorDetails _ => 97,
+            BetaCannotSignOutPrimaryOwnerErrorDetails _ => 98,
+            BetaCannotSignOutSelfErrorDetails _ => 99,
+            BetaOrganizationNotEnrolledInBetaErrorDetails _ => 100,
+            BetaCannotSignOutManagedMemberErrorDetails _ => 101,
+            BetaCannotSignOutMembershipAdminErrorDetails _ => 102,
+            BetaCannotSignOutOwnerErrorDetails _ => 103,
+            BetaCannotSignOutPrivilegedMemberErrorDetails _ => 104,
+            BetaApprovalRequiredErrorDetails _ => 105,
+            BetaExternalStorageNotAvailableErrorDetails _ => 106,
+            BetaHumanReviewNotAvailableErrorDetails _ => 107,
+            Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => 108,
+            BetaStorageCapacityReachedErrorDetails _ => 109,
+            BetaStorageNotAttachableErrorDetails _ => 110,
+            Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => 111,
+            BetaStorageAttachLimitReachedErrorDetails _ => 112,
+            BetaStorageProfileStillRequiredErrorDetails _ => 113,
+            BetaStorageChangedConcurrentlyErrorDetails _ => 114,
+            Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => 115,
+            BetaReportPageTooLargeErrorDetails _ => 116,
+            BetaTooManyReportGroupsErrorDetails _ => 117,
+            BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => 118,
+            BetaUnsupportedCharsetErrorDetails _ => 119,
+            Plugins::BetaPluginNameTakenErrorDetails _ => 120,
+            Plugins::BetaSkillNameTakenErrorDetails _ => 121,
+            Plugins::BetaRegistrationPendingErrorDetails _ => 122,
+            Plugins::BetaScanFailedErrorDetails _ => 123,
+            Plugins::BetaScanPendingErrorDetails _ => 124,
+            BetaRequestBodyTimeoutErrorDetails _ => 125,
+            BetaSettingsDocumentLimitExceededErrorDetails _ => 126,
+            BetaSettingsHistoryLimitExceededErrorDetails _ => 127,
+            BetaCmekFeatureUnsupportedErrorDetails _ => 128,
+            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 129,
+            BetaRbacGroupOrderLimitExceededErrorDetails _ => 130,
+            BetaRbacGroupNotFoundErrorDetails _ => 131,
+            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 132,
+            BetaApiKeyScopeMissingErrorDetails _ => 133,
+            BetaClaudeTagWritesNotEnabledErrorDetails _ => 134,
+            BetaComplianceConfigurationRestrictedErrorDetails _ => 135,
+            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 136,
+            Environments::BetaEnvironmentNotFoundErrorDetails _ => 137,
+            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 138,
+            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 139,
+            BetaBundleAttachmentNotSupportedErrorDetails _ => 140,
+            BetaBundleOnCallErrorDetails _ => 141,
             _ => -1,
         };
     }
@@ -7076,7 +7224,7 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? errorCode;
         try
         {
@@ -8712,6 +8860,69 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
 
                 return new(element);
             }
+            case "authorization_check_unavailable":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaAuthorizationCheckUnavailableErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "eligibility_list_not_found":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaEligibilityListNotFoundErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "eligibility_list_file_retired":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaEligibilityListFileRetiredErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
             case "grant_required":
             {
                 try
@@ -8801,27 +9012,6 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
                 {
                     var deserialized =
                         JsonSerializer.Deserialize<BetaStorageAlreadyRegisteredErrorDetails>(
-                            element,
-                            options
-                        );
-                    if (deserialized != null)
-                    {
-                        return new(deserialized, element);
-                    }
-                }
-                catch (JsonException)
-                {
-                    // ignore
-                }
-
-                return new(element);
-            }
-            case "authorization_check_unavailable":
-            {
-                try
-                {
-                    var deserialized =
-                        JsonSerializer.Deserialize<BetaAuthorizationCheckUnavailableErrorDetails>(
                             element,
                             options
                         );
@@ -9302,6 +9492,27 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
                 {
                     var deserialized =
                         JsonSerializer.Deserialize<Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "storage_capacity_reached":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaStorageCapacityReachedErrorDetails>(
                             element,
                             options
                         );
@@ -10086,12 +10297,14 @@ public enum ErrorDetailsErrorCode
     EnvironmentUpdateDisabled = 65,
     HeartbeatPreconditionFailed = 66,
     InvalidMetadata = 67,
+    AuthorizationCheckUnavailable = 479660100,
+    EligibilityListNotFound = 805478569,
+    EligibilityListFileRetired = 1167985769,
     GrantRequired = 1832381458,
     OrganizationNotEligible = 473330095,
     ProviderNotAllowed = 1396900855,
     UnsupportedRegion = 2119195443,
     StorageAlreadyRegistered = 1005495766,
-    AuthorizationCheckUnavailable = 479660100,
     InvalidStorageArn = 2026729190,
     ExternalStorageInUse = 1557296840,
     ExternalStorageInWorkspacePolicy = 1392417940,
@@ -10115,6 +10328,7 @@ public enum ErrorDetailsErrorCode
     ExternalStorageNotAvailable = 1659550957,
     HumanReviewNotAvailable = 42139857,
     HumanReviewOnWithExternalStorage = 1172875179,
+    StorageCapacityReached = 2081805101,
     StorageNotAttachable = 681479952,
     TranscriptsStorageRequired = 1311301351,
     StorageAttachLimitReached = 1233466145,
@@ -10251,13 +10465,15 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
             "environment_update_disabled" => ErrorDetailsErrorCode.EnvironmentUpdateDisabled,
             "heartbeat_precondition_failed" => ErrorDetailsErrorCode.HeartbeatPreconditionFailed,
             "invalid_metadata" => ErrorDetailsErrorCode.InvalidMetadata,
+            "authorization_check_unavailable" =>
+                ErrorDetailsErrorCode.AuthorizationCheckUnavailable,
+            "eligibility_list_not_found" => ErrorDetailsErrorCode.EligibilityListNotFound,
+            "eligibility_list_file_retired" => ErrorDetailsErrorCode.EligibilityListFileRetired,
             "grant_required" => ErrorDetailsErrorCode.GrantRequired,
             "organization_not_eligible" => ErrorDetailsErrorCode.OrganizationNotEligible,
             "provider_not_allowed" => ErrorDetailsErrorCode.ProviderNotAllowed,
             "unsupported_region" => ErrorDetailsErrorCode.UnsupportedRegion,
             "storage_already_registered" => ErrorDetailsErrorCode.StorageAlreadyRegistered,
-            "authorization_check_unavailable" =>
-                ErrorDetailsErrorCode.AuthorizationCheckUnavailable,
             "invalid_storage_arn" => ErrorDetailsErrorCode.InvalidStorageArn,
             "external_storage_in_use" => ErrorDetailsErrorCode.ExternalStorageInUse,
             "external_storage_in_workspace_policy" =>
@@ -10287,6 +10503,7 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
             "human_review_not_available" => ErrorDetailsErrorCode.HumanReviewNotAvailable,
             "human_review_on_with_external_storage" =>
                 ErrorDetailsErrorCode.HumanReviewOnWithExternalStorage,
+            "storage_capacity_reached" => ErrorDetailsErrorCode.StorageCapacityReached,
             "storage_not_attachable" => ErrorDetailsErrorCode.StorageNotAttachable,
             "transcripts_storage_required" => ErrorDetailsErrorCode.TranscriptsStorageRequired,
             "storage_attach_limit_reached" => ErrorDetailsErrorCode.StorageAttachLimitReached,
@@ -10443,13 +10660,15 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                 ErrorDetailsErrorCode.HeartbeatPreconditionFailed =>
                     "heartbeat_precondition_failed",
                 ErrorDetailsErrorCode.InvalidMetadata => "invalid_metadata",
+                ErrorDetailsErrorCode.AuthorizationCheckUnavailable =>
+                    "authorization_check_unavailable",
+                ErrorDetailsErrorCode.EligibilityListNotFound => "eligibility_list_not_found",
+                ErrorDetailsErrorCode.EligibilityListFileRetired => "eligibility_list_file_retired",
                 ErrorDetailsErrorCode.GrantRequired => "grant_required",
                 ErrorDetailsErrorCode.OrganizationNotEligible => "organization_not_eligible",
                 ErrorDetailsErrorCode.ProviderNotAllowed => "provider_not_allowed",
                 ErrorDetailsErrorCode.UnsupportedRegion => "unsupported_region",
                 ErrorDetailsErrorCode.StorageAlreadyRegistered => "storage_already_registered",
-                ErrorDetailsErrorCode.AuthorizationCheckUnavailable =>
-                    "authorization_check_unavailable",
                 ErrorDetailsErrorCode.InvalidStorageArn => "invalid_storage_arn",
                 ErrorDetailsErrorCode.ExternalStorageInUse => "external_storage_in_use",
                 ErrorDetailsErrorCode.ExternalStorageInWorkspacePolicy =>
@@ -10482,6 +10701,7 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                 ErrorDetailsErrorCode.HumanReviewNotAvailable => "human_review_not_available",
                 ErrorDetailsErrorCode.HumanReviewOnWithExternalStorage =>
                     "human_review_on_with_external_storage",
+                ErrorDetailsErrorCode.StorageCapacityReached => "storage_capacity_reached",
                 ErrorDetailsErrorCode.StorageNotAttachable => "storage_not_attachable",
                 ErrorDetailsErrorCode.TranscriptsStorageRequired => "transcripts_storage_required",
                 ErrorDetailsErrorCode.StorageAttachLimitReached => "storage_attach_limit_reached",

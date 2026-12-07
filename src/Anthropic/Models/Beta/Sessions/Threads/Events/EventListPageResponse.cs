@@ -65,6 +65,9 @@ public sealed record class EventListPageResponse : JsonModel
         _ = this.NextPage;
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(json, "mcp_servers.url");
+
     public EventListPageResponse() { }
 
 #pragma warning disable CS8618

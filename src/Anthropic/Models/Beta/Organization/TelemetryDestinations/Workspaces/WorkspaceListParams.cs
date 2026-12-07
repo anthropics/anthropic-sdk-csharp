@@ -16,7 +16,7 @@ namespace Anthropic.Models.Beta.Organization.TelemetryDestinations.Workspaces;
 /// <para>A destination whose `workspaces.type` is `all` doesn't have a list, so its
 /// page is empty. The list includes archived workspaces.</para>
 ///
-/// <para>See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-workspaces-for-a-destination)
+/// <para>See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination)
 /// to learn more about choosing the workspaces of a destination.</para>
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with

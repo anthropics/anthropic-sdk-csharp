@@ -90,9 +90,26 @@ public class BatchServiceTest : TestBase
                                         {
                                             {
                                                 "location",
-                                                JsonSerializer.SerializeToElement("bar")
+                                                JsonSerializer.Deserialize<JsonElement>(
+                                                    """
+                                                    {
+                                                      "description": "The city and state, e.g. San Francisco, CA",
+                                                      "type": "string"
+                                                    }
+                                                    """
+                                                )
                                             },
-                                            { "unit", JsonSerializer.SerializeToElement("bar") },
+                                            {
+                                                "unit",
+                                                JsonSerializer.Deserialize<JsonElement>(
+                                                    """
+                                                    {
+                                                      "description": "Unit for the output - one of (celsius, fahrenheit)",
+                                                      "type": "string"
+                                                    }
+                                                    """
+                                                )
+                                            },
                                         },
                                         Required = ["location"],
                                     },

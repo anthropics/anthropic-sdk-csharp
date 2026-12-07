@@ -91,6 +91,9 @@ public sealed record class BetaManagedAgentsSessionMultiagent20261001 : JsonMode
         this.Workflows.Validate();
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(json, "mcp_servers.url");
+
     public BetaManagedAgentsSessionMultiagent20261001()
     {
         this.Type = JsonSerializer.SerializeToElement("multiagent_20261001");

@@ -264,6 +264,9 @@ public sealed record class BetaManagedAgentsAgent : JsonModel
         _ = this.Version;
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(json, "mcp_servers.url");
+
     public BetaManagedAgentsAgent()
     {
         this.Type = JsonSerializer.SerializeToElement("agent");
@@ -578,7 +581,7 @@ sealed class SkillConverter : JsonConverter<global::Anthropic.Models.Beta.Agents
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {
@@ -991,7 +994,7 @@ sealed class BetaManagedAgentsAgentToolConverter : JsonConverter<BetaManagedAgen
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {

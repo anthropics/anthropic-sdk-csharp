@@ -95,7 +95,7 @@ public class AnthropicBedrockClientTests : IDisposable
 
         var sent = Assert.Single(wire.Requests);
         Assert.Equal(
-            "https://bedrock.us-east-1.amazonaws.com/anthropic/v1/sessions?statuses%5b%5d=running&statuses%5b%5d=idle",
+            "https://bedrock.us-east-1.amazonaws.com/anthropic/v1/sessions?statuses%5B%5D=running&statuses%5B%5D=idle",
             sent.Uri.AbsoluteUri
         );
         Assert.Contains("/us-east-1/bedrock/aws4_request,", sent.Headers["Authorization"]);

@@ -183,6 +183,9 @@ public sealed record class BetaNewOrganizationWebhookEndpoint : JsonModel
         _ = this.Url;
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(json, "signing_secret", "url");
+
     public BetaNewOrganizationWebhookEndpoint() { }
 
 #pragma warning disable CS8618

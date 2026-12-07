@@ -8,7 +8,7 @@ using Anthropic.Exceptions;
 namespace Anthropic.Models.Beta.Compliance.Review.Items;
 
 /// <summary>
-/// Who sent a message.
+/// Who a message is attributed to.
 /// </summary>
 [JsonConverter(typeof(BetaComplianceReviewActorConverter))]
 public record class BetaComplianceReviewActor : ModelBase
@@ -297,7 +297,7 @@ sealed class BetaComplianceReviewActorConverter : JsonConverter<BetaComplianceRe
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {

@@ -123,8 +123,8 @@ public class BetaToolRunner : IAsyncEnumerable<BetaMessage>
 
     /// <summary>
     /// Replaces the runner's parameters for the next API call.
-    /// When called during iteration, the runner skips auto-appending the current
-    /// assistant message to history for that turn.
+    /// When called during iteration, the runner neither runs the current assistant message's tool
+    /// calls nor auto-appends that message to history for that turn.
     ///
     /// <para>On a message thread, <c>System</c> cannot change. To change it during a run, create
     /// the runner with <c>thread: false</c>.</para>
@@ -156,8 +156,8 @@ public class BetaToolRunner : IAsyncEnumerable<BetaMessage>
 
     /// <summary>
     /// Replaces the runner's parameters using a mutator function.
-    /// When called during iteration, the runner skips auto-appending the current
-    /// assistant message to history for that turn.
+    /// When called during iteration, the runner neither runs the current assistant message's tool
+    /// calls nor auto-appends that message to history for that turn.
     /// </summary>
     public void SetParams(Func<MessageCreateParams, MessageCreateParams> mutator)
     {
@@ -166,8 +166,8 @@ public class BetaToolRunner : IAsyncEnumerable<BetaMessage>
 
     /// <summary>
     /// Appends one or more messages to the conversation history without replacing all params.
-    /// When called during iteration, the runner skips auto-appending the current
-    /// assistant message to history for that turn.
+    /// When called during iteration, the runner neither runs the current assistant message's tool
+    /// calls nor auto-appends that message to history for that turn.
     /// </summary>
     public void PushMessages(params BetaMessageParam[] messages)
     {
@@ -483,15 +483,15 @@ public class BetaToolRunner : IAsyncEnumerable<BetaMessage>
                     _thread.ReplaceMessages(_currentParams.Messages);
             }
 
-            // Execute tools in parallel and collect results in order. Availability is
-            // folded from the live params — not the loop-local snapshot — so a tool_removal
-            // pushed while yielding this turn is honored before dispatch.
-            var toolResults = await ExecuteToolsAsync(
-                    toolUseBlocks,
-                    AvailableToolNames(_currentParams.Messages),
-                    cancellationToken
-                )
-                .ConfigureAwait(false);
+            // Execute tools in parallel and collect results in order.
+            var toolResults = _paramsMutated
+                ? []
+                : await ExecuteToolsAsync(
+                        toolUseBlocks,
+                        AvailableToolNames(_currentParams.Messages),
+                        cancellationToken
+                    )
+                    .ConfigureAwait(false);
 
             messages = HistoryAfter(response, messages);
 
@@ -911,9 +911,7 @@ public class BetaToolRunner : IAsyncEnumerable<BetaMessage>
     /// <summary>
     /// Folds mid-conversation <c>tool_removal</c> / <c>tool_addition</c> blocks in
     /// preceding <c>system</c> messages into the set of runnable tool names currently
-    /// available. Callers pass the live params so a change pushed during the current
-    /// turn is honored at dispatch. MCP references are ignored: those tools execute
-    /// server-side.
+    /// available. MCP references are ignored: those tools execute server-side.
     /// </summary>
     private HashSet<string> AvailableToolNames(IReadOnlyList<BetaMessageParam> messages)
     {

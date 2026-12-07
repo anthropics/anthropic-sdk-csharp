@@ -109,20 +109,13 @@ public class HttpResponse : IDisposable
             this.CancellationToken,
             cancellationToken
         );
-        try
-        {
-            return await JsonSerializer
-                .DeserializeAsync<T>(
-                    await this.ReadAsStream(cts.Token).ConfigureAwait(false),
-                    ModelBase.SerializerOptions,
-                    cts.Token
-                )
-                .ConfigureAwait(false);
-        }
-        catch (HttpRequestException e)
-        {
-            throw new AnthropicIOException(this.RawMessage.RequestMessage?.RequestUri, e);
-        }
+        return await JsonSerializer
+            .DeserializeAsync<T>(
+                await this.ReadAsStream(cts.Token).ConfigureAwait(false),
+                ModelBase.SerializerOptions,
+                cts.Token
+            )
+            .ConfigureAwait(false);
     }
 
     public async Task<Stream> ReadAsStream(Threading::CancellationToken cancellationToken = default)
@@ -131,11 +124,7 @@ public class HttpResponse : IDisposable
             this.CancellationToken,
             cancellationToken
         );
-        return await RawMessage.Content.ReadAsStreamAsync(
-#if NET
-            cts.Token
-#endif
-        ).ConfigureAwait(false);
+        return await ResponseStream.Open(RawMessage, cts.Token).ConfigureAwait(false);
     }
 
     public async Task<string> ReadAsString(Threading::CancellationToken cancellationToken = default)
@@ -144,11 +133,18 @@ public class HttpResponse : IDisposable
             this.CancellationToken,
             cancellationToken
         );
-        return await RawMessage.Content.ReadAsStringAsync(
+        try
+        {
+            return await RawMessage.Content.ReadAsStringAsync(
 #if NET
-            cts.Token
+                cts.Token
 #endif
-        ).ConfigureAwait(false);
+            ).ConfigureAwait(false);
+        }
+        catch (HttpRequestException e)
+        {
+            throw new AnthropicIOException(RawMessage.RequestMessage?.RequestUri, e);
+        }
     }
 
     public void Dispose()

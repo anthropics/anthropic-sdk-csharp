@@ -15,7 +15,7 @@ namespace Anthropic.Models.Beta.Organization.TelemetryDestinations;
 /// Changes to these fields don't change `updated_at`. The values can lag behind the
 /// latest deliveries.</para>
 ///
-/// <para>See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-and-health)
+/// <para>See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health)
 /// to learn how the API delivers spans and when it disables a destination.</para>
 /// </summary>
 [JsonConverter(
@@ -40,7 +40,7 @@ public sealed record class BetaTelemetryDestinationDeliveryHealth : JsonModel
     /// delivery doesn't clear them. If `last_success_at` is later than `last_error_at`,
     /// a delivery has succeeded since this failure.</para>
     ///
-    /// <para>See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-errors)
+    /// <para>See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-errors)
     /// to learn the likely cause of each error.</para>
     /// </summary>
     public required string? LastError
