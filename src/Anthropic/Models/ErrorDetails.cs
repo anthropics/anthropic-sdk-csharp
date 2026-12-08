@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -77,6 +78,10 @@ public record class ErrorDetails : ModelBase
                 Messages::ImageDimensionsTooLargeErrorDetails _ =>
                     ErrorDetailsErrorCode.ImageDimensionsTooLarge,
                 InferenceGeoRequiredErrorDetails _ => ErrorDetailsErrorCode.InferenceGeoRequired,
+                Messages::MediaDownloadFailedErrorDetails _ =>
+                    ErrorDetailsErrorCode.MediaDownloadFailed,
+                Messages::MediaProcessingFailedErrorDetails _ =>
+                    ErrorDetailsErrorCode.MediaProcessingFailed,
                 OrganizationOnHoldErrorDetails _ => ErrorDetailsErrorCode.OrganizationOnHold,
                 OrganizationUrlFetchDisabledErrorDetails _ =>
                     ErrorDetailsErrorCode.OrganizationUrlFetchDisabled,
@@ -301,6 +306,166 @@ public record class ErrorDetails : ModelBase
         }
     }
 
+    public IReadOnlyList<string>? Paths
+    {
+        get
+        {
+            return this.Value switch
+            {
+                Messages::AvailableToolsLimitExceededErrorDetails _ => null,
+                ClaudeCodeKeyCreatorNotMemberErrorDetails _ => null,
+                ClaudeCodeVersionTooOldErrorDetails _ => null,
+                CmekKeyDisabledErrorDetails _ => null,
+                CmekKeyNetworkBlockedErrorDetails _ => null,
+                Messages::CompactionBlockAmbiguousErrorDetails _ => null,
+                Messages::CompactionBlockMisplacedErrorDetails _ => null,
+                Messages::CompactionContentMismatchErrorDetails _ => null,
+                Messages::CompactionIncompleteTurnErrorDetails _ => null,
+                Messages::CompactionNothingToSummarizeErrorDetails _ => null,
+                Messages::CompactionSignatureInvalidErrorDetails _ => null,
+                Messages::CompactionTooManyToolReferencesErrorDetails _ => null,
+                Messages::CompactionToolChangesMismatchErrorDetails _ => null,
+                Messages::ImageDimensionsTooLargeErrorDetails x => x.Paths,
+                InferenceGeoRequiredErrorDetails _ => null,
+                Messages::MediaDownloadFailedErrorDetails x => x.Paths,
+                Messages::MediaProcessingFailedErrorDetails x => x.Paths,
+                OrganizationOnHoldErrorDetails _ => null,
+                OrganizationUrlFetchDisabledErrorDetails _ => null,
+                RequestBodyEncodingInvalidErrorDetails _ => null,
+                RequestBodyEncodingUnsupportedErrorDetails _ => null,
+                Messages::ThreadAlreadyContinuedErrorDetails _ => null,
+                Messages::ThreadContinueInFlightErrorDetails _ => null,
+                Messages::ThreadFingerprintMismatchErrorDetails _ => null,
+                Messages::ThreadUnsupportedRequestErrorDetails _ => null,
+                Messages::ToolNameConflictErrorDetails _ => null,
+                Messages::ToolReferenceUnresolvedErrorDetails _ => null,
+                UserProfileRequiredErrorDetails _ => null,
+                LinkedOrganizationBillingUnavailableErrorDetails _ => null,
+                LinkedOrganizationSpendLimitReachedErrorDetails _ => null,
+                UserProfileBillingNotAuthorizedErrorDetails _ => null,
+                UserProfileNotBillableErrorDetails _ => null,
+                Messages::ThreadNotFoundErrorDetails _ => null,
+                Skills::SkillReadBlockedUndecryptableErrorDetails _ => null,
+                RequestBodyTooLargeAfterDecodingErrorDetails _ => null,
+                ContractSpendLimitReachedErrorDetails _ => null,
+                EnforcedSpendLimitReachedErrorDetails _ => null,
+                RampLimitExceededErrorDetails _ => null,
+                CmekKeyUnreachableErrorDetails _ => null,
+                StorageNotReadyErrorDetails _ => null,
+                Messages::CompactionUnavailableErrorDetails _ => null,
+                WorkspaceHumanReviewDisabledErrorDetails _ => null,
+                Files::StorageQuotaExceededErrorDetails _ => null,
+                Files::FileNotDownloadableErrorDetails _ => null,
+                Files::FileExpiredErrorDetails _ => null,
+                CmekContextUnavailableErrorDetails _ => null,
+                ApiKeys::OrgApiKeyLimitExceededErrorDetails _ => null,
+                ApiKeys::WorkspaceApiKeyLimitExceededErrorDetails _ => null,
+                ApiKeyRequesterUnconfirmedErrorDetails _ => null,
+                SandboxEgressRestrictedErrorDetails _ => null,
+                UserProfileNotFoundErrorDetails _ => null,
+                ExternalKeyInWorkspacePolicyErrorDetails _ => null,
+                AlreadyMemberErrorDetails _ => null,
+                CannotInviteEmailsWithUnverifiedDomainsErrorDetails _ => null,
+                EmailDomainNotAllowedErrorDetails _ => null,
+                InviteAlreadyExistsErrorDetails _ => null,
+                OrgMemberLimitExceededErrorDetails _ => null,
+                RbacGroupGrantsOwnerAccessErrorDetails _ => null,
+                RbacGroupOwnerAccessUnconfirmedErrorDetails _ => null,
+                CannotRemoveLastMemberErrorDetails _ => null,
+                ConcurrentMembershipChangeErrorDetails _ => null,
+                ExternalKeyValidationFailedErrorDetails _ => null,
+                ExternalKeyValidationTimedOutErrorDetails _ => null,
+                KeyProfileMismatchErrorDetails _ => null,
+                WorkspacePolicyViolationErrorDetails _ => null,
+                ExternalKeyChangedErrorDetails _ => null,
+                WorkspaceCreatedIncompleteErrorDetails _ => null,
+                StorageProfileMismatchErrorDetails _ => null,
+                UserProfileClearedErrorDetails _ => null,
+                ChangeOutcomeUnknownErrorDetails _ => null,
+                StorageAttachedDuringArchiveErrorDetails _ => null,
+                WorkspaceMemberLimitExceededErrorDetails _ => null,
+                ComplianceApiInUseErrorDetails _ => null,
+                OrganizationTypeNotSupportedErrorDetails _ => null,
+                ParentOrganizationRequiredErrorDetails _ => null,
+                RbacRoleNotFoundErrorDetails _ => null,
+                Environments::BetaEnvironmentCreateDisabledErrorDetails _ => null,
+                Environments::BetaEnvironmentArchivedErrorDetails _ => null,
+                Environments::BetaInvalidConfigTypeChangeErrorDetails _ => null,
+                Environments::BetaEnvironmentUpdateDisabledErrorDetails _ => null,
+                BetaHeartbeatPreconditionFailedErrorDetails _ => null,
+                Environments::BetaInvalidMetadataErrorDetails _ => null,
+                BetaAuthorizationCheckUnavailableErrorDetails _ => null,
+                BetaEligibilityListNotFoundErrorDetails _ => null,
+                BetaEligibilityListFileRetiredErrorDetails _ => null,
+                BetaGrantRequiredErrorDetails _ => null,
+                BetaOrganizationNotEligibleErrorDetails _ => null,
+                BetaProviderNotAllowedErrorDetails _ => null,
+                BetaUnsupportedRegionErrorDetails _ => null,
+                BetaStorageAlreadyRegisteredErrorDetails _ => null,
+                BetaInvalidStorageArnErrorDetails _ => null,
+                BetaExternalStorageInUseErrorDetails _ => null,
+                BetaExternalStorageInWorkspacePolicyErrorDetails _ => null,
+                BetaStorageVerificationFailedErrorDetails _ => null,
+                BetaCmekNotApprovedErrorDetails _ => null,
+                BetaExternalKeyNotFoundErrorDetails _ => null,
+                BetaExternalKeyProviderMismatchErrorDetails _ => null,
+                BetaGcpProjectNotVerifiedErrorDetails _ => null,
+                BetaRegionNotSupportedErrorDetails _ => null,
+                BetaStorageNotApprovedErrorDetails _ => null,
+                BetaGcpProjectControlledByAnotherOrganizationErrorDetails _ => null,
+                BetaStorageInUseErrorDetails _ => null,
+                BetaCannotSignOutPrimaryOwnerErrorDetails _ => null,
+                BetaCannotSignOutSelfErrorDetails _ => null,
+                BetaOrganizationNotEnrolledInBetaErrorDetails _ => null,
+                BetaCannotSignOutManagedMemberErrorDetails _ => null,
+                BetaCannotSignOutMembershipAdminErrorDetails _ => null,
+                BetaCannotSignOutOwnerErrorDetails _ => null,
+                BetaCannotSignOutPrivilegedMemberErrorDetails _ => null,
+                BetaApprovalRequiredErrorDetails _ => null,
+                BetaExternalStorageNotAvailableErrorDetails _ => null,
+                BetaHumanReviewNotAvailableErrorDetails _ => null,
+                Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => null,
+                BetaStorageCapacityReachedErrorDetails _ => null,
+                BetaStorageNotAttachableErrorDetails _ => null,
+                Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => null,
+                BetaStorageAttachLimitReachedErrorDetails _ => null,
+                BetaStorageProfileStillRequiredErrorDetails _ => null,
+                BetaStorageChangedConcurrentlyErrorDetails _ => null,
+                Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => null,
+                BetaReportPageTooLargeErrorDetails _ => null,
+                BetaTooManyReportGroupsErrorDetails _ => null,
+                BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => null,
+                BetaUnsupportedCharsetErrorDetails _ => null,
+                Plugins::BetaPluginNameTakenErrorDetails _ => null,
+                Plugins::BetaSkillNameTakenErrorDetails _ => null,
+                Plugins::BetaRegistrationPendingErrorDetails _ => null,
+                Plugins::BetaScanFailedErrorDetails _ => null,
+                Plugins::BetaScanPendingErrorDetails _ => null,
+                BetaRequestBodyTimeoutErrorDetails _ => null,
+                BetaSettingsDocumentLimitExceededErrorDetails _ => null,
+                BetaSettingsHistoryLimitExceededErrorDetails _ => null,
+                BetaCmekFeatureUnsupportedErrorDetails _ => null,
+                BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => null,
+                BetaRbacGroupOrderLimitExceededErrorDetails _ => null,
+                BetaRbacGroupNotFoundErrorDetails _ => null,
+                BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => null,
+                BetaApiKeyScopeMissingErrorDetails _ => null,
+                BetaClaudeTagWritesNotEnabledErrorDetails _ => null,
+                BetaComplianceConfigurationRestrictedErrorDetails _ => null,
+                BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => null,
+                Environments::BetaEnvironmentNotFoundErrorDetails _ => null,
+                BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => null,
+                BetaSlackChannelSetUpSettingsConflictErrorDetails _ => null,
+                BetaBundleAttachmentNotSupportedErrorDetails _ => null,
+                BetaBundleOnCallErrorDetails _ => null,
+                _ => WrappedJsonSerializer.GetNullableClassProperty<IReadOnlyList<string>>(
+                    this.Json,
+                    "paths"
+                ),
+            };
+        }
+    }
+
     public string? PluginID
     {
         get
@@ -322,6 +487,8 @@ public record class ErrorDetails : ModelBase
                 Messages::CompactionToolChangesMismatchErrorDetails _ => null,
                 Messages::ImageDimensionsTooLargeErrorDetails _ => null,
                 InferenceGeoRequiredErrorDetails _ => null,
+                Messages::MediaDownloadFailedErrorDetails _ => null,
+                Messages::MediaProcessingFailedErrorDetails _ => null,
                 OrganizationOnHoldErrorDetails _ => null,
                 OrganizationUrlFetchDisabledErrorDetails _ => null,
                 RequestBodyEncodingInvalidErrorDetails _ => null,
@@ -477,6 +644,8 @@ public record class ErrorDetails : ModelBase
                 Messages::CompactionToolChangesMismatchErrorDetails _ => null,
                 Messages::ImageDimensionsTooLargeErrorDetails _ => null,
                 InferenceGeoRequiredErrorDetails _ => null,
+                Messages::MediaDownloadFailedErrorDetails _ => null,
+                Messages::MediaProcessingFailedErrorDetails _ => null,
                 OrganizationOnHoldErrorDetails _ => null,
                 OrganizationUrlFetchDisabledErrorDetails _ => null,
                 RequestBodyEncodingInvalidErrorDetails _ => null,
@@ -635,6 +804,8 @@ public record class ErrorDetails : ModelBase
                 Messages::CompactionToolChangesMismatchErrorDetails _ => null,
                 Messages::ImageDimensionsTooLargeErrorDetails _ => null,
                 InferenceGeoRequiredErrorDetails _ => null,
+                Messages::MediaDownloadFailedErrorDetails _ => null,
+                Messages::MediaProcessingFailedErrorDetails _ => null,
                 OrganizationOnHoldErrorDetails _ => null,
                 OrganizationUrlFetchDisabledErrorDetails _ => null,
                 RequestBodyEncodingInvalidErrorDetails _ => null,
@@ -890,6 +1061,24 @@ public record class ErrorDetails : ModelBase
     }
 
     public ErrorDetails(InferenceGeoRequiredErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(
+        Messages::MediaDownloadFailedErrorDetails value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(
+        Messages::MediaProcessingFailedErrorDetails value,
+        JsonElement? element = null
+    )
     {
         this.Value = value;
         this._element = element;
@@ -2179,6 +2368,52 @@ public record class ErrorDetails : ModelBase
     )
     {
         value = this.Value as InferenceGeoRequiredErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="Messages::MediaDownloadFailedErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickMediaDownloadFailed(out var value)) {
+    ///     // `value` is of type `Messages::MediaDownloadFailedErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickMediaDownloadFailed(
+        [NotNullWhen(true)] out Messages::MediaDownloadFailedErrorDetails? value
+    )
+    {
+        value = this.Value as Messages::MediaDownloadFailedErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="Messages::MediaProcessingFailedErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickMediaProcessingFailed(out var value)) {
+    ///     // `value` is of type `Messages::MediaProcessingFailedErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickMediaProcessingFailed(
+        [NotNullWhen(true)] out Messages::MediaProcessingFailedErrorDetails? value
+    )
+    {
+        value = this.Value as Messages::MediaProcessingFailedErrorDetails;
         return value != null;
     }
 
@@ -5166,6 +5401,8 @@ public record class ErrorDetails : ModelBase
     ///     (Messages::CompactionToolChangesMismatchErrorDetails value) =&gt; {...},
     ///     (Messages::ImageDimensionsTooLargeErrorDetails value) =&gt; {...},
     ///     (InferenceGeoRequiredErrorDetails value) =&gt; {...},
+    ///     (Messages::MediaDownloadFailedErrorDetails value) =&gt; {...},
+    ///     (Messages::MediaProcessingFailedErrorDetails value) =&gt; {...},
     ///     (OrganizationOnHoldErrorDetails value) =&gt; {...},
     ///     (OrganizationUrlFetchDisabledErrorDetails value) =&gt; {...},
     ///     (RequestBodyEncodingInvalidErrorDetails value) =&gt; {...},
@@ -5315,6 +5552,8 @@ public record class ErrorDetails : ModelBase
         Action<Messages::CompactionToolChangesMismatchErrorDetails> compactionToolChangesMismatch,
         Action<Messages::ImageDimensionsTooLargeErrorDetails> imageDimensionsTooLarge,
         Action<InferenceGeoRequiredErrorDetails> inferenceGeoRequired,
+        Action<Messages::MediaDownloadFailedErrorDetails> mediaDownloadFailed,
+        Action<Messages::MediaProcessingFailedErrorDetails> mediaProcessingFailed,
         Action<OrganizationOnHoldErrorDetails> organizationOnHold,
         Action<OrganizationUrlFetchDisabledErrorDetails> organizationUrlFetchDisabled,
         Action<RequestBodyEncodingInvalidErrorDetails> requestBodyEncodingInvalid,
@@ -5492,6 +5731,12 @@ public record class ErrorDetails : ModelBase
                 break;
             case InferenceGeoRequiredErrorDetails value:
                 inferenceGeoRequired(value);
+                break;
+            case Messages::MediaDownloadFailedErrorDetails value:
+                mediaDownloadFailed(value);
+                break;
+            case Messages::MediaProcessingFailedErrorDetails value:
+                mediaProcessingFailed(value);
                 break;
             case OrganizationOnHoldErrorDetails value:
                 organizationOnHold(value);
@@ -5917,6 +6162,8 @@ public record class ErrorDetails : ModelBase
     ///     (Messages::CompactionToolChangesMismatchErrorDetails value) =&gt; {...},
     ///     (Messages::ImageDimensionsTooLargeErrorDetails value) =&gt; {...},
     ///     (InferenceGeoRequiredErrorDetails value) =&gt; {...},
+    ///     (Messages::MediaDownloadFailedErrorDetails value) =&gt; {...},
+    ///     (Messages::MediaProcessingFailedErrorDetails value) =&gt; {...},
     ///     (OrganizationOnHoldErrorDetails value) =&gt; {...},
     ///     (OrganizationUrlFetchDisabledErrorDetails value) =&gt; {...},
     ///     (RequestBodyEncodingInvalidErrorDetails value) =&gt; {...},
@@ -6069,6 +6316,8 @@ public record class ErrorDetails : ModelBase
         Func<Messages::CompactionToolChangesMismatchErrorDetails, T> compactionToolChangesMismatch,
         Func<Messages::ImageDimensionsTooLargeErrorDetails, T> imageDimensionsTooLarge,
         Func<InferenceGeoRequiredErrorDetails, T> inferenceGeoRequired,
+        Func<Messages::MediaDownloadFailedErrorDetails, T> mediaDownloadFailed,
+        Func<Messages::MediaProcessingFailedErrorDetails, T> mediaProcessingFailed,
         Func<OrganizationOnHoldErrorDetails, T> organizationOnHold,
         Func<OrganizationUrlFetchDisabledErrorDetails, T> organizationUrlFetchDisabled,
         Func<RequestBodyEncodingInvalidErrorDetails, T> requestBodyEncodingInvalid,
@@ -6277,6 +6526,8 @@ public record class ErrorDetails : ModelBase
                 compactionToolChangesMismatch(value),
             Messages::ImageDimensionsTooLargeErrorDetails value => imageDimensionsTooLarge(value),
             InferenceGeoRequiredErrorDetails value => inferenceGeoRequired(value),
+            Messages::MediaDownloadFailedErrorDetails value => mediaDownloadFailed(value),
+            Messages::MediaProcessingFailedErrorDetails value => mediaProcessingFailed(value),
             OrganizationOnHoldErrorDetails value => organizationOnHold(value),
             OrganizationUrlFetchDisabledErrorDetails value => organizationUrlFetchDisabled(value),
             RequestBodyEncodingInvalidErrorDetails value => requestBodyEncodingInvalid(value),
@@ -6526,6 +6777,13 @@ public record class ErrorDetails : ModelBase
 
     public static implicit operator ErrorDetails(InferenceGeoRequiredErrorDetails value) =>
         new(value);
+
+    public static implicit operator ErrorDetails(Messages::MediaDownloadFailedErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(
+        Messages::MediaProcessingFailedErrorDetails value
+    ) => new(value);
 
     public static implicit operator ErrorDetails(OrganizationOnHoldErrorDetails value) =>
         new(value);
@@ -6991,6 +7249,8 @@ public record class ErrorDetails : ModelBase
             (compactionToolChangesMismatch) => compactionToolChangesMismatch.Validate(),
             (imageDimensionsTooLarge) => imageDimensionsTooLarge.Validate(),
             (inferenceGeoRequired) => inferenceGeoRequired.Validate(),
+            (mediaDownloadFailed) => mediaDownloadFailed.Validate(),
+            (mediaProcessingFailed) => mediaProcessingFailed.Validate(),
             (organizationOnHold) => organizationOnHold.Validate(),
             (organizationUrlFetchDisabled) => organizationUrlFetchDisabled.Validate(),
             (requestBodyEncodingInvalid) => requestBodyEncodingInvalid.Validate(),
@@ -7175,135 +7435,137 @@ public record class ErrorDetails : ModelBase
             Messages::CompactionToolChangesMismatchErrorDetails _ => 12,
             Messages::ImageDimensionsTooLargeErrorDetails _ => 13,
             InferenceGeoRequiredErrorDetails _ => 14,
-            OrganizationOnHoldErrorDetails _ => 15,
-            OrganizationUrlFetchDisabledErrorDetails _ => 16,
-            RequestBodyEncodingInvalidErrorDetails _ => 17,
-            RequestBodyEncodingUnsupportedErrorDetails _ => 18,
-            Messages::ThreadAlreadyContinuedErrorDetails _ => 19,
-            Messages::ThreadContinueInFlightErrorDetails _ => 20,
-            Messages::ThreadFingerprintMismatchErrorDetails _ => 21,
-            Messages::ThreadUnsupportedRequestErrorDetails _ => 22,
-            Messages::ToolNameConflictErrorDetails _ => 23,
-            Messages::ToolReferenceUnresolvedErrorDetails _ => 24,
-            UserProfileRequiredErrorDetails _ => 25,
-            LinkedOrganizationBillingUnavailableErrorDetails _ => 26,
-            LinkedOrganizationSpendLimitReachedErrorDetails _ => 27,
-            UserProfileBillingNotAuthorizedErrorDetails _ => 28,
-            UserProfileNotBillableErrorDetails _ => 29,
-            Messages::ThreadNotFoundErrorDetails _ => 30,
-            Skills::SkillReadBlockedUndecryptableErrorDetails _ => 31,
-            RequestBodyTooLargeAfterDecodingErrorDetails _ => 32,
-            ContractSpendLimitReachedErrorDetails _ => 33,
-            EnforcedSpendLimitReachedErrorDetails _ => 34,
-            RampLimitExceededErrorDetails _ => 35,
-            CmekKeyUnreachableErrorDetails _ => 36,
-            StorageNotReadyErrorDetails _ => 37,
-            Messages::CompactionUnavailableErrorDetails _ => 38,
-            WorkspaceHumanReviewDisabledErrorDetails _ => 39,
-            Files::StorageQuotaExceededErrorDetails _ => 40,
-            Files::FileNotDownloadableErrorDetails _ => 41,
-            Files::FileExpiredErrorDetails _ => 42,
-            CmekContextUnavailableErrorDetails _ => 43,
-            ApiKeys::OrgApiKeyLimitExceededErrorDetails _ => 44,
-            ApiKeys::WorkspaceApiKeyLimitExceededErrorDetails _ => 45,
-            ApiKeyRequesterUnconfirmedErrorDetails _ => 46,
-            SandboxEgressRestrictedErrorDetails _ => 47,
-            UserProfileNotFoundErrorDetails _ => 48,
-            ExternalKeyInWorkspacePolicyErrorDetails _ => 49,
-            AlreadyMemberErrorDetails _ => 50,
-            CannotInviteEmailsWithUnverifiedDomainsErrorDetails _ => 51,
-            EmailDomainNotAllowedErrorDetails _ => 52,
-            InviteAlreadyExistsErrorDetails _ => 53,
-            OrgMemberLimitExceededErrorDetails _ => 54,
-            RbacGroupGrantsOwnerAccessErrorDetails _ => 55,
-            RbacGroupOwnerAccessUnconfirmedErrorDetails _ => 56,
-            CannotRemoveLastMemberErrorDetails _ => 57,
-            ConcurrentMembershipChangeErrorDetails _ => 58,
-            ExternalKeyValidationFailedErrorDetails _ => 59,
-            ExternalKeyValidationTimedOutErrorDetails _ => 60,
-            KeyProfileMismatchErrorDetails _ => 61,
-            WorkspacePolicyViolationErrorDetails _ => 62,
-            ExternalKeyChangedErrorDetails _ => 63,
-            WorkspaceCreatedIncompleteErrorDetails _ => 64,
-            StorageProfileMismatchErrorDetails _ => 65,
-            UserProfileClearedErrorDetails _ => 66,
-            ChangeOutcomeUnknownErrorDetails _ => 67,
-            StorageAttachedDuringArchiveErrorDetails _ => 68,
-            WorkspaceMemberLimitExceededErrorDetails _ => 69,
-            ComplianceApiInUseErrorDetails _ => 70,
-            OrganizationTypeNotSupportedErrorDetails _ => 71,
-            ParentOrganizationRequiredErrorDetails _ => 72,
-            RbacRoleNotFoundErrorDetails _ => 73,
-            Environments::BetaEnvironmentCreateDisabledErrorDetails _ => 74,
-            Environments::BetaEnvironmentArchivedErrorDetails _ => 75,
-            Environments::BetaInvalidConfigTypeChangeErrorDetails _ => 76,
-            Environments::BetaEnvironmentUpdateDisabledErrorDetails _ => 77,
-            BetaHeartbeatPreconditionFailedErrorDetails _ => 78,
-            Environments::BetaInvalidMetadataErrorDetails _ => 79,
-            BetaAuthorizationCheckUnavailableErrorDetails _ => 80,
-            BetaEligibilityListNotFoundErrorDetails _ => 81,
-            BetaEligibilityListFileRetiredErrorDetails _ => 82,
-            BetaGrantRequiredErrorDetails _ => 83,
-            BetaOrganizationNotEligibleErrorDetails _ => 84,
-            BetaProviderNotAllowedErrorDetails _ => 85,
-            BetaUnsupportedRegionErrorDetails _ => 86,
-            BetaStorageAlreadyRegisteredErrorDetails _ => 87,
-            BetaInvalidStorageArnErrorDetails _ => 88,
-            BetaExternalStorageInUseErrorDetails _ => 89,
-            BetaExternalStorageInWorkspacePolicyErrorDetails _ => 90,
-            BetaStorageVerificationFailedErrorDetails _ => 91,
-            BetaCmekNotApprovedErrorDetails _ => 92,
-            BetaExternalKeyNotFoundErrorDetails _ => 93,
-            BetaExternalKeyProviderMismatchErrorDetails _ => 94,
-            BetaGcpProjectNotVerifiedErrorDetails _ => 95,
-            BetaRegionNotSupportedErrorDetails _ => 96,
-            BetaStorageNotApprovedErrorDetails _ => 97,
-            BetaGcpProjectControlledByAnotherOrganizationErrorDetails _ => 98,
-            BetaStorageInUseErrorDetails _ => 99,
-            BetaCannotSignOutPrimaryOwnerErrorDetails _ => 100,
-            BetaCannotSignOutSelfErrorDetails _ => 101,
-            BetaOrganizationNotEnrolledInBetaErrorDetails _ => 102,
-            BetaCannotSignOutManagedMemberErrorDetails _ => 103,
-            BetaCannotSignOutMembershipAdminErrorDetails _ => 104,
-            BetaCannotSignOutOwnerErrorDetails _ => 105,
-            BetaCannotSignOutPrivilegedMemberErrorDetails _ => 106,
-            BetaApprovalRequiredErrorDetails _ => 107,
-            BetaExternalStorageNotAvailableErrorDetails _ => 108,
-            BetaHumanReviewNotAvailableErrorDetails _ => 109,
-            Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => 110,
-            BetaStorageCapacityReachedErrorDetails _ => 111,
-            BetaStorageNotAttachableErrorDetails _ => 112,
-            Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => 113,
-            BetaStorageAttachLimitReachedErrorDetails _ => 114,
-            BetaStorageProfileStillRequiredErrorDetails _ => 115,
-            BetaStorageChangedConcurrentlyErrorDetails _ => 116,
-            Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => 117,
-            BetaReportPageTooLargeErrorDetails _ => 118,
-            BetaTooManyReportGroupsErrorDetails _ => 119,
-            BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => 120,
-            BetaUnsupportedCharsetErrorDetails _ => 121,
-            Plugins::BetaPluginNameTakenErrorDetails _ => 122,
-            Plugins::BetaSkillNameTakenErrorDetails _ => 123,
-            Plugins::BetaRegistrationPendingErrorDetails _ => 124,
-            Plugins::BetaScanFailedErrorDetails _ => 125,
-            Plugins::BetaScanPendingErrorDetails _ => 126,
-            BetaRequestBodyTimeoutErrorDetails _ => 127,
-            BetaSettingsDocumentLimitExceededErrorDetails _ => 128,
-            BetaSettingsHistoryLimitExceededErrorDetails _ => 129,
-            BetaCmekFeatureUnsupportedErrorDetails _ => 130,
-            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 131,
-            BetaRbacGroupOrderLimitExceededErrorDetails _ => 132,
-            BetaRbacGroupNotFoundErrorDetails _ => 133,
-            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 134,
-            BetaApiKeyScopeMissingErrorDetails _ => 135,
-            BetaClaudeTagWritesNotEnabledErrorDetails _ => 136,
-            BetaComplianceConfigurationRestrictedErrorDetails _ => 137,
-            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 138,
-            Environments::BetaEnvironmentNotFoundErrorDetails _ => 139,
-            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 140,
-            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 141,
-            BetaBundleAttachmentNotSupportedErrorDetails _ => 142,
-            BetaBundleOnCallErrorDetails _ => 143,
+            Messages::MediaDownloadFailedErrorDetails _ => 15,
+            Messages::MediaProcessingFailedErrorDetails _ => 16,
+            OrganizationOnHoldErrorDetails _ => 17,
+            OrganizationUrlFetchDisabledErrorDetails _ => 18,
+            RequestBodyEncodingInvalidErrorDetails _ => 19,
+            RequestBodyEncodingUnsupportedErrorDetails _ => 20,
+            Messages::ThreadAlreadyContinuedErrorDetails _ => 21,
+            Messages::ThreadContinueInFlightErrorDetails _ => 22,
+            Messages::ThreadFingerprintMismatchErrorDetails _ => 23,
+            Messages::ThreadUnsupportedRequestErrorDetails _ => 24,
+            Messages::ToolNameConflictErrorDetails _ => 25,
+            Messages::ToolReferenceUnresolvedErrorDetails _ => 26,
+            UserProfileRequiredErrorDetails _ => 27,
+            LinkedOrganizationBillingUnavailableErrorDetails _ => 28,
+            LinkedOrganizationSpendLimitReachedErrorDetails _ => 29,
+            UserProfileBillingNotAuthorizedErrorDetails _ => 30,
+            UserProfileNotBillableErrorDetails _ => 31,
+            Messages::ThreadNotFoundErrorDetails _ => 32,
+            Skills::SkillReadBlockedUndecryptableErrorDetails _ => 33,
+            RequestBodyTooLargeAfterDecodingErrorDetails _ => 34,
+            ContractSpendLimitReachedErrorDetails _ => 35,
+            EnforcedSpendLimitReachedErrorDetails _ => 36,
+            RampLimitExceededErrorDetails _ => 37,
+            CmekKeyUnreachableErrorDetails _ => 38,
+            StorageNotReadyErrorDetails _ => 39,
+            Messages::CompactionUnavailableErrorDetails _ => 40,
+            WorkspaceHumanReviewDisabledErrorDetails _ => 41,
+            Files::StorageQuotaExceededErrorDetails _ => 42,
+            Files::FileNotDownloadableErrorDetails _ => 43,
+            Files::FileExpiredErrorDetails _ => 44,
+            CmekContextUnavailableErrorDetails _ => 45,
+            ApiKeys::OrgApiKeyLimitExceededErrorDetails _ => 46,
+            ApiKeys::WorkspaceApiKeyLimitExceededErrorDetails _ => 47,
+            ApiKeyRequesterUnconfirmedErrorDetails _ => 48,
+            SandboxEgressRestrictedErrorDetails _ => 49,
+            UserProfileNotFoundErrorDetails _ => 50,
+            ExternalKeyInWorkspacePolicyErrorDetails _ => 51,
+            AlreadyMemberErrorDetails _ => 52,
+            CannotInviteEmailsWithUnverifiedDomainsErrorDetails _ => 53,
+            EmailDomainNotAllowedErrorDetails _ => 54,
+            InviteAlreadyExistsErrorDetails _ => 55,
+            OrgMemberLimitExceededErrorDetails _ => 56,
+            RbacGroupGrantsOwnerAccessErrorDetails _ => 57,
+            RbacGroupOwnerAccessUnconfirmedErrorDetails _ => 58,
+            CannotRemoveLastMemberErrorDetails _ => 59,
+            ConcurrentMembershipChangeErrorDetails _ => 60,
+            ExternalKeyValidationFailedErrorDetails _ => 61,
+            ExternalKeyValidationTimedOutErrorDetails _ => 62,
+            KeyProfileMismatchErrorDetails _ => 63,
+            WorkspacePolicyViolationErrorDetails _ => 64,
+            ExternalKeyChangedErrorDetails _ => 65,
+            WorkspaceCreatedIncompleteErrorDetails _ => 66,
+            StorageProfileMismatchErrorDetails _ => 67,
+            UserProfileClearedErrorDetails _ => 68,
+            ChangeOutcomeUnknownErrorDetails _ => 69,
+            StorageAttachedDuringArchiveErrorDetails _ => 70,
+            WorkspaceMemberLimitExceededErrorDetails _ => 71,
+            ComplianceApiInUseErrorDetails _ => 72,
+            OrganizationTypeNotSupportedErrorDetails _ => 73,
+            ParentOrganizationRequiredErrorDetails _ => 74,
+            RbacRoleNotFoundErrorDetails _ => 75,
+            Environments::BetaEnvironmentCreateDisabledErrorDetails _ => 76,
+            Environments::BetaEnvironmentArchivedErrorDetails _ => 77,
+            Environments::BetaInvalidConfigTypeChangeErrorDetails _ => 78,
+            Environments::BetaEnvironmentUpdateDisabledErrorDetails _ => 79,
+            BetaHeartbeatPreconditionFailedErrorDetails _ => 80,
+            Environments::BetaInvalidMetadataErrorDetails _ => 81,
+            BetaAuthorizationCheckUnavailableErrorDetails _ => 82,
+            BetaEligibilityListNotFoundErrorDetails _ => 83,
+            BetaEligibilityListFileRetiredErrorDetails _ => 84,
+            BetaGrantRequiredErrorDetails _ => 85,
+            BetaOrganizationNotEligibleErrorDetails _ => 86,
+            BetaProviderNotAllowedErrorDetails _ => 87,
+            BetaUnsupportedRegionErrorDetails _ => 88,
+            BetaStorageAlreadyRegisteredErrorDetails _ => 89,
+            BetaInvalidStorageArnErrorDetails _ => 90,
+            BetaExternalStorageInUseErrorDetails _ => 91,
+            BetaExternalStorageInWorkspacePolicyErrorDetails _ => 92,
+            BetaStorageVerificationFailedErrorDetails _ => 93,
+            BetaCmekNotApprovedErrorDetails _ => 94,
+            BetaExternalKeyNotFoundErrorDetails _ => 95,
+            BetaExternalKeyProviderMismatchErrorDetails _ => 96,
+            BetaGcpProjectNotVerifiedErrorDetails _ => 97,
+            BetaRegionNotSupportedErrorDetails _ => 98,
+            BetaStorageNotApprovedErrorDetails _ => 99,
+            BetaGcpProjectControlledByAnotherOrganizationErrorDetails _ => 100,
+            BetaStorageInUseErrorDetails _ => 101,
+            BetaCannotSignOutPrimaryOwnerErrorDetails _ => 102,
+            BetaCannotSignOutSelfErrorDetails _ => 103,
+            BetaOrganizationNotEnrolledInBetaErrorDetails _ => 104,
+            BetaCannotSignOutManagedMemberErrorDetails _ => 105,
+            BetaCannotSignOutMembershipAdminErrorDetails _ => 106,
+            BetaCannotSignOutOwnerErrorDetails _ => 107,
+            BetaCannotSignOutPrivilegedMemberErrorDetails _ => 108,
+            BetaApprovalRequiredErrorDetails _ => 109,
+            BetaExternalStorageNotAvailableErrorDetails _ => 110,
+            BetaHumanReviewNotAvailableErrorDetails _ => 111,
+            Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => 112,
+            BetaStorageCapacityReachedErrorDetails _ => 113,
+            BetaStorageNotAttachableErrorDetails _ => 114,
+            Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => 115,
+            BetaStorageAttachLimitReachedErrorDetails _ => 116,
+            BetaStorageProfileStillRequiredErrorDetails _ => 117,
+            BetaStorageChangedConcurrentlyErrorDetails _ => 118,
+            Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => 119,
+            BetaReportPageTooLargeErrorDetails _ => 120,
+            BetaTooManyReportGroupsErrorDetails _ => 121,
+            BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => 122,
+            BetaUnsupportedCharsetErrorDetails _ => 123,
+            Plugins::BetaPluginNameTakenErrorDetails _ => 124,
+            Plugins::BetaSkillNameTakenErrorDetails _ => 125,
+            Plugins::BetaRegistrationPendingErrorDetails _ => 126,
+            Plugins::BetaScanFailedErrorDetails _ => 127,
+            Plugins::BetaScanPendingErrorDetails _ => 128,
+            BetaRequestBodyTimeoutErrorDetails _ => 129,
+            BetaSettingsDocumentLimitExceededErrorDetails _ => 130,
+            BetaSettingsHistoryLimitExceededErrorDetails _ => 131,
+            BetaCmekFeatureUnsupportedErrorDetails _ => 132,
+            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 133,
+            BetaRbacGroupOrderLimitExceededErrorDetails _ => 134,
+            BetaRbacGroupNotFoundErrorDetails _ => 135,
+            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 136,
+            BetaApiKeyScopeMissingErrorDetails _ => 137,
+            BetaClaudeTagWritesNotEnabledErrorDetails _ => 138,
+            BetaComplianceConfigurationRestrictedErrorDetails _ => 139,
+            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 140,
+            Environments::BetaEnvironmentNotFoundErrorDetails _ => 141,
+            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 142,
+            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 143,
+            BetaBundleAttachmentNotSupportedErrorDetails _ => 144,
+            BetaBundleOnCallErrorDetails _ => 145,
             _ => -1,
         };
     }
@@ -7631,6 +7893,48 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
                         element,
                         options
                     );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "media_download_failed":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<Messages::MediaDownloadFailedErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "media_processing_failed":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<Messages::MediaProcessingFailedErrorDetails>(
+                            element,
+                            options
+                        );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -10367,6 +10671,8 @@ public enum ErrorDetailsErrorCode
     CompactionToolChangesMismatch = 12,
     ImageDimensionsTooLarge = 643211828,
     InferenceGeoRequired = 1184471430,
+    MediaDownloadFailed = 1803038722,
+    MediaProcessingFailed = 600678351,
     OrganizationOnHold = 13,
     OrganizationUrlFetchDisabled = 1454133132,
     RequestBodyEncodingInvalid = 14,
@@ -10526,6 +10832,8 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                 ErrorDetailsErrorCode.CompactionToolChangesMismatch,
             "image_dimensions_too_large" => ErrorDetailsErrorCode.ImageDimensionsTooLarge,
             "inference_geo_required" => ErrorDetailsErrorCode.InferenceGeoRequired,
+            "media_download_failed" => ErrorDetailsErrorCode.MediaDownloadFailed,
+            "media_processing_failed" => ErrorDetailsErrorCode.MediaProcessingFailed,
             "organization_on_hold" => ErrorDetailsErrorCode.OrganizationOnHold,
             "organization_url_fetch_disabled" => ErrorDetailsErrorCode.OrganizationUrlFetchDisabled,
             "request_body_encoding_invalid" => ErrorDetailsErrorCode.RequestBodyEncodingInvalid,
@@ -10715,6 +11023,8 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                     "compaction_tool_changes_mismatch",
                 ErrorDetailsErrorCode.ImageDimensionsTooLarge => "image_dimensions_too_large",
                 ErrorDetailsErrorCode.InferenceGeoRequired => "inference_geo_required",
+                ErrorDetailsErrorCode.MediaDownloadFailed => "media_download_failed",
+                ErrorDetailsErrorCode.MediaProcessingFailed => "media_processing_failed",
                 ErrorDetailsErrorCode.OrganizationOnHold => "organization_on_hold",
                 ErrorDetailsErrorCode.OrganizationUrlFetchDisabled =>
                     "organization_url_fetch_disabled",

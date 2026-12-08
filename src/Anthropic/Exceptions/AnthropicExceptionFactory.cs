@@ -457,6 +457,24 @@ public class AnthropicExceptionFactory
                 WorkspaceID = response?.WorkspaceID,
                 RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
+        [(400, "media_download_failed")] = (statusCode, responseBody, response) =>
+            new AnthropicMediaDownloadFailedException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "media_processing_failed")] = (statusCode, responseBody, response) =>
+            new AnthropicMediaProcessingFailedException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
         [(400, "org_api_key_limit_exceeded")] = (statusCode, responseBody, response) =>
             new AnthropicOrgApiKeyLimitExceededException()
             {

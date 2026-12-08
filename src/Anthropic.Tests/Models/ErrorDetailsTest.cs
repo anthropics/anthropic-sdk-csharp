@@ -145,6 +145,20 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void MediaDownloadFailedValidationWorks()
+    {
+        ErrorDetails value = new MediaDownloadFailedErrorDetails(["string"]);
+        value.Validate();
+    }
+
+    [Fact]
+    public void MediaProcessingFailedValidationWorks()
+    {
+        ErrorDetails value = new MediaProcessingFailedErrorDetails(["string"]);
+        value.Validate();
+    }
+
+    [Fact]
     public void OrganizationOnHoldValidationWorks()
     {
         ErrorDetails value = new OrganizationOnHoldErrorDetails() { AppealUrl = "appeal_url" };
@@ -1285,6 +1299,32 @@ public class ErrorDetailsTest : TestBase
     public void InferenceGeoRequiredSerializationRoundtripWorks()
     {
         ErrorDetails value = new InferenceGeoRequiredErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void MediaDownloadFailedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new MediaDownloadFailedErrorDetails(["string"]);
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void MediaProcessingFailedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new MediaProcessingFailedErrorDetails(["string"]);
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -3185,6 +3225,20 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void MediaDownloadFailedErrorCodeWorks()
+    {
+        ErrorDetails value = new MediaDownloadFailedErrorDetails(["string"]);
+        Assert.Equal(ErrorDetailsErrorCode.MediaDownloadFailed, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void MediaProcessingFailedErrorCodeWorks()
+    {
+        ErrorDetails value = new MediaProcessingFailedErrorDetails(["string"]);
+        Assert.Equal(ErrorDetailsErrorCode.MediaProcessingFailed, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void OrganizationOnHoldErrorCodeWorks()
     {
         ErrorDetails value = new OrganizationOnHoldErrorDetails() { AppealUrl = "appeal_url" };
@@ -4191,6 +4245,9 @@ public class ErrorDetailsTest : TestBase
                 """
                 {
                   "error_code": "available_tools_limit_exceeded",
+                  "paths": [
+                    "string"
+                  ],
                   "plugin_id": "plugin_id",
                   "plugin_version_id": "plugin_version_id",
                   "slack_channel_id": "slack_channel_id"
@@ -4202,11 +4259,18 @@ public class ErrorDetailsTest : TestBase
 
         ApiEnum<string, ErrorDetailsErrorCode> expectedErrorCode =
             ErrorDetailsErrorCode.AvailableToolsLimitExceeded;
+        List<string> expectedPaths = ["string"];
         string expectedPluginID = "plugin_id";
         string expectedPluginVersionID = "plugin_version_id";
         string expectedSlackChannelID = "slack_channel_id";
 
         Assert.Equal(expectedErrorCode, value.ErrorCode);
+        Assert.NotNull(value.Paths);
+        Assert.Equal(expectedPaths.Count, value.Paths.Count);
+        for (int i = 0; i < expectedPaths.Count; i++)
+        {
+            Assert.Equal(expectedPaths[i], value.Paths[i]);
+        }
         Assert.Equal(expectedPluginID, value.PluginID);
         Assert.Equal(expectedPluginVersionID, value.PluginVersionID);
         Assert.Equal(expectedSlackChannelID, value.SlackChannelID);
@@ -4214,6 +4278,7 @@ public class ErrorDetailsTest : TestBase
         ErrorDetails emptyValue = new(JsonSerializer.Deserialize<JsonElement>("{}"));
 
         Assert.Throws<AnthropicInvalidDataException>(() => emptyValue.ErrorCode);
+        Assert.Null(emptyValue.Paths);
         Assert.Null(emptyValue.PluginID);
         Assert.Null(emptyValue.PluginVersionID);
         Assert.Null(emptyValue.SlackChannelID);
@@ -4260,6 +4325,8 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.CompactionToolChangesMismatch)]
     [InlineData(ErrorDetailsErrorCode.ImageDimensionsTooLarge)]
     [InlineData(ErrorDetailsErrorCode.InferenceGeoRequired)]
+    [InlineData(ErrorDetailsErrorCode.MediaDownloadFailed)]
+    [InlineData(ErrorDetailsErrorCode.MediaProcessingFailed)]
     [InlineData(ErrorDetailsErrorCode.OrganizationOnHold)]
     [InlineData(ErrorDetailsErrorCode.OrganizationUrlFetchDisabled)]
     [InlineData(ErrorDetailsErrorCode.RequestBodyEncodingInvalid)]
@@ -4452,6 +4519,8 @@ public class ErrorDetailsErrorCodeTest : TestBase
         "image_dimensions_too_large"
     )]
     [InlineData(ErrorDetailsErrorCode.InferenceGeoRequired, 1184471430, "inference_geo_required")]
+    [InlineData(ErrorDetailsErrorCode.MediaDownloadFailed, 1803038722, "media_download_failed")]
+    [InlineData(ErrorDetailsErrorCode.MediaProcessingFailed, 600678351, "media_processing_failed")]
     [InlineData(ErrorDetailsErrorCode.OrganizationOnHold, 13, "organization_on_hold")]
     [InlineData(
         ErrorDetailsErrorCode.OrganizationUrlFetchDisabled,
