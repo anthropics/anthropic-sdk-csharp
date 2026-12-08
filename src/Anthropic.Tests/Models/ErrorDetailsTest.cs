@@ -516,6 +516,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BaaConfirmationRequiredValidationWorks()
+    {
+        ErrorDetails value = new BaaConfirmationRequiredErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
     public void StorageProfileMismatchValidationWorks()
     {
         ErrorDetails value = new StorageProfileMismatchErrorDetails("field");
@@ -1982,6 +1989,19 @@ public class ErrorDetailsTest : TestBase
         ErrorDetails value = new WorkspaceCreatedIncompleteErrorDetails(
             "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
         );
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BaaConfirmationRequiredSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BaaConfirmationRequiredErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -3614,6 +3634,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BaaConfirmationRequiredErrorCodeWorks()
+    {
+        ErrorDetails value = new BaaConfirmationRequiredErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.BaaConfirmationRequired, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void StorageProfileMismatchErrorCodeWorks()
     {
         ErrorDetails value = new StorageProfileMismatchErrorDetails("field");
@@ -4377,6 +4404,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.WorkspacePolicyViolation)]
     [InlineData(ErrorDetailsErrorCode.ExternalKeyChanged)]
     [InlineData(ErrorDetailsErrorCode.WorkspaceCreatedIncomplete)]
+    [InlineData(ErrorDetailsErrorCode.BaaConfirmationRequired)]
     [InlineData(ErrorDetailsErrorCode.StorageProfileMismatch)]
     [InlineData(ErrorDetailsErrorCode.UserProfileCleared)]
     [InlineData(ErrorDetailsErrorCode.ChangeOutcomeUnknown)]
@@ -4654,6 +4682,11 @@ public class ErrorDetailsErrorCodeTest : TestBase
         ErrorDetailsErrorCode.WorkspaceCreatedIncomplete,
         724555190,
         "workspace_created_incomplete"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.BaaConfirmationRequired,
+        1927025541,
+        "baa_confirmation_required"
     )]
     [InlineData(
         ErrorDetailsErrorCode.StorageProfileMismatch,

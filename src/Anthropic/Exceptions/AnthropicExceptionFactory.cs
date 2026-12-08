@@ -66,6 +66,15 @@ public class AnthropicExceptionFactory
                 WorkspaceID = response?.WorkspaceID,
                 RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
+        [(400, "baa_confirmation_required")] = (statusCode, responseBody, response) =>
+            new AnthropicBaaConfirmationRequiredException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
         [(400, "bundle_attachment_not_supported")] = (statusCode, responseBody, response) =>
             new AnthropicBetaBundleAttachmentNotSupportedException()
             {

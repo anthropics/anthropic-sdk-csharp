@@ -341,6 +341,7 @@ src/Anthropic.Tests/Models/Organization/Users/CannotRemoveLastMemberErrorDetails
 src/Anthropic.Tests/Models/Organization/Users/OrganizationUserTest.cs
 src/Anthropic.Tests/Models/Organization/Users/UserListPageResponseTest.cs
 src/Anthropic.Tests/Models/Organization/Users/UserRemoveResponseTest.cs
+src/Anthropic.Tests/Models/Organization/Workspaces/BaaConfirmationRequiredErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Organization/Workspaces/DataResidencyTest.cs
 src/Anthropic.Tests/Models/Organization/Workspaces/KeyProfileMismatchErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Organization/Workspaces/StorageAttachedDuringArchiveErrorDetailsTest.cs
