@@ -61,6 +61,12 @@ public interface IOrganizationService
 
     Organization::IPluginMarketplaceService PluginMarketplaces { get; }
 
+    Organization::IConnectorService Connectors { get; }
+
+    Organization::IConnectorRequestService ConnectorRequests { get; }
+
+    Organization::IConnectorRequestBlockService ConnectorRequestBlocks { get; }
+
     Organization::ITelemetryDestinationService TelemetryDestinations { get; }
 
     Organization::IWebhookService Webhooks { get; }
@@ -125,6 +131,12 @@ public interface IOrganizationServiceWithRawResponse
     Organization::IPluginServiceWithRawResponse Plugins { get; }
 
     Organization::IPluginMarketplaceServiceWithRawResponse PluginMarketplaces { get; }
+
+    Organization::IConnectorServiceWithRawResponse Connectors { get; }
+
+    Organization::IConnectorRequestServiceWithRawResponse ConnectorRequests { get; }
+
+    Organization::IConnectorRequestBlockServiceWithRawResponse ConnectorRequestBlocks { get; }
 
     Organization::ITelemetryDestinationServiceWithRawResponse TelemetryDestinations { get; }
 

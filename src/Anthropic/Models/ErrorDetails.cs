@@ -10,6 +10,9 @@ using Anthropic.Models.Beta.Environments.Work;
 using Anthropic.Models.Beta.Organization;
 using Anthropic.Models.Beta.Organization.ClaudeCode.ManagedSettings;
 using Anthropic.Models.Beta.Organization.ClaudeTag;
+using Anthropic.Models.Beta.Organization.ConnectorRequestBlocks;
+using Anthropic.Models.Beta.Organization.ConnectorRequests;
+using Anthropic.Models.Beta.Organization.Connectors;
 using Anthropic.Models.Beta.Organization.ExternalStorage;
 using Anthropic.Models.Beta.Organization.RbacGroups;
 using Anthropic.Models.Beta.Organization.SpendLimits;
@@ -271,6 +274,23 @@ public record class ErrorDetails : ModelBase
                     ErrorDetailsErrorCode.RegistrationPending,
                 Plugins::BetaScanFailedErrorDetails _ => ErrorDetailsErrorCode.ScanFailed,
                 Plugins::BetaScanPendingErrorDetails _ => ErrorDetailsErrorCode.ScanPending,
+                BetaTooManyConnectorsErrorDetails _ => ErrorDetailsErrorCode.TooManyConnectors,
+                BetaTooManyConnectorRequestsErrorDetails _ =>
+                    ErrorDetailsErrorCode.TooManyConnectorRequests,
+                BetaConnectorPreviouslyRemovedErrorDetails _ =>
+                    ErrorDetailsErrorCode.ConnectorPreviouslyRemoved,
+                BetaConnectorRequestDeniedErrorDetails _ =>
+                    ErrorDetailsErrorCode.ConnectorRequestDenied,
+                BetaConnectorRequiresSetupErrorDetails _ =>
+                    ErrorDetailsErrorCode.ConnectorRequiresSetup,
+                BetaConnectorUnavailableErrorDetails _ =>
+                    ErrorDetailsErrorCode.ConnectorUnavailable,
+                BetaLegalAttestationRequiredErrorDetails _ =>
+                    ErrorDetailsErrorCode.LegalAttestationRequired,
+                BetaBlockNotRemovedErrorDetails _ => ErrorDetailsErrorCode.BlockNotRemoved,
+                BetaConnectorRequestApprovedErrorDetails _ =>
+                    ErrorDetailsErrorCode.ConnectorRequestApproved,
+                BetaBlockNotRecordedErrorDetails _ => ErrorDetailsErrorCode.BlockNotRecorded,
                 BetaRequestBodyTimeoutErrorDetails _ => ErrorDetailsErrorCode.RequestBodyTimeout,
                 BetaSettingsDocumentLimitExceededErrorDetails _ =>
                     ErrorDetailsErrorCode.SettingsDocumentLimitExceeded,
@@ -444,6 +464,16 @@ public record class ErrorDetails : ModelBase
                 Plugins::BetaRegistrationPendingErrorDetails _ => null,
                 Plugins::BetaScanFailedErrorDetails _ => null,
                 Plugins::BetaScanPendingErrorDetails _ => null,
+                BetaTooManyConnectorsErrorDetails _ => null,
+                BetaTooManyConnectorRequestsErrorDetails _ => null,
+                BetaConnectorPreviouslyRemovedErrorDetails _ => null,
+                BetaConnectorRequestDeniedErrorDetails _ => null,
+                BetaConnectorRequiresSetupErrorDetails _ => null,
+                BetaConnectorUnavailableErrorDetails _ => null,
+                BetaLegalAttestationRequiredErrorDetails _ => null,
+                BetaBlockNotRemovedErrorDetails _ => null,
+                BetaConnectorRequestApprovedErrorDetails _ => null,
+                BetaBlockNotRecordedErrorDetails _ => null,
                 BetaRequestBodyTimeoutErrorDetails _ => null,
                 BetaSettingsDocumentLimitExceededErrorDetails _ => null,
                 BetaSettingsHistoryLimitExceededErrorDetails _ => null,
@@ -605,6 +635,16 @@ public record class ErrorDetails : ModelBase
                 Plugins::BetaRegistrationPendingErrorDetails x => x.PluginID,
                 Plugins::BetaScanFailedErrorDetails _ => null,
                 Plugins::BetaScanPendingErrorDetails _ => null,
+                BetaTooManyConnectorsErrorDetails _ => null,
+                BetaTooManyConnectorRequestsErrorDetails _ => null,
+                BetaConnectorPreviouslyRemovedErrorDetails _ => null,
+                BetaConnectorRequestDeniedErrorDetails _ => null,
+                BetaConnectorRequiresSetupErrorDetails _ => null,
+                BetaConnectorUnavailableErrorDetails _ => null,
+                BetaLegalAttestationRequiredErrorDetails _ => null,
+                BetaBlockNotRemovedErrorDetails _ => null,
+                BetaConnectorRequestApprovedErrorDetails _ => null,
+                BetaBlockNotRecordedErrorDetails _ => null,
                 BetaRequestBodyTimeoutErrorDetails _ => null,
                 BetaSettingsDocumentLimitExceededErrorDetails _ => null,
                 BetaSettingsHistoryLimitExceededErrorDetails _ => null,
@@ -763,6 +803,16 @@ public record class ErrorDetails : ModelBase
                 Plugins::BetaRegistrationPendingErrorDetails x => x.PluginVersionID,
                 Plugins::BetaScanFailedErrorDetails x => x.PluginVersionID,
                 Plugins::BetaScanPendingErrorDetails x => x.PluginVersionID,
+                BetaTooManyConnectorsErrorDetails _ => null,
+                BetaTooManyConnectorRequestsErrorDetails _ => null,
+                BetaConnectorPreviouslyRemovedErrorDetails _ => null,
+                BetaConnectorRequestDeniedErrorDetails _ => null,
+                BetaConnectorRequiresSetupErrorDetails _ => null,
+                BetaConnectorUnavailableErrorDetails _ => null,
+                BetaLegalAttestationRequiredErrorDetails _ => null,
+                BetaBlockNotRemovedErrorDetails _ => null,
+                BetaConnectorRequestApprovedErrorDetails _ => null,
+                BetaBlockNotRecordedErrorDetails _ => null,
                 BetaRequestBodyTimeoutErrorDetails _ => null,
                 BetaSettingsDocumentLimitExceededErrorDetails _ => null,
                 BetaSettingsHistoryLimitExceededErrorDetails _ => null,
@@ -924,6 +974,16 @@ public record class ErrorDetails : ModelBase
                 Plugins::BetaRegistrationPendingErrorDetails _ => null,
                 Plugins::BetaScanFailedErrorDetails _ => null,
                 Plugins::BetaScanPendingErrorDetails _ => null,
+                BetaTooManyConnectorsErrorDetails _ => null,
+                BetaTooManyConnectorRequestsErrorDetails _ => null,
+                BetaConnectorPreviouslyRemovedErrorDetails _ => null,
+                BetaConnectorRequestDeniedErrorDetails _ => null,
+                BetaConnectorRequiresSetupErrorDetails _ => null,
+                BetaConnectorUnavailableErrorDetails _ => null,
+                BetaLegalAttestationRequiredErrorDetails _ => null,
+                BetaBlockNotRemovedErrorDetails _ => null,
+                BetaConnectorRequestApprovedErrorDetails _ => null,
+                BetaBlockNotRecordedErrorDetails _ => null,
                 BetaRequestBodyTimeoutErrorDetails _ => null,
                 BetaSettingsDocumentLimitExceededErrorDetails _ => null,
                 BetaSettingsHistoryLimitExceededErrorDetails _ => null,
@@ -1892,6 +1952,69 @@ public record class ErrorDetails : ModelBase
     }
 
     public ErrorDetails(Plugins::BetaScanPendingErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaTooManyConnectorsErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaTooManyConnectorRequestsErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(
+        BetaConnectorPreviouslyRemovedErrorDetails value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaConnectorRequestDeniedErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaConnectorRequiresSetupErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaConnectorUnavailableErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaLegalAttestationRequiredErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaBlockNotRemovedErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaConnectorRequestApprovedErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaBlockNotRecordedErrorDetails value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -5020,6 +5143,236 @@ public record class ErrorDetails : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaTooManyConnectorsErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaTooManyConnectors(out var value)) {
+    ///     // `value` is of type `BetaTooManyConnectorsErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaTooManyConnectors(
+        [NotNullWhen(true)] out BetaTooManyConnectorsErrorDetails? value
+    )
+    {
+        value = this.Value as BetaTooManyConnectorsErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaTooManyConnectorRequestsErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaTooManyConnectorRequests(out var value)) {
+    ///     // `value` is of type `BetaTooManyConnectorRequestsErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaTooManyConnectorRequests(
+        [NotNullWhen(true)] out BetaTooManyConnectorRequestsErrorDetails? value
+    )
+    {
+        value = this.Value as BetaTooManyConnectorRequestsErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaConnectorPreviouslyRemovedErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaConnectorPreviouslyRemoved(out var value)) {
+    ///     // `value` is of type `BetaConnectorPreviouslyRemovedErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaConnectorPreviouslyRemoved(
+        [NotNullWhen(true)] out BetaConnectorPreviouslyRemovedErrorDetails? value
+    )
+    {
+        value = this.Value as BetaConnectorPreviouslyRemovedErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaConnectorRequestDeniedErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaConnectorRequestDenied(out var value)) {
+    ///     // `value` is of type `BetaConnectorRequestDeniedErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaConnectorRequestDenied(
+        [NotNullWhen(true)] out BetaConnectorRequestDeniedErrorDetails? value
+    )
+    {
+        value = this.Value as BetaConnectorRequestDeniedErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaConnectorRequiresSetupErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaConnectorRequiresSetup(out var value)) {
+    ///     // `value` is of type `BetaConnectorRequiresSetupErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaConnectorRequiresSetup(
+        [NotNullWhen(true)] out BetaConnectorRequiresSetupErrorDetails? value
+    )
+    {
+        value = this.Value as BetaConnectorRequiresSetupErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaConnectorUnavailableErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaConnectorUnavailable(out var value)) {
+    ///     // `value` is of type `BetaConnectorUnavailableErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaConnectorUnavailable(
+        [NotNullWhen(true)] out BetaConnectorUnavailableErrorDetails? value
+    )
+    {
+        value = this.Value as BetaConnectorUnavailableErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaLegalAttestationRequiredErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaLegalAttestationRequired(out var value)) {
+    ///     // `value` is of type `BetaLegalAttestationRequiredErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaLegalAttestationRequired(
+        [NotNullWhen(true)] out BetaLegalAttestationRequiredErrorDetails? value
+    )
+    {
+        value = this.Value as BetaLegalAttestationRequiredErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaBlockNotRemovedErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaBlockNotRemoved(out var value)) {
+    ///     // `value` is of type `BetaBlockNotRemovedErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaBlockNotRemoved(
+        [NotNullWhen(true)] out BetaBlockNotRemovedErrorDetails? value
+    )
+    {
+        value = this.Value as BetaBlockNotRemovedErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaConnectorRequestApprovedErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaConnectorRequestApproved(out var value)) {
+    ///     // `value` is of type `BetaConnectorRequestApprovedErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaConnectorRequestApproved(
+        [NotNullWhen(true)] out BetaConnectorRequestApprovedErrorDetails? value
+    )
+    {
+        value = this.Value as BetaConnectorRequestApprovedErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaBlockNotRecordedErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaBlockNotRecorded(out var value)) {
+    ///     // `value` is of type `BetaBlockNotRecordedErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaBlockNotRecorded(
+        [NotNullWhen(true)] out BetaBlockNotRecordedErrorDetails? value
+    )
+    {
+        value = this.Value as BetaBlockNotRecordedErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
     /// type <see cref="BetaRequestBodyTimeoutErrorDetails"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
@@ -5551,6 +5904,16 @@ public record class ErrorDetails : ModelBase
     ///     (Plugins::BetaRegistrationPendingErrorDetails value) =&gt; {...},
     ///     (Plugins::BetaScanFailedErrorDetails value) =&gt; {...},
     ///     (Plugins::BetaScanPendingErrorDetails value) =&gt; {...},
+    ///     (BetaTooManyConnectorsErrorDetails value) =&gt; {...},
+    ///     (BetaTooManyConnectorRequestsErrorDetails value) =&gt; {...},
+    ///     (BetaConnectorPreviouslyRemovedErrorDetails value) =&gt; {...},
+    ///     (BetaConnectorRequestDeniedErrorDetails value) =&gt; {...},
+    ///     (BetaConnectorRequiresSetupErrorDetails value) =&gt; {...},
+    ///     (BetaConnectorUnavailableErrorDetails value) =&gt; {...},
+    ///     (BetaLegalAttestationRequiredErrorDetails value) =&gt; {...},
+    ///     (BetaBlockNotRemovedErrorDetails value) =&gt; {...},
+    ///     (BetaConnectorRequestApprovedErrorDetails value) =&gt; {...},
+    ///     (BetaBlockNotRecordedErrorDetails value) =&gt; {...},
     ///     (BetaRequestBodyTimeoutErrorDetails value) =&gt; {...},
     ///     (BetaSettingsDocumentLimitExceededErrorDetails value) =&gt; {...},
     ///     (BetaSettingsHistoryLimitExceededErrorDetails value) =&gt; {...},
@@ -5703,6 +6066,16 @@ public record class ErrorDetails : ModelBase
         Action<Plugins::BetaRegistrationPendingErrorDetails> betaRegistrationPending,
         Action<Plugins::BetaScanFailedErrorDetails> betaScanFailed,
         Action<Plugins::BetaScanPendingErrorDetails> betaScanPending,
+        Action<BetaTooManyConnectorsErrorDetails> betaTooManyConnectors,
+        Action<BetaTooManyConnectorRequestsErrorDetails> betaTooManyConnectorRequests,
+        Action<BetaConnectorPreviouslyRemovedErrorDetails> betaConnectorPreviouslyRemoved,
+        Action<BetaConnectorRequestDeniedErrorDetails> betaConnectorRequestDenied,
+        Action<BetaConnectorRequiresSetupErrorDetails> betaConnectorRequiresSetup,
+        Action<BetaConnectorUnavailableErrorDetails> betaConnectorUnavailable,
+        Action<BetaLegalAttestationRequiredErrorDetails> betaLegalAttestationRequired,
+        Action<BetaBlockNotRemovedErrorDetails> betaBlockNotRemoved,
+        Action<BetaConnectorRequestApprovedErrorDetails> betaConnectorRequestApproved,
+        Action<BetaBlockNotRecordedErrorDetails> betaBlockNotRecorded,
         Action<BetaRequestBodyTimeoutErrorDetails> betaRequestBodyTimeout,
         Action<BetaSettingsDocumentLimitExceededErrorDetails> betaSettingsDocumentLimitExceeded,
         Action<BetaSettingsHistoryLimitExceededErrorDetails> betaSettingsHistoryLimitExceeded,
@@ -6114,6 +6487,36 @@ public record class ErrorDetails : ModelBase
             case Plugins::BetaScanPendingErrorDetails value:
                 betaScanPending(value);
                 break;
+            case BetaTooManyConnectorsErrorDetails value:
+                betaTooManyConnectors(value);
+                break;
+            case BetaTooManyConnectorRequestsErrorDetails value:
+                betaTooManyConnectorRequests(value);
+                break;
+            case BetaConnectorPreviouslyRemovedErrorDetails value:
+                betaConnectorPreviouslyRemoved(value);
+                break;
+            case BetaConnectorRequestDeniedErrorDetails value:
+                betaConnectorRequestDenied(value);
+                break;
+            case BetaConnectorRequiresSetupErrorDetails value:
+                betaConnectorRequiresSetup(value);
+                break;
+            case BetaConnectorUnavailableErrorDetails value:
+                betaConnectorUnavailable(value);
+                break;
+            case BetaLegalAttestationRequiredErrorDetails value:
+                betaLegalAttestationRequired(value);
+                break;
+            case BetaBlockNotRemovedErrorDetails value:
+                betaBlockNotRemoved(value);
+                break;
+            case BetaConnectorRequestApprovedErrorDetails value:
+                betaConnectorRequestApproved(value);
+                break;
+            case BetaBlockNotRecordedErrorDetails value:
+                betaBlockNotRecorded(value);
+                break;
             case BetaRequestBodyTimeoutErrorDetails value:
                 betaRequestBodyTimeout(value);
                 break;
@@ -6317,6 +6720,16 @@ public record class ErrorDetails : ModelBase
     ///     (Plugins::BetaRegistrationPendingErrorDetails value) =&gt; {...},
     ///     (Plugins::BetaScanFailedErrorDetails value) =&gt; {...},
     ///     (Plugins::BetaScanPendingErrorDetails value) =&gt; {...},
+    ///     (BetaTooManyConnectorsErrorDetails value) =&gt; {...},
+    ///     (BetaTooManyConnectorRequestsErrorDetails value) =&gt; {...},
+    ///     (BetaConnectorPreviouslyRemovedErrorDetails value) =&gt; {...},
+    ///     (BetaConnectorRequestDeniedErrorDetails value) =&gt; {...},
+    ///     (BetaConnectorRequiresSetupErrorDetails value) =&gt; {...},
+    ///     (BetaConnectorUnavailableErrorDetails value) =&gt; {...},
+    ///     (BetaLegalAttestationRequiredErrorDetails value) =&gt; {...},
+    ///     (BetaBlockNotRemovedErrorDetails value) =&gt; {...},
+    ///     (BetaConnectorRequestApprovedErrorDetails value) =&gt; {...},
+    ///     (BetaBlockNotRecordedErrorDetails value) =&gt; {...},
     ///     (BetaRequestBodyTimeoutErrorDetails value) =&gt; {...},
     ///     (BetaSettingsDocumentLimitExceededErrorDetails value) =&gt; {...},
     ///     (BetaSettingsHistoryLimitExceededErrorDetails value) =&gt; {...},
@@ -6505,6 +6918,16 @@ public record class ErrorDetails : ModelBase
         Func<Plugins::BetaRegistrationPendingErrorDetails, T> betaRegistrationPending,
         Func<Plugins::BetaScanFailedErrorDetails, T> betaScanFailed,
         Func<Plugins::BetaScanPendingErrorDetails, T> betaScanPending,
+        Func<BetaTooManyConnectorsErrorDetails, T> betaTooManyConnectors,
+        Func<BetaTooManyConnectorRequestsErrorDetails, T> betaTooManyConnectorRequests,
+        Func<BetaConnectorPreviouslyRemovedErrorDetails, T> betaConnectorPreviouslyRemoved,
+        Func<BetaConnectorRequestDeniedErrorDetails, T> betaConnectorRequestDenied,
+        Func<BetaConnectorRequiresSetupErrorDetails, T> betaConnectorRequiresSetup,
+        Func<BetaConnectorUnavailableErrorDetails, T> betaConnectorUnavailable,
+        Func<BetaLegalAttestationRequiredErrorDetails, T> betaLegalAttestationRequired,
+        Func<BetaBlockNotRemovedErrorDetails, T> betaBlockNotRemoved,
+        Func<BetaConnectorRequestApprovedErrorDetails, T> betaConnectorRequestApproved,
+        Func<BetaBlockNotRecordedErrorDetails, T> betaBlockNotRecorded,
         Func<BetaRequestBodyTimeoutErrorDetails, T> betaRequestBodyTimeout,
         Func<BetaSettingsDocumentLimitExceededErrorDetails, T> betaSettingsDocumentLimitExceeded,
         Func<BetaSettingsHistoryLimitExceededErrorDetails, T> betaSettingsHistoryLimitExceeded,
@@ -6729,6 +7152,18 @@ public record class ErrorDetails : ModelBase
             Plugins::BetaRegistrationPendingErrorDetails value => betaRegistrationPending(value),
             Plugins::BetaScanFailedErrorDetails value => betaScanFailed(value),
             Plugins::BetaScanPendingErrorDetails value => betaScanPending(value),
+            BetaTooManyConnectorsErrorDetails value => betaTooManyConnectors(value),
+            BetaTooManyConnectorRequestsErrorDetails value => betaTooManyConnectorRequests(value),
+            BetaConnectorPreviouslyRemovedErrorDetails value => betaConnectorPreviouslyRemoved(
+                value
+            ),
+            BetaConnectorRequestDeniedErrorDetails value => betaConnectorRequestDenied(value),
+            BetaConnectorRequiresSetupErrorDetails value => betaConnectorRequiresSetup(value),
+            BetaConnectorUnavailableErrorDetails value => betaConnectorUnavailable(value),
+            BetaLegalAttestationRequiredErrorDetails value => betaLegalAttestationRequired(value),
+            BetaBlockNotRemovedErrorDetails value => betaBlockNotRemoved(value),
+            BetaConnectorRequestApprovedErrorDetails value => betaConnectorRequestApproved(value),
+            BetaBlockNotRecordedErrorDetails value => betaBlockNotRecorded(value),
             BetaRequestBodyTimeoutErrorDetails value => betaRequestBodyTimeout(value),
             BetaSettingsDocumentLimitExceededErrorDetails value =>
                 betaSettingsDocumentLimitExceeded(value),
@@ -7200,6 +7635,37 @@ public record class ErrorDetails : ModelBase
     public static implicit operator ErrorDetails(Plugins::BetaScanPendingErrorDetails value) =>
         new(value);
 
+    public static implicit operator ErrorDetails(BetaTooManyConnectorsErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(BetaTooManyConnectorRequestsErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(
+        BetaConnectorPreviouslyRemovedErrorDetails value
+    ) => new(value);
+
+    public static implicit operator ErrorDetails(BetaConnectorRequestDeniedErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(BetaConnectorRequiresSetupErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(BetaConnectorUnavailableErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(BetaLegalAttestationRequiredErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(BetaBlockNotRemovedErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(BetaConnectorRequestApprovedErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(BetaBlockNotRecordedErrorDetails value) =>
+        new(value);
+
     public static implicit operator ErrorDetails(BetaRequestBodyTimeoutErrorDetails value) =>
         new(value);
 
@@ -7416,6 +7882,16 @@ public record class ErrorDetails : ModelBase
             (betaRegistrationPending) => betaRegistrationPending.Validate(),
             (betaScanFailed) => betaScanFailed.Validate(),
             (betaScanPending) => betaScanPending.Validate(),
+            (betaTooManyConnectors) => betaTooManyConnectors.Validate(),
+            (betaTooManyConnectorRequests) => betaTooManyConnectorRequests.Validate(),
+            (betaConnectorPreviouslyRemoved) => betaConnectorPreviouslyRemoved.Validate(),
+            (betaConnectorRequestDenied) => betaConnectorRequestDenied.Validate(),
+            (betaConnectorRequiresSetup) => betaConnectorRequiresSetup.Validate(),
+            (betaConnectorUnavailable) => betaConnectorUnavailable.Validate(),
+            (betaLegalAttestationRequired) => betaLegalAttestationRequired.Validate(),
+            (betaBlockNotRemoved) => betaBlockNotRemoved.Validate(),
+            (betaConnectorRequestApproved) => betaConnectorRequestApproved.Validate(),
+            (betaBlockNotRecorded) => betaBlockNotRecorded.Validate(),
             (betaRequestBodyTimeout) => betaRequestBodyTimeout.Validate(),
             (betaSettingsDocumentLimitExceeded) => betaSettingsDocumentLimitExceeded.Validate(),
             (betaSettingsHistoryLimitExceeded) => betaSettingsHistoryLimitExceeded.Validate(),
@@ -7597,23 +8073,33 @@ public record class ErrorDetails : ModelBase
             Plugins::BetaRegistrationPendingErrorDetails _ => 127,
             Plugins::BetaScanFailedErrorDetails _ => 128,
             Plugins::BetaScanPendingErrorDetails _ => 129,
-            BetaRequestBodyTimeoutErrorDetails _ => 130,
-            BetaSettingsDocumentLimitExceededErrorDetails _ => 131,
-            BetaSettingsHistoryLimitExceededErrorDetails _ => 132,
-            BetaCmekFeatureUnsupportedErrorDetails _ => 133,
-            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 134,
-            BetaRbacGroupOrderLimitExceededErrorDetails _ => 135,
-            BetaRbacGroupNotFoundErrorDetails _ => 136,
-            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 137,
-            BetaApiKeyScopeMissingErrorDetails _ => 138,
-            BetaClaudeTagWritesNotEnabledErrorDetails _ => 139,
-            BetaComplianceConfigurationRestrictedErrorDetails _ => 140,
-            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 141,
-            Environments::BetaEnvironmentNotFoundErrorDetails _ => 142,
-            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 143,
-            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 144,
-            BetaBundleAttachmentNotSupportedErrorDetails _ => 145,
-            BetaBundleOnCallErrorDetails _ => 146,
+            BetaTooManyConnectorsErrorDetails _ => 130,
+            BetaTooManyConnectorRequestsErrorDetails _ => 131,
+            BetaConnectorPreviouslyRemovedErrorDetails _ => 132,
+            BetaConnectorRequestDeniedErrorDetails _ => 133,
+            BetaConnectorRequiresSetupErrorDetails _ => 134,
+            BetaConnectorUnavailableErrorDetails _ => 135,
+            BetaLegalAttestationRequiredErrorDetails _ => 136,
+            BetaBlockNotRemovedErrorDetails _ => 137,
+            BetaConnectorRequestApprovedErrorDetails _ => 138,
+            BetaBlockNotRecordedErrorDetails _ => 139,
+            BetaRequestBodyTimeoutErrorDetails _ => 140,
+            BetaSettingsDocumentLimitExceededErrorDetails _ => 141,
+            BetaSettingsHistoryLimitExceededErrorDetails _ => 142,
+            BetaCmekFeatureUnsupportedErrorDetails _ => 143,
+            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 144,
+            BetaRbacGroupOrderLimitExceededErrorDetails _ => 145,
+            BetaRbacGroupNotFoundErrorDetails _ => 146,
+            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 147,
+            BetaApiKeyScopeMissingErrorDetails _ => 148,
+            BetaClaudeTagWritesNotEnabledErrorDetails _ => 149,
+            BetaComplianceConfigurationRestrictedErrorDetails _ => 150,
+            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 151,
+            Environments::BetaEnvironmentNotFoundErrorDetails _ => 152,
+            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 153,
+            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 154,
+            BetaBundleAttachmentNotSupportedErrorDetails _ => 155,
+            BetaBundleOnCallErrorDetails _ => 156,
             _ => -1,
         };
     }
@@ -10349,6 +10835,214 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
 
                 return new(element);
             }
+            case "too_many_connectors":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaTooManyConnectorsErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "too_many_connector_requests":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaTooManyConnectorRequestsErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "connector_previously_removed":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaConnectorPreviouslyRemovedErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "connector_request_denied":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaConnectorRequestDeniedErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "connector_requires_setup":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaConnectorRequiresSetupErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "connector_unavailable":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaConnectorUnavailableErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "legal_attestation_required":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaLegalAttestationRequiredErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "block_not_removed":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<BetaBlockNotRemovedErrorDetails>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "connector_request_approved":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaConnectorRequestApprovedErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "block_not_recorded":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<BetaBlockNotRecordedErrorDetails>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
             case "request_body_timeout":
             {
                 try
@@ -10855,6 +11549,16 @@ public enum ErrorDetailsErrorCode
     RegistrationPending = 79,
     ScanFailed = 80,
     ScanPending = 81,
+    TooManyConnectors = 503410607,
+    TooManyConnectorRequests = 1355190543,
+    ConnectorPreviouslyRemoved = 356295432,
+    ConnectorRequestDenied = 1469493993,
+    ConnectorRequiresSetup = 1668827077,
+    ConnectorUnavailable = 1736607202,
+    LegalAttestationRequired = 2071474109,
+    BlockNotRemoved = 1562048944,
+    ConnectorRequestApproved = 1768217817,
+    BlockNotRecorded = 1404885692,
     RequestBodyTimeout = 82,
     SettingsDocumentLimitExceeded = 83,
     SettingsHistoryLimitExceeded = 84,
@@ -11036,6 +11740,16 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
             "registration_pending" => ErrorDetailsErrorCode.RegistrationPending,
             "scan_failed" => ErrorDetailsErrorCode.ScanFailed,
             "scan_pending" => ErrorDetailsErrorCode.ScanPending,
+            "too_many_connectors" => ErrorDetailsErrorCode.TooManyConnectors,
+            "too_many_connector_requests" => ErrorDetailsErrorCode.TooManyConnectorRequests,
+            "connector_previously_removed" => ErrorDetailsErrorCode.ConnectorPreviouslyRemoved,
+            "connector_request_denied" => ErrorDetailsErrorCode.ConnectorRequestDenied,
+            "connector_requires_setup" => ErrorDetailsErrorCode.ConnectorRequiresSetup,
+            "connector_unavailable" => ErrorDetailsErrorCode.ConnectorUnavailable,
+            "legal_attestation_required" => ErrorDetailsErrorCode.LegalAttestationRequired,
+            "block_not_removed" => ErrorDetailsErrorCode.BlockNotRemoved,
+            "connector_request_approved" => ErrorDetailsErrorCode.ConnectorRequestApproved,
+            "block_not_recorded" => ErrorDetailsErrorCode.BlockNotRecorded,
             "request_body_timeout" => ErrorDetailsErrorCode.RequestBodyTimeout,
             "settings_document_limit_exceeded" =>
                 ErrorDetailsErrorCode.SettingsDocumentLimitExceeded,
@@ -11241,6 +11955,16 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                 ErrorDetailsErrorCode.RegistrationPending => "registration_pending",
                 ErrorDetailsErrorCode.ScanFailed => "scan_failed",
                 ErrorDetailsErrorCode.ScanPending => "scan_pending",
+                ErrorDetailsErrorCode.TooManyConnectors => "too_many_connectors",
+                ErrorDetailsErrorCode.TooManyConnectorRequests => "too_many_connector_requests",
+                ErrorDetailsErrorCode.ConnectorPreviouslyRemoved => "connector_previously_removed",
+                ErrorDetailsErrorCode.ConnectorRequestDenied => "connector_request_denied",
+                ErrorDetailsErrorCode.ConnectorRequiresSetup => "connector_requires_setup",
+                ErrorDetailsErrorCode.ConnectorUnavailable => "connector_unavailable",
+                ErrorDetailsErrorCode.LegalAttestationRequired => "legal_attestation_required",
+                ErrorDetailsErrorCode.BlockNotRemoved => "block_not_removed",
+                ErrorDetailsErrorCode.ConnectorRequestApproved => "connector_request_approved",
+                ErrorDetailsErrorCode.BlockNotRecorded => "block_not_recorded",
                 ErrorDetailsErrorCode.RequestBodyTimeout => "request_body_timeout",
                 ErrorDetailsErrorCode.SettingsDocumentLimitExceeded =>
                     "settings_document_limit_exceeded",

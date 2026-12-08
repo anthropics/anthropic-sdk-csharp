@@ -52,6 +52,9 @@ public sealed class OrganizationService : IOrganizationService
         _rbacRoles = new(() => new Organization::RbacRoleService(client));
         _plugins = new(() => new Organization::PluginService(client));
         _pluginMarketplaces = new(() => new Organization::PluginMarketplaceService(client));
+        _connectors = new(() => new Organization::ConnectorService(client));
+        _connectorRequests = new(() => new Organization::ConnectorRequestService(client));
+        _connectorRequestBlocks = new(() => new Organization::ConnectorRequestBlockService(client));
         _telemetryDestinations = new(() => new Organization::TelemetryDestinationService(client));
         _webhooks = new(() => new Organization::WebhookService(client));
         _claudeCode = new(() => new Organization::ClaudeCodeService(client));
@@ -160,6 +163,24 @@ public sealed class OrganizationService : IOrganizationService
         get { return _pluginMarketplaces.Value; }
     }
 
+    readonly Lazy<Organization::IConnectorService> _connectors;
+    public Organization::IConnectorService Connectors
+    {
+        get { return _connectors.Value; }
+    }
+
+    readonly Lazy<Organization::IConnectorRequestService> _connectorRequests;
+    public Organization::IConnectorRequestService ConnectorRequests
+    {
+        get { return _connectorRequests.Value; }
+    }
+
+    readonly Lazy<Organization::IConnectorRequestBlockService> _connectorRequestBlocks;
+    public Organization::IConnectorRequestBlockService ConnectorRequestBlocks
+    {
+        get { return _connectorRequestBlocks.Value; }
+    }
+
     readonly Lazy<Organization::ITelemetryDestinationService> _telemetryDestinations;
     public Organization::ITelemetryDestinationService TelemetryDestinations
     {
@@ -238,6 +259,13 @@ public sealed class OrganizationServiceWithRawResponse : IOrganizationServiceWit
         _plugins = new(() => new Organization::PluginServiceWithRawResponse(client));
         _pluginMarketplaces = new(() =>
             new Organization::PluginMarketplaceServiceWithRawResponse(client)
+        );
+        _connectors = new(() => new Organization::ConnectorServiceWithRawResponse(client));
+        _connectorRequests = new(() =>
+            new Organization::ConnectorRequestServiceWithRawResponse(client)
+        );
+        _connectorRequestBlocks = new(() =>
+            new Organization::ConnectorRequestBlockServiceWithRawResponse(client)
         );
         _telemetryDestinations = new(() =>
             new Organization::TelemetryDestinationServiceWithRawResponse(client)
@@ -347,6 +375,24 @@ public sealed class OrganizationServiceWithRawResponse : IOrganizationServiceWit
     public Organization::IPluginMarketplaceServiceWithRawResponse PluginMarketplaces
     {
         get { return _pluginMarketplaces.Value; }
+    }
+
+    readonly Lazy<Organization::IConnectorServiceWithRawResponse> _connectors;
+    public Organization::IConnectorServiceWithRawResponse Connectors
+    {
+        get { return _connectors.Value; }
+    }
+
+    readonly Lazy<Organization::IConnectorRequestServiceWithRawResponse> _connectorRequests;
+    public Organization::IConnectorRequestServiceWithRawResponse ConnectorRequests
+    {
+        get { return _connectorRequests.Value; }
+    }
+
+    readonly Lazy<Organization::IConnectorRequestBlockServiceWithRawResponse> _connectorRequestBlocks;
+    public Organization::IConnectorRequestBlockServiceWithRawResponse ConnectorRequestBlocks
+    {
+        get { return _connectorRequestBlocks.Value; }
     }
 
     readonly Lazy<Organization::ITelemetryDestinationServiceWithRawResponse> _telemetryDestinations;

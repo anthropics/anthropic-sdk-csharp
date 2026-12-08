@@ -10,6 +10,9 @@ using Anthropic.Models.Beta.Environments.Work;
 using Anthropic.Models.Beta.Organization;
 using Anthropic.Models.Beta.Organization.ClaudeCode.ManagedSettings;
 using Anthropic.Models.Beta.Organization.ClaudeTag;
+using Anthropic.Models.Beta.Organization.ConnectorRequestBlocks;
+using Anthropic.Models.Beta.Organization.ConnectorRequests;
+using Anthropic.Models.Beta.Organization.Connectors;
 using Anthropic.Models.Beta.Organization.ExternalStorage;
 using Anthropic.Models.Beta.Organization.Plugins;
 using Anthropic.Models.Beta.Organization.RbacGroups;
@@ -268,6 +271,51 @@ public class AnthropicExceptionFactory
                 WorkspaceID = response?.WorkspaceID,
                 RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
+        [(400, "connector_previously_removed")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaConnectorPreviouslyRemovedException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "connector_request_approved")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaConnectorRequestApprovedException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "connector_request_denied")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaConnectorRequestDeniedException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "connector_requires_setup")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaConnectorRequiresSetupException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "connector_unavailable")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaConnectorUnavailableException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
         [(400, "email_domain_not_allowed")] = (statusCode, responseBody, response) =>
             new AnthropicEmailDomainNotAllowedException()
             {
@@ -459,6 +507,15 @@ public class AnthropicExceptionFactory
             },
         [(400, "key_profile_mismatch")] = (statusCode, responseBody, response) =>
             new AnthropicKeyProfileMismatchException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "legal_attestation_required")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaLegalAttestationRequiredException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,
@@ -774,6 +831,24 @@ public class AnthropicExceptionFactory
             },
         [(400, "thread_unsupported_request")] = (statusCode, responseBody, response) =>
             new AnthropicThreadUnsupportedRequestException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "too_many_connector_requests")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaTooManyConnectorRequestsException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "too_many_connectors")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaTooManyConnectorsException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,
@@ -1312,6 +1387,24 @@ public class AnthropicExceptionFactory
             },
         [(503, "authorization_check_unavailable")] = (statusCode, responseBody, response) =>
             new AnthropicBetaAuthorizationCheckUnavailableException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(503, "block_not_recorded")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaBlockNotRecordedException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(503, "block_not_removed")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaBlockNotRemovedException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,

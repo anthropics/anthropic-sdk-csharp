@@ -20,6 +20,9 @@ using Anthropic.Models.Beta.Organization.ClaudeCode.ManagedSettings.Configuratio
 using Anthropic.Models.Beta.Organization.ClaudeCode.ManagedSettings.RbacGroups;
 using Anthropic.Models.Beta.Organization.ClaudeTag;
 using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles.Targets;
+using Anthropic.Models.Beta.Organization.ConnectorRequests;
+using Anthropic.Models.Beta.Organization.ConnectorRequests.Requesters;
+using Anthropic.Models.Beta.Organization.Connectors.RbacRoles;
 using Anthropic.Models.Beta.Organization.Plugins.InstallationSettings;
 using Anthropic.Models.Beta.Organization.Plugins.Versions;
 using Anthropic.Models.Beta.Organization.RbacRoles;
@@ -53,6 +56,7 @@ using BetaFiles = Anthropic.Models.Beta.Files;
 using BetaSkills = Anthropic.Models.Beta.Skills;
 using Cases = Anthropic.Models.Beta.Compliance.Review.Cases;
 using ComplianceSettings = Anthropic.Models.Beta.Organization.ComplianceSettings;
+using Connectors = Anthropic.Models.Beta.Organization.Connectors;
 using CostReport = Anthropic.Models.Beta.Organization.Analytics.CostReport;
 using Credentials = Anthropic.Models.Beta.Vaults.Credentials;
 using DataControls = Anthropic.Models.Beta.UserProfiles.Providers.Google.DataControls;
@@ -1068,6 +1072,17 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, PluginMarketplaces::DefaultInstallationPreference>(),
             new ApiEnumConverter<string, PluginMarketplaces::OwnerType>(),
             new ApiEnumConverter<string, PluginMarketplaces::Source>(),
+            new ApiEnumConverter<string, Connectors::CreatedByType>(),
+            new ApiEnumConverter<string, Connectors::BetaConnectorInstallationSource>(),
+            new ApiEnumConverter<string, Connectors::UpdatedByType>(),
+            new ApiEnumConverter<string, Connectors::Setup>(),
+            new ApiEnumConverter<string, Connectors::MaxPermission>(),
+            new ApiEnumConverter<string, Connectors::InstallationSource>(),
+            new ApiEnumConverter<string, GrantedVia>(),
+            new ApiEnumConverter<string, Permission>(),
+            new ApiEnumConverter<string, BetaConnectorRequestResolvedByType>(),
+            new ApiEnumConverter<string, BetaConnectorRequestStatus>(),
+            new ApiEnumConverter<string, ActorType>(),
             new ApiEnumConverter<string, BetaTelemetryDestinationContentMode>(),
             new ApiEnumConverter<string, BetaTelemetryDestinationDisabledReasonType>(),
             new ApiEnumConverter<string, BetaTelemetryDestinationStateType>(),

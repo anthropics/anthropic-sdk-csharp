@@ -11,6 +11,9 @@ using Anthropic.Models.Beta.Environments.Work;
 using Anthropic.Models.Beta.Organization;
 using Anthropic.Models.Beta.Organization.ClaudeCode.ManagedSettings;
 using Anthropic.Models.Beta.Organization.ClaudeTag;
+using Anthropic.Models.Beta.Organization.ConnectorRequestBlocks;
+using Anthropic.Models.Beta.Organization.ConnectorRequests;
+using Anthropic.Models.Beta.Organization.Connectors;
 using Anthropic.Models.Beta.Organization.Plugins;
 using Anthropic.Models.Beta.Organization.RbacGroups;
 using Anthropic.Models.Beta.Organization.SpendLimits;
@@ -988,6 +991,76 @@ public class ErrorDetailsTest : TestBase
     public void BetaScanPendingValidationWorks()
     {
         ErrorDetails value = new BetaScanPendingErrorDetails("plugin_version_id");
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaTooManyConnectorsValidationWorks()
+    {
+        ErrorDetails value = new BetaTooManyConnectorsErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaTooManyConnectorRequestsValidationWorks()
+    {
+        ErrorDetails value = new BetaTooManyConnectorRequestsErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaConnectorPreviouslyRemovedValidationWorks()
+    {
+        ErrorDetails value = new BetaConnectorPreviouslyRemovedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaConnectorRequestDeniedValidationWorks()
+    {
+        ErrorDetails value = new BetaConnectorRequestDeniedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaConnectorRequiresSetupValidationWorks()
+    {
+        ErrorDetails value = new BetaConnectorRequiresSetupErrorDetails(Setup.OAuthClient);
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaConnectorUnavailableValidationWorks()
+    {
+        ErrorDetails value = new BetaConnectorUnavailableErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaLegalAttestationRequiredValidationWorks()
+    {
+        ErrorDetails value = new BetaLegalAttestationRequiredErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaBlockNotRemovedValidationWorks()
+    {
+        ErrorDetails value = new BetaBlockNotRemovedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaConnectorRequestApprovedValidationWorks()
+    {
+        ErrorDetails value = new BetaConnectorRequestApprovedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaBlockNotRecordedValidationWorks()
+    {
+        ErrorDetails value = new BetaBlockNotRecordedErrorDetails();
         value.Validate();
     }
 
@@ -2853,6 +2926,136 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaTooManyConnectorsSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaTooManyConnectorsErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaTooManyConnectorRequestsSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaTooManyConnectorRequestsErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaConnectorPreviouslyRemovedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaConnectorPreviouslyRemovedErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaConnectorRequestDeniedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaConnectorRequestDeniedErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaConnectorRequiresSetupSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaConnectorRequiresSetupErrorDetails(Setup.OAuthClient);
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaConnectorUnavailableSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaConnectorUnavailableErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaLegalAttestationRequiredSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaLegalAttestationRequiredErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaBlockNotRemovedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaBlockNotRemovedErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaConnectorRequestApprovedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaConnectorRequestApprovedErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaBlockNotRecordedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaBlockNotRecordedErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
     public void BetaRequestBodyTimeoutSerializationRoundtripWorks()
     {
         ErrorDetails value = new BetaRequestBodyTimeoutErrorDetails();
@@ -4122,6 +4325,76 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaTooManyConnectorsErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaTooManyConnectorsErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.TooManyConnectors, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaTooManyConnectorRequestsErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaTooManyConnectorRequestsErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.TooManyConnectorRequests, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaConnectorPreviouslyRemovedErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaConnectorPreviouslyRemovedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.ConnectorPreviouslyRemoved, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaConnectorRequestDeniedErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaConnectorRequestDeniedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.ConnectorRequestDenied, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaConnectorRequiresSetupErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaConnectorRequiresSetupErrorDetails(Setup.OAuthClient);
+        Assert.Equal(ErrorDetailsErrorCode.ConnectorRequiresSetup, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaConnectorUnavailableErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaConnectorUnavailableErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.ConnectorUnavailable, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaLegalAttestationRequiredErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaLegalAttestationRequiredErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.LegalAttestationRequired, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaBlockNotRemovedErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaBlockNotRemovedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.BlockNotRemoved, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaConnectorRequestApprovedErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaConnectorRequestApprovedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.ConnectorRequestApproved, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaBlockNotRecordedErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaBlockNotRecordedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.BlockNotRecorded, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void BetaRequestBodyTimeoutErrorCodeWorks()
     {
         ErrorDetails value = new BetaRequestBodyTimeoutErrorDetails();
@@ -4467,6 +4740,16 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.RegistrationPending)]
     [InlineData(ErrorDetailsErrorCode.ScanFailed)]
     [InlineData(ErrorDetailsErrorCode.ScanPending)]
+    [InlineData(ErrorDetailsErrorCode.TooManyConnectors)]
+    [InlineData(ErrorDetailsErrorCode.TooManyConnectorRequests)]
+    [InlineData(ErrorDetailsErrorCode.ConnectorPreviouslyRemoved)]
+    [InlineData(ErrorDetailsErrorCode.ConnectorRequestDenied)]
+    [InlineData(ErrorDetailsErrorCode.ConnectorRequiresSetup)]
+    [InlineData(ErrorDetailsErrorCode.ConnectorUnavailable)]
+    [InlineData(ErrorDetailsErrorCode.LegalAttestationRequired)]
+    [InlineData(ErrorDetailsErrorCode.BlockNotRemoved)]
+    [InlineData(ErrorDetailsErrorCode.ConnectorRequestApproved)]
+    [InlineData(ErrorDetailsErrorCode.BlockNotRecorded)]
     [InlineData(ErrorDetailsErrorCode.RequestBodyTimeout)]
     [InlineData(ErrorDetailsErrorCode.SettingsDocumentLimitExceeded)]
     [InlineData(ErrorDetailsErrorCode.SettingsHistoryLimitExceeded)]
@@ -4870,6 +5153,40 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.RegistrationPending, 79, "registration_pending")]
     [InlineData(ErrorDetailsErrorCode.ScanFailed, 80, "scan_failed")]
     [InlineData(ErrorDetailsErrorCode.ScanPending, 81, "scan_pending")]
+    [InlineData(ErrorDetailsErrorCode.TooManyConnectors, 503410607, "too_many_connectors")]
+    [InlineData(
+        ErrorDetailsErrorCode.TooManyConnectorRequests,
+        1355190543,
+        "too_many_connector_requests"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.ConnectorPreviouslyRemoved,
+        356295432,
+        "connector_previously_removed"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.ConnectorRequestDenied,
+        1469493993,
+        "connector_request_denied"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.ConnectorRequiresSetup,
+        1668827077,
+        "connector_requires_setup"
+    )]
+    [InlineData(ErrorDetailsErrorCode.ConnectorUnavailable, 1736607202, "connector_unavailable")]
+    [InlineData(
+        ErrorDetailsErrorCode.LegalAttestationRequired,
+        2071474109,
+        "legal_attestation_required"
+    )]
+    [InlineData(ErrorDetailsErrorCode.BlockNotRemoved, 1562048944, "block_not_removed")]
+    [InlineData(
+        ErrorDetailsErrorCode.ConnectorRequestApproved,
+        1768217817,
+        "connector_request_approved"
+    )]
+    [InlineData(ErrorDetailsErrorCode.BlockNotRecorded, 1404885692, "block_not_recorded")]
     [InlineData(ErrorDetailsErrorCode.RequestBodyTimeout, 82, "request_body_timeout")]
     [InlineData(
         ErrorDetailsErrorCode.SettingsDocumentLimitExceeded,
