@@ -9,8 +9,9 @@ using Anthropic.Exceptions;
 namespace Anthropic.Models;
 
 /// <summary>
-/// This workspace isn't ready yet: it's still being connected to its storage. Try
-/// again in a minute.
+/// This workspace's storage isn't ready. Try again in a minute. If it still isn't
+/// ready after 10 minutes, check its status under Storage destinations in the Claude
+/// Console, then contact your Anthropic account team.
 /// </summary>
 [JsonConverter(
     typeof(JsonModelConverter<StorageNotReadyErrorDetails, StorageNotReadyErrorDetailsFromRaw>)
