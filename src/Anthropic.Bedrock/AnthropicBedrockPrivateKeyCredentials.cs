@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using Amazon.Runtime;
 using Anthropic.Core.Telemetry;
 
 namespace Anthropic.Bedrock;
@@ -33,6 +34,18 @@ public sealed class AnthropicBedrockPrivateKeyCredentials : IAnthropicBedrockCre
     /// Gets the session token of temporary credentials, or <c>null</c> for long-term ones.
     /// </summary>
     internal string? SessionToken { get; init; }
+
+    internal static AnthropicBedrockPrivateKeyCredentials FromKeys(
+        ImmutableCredentials keys,
+        string region
+    ) =>
+        new()
+        {
+            ApiAccessKey = keys.AccessKey,
+            ApiSecret = keys.SecretKey,
+            SessionToken = keys.UseToken ? keys.Token : null,
+            Region = region,
+        };
 
     /// <inheritdoc />
     public async Task Apply(HttpRequestMessage requestMessage)

@@ -17,9 +17,11 @@ namespace Anthropic.Bedrock;
 ///   - <c>AWS_BEARER_TOKEN_BEDROCK</c>: when present and non-empty, used to construct <c>AnthropicBedrockApiTokenCredentials</c>.
 ///   - <c>AWS_REGION</c>: used as the Bedrock region. If not set, this method consults <c>FallbackRegionFactory</c>.
 /// - If no bearer token is found, the method queries <c>DefaultAWSCredentialsIdentityResolver</c> for credentials.
-///   - The access key and secret key are used to create <c>AnthropicBedrockPrivateKeyCredentials</c>.
+///   - Keys stored in environment variables or in a profile file are read once and used to create <c>AnthropicBedrockPrivateKeyCredentials</c>.
+///   - For any other source, such as SSO or a container or instance role, each request is signed with the keys that the AWS SDK has then.
+///     Getting new keys can delay a request, and that time counts toward the client's <c>Timeout</c>.
+///     If the AWS SDK cannot get them, the request throws <c>AnthropicException</c>.
 ///   - Temporary credentials also have a session token, which is signed and sent with each request.
-///   - The credentials are read once. Call this method again after temporary credentials expire.
 /// - The method returns <c>null</c> in scenarios where the region cannot be determined or no credentials are available.
 /// - The method performs asynchronous credential resolution and should be awaited.
 /// </remarks>
@@ -68,12 +70,15 @@ public static class AnthropicBedrockCredentialsHelper
             return null;
         }
 
-        return new AnthropicBedrockPrivateKeyCredentials
-        {
-            ApiAccessKey = defaultCreds.AccessKey,
-            ApiSecret = defaultCreds.SecretKey,
-            SessionToken = defaultCreds.UseToken ? defaultCreds.Token : null,
-            Region = region,
-        };
+        // Keys from these providers are copied once. The environment variable provider reads the
+        // variables again on each call, and a later change to them must not give an existing
+        // client another identity.
+        return
+            defaultIdentity
+                is EnvironmentVariablesAWSCredentials
+                    or BasicAWSCredentials
+                    or SessionAWSCredentials
+            ? AnthropicBedrockPrivateKeyCredentials.FromKeys(defaultCreds, region)
+            : new AnthropicBedrockProviderCredentials(defaultIdentity, region);
     }
 }

@@ -54,7 +54,7 @@ internal sealed class BedrockAdaptationHandler : DelegatingHandler
         if (Qualifiers.From(requestMessage) is { } qualifiers && qualifiers.ContainsKey("bedrock"))
         {
             requestMessage.Headers.TryAddWithoutValidation("Host", requestMessage.RequestUri!.Host);
-            await _credentials.Apply(requestMessage).ConfigureAwait(false);
+            await ApplyCredentials(requestMessage, cancellationToken).ConfigureAwait(false);
         }
         else
         {
@@ -177,7 +177,19 @@ internal sealed class BedrockAdaptationHandler : DelegatingHandler
             }
         }
 
-        await _credentials.Apply(requestMessage).ConfigureAwait(false);
+        await ApplyCredentials(requestMessage, cancellationToken).ConfigureAwait(false);
+    }
+
+    private Task ApplyCredentials(
+        HttpRequestMessage requestMessage,
+        CancellationToken cancellationToken
+    )
+    {
+        AnthropicBedrockProviderCredentials.AttachCancellationToken(
+            requestMessage,
+            cancellationToken
+        );
+        return _credentials.Apply(requestMessage);
     }
 
     /// <returns>The path of the base URL, which ends with a slash.</returns>
