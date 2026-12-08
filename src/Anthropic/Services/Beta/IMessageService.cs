@@ -65,6 +65,7 @@ public interface IMessageService
     /// <exception cref="AnthropicOrganizationUrlFetchDisabledException"/>
     /// <exception cref="AnthropicRequestBodyEncodingInvalidException"/>
     /// <exception cref="AnthropicRequestBodyEncodingUnsupportedException"/>
+    /// <exception cref="AnthropicRequestJsonValuesLimitExceededException"/>
     /// <exception cref="AnthropicThreadAlreadyContinuedException"/>
     /// <exception cref="AnthropicThreadContinueInFlightException"/>
     /// <exception cref="AnthropicThreadFingerprintMismatchException"/>
@@ -121,6 +122,7 @@ public interface IMessageService
     /// <exception cref="AnthropicOrganizationUrlFetchDisabledException"/>
     /// <exception cref="AnthropicRequestBodyEncodingInvalidException"/>
     /// <exception cref="AnthropicRequestBodyEncodingUnsupportedException"/>
+    /// <exception cref="AnthropicRequestJsonValuesLimitExceededException"/>
     /// <exception cref="AnthropicThreadAlreadyContinuedException"/>
     /// <exception cref="AnthropicThreadContinueInFlightException"/>
     /// <exception cref="AnthropicThreadFingerprintMismatchException"/>
@@ -163,11 +165,13 @@ public interface IMessageService
     /// <exception cref="AnthropicCompactionNothingToSummarizeException"/>
     /// <exception cref="AnthropicCompactionSignatureInvalidException"/>
     /// <exception cref="AnthropicCompactionToolChangesMismatchException"/>
+    /// <exception cref="AnthropicDocumentTextLimitExceededException"/>
     /// <exception cref="AnthropicMediaProcessingFailedException"/>
     /// <exception cref="AnthropicOrganizationOnHoldException"/>
     /// <exception cref="AnthropicOrganizationUrlFetchDisabledException"/>
     /// <exception cref="AnthropicRequestBodyEncodingInvalidException"/>
     /// <exception cref="AnthropicRequestBodyEncodingUnsupportedException"/>
+    /// <exception cref="AnthropicRequestJsonValuesLimitExceededException"/>
     /// <exception cref="AnthropicToolNameConflictException"/>
     /// <exception cref="AnthropicToolReferenceUnresolvedException"/>
     /// <exception cref="AnthropicRequestBodyTooLargeAfterDecodingException"/>

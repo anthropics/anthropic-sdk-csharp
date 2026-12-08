@@ -190,6 +190,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void RequestJsonValuesLimitExceededValidationWorks()
+    {
+        ErrorDetails value = new RequestJsonValuesLimitExceededErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
     public void ThreadAlreadyContinuedValidationWorks()
     {
         ErrorDetails value = new ThreadAlreadyContinuedErrorDetails();
@@ -329,6 +336,13 @@ public class ErrorDetailsTest : TestBase
     public void CompactionUnavailableValidationWorks()
     {
         ErrorDetails value = new CompactionUnavailableErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void DocumentTextLimitExceededValidationWorks()
+    {
+        ErrorDetails value = new DocumentTextLimitExceededErrorDetails();
         value.Validate();
     }
 
@@ -1532,6 +1546,19 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void RequestJsonValuesLimitExceededSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new RequestJsonValuesLimitExceededErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
     public void ThreadAlreadyContinuedSerializationRoundtripWorks()
     {
         ErrorDetails value = new ThreadAlreadyContinuedErrorDetails();
@@ -1785,6 +1812,19 @@ public class ErrorDetailsTest : TestBase
     public void CompactionUnavailableSerializationRoundtripWorks()
     {
         ErrorDetails value = new CompactionUnavailableErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void DocumentTextLimitExceededSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new DocumentTextLimitExceededErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -3674,6 +3714,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void RequestJsonValuesLimitExceededErrorCodeWorks()
+    {
+        ErrorDetails value = new RequestJsonValuesLimitExceededErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.RequestJsonValuesLimitExceeded, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void ThreadAlreadyContinuedErrorCodeWorks()
     {
         ErrorDetails value = new ThreadAlreadyContinuedErrorDetails();
@@ -3826,6 +3873,13 @@ public class ErrorDetailsTest : TestBase
     {
         ErrorDetails value = new CompactionUnavailableErrorDetails();
         Assert.Equal(ErrorDetailsErrorCode.CompactionUnavailable, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void DocumentTextLimitExceededErrorCodeWorks()
+    {
+        ErrorDetails value = new DocumentTextLimitExceededErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.DocumentTextLimitExceeded, value.ErrorCode.Value());
     }
 
     [Fact]
@@ -4891,6 +4945,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.OrganizationUrlFetchDisabled)]
     [InlineData(ErrorDetailsErrorCode.RequestBodyEncodingInvalid)]
     [InlineData(ErrorDetailsErrorCode.RequestBodyEncodingUnsupported)]
+    [InlineData(ErrorDetailsErrorCode.RequestJsonValuesLimitExceeded)]
     [InlineData(ErrorDetailsErrorCode.ThreadAlreadyContinued)]
     [InlineData(ErrorDetailsErrorCode.ThreadContinueInFlight)]
     [InlineData(ErrorDetailsErrorCode.ThreadFingerprintMismatch)]
@@ -4911,6 +4966,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.CmekKeyUnreachable)]
     [InlineData(ErrorDetailsErrorCode.StorageNotReady)]
     [InlineData(ErrorDetailsErrorCode.CompactionUnavailable)]
+    [InlineData(ErrorDetailsErrorCode.DocumentTextLimitExceeded)]
     [InlineData(ErrorDetailsErrorCode.WorkspaceHumanReviewDisabled)]
     [InlineData(ErrorDetailsErrorCode.StorageQuotaExceeded)]
     [InlineData(ErrorDetailsErrorCode.FileNotDownloadable)]
@@ -5117,6 +5173,11 @@ public class ErrorDetailsErrorCodeTest : TestBase
         15,
         "request_body_encoding_unsupported"
     )]
+    [InlineData(
+        ErrorDetailsErrorCode.RequestJsonValuesLimitExceeded,
+        1705579921,
+        "request_json_values_limit_exceeded"
+    )]
     [InlineData(ErrorDetailsErrorCode.ThreadAlreadyContinued, 16, "thread_already_continued")]
     [InlineData(ErrorDetailsErrorCode.ThreadContinueInFlight, 17, "thread_continue_in_flight")]
     [InlineData(ErrorDetailsErrorCode.ThreadFingerprintMismatch, 18, "thread_fingerprint_mismatch")]
@@ -5165,6 +5226,11 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.CmekKeyUnreachable, 33, "cmek_key_unreachable")]
     [InlineData(ErrorDetailsErrorCode.StorageNotReady, 534107173, "storage_not_ready")]
     [InlineData(ErrorDetailsErrorCode.CompactionUnavailable, 34, "compaction_unavailable")]
+    [InlineData(
+        ErrorDetailsErrorCode.DocumentTextLimitExceeded,
+        252495999,
+        "document_text_limit_exceeded"
+    )]
     [InlineData(
         ErrorDetailsErrorCode.WorkspaceHumanReviewDisabled,
         668512369,

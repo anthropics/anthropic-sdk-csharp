@@ -334,6 +334,15 @@ public class AnthropicExceptionFactory
                 WorkspaceID = response?.WorkspaceID,
                 RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
+        [(400, "document_text_limit_exceeded")] = (statusCode, responseBody, response) =>
+            new AnthropicDocumentTextLimitExceededException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
         [(400, "email_domain_not_allowed")] = (statusCode, responseBody, response) =>
             new AnthropicEmailDomainNotAllowedException()
             {
@@ -759,6 +768,15 @@ public class AnthropicExceptionFactory
             },
         [(400, "request_body_timeout")] = (statusCode, responseBody, response) =>
             new AnthropicBetaRequestBodyTimeoutException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "request_json_values_limit_exceeded")] = (statusCode, responseBody, response) =>
+            new AnthropicRequestJsonValuesLimitExceededException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,
