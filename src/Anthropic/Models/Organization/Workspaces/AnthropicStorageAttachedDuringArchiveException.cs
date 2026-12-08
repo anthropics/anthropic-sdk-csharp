@@ -7,7 +7,7 @@ namespace Anthropic.Models.Organization.Workspaces;
 /// <summary>
 /// The Workspace was archived, but External Storage was attached to it during the
 /// archive and is still attached. To detach it, archive the Workspace again as a
-/// caller with the `org:external-storage:use` permission.
+/// caller with the `data-controls:external-storage:attach` permission.
 /// </summary>
 public sealed class AnthropicStorageAttachedDuringArchiveException : AnthropicConflictException
 {
