@@ -1,8 +1,11 @@
 using System;
+using System.Collections.Frozen;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 using Anthropic.Models.Beta.Messages;
 using Anthropic.Models.Messages;
 
@@ -27,8 +30,7 @@ public static class StructuredOutput
     /// <returns>A JsonOutputFormat ready to be used in OutputConfig.</returns>
     public static JsonOutputFormat CreateJsonFormat<T>()
     {
-        var schema = SchemaInference.GenerateSchema<T>();
-        return new JsonOutputFormat { Schema = ToJsonElementDict(schema) };
+        return new JsonOutputFormat { Schema = GetOrCreateSchema<T>() };
     }
 
     /// <summary>
@@ -38,8 +40,7 @@ public static class StructuredOutput
     /// <returns>A BetaJsonOutputFormat ready to be used in BetaOutputConfig.</returns>
     public static BetaJsonOutputFormat CreateBetaJsonFormat<T>()
     {
-        var schema = SchemaInference.GenerateSchema<T>();
-        return new BetaJsonOutputFormat { Schema = ToJsonElementDict(schema) };
+        return new BetaJsonOutputFormat { Schema = GetOrCreateSchema<T>() };
     }
 
     /// <summary>
@@ -67,9 +68,15 @@ public static class StructuredOutput
     public static T Parse<T>(JsonElement element)
         where T : new()
     {
-        return JsonSerializer.Deserialize<T>(element.GetRawText(), DeserializeOptions)
+        return JsonSerializer.Deserialize<T>(element, DeserializeOptions)
             ?? throw new JsonException($"Failed to deserialize {typeof(T).FullName}");
     }
+
+    static FrozenDictionary<string, JsonElement> GetOrCreateSchema<T>() =>
+        Schemas.GetValue(
+            SchemaInference.GetTypeInfo<T>(),
+            static _ => ToJsonElementDict(SchemaInference.GenerateSchema<T>()).ToFrozenDictionary()
+        );
 
     static Dictionary<string, JsonElement> ToJsonElementDict(JsonObject schema)
     {
@@ -80,6 +87,13 @@ public static class StructuredOutput
         }
         return result;
     }
+
+    // Keyed on the JsonTypeInfo, not the Type: a hot reload clears the System.Text.Json cache,
+    // so a changed type gets a new JsonTypeInfo.
+    static readonly ConditionalWeakTable<
+        JsonTypeInfo,
+        FrozenDictionary<string, JsonElement>
+    > Schemas = new();
 
     static readonly JsonSerializerOptions DeserializeOptions = new()
     {

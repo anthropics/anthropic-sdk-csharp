@@ -45,6 +45,14 @@ internal static class SchemaInference
             );
     }
 
+    internal static JsonTypeInfo GetTypeInfo<T>()
+    {
+        // Until the options are read-only, each call returns a new instance, and
+        // StructuredOutput uses the instance as a cache key.
+        SchemaOptions.MakeReadOnly();
+        return SchemaOptions.GetTypeInfo(typeof(T));
+    }
+
     static JsonNode TransformSchema(JsonSchemaExporterContext context, JsonNode schema)
     {
         if (schema is not JsonObject obj)
