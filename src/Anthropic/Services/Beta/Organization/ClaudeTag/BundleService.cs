@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using Anthropic.Core;
 using Anthropic.Exceptions;
 using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles;
-using Anthropic.Services.Beta.Organization.ClaudeTag.Bundles;
+using Bundles = Anthropic.Services.Beta.Organization.ClaudeTag.Bundles;
 
 namespace Anthropic.Services.Beta.Organization.ClaudeTag;
 
@@ -39,11 +39,25 @@ public sealed class BundleService : IBundleService
         _client = client;
 
         _withRawResponse = new(() => new BundleServiceWithRawResponse(client.WithRawResponse));
-        _targets = new(() => new TargetService(client));
+        _plugins = new(() => new Bundles::PluginService(client));
+        _repositories = new(() => new Bundles::RepositoryService(client));
+        _targets = new(() => new Bundles::TargetService(client));
     }
 
-    readonly Lazy<ITargetService> _targets;
-    public ITargetService Targets
+    readonly Lazy<Bundles::IPluginService> _plugins;
+    public Bundles::IPluginService Plugins
+    {
+        get { return _plugins.Value; }
+    }
+
+    readonly Lazy<Bundles::IRepositoryService> _repositories;
+    public Bundles::IRepositoryService Repositories
+    {
+        get { return _repositories.Value; }
+    }
+
+    readonly Lazy<Bundles::ITargetService> _targets;
+    public Bundles::ITargetService Targets
     {
         get { return _targets.Value; }
     }
@@ -124,11 +138,25 @@ public sealed class BundleServiceWithRawResponse : IBundleServiceWithRawResponse
     {
         _client = client;
 
-        _targets = new(() => new TargetServiceWithRawResponse(client));
+        _plugins = new(() => new Bundles::PluginServiceWithRawResponse(client));
+        _repositories = new(() => new Bundles::RepositoryServiceWithRawResponse(client));
+        _targets = new(() => new Bundles::TargetServiceWithRawResponse(client));
     }
 
-    readonly Lazy<ITargetServiceWithRawResponse> _targets;
-    public ITargetServiceWithRawResponse Targets
+    readonly Lazy<Bundles::IPluginServiceWithRawResponse> _plugins;
+    public Bundles::IPluginServiceWithRawResponse Plugins
+    {
+        get { return _plugins.Value; }
+    }
+
+    readonly Lazy<Bundles::IRepositoryServiceWithRawResponse> _repositories;
+    public Bundles::IRepositoryServiceWithRawResponse Repositories
+    {
+        get { return _repositories.Value; }
+    }
+
+    readonly Lazy<Bundles::ITargetServiceWithRawResponse> _targets;
+    public Bundles::ITargetServiceWithRawResponse Targets
     {
         get { return _targets.Value; }
     }

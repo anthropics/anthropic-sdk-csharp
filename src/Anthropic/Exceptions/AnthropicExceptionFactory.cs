@@ -190,6 +190,24 @@ public class AnthropicExceptionFactory
                 WorkspaceID = response?.WorkspaceID,
                 RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
+        [(400, "cmek_not_ruled_out")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaCmekNotRuledOutException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "cmek_operation_unsupported")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaCmekOperationUnsupportedException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
         [(400, "compaction_block_ambiguous")] = (statusCode, responseBody, response) =>
             new AnthropicCompactionBlockAmbiguousException()
             {
@@ -613,6 +631,24 @@ public class AnthropicExceptionFactory
                 WorkspaceID = response?.WorkspaceID,
                 RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
+        [(400, "plugin_limit_exceeded")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaPluginLimitExceededException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "plugin_not_available")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaPluginNotAvailableException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
         [(400, "provider_not_allowed")] = (statusCode, responseBody, response) =>
             new AnthropicBetaProviderNotAllowedException()
             {
@@ -660,6 +696,42 @@ public class AnthropicExceptionFactory
             },
         [(400, "report_page_too_large")] = (statusCode, responseBody, response) =>
             new AnthropicBetaReportPageTooLargeException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "repository_limit_exceeded")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaRepositoryLimitExceededException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "repository_not_available")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaRepositoryNotAvailableException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "repository_read_only")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaRepositoryReadOnlyException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "repository_renamed")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaRepositoryRenamedException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,
@@ -1087,6 +1159,15 @@ public class AnthropicExceptionFactory
             response
         ) =>
             new AnthropicBetaOrganizationLevelScopedApiKeyRequiredException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(403, "remote_sessions_not_enabled")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaRemoteSessionsNotEnabledException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,

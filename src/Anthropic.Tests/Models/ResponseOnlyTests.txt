@@ -467,6 +467,8 @@ src/Anthropic.Tests/Models/Beta/BetaApiErrorTest.cs
 src/Anthropic.Tests/Models/Beta/BetaAuthenticationErrorTest.cs
 src/Anthropic.Tests/Models/Beta/BetaBillingErrorTest.cs
 src/Anthropic.Tests/Models/Beta/BetaCmekNotApprovedErrorDetailsTest.cs
+src/Anthropic.Tests/Models/Beta/BetaCmekNotRuledOutErrorDetailsTest.cs
+src/Anthropic.Tests/Models/Beta/BetaCmekOperationUnsupportedErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/BetaErrorTest.cs
 src/Anthropic.Tests/Models/Beta/BetaErrorResponseTest.cs
 src/Anthropic.Tests/Models/Beta/BetaExternalKeyNotFoundErrorDetailsTest.cs
@@ -481,6 +483,7 @@ src/Anthropic.Tests/Models/Beta/BetaOverloadedErrorTest.cs
 src/Anthropic.Tests/Models/Beta/BetaPermissionErrorTest.cs
 src/Anthropic.Tests/Models/Beta/BetaRateLimitErrorTest.cs
 src/Anthropic.Tests/Models/Beta/BetaRegionNotSupportedErrorDetailsTest.cs
+src/Anthropic.Tests/Models/Beta/BetaRemoteSessionsNotEnabledErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/BetaRequestBodyTimeoutErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/BetaStorageInUseErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/BetaStorageNotApprovedErrorDetailsTest.cs
@@ -1545,6 +1548,12 @@ src/Anthropic.Tests/Models/Beta/Organization/ClaudeTag/BetaClaudeTagSlackWorkspa
 src/Anthropic.Tests/Models/Beta/Organization/ClaudeTag/BetaClaudeTagWritesNotEnabledErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ClaudeTag/BetaComplianceConfigurationRestrictedErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ClaudeTag/BetaOrganizationLevelScopedApiKeyRequiredErrorDetailsTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/ClaudeTag/BetaPluginLimitExceededErrorDetailsTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/ClaudeTag/BetaPluginNotAvailableErrorDetailsTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/ClaudeTag/BetaRepositoryLimitExceededErrorDetailsTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/ClaudeTag/BetaRepositoryNotAvailableErrorDetailsTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/ClaudeTag/BetaRepositoryReadOnlyErrorDetailsTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/ClaudeTag/BetaRepositoryRenamedErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ClaudeTag/BetaSlackChannelSetUpEnvironmentNotFoundErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ClaudeTag/BetaSlackChannelSetUpSettingsConflictErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ClaudeTag/BetaSlackChannelSetUpSettingsRefusedErrorDetailsTest.cs
@@ -1555,6 +1564,8 @@ src/Anthropic.Tests/Models/Beta/Organization/ClaudeTag/SlackWorkspaces/BetaClaud
 src/Anthropic.Tests/Models/Beta/Organization/ClaudeTag/SlackWorkspaces/SlackWorkspaceListPageResponseTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ClaudeTag/Bundles/BetaClaudeTagBundleTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ClaudeTag/Bundles/BundleListPageResponseTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/ClaudeTag/Bundles/Plugins/BetaClaudeTagBundlePluginsTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/ClaudeTag/Bundles/Repositories/BetaClaudeTagBundleRepositoriesTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ClaudeTag/Bundles/Targets/BetaClaudeTagBundleTargetTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ClaudeTag/Bundles/Targets/BetaClaudeTagDeletedBundleTargetTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ClaudeTag/Bundles/Targets/BetaClaudeTagSlackChannelBundleTargetTest.cs

@@ -1190,6 +1190,71 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaCmekNotRuledOutValidationWorks()
+    {
+        ErrorDetails value = new BetaCmekNotRuledOutErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaCmekOperationUnsupportedValidationWorks()
+    {
+        ErrorDetails value = new BetaCmekOperationUnsupportedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaPluginLimitExceededValidationWorks()
+    {
+        ErrorDetails value = new BetaPluginLimitExceededErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaPluginNotAvailableValidationWorks()
+    {
+        ErrorDetails value = new BetaPluginNotAvailableErrorDetails(["string"]);
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaRemoteSessionsNotEnabledValidationWorks()
+    {
+        ErrorDetails value = new BetaRemoteSessionsNotEnabledErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaRepositoryLimitExceededValidationWorks()
+    {
+        ErrorDetails value = new BetaRepositoryLimitExceededErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaRepositoryNotAvailableValidationWorks()
+    {
+        ErrorDetails value = new BetaRepositoryNotAvailableErrorDetails(["string"]);
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaRepositoryReadOnlyValidationWorks()
+    {
+        ErrorDetails value = new BetaRepositoryReadOnlyErrorDetails(["string"]);
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaRepositoryRenamedValidationWorks()
+    {
+        ErrorDetails value = new BetaRepositoryRenamedErrorDetails(
+            new Dictionary<string, string>() { { "foo", "string" } }
+        );
+        value.Validate();
+    }
+
+    [Fact]
     public void AvailableToolsLimitExceededSerializationRoundtripWorks()
     {
         ErrorDetails value = new AvailableToolsLimitExceededErrorDetails();
@@ -3282,6 +3347,125 @@ public class ErrorDetailsTest : TestBase
         Assert.Equal(value, deserialized);
     }
 
+    [Fact]
+    public void BetaCmekNotRuledOutSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaCmekNotRuledOutErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaCmekOperationUnsupportedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaCmekOperationUnsupportedErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaPluginLimitExceededSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaPluginLimitExceededErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaPluginNotAvailableSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaPluginNotAvailableErrorDetails(["string"]);
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaRemoteSessionsNotEnabledSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaRemoteSessionsNotEnabledErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaRepositoryLimitExceededSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaRepositoryLimitExceededErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaRepositoryNotAvailableSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaRepositoryNotAvailableErrorDetails(["string"]);
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaRepositoryReadOnlySerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaRepositoryReadOnlyErrorDetails(["string"]);
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaRepositoryRenamedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaRepositoryRenamedErrorDetails(
+            new Dictionary<string, string>() { { "foo", "string" } }
+        );
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
 #if NET
     [Fact]
     public void OrganizationOnHoldSerializationWithoutCopyWorks()
@@ -4538,6 +4722,71 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaCmekNotRuledOutErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaCmekNotRuledOutErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.CmekNotRuledOut, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaCmekOperationUnsupportedErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaCmekOperationUnsupportedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.CmekOperationUnsupported, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaPluginLimitExceededErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaPluginLimitExceededErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.PluginLimitExceeded, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaPluginNotAvailableErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaPluginNotAvailableErrorDetails(["string"]);
+        Assert.Equal(ErrorDetailsErrorCode.PluginNotAvailable, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaRemoteSessionsNotEnabledErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaRemoteSessionsNotEnabledErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.RemoteSessionsNotEnabled, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaRepositoryLimitExceededErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaRepositoryLimitExceededErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.RepositoryLimitExceeded, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaRepositoryNotAvailableErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaRepositoryNotAvailableErrorDetails(["string"]);
+        Assert.Equal(ErrorDetailsErrorCode.RepositoryNotAvailable, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaRepositoryReadOnlyErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaRepositoryReadOnlyErrorDetails(["string"]);
+        Assert.Equal(ErrorDetailsErrorCode.RepositoryReadOnly, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaRepositoryRenamedErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaRepositoryRenamedErrorDetails(
+            new Dictionary<string, string>() { { "foo", "string" } }
+        );
+        Assert.Equal(ErrorDetailsErrorCode.RepositoryRenamed, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void UnknownVariantCommonProperties_Works()
     {
         ErrorDetails value = new(
@@ -4550,7 +4799,10 @@ public class ErrorDetailsTest : TestBase
                   ],
                   "plugin_id": "plugin_id",
                   "plugin_version_id": "plugin_version_id",
-                  "slack_channel_id": "slack_channel_id"
+                  "slack_channel_id": "slack_channel_id",
+                  "repositories": [
+                    "string"
+                  ]
                 }
                 """
             )
@@ -4563,6 +4815,7 @@ public class ErrorDetailsTest : TestBase
         string expectedPluginID = "plugin_id";
         string expectedPluginVersionID = "plugin_version_id";
         string expectedSlackChannelID = "slack_channel_id";
+        List<string> expectedRepositories = ["string"];
 
         Assert.Equal(expectedErrorCode, value.ErrorCode);
         Assert.NotNull(value.Paths);
@@ -4574,6 +4827,12 @@ public class ErrorDetailsTest : TestBase
         Assert.Equal(expectedPluginID, value.PluginID);
         Assert.Equal(expectedPluginVersionID, value.PluginVersionID);
         Assert.Equal(expectedSlackChannelID, value.SlackChannelID);
+        Assert.NotNull(value.Repositories);
+        Assert.Equal(expectedRepositories.Count, value.Repositories.Count);
+        for (int i = 0; i < expectedRepositories.Count; i++)
+        {
+            Assert.Equal(expectedRepositories[i], value.Repositories[i]);
+        }
 
         ErrorDetails emptyValue = new(JsonSerializer.Deserialize<JsonElement>("{}"));
 
@@ -4582,6 +4841,7 @@ public class ErrorDetailsTest : TestBase
         Assert.Null(emptyValue.PluginID);
         Assert.Null(emptyValue.PluginVersionID);
         Assert.Null(emptyValue.SlackChannelID);
+        Assert.Null(emptyValue.Repositories);
 
         ErrorDetails mismatchedValue = new(
             JsonSerializer.Deserialize<JsonElement>(
@@ -4767,6 +5027,15 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.SlackChannelSetUpSettingsConflict)]
     [InlineData(ErrorDetailsErrorCode.BundleAttachmentNotSupported)]
     [InlineData(ErrorDetailsErrorCode.BundleOnCall)]
+    [InlineData(ErrorDetailsErrorCode.CmekNotRuledOut)]
+    [InlineData(ErrorDetailsErrorCode.CmekOperationUnsupported)]
+    [InlineData(ErrorDetailsErrorCode.PluginLimitExceeded)]
+    [InlineData(ErrorDetailsErrorCode.PluginNotAvailable)]
+    [InlineData(ErrorDetailsErrorCode.RemoteSessionsNotEnabled)]
+    [InlineData(ErrorDetailsErrorCode.RepositoryLimitExceeded)]
+    [InlineData(ErrorDetailsErrorCode.RepositoryNotAvailable)]
+    [InlineData(ErrorDetailsErrorCode.RepositoryReadOnly)]
+    [InlineData(ErrorDetailsErrorCode.RepositoryRenamed)]
     public void Validation_Works(ErrorDetailsErrorCode rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -5248,6 +5517,31 @@ public class ErrorDetailsErrorCodeTest : TestBase
         "bundle_attachment_not_supported"
     )]
     [InlineData(ErrorDetailsErrorCode.BundleOnCall, 98, "bundle_on_call")]
+    [InlineData(ErrorDetailsErrorCode.CmekNotRuledOut, 2079387732, "cmek_not_ruled_out")]
+    [InlineData(
+        ErrorDetailsErrorCode.CmekOperationUnsupported,
+        621016883,
+        "cmek_operation_unsupported"
+    )]
+    [InlineData(ErrorDetailsErrorCode.PluginLimitExceeded, 1734397026, "plugin_limit_exceeded")]
+    [InlineData(ErrorDetailsErrorCode.PluginNotAvailable, 544599364, "plugin_not_available")]
+    [InlineData(
+        ErrorDetailsErrorCode.RemoteSessionsNotEnabled,
+        1707623115,
+        "remote_sessions_not_enabled"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.RepositoryLimitExceeded,
+        1155042771,
+        "repository_limit_exceeded"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.RepositoryNotAvailable,
+        406078499,
+        "repository_not_available"
+    )]
+    [InlineData(ErrorDetailsErrorCode.RepositoryReadOnly, 12211854, "repository_read_only")]
+    [InlineData(ErrorDetailsErrorCode.RepositoryRenamed, 455353979, "repository_renamed")]
     public void EnumMemberSerializationRoundtrip_Works(
         ErrorDetailsErrorCode rawValue,
         int number,
