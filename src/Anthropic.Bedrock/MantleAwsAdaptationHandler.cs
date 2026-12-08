@@ -203,7 +203,7 @@ internal sealed class MantleAwsAdaptationHandler : DelegatingHandler
         {
             body["user_profile_id"] = string.Join(",", headerValues);
             requestMessage.Content = new StringContent(
-                body.ToJsonString(),
+                body.ToJsonString(ModelBase.SerializerOptions),
                 Encoding.UTF8,
                 "application/json"
             );

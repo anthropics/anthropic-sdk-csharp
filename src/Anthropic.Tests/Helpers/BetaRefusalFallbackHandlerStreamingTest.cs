@@ -254,7 +254,7 @@ public class BetaRefusalFallbackHandlerStreamingTest
                     FallbackTestSupport.Block(new BetaTextBlockParam { Text = "answer" })
                 ),
             },
-            new JsonObject { ["role"] = "user", ["content"] = "continue" }
+            new JsonObject { ["role"] = "user", ["content"] = "a+<é世" }
         );
         var request = StreamingRequest(body);
 
@@ -263,6 +263,7 @@ public class BetaRefusalFallbackHandlerStreamingTest
         await ReadBody(response);
 
         Assert.Equal(2, transport.RequestCount);
+        Assert.All(transport.RawBodies, rawBody => Assert.Contains("\"a+<é世\"", rawBody));
         // The initial request carries the trimmed turn, and the hop derives from the same
         // trimmed body — no fallback block goes back to the wire from either.
         foreach (var sentBody in transport.JsonBodies)
@@ -1496,6 +1497,42 @@ public class BetaRefusalFallbackHandlerStreamingTest
         );
         // The result block keeps its pairing id.
         Assert.Equal("srvtoolu_fixture_a_0001", content[1]?["tool_use_id"]?.GetValue<string>());
+    }
+
+    [Fact]
+    public async Task SendsTheHopWhenAPartialToolInputNestsPast64Levels()
+    {
+        var input = string.Concat(Enumerable.Repeat("{\"a\":", 62)) + "1" + new string('}', 62);
+        var refusedA =
+            MessageStartEvent()
+            + Event(
+                """{"type":"content_block_start","index":0,"content_block":{"type":"tool_use","id":"toolu_deep","name":"deep","input":{}}}"""
+            )
+            + Event(
+                new JsonObject
+                {
+                    ["type"] = "content_block_delta",
+                    ["index"] = 0,
+                    ["delta"] = new JsonObject
+                    {
+                        ["type"] = "input_json_delta",
+                        ["partial_json"] = input,
+                    },
+                }.ToJsonString()
+            )
+            + Event("""{"type":"content_block_stop","index":0}""")
+            + RefusalDelta("tok_deep")
+            + Event("""{"type":"message_stop"}""");
+        var transport = new FakeTransport().EnqueueSse(refusedA).EnqueueSse(StreamB);
+        using var invoker = Intercepted(transport, FallbackModel);
+
+        await Consume(invoker);
+
+        Assert.Equal(2, transport.RequestCount);
+        var appended = (JsonObject)((JsonArray)transport.JsonBodies[1]["messages"]!)[1]!;
+        var toolUse = ((JsonArray)appended["content"]!)[0]!;
+        Assert.Equal("toolu_deep", toolUse["id"]?.GetValue<string>());
+        Assert.Equal(input, toolUse["input"]!.ToJsonString());
     }
 
     // --- helpers ---
