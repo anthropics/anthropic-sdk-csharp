@@ -643,7 +643,15 @@ public abstract record class ModelBase
             >(),
             new ApiEnumConverter<string, Events::SourceType>(),
             new ApiEnumConverter<string, Events::BetaManagedAgentsEventParamsType>(),
+            new ApiEnumConverter<
+                string,
+                Events::BetaManagedAgentsFileNotFoundErrorRetryStatusType
+            >(),
             new ApiEnumConverter<string, Events::BetaManagedAgentsImageBlockSourceType>(),
+            new ApiEnumConverter<
+                string,
+                Events::BetaManagedAgentsImageDimensionsTooLargeErrorRetryStatusType
+            >(),
             new ApiEnumConverter<
                 string,
                 Events::BetaManagedAgentsMcpAuthenticationFailedErrorRetryStatusType
@@ -651,6 +659,18 @@ public abstract record class ModelBase
             new ApiEnumConverter<
                 string,
                 Events::BetaManagedAgentsMcpConnectionFailedErrorRetryStatusType
+            >(),
+            new ApiEnumConverter<
+                string,
+                Events::BetaManagedAgentsMediaDownloadFailedErrorRetryStatusType
+            >(),
+            new ApiEnumConverter<
+                string,
+                Events::BetaManagedAgentsMediaProcessingFailedErrorRetryStatusType
+            >(),
+            new ApiEnumConverter<
+                string,
+                Events::BetaManagedAgentsMediaRejectedErrorRetryStatusType
             >(),
             new ApiEnumConverter<
                 string,

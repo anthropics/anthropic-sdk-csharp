@@ -847,10 +847,15 @@ src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsAgentToolUseEve
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsBillingErrorTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsCompactionLimitReachedErrorTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsCredentialHostUnreachableErrorTest.cs
+src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsFileNotFoundErrorTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsFileRubricTest.cs
+src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsImageDimensionsTooLargeErrorTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsMaxWorkflowRunsWorkflowRunErrorTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsMcpAuthenticationFailedErrorTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsMcpConnectionFailedErrorTest.cs
+src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsMediaDownloadFailedErrorTest.cs
+src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsMediaProcessingFailedErrorTest.cs
+src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsMediaRejectedErrorTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsModelOverloadedErrorTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsModelRateLimitedErrorTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsModelRequestFailedErrorTest.cs
