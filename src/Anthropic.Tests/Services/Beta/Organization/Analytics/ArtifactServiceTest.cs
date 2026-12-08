@@ -10,7 +10,7 @@ public class ArtifactServiceTest : TestBase
         var page = await this
             .client.WithQuery("beta=true")
             .Beta.Organization.Analytics.Artifacts.List(
-                new() { Date = "2019-12-27" },
+                new() { Date = "2026-09-01" },
                 TestContext.Current.CancellationToken
             );
         page.Validate();

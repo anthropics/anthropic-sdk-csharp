@@ -8,7 +8,7 @@ public class ArtifactServiceTest : TestBase
     public async Task List_Works()
     {
         var page = await this.client.Organization.Analytics.Artifacts.List(
-            new() { Date = "2019-12-27" },
+            new() { Date = "2026-09-01" },
             TestContext.Current.CancellationToken
         );
         page.Validate();

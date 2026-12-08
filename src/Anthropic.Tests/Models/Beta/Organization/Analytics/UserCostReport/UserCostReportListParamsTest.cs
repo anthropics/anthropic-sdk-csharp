@@ -15,7 +15,7 @@ public class UserCostReportListParamsTest : TestBase
     {
         var parameters = new UserCostReportListParams
         {
-            StartingAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z"),
             BucketWidth = BucketWidth.Day,
             ClaudeTagCategories = [Analytics::BetaAnalyticsClaudeTagCategory.Engaged],
             ClaudeTagUserIds = ["U0123ABCDEF"],
@@ -36,7 +36,7 @@ public class UserCostReportListParamsTest : TestBase
             UserIds = ["user_01AbCdEfGhIjKlMnOpQrSt"],
         };
 
-        DateTimeOffset expectedStartingAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        DateTimeOffset expectedStartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z");
         ApiEnum<string, BucketWidth> expectedBucketWidth = BucketWidth.Day;
         List<
             ApiEnum<string, Analytics::BetaAnalyticsClaudeTagCategory>
@@ -148,7 +148,7 @@ public class UserCostReportListParamsTest : TestBase
     {
         var parameters = new UserCostReportListParams
         {
-            StartingAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z"),
             BucketWidth = BucketWidth.Day,
             ClaudeTagCategories = [Analytics::BetaAnalyticsClaudeTagCategory.Engaged],
             ClaudeTagUserIds = ["U0123ABCDEF"],
@@ -180,7 +180,7 @@ public class UserCostReportListParamsTest : TestBase
     {
         var parameters = new UserCostReportListParams
         {
-            StartingAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z"),
             BucketWidth = BucketWidth.Day,
             ClaudeTagCategories = [Analytics::BetaAnalyticsClaudeTagCategory.Engaged],
             ClaudeTagUserIds = ["U0123ABCDEF"],
@@ -218,7 +218,7 @@ public class UserCostReportListParamsTest : TestBase
     {
         var parameters = new UserCostReportListParams
         {
-            StartingAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z"),
             BucketWidth = BucketWidth.Day,
             ClaudeTagCategories = [Analytics::BetaAnalyticsClaudeTagCategory.Engaged],
             ClaudeTagUserIds = ["U0123ABCDEF"],
@@ -261,7 +261,7 @@ public class UserCostReportListParamsTest : TestBase
     {
         var parameters = new UserCostReportListParams
         {
-            StartingAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z"),
             ExcludeDeletedUsers = true,
             Limit = 1,
             Order = Order.Asc,
@@ -303,7 +303,7 @@ public class UserCostReportListParamsTest : TestBase
     {
         var parameters = new UserCostReportListParams
         {
-            StartingAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z"),
             ExcludeDeletedUsers = true,
             Limit = 1,
             Order = Order.Asc,
@@ -360,7 +360,7 @@ public class UserCostReportListParamsTest : TestBase
     {
         UserCostReportListParams parameters = new()
         {
-            StartingAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117+00:00"),
+            StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00+00:00"),
             BucketWidth = BucketWidth.Day,
             ClaudeTagCategories = [Analytics::BetaAnalyticsClaudeTagCategory.Engaged],
             ClaudeTagUserIds = ["U0123ABCDEF"],
@@ -386,7 +386,7 @@ public class UserCostReportListParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.anthropic.com/v1/organizations/analytics/user_cost_report?starting_at=2019-12-27T18%3A11%3A19.117%2B00%3A00&bucket_width=1d&claude_tag_categories%5B%5D=engaged&claude_tag_user_ids%5B%5D=U0123ABCDEF&context_windows%5B%5D=0-200k&ending_at=2019-12-27T18%3A11%3A19.117%2B00%3A00&exclude_deleted_users=true&group_by%5B%5D=claude_tag_category&inference_geos%5B%5D=global&limit=1&models%5B%5D=string&order=asc&order_by=amount&page=page&products%5B%5D=chat&rbac_group_ids%5B%5D=rbac_group_012rppKaSVsmTo6NqRDXQXNF&slack_channel_ids%5B%5D=C0123ABCDEF&speeds%5B%5D=fast&user_ids%5B%5D=user_01AbCdEfGhIjKlMnOpQrSt"
+                    "https://api.anthropic.com/v1/organizations/analytics/user_cost_report?starting_at=2026-09-01T00%3A00%3A00%2B00%3A00&bucket_width=1d&claude_tag_categories%5B%5D=engaged&claude_tag_user_ids%5B%5D=U0123ABCDEF&context_windows%5B%5D=0-200k&ending_at=2019-12-27T18%3A11%3A19.117%2B00%3A00&exclude_deleted_users=true&group_by%5B%5D=claude_tag_category&inference_geos%5B%5D=global&limit=1&models%5B%5D=string&order=asc&order_by=amount&page=page&products%5B%5D=chat&rbac_group_ids%5B%5D=rbac_group_012rppKaSVsmTo6NqRDXQXNF&slack_channel_ids%5B%5D=C0123ABCDEF&speeds%5B%5D=fast&user_ids%5B%5D=user_01AbCdEfGhIjKlMnOpQrSt"
                 ),
                 url
             )
@@ -398,7 +398,7 @@ public class UserCostReportListParamsTest : TestBase
     {
         var parameters = new UserCostReportListParams
         {
-            StartingAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z"),
             BucketWidth = BucketWidth.Day,
             ClaudeTagCategories = [Analytics::BetaAnalyticsClaudeTagCategory.Engaged],
             ClaudeTagUserIds = ["U0123ABCDEF"],

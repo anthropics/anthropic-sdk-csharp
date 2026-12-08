@@ -8,7 +8,7 @@ public class SummaryServiceTest : TestBase
     public async Task List_Works()
     {
         var page = await this.client.Organization.Analytics.Summaries.List(
-            new() { StartingDate = "2019-12-27" },
+            new() { StartingDate = "2026-09-01" },
             TestContext.Current.CancellationToken
         );
         page.Validate();
