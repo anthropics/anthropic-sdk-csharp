@@ -6,6 +6,7 @@ using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
 using Anthropic;
@@ -25,6 +26,10 @@ public abstract class AnthropicClientExtensionsTestsBase
         int? defaultMaxOutputTokens = null,
         AnthropicThinkingMode thinkingMode = AnthropicThinkingMode.Adaptive
     );
+
+    protected abstract AITool CreateRawTool(string json);
+
+    protected abstract System.Type ContentBlockUnion { get; }
 
     protected static AnthropicClient CreateAnthropicClient(VerbatimHttpHandler handler)
     {
@@ -5436,6 +5441,1432 @@ public abstract class AnthropicClientExtensionsTestsBase
         Assert.NotNull(response);
     }
 
+    const string WebSearchCall = """
+        {
+            "type": "server_tool_use",
+            "id": "srvtoolu_01",
+            "name": "web_search",
+            "input": { "query": "Acme" },
+            "caller": { "type": "direct" }
+        }
+        """;
+
+    const string WebSearchResult = """
+        {
+            "type": "web_search_tool_result",
+            "tool_use_id": "srvtoolu_01",
+            "caller": { "type": "direct" },
+            "content": [{
+                "type": "web_search_result",
+                "title": "Acme",
+                "url": "https://acme.example",
+                "encrypted_content": "opaque",
+                "page_age": null
+            }]
+        }
+        """;
+
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(false, true)]
+    [InlineData(true, false)]
+    [InlineData(true, true)]
+    public async Task GetResponseAsync_SendsServerToolCallsAndResultsBack(
+        bool streaming,
+        bool savedAsJson
+    )
+    {
+        string webSearchResult = JsonNode.Parse(WebSearchResult)!.ToJsonString();
+        VerbatimHttpHandler firstHandler = new(
+            expectedRequest: "",
+            actualResponse: streaming
+                ? $$$$"""
+                event: message_start
+                data: {"type":"message_start","message":{"id":"msg_01","type":"message","role":"assistant","model":"claude-haiku-4-5","content":[],"stop_reason":null,"stop_sequence":null,"usage":{"input_tokens":10,"output_tokens":0}}}
+
+                event: content_block_start
+                data: {"type":"content_block_start","index":0,"content_block":{"type":"server_tool_use","id":"srvtoolu_01","name":"web_search","input":{},"caller":{"type":"direct"}}}
+
+                event: content_block_delta
+                data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"{\"query\":"}}
+
+                event: content_block_delta
+                data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"\"Acme\"}"}}
+
+                event: content_block_stop
+                data: {"type":"content_block_stop","index":0}
+
+                event: content_block_start
+                data: {"type":"content_block_start","index":1,"content_block":{{{{webSearchResult}}}}}
+
+                event: content_block_stop
+                data: {"type":"content_block_stop","index":1}
+
+                event: content_block_start
+                data: {"type":"content_block_start","index":2,"content_block":{"type":"text","text":"Found it."}}
+
+                event: content_block_stop
+                data: {"type":"content_block_stop","index":2}
+
+                event: message_delta
+                data: {"type":"message_delta","delta":{"stop_reason":"end_turn","stop_sequence":null},"usage":{"output_tokens":5}}
+
+                event: message_stop
+                data: {"type":"message_stop"}
+
+                """
+                : $$"""
+                {
+                    "id": "msg_01",
+                    "type": "message",
+                    "role": "assistant",
+                    "model": "claude-haiku-4-5",
+                    "content": [
+                        {{WebSearchCall}},
+                        {{WebSearchResult}},
+                        { "type": "text", "text": "Found it." }
+                    ],
+                    "stop_reason": "end_turn",
+                    "usage": { "input_tokens": 10, "output_tokens": 5 }
+                }
+                """
+        );
+        IChatClient firstClient = CreateChatClient(firstHandler, "claude-haiku-4-5");
+        ChatResponse first = streaming
+            ? await firstClient
+                .GetStreamingResponseAsync(
+                    "Look up Acme",
+                    new(),
+                    TestContext.Current.CancellationToken
+                )
+                .ToChatResponseAsync(TestContext.Current.CancellationToken)
+            : await firstClient.GetResponseAsync(
+                "Look up Acme",
+                new(),
+                TestContext.Current.CancellationToken
+            );
+
+        await AssertNextRequest(
+            [
+                .. savedAsJson ? first.Messages.Select(SaveAndLoad) : first.Messages,
+                new(ChatRole.User, "Thanks"),
+            ],
+            $$"""
+            {
+                "role": "assistant",
+                "content": [
+                    {{WebSearchCall}},
+                    {{WebSearchResult}},
+                    { "type": "text", "text": "Found it." }
+                ]
+            },
+            { "role": "user", "content": [{ "type": "text", "text": "Thanks" }] }
+            """
+        );
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_SendsUnansweredServerToolCallOnlyToResumeThePausedTurn()
+    {
+        VerbatimHttpHandler handler = new(
+            expectedRequest: "",
+            actualResponse: $$"""
+            {
+                "id": "msg_01",
+                "type": "message",
+                "role": "assistant",
+                "model": "claude-haiku-4-5",
+                "content": [{ "type": "text", "text": "Let me look." }, {{WebSearchCall}}],
+                "stop_reason": "pause_turn",
+                "usage": { "input_tokens": 10, "output_tokens": 5 }
+            }
+            """
+        );
+        ChatResponse paused = await CreateChatClient(handler, "claude-haiku-4-5")
+            .GetResponseAsync("Look up Acme", new(), TestContext.Current.CancellationToken);
+
+        await AssertNextRequest(
+            [.. paused.Messages],
+            $$"""
+            {
+                "role": "assistant",
+                "content": [{ "type": "text", "text": "Let me look." }, {{WebSearchCall}}]
+            }
+            """
+        );
+
+        // The API refuses an unanswered call when a new user message follows it.
+        await AssertNextRequest(
+            [.. paused.Messages, new(ChatRole.User, "Never mind")],
+            """
+            { "role": "assistant", "content": [{ "type": "text", "text": "Let me look." }] },
+            { "role": "user", "content": [{ "type": "text", "text": "Never mind" }] }
+            """
+        );
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task GetResponseAsync_SendsUnansweredServerToolCallOnlyFromTheResponseObject(
+        bool streaming
+    )
+    {
+        VerbatimHttpHandler handler = new(
+            expectedRequest: "",
+            actualResponse: streaming
+                ? """
+                event: message_start
+                data: {"type":"message_start","message":{"id":"msg_01","type":"message","role":"assistant","model":"claude-haiku-4-5","content":[],"stop_reason":null,"stop_sequence":null,"usage":{"input_tokens":10,"output_tokens":0}}}
+
+                event: content_block_start
+                data: {"type":"content_block_start","index":0,"content_block":{"type":"text","text":"Let me look."}}
+
+                event: content_block_stop
+                data: {"type":"content_block_stop","index":0}
+
+                event: content_block_start
+                data: {"type":"content_block_start","index":1,"content_block":{"type":"server_tool_use","id":"srvtoolu_01","name":"web_search","input":{},"caller":{"type":"direct"}}}
+
+                event: content_block_delta
+                data: {"type":"content_block_delta","index":1,"delta":{"type":"input_json_delta","partial_json":"{\"query\":"}}
+
+                event: content_block_delta
+                data: {"type":"content_block_delta","index":1,"delta":{"type":"input_json_delta","partial_json":"\"Acme\"}"}}
+
+                event: content_block_stop
+                data: {"type":"content_block_stop","index":1}
+
+                event: message_delta
+                data: {"type":"message_delta","delta":{"stop_reason":"pause_turn","stop_sequence":null},"usage":{"output_tokens":5}}
+
+                event: message_stop
+                data: {"type":"message_stop"}
+
+                """
+                : $$"""
+                {
+                    "id": "msg_01",
+                    "type": "message",
+                    "role": "assistant",
+                    "model": "claude-haiku-4-5",
+                    "content": [{ "type": "text", "text": "Let me look." }, {{WebSearchCall}}],
+                    "stop_reason": "pause_turn",
+                    "usage": { "input_tokens": 10, "output_tokens": 5 }
+                }
+                """
+        );
+        IChatClient client = CreateChatClient(handler, "claude-haiku-4-5");
+        ChatResponse paused = streaming
+            ? await client
+                .GetStreamingResponseAsync(
+                    "Look up Acme",
+                    new(),
+                    TestContext.Current.CancellationToken
+                )
+                .ToChatResponseAsync(TestContext.Current.CancellationToken)
+            : await client.GetResponseAsync(
+                "Look up Acme",
+                new(),
+                TestContext.Current.CancellationToken
+            );
+        AIContent call = paused.Messages[0].Contents[1];
+
+        await AssertNextRequest([.. paused.Messages.Select(SaveAndLoad)], LetMeLook);
+
+        call.AdditionalProperties![ServerToolHistory.Key] = WebSearchCall.Replace("Acme", "Other");
+        await AssertNextRequest(
+            [.. paused.Messages],
+            $$"""
+            {
+                "role": "assistant",
+                "content": [{ "type": "text", "text": "Let me look." }, {{WebSearchCall}}]
+            }
+            """
+        );
+
+        object responseObject = call.RawRepresentation!;
+        call.RawRepresentation = JsonSerializer.Deserialize(
+            WebSearchCall,
+            responseObject.GetType()
+        );
+        await AssertNextRequest([.. paused.Messages], LetMeLook);
+
+        call.RawRepresentation = responseObject;
+        call.AdditionalProperties.Clear();
+        await AssertNextRequest([.. paused.Messages], LetMeLook);
+    }
+
+    [Theory]
+    [InlineData("web_search")]
+    [InlineData("advisor")]
+    [InlineData("unknown")]
+    public async Task GetResponseAsync_LeavesOutServerToolCallWhoseResultCannotBeSent(string tool)
+    {
+        string result = ErrorResult(tool);
+        ChatResponse paused = await GetReply(
+            [],
+            "pause_turn",
+            streaming: false,
+            LetMeLookText,
+            WebSearchCall.Replace("web_search", tool)
+        );
+        ChatResponse answer = await GetReply([], "pause_turn", streaming: false, result);
+        AIContent content = Assert.IsType<ToolResultContent>(
+            answer.Messages[0].Contents[0],
+            exactMatch: false
+        );
+
+        foreach (
+            object? keptResult in new object?[]
+            {
+                "not json",
+                result.Replace("srvtoolu_01", "other"),
+                null,
+                "\ud800",
+                JsonElement.Parse("\"\\ud800\""),
+            }
+        )
+        {
+            content.AdditionalProperties![ServerToolHistory.Key] = keptResult;
+            await AssertNextRequest([.. paused.Messages, .. answer.Messages], LetMeLook);
+            await AssertNextRequest(
+                [
+                    .. paused.Messages,
+                    .. answer.Messages,
+                    new(ChatRole.Assistant, [new FunctionCallContent("toolu_01", "get_time")]),
+                    new(ChatRole.Tool, [new FunctionResultContent("toolu_01", "noon")]),
+                ],
+                $$"""
+                {{LetMeLook}},
+                {
+                    "role": "assistant",
+                    "content": [{ "type": "tool_use", "id": "toolu_01", "name": "get_time", "input": {} }]
+                },
+                {
+                    "role": "user",
+                    "content": [{
+                        "type": "tool_result",
+                        "tool_use_id": "toolu_01",
+                        "content": "noon",
+                        "is_error": false
+                    }]
+                }
+                """,
+                ClientToolJson("get_time")
+            );
+        }
+    }
+
+    [Theory]
+    [InlineData("pause_turn", true)]
+    [InlineData("tool_use", true)]
+    [InlineData("end_turn", false)]
+    [InlineData("max_tokens", false)]
+    [InlineData("refusal", false)]
+    [InlineData("pause_turn,refusal", false)]
+    [InlineData(null, false)]
+    public async Task GetResponseAsync_SendsUnansweredServerToolCallOnlyIfTheTurnGoesOn(
+        string? stopReason,
+        bool sent
+    )
+    {
+        foreach (bool streaming in new[] { false, true })
+        {
+            ChatResponse reply = await GetReply(
+                [],
+                stopReason,
+                streaming,
+                LetMeLookText,
+                WebSearchCall
+            );
+
+            await AssertNextRequest(
+                [.. reply.Messages],
+                sent
+                    ? $$"""{ "role": "assistant", "content": [{{LetMeLookText}}, {{WebSearchCall}}] }"""
+                    : LetMeLook
+            );
+        }
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task GetResponseAsync_LeavesOutUnansweredServerToolCallBeforeAFallbackBlock(
+        bool streaming
+    )
+    {
+        string secondCall = WebSearchCall.Replace("srvtoolu_01", "srvtoolu_02");
+        const string clientCall = """
+            { "type": "tool_use", "id": "toolu_01", "name": "get_time", "input": {} }
+            """;
+        ChatResponse reply = await GetReply(
+            [],
+            "tool_use",
+            streaming,
+            WebSearchCall,
+            FallbackBlock,
+            secondCall,
+            clientCall
+        );
+
+        await AssertNextRequest(
+            [
+                .. reply.Messages,
+                new(ChatRole.Tool, [new FunctionResultContent("toolu_01", "noon")]),
+            ],
+            $$"""
+            { "role": "assistant", "content": [{{secondCall}}, {{clientCall}}] },
+            {
+                "role": "user",
+                "content": [{
+                    "type": "tool_result",
+                    "tool_use_id": "toolu_01",
+                    "content": "noon",
+                    "is_error": false
+                }]
+            }
+            """,
+            ClientToolJson("get_time")
+        );
+    }
+
+    [Theory]
+    [InlineData("web_search", false)]
+    [InlineData("web_search", true)]
+    [InlineData("unknown", false)]
+    [InlineData("unknown", true)]
+    public async Task GetResponseAsync_LeavesOutAnsweredServerToolCallWhoseResultWasRemoved(
+        string tool,
+        bool streaming
+    )
+    {
+        string call = WebSearchCall.Replace("web_search", tool);
+
+        ChatResponse reply = await GetReply(
+            [],
+            "pause_turn",
+            streaming,
+            LetMeLookText,
+            call,
+            ErrorResult(tool)
+        );
+        await AssertNextRequest(
+            [new(ChatRole.Assistant, [.. reply.Messages[0].Contents.Take(2)])],
+            LetMeLook
+        );
+
+        ChatResponse paused = await GetReply([], "pause_turn", streaming, LetMeLookText, call);
+        await GetReply(paused.Messages, "pause_turn", streaming, ErrorResult(tool));
+        await AssertNextRequest([.. paused.Messages], LetMeLook);
+    }
+
+    [Theory]
+    [InlineData("pause_turn", LetMeLookText, true)]
+    [InlineData("pause_turn", FallbackBlock, false)]
+    [InlineData("refusal", LetMeLookText, false)]
+    public async Task GetResponseAsync_SendsUnansweredServerToolCallAgainOnlyIfTheNextReplyGoesOn(
+        string stopReason,
+        string block,
+        bool sent
+    )
+    {
+        foreach (bool streaming in new[] { false, true })
+        {
+            ChatResponse paused = await GetReply(
+                [],
+                "pause_turn",
+                streaming,
+                LetMeLookText,
+                WebSearchCall
+            );
+            await GetReply(paused.Messages, stopReason, streaming, block);
+
+            await AssertNextRequest(
+                [.. paused.Messages],
+                sent
+                    ? $$"""{ "role": "assistant", "content": [{{LetMeLookText}}, {{WebSearchCall}}] }"""
+                    : LetMeLook
+            );
+        }
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_LeavesOutServerToolBlocksIfAnAssistantMessageHoldsAClientToolResult()
+    {
+        await AssertNextRequest(
+            [
+                new(
+                    ChatRole.Assistant,
+                    [
+                        new TextContent("Let me look."),
+                        WithKeptText(new WebSearchToolCallContent("srvtoolu_01"), WebSearchCall),
+                        WithKeptText(
+                            new WebSearchToolResultContent("srvtoolu_01"),
+                            WebSearchResult
+                        ),
+                    ]
+                ),
+                new(ChatRole.Assistant, [new FunctionResultContent("toolu_01", "noon")]),
+            ],
+            $$"""
+            {{LetMeLook}},
+            {
+                "role": "assistant",
+                "content": [{
+                    "type": "tool_result",
+                    "tool_use_id": "toolu_01",
+                    "content": "noon",
+                    "is_error": false
+                }]
+            }
+            """
+        );
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_SendsUnansweredAdvisorCallOnlyWithItsBeta()
+    {
+        string call = WebSearchCall.Replace("web_search", "advisor");
+        string reply = $$"""[{ "type": "text", "text": "Let me look." }, {{call}}]""";
+        VerbatimHttpHandler handler = new(
+            expectedRequest: "",
+            actualResponse: $$"""
+            {
+                "id": "msg_01",
+                "type": "message",
+                "role": "assistant",
+                "model": "claude-haiku-4-5",
+                "content": {{reply}},
+                "stop_reason": "pause_turn",
+                "usage": { "input_tokens": 10, "output_tokens": 5 }
+            }
+            """
+        );
+        ChatResponse paused = await CreateChatClient(handler, "claude-haiku-4-5")
+            .GetResponseAsync("Look up Acme", new(), TestContext.Current.CancellationToken);
+
+        bool isBetaClient = ContentBlockUnion != typeof(ContentBlock);
+        List<string> betas = await AssertNextRequest(
+            [.. paused.Messages],
+            isBetaClient ? $$"""{ "role": "assistant", "content": {{reply}} }""" : LetMeLook
+        );
+        Assert.Equal(isBetaClient ? ["advisor-tool-2026-03-01"] : [], betas);
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_LeavesOutServerToolBlocksOfALoadedTurnThatCannotResume()
+    {
+        string secondCall = WebSearchCall.Replace("srvtoolu_01", "srvtoolu_02");
+        VerbatimHttpHandler handler = new(
+            expectedRequest: "",
+            actualResponse: $$"""
+            {
+                "id": "msg_01",
+                "type": "message",
+                "role": "assistant",
+                "model": "claude-haiku-4-5",
+                "content": [{{WebSearchCall}}, {{WebSearchResult}}, {{secondCall}}],
+                "stop_reason": "pause_turn",
+                "usage": { "input_tokens": 10, "output_tokens": 5 }
+            }
+            """
+        );
+        ChatResponse paused = await CreateChatClient(handler, "claude-haiku-4-5")
+            .GetResponseAsync("Look up Acme", new(), TestContext.Current.CancellationToken);
+        ChatMessage loaded = SaveAndLoad(paused.Messages[0]);
+        ChatMessage goOn = new(ChatRole.User, "Go on");
+        const string goOnMessage = """
+            { "role": "user", "content": [{ "type": "text", "text": "Go on" }] }
+            """;
+
+        await AssertNextRequest([goOn, loaded], goOnMessage);
+
+        await AssertNextRequest(
+            [goOn, paused.Messages[0]],
+            $$"""
+            {{goOnMessage}},
+            {
+                "role": "assistant",
+                "content": [{{WebSearchCall}}, {{WebSearchResult}}, {{secondCall}}]
+            }
+            """
+        );
+
+        await AssertNextRequest(
+            [loaded, goOn],
+            $$"""
+            { "role": "assistant", "content": [{{WebSearchCall}}, {{WebSearchResult}}] },
+            {{goOnMessage}}
+            """
+        );
+
+        loaded.Contents.Add(new FunctionCallContent("toolu_01", "get_time"));
+        await AssertNextRequest(
+            [loaded, new(ChatRole.Tool, [new FunctionResultContent("toolu_01", "noon")])],
+            $$"""
+            {
+                "role": "assistant",
+                "content": [
+                    {{WebSearchCall}},
+                    {{WebSearchResult}},
+                    { "type": "tool_use", "id": "toolu_01", "name": "get_time", "input": {} }
+                ]
+            },
+            {
+                "role": "user",
+                "content": [{
+                    "type": "tool_result",
+                    "tool_use_id": "toolu_01",
+                    "content": "noon",
+                    "is_error": false
+                }]
+            }
+            """,
+            ClientToolJson("get_time")
+        );
+    }
+
+    const string LetMeLookText = """{ "type": "text", "text": "Let me look." }""";
+
+    const string LetMeLook = $$"""{ "role": "assistant", "content": [{{LetMeLookText}}] }""";
+
+    const string FallbackBlock = """
+        {
+            "type": "fallback",
+            "from": { "model": "claude-opus-4-8" },
+            "to": { "model": "claude-haiku-4-5" },
+            "trigger": { "type": "refusal", "category": null }
+        }
+        """;
+
+    static string ErrorResult(string tool) =>
+        $$"""
+            {
+                "type": "{{tool}}_tool_result",
+                "tool_use_id": "srvtoolu_01",
+                "content": { "type": "{{tool}}_tool_result_error", "error_code": "unavailable" }
+            }
+            """;
+
+    const string McpCall = """
+        { "type": "mcp_tool_use", "id": "srvtoolu_01", "name": "find", "server_name": "crm", "input": {} }
+        """;
+
+    const string McpResult = """
+        { "type": "mcp_tool_result", "tool_use_id": "srvtoolu_01", "content": "Gold plan" }
+        """;
+
+    [Theory]
+    [InlineData(WebSearchCall)]
+    [InlineData(McpCall)]
+    [InlineData(WebSearchResult, WebSearchCall)]
+    [InlineData(WebSearchCall, WebSearchResult, WebSearchCall)]
+    [InlineData(WebSearchCall, WebSearchResult, WebSearchResult)]
+    [InlineData(WebSearchCall, McpResult)]
+    [InlineData(McpCall, WebSearchResult)]
+    [InlineData(
+        WebSearchCall,
+        """{ "type": "web_search_tool_result", "tool_use_id": "srvtoolu_01", "content": [], "caller": { "type": "code_execution_20260120" } }"""
+    )]
+    [InlineData(
+        WebSearchCall,
+        """{ "type": "web_search_tool_result", "tool_use_id": "srvtoolu_01", "content": [], "caller": { "type": "code_execution_20260120", "tool_id": "srvtoolu_00" } }"""
+    )]
+    [InlineData(
+        WebSearchCall,
+        """{ "type": "web_search_tool_result", "tool_use_id": "other", "tool_use_id": "srvtoolu_01", "content": [] }"""
+    )]
+    [InlineData(
+        WebSearchCall,
+        """{ "type": "web_search_tool_result", "tool_use_id": "srvtoolu_01", "content": [], "cache_control": { "type": "ephemeral" } }"""
+    )]
+    [InlineData(
+        WebSearchCall,
+        """{ "type": "web_search_tool_result", "tool_use_id": "srvtoolu_01", "content": [{ "type": "web_search_result", "cache_control": { "type": "ephemeral" } }] }"""
+    )]
+    [InlineData(
+        """{ "type": "server_tool_use", "id": "srvtoolu_01", "name": "web_search", "input": {}, "cache_control": { "type": "ephemeral" } }""",
+        WebSearchResult
+    )]
+    public async Task GetResponseAsync_LeavesOutKeptTextThatNoResponseHolds(params string[] blocks)
+    {
+        ChatMessage message = new(ChatRole.Assistant, "Let me look.");
+        foreach (string block in blocks)
+        {
+            message.Contents.Add(
+                WithKeptText(
+                    block.Contains("tool_use_id")
+                        ? new ToolResultContent("srvtoolu_01")
+                        : new ToolCallContent("srvtoolu_01"),
+                    block
+                )
+            );
+        }
+
+        await AssertNextRequest([message], LetMeLook);
+        await AssertNextRequest([SaveAndLoad(message)], LetMeLook);
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_LeavesOutEveryServerToolBlockOfAnIDThatALaterTurnReuses()
+    {
+        await AssertNextRequest(
+            [
+                new(
+                    ChatRole.Assistant,
+                    [
+                        new TextContent("Let me look."),
+                        WithKeptText(new WebSearchToolCallContent("srvtoolu_01"), WebSearchCall),
+                        WithKeptText(
+                            new WebSearchToolResultContent("srvtoolu_01"),
+                            WebSearchResult
+                        ),
+                    ]
+                ),
+                new(ChatRole.User, "Thanks"),
+                new(
+                    ChatRole.Assistant,
+                    [
+                        new TextContent("Let me look."),
+                        WithKeptText(new WebSearchToolCallContent("srvtoolu_01"), WebSearchCall),
+                    ]
+                ),
+            ],
+            $$"""
+            {{LetMeLook}},
+            { "role": "user", "content": [{ "type": "text", "text": "Thanks" }] },
+            {{LetMeLook}}
+            """
+        );
+    }
+
+    [Theory]
+    [InlineData("user")]
+    [InlineData("system")]
+    public async Task GetResponseAsync_LeavesOutCallAndResultThatAUserOrSystemMessageSeparates(
+        string role
+    )
+    {
+        await AssertNextRequest(
+            [
+                new(
+                    ChatRole.Assistant,
+                    [
+                        new TextContent("Let me look."),
+                        WithKeptText(new WebSearchToolCallContent("srvtoolu_01"), WebSearchCall),
+                    ]
+                ),
+                new(new ChatRole(role), "Go on"),
+                new(
+                    ChatRole.Assistant,
+                    [WithKeptText(new WebSearchToolResultContent("srvtoolu_01"), WebSearchResult)]
+                ),
+            ],
+            $$"""
+            {{LetMeLook}},
+            { "role": "{{role}}", "content": [{ "type": "text", "text": "Go on" }] }
+            """
+        );
+    }
+
+    [Theory]
+    [InlineData(" ", false)]
+    [InlineData("Thanks", true)]
+    public async Task GetResponseAsync_LeavesOutServerToolBlocksFromASystemMessageAfterAReplyUntilUserText(
+        string userText,
+        bool sent
+    )
+    {
+        string secondCall = WebSearchCall.Replace("srvtoolu_01", "srvtoolu_02");
+        string secondResult = WebSearchResult.Replace("srvtoolu_01", "srvtoolu_02");
+        string userMessage = $$"""
+            { "role": "user", "content": [{ "type": "text", "text": "{{userText}}" }] },
+            """;
+
+        await AssertNextRequest(
+            [
+                new(ChatRole.System, "Be exact."),
+                new(
+                    ChatRole.Assistant,
+                    [
+                        WithKeptText(new WebSearchToolCallContent("srvtoolu_01"), WebSearchCall),
+                        WithKeptText(
+                            new WebSearchToolResultContent("srvtoolu_01"),
+                            WebSearchResult
+                        ),
+                    ]
+                ),
+                new(ChatRole.System, "Be brief."),
+                new(ChatRole.User, userText),
+                new(
+                    ChatRole.Assistant,
+                    [
+                        WithKeptText(new WebSearchToolCallContent("srvtoolu_02"), secondCall),
+                        WithKeptText(new WebSearchToolResultContent("srvtoolu_02"), secondResult),
+                        new TextContent("Found it."),
+                    ]
+                ),
+            ],
+            $$"""
+            { "role": "system", "content": [{ "type": "text", "text": "Be exact." }] },
+            { "role": "assistant", "content": [{{WebSearchCall}}, {{WebSearchResult}}] },
+            { "role": "system", "content": [{ "type": "text", "text": "Be brief." }] },
+            {{(sent ? userMessage : "")}}
+            {
+                "role": "assistant",
+                "content": [
+                    {{(sent ? $"{secondCall}, {secondResult}," : "")}}
+                    { "type": "text", "text": "Found it." }
+                ]
+            }
+            """
+        );
+    }
+
+    [Theory]
+    [InlineData("toolu_01", "toolu_01", true)]
+    [InlineData("srvtoolu_01", "toolu_01", false)]
+    [InlineData("toolu_01", "srvtoolu_01", false)]
+    public async Task GetResponseAsync_SendsCallAndResultAroundClientToolResultsUnlessAClientToolHasTheirID(
+        string clientCallID,
+        string clientResultID,
+        bool sent
+    )
+    {
+        await AssertNextRequest(
+            [
+                new(
+                    ChatRole.Assistant,
+                    [
+                        WithKeptText(new WebSearchToolCallContent("srvtoolu_01"), WebSearchCall),
+                        new FunctionCallContent(clientCallID, "get_time"),
+                    ]
+                ),
+                new(ChatRole.Tool, [new FunctionResultContent(clientResultID, "noon")]),
+                new(
+                    ChatRole.Assistant,
+                    [
+                        WithKeptText(
+                            new WebSearchToolResultContent("srvtoolu_01"),
+                            WebSearchResult
+                        ),
+                        new TextContent("Let me look."),
+                    ]
+                ),
+            ],
+            $$"""
+            {
+                "role": "assistant",
+                "content": [
+                    {{(sent ? WebSearchCall + "," : "")}}
+                    { "type": "tool_use", "id": "{{clientCallID}}", "name": "get_time", "input": {} }
+                ]
+            },
+            {
+                "role": "user",
+                "content": [{
+                    "type": "tool_result",
+                    "tool_use_id": "{{clientResultID}}",
+                    "content": "noon",
+                    "is_error": false
+                }]
+            },
+            {
+                "role": "assistant",
+                "content": [
+                    {{(sent ? WebSearchResult + "," : "")}}
+                    { "type": "text", "text": "Let me look." }
+                ]
+            }
+            """,
+            ClientToolJson("get_time")
+        );
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_IgnoresKeptTextOnOtherContentTypes()
+    {
+        AIContent call = WithKeptText(new WebSearchToolCallContent("srvtoolu_01"), WebSearchCall);
+        AIContent result = WithKeptText(
+            new WebSearchToolResultContent("srvtoolu_01"),
+            WebSearchResult
+        );
+
+        await AssertNextRequest(
+            [
+                new(
+                    ChatRole.Assistant,
+                    [WithKeptText(new TextContent("Let me look."), WebSearchCall), result]
+                ),
+            ],
+            LetMeLook
+        );
+        await AssertNextRequest(
+            [
+                new(
+                    ChatRole.Assistant,
+                    [call, WithKeptText(new TextContent("Let me look."), WebSearchResult)]
+                ),
+            ],
+            LetMeLook
+        );
+        await AssertNextRequest(
+            [
+                new(
+                    ChatRole.Assistant,
+                    [
+                        new TextContent("Let me look."),
+                        call,
+                        WithKeptText(new AIContent(), WebSearchResult),
+                        null!,
+                    ]
+                ),
+            ],
+            LetMeLook
+        );
+        await AssertNextRequest(
+            [
+                new(
+                    ChatRole.Assistant,
+                    [
+                        WithKeptText(
+                            new FunctionCallContent("toolu_01", "get_time"),
+                            WebSearchCall
+                        ),
+                        result,
+                    ]
+                ),
+                new(ChatRole.Tool, [new FunctionResultContent("toolu_01", "noon")]),
+            ],
+            """
+            {
+                "role": "assistant",
+                "content": [{ "type": "tool_use", "id": "toolu_01", "name": "get_time", "input": {} }]
+            },
+            {
+                "role": "user",
+                "content": [{
+                    "type": "tool_result",
+                    "tool_use_id": "toolu_01",
+                    "content": "noon",
+                    "is_error": false
+                }]
+            }
+            """,
+            ClientToolJson("get_time")
+        );
+    }
+
+    static AIContent WithKeptText(AIContent content, string block)
+    {
+        content.AdditionalProperties = new() { [ServerToolHistory.Key] = block };
+        return content;
+    }
+
+    [Theory]
+    [InlineData("web_search", true)]
+    [InlineData("code_execution", false)]
+    public async Task GetResponseAsync_SendsServerToolCallThatWaitsForClientToolResultsUnlessCodeExecution(
+        string name,
+        bool sent
+    )
+    {
+        string serverCall = WebSearchCall.Replace("web_search", name);
+        const string clientCall = """
+            { "type": "tool_use", "id": "toolu_01", "name": "lookup", "input": {} }
+            """;
+        VerbatimHttpHandler handler = new(
+            expectedRequest: "",
+            actualResponse: $$"""
+            {
+                "id": "msg_01",
+                "type": "message",
+                "role": "assistant",
+                "model": "claude-haiku-4-5",
+                "content": [{{serverCall}}, {{clientCall}}],
+                "stop_reason": "tool_use",
+                "usage": { "input_tokens": 10, "output_tokens": 5 }
+            }
+            """
+        );
+        ChatResponse response = await CreateChatClient(handler, "claude-haiku-4-5")
+            .GetResponseAsync("Look up Acme", new(), TestContext.Current.CancellationToken);
+
+        ChatMessage toolResult = new(
+            ChatRole.Tool,
+            [new FunctionResultContent("toolu_01", "Gold plan")]
+        );
+        const string toolResultMessage = """
+            {
+                "role": "user",
+                "content": [{
+                    "type": "tool_result",
+                    "tool_use_id": "toolu_01",
+                    "is_error": false,
+                    "content": "Gold plan"
+                }]
+            }
+            """;
+
+        await AssertNextRequest(
+            [.. response.Messages, toolResult],
+            $$"""
+            { "role": "assistant", "content": [{{(sent ? serverCall + "," : "")}}{{clientCall}}] },
+            {{toolResultMessage}}
+            """
+        );
+
+        IList<AIContent> contents = response.Messages[0].Contents;
+        await AssertNextRequest(
+            [
+                new(ChatRole.Assistant, [contents[0]]),
+                new(ChatRole.Assistant, [contents[1]]),
+                toolResult,
+            ],
+            $$"""
+            {{(
+                sent ? $$"""{ "role": "assistant", "content": [{{serverCall}}] },""" : ""
+            )}}
+            { "role": "assistant", "content": [{{clientCall}}] },
+            {{toolResultMessage}}
+            """
+        );
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_LeavesOutServerToolBlocksThatTheApiWouldRefuse()
+    {
+        VerbatimHttpHandler handler = new(
+            expectedRequest: "",
+            actualResponse: $$"""
+            {
+                "id": "msg_01",
+                "type": "message",
+                "role": "assistant",
+                "model": "claude-haiku-4-5",
+                "content": [{{WebSearchCall}}, {{WebSearchResult}}],
+                "stop_reason": "end_turn",
+                "usage": { "input_tokens": 10, "output_tokens": 5 }
+            }
+            """
+        );
+        ChatResponse response = await CreateChatClient(handler, "claude-haiku-4-5")
+            .GetResponseAsync("Look up Acme", new(), TestContext.Current.CancellationToken);
+        IList<AIContent> contents = response.Messages[0].Contents;
+        const string expected = """
+            { "role": "user", "content": [{ "type": "text", "text": "Thanks" }] }
+            """;
+
+        // The result's call was trimmed from the history.
+        await AssertNextRequest(
+            [new(ChatRole.Assistant, [contents[1]]), new(ChatRole.User, "Thanks")],
+            expected
+        );
+
+        // The blocks are in a user message, as when one agent's answer is passed to another.
+        await AssertNextRequest(
+            [new(ChatRole.User, contents), new(ChatRole.User, "Thanks")],
+            expected
+        );
+
+        // The request has a client tool with the name of the server tool.
+        await AssertNextRequest(
+            [.. response.Messages, new(ChatRole.User, "Thanks")],
+            expected,
+            ClientToolJson("web_search"),
+            AIFunctionFactory.Create(() => "", "web_search", "A client tool")
+        );
+        await AssertNextRequest(
+            [.. response.Messages, new(ChatRole.User, "Thanks")],
+            expected,
+            ClientToolJson("web_search")
+        );
+    }
+
+    [Theory]
+    [InlineData("get_weather", "get_weather", true)]
+    [InlineData("get_weather", "get_time", false)]
+    [InlineData("browser", "browser_toolset_20260801", true)]
+    [InlineData("get_weather", "browser_toolset_20260801", false)]
+    public async Task GetResponseAsync_SendsToolSearchResultOnlyIfTheFoundToolIsDeclared(
+        string foundTool,
+        string declaredTool,
+        bool sent
+    )
+    {
+        string search = $$"""
+            {
+                "type": "server_tool_use",
+                "id": "srvtoolu_01",
+                "name": "tool_search_tool_regex",
+                "input": { "pattern": "weather" },
+                "caller": { "type": "direct" }
+            },
+            {
+                "type": "tool_search_tool_result",
+                "tool_use_id": "srvtoolu_01",
+                "content": {
+                    "type": "tool_search_tool_search_result",
+                    "tool_references": [{ "type": "tool_reference", "tool_name": "{{foundTool}}" }]
+                }
+            },
+            """;
+        VerbatimHttpHandler handler = new(
+            expectedRequest: "",
+            actualResponse: $$"""
+            {
+                "id": "msg_01",
+                "type": "message",
+                "role": "assistant",
+                "model": "claude-haiku-4-5",
+                "content": [{{search}} { "type": "text", "text": "Found it." }],
+                "stop_reason": "end_turn",
+                "usage": { "input_tokens": 10, "output_tokens": 5 }
+            }
+            """
+        );
+        ChatResponse response = await CreateChatClient(handler, "claude-haiku-4-5")
+            .GetResponseAsync("Look up Acme", new(), TestContext.Current.CancellationToken);
+
+        await AssertNextRequest(
+            [.. response.Messages, new(ChatRole.User, "Thanks")],
+            $$"""
+            {
+                "role": "assistant",
+                "content": [{{(sent ? search : "")}} { "type": "text", "text": "Found it." }]
+            },
+            { "role": "user", "content": [{ "type": "text", "text": "Thanks" }] }
+            """,
+            declaredTool.Contains("_toolset_")
+                ? $$"""{ "type": "{{declaredTool}}" }"""
+                : ClientToolJson(declaredTool)
+        );
+    }
+
+    [Fact]
+    public async Task GetStreamingResponseAsync_SendsEveryServerToolResultTypeBack()
+    {
+        // A block type added to the generated union fails this test until one of the lists below
+        // names it or, for a tool result, the adapter sends it back.
+        string[] mappedToContent = ["text", "thinking", "redacted_thinking", "tool_use"];
+        string[] testedElsewhere = ["server_tool_use", "mcp_tool_use", "mcp_tool_result"];
+
+        // These aren't server tool calls or results, so the check below doesn't fit them.
+        string[] notSentBack = ["container_upload", "compaction", "fallback", "mcp_tool_listing"];
+
+        IEnumerable<string> resultTypes = ContentBlockUnion
+            .GetMethods()
+            .Where(m => m.Name.StartsWith("TryPick", StringComparison.Ordinal))
+            .Select(m =>
+                Activator.CreateInstance(m.GetParameters()[0].ParameterType.GetElementType()!)
+            )
+            .Select(block => ((JsonModel)block!).RawData["type"].GetString()!)
+            .Except([.. mappedToContent, .. testedElsewhere, .. notSentBack]);
+
+        foreach (string type in resultTypes)
+        {
+            Assert.EndsWith("_tool_result", type);
+            string tool =
+                type == "tool_search_tool_result"
+                    ? "tool_search_tool_regex"
+                    : type.Replace("_tool_result", "");
+            string call = $$"""
+                {"type":"server_tool_use","id":"srvtoolu_01","name":"{{tool}}","input":{"cache_control":"an argument"} }
+                """;
+            string result = $$"""
+                {"type":"{{type}}","tool_use_id":"srvtoolu_01","content":{"type":"{{type}}_error","error_code":"unavailable"} }
+                """;
+            VerbatimHttpHandler handler = new(
+                expectedRequest: "",
+                actualResponse: $$$$"""
+                event: message_start
+                data: {"type":"message_start","message":{"id":"msg_01","type":"message","role":"assistant","model":"claude-haiku-4-5","content":[],"stop_reason":null,"stop_sequence":null,"usage":{"input_tokens":10,"output_tokens":0}}}
+
+                event: content_block_start
+                data: {"type":"content_block_start","index":0,"content_block":{{{{call}}}}}
+
+                event: content_block_stop
+                data: {"type":"content_block_stop","index":0}
+
+                event: content_block_start
+                data: {"type":"content_block_start","index":1,"content_block":{{{{result}}}}}
+
+                event: content_block_stop
+                data: {"type":"content_block_stop","index":1}
+
+                event: message_delta
+                data: {"type":"message_delta","delta":{"stop_reason":"end_turn","stop_sequence":null},"usage":{"output_tokens":5}}
+
+                event: message_stop
+                data: {"type":"message_stop"}
+
+                """
+            );
+            ChatResponse response = await CreateChatClient(handler, "claude-haiku-4-5")
+                .GetStreamingResponseAsync(
+                    "Look up Acme",
+                    new(),
+                    TestContext.Current.CancellationToken
+                )
+                .ToChatResponseAsync(TestContext.Current.CancellationToken);
+
+            // The result's content keeps the block that was streamed.
+            Assert.NotNull(response.Messages[0].Contents[1].RawRepresentation);
+
+            List<string> betas = await AssertNextRequest(
+                [.. response.Messages, new(ChatRole.User, "Thanks")],
+                $$"""
+                { "role": "assistant", "content": [{{call}}, {{result}}] },
+                { "role": "user", "content": [{ "type": "text", "text": "Thanks" }] }
+                """
+            );
+            Assert.Equal(tool == "advisor" ? ["advisor-tool-2026-03-01"] : [], betas);
+        }
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_SendsCallsMadeByCodeOnlyIfTheCodeFinished()
+    {
+        const string codeCall = """
+            {
+                "type": "server_tool_use",
+                "id": "srvtoolu_00",
+                "name": "code_execution",
+                "input": { "code": "search()" },
+                "caller": { "type": "direct" }
+            }
+            """;
+        const string caller = """
+            "caller": { "type": "code_execution_20260120", "tool_id": "srvtoolu_00" }
+            """;
+        const string direct = """
+            "caller": { "type": "direct" }
+            """;
+        VerbatimHttpHandler handler = new(
+            expectedRequest: "",
+            actualResponse: $$"""
+            {
+                "id": "msg_01",
+                "type": "message",
+                "role": "assistant",
+                "model": "claude-haiku-4-5",
+                "content": [
+                    { "type": "text", "text": "Let me look." },
+                    {{codeCall}},
+                    {{WebSearchCall.Replace(direct, caller)}},
+                    {{WebSearchResult.Replace(direct, caller)}}
+                ],
+                "stop_reason": "pause_turn",
+                "usage": { "input_tokens": 10, "output_tokens": 5 }
+            }
+            """
+        );
+        ChatResponse paused = await CreateChatClient(handler, "claude-haiku-4-5")
+            .GetResponseAsync("Look up Acme", new(), TestContext.Current.CancellationToken);
+
+        await AssertNextRequest(
+            [.. paused.Messages, new(ChatRole.User, "Never mind")],
+            """
+            { "role": "assistant", "content": [{ "type": "text", "text": "Let me look." }] },
+            { "role": "user", "content": [{ "type": "text", "text": "Never mind" }] }
+            """
+        );
+
+        const string codeResult = """
+            {
+                "type": "code_execution_tool_result",
+                "tool_use_id": "srvtoolu_00",
+                "content": {
+                    "type": "code_execution_result",
+                    "stdout": "Acme",
+                    "stderr": "",
+                    "return_code": 0,
+                    "content": []
+                }
+            }
+            """;
+        ChatMessage finished = SaveAndLoad(paused.Messages[0]);
+        finished.Contents.Add(
+            WithKeptText(new CodeInterpreterToolResultContent("srvtoolu_00"), codeResult)
+        );
+        await AssertNextRequest(
+            [finished, new(ChatRole.User, "Thanks")],
+            $$"""
+            {
+                "role": "assistant",
+                "content": [
+                    { "type": "text", "text": "Let me look." },
+                    {{codeCall}},
+                    {{WebSearchCall.Replace(direct, caller)}},
+                    {{WebSearchResult.Replace(direct, caller)}},
+                    {{codeResult}}
+                ]
+            },
+            { "role": "user", "content": [{ "type": "text", "text": "Thanks" }] }
+            """
+        );
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_SendsCacheControlSetOnServerToolResult()
+    {
+        VerbatimHttpHandler handler = new(
+            expectedRequest: "",
+            actualResponse: $$"""
+            {
+                "id": "msg_01",
+                "type": "message",
+                "role": "assistant",
+                "model": "claude-haiku-4-5",
+                "content": [{{WebSearchCall}}, {{WebSearchResult}}],
+                "stop_reason": "pause_turn",
+                "usage": { "input_tokens": 10, "output_tokens": 5 }
+            }
+            """
+        );
+        ChatResponse response = await CreateChatClient(handler, "claude-haiku-4-5")
+            .GetResponseAsync("Look up Acme", new(), TestContext.Current.CancellationToken);
+        response.Messages[0].Contents[1].WithCacheControl(new CacheControlEphemeral());
+
+        JsonNode result = JsonNode.Parse(WebSearchResult)!;
+        result["cache_control"] = new JsonObject { ["type"] = "ephemeral" };
+        await AssertNextRequest(
+            [.. response.Messages],
+            $$"""
+            {
+                "role": "assistant",
+                "content": [{{WebSearchCall}}, {{result.ToJsonString()}}]
+            }
+            """
+        );
+    }
+
+    async Task<ChatResponse> GetReply(
+        IEnumerable<ChatMessage> history,
+        string? stopReason,
+        bool streaming,
+        params string[] blocks
+    )
+    {
+        JsonObject message = new()
+        {
+            ["id"] = "msg_01",
+            ["type"] = "message",
+            ["role"] = "assistant",
+            ["model"] = "claude-haiku-4-5",
+            ["content"] = JsonNode.Parse($"[{string.Join(",", streaming ? [] : blocks)}]"),
+            ["stop_reason"] = streaming ? null : stopReason,
+            ["usage"] = new JsonObject { ["input_tokens"] = 10, ["output_tokens"] = 5 },
+        };
+
+        StringBuilder events = new();
+        void Add(string type, JsonObject data)
+        {
+            data["type"] = type;
+            events.Append($"event: {type}\ndata: {data.ToJsonString()}\n\n");
+        }
+
+        Add("message_start", new() { ["message"] = message.DeepClone() });
+        for (int i = 0; i < blocks.Length; i++)
+        {
+            Add(
+                "content_block_start",
+                new() { ["index"] = i, ["content_block"] = JsonNode.Parse(blocks[i]) }
+            );
+            Add("content_block_stop", new() { ["index"] = i });
+        }
+
+        // A stream that is cut has no stop reason. Commas separate those of several events.
+        foreach (string reason in stopReason?.Split(',') ?? [])
+        {
+            Add(
+                "message_delta",
+                new()
+                {
+                    ["delta"] = new JsonObject { ["stop_reason"] = reason },
+                    ["usage"] = new JsonObject { ["output_tokens"] = 5 },
+                }
+            );
+        }
+
+        IChatClient client = CreateChatClient(
+            new VerbatimHttpHandler("", streaming ? events.ToString() : message.ToJsonString()),
+            "claude-haiku-4-5"
+        );
+        List<ChatMessage> messages = [new(ChatRole.User, "Look up Acme"), .. history];
+        return streaming
+            ? await client
+                .GetStreamingResponseAsync(messages, new(), TestContext.Current.CancellationToken)
+                .ToChatResponseAsync(TestContext.Current.CancellationToken)
+            : await client.GetResponseAsync(messages, new(), TestContext.Current.CancellationToken);
+    }
+
+    static ChatMessage SaveAndLoad(ChatMessage message)
+    {
+        var typeInfo = SavedChatJsonContext.Default.ChatMessage;
+        return JsonSerializer.Deserialize(JsonSerializer.Serialize(message, typeInfo), typeInfo)!;
+    }
+
+    static string ClientToolJson(string name) =>
+        $$"""
+            {
+                "name": "{{name}}",
+                "description": "A client tool",
+                "input_schema": { "type": "object", "properties": {}, "additionalProperties": false }
+            }
+            """;
+
+    async Task<List<string>> AssertNextRequest(
+        List<ChatMessage> history,
+        string expectedMessages,
+        string expectedTool = """{ "name": "web_search", "type": "web_search_20250305" }""",
+        AITool? tool = null
+    )
+    {
+        List<string> betas = [];
+
+        // The reply pauses, so a call that waits before this request still waits after it.
+        VerbatimHttpHandler handler = new(
+            expectedRequest: $$"""
+            {
+                "model": "claude-haiku-4-5",
+                "messages": [
+                    { "role": "user", "content": [{ "type": "text", "text": "Look up Acme" }] },
+                    {{expectedMessages}}
+                ],
+                "max_tokens": 1024,
+                "tools": [{{expectedTool}}]
+            }
+            """,
+            actualResponse: """
+            {
+                "id": "msg_02",
+                "type": "message",
+                "role": "assistant",
+                "model": "claude-haiku-4-5",
+                "content": [{ "type": "text", "text": "Done." }],
+                "stop_reason": "pause_turn",
+                "usage": { "input_tokens": 10, "output_tokens": 5 }
+            }
+            """
+        )
+        {
+            OnRequestHeaders = headers =>
+                betas.AddRange(
+                    headers.TryGetValues("anthropic-beta", out var values) ? values : []
+                ),
+        };
+        await CreateChatClient(handler, "claude-haiku-4-5")
+            .GetResponseAsync(
+                [new(ChatRole.User, "Look up Acme"), .. history],
+                new() { Tools = [tool ?? CreateRawTool(expectedTool)] },
+                TestContext.Current.CancellationToken
+            );
+        return betas;
+    }
+
     [Fact]
     public async Task GetResponseAsync_SendsOmittedDisplayReasoningBackAsThinkingBlock()
     {
@@ -10733,3 +12164,7 @@ public abstract class AnthropicClientExtensionsTestsBase
         );
     }
 }
+
+// Like an application's own context, this one has no metadata for JsonElement.
+[JsonSerializable(typeof(ChatMessage))]
+sealed partial class SavedChatJsonContext : JsonSerializerContext;
