@@ -1156,6 +1156,7 @@ src/Anthropic.Tests/Models/Beta/Compliance/Review/Cases/BetaComplianceReviewCase
 src/Anthropic.Tests/Models/Beta/Compliance/Review/Cases/BetaComplianceReviewCaseStatusTest.cs
 src/Anthropic.Tests/Models/Beta/Compliance/Review/Cases/BetaComplianceReviewEnforcementActionTest.cs
 src/Anthropic.Tests/Models/Beta/Compliance/Review/Cases/BetaComplianceReviewPolicyCategoryTest.cs
+src/Anthropic.Tests/Models/Beta/Compliance/Review/Cases/BetaComplianceReviewRefusalActionTest.cs
 src/Anthropic.Tests/Models/Beta/Compliance/Review/Cases/BetaComplianceReviewTranscriptTest.cs
 src/Anthropic.Tests/Models/Beta/Compliance/Review/Cases/CaseListPageResponseTest.cs
 src/Anthropic.Tests/Models/Beta/Compliance/Review/Notices/BetaComplianceReviewNoticeTest.cs

@@ -870,6 +870,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Cases::BetaComplianceReviewCaseStatusType>(),
             new ApiEnumConverter<string, Cases::BetaComplianceReviewCaseStatusFilter>(),
             new ApiEnumConverter<string, Cases::BetaComplianceReviewDetermination>(),
+            new ApiEnumConverter<string, Cases::BetaComplianceReviewEnforcementActionType>(),
             new ApiEnumConverter<string, Cases::BetaComplianceReviewPolicyCategory>(),
             new ApiEnumConverter<string, Cases::BetaComplianceReviewViolatedPolicyCategory>(),
             new ApiEnumConverter<string, Notices::Type>(),
