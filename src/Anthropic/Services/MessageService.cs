@@ -221,7 +221,11 @@ public sealed class MessageServiceWithRawResponse : IMessageServiceWithRawRespon
         )
         {
             await foreach (
-                var message in Sse.Enumerate<RawMessageStreamEvent>(response.RawMessage, token)
+                var message in Sse.Enumerate<RawMessageStreamEvent>(
+                    response.RawMessage,
+                    this._client.StreamIdleTimeout,
+                    token
+                )
             )
             {
                 if (this._client.ResponseValidation)

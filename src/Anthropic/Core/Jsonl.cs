@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Net.Http;
@@ -12,11 +13,12 @@ static class Jsonl
 {
     internal static async IAsyncEnumerable<T> Enumerate<T>(
         HttpResponseMessage response,
+        TimeSpan? idleTimeout,
         [EnumeratorCancellation] CancellationToken cancellationToken = default
     )
     {
         using var stream = await ResponseStream
-            .Open(response, cancellationToken)
+            .Open(response, idleTimeout, cancellationToken)
             .ConfigureAwait(false);
         using var reader = new StreamReader(stream);
 

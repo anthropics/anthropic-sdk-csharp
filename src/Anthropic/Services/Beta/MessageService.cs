@@ -237,6 +237,7 @@ public sealed class MessageServiceWithRawResponse : IMessageServiceWithRawRespon
             await foreach (
                 var betaMessage in Sse.Enumerate<BetaRawMessageStreamEvent>(
                     response.RawMessage,
+                    this._client.StreamIdleTimeout,
                     token
                 )
             )

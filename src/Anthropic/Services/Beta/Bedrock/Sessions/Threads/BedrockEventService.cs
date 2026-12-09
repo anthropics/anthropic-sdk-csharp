@@ -228,6 +228,7 @@ public sealed class BedrockEventServiceWithRawResponse : IBedrockEventServiceWit
             await foreach (
                 var betaManagedAgentsStreamBedrockSessionThreadEvents in Sse.Enumerate<BetaManagedAgentsStreamBedrockSessionThreadEvents>(
                     response.RawMessage,
+                    this._client.StreamIdleTimeout,
                     token
                 )
             )

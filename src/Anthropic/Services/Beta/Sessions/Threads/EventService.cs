@@ -209,6 +209,7 @@ public sealed class EventServiceWithRawResponse : IEventServiceWithRawResponse
             await foreach (
                 var betaManagedAgentsStreamSessionThreadEvents in Sse.Enumerate<BetaManagedAgentsStreamSessionThreadEvents>(
                     response.RawMessage,
+                    this._client.StreamIdleTimeout,
                     token
                 )
             )

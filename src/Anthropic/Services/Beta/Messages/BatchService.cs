@@ -478,6 +478,7 @@ public sealed class BatchServiceWithRawResponse : IBatchServiceWithRawResponse
             await foreach (
                 var betaMessageBatchIndividualResponse in Jsonl.Enumerate<BetaMessageBatchIndividualResponse>(
                     response.RawMessage,
+                    this._client.StreamIdleTimeout,
                     token
                 )
             )

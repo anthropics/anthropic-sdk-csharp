@@ -198,6 +198,16 @@ public record struct ClientOptions
     public TimeSpan? Timeout { get; set; } = null;
 
     /// <summary>
+    /// The maximum time that a stream can go without receiving any data.
+    ///
+    /// <para>Reading a stream that exceeds it throws a <see cref="TaskCanceledException"/> wrapping a
+    /// <see cref="TimeoutException"/>. The request isn't retried.</para>
+    ///
+    /// <para>Defaults to <c>TimeSpan.FromMinutes(5)</c> when null. Use <c>Timeout.InfiniteTimeSpan</c> for no limit.</para>
+    /// </summary>
+    public TimeSpan? StreamIdleTimeout { get; set; } = null;
+
+    /// <summary>
     /// The telemetry that the client emits through OpenTelemetry. <c>false</c> disables its spans.
     ///
     /// <para>Defaults to null. A client that is given none takes its settings from the

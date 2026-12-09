@@ -62,6 +62,13 @@ public class AnthropicClient : IAnthropicClient
     }
 
     /// <inheritdoc/>
+    public TimeSpan? StreamIdleTimeout
+    {
+        get { return this._options.StreamIdleTimeout; }
+        init { this._options.StreamIdleTimeout = value; }
+    }
+
+    /// <inheritdoc/>
     public OpenTelemetryOptions? OpenTelemetry
     {
         get { return this._options.OpenTelemetry; }
@@ -336,6 +343,13 @@ public class AnthropicClientWithRawResponse : IAnthropicClientWithRawResponse
     {
         get { return this._options.Timeout; }
         init { this._options.Timeout = value; }
+    }
+
+    /// <inheritdoc/>
+    public TimeSpan? StreamIdleTimeout
+    {
+        get { return this._options.StreamIdleTimeout; }
+        init { this._options.StreamIdleTimeout = value; }
     }
 
     /// <inheritdoc/>

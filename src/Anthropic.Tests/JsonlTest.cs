@@ -21,7 +21,11 @@ public class JsonlTest : TestBase
 
         var items = new List<JsonElement>();
         await foreach (
-            var item in Jsonl.Enumerate<JsonElement>(resp, TestContext.Current.CancellationToken)
+            var item in Jsonl.Enumerate<JsonElement>(
+                resp,
+                null,
+                TestContext.Current.CancellationToken
+            )
         )
         {
             items.Add(item);
@@ -87,6 +91,7 @@ public class JsonlTest : TestBase
             await foreach (
                 var item in Jsonl.Enumerate<JsonElement>(
                     resp,
+                    null,
                     TestContext.Current.CancellationToken
                 )
             )

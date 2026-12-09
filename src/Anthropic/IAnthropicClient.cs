@@ -40,6 +40,9 @@ public interface IAnthropicClient : IDisposable
     /// <inheritdoc cref="ClientOptions.Timeout" />
     TimeSpan? Timeout { get; init; }
 
+    /// <inheritdoc cref="ClientOptions.StreamIdleTimeout" />
+    TimeSpan? StreamIdleTimeout { get; init; }
+
     /// <inheritdoc cref="ClientOptions.OpenTelemetry" />
     OpenTelemetryOptions? OpenTelemetry { get; init; }
 
@@ -101,6 +104,9 @@ public interface IAnthropicClientWithRawResponse : IDisposable
 
     /// <inheritdoc cref="ClientOptions.Timeout" />
     TimeSpan? Timeout { get; init; }
+
+    /// <inheritdoc cref="ClientOptions.StreamIdleTimeout" />
+    TimeSpan? StreamIdleTimeout { get; init; }
 
     /// <inheritdoc cref="ClientOptions.OpenTelemetry" />
     OpenTelemetryOptions? OpenTelemetry { get; init; }
