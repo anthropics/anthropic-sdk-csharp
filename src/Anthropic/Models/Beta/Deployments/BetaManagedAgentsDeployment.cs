@@ -62,6 +62,20 @@ public sealed record class BetaManagedAgentsDeployment : JsonModel
     }
 
     /// <summary>
+    /// Whether the agent can keep working and respond to messages while its tool
+    /// calls run. Applies to each session created from this deployment.
+    /// </summary>
+    public required BetaManagedAgentsSessionAsyncTools AsyncTools
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<BetaManagedAgentsSessionAsyncTools>("async_tools");
+        }
+        init { this._rawData.Set("async_tools", value); }
+    }
+
+    /// <summary>
     /// Time the deployment was created.
     /// </summary>
     public required DateTimeOffset CreatedAt
@@ -284,6 +298,7 @@ public sealed record class BetaManagedAgentsDeployment : JsonModel
         _ = this.ID;
         this.Agent.Validate();
         _ = this.ArchivedAt;
+        this.AsyncTools.Validate();
         _ = this.CreatedAt;
         _ = this.Description;
         _ = this.EnvironmentID;

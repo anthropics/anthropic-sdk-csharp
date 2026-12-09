@@ -9,7 +9,7 @@ using Anthropic.Exceptions;
 namespace Anthropic.Models.Beta.Organization.ClaudeTag;
 
 /// <summary>
-/// The Bundle has an attachment this API does not support editing, so its instructions
+/// The Bundle has an attachment this API does not support editing, so the Bundle
 /// can be changed only in claude.ai.
 /// </summary>
 [JsonConverter(

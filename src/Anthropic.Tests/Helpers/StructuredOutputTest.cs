@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
@@ -142,6 +143,11 @@ public class ModelWithJsonRequired : StructuredOutputModel
     public string? NullableButRequired { get; set; }
 
     public int? NullableNotRequired { get; set; } // int? is reliably optional on all targets
+}
+
+internal sealed class GenericValueModel<T> : StructuredOutputModel
+{
+    public T Value { get; set; } = default!;
 }
 
 /// <summary>
@@ -410,6 +416,37 @@ public class StructuredOutputTest
     }
 
     [Fact]
+    public void ParseElementWithInvalidUtf8ThrowsJsonException()
+    {
+        byte[] json = [.. "{\"name\":\""u8, 0xC3, 0x28, .. "\"}"u8];
+        using var document = JsonDocument.Parse(json);
+
+        Assert.Throws<JsonException>(() =>
+            StructuredOutput.Parse<SimpleModel>(document.RootElement)
+        );
+    }
+
+    [Fact]
+    public void ParseElementIgnoresInvalidUtf8InUnknownProperty()
+    {
+        byte[] json = [.. "{\"name\":\"Alice\",\"unknown\":\""u8, 0xC3, 0x28, .. "\"}"u8];
+        using var document = JsonDocument.Parse(json);
+
+        Assert.Equal("Alice", StructuredOutput.Parse<SimpleModel>(document.RootElement).Name);
+    }
+
+    [Fact]
+    public void ParseElementKeepsInvalidUtf8InJsonElementProperty()
+    {
+        byte[] json = [.. "{\"value\":\""u8, 0xC3, 0x28, .. "\"}"u8];
+        using var document = JsonDocument.Parse(json);
+
+        var model = StructuredOutput.Parse<GenericValueModel<JsonElement>>(document.RootElement);
+
+        Assert.Throws<InvalidOperationException>(model.Value.GetString);
+    }
+
+    [Fact]
     public void ParseModelWithOptionalFields()
     {
         // With optional field present
@@ -554,6 +591,50 @@ public class StructuredOutputTest
         var properties = format.Schema["properties"];
         Assert.True(properties.TryGetProperty("address", out var addressSchema));
         Assert.Equal("object", addressSchema.GetProperty("type").GetString());
+    }
+
+    [Fact]
+    public void CreateJsonFormat_ReusesSchemaOfSameType()
+    {
+        var schema = StructuredOutput.CreateJsonFormat<ModelWithEnum>().Schema;
+
+        Assert.Same(schema, StructuredOutput.CreateJsonFormat<ModelWithEnum>().Schema);
+        Assert.Same(schema, StructuredOutput.CreateBetaJsonFormat<ModelWithEnum>().Schema);
+        Assert.NotSame(schema, StructuredOutput.CreateJsonFormat<ModelWithConst>().Schema);
+    }
+
+    [Fact]
+    public void CreateJsonFormat_IgnoresChangesToResultOfToJsonSchema()
+    {
+        StructuredOutput.ToJsonSchema<ModelWithDefault>().Remove("properties");
+
+        Assert.True(StructuredOutput.ToJsonSchema<ModelWithDefault>().ContainsKey("properties"));
+        Assert.True(
+            StructuredOutput.CreateJsonFormat<ModelWithDefault>().Schema.ContainsKey("properties")
+        );
+    }
+
+    [Fact]
+    public void CreateJsonFormat_ThrowsOnEachCallWhenSchemaIsNotAnObject()
+    {
+        Assert.Throws<InvalidOperationException>(StructuredOutput.CreateJsonFormat<object>);
+        Assert.Throws<InvalidOperationException>(StructuredOutput.CreateJsonFormat<object>);
+    }
+
+    [Fact]
+    public void CreateJsonFormat_GivesEachClosedGenericTypeItsOwnSchema()
+    {
+        var intSchema = StructuredOutput.CreateJsonFormat<GenericValueModel<int>>().Schema;
+        var stringSchema = StructuredOutput.CreateJsonFormat<GenericValueModel<string>>().Schema;
+
+        Assert.Equal(
+            "integer",
+            intSchema["properties"].GetProperty("value").GetProperty("type").GetString()
+        );
+        Assert.Equal(
+            "string",
+            stringSchema["properties"].GetProperty("value").GetProperty("type").GetString()
+        );
     }
 
     // =========================================================================

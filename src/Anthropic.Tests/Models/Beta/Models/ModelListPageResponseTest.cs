@@ -21,6 +21,7 @@ public class ModelListPageResponseTest : TestBase
                     AllowedFallbackModels = ["string"],
                     Capabilities = new()
                     {
+                        AsyncTools = new(true),
                         Batch = new(true),
                         Citations = new(true),
                         CodeExecution = new(true),
@@ -85,6 +86,7 @@ public class ModelListPageResponseTest : TestBase
                 AllowedFallbackModels = ["string"],
                 Capabilities = new()
                 {
+                    AsyncTools = new(true),
                     Batch = new(true),
                     Citations = new(true),
                     CodeExecution = new(true),
@@ -163,6 +165,7 @@ public class ModelListPageResponseTest : TestBase
                     AllowedFallbackModels = ["string"],
                     Capabilities = new()
                     {
+                        AsyncTools = new(true),
                         Batch = new(true),
                         Citations = new(true),
                         CodeExecution = new(true),
@@ -241,6 +244,7 @@ public class ModelListPageResponseTest : TestBase
                     AllowedFallbackModels = ["string"],
                     Capabilities = new()
                     {
+                        AsyncTools = new(true),
                         Batch = new(true),
                         Citations = new(true),
                         CodeExecution = new(true),
@@ -312,6 +316,7 @@ public class ModelListPageResponseTest : TestBase
                 AllowedFallbackModels = ["string"],
                 Capabilities = new()
                 {
+                    AsyncTools = new(true),
                     Batch = new(true),
                     Citations = new(true),
                     CodeExecution = new(true),
@@ -390,6 +395,7 @@ public class ModelListPageResponseTest : TestBase
                     AllowedFallbackModels = ["string"],
                     Capabilities = new()
                     {
+                        AsyncTools = new(true),
                         Batch = new(true),
                         Citations = new(true),
                         CodeExecution = new(true),
@@ -462,6 +468,7 @@ public class ModelListPageResponseTest : TestBase
                     AllowedFallbackModels = ["string"],
                     Capabilities = new()
                     {
+                        AsyncTools = new(true),
                         Batch = new(true),
                         Citations = new(true),
                         CodeExecution = new(true),

@@ -61,9 +61,10 @@ public sealed record class BetaManagedAgentsBedrockUserToolConfirmationEvent : J
     }
 
     /// <summary>
-    /// The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result
-    /// corresponds to, which can be found in the last `session.status_idle` event's
-    /// `stop_reason.event_ids` field.
+    /// The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use`
+    /// event this confirmation answers. That event has `evaluated_permission` `ask`.
+    /// A `session.status_idle` event's `stop_reason.event_ids` field can also list
+    /// the id, but that event can come much later, or never.
     /// </summary>
     public required string ToolUseID
     {

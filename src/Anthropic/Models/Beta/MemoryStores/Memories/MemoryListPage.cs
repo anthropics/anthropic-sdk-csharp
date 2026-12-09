@@ -13,12 +13,38 @@ namespace Anthropic.Models.Beta.MemoryStores.Memories;
 /// <summary>
 /// A single page from the paginated endpoint that <see cref="IMemoryService.List(MemoryListParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class MemoryListPage(
-    IMemoryServiceWithRawResponse service,
-    MemoryListParams parameters,
-    MemoryListPageResponse response
-) : IPage<BetaManagedAgentsMemoryListItem>
+public sealed class MemoryListPage : IPage<BetaManagedAgentsMemoryListItem>
 {
+    readonly MemoryListParams parameters;
+    readonly MemoryListPageResponse response;
+    readonly Func<MemoryListParams, CancellationToken, Task<MemoryListPage>> getPage;
+
+    public MemoryListPage(
+        IMemoryServiceWithRawResponse service,
+        MemoryListParams parameters,
+        MemoryListPageResponse response
+    )
+        : this(
+            parameters,
+            response,
+            async (next, token) =>
+            {
+                using var nextResponse = await service.List(next, token).ConfigureAwait(false);
+                return await nextResponse.Deserialize(token).ConfigureAwait(false);
+            }
+        ) { }
+
+    internal MemoryListPage(
+        MemoryListParams parameters,
+        MemoryListPageResponse response,
+        Func<MemoryListParams, CancellationToken, Task<MemoryListPage>> getPage
+    )
+    {
+        this.parameters = parameters;
+        this.response = response;
+        this.getPage = getPage;
+    }
+
     /// <inheritdoc/>
     public IReadOnlyList<BetaManagedAgentsMemoryListItem> Items
     {
@@ -50,10 +76,8 @@ public sealed class MemoryListPage(
     {
         var nextCursor =
             response.NextPage ?? throw new InvalidOperationException("Cannot request next page");
-        using var nextResponse = await service
-            .List(parameters with { Page = nextCursor }, cancellationToken)
+        return await getPage(parameters with { Page = nextCursor }, cancellationToken)
             .ConfigureAwait(false);
-        return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

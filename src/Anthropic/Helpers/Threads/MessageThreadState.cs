@@ -27,14 +27,15 @@ internal abstract record ThreadAnchor
     internal sealed record Create(bool ReplacesThreadNotFound = false) : ThreadAnchor;
 
     /// <summary>
-    /// It continues from a reply, on a thread created with this <c>system</c> and <c>tools</c>. It
-    /// may be the first to continue a thread that replaced one the API did not find.
+    /// It continues from a reply, on a thread created with this <c>system</c> and <c>tools</c>.
+    /// When it is the first to continue a thread that replaced one the API did not find, it holds
+    /// the request fields that thread was created with.
     /// </summary>
     internal sealed record Continue(
         string PreviousMessageID,
         JsonElement? System,
         JsonElement? Tools,
-        bool ReplacesThreadNotFound
+        MessageCreateParams? ReplacedThreadNotFoundWith
     ) : ThreadAnchor;
 
     /// <summary>It names none and sends the whole history, and so does every later one.</summary>
@@ -106,7 +107,8 @@ internal sealed class MessageThreadState
 
     sealed class Turn(MessageCreateParams fields, int stagedBefore)
     {
-        internal MessageCreateParams Fields { get; } = fields;
+        /// <summary>What the turn's requests send beside their messages.</summary>
+        internal MessageCreateParams Fields { get; } = fields with { Messages = [] };
 
         /// <summary>How many messages were staged before the turn staged those it was given.</summary>
         internal int StagedBefore { get; } = stagedBefore;
@@ -283,7 +285,7 @@ internal sealed class MessageThreadState
                     RecordReply(turn, reply);
                     return reply;
                 }
-                catch (AnthropicApiException e) when (RecoversFrom(e)) { }
+                catch (AnthropicApiException e) when (RecoversFrom(turn, e)) { }
             }
         }
         finally
@@ -316,7 +318,7 @@ internal sealed class MessageThreadState
                     more = await events.MoveNextAsync().ConfigureAwait(false);
                     break;
                 }
-                catch (AnthropicApiException e) when (RecoversFrom(e))
+                catch (AnthropicApiException e) when (RecoversFrom(turn, e))
                 {
                     await events.DisposeAsync().ConfigureAwait(false);
                     events = null;
@@ -577,12 +579,12 @@ internal sealed class MessageThreadState
                 reply.ID,
                 Field(turn.Fields, "system"),
                 Field(turn.Fields, "tools"),
-                create.ReplacesThreadNotFound
+                create.ReplacesThreadNotFound ? turn.Fields : null
             ),
             ThreadAnchor.Continue created => created with
             {
                 PreviousMessageID = reply.ID,
-                ReplacesThreadNotFound = false,
+                ReplacedThreadNotFoundWith = null,
             },
             _ => _anchor,
         };
@@ -630,17 +632,17 @@ internal sealed class MessageThreadState
     /// thread has now adjusted for. The error code decides, never the message. The anchor only
     /// moves from continue to create to unthreaded, so a turn sends at most three requests.
     /// </summary>
-    bool RecoversFrom(AnthropicApiException error)
+    bool RecoversFrom(Turn turn, AnthropicApiException error)
     {
         var code = ErrorCode(error.ResponseBody);
         if (_anchor is ThreadAnchor.Continue continued && s_replayCodes.Contains(code))
         {
             // An API that finds neither a thread nor the one that replaced it may be unable to
-            // store the conversation.
+            // store the conversation, unless the request fields changed in between.
             var notFound = code == NotFoundCode;
             _anchor =
                 notFound
-                && continued.ReplacesThreadNotFound
+                && turn.Fields.Equals(continued.ReplacedThreadNotFoundWith)
                 && UnsupportedRequestBehavior == BetaUnsupportedRequestBehavior.ContinueUnthreaded
                     ? new ThreadAnchor.Unthreaded()
                     : new ThreadAnchor.Create(ReplacesThreadNotFound: notFound);

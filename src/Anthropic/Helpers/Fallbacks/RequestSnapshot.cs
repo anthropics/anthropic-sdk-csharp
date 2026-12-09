@@ -24,6 +24,13 @@ namespace Anthropic.Helpers.Fallbacks;
 /// </summary>
 internal sealed class RequestSnapshot
 {
+    // A hop nests streamed blocks inside the body, which can pass the default limit of 64 levels.
+    static readonly JsonSerializerOptions _bodyOptions = new()
+    {
+        Encoder = ModelBase.SerializerOptions.Encoder,
+        MaxDepth = 1000,
+    };
+
     readonly Uri _uri;
     readonly Version _version;
 #if NET
@@ -271,7 +278,7 @@ internal sealed class RequestSnapshot
         return await SendBody().ConfigureAwait(false);
 
         Task<HttpResponseMessage> SendBody() =>
-            send(Build(Encoding.UTF8.GetBytes(body.ToJsonString())), cancellationToken);
+            send(Build(Encoding.UTF8.GetBytes(body.ToJsonString(_bodyOptions))), cancellationToken);
     }
 
     /// <summary>

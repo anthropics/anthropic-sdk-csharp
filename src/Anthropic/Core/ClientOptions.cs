@@ -24,9 +24,7 @@ public record struct ClientOptions
     /// </summary>
     public static readonly TimeSpan DefaultTimeout = TimeSpan.FromMinutes(10);
 
-    HttpClient _httpClient = new(
-        new HttpClientHandler() { AutomaticDecompression = DecompressionMethods.Available }
-    )
+    HttpClient _httpClient = new(CreateHttpClientHandler())
     {
         Timeout = global::System.Threading.Timeout.InfiniteTimeSpan,
     };
@@ -198,6 +196,16 @@ public record struct ClientOptions
     /// <para>Defaults to <c>TimeSpan.FromMinutes(10)</c> when null.</para>
     /// </summary>
     public TimeSpan? Timeout { get; set; } = null;
+
+    /// <summary>
+    /// The maximum time that a stream can go without receiving any data.
+    ///
+    /// <para>Reading a stream that exceeds it throws a <see cref="TaskCanceledException"/> wrapping a
+    /// <see cref="TimeoutException"/>. The request isn't retried.</para>
+    ///
+    /// <para>Defaults to <c>TimeSpan.FromMinutes(5)</c> when null. Use <c>Timeout.InfiniteTimeSpan</c> for no limit.</para>
+    /// </summary>
+    public TimeSpan? StreamIdleTimeout { get; set; } = null;
 
     /// <summary>
     /// The telemetry that the client emits through OpenTelemetry. <c>false</c> disables its spans.
@@ -526,6 +534,87 @@ public record struct ClientOptions
             _httpClient.Dispose();
         }
     }
+
+    static HttpClientHandler CreateHttpClientHandler()
+    {
+#if NET
+        return new HttpClientHandler() { AutomaticDecompression = DecompressionMethods.Available };
+#else
+        return new ConnectionLimitHandler()
+        {
+            AutomaticDecompression = DecompressionMethods.Available,
+        };
+#endif
+    }
+
+#if !NET
+    sealed class ConnectionLimitHandler : HttpClientHandler
+    {
+        readonly object _lock = new();
+        bool _started;
+
+        protected override Task<HttpResponseMessage> SendAsync(
+            HttpRequestMessage request,
+            CancellationToken cancellationToken
+        )
+        {
+            // The check, and each request after the limit is removed, look up the proxy before they
+            // return, which can block the calling thread.
+            return Task.Run(
+                () =>
+                {
+                    // The host is known only now, and the limit can't change after the first request.
+                    lock (_lock)
+                    {
+                        if (!_started)
+                        {
+                            _started = true;
+                            RemoveDefaultLimit(request.RequestUri);
+                        }
+                    }
+
+                    cancellationToken.ThrowIfCancellationRequested();
+                    return base.SendAsync(request, cancellationToken);
+                },
+                cancellationToken
+            );
+        }
+
+        void RemoveDefaultLimit(Uri uri)
+        {
+            try
+            {
+                // The JIT throws for a whole method that uses a missing property, so only its
+                // caller can catch that.
+                new Action(() =>
+                {
+                    // .NET Framework's default outside ASP.NET is 2. Keep any other limit: the app set it.
+                    if (MaxConnectionsPerServer != 2)
+                    {
+                        return;
+                    }
+
+                    var hostLimit = global::System
+                        .Net.ServicePointManager.FindServicePoint(
+                            uri,
+                            global::System.Net.WebRequest.DefaultWebProxy
+                        )
+                        .ConnectionLimit;
+                    // The host has no limit if it's local or another client removed it.
+                    if (hostLimit is 2 or int.MaxValue)
+                    {
+                        MaxConnectionsPerServer = int.MaxValue;
+                    }
+                }).Invoke();
+            }
+            // The handler that comes with .NET Framework before 4.7.1 doesn't have the property.
+            catch (MissingMethodException) { }
+            // Some handlers, such as Unity's, don't support it.
+            catch (NotImplementedException) { }
+            catch (NotSupportedException) { }
+        }
+    }
+#endif
 
     public ClientOptions()
     {

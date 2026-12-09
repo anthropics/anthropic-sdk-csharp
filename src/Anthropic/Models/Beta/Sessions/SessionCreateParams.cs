@@ -56,6 +56,32 @@ public record class SessionCreateParams : ParamsBase
     }
 
     /// <summary>
+    /// Whether the agent can keep working and respond to messages while its tool
+    /// calls run. Defaults to disabled. Supported on select models; with `enabled`,
+    /// session creation fails with an error if the model does not support async tools.
+    /// </summary>
+    public BetaManagedAgentsSessionAsyncToolsParams? AsyncTools
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<BetaManagedAgentsSessionAsyncToolsParams>(
+                "async_tools"
+            );
+        }
+        init
+        {
+            if (value == null)
+            {
+                this._rawBodyData.Remove("async_tools");
+                return;
+            }
+
+            this._rawBodyData.Set("async_tools", value);
+        }
+    }
+
+    /// <summary>
     /// Enforced spend ceiling for the session. Omit to create an uncapped session.
     /// Every model the session can run — the agent's model and each callable agent's
     /// model — must have a public list price, or the request is rejected with reason `model_not_budgetable`.

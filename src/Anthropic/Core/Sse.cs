@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
@@ -11,13 +12,19 @@ namespace Anthropic.Core;
 
 static class Sse
 {
+    internal static IAsyncEnumerable<T> Enumerate<T>(
+        HttpResponseMessage response,
+        CancellationToken cancellationToken = default
+    ) => Enumerate<T>(response, null, cancellationToken: cancellationToken);
+
     internal static async IAsyncEnumerable<T> Enumerate<T>(
         HttpResponseMessage response,
+        TimeSpan? idleTimeout,
         [EnumeratorCancellation] CancellationToken cancellationToken = default
     )
     {
         using var stream = await ResponseStream
-            .Open(response, cancellationToken)
+            .Open(response, idleTimeout, cancellationToken)
             .ConfigureAwait(false);
 
         await foreach (var item in SseParser.Create(stream).EnumerateAsync(cancellationToken))

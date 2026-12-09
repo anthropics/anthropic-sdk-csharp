@@ -54,7 +54,7 @@ internal sealed class BedrockAdaptationHandler : DelegatingHandler
         if (Qualifiers.From(requestMessage) is { } qualifiers && qualifiers.ContainsKey("bedrock"))
         {
             requestMessage.Headers.TryAddWithoutValidation("Host", requestMessage.RequestUri!.Host);
-            await _credentials.Apply(requestMessage).ConfigureAwait(false);
+            await ApplyCredentials(requestMessage, cancellationToken).ConfigureAwait(false);
         }
         else
         {
@@ -132,7 +132,10 @@ internal sealed class BedrockAdaptationHandler : DelegatingHandler
             var contentStream = new MemoryStream();
             requestMessage.Content = new StreamContent(contentStream);
             requestMessage.Content.Headers.ContentType = new("application/json");
-            using var writer = new Utf8JsonWriter(contentStream);
+            using var writer = new Utf8JsonWriter(
+                contentStream,
+                new() { Encoder = ModelBase.SerializerOptions.Encoder }
+            );
             {
                 bodyContent.WriteTo(writer);
                 await writer.FlushAsync(cancellationToken).ConfigureAwait(false);
@@ -174,7 +177,19 @@ internal sealed class BedrockAdaptationHandler : DelegatingHandler
             }
         }
 
-        await _credentials.Apply(requestMessage).ConfigureAwait(false);
+        await ApplyCredentials(requestMessage, cancellationToken).ConfigureAwait(false);
+    }
+
+    private Task ApplyCredentials(
+        HttpRequestMessage requestMessage,
+        CancellationToken cancellationToken
+    )
+    {
+        AnthropicBedrockProviderCredentials.AttachCancellationToken(
+            requestMessage,
+            cancellationToken
+        );
+        return _credentials.Apply(requestMessage);
     }
 
     /// <returns>The path of the base URL, which ends with a slash.</returns>

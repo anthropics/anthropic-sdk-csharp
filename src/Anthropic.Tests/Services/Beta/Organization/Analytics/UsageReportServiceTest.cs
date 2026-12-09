@@ -11,7 +11,7 @@ public class UsageReportServiceTest : TestBase
         var page = await this
             .client.WithQuery("beta=true")
             .Beta.Organization.Analytics.UsageReport.List(
-                new() { StartingAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z") },
+                new() { StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z") },
                 TestContext.Current.CancellationToken
             );
         page.Validate();

@@ -20,6 +20,7 @@ public class DeploymentUpdateParamsTest : TestBase
         {
             DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai",
             Agent = "string",
+            AsyncTools = new Sessions::BetaManagedAgentsSessionAsyncToolsEnabledParams(),
             Budget = new(new BetaMonetaryAmount() { Amount = "2500", Currency = BetaCurrency.Usd }),
             Description = "description",
             EnvironmentID = "environment_id",
@@ -47,6 +48,8 @@ public class DeploymentUpdateParamsTest : TestBase
 
         string expectedDeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai";
         DeploymentUpdateParamsAgent expectedAgent = "string";
+        Sessions::BetaManagedAgentsSessionAsyncToolsParams expectedAsyncTools =
+            new Sessions::BetaManagedAgentsSessionAsyncToolsEnabledParams();
         Sessions::BetaManagedAgentsBudgetLimit expectedBudget = new(
             new BetaMonetaryAmount() { Amount = "2500", Currency = BetaCurrency.Usd }
         );
@@ -79,6 +82,7 @@ public class DeploymentUpdateParamsTest : TestBase
 
         Assert.Equal(expectedDeploymentID, parameters.DeploymentID);
         Assert.Equal(expectedAgent, parameters.Agent);
+        Assert.Equal(expectedAsyncTools, parameters.AsyncTools);
         Assert.Equal(expectedBudget, parameters.Budget);
         Assert.Equal(expectedDescription, parameters.Description);
         Assert.Equal(expectedEnvironmentID, parameters.EnvironmentID);
@@ -142,6 +146,8 @@ public class DeploymentUpdateParamsTest : TestBase
 
         Assert.Null(parameters.Agent);
         Assert.False(parameters.RawBodyData.ContainsKey("agent"));
+        Assert.Null(parameters.AsyncTools);
+        Assert.False(parameters.RawBodyData.ContainsKey("async_tools"));
         Assert.Null(parameters.EnvironmentID);
         Assert.False(parameters.RawBodyData.ContainsKey("environment_id"));
         Assert.Null(parameters.InitialEvents);
@@ -176,6 +182,7 @@ public class DeploymentUpdateParamsTest : TestBase
 
             // Null should be interpreted as omitted for these properties
             Agent = null,
+            AsyncTools = null,
             EnvironmentID = null,
             InitialEvents = null,
             Name = null,
@@ -185,6 +192,8 @@ public class DeploymentUpdateParamsTest : TestBase
 
         Assert.Null(parameters.Agent);
         Assert.False(parameters.RawBodyData.ContainsKey("agent"));
+        Assert.Null(parameters.AsyncTools);
+        Assert.False(parameters.RawBodyData.ContainsKey("async_tools"));
         Assert.Null(parameters.EnvironmentID);
         Assert.False(parameters.RawBodyData.ContainsKey("environment_id"));
         Assert.Null(parameters.InitialEvents);
@@ -204,6 +213,7 @@ public class DeploymentUpdateParamsTest : TestBase
         {
             DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai",
             Agent = "string",
+            AsyncTools = new Sessions::BetaManagedAgentsSessionAsyncToolsEnabledParams(),
             Budget = new(new BetaMonetaryAmount() { Amount = "2500", Currency = BetaCurrency.Usd }),
             Description = "description",
             EnvironmentID = "environment_id",
@@ -231,6 +241,7 @@ public class DeploymentUpdateParamsTest : TestBase
         {
             // Null should be interpreted as omitted for these properties
             Agent = null,
+            AsyncTools = null,
             EnvironmentID = null,
             InitialEvents = null,
             Name = null,
@@ -240,6 +251,8 @@ public class DeploymentUpdateParamsTest : TestBase
 
         Assert.Null(parameters.Agent);
         Assert.False(parameters.RawBodyData.ContainsKey("agent"));
+        Assert.Null(parameters.AsyncTools);
+        Assert.False(parameters.RawBodyData.ContainsKey("async_tools"));
         Assert.Null(parameters.EnvironmentID);
         Assert.False(parameters.RawBodyData.ContainsKey("environment_id"));
         Assert.Null(parameters.InitialEvents);
@@ -259,6 +272,7 @@ public class DeploymentUpdateParamsTest : TestBase
         {
             DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai",
             Agent = "string",
+            AsyncTools = new Sessions::BetaManagedAgentsSessionAsyncToolsEnabledParams(),
             EnvironmentID = "environment_id",
             InitialEvents =
             [
@@ -292,6 +306,7 @@ public class DeploymentUpdateParamsTest : TestBase
         {
             DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai",
             Agent = "string",
+            AsyncTools = new Sessions::BetaManagedAgentsSessionAsyncToolsEnabledParams(),
             EnvironmentID = "environment_id",
             InitialEvents =
             [
@@ -373,6 +388,7 @@ public class DeploymentUpdateParamsTest : TestBase
         {
             DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai",
             Agent = "string",
+            AsyncTools = new Sessions::BetaManagedAgentsSessionAsyncToolsEnabledParams(),
             Budget = new(new BetaMonetaryAmount() { Amount = "2500", Currency = BetaCurrency.Usd }),
             Description = "description",
             EnvironmentID = "environment_id",

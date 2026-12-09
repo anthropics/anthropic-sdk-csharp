@@ -12,19 +12,12 @@ public class BetaToolSearchToolResultBlockTest : TestBase
     {
         var model = new BetaToolSearchToolResultBlock
         {
-            Content = new BetaToolSearchToolResultError()
-            {
-                ErrorCode = BetaToolSearchToolResultErrorErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
-            },
+            Content = new BetaToolSearchToolSearchResultBlock([new("get_weather")]),
             ToolUseID = "srvtoolu_c",
         };
 
-        BetaToolSearchToolResultBlockContent expectedContent = new BetaToolSearchToolResultError()
-        {
-            ErrorCode = BetaToolSearchToolResultErrorErrorCode.InvalidToolInput,
-            ErrorMessage = "error_message",
-        };
+        BetaToolSearchToolResultBlockContent expectedContent =
+            new BetaToolSearchToolSearchResultBlock([new("get_weather")]);
         string expectedToolUseID = "srvtoolu_c";
         JsonElement expectedType = JsonSerializer.SerializeToElement("tool_search_tool_result");
 
@@ -38,11 +31,7 @@ public class BetaToolSearchToolResultBlockTest : TestBase
     {
         var model = new BetaToolSearchToolResultBlock
         {
-            Content = new BetaToolSearchToolResultError()
-            {
-                ErrorCode = BetaToolSearchToolResultErrorErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
-            },
+            Content = new BetaToolSearchToolSearchResultBlock([new("get_weather")]),
             ToolUseID = "srvtoolu_c",
         };
 
@@ -60,11 +49,7 @@ public class BetaToolSearchToolResultBlockTest : TestBase
     {
         var model = new BetaToolSearchToolResultBlock
         {
-            Content = new BetaToolSearchToolResultError()
-            {
-                ErrorCode = BetaToolSearchToolResultErrorErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
-            },
+            Content = new BetaToolSearchToolSearchResultBlock([new("get_weather")]),
             ToolUseID = "srvtoolu_c",
         };
 
@@ -75,11 +60,8 @@ public class BetaToolSearchToolResultBlockTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        BetaToolSearchToolResultBlockContent expectedContent = new BetaToolSearchToolResultError()
-        {
-            ErrorCode = BetaToolSearchToolResultErrorErrorCode.InvalidToolInput,
-            ErrorMessage = "error_message",
-        };
+        BetaToolSearchToolResultBlockContent expectedContent =
+            new BetaToolSearchToolSearchResultBlock([new("get_weather")]);
         string expectedToolUseID = "srvtoolu_c";
         JsonElement expectedType = JsonSerializer.SerializeToElement("tool_search_tool_result");
 
@@ -93,11 +75,7 @@ public class BetaToolSearchToolResultBlockTest : TestBase
     {
         var model = new BetaToolSearchToolResultBlock
         {
-            Content = new BetaToolSearchToolResultError()
-            {
-                ErrorCode = BetaToolSearchToolResultErrorErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
-            },
+            Content = new BetaToolSearchToolSearchResultBlock([new("get_weather")]),
             ToolUseID = "srvtoolu_c",
         };
 
@@ -109,11 +87,7 @@ public class BetaToolSearchToolResultBlockTest : TestBase
     {
         var model = new BetaToolSearchToolResultBlock
         {
-            Content = new BetaToolSearchToolResultError()
-            {
-                ErrorCode = BetaToolSearchToolResultErrorErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
-            },
+            Content = new BetaToolSearchToolSearchResultBlock([new("get_weather")]),
             ToolUseID = "srvtoolu_c",
         };
 
@@ -140,7 +114,7 @@ public class BetaToolSearchToolResultBlockContentTest : TestBase
     public void BetaToolSearchToolSearchResultBlockValidationWorks()
     {
         BetaToolSearchToolResultBlockContent value = new BetaToolSearchToolSearchResultBlock(
-            [new("tool_name")]
+            [new("get_weather")]
         );
         value.Validate();
     }
@@ -166,7 +140,7 @@ public class BetaToolSearchToolResultBlockContentTest : TestBase
     public void BetaToolSearchToolSearchResultBlockSerializationRoundtripWorks()
     {
         BetaToolSearchToolResultBlockContent value = new BetaToolSearchToolSearchResultBlock(
-            [new("tool_name")]
+            [new("get_weather")]
         );
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<BetaToolSearchToolResultBlockContent>(

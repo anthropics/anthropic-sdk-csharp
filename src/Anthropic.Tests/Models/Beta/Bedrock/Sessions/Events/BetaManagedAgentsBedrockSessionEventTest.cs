@@ -157,6 +157,8 @@ public class BetaManagedAgentsBedrockSessionEventTest : TestBase
                 },
                 Name = "name",
                 ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                EvaluatedPermission = Events::BetaManagedAgentsAgentEvaluatedPermission.Allow,
+                Evaluation = new Events::BetaManagedAgentsAgentToolEvaluationAlwaysAllow(),
                 SessionThreadID = "session_thread_id",
             };
         value.Validate();
@@ -911,6 +913,8 @@ public class BetaManagedAgentsBedrockSessionEventTest : TestBase
                 },
                 Name = "name",
                 ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                EvaluatedPermission = Events::BetaManagedAgentsAgentEvaluatedPermission.Allow,
+                Evaluation = new Events::BetaManagedAgentsAgentToolEvaluationAlwaysAllow(),
                 SessionThreadID = "session_thread_id",
             };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -1821,6 +1825,8 @@ public class BetaManagedAgentsBedrockSessionEventTest : TestBase
                 },
                 Name = "name",
                 ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                EvaluatedPermission = Events::BetaManagedAgentsAgentEvaluatedPermission.Allow,
+                Evaluation = new Events::BetaManagedAgentsAgentToolEvaluationAlwaysAllow(),
                 SessionThreadID = "session_thread_id",
             };
         Assert.Equal(
@@ -2501,11 +2507,11 @@ public class BetaManagedAgentsBedrockSessionEventTest : TestBase
                   "is_error": true,
                   "outcome_id": "outc_011CZkZRSw2kEfs6ncTVmjxP",
                   "name": "name",
-                  "mcp_server_name": "mcp_server_name",
                   "evaluated_permission": "allow",
                   "evaluation": {
                     "type": "always_allow"
                   },
+                  "mcp_server_name": "mcp_server_name",
                   "mcp_tool_use_id": "sevt_012LX7dNApLCnCkFdLAa4pCh",
                   "stop_details": {
                     "category": "cyber",
@@ -2541,13 +2547,13 @@ public class BetaManagedAgentsBedrockSessionEventTest : TestBase
         bool expectedIsError = true;
         string expectedOutcomeID = "outc_011CZkZRSw2kEfs6ncTVmjxP";
         string expectedName = "name";
-        string expectedMcpServerName = "mcp_server_name";
         ApiEnum<
             string,
             Events::BetaManagedAgentsAgentEvaluatedPermission
         > expectedEvaluatedPermission = Events::BetaManagedAgentsAgentEvaluatedPermission.Allow;
         Events::BetaManagedAgentsAgentToolEvaluation expectedEvaluation =
             new Events::BetaManagedAgentsAgentToolEvaluationAlwaysAllow();
+        string expectedMcpServerName = "mcp_server_name";
         string expectedMcpToolUseID = "sevt_012LX7dNApLCnCkFdLAa4pCh";
         Events::BetaManagedAgentsSessionRefusalStopDetails expectedStopDetails = new()
         {
@@ -2569,9 +2575,9 @@ public class BetaManagedAgentsBedrockSessionEventTest : TestBase
         Assert.Equal(expectedIsError, value.IsError);
         Assert.Equal(expectedOutcomeID, value.OutcomeID);
         Assert.Equal(expectedName, value.Name);
-        Assert.Equal(expectedMcpServerName, value.McpServerName);
         Assert.Equal(expectedEvaluatedPermission, value.EvaluatedPermission);
         Assert.Equal(expectedEvaluation, value.Evaluation);
+        Assert.Equal(expectedMcpServerName, value.McpServerName);
         Assert.Equal(expectedMcpToolUseID, value.McpToolUseID);
         Assert.Equal(expectedStopDetails, value.StopDetails);
         Assert.Equal(expectedAgentName, value.AgentName);
@@ -2591,9 +2597,9 @@ public class BetaManagedAgentsBedrockSessionEventTest : TestBase
         Assert.Null(emptyValue.IsError);
         Assert.Null(emptyValue.OutcomeID);
         Assert.Null(emptyValue.Name);
-        Assert.Null(emptyValue.McpServerName);
         Assert.Null(emptyValue.EvaluatedPermission);
         Assert.Null(emptyValue.Evaluation);
+        Assert.Null(emptyValue.McpServerName);
         Assert.Null(emptyValue.McpToolUseID);
         Assert.Null(emptyValue.StopDetails);
         Assert.Null(emptyValue.AgentName);

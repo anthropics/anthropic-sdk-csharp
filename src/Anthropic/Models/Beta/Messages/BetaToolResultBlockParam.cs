@@ -87,6 +87,37 @@ public sealed record class BetaToolResultBlockParam : JsonModel
     }
 
     /// <summary>
+    /// The state of the tool call after this result. `running` keeps the call open,
+    /// so that later `user` messages can send more results for it. `running` works
+    /// only for a call to a custom tool that the request defines, and only when
+    /// the model made that call directly, not from code execution. The request must
+    /// then declare the `wait_20261101` tool. `completed` and `failed` end the call,
+    /// and `failed` means the same as `is_error: true`. `status` and `is_error` cannot
+    /// be sent together. Without `status`, the call ends as `failed` if `is_error`
+    /// is true, and as `completed` otherwise.
+    /// </summary>
+    public ApiEnum<string, BetaToolResultBlockParamStatus>? Status
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<ApiEnum<string, BetaToolResultBlockParamStatus>>(
+                "status"
+            );
+        }
+        init
+        {
+            if (value == null)
+            {
+                this._rawData.Remove("status");
+                return;
+            }
+
+            this._rawData.Set("status", value);
+        }
+    }
+
+    /// <summary>
     /// For a toolset member tool_result, the toolset family of the paired tool_use.
     /// </summary>
     public string? ToolsetName
@@ -110,6 +141,7 @@ public sealed record class BetaToolResultBlockParam : JsonModel
         this.CacheControl?.Validate();
         this.Content?.Validate();
         _ = this.IsError;
+        this.Status?.Validate();
         _ = this.ToolsetName;
     }
 
@@ -1041,6 +1073,62 @@ sealed class BlockTypeConverter : JsonConverter<BlockType>
                 BlockType.Document => "document",
                 BlockType.ToolReference => "tool_reference",
                 BlockType.BrowserState => "browser_state",
+                _ => throw new AnthropicInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
+}
+
+/// <summary>
+/// The state of the tool call after this result. `running` keeps the call open,
+/// so that later `user` messages can send more results for it. `running` works only
+/// for a call to a custom tool that the request defines, and only when the model
+/// made that call directly, not from code execution. The request must then declare
+/// the `wait_20261101` tool. `completed` and `failed` end the call, and `failed`
+/// means the same as `is_error: true`. `status` and `is_error` cannot be sent together.
+/// Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+/// </summary>
+[JsonConverter(typeof(BetaToolResultBlockParamStatusConverter))]
+public enum BetaToolResultBlockParamStatus
+{
+    Running = 1021872976,
+    Completed = 944373460,
+    Failed = 434644459,
+}
+
+sealed class BetaToolResultBlockParamStatusConverter : JsonConverter<BetaToolResultBlockParamStatus>
+{
+    public override BetaToolResultBlockParamStatus Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "running" => BetaToolResultBlockParamStatus.Running,
+            "completed" => BetaToolResultBlockParamStatus.Completed,
+            "failed" => BetaToolResultBlockParamStatus.Failed,
+            _ => (BetaToolResultBlockParamStatus)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        BetaToolResultBlockParamStatus value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                BetaToolResultBlockParamStatus.Running => "running",
+                BetaToolResultBlockParamStatus.Completed => "completed",
+                BetaToolResultBlockParamStatus.Failed => "failed",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

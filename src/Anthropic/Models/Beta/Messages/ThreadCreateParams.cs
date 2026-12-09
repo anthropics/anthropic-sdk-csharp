@@ -384,12 +384,12 @@ public record class ThreadCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// Deprecated: Use `output_config.format` instead. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
-    ///
-    /// <para>A schema to specify Claude's output format in responses. This parameter
-    /// will be removed in a future release.</para>
+    /// A schema to specify Claude's output format in responses. `output_config.format`
+    /// replaces this parameter. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
     /// </summary>
-    [Obsolete("deprecated")]
+    [Obsolete(
+        "Use `output_config.format` instead. This parameter will be removed in a future release."
+    )]
     public BetaJsonOutputFormat? OutputFormat
     {
         get

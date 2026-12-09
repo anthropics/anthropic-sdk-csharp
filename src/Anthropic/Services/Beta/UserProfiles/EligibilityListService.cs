@@ -17,7 +17,7 @@ public sealed class EligibilityListService : IEligibilityListService
         request.Headers.Add("anthropic-beta", "platform-efs-attestation-2026-11-05");
     }
 
-    readonly Lazy<IEligibilityListServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<EligibilityListServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IEligibilityListServiceWithRawResponse WithRawResponse
@@ -48,10 +48,10 @@ public sealed class EligibilityListService : IEligibilityListService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -78,10 +78,10 @@ public sealed class EligibilityListService : IEligibilityListService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -136,6 +136,13 @@ public sealed class EligibilityListServiceWithRawResponse : IEligibilityListServ
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<EligibilityListRetrieveParams, BetaEligibilityList> RetrieveCall(
+        EligibilityListRetrieveParams parameters
+    )
+    {
         if (parameters.EligibilityListID == null)
         {
             throw new AnthropicInvalidDataException(
@@ -154,10 +161,10 @@ public sealed class EligibilityListServiceWithRawResponse : IEligibilityListServ
                 new("anthropic.user_profile.eligibility_list.id", parameters.EligibilityListID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaEligibilityList = await response
                     .Deserialize<BetaEligibilityList>(token)
@@ -195,6 +202,13 @@ public sealed class EligibilityListServiceWithRawResponse : IEligibilityListServ
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<EligibilityListListParams, EligibilityListListPage> ListCall(
+        EligibilityListListParams parameters
+    )
+    {
         HttpRequest<EligibilityListListParams> request = new()
         {
             Method = HttpMethod.Get,
@@ -202,10 +216,10 @@ public sealed class EligibilityListServiceWithRawResponse : IEligibilityListServ
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.user_profiles.eligibility_lists.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<EligibilityListListPageResponse>(token)
@@ -214,7 +228,11 @@ public sealed class EligibilityListServiceWithRawResponse : IEligibilityListServ
                 {
                     page.Validate();
                 }
-                return new EligibilityListListPage(this, parameters, page);
+                return new EligibilityListListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

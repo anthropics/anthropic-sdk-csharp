@@ -12,7 +12,7 @@ namespace Anthropic.Services.Beta;
 /// <inheritdoc/>
 public sealed class OrganizationService : IOrganizationService
 {
-    readonly Lazy<IOrganizationServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<OrganizationServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IOrganizationServiceWithRawResponse WithRawResponse
@@ -46,12 +46,16 @@ public sealed class OrganizationService : IOrganizationService
         _workspaces = new(() => new Organization::WorkspaceService(client));
         _rateLimits = new(() => new Organization::RateLimitService(client));
         _complianceSettings = new(() => new Organization::ComplianceSettingService(client));
+        _ipAllowlist = new(() => new Organization::IPAllowlistService(client));
         _analytics = new(() => new Organization::AnalyticsService(client));
         _spendLimits = new(() => new Organization::SpendLimitService(client));
         _rbacGroups = new(() => new Organization::RbacGroupService(client));
         _rbacRoles = new(() => new Organization::RbacRoleService(client));
         _plugins = new(() => new Organization::PluginService(client));
         _pluginMarketplaces = new(() => new Organization::PluginMarketplaceService(client));
+        _connectors = new(() => new Organization::ConnectorService(client));
+        _connectorRequests = new(() => new Organization::ConnectorRequestService(client));
+        _connectorRequestBlocks = new(() => new Organization::ConnectorRequestBlockService(client));
         _telemetryDestinations = new(() => new Organization::TelemetryDestinationService(client));
         _webhooks = new(() => new Organization::WebhookService(client));
         _claudeCode = new(() => new Organization::ClaudeCodeService(client));
@@ -124,6 +128,12 @@ public sealed class OrganizationService : IOrganizationService
         get { return _complianceSettings.Value; }
     }
 
+    readonly Lazy<Organization::IIPAllowlistService> _ipAllowlist;
+    public Organization::IIPAllowlistService IPAllowlist
+    {
+        get { return _ipAllowlist.Value; }
+    }
+
     readonly Lazy<Organization::IAnalyticsService> _analytics;
     public Organization::IAnalyticsService Analytics
     {
@@ -160,6 +170,24 @@ public sealed class OrganizationService : IOrganizationService
         get { return _pluginMarketplaces.Value; }
     }
 
+    readonly Lazy<Organization::IConnectorService> _connectors;
+    public Organization::IConnectorService Connectors
+    {
+        get { return _connectors.Value; }
+    }
+
+    readonly Lazy<Organization::IConnectorRequestService> _connectorRequests;
+    public Organization::IConnectorRequestService ConnectorRequests
+    {
+        get { return _connectorRequests.Value; }
+    }
+
+    readonly Lazy<Organization::IConnectorRequestBlockService> _connectorRequestBlocks;
+    public Organization::IConnectorRequestBlockService ConnectorRequestBlocks
+    {
+        get { return _connectorRequestBlocks.Value; }
+    }
+
     readonly Lazy<Organization::ITelemetryDestinationService> _telemetryDestinations;
     public Organization::ITelemetryDestinationService TelemetryDestinations
     {
@@ -190,10 +218,10 @@ public sealed class OrganizationService : IOrganizationService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 }
 
@@ -231,6 +259,7 @@ public sealed class OrganizationServiceWithRawResponse : IOrganizationServiceWit
         _complianceSettings = new(() =>
             new Organization::ComplianceSettingServiceWithRawResponse(client)
         );
+        _ipAllowlist = new(() => new Organization::IPAllowlistServiceWithRawResponse(client));
         _analytics = new(() => new Organization::AnalyticsServiceWithRawResponse(client));
         _spendLimits = new(() => new Organization::SpendLimitServiceWithRawResponse(client));
         _rbacGroups = new(() => new Organization::RbacGroupServiceWithRawResponse(client));
@@ -238,6 +267,13 @@ public sealed class OrganizationServiceWithRawResponse : IOrganizationServiceWit
         _plugins = new(() => new Organization::PluginServiceWithRawResponse(client));
         _pluginMarketplaces = new(() =>
             new Organization::PluginMarketplaceServiceWithRawResponse(client)
+        );
+        _connectors = new(() => new Organization::ConnectorServiceWithRawResponse(client));
+        _connectorRequests = new(() =>
+            new Organization::ConnectorRequestServiceWithRawResponse(client)
+        );
+        _connectorRequestBlocks = new(() =>
+            new Organization::ConnectorRequestBlockServiceWithRawResponse(client)
         );
         _telemetryDestinations = new(() =>
             new Organization::TelemetryDestinationServiceWithRawResponse(client)
@@ -313,6 +349,12 @@ public sealed class OrganizationServiceWithRawResponse : IOrganizationServiceWit
         get { return _complianceSettings.Value; }
     }
 
+    readonly Lazy<Organization::IIPAllowlistServiceWithRawResponse> _ipAllowlist;
+    public Organization::IIPAllowlistServiceWithRawResponse IPAllowlist
+    {
+        get { return _ipAllowlist.Value; }
+    }
+
     readonly Lazy<Organization::IAnalyticsServiceWithRawResponse> _analytics;
     public Organization::IAnalyticsServiceWithRawResponse Analytics
     {
@@ -349,6 +391,24 @@ public sealed class OrganizationServiceWithRawResponse : IOrganizationServiceWit
         get { return _pluginMarketplaces.Value; }
     }
 
+    readonly Lazy<Organization::IConnectorServiceWithRawResponse> _connectors;
+    public Organization::IConnectorServiceWithRawResponse Connectors
+    {
+        get { return _connectors.Value; }
+    }
+
+    readonly Lazy<Organization::IConnectorRequestServiceWithRawResponse> _connectorRequests;
+    public Organization::IConnectorRequestServiceWithRawResponse ConnectorRequests
+    {
+        get { return _connectorRequests.Value; }
+    }
+
+    readonly Lazy<Organization::IConnectorRequestBlockServiceWithRawResponse> _connectorRequestBlocks;
+    public Organization::IConnectorRequestBlockServiceWithRawResponse ConnectorRequestBlocks
+    {
+        get { return _connectorRequestBlocks.Value; }
+    }
+
     readonly Lazy<Organization::ITelemetryDestinationServiceWithRawResponse> _telemetryDestinations;
     public Organization::ITelemetryDestinationServiceWithRawResponse TelemetryDestinations
     {
@@ -379,6 +439,13 @@ public sealed class OrganizationServiceWithRawResponse : IOrganizationServiceWit
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<OrganizationRetrieveParams, BetaOrganization> RetrieveCall(
+        OrganizationRetrieveParams? parameters
+    )
+    {
         parameters ??= new();
 
         HttpRequest<OrganizationRetrieveParams> request = new()
@@ -388,10 +455,10 @@ public sealed class OrganizationServiceWithRawResponse : IOrganizationServiceWit
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.organization.retrieve",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaOrganization = await response
                     .Deserialize<BetaOrganization>(token)

@@ -141,6 +141,14 @@ public enum BetaFallbackRefusalTriggerCategory
     /// work might sometimes trigger this category.
     /// </summary>
     GeneralHarms = 4,
+
+    /// <summary>
+    /// The request could help with research aimed at breaking widely used cryptography
+    /// deployed in real-world systems, including legacy or deprecated schemes, or
+    /// at solving the math problems that this cryptography relies on. Benign math
+    /// and cybersecurity work can also trigger this category.
+    /// </summary>
+    Cryptanalysis = 1701055960,
 }
 
 sealed class BetaFallbackRefusalTriggerCategoryConverter
@@ -159,6 +167,7 @@ sealed class BetaFallbackRefusalTriggerCategoryConverter
             "frontier_llm" => BetaFallbackRefusalTriggerCategory.FrontierLlm,
             "reasoning_extraction" => BetaFallbackRefusalTriggerCategory.ReasoningExtraction,
             "general_harms" => BetaFallbackRefusalTriggerCategory.GeneralHarms,
+            "cryptanalysis" => BetaFallbackRefusalTriggerCategory.Cryptanalysis,
             _ => (BetaFallbackRefusalTriggerCategory)(-1),
         };
     }
@@ -178,6 +187,7 @@ sealed class BetaFallbackRefusalTriggerCategoryConverter
                 BetaFallbackRefusalTriggerCategory.FrontierLlm => "frontier_llm",
                 BetaFallbackRefusalTriggerCategory.ReasoningExtraction => "reasoning_extraction",
                 BetaFallbackRefusalTriggerCategory.GeneralHarms => "general_harms",
+                BetaFallbackRefusalTriggerCategory.Cryptanalysis => "cryptanalysis",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

@@ -124,7 +124,9 @@ public class HttpResponse : IDisposable
             this.CancellationToken,
             cancellationToken
         );
-        return await ResponseStream.Open(RawMessage, cts.Token).ConfigureAwait(false);
+        return await ResponseStream
+            .Open(RawMessage, Threading::Timeout.InfiniteTimeSpan, cts.Token)
+            .ConfigureAwait(false);
     }
 
     public async Task<string> ReadAsString(Threading::CancellationToken cancellationToken = default)

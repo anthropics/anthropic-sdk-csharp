@@ -13,7 +13,7 @@ namespace Anthropic.Services.Beta.Organization;
 /// <inheritdoc/>
 public sealed class SpendLimitService : ISpendLimitService
 {
-    readonly Lazy<ISpendLimitServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<SpendLimitServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public ISpendLimitServiceWithRawResponse WithRawResponse
@@ -56,10 +56,10 @@ public sealed class SpendLimitService : ISpendLimitService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -80,10 +80,10 @@ public sealed class SpendLimitService : ISpendLimitService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -92,10 +92,10 @@ public sealed class SpendLimitService : ISpendLimitService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Delete(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.DeleteCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -116,10 +116,10 @@ public sealed class SpendLimitService : ISpendLimitService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Set(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.SetCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 }
 
@@ -162,6 +162,13 @@ public sealed class SpendLimitServiceWithRawResponse : ISpendLimitServiceWithRaw
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<SpendLimitRetrieveParams, BetaSpendLimit> RetrieveCall(
+        SpendLimitRetrieveParams parameters
+    )
+    {
         if (parameters.SpendLimitID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.SpendLimitID' cannot be null");
@@ -178,10 +185,10 @@ public sealed class SpendLimitServiceWithRawResponse : ISpendLimitServiceWithRaw
                 new("anthropic.organization.spend_limit.id", parameters.SpendLimitID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaSpendLimit = await response
                     .Deserialize<BetaSpendLimit>(token)
@@ -213,6 +220,13 @@ public sealed class SpendLimitServiceWithRawResponse : ISpendLimitServiceWithRaw
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<SpendLimitListParams, SpendLimitListPage> ListCall(
+        SpendLimitListParams? parameters
+    )
+    {
         parameters ??= new();
 
         HttpRequest<SpendLimitListParams> request = new()
@@ -222,10 +236,10 @@ public sealed class SpendLimitServiceWithRawResponse : ISpendLimitServiceWithRaw
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.organization.spend_limits.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<SpendLimitListPageResponse>(token)
@@ -234,7 +248,11 @@ public sealed class SpendLimitServiceWithRawResponse : ISpendLimitServiceWithRaw
                 {
                     page.Validate();
                 }
-                return new SpendLimitListPage(this, parameters, page);
+                return new SpendLimitListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }
@@ -243,6 +261,13 @@ public sealed class SpendLimitServiceWithRawResponse : ISpendLimitServiceWithRaw
     public async Task<HttpResponse<SpendLimitDeleteResponse>> Delete(
         SpendLimitDeleteParams parameters,
         CancellationToken cancellationToken = default
+    )
+    {
+        return await this.DeleteCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<SpendLimitDeleteParams, SpendLimitDeleteResponse> DeleteCall(
+        SpendLimitDeleteParams parameters
     )
     {
         if (parameters.SpendLimitID == null)
@@ -261,10 +286,10 @@ public sealed class SpendLimitServiceWithRawResponse : ISpendLimitServiceWithRaw
                 new("anthropic.organization.spend_limit.id", parameters.SpendLimitID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var spendLimit = await response
                     .Deserialize<SpendLimitDeleteResponse>(token)
@@ -296,6 +321,11 @@ public sealed class SpendLimitServiceWithRawResponse : ISpendLimitServiceWithRaw
         CancellationToken cancellationToken = default
     )
     {
+        return await this.SetCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<SpendLimitSetParams, BetaSpendLimit> SetCall(SpendLimitSetParams parameters)
+    {
         HttpRequest<SpendLimitSetParams> request = new()
         {
             Method = HttpMethod.Post,
@@ -303,10 +333,10 @@ public sealed class SpendLimitServiceWithRawResponse : ISpendLimitServiceWithRaw
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.organization.spend_limits.set",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaSpendLimit = await response
                     .Deserialize<BetaSpendLimit>(token)

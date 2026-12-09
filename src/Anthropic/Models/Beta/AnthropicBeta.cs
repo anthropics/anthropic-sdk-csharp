@@ -94,7 +94,9 @@ public enum AnthropicBeta
 
     [Obsolete("This value is no longer needed. Remove it from your requests.")]
     CEUserManagement2026_07_13 = 55,
+    AdminIPAllowlist2026_10_22 = 849924627,
     CEClaudeCodeManagedSettings2026_10_06 = 56,
+    CEConnectors2026_09_16 = 1826618460,
     Efs2026_10_01 = 79987699,
     GoogleManagedDataControls2026_09_01 = 106673710,
     PlatformEfsAttestation2026_11_05 = 937348647,
@@ -172,8 +174,10 @@ sealed class AnthropicBetaConverter : JsonConverter<AnthropicBeta>
             "skills-2025-10-02" => AnthropicBeta.Skills2025_10_02,
             "cache-diagnosis-2026-04-07" => AnthropicBeta.CacheDiagnosis2026_04_07,
             "ce-user-management-2026-07-13" => AnthropicBeta.CEUserManagement2026_07_13,
+            "admin-ip-allowlist-2026-10-22" => AnthropicBeta.AdminIPAllowlist2026_10_22,
             "ce-claude-code-managed-settings-2026-10-06" =>
                 AnthropicBeta.CEClaudeCodeManagedSettings2026_10_06,
+            "ce-connectors-2026-09-16" => AnthropicBeta.CEConnectors2026_09_16,
             "efs-2026-10-01" => AnthropicBeta.Efs2026_10_01,
             "google-managed-data-controls-2026-09-01" =>
                 AnthropicBeta.GoogleManagedDataControls2026_09_01,
@@ -257,8 +261,10 @@ sealed class AnthropicBetaConverter : JsonConverter<AnthropicBeta>
                 AnthropicBeta.Skills2025_10_02 => "skills-2025-10-02",
                 AnthropicBeta.CacheDiagnosis2026_04_07 => "cache-diagnosis-2026-04-07",
                 AnthropicBeta.CEUserManagement2026_07_13 => "ce-user-management-2026-07-13",
+                AnthropicBeta.AdminIPAllowlist2026_10_22 => "admin-ip-allowlist-2026-10-22",
                 AnthropicBeta.CEClaudeCodeManagedSettings2026_10_06 =>
                     "ce-claude-code-managed-settings-2026-10-06",
+                AnthropicBeta.CEConnectors2026_09_16 => "ce-connectors-2026-09-16",
                 AnthropicBeta.Efs2026_10_01 => "efs-2026-10-01",
                 AnthropicBeta.GoogleManagedDataControls2026_09_01 =>
                     "google-managed-data-controls-2026-09-01",

@@ -415,10 +415,10 @@ internal static class SpanAttributes
     /// <summary>
     /// Sets on <paramref name="span"/>, the call span of an API call, the attributes that the
     /// SDK's configuration takes from the headers of <paramref name="response"/>, the response of
-    /// the call's final attempt: each has the first value of its header that is not empty. Does
-    /// nothing to a span that is not recording.
+    /// the call's final attempt: each has the first value of its header that is not empty, and is
+    /// removed when there is none. Does nothing to a span that is not recording.
     /// </summary>
-    internal static void SetResponseHeaderAttributes(Activity span, HttpResponseMessage response)
+    internal static void SetResponseHeaderAttributes(Activity span, HttpResponseMessage? response)
     {
         if (!span.IsAllDataRequested)
         {
@@ -426,18 +426,12 @@ internal static class SpanAttributes
         }
         foreach (var attribute in ResponseHeaders)
         {
-            if (!response.Headers.TryGetValues(attribute.Value, out var values))
-            {
-                continue;
-            }
-            foreach (var value in values)
-            {
-                if (!string.IsNullOrEmpty(value))
-                {
-                    span.SetTag(attribute.Key, value);
-                    break;
-                }
-            }
+            IEnumerable<string>? values = null;
+            response?.Headers.TryGetValues(attribute.Value, out values);
+            span.SetTag(
+                attribute.Key,
+                Enumerable.FirstOrDefault(values ?? [], value => !string.IsNullOrEmpty(value))
+            );
         }
     }
 }

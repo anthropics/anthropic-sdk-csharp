@@ -30,7 +30,7 @@ public class BetaRawContentBlockDeltaTest : TestBase
                 CitedText = "The grass is green. The sky is blue.",
                 DocumentIndex = 0,
                 DocumentTitle = "My Document",
-                EndCharIndex = 0,
+                EndCharIndex = 36,
                 FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
                 StartCharIndex = 0,
             }
@@ -102,7 +102,7 @@ public class BetaRawContentBlockDeltaTest : TestBase
                 CitedText = "The grass is green. The sky is blue.",
                 DocumentIndex = 0,
                 DocumentTitle = "My Document",
-                EndCharIndex = 0,
+                EndCharIndex = 36,
                 FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
                 StartCharIndex = 0,
             }
@@ -186,7 +186,7 @@ public class BetaRawContentBlockDeltaTest : TestBase
                 CitedText = "The grass is green. The sky is blue.",
                 DocumentIndex = 0,
                 DocumentTitle = "My Document",
-                EndCharIndex = 0,
+                EndCharIndex = 36,
                 FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
                 StartCharIndex = 0,
             }

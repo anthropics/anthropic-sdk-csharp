@@ -19,7 +19,7 @@ public class CaseListPageResponseTest : TestBase
                 {
                     ID = "id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    EnforcementAction = new("type"),
+                    EnforcementAction = new BetaComplianceReviewRefusalAction(),
                     OrganizationID = "organization_id",
                     PolicyCategories = [BetaComplianceReviewPolicyCategory.Cyber],
                     Status = new BetaComplianceReviewCaseOpen(),
@@ -37,7 +37,7 @@ public class CaseListPageResponseTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                EnforcementAction = new("type"),
+                EnforcementAction = new BetaComplianceReviewRefusalAction(),
                 OrganizationID = "organization_id",
                 PolicyCategories = [BetaComplianceReviewPolicyCategory.Cyber],
                 Status = new BetaComplianceReviewCaseOpen(),
@@ -67,7 +67,7 @@ public class CaseListPageResponseTest : TestBase
                 {
                     ID = "id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    EnforcementAction = new("type"),
+                    EnforcementAction = new BetaComplianceReviewRefusalAction(),
                     OrganizationID = "organization_id",
                     PolicyCategories = [BetaComplianceReviewPolicyCategory.Cyber],
                     Status = new BetaComplianceReviewCaseOpen(),
@@ -99,7 +99,7 @@ public class CaseListPageResponseTest : TestBase
                 {
                     ID = "id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    EnforcementAction = new("type"),
+                    EnforcementAction = new BetaComplianceReviewRefusalAction(),
                     OrganizationID = "organization_id",
                     PolicyCategories = [BetaComplianceReviewPolicyCategory.Cyber],
                     Status = new BetaComplianceReviewCaseOpen(),
@@ -124,7 +124,7 @@ public class CaseListPageResponseTest : TestBase
             {
                 ID = "id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                EnforcementAction = new("type"),
+                EnforcementAction = new BetaComplianceReviewRefusalAction(),
                 OrganizationID = "organization_id",
                 PolicyCategories = [BetaComplianceReviewPolicyCategory.Cyber],
                 Status = new BetaComplianceReviewCaseOpen(),
@@ -154,7 +154,7 @@ public class CaseListPageResponseTest : TestBase
                 {
                     ID = "id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    EnforcementAction = new("type"),
+                    EnforcementAction = new BetaComplianceReviewRefusalAction(),
                     OrganizationID = "organization_id",
                     PolicyCategories = [BetaComplianceReviewPolicyCategory.Cyber],
                     Status = new BetaComplianceReviewCaseOpen(),
@@ -180,7 +180,7 @@ public class CaseListPageResponseTest : TestBase
                 {
                     ID = "id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                    EnforcementAction = new("type"),
+                    EnforcementAction = new BetaComplianceReviewRefusalAction(),
                     OrganizationID = "organization_id",
                     PolicyCategories = [BetaComplianceReviewPolicyCategory.Cyber],
                     Status = new BetaComplianceReviewCaseOpen(),

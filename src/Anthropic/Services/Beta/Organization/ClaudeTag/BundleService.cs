@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using Anthropic.Core;
 using Anthropic.Exceptions;
 using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles;
-using Anthropic.Services.Beta.Organization.ClaudeTag.Bundles;
+using Bundles = Anthropic.Services.Beta.Organization.ClaudeTag.Bundles;
 
 namespace Anthropic.Services.Beta.Organization.ClaudeTag;
 
@@ -18,7 +18,7 @@ public sealed class BundleService : IBundleService
         request.Headers.Add("anthropic-beta", "experimental-claude-tag-2026-10-21");
     }
 
-    readonly Lazy<IBundleServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<BundleServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IBundleServiceWithRawResponse WithRawResponse
@@ -39,11 +39,25 @@ public sealed class BundleService : IBundleService
         _client = client;
 
         _withRawResponse = new(() => new BundleServiceWithRawResponse(client.WithRawResponse));
-        _targets = new(() => new TargetService(client));
+        _plugins = new(() => new Bundles::PluginService(client));
+        _repositories = new(() => new Bundles::RepositoryService(client));
+        _targets = new(() => new Bundles::TargetService(client));
     }
 
-    readonly Lazy<ITargetService> _targets;
-    public ITargetService Targets
+    readonly Lazy<Bundles::IPluginService> _plugins;
+    public Bundles::IPluginService Plugins
+    {
+        get { return _plugins.Value; }
+    }
+
+    readonly Lazy<Bundles::IRepositoryService> _repositories;
+    public Bundles::IRepositoryService Repositories
+    {
+        get { return _repositories.Value; }
+    }
+
+    readonly Lazy<Bundles::ITargetService> _targets;
+    public Bundles::ITargetService Targets
     {
         get { return _targets.Value; }
     }
@@ -54,10 +68,10 @@ public sealed class BundleService : IBundleService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -78,10 +92,10 @@ public sealed class BundleService : IBundleService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Update(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.UpdateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -102,10 +116,10 @@ public sealed class BundleService : IBundleService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 }
 
@@ -124,11 +138,25 @@ public sealed class BundleServiceWithRawResponse : IBundleServiceWithRawResponse
     {
         _client = client;
 
-        _targets = new(() => new TargetServiceWithRawResponse(client));
+        _plugins = new(() => new Bundles::PluginServiceWithRawResponse(client));
+        _repositories = new(() => new Bundles::RepositoryServiceWithRawResponse(client));
+        _targets = new(() => new Bundles::TargetServiceWithRawResponse(client));
     }
 
-    readonly Lazy<ITargetServiceWithRawResponse> _targets;
-    public ITargetServiceWithRawResponse Targets
+    readonly Lazy<Bundles::IPluginServiceWithRawResponse> _plugins;
+    public Bundles::IPluginServiceWithRawResponse Plugins
+    {
+        get { return _plugins.Value; }
+    }
+
+    readonly Lazy<Bundles::IRepositoryServiceWithRawResponse> _repositories;
+    public Bundles::IRepositoryServiceWithRawResponse Repositories
+    {
+        get { return _repositories.Value; }
+    }
+
+    readonly Lazy<Bundles::ITargetServiceWithRawResponse> _targets;
+    public Bundles::ITargetServiceWithRawResponse Targets
     {
         get { return _targets.Value; }
     }
@@ -137,6 +165,13 @@ public sealed class BundleServiceWithRawResponse : IBundleServiceWithRawResponse
     public async Task<HttpResponse<BetaClaudeTagBundle>> Retrieve(
         BundleRetrieveParams parameters,
         CancellationToken cancellationToken = default
+    )
+    {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<BundleRetrieveParams, BetaClaudeTagBundle> RetrieveCall(
+        BundleRetrieveParams parameters
     )
     {
         if (parameters.BundleID == null)
@@ -155,10 +190,10 @@ public sealed class BundleServiceWithRawResponse : IBundleServiceWithRawResponse
                 new("anthropic.organization.claude_tag.bundle.id", parameters.BundleID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaClaudeTagBundle = await response
                     .Deserialize<BetaClaudeTagBundle>(token)
@@ -190,6 +225,13 @@ public sealed class BundleServiceWithRawResponse : IBundleServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.UpdateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<BundleUpdateParams, BetaClaudeTagBundle> UpdateCall(
+        BundleUpdateParams parameters
+    )
+    {
         if (parameters.BundleID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.BundleID' cannot be null");
@@ -206,10 +248,10 @@ public sealed class BundleServiceWithRawResponse : IBundleServiceWithRawResponse
                 new("anthropic.organization.claude_tag.bundle.id", parameters.BundleID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaClaudeTagBundle = await response
                     .Deserialize<BetaClaudeTagBundle>(token)
@@ -241,6 +283,11 @@ public sealed class BundleServiceWithRawResponse : IBundleServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<BundleListParams, BundleListPage> ListCall(BundleListParams? parameters)
+    {
         parameters ??= new();
 
         HttpRequest<BundleListParams> request = new()
@@ -250,10 +297,10 @@ public sealed class BundleServiceWithRawResponse : IBundleServiceWithRawResponse
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.organization.claude_tag.bundles.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<BundleListPageResponse>(token)
@@ -262,7 +309,11 @@ public sealed class BundleServiceWithRawResponse : IBundleServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new BundleListPage(this, parameters, page);
+                return new BundleListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

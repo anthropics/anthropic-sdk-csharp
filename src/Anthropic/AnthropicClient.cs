@@ -62,6 +62,13 @@ public class AnthropicClient : IAnthropicClient
     }
 
     /// <inheritdoc/>
+    public TimeSpan? StreamIdleTimeout
+    {
+        get { return this._options.StreamIdleTimeout; }
+        init { this._options.StreamIdleTimeout = value; }
+    }
+
+    /// <inheritdoc/>
     public OpenTelemetryOptions? OpenTelemetry
     {
         get { return this._options.OpenTelemetry; }
@@ -339,6 +346,13 @@ public class AnthropicClientWithRawResponse : IAnthropicClientWithRawResponse
     }
 
     /// <inheritdoc/>
+    public TimeSpan? StreamIdleTimeout
+    {
+        get { return this._options.StreamIdleTimeout; }
+        init { this._options.StreamIdleTimeout = value; }
+    }
+
+    /// <inheritdoc/>
     public OpenTelemetryOptions? OpenTelemetry
     {
         get { return this._options.OpenTelemetry; }
@@ -438,7 +452,38 @@ public class AnthropicClientWithRawResponse : IAnthropicClientWithRawResponse
     )
         where T : ParamsBase
     {
-        return this._executor.Execute(request, cancellationToken);
+        return this._executor.Execute(
+            request,
+            static (response, _) => Task.FromResult(response),
+            cancellationToken
+        );
+    }
+
+    /// <summary>
+    /// Sends the request, and returns what <paramref name="read"/> makes of the response. A
+    /// connection that drops during the read is retried like one that drops earlier.
+    /// </summary>
+    internal Task<T> Execute<P, T>(
+        HttpRequest<P> request,
+        Func<HttpResponse, CancellationToken, Task<T>> read,
+        CancellationToken cancellationToken
+    )
+        where P : ParamsBase
+    {
+        return this._executor.Execute(
+            request,
+            async (response, token) =>
+            {
+                var value = await read(response, token).ConfigureAwait(false);
+                if (value is JsonModel model)
+                {
+                    SpanAttributes.SetResponseAttributes(response.Span, model.RawData);
+                }
+                response.Dispose();
+                return value;
+            },
+            cancellationToken
+        );
     }
 
     internal TokenCache? ActiveTokenCache

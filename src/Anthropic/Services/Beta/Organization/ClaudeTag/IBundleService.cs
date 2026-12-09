@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 using Anthropic.Core;
 using Anthropic.Models.Beta.Organization.ClaudeTag;
 using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles;
-using Anthropic.Services.Beta.Organization.ClaudeTag.Bundles;
+using Bundles = Anthropic.Services.Beta.Organization.ClaudeTag.Bundles;
 
 namespace Anthropic.Services.Beta.Organization.ClaudeTag;
 
@@ -28,11 +28,15 @@ public interface IBundleService
     /// </summary>
     IBundleService WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
-    ITargetService Targets { get; }
+    Bundles::IPluginService Plugins { get; }
+
+    Bundles::IRepositoryService Repositories { get; }
+
+    Bundles::ITargetService Targets { get; }
 
     /// <summary>
-    /// Get one Bundle. What the Bundle grants (connectors, repositories and
-    /// credentials) is never returned.
+    /// Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and
+    /// Get Bundle Repositories return its Plugins and repositories.
     /// </summary>
     /// <exception cref="AnthropicBetaApiKeyScopeMissingException"/>
     /// <exception cref="AnthropicBetaClaudeTagWritesNotEnabledException"/>
@@ -103,7 +107,11 @@ public interface IBundleServiceWithRawResponse
     /// </summary>
     IBundleServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
-    ITargetServiceWithRawResponse Targets { get; }
+    Bundles::IPluginServiceWithRawResponse Plugins { get; }
+
+    Bundles::IRepositoryServiceWithRawResponse Repositories { get; }
+
+    Bundles::ITargetServiceWithRawResponse Targets { get; }
 
     /// <summary>
     /// Returns a raw HTTP response for <c>get /v1/organizations/claude_tag/bundles/{bundle_id}</c>, but is otherwise the

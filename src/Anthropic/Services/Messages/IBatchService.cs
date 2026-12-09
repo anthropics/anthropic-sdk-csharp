@@ -42,6 +42,7 @@ public interface IBatchService
     /// <exception cref="AnthropicCmekKeyDisabledException"/>
     /// <exception cref="AnthropicOrganizationOnHoldException"/>
     /// <exception cref="AnthropicWorkspaceHumanReviewDisabledException"/>
+    /// <exception cref="AnthropicLinkedBillingRequiredException"/>
     /// <exception cref="AnthropicEnforcedSpendLimitReachedException"/>
     Task<MessageBatch> Create(
         BatchCreateParams parameters,

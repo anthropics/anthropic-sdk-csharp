@@ -20,6 +20,10 @@ using Anthropic.Models.Beta.Organization.ClaudeCode.ManagedSettings.Configuratio
 using Anthropic.Models.Beta.Organization.ClaudeCode.ManagedSettings.RbacGroups;
 using Anthropic.Models.Beta.Organization.ClaudeTag;
 using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles.Targets;
+using Anthropic.Models.Beta.Organization.ConnectorRequests;
+using Anthropic.Models.Beta.Organization.ConnectorRequests.Requesters;
+using Anthropic.Models.Beta.Organization.Connectors.RbacRoles;
+using Anthropic.Models.Beta.Organization.IPAllowlist;
 using Anthropic.Models.Beta.Organization.Plugins.InstallationSettings;
 using Anthropic.Models.Beta.Organization.Plugins.Versions;
 using Anthropic.Models.Beta.Organization.RbacRoles;
@@ -53,6 +57,7 @@ using BetaFiles = Anthropic.Models.Beta.Files;
 using BetaSkills = Anthropic.Models.Beta.Skills;
 using Cases = Anthropic.Models.Beta.Compliance.Review.Cases;
 using ComplianceSettings = Anthropic.Models.Beta.Organization.ComplianceSettings;
+using Connectors = Anthropic.Models.Beta.Organization.Connectors;
 using CostReport = Anthropic.Models.Beta.Organization.Analytics.CostReport;
 using Credentials = Anthropic.Models.Beta.Vaults.Credentials;
 using DataControls = Anthropic.Models.Beta.UserProfiles.Providers.Google.DataControls;
@@ -174,6 +179,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, ToolBash20250124AllowedCaller>(),
             new ApiEnumConverter<string, ToolChoiceType>(),
             new ApiEnumConverter<string, BlockType>(),
+            new ApiEnumConverter<string, ToolResultBlockParamStatus>(),
             new ApiEnumConverter<string, ToolSearchToolBm25_20251119Type>(),
             new ApiEnumConverter<string, ToolSearchToolBm25_20251119AllowedCaller>(),
             new ApiEnumConverter<string, ToolSearchToolRegex20251119Type>(),
@@ -402,6 +408,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Messages::BetaToolComputerUse20250124AllowedCaller>(),
             new ApiEnumConverter<string, Messages::BetaToolComputerUse20251124AllowedCaller>(),
             new ApiEnumConverter<string, Messages::BlockType>(),
+            new ApiEnumConverter<string, Messages::BetaToolResultBlockParamStatus>(),
             new ApiEnumConverter<string, Messages::BetaToolSearchToolBm25_20251119Type>(),
             new ApiEnumConverter<string, Messages::BetaToolSearchToolBm25_20251119AllowedCaller>(),
             new ApiEnumConverter<string, Messages::BetaToolSearchToolRegex20251119Type>(),
@@ -461,6 +468,11 @@ public abstract record class ModelBase
                 Agents::BetaManagedAgentsBashToolConfigParamsPermissionPolicyType
             >(),
             new ApiEnumConverter<string, Agents::Type>(),
+            new ApiEnumConverter<string, Agents::BetaManagedAgentsCustomToolPermissionPolicyType>(),
+            new ApiEnumConverter<
+                string,
+                Agents::BetaManagedAgentsCustomToolParamsPermissionPolicyType
+            >(),
             new ApiEnumConverter<
                 string,
                 Agents::BetaManagedAgentsEditToolConfigPermissionPolicyType
@@ -593,6 +605,8 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Sessions::SkillType>(),
             new ApiEnumConverter<string, Sessions::BetaManagedAgentsSessionAgentToolType>(),
             new ApiEnumConverter<string, Sessions::BetaManagedAgentsSessionAgentUpdateToolType>(),
+            new ApiEnumConverter<string, Sessions::BetaManagedAgentsSessionAsyncToolsType>(),
+            new ApiEnumConverter<string, Sessions::BetaManagedAgentsSessionAsyncToolsParamsType>(),
             new ApiEnumConverter<string, Sessions::BetaManagedAgentsSessionMultiagentType>(),
             new ApiEnumConverter<
                 string,
@@ -643,7 +657,15 @@ public abstract record class ModelBase
             >(),
             new ApiEnumConverter<string, Events::SourceType>(),
             new ApiEnumConverter<string, Events::BetaManagedAgentsEventParamsType>(),
+            new ApiEnumConverter<
+                string,
+                Events::BetaManagedAgentsFileNotFoundErrorRetryStatusType
+            >(),
             new ApiEnumConverter<string, Events::BetaManagedAgentsImageBlockSourceType>(),
+            new ApiEnumConverter<
+                string,
+                Events::BetaManagedAgentsImageDimensionsTooLargeErrorRetryStatusType
+            >(),
             new ApiEnumConverter<
                 string,
                 Events::BetaManagedAgentsMcpAuthenticationFailedErrorRetryStatusType
@@ -651,6 +673,18 @@ public abstract record class ModelBase
             new ApiEnumConverter<
                 string,
                 Events::BetaManagedAgentsMcpConnectionFailedErrorRetryStatusType
+            >(),
+            new ApiEnumConverter<
+                string,
+                Events::BetaManagedAgentsMediaDownloadFailedErrorRetryStatusType
+            >(),
+            new ApiEnumConverter<
+                string,
+                Events::BetaManagedAgentsMediaProcessingFailedErrorRetryStatusType
+            >(),
+            new ApiEnumConverter<
+                string,
+                Events::BetaManagedAgentsMediaRejectedErrorRetryStatusType
             >(),
             new ApiEnumConverter<
                 string,
@@ -846,6 +880,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Cases::BetaComplianceReviewCaseStatusType>(),
             new ApiEnumConverter<string, Cases::BetaComplianceReviewCaseStatusFilter>(),
             new ApiEnumConverter<string, Cases::BetaComplianceReviewDetermination>(),
+            new ApiEnumConverter<string, Cases::BetaComplianceReviewEnforcementActionType>(),
             new ApiEnumConverter<string, Cases::BetaComplianceReviewPolicyCategory>(),
             new ApiEnumConverter<string, Cases::BetaComplianceReviewViolatedPolicyCategory>(),
             new ApiEnumConverter<string, Notices::Type>(),
@@ -952,6 +987,8 @@ public abstract record class ModelBase
                 string,
                 ComplianceSettings::BetaComplianceSettingsStateParamType
             >(),
+            new ApiEnumConverter<string, BetaIPAllowlistAdminAccessType>(),
+            new ApiEnumConverter<string, BetaIPAllowlistEnforcementType>(),
             new ApiEnumConverter<string, Analytics::BetaAnalyticsActorTypeValue>(),
             new ApiEnumConverter<string, Analytics::BetaAnalyticsActorType>(),
             new ApiEnumConverter<string, Analytics::BetaAnalyticsArtifactGroupBy>(),
@@ -1048,6 +1085,17 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, PluginMarketplaces::DefaultInstallationPreference>(),
             new ApiEnumConverter<string, PluginMarketplaces::OwnerType>(),
             new ApiEnumConverter<string, PluginMarketplaces::Source>(),
+            new ApiEnumConverter<string, Connectors::CreatedByType>(),
+            new ApiEnumConverter<string, Connectors::BetaConnectorInstallationSource>(),
+            new ApiEnumConverter<string, Connectors::UpdatedByType>(),
+            new ApiEnumConverter<string, Connectors::Setup>(),
+            new ApiEnumConverter<string, Connectors::MaxPermission>(),
+            new ApiEnumConverter<string, Connectors::InstallationSource>(),
+            new ApiEnumConverter<string, GrantedVia>(),
+            new ApiEnumConverter<string, Permission>(),
+            new ApiEnumConverter<string, BetaConnectorRequestResolvedByType>(),
+            new ApiEnumConverter<string, BetaConnectorRequestStatus>(),
+            new ApiEnumConverter<string, ActorType>(),
             new ApiEnumConverter<string, BetaTelemetryDestinationContentMode>(),
             new ApiEnumConverter<string, BetaTelemetryDestinationDisabledReasonType>(),
             new ApiEnumConverter<string, BetaTelemetryDestinationStateType>(),

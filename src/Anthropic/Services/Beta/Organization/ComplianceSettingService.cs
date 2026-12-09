@@ -11,7 +11,7 @@ namespace Anthropic.Services.Beta.Organization;
 /// <inheritdoc/>
 public sealed class ComplianceSettingService : IComplianceSettingService
 {
-    readonly Lazy<IComplianceSettingServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<ComplianceSettingServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IComplianceSettingServiceWithRawResponse WithRawResponse
@@ -42,10 +42,10 @@ public sealed class ComplianceSettingService : IComplianceSettingService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -54,10 +54,10 @@ public sealed class ComplianceSettingService : IComplianceSettingService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Update(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.UpdateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 }
 
@@ -86,6 +86,13 @@ public sealed class ComplianceSettingServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ComplianceSettingRetrieveParams, BetaComplianceSettings> RetrieveCall(
+        ComplianceSettingRetrieveParams? parameters
+    )
+    {
         parameters ??= new();
 
         HttpRequest<ComplianceSettingRetrieveParams> request = new()
@@ -95,10 +102,10 @@ public sealed class ComplianceSettingServiceWithRawResponse
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.organization.compliance_settings.retrieve",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaComplianceSettings = await response
                     .Deserialize<BetaComplianceSettings>(token)
@@ -118,6 +125,13 @@ public sealed class ComplianceSettingServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.UpdateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ComplianceSettingUpdateParams, BetaComplianceSettings> UpdateCall(
+        ComplianceSettingUpdateParams parameters
+    )
+    {
         HttpRequest<ComplianceSettingUpdateParams> request = new()
         {
             Method = HttpMethod.Post,
@@ -125,10 +139,10 @@ public sealed class ComplianceSettingServiceWithRawResponse
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.organization.compliance_settings.update",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaComplianceSettings = await response
                     .Deserialize<BetaComplianceSettings>(token)

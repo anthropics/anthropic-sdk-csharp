@@ -20,6 +20,7 @@ public class SessionCreateParamsTest : TestBase
         {
             Agent = "agent_011CZkYpogX7uDKUyvBTophP",
             EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
+            AsyncTools = new BetaManagedAgentsSessionAsyncToolsEnabledParams(),
             Budget = new(new BetaMonetaryAmount() { Amount = "2500", Currency = BetaCurrency.Usd }),
             InitialEvents =
             [
@@ -44,6 +45,8 @@ public class SessionCreateParamsTest : TestBase
 
         Agent expectedAgent = "agent_011CZkYpogX7uDKUyvBTophP";
         string expectedEnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW";
+        BetaManagedAgentsSessionAsyncToolsParams expectedAsyncTools =
+            new BetaManagedAgentsSessionAsyncToolsEnabledParams();
         BetaManagedAgentsBudgetLimit expectedBudget = new(
             new BetaMonetaryAmount() { Amount = "2500", Currency = BetaCurrency.Usd }
         );
@@ -69,6 +72,7 @@ public class SessionCreateParamsTest : TestBase
 
         Assert.Equal(expectedAgent, parameters.Agent);
         Assert.Equal(expectedEnvironmentID, parameters.EnvironmentID);
+        Assert.Equal(expectedAsyncTools, parameters.AsyncTools);
         Assert.Equal(expectedBudget, parameters.Budget);
         Assert.NotNull(parameters.InitialEvents);
         Assert.Equal(expectedInitialEvents.Count, parameters.InitialEvents.Count);
@@ -116,6 +120,8 @@ public class SessionCreateParamsTest : TestBase
             Title = "Order #1234 inquiry",
         };
 
+        Assert.Null(parameters.AsyncTools);
+        Assert.False(parameters.RawBodyData.ContainsKey("async_tools"));
         Assert.Null(parameters.Budget);
         Assert.False(parameters.RawBodyData.ContainsKey("budget"));
         Assert.Null(parameters.InitialEvents);
@@ -142,6 +148,7 @@ public class SessionCreateParamsTest : TestBase
             Title = "Order #1234 inquiry",
 
             // Null should be interpreted as omitted for these properties
+            AsyncTools = null,
             Budget = null,
             InitialEvents = null,
             Metadata = null,
@@ -151,6 +158,8 @@ public class SessionCreateParamsTest : TestBase
             WorkspaceID = null,
         };
 
+        Assert.Null(parameters.AsyncTools);
+        Assert.False(parameters.RawBodyData.ContainsKey("async_tools"));
         Assert.Null(parameters.Budget);
         Assert.False(parameters.RawBodyData.ContainsKey("budget"));
         Assert.Null(parameters.InitialEvents);
@@ -174,6 +183,7 @@ public class SessionCreateParamsTest : TestBase
         {
             Agent = "agent_011CZkYpogX7uDKUyvBTophP",
             EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
+            AsyncTools = new BetaManagedAgentsSessionAsyncToolsEnabledParams(),
             Budget = new(new BetaMonetaryAmount() { Amount = "2500", Currency = BetaCurrency.Usd }),
             InitialEvents =
             [
@@ -197,6 +207,7 @@ public class SessionCreateParamsTest : TestBase
         } with
         {
             // Null should be interpreted as omitted for these properties
+            AsyncTools = null,
             Budget = null,
             InitialEvents = null,
             Metadata = null,
@@ -206,6 +217,8 @@ public class SessionCreateParamsTest : TestBase
             WorkspaceID = null,
         };
 
+        Assert.Null(parameters.AsyncTools);
+        Assert.False(parameters.RawBodyData.ContainsKey("async_tools"));
         Assert.Null(parameters.Budget);
         Assert.False(parameters.RawBodyData.ContainsKey("budget"));
         Assert.Null(parameters.InitialEvents);
@@ -229,6 +242,7 @@ public class SessionCreateParamsTest : TestBase
         {
             Agent = "agent_011CZkYpogX7uDKUyvBTophP",
             EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
+            AsyncTools = new BetaManagedAgentsSessionAsyncToolsEnabledParams(),
             Budget = new(new BetaMonetaryAmount() { Amount = "2500", Currency = BetaCurrency.Usd }),
             InitialEvents =
             [
@@ -261,6 +275,7 @@ public class SessionCreateParamsTest : TestBase
         {
             Agent = "agent_011CZkYpogX7uDKUyvBTophP",
             EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
+            AsyncTools = new BetaManagedAgentsSessionAsyncToolsEnabledParams(),
             Budget = new(new BetaMonetaryAmount() { Amount = "2500", Currency = BetaCurrency.Usd }),
             InitialEvents =
             [
@@ -333,6 +348,7 @@ public class SessionCreateParamsTest : TestBase
         {
             Agent = "agent_011CZkYpogX7uDKUyvBTophP",
             EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
+            AsyncTools = new BetaManagedAgentsSessionAsyncToolsEnabledParams(),
             Budget = new(new BetaMonetaryAmount() { Amount = "2500", Currency = BetaCurrency.Usd }),
             InitialEvents =
             [

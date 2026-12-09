@@ -83,14 +83,6 @@ public enum Model
     ClaudeOpus4_7 = 12,
 
     /// <summary>
-    /// New class of intelligence, strongest in coding and cybersecurity
-    /// </summary>
-    [System::Obsolete(
-        "Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information."
-    )]
-    ClaudeMythosPreview = 13,
-
-    /// <summary>
     /// Powerful intelligence for long-running agents and coding
     /// </summary>
     ClaudeOpus4_6 = 14,
@@ -142,7 +134,6 @@ sealed class ModelConverter : JsonConverter<Model>
             "claude-opus-5" => Model.ClaudeOpus5,
             "claude-opus-4-8" => Model.ClaudeOpus4_8,
             "claude-opus-4-7" => Model.ClaudeOpus4_7,
-            "claude-mythos-preview" => Model.ClaudeMythosPreview,
             "claude-opus-4-6" => Model.ClaudeOpus4_6,
             "claude-sonnet-4-6" => Model.ClaudeSonnet4_6,
             "claude-haiku-4-5" => Model.ClaudeHaiku4_5,
@@ -172,7 +163,6 @@ sealed class ModelConverter : JsonConverter<Model>
                 Model.ClaudeOpus5 => "claude-opus-5",
                 Model.ClaudeOpus4_8 => "claude-opus-4-8",
                 Model.ClaudeOpus4_7 => "claude-opus-4-7",
-                Model.ClaudeMythosPreview => "claude-mythos-preview",
                 Model.ClaudeOpus4_6 => "claude-opus-4-6",
                 Model.ClaudeSonnet4_6 => "claude-sonnet-4-6",
                 Model.ClaudeHaiku4_5 => "claude-haiku-4-5",

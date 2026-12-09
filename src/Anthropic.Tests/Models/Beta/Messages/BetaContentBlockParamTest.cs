@@ -138,6 +138,7 @@ public class BetaContentBlockParamTest : TestBase
             CacheControl = new() { Ttl = Ttl.Ttl5m },
             Content = "string",
             IsError = true,
+            Status = BetaToolResultBlockParamStatus.Running,
             ToolsetName = "toolset_name",
         };
         value.Validate();
@@ -562,6 +563,7 @@ public class BetaContentBlockParamTest : TestBase
             CacheControl = new() { Ttl = Ttl.Ttl5m },
             Content = "string",
             IsError = true,
+            Status = BetaToolResultBlockParamStatus.Running,
             ToolsetName = "toolset_name",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -1046,6 +1048,7 @@ public class BetaContentBlockParamTest : TestBase
             CacheControl = new() { Ttl = Ttl.Ttl5m },
             Content = "string",
             IsError = true,
+            Status = BetaToolResultBlockParamStatus.Running,
             ToolsetName = "toolset_name",
         };
         Assert.Equal(BetaContentBlockParamType.ToolResult, value.Type.Value());

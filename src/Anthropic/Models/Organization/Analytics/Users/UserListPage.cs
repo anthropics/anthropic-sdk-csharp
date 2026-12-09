@@ -13,12 +13,38 @@ namespace Anthropic.Models.Organization.Analytics.Users;
 /// <summary>
 /// A single page from the paginated endpoint that <see cref="IUserService.List(UserListParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class UserListPage(
-    IUserServiceWithRawResponse service,
-    UserListParams parameters,
-    UserListPageResponse response
-) : IPage<AnalyticsUserActivity>
+public sealed class UserListPage : IPage<AnalyticsUserActivity>
 {
+    readonly UserListParams parameters;
+    readonly UserListPageResponse response;
+    readonly Func<UserListParams, CancellationToken, Task<UserListPage>> getPage;
+
+    public UserListPage(
+        IUserServiceWithRawResponse service,
+        UserListParams parameters,
+        UserListPageResponse response
+    )
+        : this(
+            parameters,
+            response,
+            async (next, token) =>
+            {
+                using var nextResponse = await service.List(next, token).ConfigureAwait(false);
+                return await nextResponse.Deserialize(token).ConfigureAwait(false);
+            }
+        ) { }
+
+    internal UserListPage(
+        UserListParams parameters,
+        UserListPageResponse response,
+        Func<UserListParams, CancellationToken, Task<UserListPage>> getPage
+    )
+    {
+        this.parameters = parameters;
+        this.response = response;
+        this.getPage = getPage;
+    }
+
     /// <inheritdoc/>
     public IReadOnlyList<AnalyticsUserActivity> Items
     {
@@ -50,10 +76,8 @@ public sealed class UserListPage(
     {
         var nextCursor =
             response.NextPage ?? throw new InvalidOperationException("Cannot request next page");
-        using var nextResponse = await service
-            .List(parameters with { Page = nextCursor }, cancellationToken)
+        return await getPage(parameters with { Page = nextCursor }, cancellationToken)
             .ConfigureAwait(false);
-        return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

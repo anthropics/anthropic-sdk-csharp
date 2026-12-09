@@ -660,7 +660,9 @@ public static class AnthropicClientExtensions
 
             List<MessageParam> messageParams = CreateMessageParams(
                 messages,
-                out List<TextBlockParam>? systemMessages
+                options,
+                out List<TextBlockParam>? systemMessages,
+                out ServerToolHistory.Keeper keeper
             );
             MessageCreateParams createParams = GetMessageCreateParams(
                 messageParams,
@@ -690,14 +692,19 @@ public static class AnthropicClientExtensions
 
             var createResult = await messageService.Create(createParams, cancellationToken);
 
-            ChatMessage m = new(
-                ChatRole.Assistant,
-                [.. createResult.Content.Select(c => ContentBlockValueToAIContent(c.Value))]
-            )
+            ChatMessage m = new(ChatRole.Assistant, [])
             {
                 CreatedAt = DateTimeOffset.UtcNow,
                 MessageId = createResult.ID,
             };
+
+            foreach (var block in createResult.Content)
+            {
+                keeper.Start(block.Json);
+                m.Contents.Add(keeper.Keep(ContentBlockValueToAIContent(block.Value), block.Json));
+            }
+
+            keeper.Stop(createResult.StopReason?.Raw());
 
             return new(m)
             {
@@ -724,7 +731,9 @@ public static class AnthropicClientExtensions
 
             List<MessageParam> messageParams = CreateMessageParams(
                 messages,
-                out List<TextBlockParam>? systemMessages
+                options,
+                out List<TextBlockParam>? systemMessages,
+                out ServerToolHistory.Keeper keeper
             );
             MessageCreateParams createParams = GetMessageCreateParams(
                 messageParams,
@@ -787,6 +796,7 @@ public static class AnthropicClientExtensions
 
                     case RawMessageDeltaEvent rawMessageDelta:
                         finishReason = ToFinishReason(rawMessageDelta.Delta.StopReason);
+                        keeper.Stop(rawMessageDelta.Delta.StopReason?.Raw());
                         if (rawMessageDelta.Usage is { } deltaUsage)
                         {
                             // https://platform.claude.com/docs/en/build-with-claude/streaming
@@ -808,6 +818,7 @@ public static class AnthropicClientExtensions
                         break;
 
                     case RawContentBlockStartEvent contentBlockStart:
+                        keeper.Start(contentBlockStart.ContentBlock.Json);
                         switch (contentBlockStart.ContentBlock.Value)
                         {
                             case TextBlock text:
@@ -838,7 +849,7 @@ public static class AnthropicClientExtensions
 
                             case ToolUseBlock toolUse:
                                 streamingFunctions ??= [];
-                                streamingFunctions[contentBlockStart.Index] = new()
+                                streamingFunctions[contentBlockStart.Index] = new(keeper)
                                 {
                                     CallId = toolUse.ID,
                                     Name = toolUse.Name,
@@ -848,13 +859,8 @@ public static class AnthropicClientExtensions
 
                             case ServerToolUseBlock serverToolUse:
                                 streamingFunctions ??= [];
-                                streamingFunctions[contentBlockStart.Index] = new()
+                                streamingFunctions[contentBlockStart.Index] = new(keeper)
                                 {
-                                    CallId = serverToolUse.ID,
-                                    ServerToolName = serverToolUse.Name.Value(),
-                                    InitialInput = serverToolUse.Input is { Count: > 0 }
-                                        ? serverToolUse.Input
-                                        : null,
                                     RawRepresentation = serverToolUse,
                                 };
                                 break;
@@ -867,8 +873,11 @@ public static class AnthropicClientExtensions
                             case ToolSearchToolResultBlock:
                             case ContainerUploadBlock:
                                 contents.Add(
-                                    ContentBlockValueToAIContent(
-                                        contentBlockStart.ContentBlock.Value
+                                    keeper.Keep(
+                                        ContentBlockValueToAIContent(
+                                            contentBlockStart.ContentBlock.Value
+                                        ),
+                                        contentBlockStart.ContentBlock.Json
                                     )
                                 );
                                 break;
@@ -1013,14 +1022,24 @@ public static class AnthropicClientExtensions
 
         private static List<MessageParam> CreateMessageParams(
             IEnumerable<ChatMessage> messages,
-            out List<TextBlockParam>? systemMessages
+            ChatOptions? options,
+            out List<TextBlockParam>? systemMessages,
+            out ServerToolHistory.Keeper keeper
         )
         {
             List<MessageParam> messageParams = [];
             Dictionary<string, string>? toolsetNames = null;
             systemMessages = null;
 
-            foreach (ChatMessage message in NormalizeConsecutiveSystemMessages(messages))
+            List<ChatMessage> history = NormalizeConsecutiveSystemMessages(messages);
+            var serverToolBlocks = ServerToolHistory.GetSendableBlocks(
+                history,
+                options,
+                canAddBetas: false
+            );
+            keeper = new(serverToolBlocks.Keys);
+
+            foreach (ChatMessage message in history)
             {
                 if (message.Role == ChatRole.System)
                 {
@@ -1069,6 +1088,18 @@ public static class AnthropicClientExtensions
                     {
                         case AIContent ac when ac.RawRepresentation is ContentBlockParam rawContent:
                             contents.Add(rawContent);
+                            break;
+
+                        // The API takes server tool blocks in assistant messages only.
+                        case AIContent ac
+                            when message.Role == ChatRole.Assistant
+                                && serverToolBlocks.TryGetValue(ac, out JsonElement block):
+                            contents.Add(
+                                JsonSerializer.Deserialize<ContentBlockParam>(
+                                    block,
+                                    ModelBase.SerializerOptions
+                                )!
+                            );
                             break;
 
                         case TextContent tc:
@@ -1930,8 +1961,6 @@ public static class AnthropicClientExtensions
                 StopReason.Refusal => ChatFinishReason.ContentFilter,
                 // Anything else (pause_turn, compaction, or a stop reason newer than this SDK) marks a turn
                 // the caller has to act on, so surface the wire value instead of folding it into Stop.
-                // Note that CreateMessageParams does not yet round-trip server-tool blocks, so re-sending a
-                // paused turn through this client restarts the server-side loop rather than resuming it.
                 _ => FromRaw(stopReason.Raw()),
             };
 
@@ -2334,92 +2363,38 @@ public static class AnthropicClientExtensions
 
         private static AIContent CreateStreamingToolCallContent(StreamingFunctionData functionData)
         {
-            if (functionData.ServerToolName is not Name serverToolName)
+            string arguments = functionData.Arguments.ToString();
+
+            if (functionData.RawRepresentation is ServerToolUseBlock serverToolUse)
             {
-                var fcc = FunctionCallContent.CreateFromParsedArguments(
-                    functionData.Arguments.ToString(),
-                    functionData.CallId,
-                    functionData.Name,
-                    json =>
-                        json.Length == 0
-                            ? null
-                            : (Dictionary<string, object?>?)
-                                JsonSerializer.Deserialize(
-                                    json,
-                                    AIJsonUtilities.DefaultOptions.GetTypeInfo(
-                                        typeof(Dictionary<string, object?>)
-                                    )
-                                )
+                ContentBlock serverToolCall = StreamedToolInput.WithMergedInput(
+                    serverToolUse,
+                    [arguments],
+                    ServerToolUseBlock.FromRawUnchecked
                 );
-                fcc.RawRepresentation = functionData.RawRepresentation;
-                return fcc;
+                return functionData.Keeper.Keep(
+                    ContentBlockValueToAIContent(serverToolCall.Value),
+                    serverToolCall.Json
+                );
             }
 
-            IReadOnlyDictionary<string, JsonElement>? input = functionData.InitialInput;
-            if (functionData.Arguments.Length > 0)
-            {
-                try
-                {
-                    input = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(
-                        functionData.Arguments.ToString()
-                    );
-                }
-                catch (JsonException) { }
-            }
-
-            switch (serverToolName)
-            {
-                case Name.WebSearch:
-                case Name.WebFetch:
-                    WebSearchToolCallContent wsc = new(functionData.CallId)
-                    {
-                        RawRepresentation = functionData.RawRepresentation,
-                    };
-                    if (
-                        input?.TryGetValue("query", out JsonElement queryElement) == true
-                        && queryElement.ValueKind == JsonValueKind.String
-                    )
-                    {
-                        (wsc.Queries ??= []).Add(queryElement.GetString()!);
-                    }
-
-                    return wsc;
-
-                case Name.CodeExecution:
-                case Name.BashCodeExecution:
-                case Name.TextEditorCodeExecution:
-                    CodeInterpreterToolCallContent cic = new(functionData.CallId)
-                    {
-                        RawRepresentation = functionData.RawRepresentation,
-                    };
-
-                    // CodeExecution (Python) uses "code"; Bash/TextEditor use "command".
-                    if (
-                        (
-                            input?.TryGetValue("code", out JsonElement codeElement) == true
-                            || input?.TryGetValue("command", out codeElement) == true
-                        )
-                        && codeElement.ValueKind == JsonValueKind.String
-                    )
-                    {
-                        string code = codeElement.GetString()!;
-                        string mediaType =
-                            serverToolName == Name.CodeExecution ? "text/x-python"
-                            : serverToolName == Name.BashCodeExecution ? "application/x-sh"
-                            : "text/plain";
-                        (cic.Inputs ??= []).Add(
-                            new DataContent(Encoding.UTF8.GetBytes(code), mediaType)
-                        );
-                    }
-
-                    return cic;
-
-                default:
-                    return new ToolCallContent(functionData.CallId)
-                    {
-                        RawRepresentation = functionData.RawRepresentation,
-                    };
-            }
+            var fcc = FunctionCallContent.CreateFromParsedArguments(
+                arguments,
+                functionData.CallId,
+                functionData.Name,
+                json =>
+                    json.Length == 0
+                        ? null
+                        : (Dictionary<string, object?>?)
+                            JsonSerializer.Deserialize(
+                                json,
+                                AIJsonUtilities.DefaultOptions.GetTypeInfo(
+                                    typeof(Dictionary<string, object?>)
+                                )
+                            )
+            );
+            fcc.RawRepresentation = functionData.RawRepresentation;
+            return fcc;
         }
 
         private static CitationAnnotation? ToAIAnnotation(TextCitation citation)
@@ -2488,12 +2463,11 @@ public static class AnthropicClientExtensions
             return annotation;
         }
 
-        private sealed class StreamingFunctionData
+        private sealed class StreamingFunctionData(ServerToolHistory.Keeper keeper)
         {
+            public ServerToolHistory.Keeper Keeper { get; } = keeper;
             public string CallId { get; set; } = "";
             public string Name { get; set; } = "";
-            public Name? ServerToolName { get; set; }
-            public IReadOnlyDictionary<string, JsonElement>? InitialInput { get; set; }
             public object? RawRepresentation { get; set; }
             public StringBuilder Arguments { get; } = new();
         }

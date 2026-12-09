@@ -13,12 +13,46 @@ namespace Anthropic.Models.Beta.Bedrock.MemoryStores;
 /// <summary>
 /// A single page from the paginated endpoint that <see cref="IBedrockMemoryStoreService.List(BedrockMemoryStoreListParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class BedrockMemoryStoreListPage(
-    IBedrockMemoryStoreServiceWithRawResponse service,
-    BedrockMemoryStoreListParams parameters,
-    BedrockMemoryStoreListPageResponse response
-) : IPage<BetaManagedAgentsBedrockMemoryStoreListItem>
+public sealed class BedrockMemoryStoreListPage : IPage<BetaManagedAgentsBedrockMemoryStoreListItem>
 {
+    readonly BedrockMemoryStoreListParams parameters;
+    readonly BedrockMemoryStoreListPageResponse response;
+    readonly Func<
+        BedrockMemoryStoreListParams,
+        CancellationToken,
+        Task<BedrockMemoryStoreListPage>
+    > getPage;
+
+    public BedrockMemoryStoreListPage(
+        IBedrockMemoryStoreServiceWithRawResponse service,
+        BedrockMemoryStoreListParams parameters,
+        BedrockMemoryStoreListPageResponse response
+    )
+        : this(
+            parameters,
+            response,
+            async (next, token) =>
+            {
+                using var nextResponse = await service.List(next, token).ConfigureAwait(false);
+                return await nextResponse.Deserialize(token).ConfigureAwait(false);
+            }
+        ) { }
+
+    internal BedrockMemoryStoreListPage(
+        BedrockMemoryStoreListParams parameters,
+        BedrockMemoryStoreListPageResponse response,
+        Func<
+            BedrockMemoryStoreListParams,
+            CancellationToken,
+            Task<BedrockMemoryStoreListPage>
+        > getPage
+    )
+    {
+        this.parameters = parameters;
+        this.response = response;
+        this.getPage = getPage;
+    }
+
     /// <inheritdoc/>
     public IReadOnlyList<BetaManagedAgentsBedrockMemoryStoreListItem> Items
     {
@@ -54,10 +88,8 @@ public sealed class BedrockMemoryStoreListPage(
     {
         var nextCursor =
             response.NextPage ?? throw new InvalidOperationException("Cannot request next page");
-        using var nextResponse = await service
-            .List(parameters with { Page = nextCursor }, cancellationToken)
+        return await getPage(parameters with { Page = nextCursor }, cancellationToken)
             .ConfigureAwait(false);
-        return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

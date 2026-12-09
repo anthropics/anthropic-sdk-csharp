@@ -49,6 +49,8 @@ public interface IOrganizationService
 
     Organization::IComplianceSettingService ComplianceSettings { get; }
 
+    Organization::IIPAllowlistService IPAllowlist { get; }
+
     Organization::IAnalyticsService Analytics { get; }
 
     Organization::ISpendLimitService SpendLimits { get; }
@@ -60,6 +62,12 @@ public interface IOrganizationService
     Organization::IPluginService Plugins { get; }
 
     Organization::IPluginMarketplaceService PluginMarketplaces { get; }
+
+    Organization::IConnectorService Connectors { get; }
+
+    Organization::IConnectorRequestService ConnectorRequests { get; }
+
+    Organization::IConnectorRequestBlockService ConnectorRequestBlocks { get; }
 
     Organization::ITelemetryDestinationService TelemetryDestinations { get; }
 
@@ -114,6 +122,8 @@ public interface IOrganizationServiceWithRawResponse
 
     Organization::IComplianceSettingServiceWithRawResponse ComplianceSettings { get; }
 
+    Organization::IIPAllowlistServiceWithRawResponse IPAllowlist { get; }
+
     Organization::IAnalyticsServiceWithRawResponse Analytics { get; }
 
     Organization::ISpendLimitServiceWithRawResponse SpendLimits { get; }
@@ -125,6 +135,12 @@ public interface IOrganizationServiceWithRawResponse
     Organization::IPluginServiceWithRawResponse Plugins { get; }
 
     Organization::IPluginMarketplaceServiceWithRawResponse PluginMarketplaces { get; }
+
+    Organization::IConnectorServiceWithRawResponse Connectors { get; }
+
+    Organization::IConnectorRequestServiceWithRawResponse ConnectorRequests { get; }
+
+    Organization::IConnectorRequestBlockServiceWithRawResponse ConnectorRequestBlocks { get; }
 
     Organization::ITelemetryDestinationServiceWithRawResponse TelemetryDestinations { get; }
 

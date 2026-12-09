@@ -9,21 +9,41 @@ namespace Anthropic.Core;
 
 /// <summary>
 /// A response's body, which raises the connection error when the connection drops while the
-/// body is read.
+/// body is read, and a timeout when the body sends nothing for too long.
 /// </summary>
 sealed class ResponseStream : Stream
 {
     readonly Stream _body;
     readonly Uri? _requestUri;
+    readonly TimeSpan _idleTimeout;
+    readonly CancellationToken _cancellationToken;
+    readonly CancellationTokenSource? _timeout;
 
-    ResponseStream(Stream body, Uri? requestUri)
+#if !NET
+    Task? _canceled;
+#endif
+
+    ResponseStream(
+        Stream body,
+        Uri? requestUri,
+        TimeSpan idleTimeout,
+        CancellationToken cancellationToken
+    )
     {
         this._body = body;
         this._requestUri = requestUri;
+        this._idleTimeout = idleTimeout;
+        this._cancellationToken = cancellationToken;
+        if (idleTimeout != Timeout.InfiniteTimeSpan)
+        {
+            // A body can keep the token of its first read, so every read gets the same one.
+            this._timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        }
     }
 
     internal static async Task<Stream> Open(
         HttpResponseMessage response,
+        TimeSpan? idleTimeout,
         CancellationToken cancellationToken
     )
     {
@@ -38,7 +58,14 @@ sealed class ResponseStream : Stream
                 )
                 .ConfigureAwait(false);
             // A body that can seek is in memory already.
-            return body.CanSeek ? body : new ResponseStream(body, requestUri);
+            return body.CanSeek
+                ? body
+                : new ResponseStream(
+                    body,
+                    requestUri,
+                    idleTimeout ?? TimeSpan.FromMinutes(5),
+                    cancellationToken
+                );
         }
         catch (HttpRequestException e)
         {
@@ -90,7 +117,13 @@ sealed class ResponseStream : Stream
     {
         try
         {
-            return await this._body.ReadAsync(buffer, cancellationToken).ConfigureAwait(false);
+            return this._timeout is { } timeout
+                ? await this.BeforeTimeout(
+                        this._body.ReadAsync(buffer, timeout.Token).AsTask(),
+                        timeout
+                    )
+                    .ConfigureAwait(false)
+                : await this._body.ReadAsync(buffer, cancellationToken).ConfigureAwait(false);
         }
         catch (IOException e)
         {
@@ -110,9 +143,22 @@ sealed class ResponseStream : Stream
     {
         try
         {
-            return await this
-                ._body.ReadAsync(buffer, offset, count, cancellationToken)
+            if (this._timeout is not { } timeout)
+            {
+                return await this
+                    ._body.ReadAsync(buffer, offset, count, cancellationToken)
+                    .ConfigureAwait(false);
+            }
+
+            // A read that ignores its token can still write to its buffer after the timeout.
+            var bytes = new byte[Math.Min(count, 8192)];
+            var read = await this.BeforeTimeout(
+                    this._body.ReadAsync(bytes, 0, bytes.Length, timeout.Token),
+                    timeout
+                )
                 .ConfigureAwait(false);
+            Array.Copy(bytes, 0, buffer, offset, read);
+            return read;
         }
         catch (IOException e)
         {
@@ -123,6 +169,45 @@ sealed class ResponseStream : Stream
         }
     }
 #endif
+
+    async Task<int> BeforeTimeout(Task<int> read, CancellationTokenSource timeout)
+    {
+        timeout.CancelAfter(this._idleTimeout);
+        try
+        {
+#if !NET
+            var canceled = this._canceled ??= Task.Delay(Timeout.InfiniteTimeSpan, timeout.Token);
+            if (await Task.WhenAny(read, canceled).ConfigureAwait(false) == canceled)
+            {
+                // Nothing awaits this read any more, so its failure is observed here.
+                _ = read.ContinueWith(
+                    task => task.Exception,
+                    TaskContinuationOptions.OnlyOnFaulted
+                );
+                await canceled.ConfigureAwait(false);
+            }
+#endif
+
+            return await read.ConfigureAwait(false);
+        }
+        catch (OperationCanceledException e)
+            when (timeout.IsCancellationRequested
+                && !this._cancellationToken.IsCancellationRequested
+            )
+        {
+            throw new TaskCanceledException(
+                string.Format(
+                    "The stream was canceled because it sent nothing for the configured idle timeout of {0}.",
+                    this._idleTimeout
+                ),
+                new TimeoutException(e.Message, e)
+            );
+        }
+        finally
+        {
+            timeout.CancelAfter(Timeout.InfiniteTimeSpan);
+        }
+    }
 
     public override void Flush() => this._body.Flush();
 
@@ -138,6 +223,7 @@ sealed class ResponseStream : Stream
         if (disposing)
         {
             this._body.Dispose();
+            this._timeout?.Dispose();
         }
         base.Dispose(disposing);
     }

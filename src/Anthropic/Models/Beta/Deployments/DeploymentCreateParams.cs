@@ -92,6 +92,33 @@ public record class DeploymentCreateParams : ParamsBase
     }
 
     /// <summary>
+    /// Whether the agent can keep working and respond to messages while its tool
+    /// calls run. Applies to each session created from this deployment. With `enabled`,
+    /// the request gets a 400 if a model that the agent can use does not support
+    /// async tools. Defaults to `{"type": "disabled"}`.
+    /// </summary>
+    public Sessions::BetaManagedAgentsSessionAsyncToolsParams? AsyncTools
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<Sessions::BetaManagedAgentsSessionAsyncToolsParams>(
+                "async_tools"
+            );
+        }
+        init
+        {
+            if (value == null)
+            {
+                this._rawBodyData.Remove("async_tools");
+                return;
+            }
+
+            this._rawBodyData.Set("async_tools", value);
+        }
+    }
+
+    /// <summary>
     /// Enforced spend ceiling stamped onto each session created from this deployment,
     /// copied at session-creation time. Omit to leave sessions uncapped. The deployment
     /// agent's model must have a public list price, or the request is rejected; a

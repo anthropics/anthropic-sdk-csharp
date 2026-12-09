@@ -20,6 +20,7 @@ public class ModelListPageResponseTest : TestBase
                     ID = "claude-opus-5-5",
                     Capabilities = new()
                     {
+                        AsyncTools = new(true),
                         Batch = new(true),
                         Citations = new(true),
                         CodeExecution = new(true),
@@ -82,6 +83,7 @@ public class ModelListPageResponseTest : TestBase
                 ID = "claude-opus-5-5",
                 Capabilities = new()
                 {
+                    AsyncTools = new(true),
                     Batch = new(true),
                     Citations = new(true),
                     CodeExecution = new(true),
@@ -158,6 +160,7 @@ public class ModelListPageResponseTest : TestBase
                     ID = "claude-opus-5-5",
                     Capabilities = new()
                     {
+                        AsyncTools = new(true),
                         Batch = new(true),
                         Citations = new(true),
                         CodeExecution = new(true),
@@ -234,6 +237,7 @@ public class ModelListPageResponseTest : TestBase
                     ID = "claude-opus-5-5",
                     Capabilities = new()
                     {
+                        AsyncTools = new(true),
                         Batch = new(true),
                         Citations = new(true),
                         CodeExecution = new(true),
@@ -303,6 +307,7 @@ public class ModelListPageResponseTest : TestBase
                 ID = "claude-opus-5-5",
                 Capabilities = new()
                 {
+                    AsyncTools = new(true),
                     Batch = new(true),
                     Citations = new(true),
                     CodeExecution = new(true),
@@ -379,6 +384,7 @@ public class ModelListPageResponseTest : TestBase
                     ID = "claude-opus-5-5",
                     Capabilities = new()
                     {
+                        AsyncTools = new(true),
                         Batch = new(true),
                         Citations = new(true),
                         CodeExecution = new(true),
@@ -449,6 +455,7 @@ public class ModelListPageResponseTest : TestBase
                     ID = "claude-opus-5-5",
                     Capabilities = new()
                     {
+                        AsyncTools = new(true),
                         Batch = new(true),
                         Citations = new(true),
                         CodeExecution = new(true),

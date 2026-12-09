@@ -13,12 +13,46 @@ namespace Anthropic.Models.Beta.Organization.PluginMarketplaces;
 /// <summary>
 /// A single page from the paginated endpoint that <see cref="IPluginMarketplaceService.List(PluginMarketplaceListParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class PluginMarketplaceListPage(
-    IPluginMarketplaceServiceWithRawResponse service,
-    PluginMarketplaceListParams parameters,
-    PluginMarketplaceListPageResponse response
-) : IPage<BetaPluginMarketplace>
+public sealed class PluginMarketplaceListPage : IPage<BetaPluginMarketplace>
 {
+    readonly PluginMarketplaceListParams parameters;
+    readonly PluginMarketplaceListPageResponse response;
+    readonly Func<
+        PluginMarketplaceListParams,
+        CancellationToken,
+        Task<PluginMarketplaceListPage>
+    > getPage;
+
+    public PluginMarketplaceListPage(
+        IPluginMarketplaceServiceWithRawResponse service,
+        PluginMarketplaceListParams parameters,
+        PluginMarketplaceListPageResponse response
+    )
+        : this(
+            parameters,
+            response,
+            async (next, token) =>
+            {
+                using var nextResponse = await service.List(next, token).ConfigureAwait(false);
+                return await nextResponse.Deserialize(token).ConfigureAwait(false);
+            }
+        ) { }
+
+    internal PluginMarketplaceListPage(
+        PluginMarketplaceListParams parameters,
+        PluginMarketplaceListPageResponse response,
+        Func<
+            PluginMarketplaceListParams,
+            CancellationToken,
+            Task<PluginMarketplaceListPage>
+        > getPage
+    )
+    {
+        this.parameters = parameters;
+        this.response = response;
+        this.getPage = getPage;
+    }
+
     /// <inheritdoc/>
     public IReadOnlyList<BetaPluginMarketplace> Items
     {
@@ -50,10 +84,8 @@ public sealed class PluginMarketplaceListPage(
     {
         var nextCursor =
             response.NextPage ?? throw new InvalidOperationException("Cannot request next page");
-        using var nextResponse = await service
-            .List(parameters with { Page = nextCursor }, cancellationToken)
+        return await getPage(parameters with { Page = nextCursor }, cancellationToken)
             .ConfigureAwait(false);
-        return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

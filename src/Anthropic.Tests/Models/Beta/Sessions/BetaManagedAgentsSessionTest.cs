@@ -66,6 +66,7 @@ public class BetaManagedAgentsSessionTest : TestBase
                 Version = 1,
             },
             ArchivedAt = null,
+            AsyncTools = new BetaManagedAgentsSessionAsyncToolsDisabled(),
             Budget = null,
             CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
             EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -168,6 +169,8 @@ public class BetaManagedAgentsSessionTest : TestBase
             ],
             Version = 1,
         };
+        BetaManagedAgentsSessionAsyncTools expectedAsyncTools =
+            new BetaManagedAgentsSessionAsyncToolsDisabled();
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z");
         string expectedEnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW";
         Dictionary<string, string> expectedMetadata = new();
@@ -229,6 +232,7 @@ public class BetaManagedAgentsSessionTest : TestBase
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedAgent, model.Agent);
         Assert.Null(model.ArchivedAt);
+        Assert.Equal(expectedAsyncTools, model.AsyncTools);
         Assert.Null(model.Budget);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedEnvironmentID, model.EnvironmentID);
@@ -317,6 +321,7 @@ public class BetaManagedAgentsSessionTest : TestBase
                 Version = 1,
             },
             ArchivedAt = null,
+            AsyncTools = new BetaManagedAgentsSessionAsyncToolsDisabled(),
             Budget = null,
             CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
             EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -434,6 +439,7 @@ public class BetaManagedAgentsSessionTest : TestBase
                 Version = 1,
             },
             ArchivedAt = null,
+            AsyncTools = new BetaManagedAgentsSessionAsyncToolsDisabled(),
             Budget = null,
             CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
             EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -543,6 +549,8 @@ public class BetaManagedAgentsSessionTest : TestBase
             ],
             Version = 1,
         };
+        BetaManagedAgentsSessionAsyncTools expectedAsyncTools =
+            new BetaManagedAgentsSessionAsyncToolsDisabled();
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z");
         string expectedEnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW";
         Dictionary<string, string> expectedMetadata = new();
@@ -604,6 +612,7 @@ public class BetaManagedAgentsSessionTest : TestBase
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedAgent, deserialized.Agent);
         Assert.Null(deserialized.ArchivedAt);
+        Assert.Equal(expectedAsyncTools, deserialized.AsyncTools);
         Assert.Null(deserialized.Budget);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedEnvironmentID, deserialized.EnvironmentID);
@@ -692,6 +701,7 @@ public class BetaManagedAgentsSessionTest : TestBase
                 Version = 1,
             },
             ArchivedAt = null,
+            AsyncTools = new BetaManagedAgentsSessionAsyncToolsDisabled(),
             Budget = null,
             CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
             EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -803,6 +813,7 @@ public class BetaManagedAgentsSessionTest : TestBase
                 Version = 1,
             },
             ArchivedAt = null,
+            AsyncTools = new BetaManagedAgentsSessionAsyncToolsDisabled(),
             Budget = null,
             CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
             EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -914,6 +925,7 @@ public class BetaManagedAgentsSessionTest : TestBase
                 Version = 1,
             },
             ArchivedAt = null,
+            AsyncTools = new BetaManagedAgentsSessionAsyncToolsDisabled(),
             Budget = null,
             CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
             EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -1024,6 +1036,7 @@ public class BetaManagedAgentsSessionTest : TestBase
                 Version = 1,
             },
             ArchivedAt = null,
+            AsyncTools = new BetaManagedAgentsSessionAsyncToolsDisabled(),
             Budget = null,
             CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
             EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -1137,6 +1150,7 @@ public class BetaManagedAgentsSessionTest : TestBase
                 Version = 1,
             },
             ArchivedAt = null,
+            AsyncTools = new BetaManagedAgentsSessionAsyncToolsDisabled(),
             Budget = null,
             CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
             EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -1249,6 +1263,7 @@ public class BetaManagedAgentsSessionTest : TestBase
                 Version = 1,
             },
             ArchivedAt = null,
+            AsyncTools = new BetaManagedAgentsSessionAsyncToolsDisabled(),
             Budget = null,
             CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
             EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",

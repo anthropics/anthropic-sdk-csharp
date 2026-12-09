@@ -12,6 +12,8 @@ using System.Threading.Tasks;
 using Anthropic;
 using Anthropic.Core;
 using Anthropic.Exceptions;
+using Anthropic.Models.Messages;
+using Anthropic.Services;
 using Moq;
 using Moq.Protected;
 
@@ -1126,5 +1128,437 @@ public class RetriesTest : TestBase
                 ),
                 ItExpr.IsAny<CancellationToken>()
             );
+    }
+
+    internal sealed class StubStream : MemoryStream
+    {
+        readonly Func<CancellationToken, Task<int>> _read;
+
+        public StubStream(Func<CancellationToken, Task<int>> read)
+        {
+            _read = read;
+        }
+
+        public bool WasRead { get; private set; }
+
+        public override bool CanSeek => false;
+
+        public override Task<int> ReadAsync(
+            byte[] buffer,
+            int offset,
+            int count,
+            CancellationToken cancellationToken
+        )
+        {
+            WasRead = true;
+            return _read(cancellationToken);
+        }
+
+#if NET
+        public override ValueTask<int> ReadAsync(
+            Memory<byte> buffer,
+            CancellationToken cancellationToken = default
+        ) => new(ReadAsync([], 0, 0, cancellationToken));
+#endif
+    }
+
+    internal sealed class StubHandler : HttpMessageHandler
+    {
+        readonly Func<HttpResponseMessage>[] _responses;
+
+        public StubHandler(params Func<HttpResponseMessage>[] responses)
+        {
+            _responses = responses;
+        }
+
+        public int RequestCount { get; private set; }
+
+        protected override Task<HttpResponseMessage> SendAsync(
+            HttpRequestMessage request,
+            CancellationToken cancellationToken
+        )
+        {
+            var response = _responses[RequestCount++]();
+            response.Headers.Add("Retry-After-Ms", "1");
+            return Task.FromResult(response);
+        }
+    }
+
+    [Fact]
+    public async Task ParsedCall_RetriesDroppedBody()
+    {
+        var handler = new StubHandler(
+            () =>
+                new HttpResponseMessage()
+                {
+                    StatusCode = HttpStatusCode.OK,
+                    Content = new StreamContent(
+                        new StubStream(_ => throw new IOException("Connection reset"))
+                    ),
+                },
+            () =>
+                new HttpResponseMessage()
+                {
+                    StatusCode = HttpStatusCode.OK,
+                    Content = new StringContent("{}"),
+                }
+        );
+        AnthropicClient client = new()
+        {
+            HttpClient = new HttpClient(handler),
+            MaxRetries = 1,
+            ApiKey = "my-anthropic-api-key",
+        };
+
+        await client.Messages.Create(
+            new()
+            {
+                MaxTokens = 1024,
+                Messages = [new UserMessageParam("Hello, Claude")],
+                Model = Model.ClaudeOpus5_5,
+            },
+            TestContext.Current.CancellationToken
+        );
+
+        Assert.Equal(2, handler.RequestCount);
+    }
+
+    [Fact]
+    public async Task ParsedCall_ThrowsOnceRetriesRunOut()
+    {
+        var handler = new StubHandler(
+            () =>
+                new HttpResponseMessage()
+                {
+                    StatusCode = HttpStatusCode.OK,
+                    Content = new StreamContent(
+                        new StubStream(_ => throw new IOException("Connection reset"))
+                    ),
+                },
+            () =>
+                new HttpResponseMessage()
+                {
+                    StatusCode = HttpStatusCode.OK,
+                    Content = new StreamContent(
+                        new StubStream(_ => throw new IOException("Connection reset"))
+                    ),
+                },
+            () =>
+                new HttpResponseMessage()
+                {
+                    StatusCode = HttpStatusCode.OK,
+                    Content = new StringContent("{}"),
+                }
+        );
+        AnthropicClient client = new()
+        {
+            HttpClient = new HttpClient(handler),
+            MaxRetries = 1,
+            ApiKey = "my-anthropic-api-key",
+        };
+
+        await Assert.ThrowsAsync<AnthropicIOException>(() =>
+            client.Messages.Create(
+                new()
+                {
+                    MaxTokens = 1024,
+                    Messages = [new UserMessageParam("Hello, Claude")],
+                    Model = Model.ClaudeOpus5_5,
+                },
+                TestContext.Current.CancellationToken
+            )
+        );
+
+        Assert.Equal(2, handler.RequestCount);
+    }
+
+    [Fact]
+    public async Task ParsedCall_DoesNotRetryWhenToldNotTo()
+    {
+        var told = new HttpResponseMessage()
+        {
+            StatusCode = HttpStatusCode.OK,
+            Content = new StreamContent(
+                new StubStream(_ => throw new IOException("Connection reset"))
+            ),
+        };
+        told.Headers.Add("X-Should-Retry", "false");
+        var handler = new StubHandler(
+            () => told,
+            () =>
+                new HttpResponseMessage()
+                {
+                    StatusCode = HttpStatusCode.OK,
+                    Content = new StringContent("{}"),
+                }
+        );
+        AnthropicClient client = new()
+        {
+            HttpClient = new HttpClient(handler),
+            MaxRetries = 1,
+            ApiKey = "my-anthropic-api-key",
+        };
+
+        await Assert.ThrowsAsync<AnthropicIOException>(() =>
+            client.Messages.Create(
+                new()
+                {
+                    MaxTokens = 1024,
+                    Messages = [new UserMessageParam("Hello, Claude")],
+                    Model = Model.ClaudeOpus5_5,
+                },
+                TestContext.Current.CancellationToken
+            )
+        );
+
+        Assert.Equal(1, handler.RequestCount);
+    }
+
+    [Fact]
+    public async Task ParsedCall_DoesNotRetryBodyThatIsNotJson()
+    {
+        var handler = new StubHandler(
+            () =>
+                new HttpResponseMessage()
+                {
+                    StatusCode = HttpStatusCode.OK,
+                    Content = new StringContent("<html>"),
+                },
+            () =>
+                new HttpResponseMessage()
+                {
+                    StatusCode = HttpStatusCode.OK,
+                    Content = new StringContent("{}"),
+                }
+        );
+        AnthropicClient client = new()
+        {
+            HttpClient = new HttpClient(handler),
+            MaxRetries = 1,
+            ApiKey = "my-anthropic-api-key",
+        };
+
+        await Assert.ThrowsAnyAsync<Exception>(() =>
+            client.Messages.Create(
+                new()
+                {
+                    MaxTokens = 1024,
+                    Messages = [new UserMessageParam("Hello, Claude")],
+                    Model = Model.ClaudeOpus5_5,
+                },
+                TestContext.Current.CancellationToken
+            )
+        );
+
+        Assert.Equal(1, handler.RequestCount);
+    }
+
+    [Fact]
+    public async Task ParsedCall_StopsReadingBodyWhenCancelled()
+    {
+        var body = new StubStream(async token =>
+        {
+            await Task.Delay(TimeSpan.FromSeconds(30), token);
+            return 0;
+        });
+        var handler = new StubHandler(
+            () =>
+                new HttpResponseMessage()
+                {
+                    StatusCode = HttpStatusCode.OK,
+                    Content = new StreamContent(body),
+                },
+            () =>
+                new HttpResponseMessage()
+                {
+                    StatusCode = HttpStatusCode.OK,
+                    Content = new StringContent("{}"),
+                }
+        );
+        AnthropicClient client = new()
+        {
+            HttpClient = new HttpClient(handler),
+            MaxRetries = 1,
+            ApiKey = "my-anthropic-api-key",
+        };
+        using var cts = CancellationTokenSource.CreateLinkedTokenSource(
+            TestContext.Current.CancellationToken
+        );
+        cts.CancelAfter(TimeSpan.FromMilliseconds(50));
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() =>
+            client.Messages.Create(
+                new()
+                {
+                    MaxTokens = 1024,
+                    Messages = [new UserMessageParam("Hello, Claude")],
+                    Model = Model.ClaudeOpus5_5,
+                },
+                cts.Token
+            )
+        );
+
+        Assert.Equal(1, handler.RequestCount);
+    }
+
+    [Fact]
+    public async Task RawCall_ReturnsResponseUnread()
+    {
+        var body = new StubStream(_ => throw new IOException("Connection reset"));
+        var handler = new StubHandler(
+            () =>
+                new HttpResponseMessage()
+                {
+                    StatusCode = HttpStatusCode.OK,
+                    Content = new StreamContent(body),
+                },
+            () =>
+                new HttpResponseMessage()
+                {
+                    StatusCode = HttpStatusCode.OK,
+                    Content = new StringContent("{}"),
+                }
+        );
+        AnthropicClient client = new()
+        {
+            HttpClient = new HttpClient(handler),
+            MaxRetries = 1,
+            ApiKey = "my-anthropic-api-key",
+        };
+
+        using var response = await client.WithRawResponse.Messages.Create(
+            new()
+            {
+                MaxTokens = 1024,
+                Messages = [new UserMessageParam("Hello, Claude")],
+                Model = Model.ClaudeOpus5_5,
+            },
+            TestContext.Current.CancellationToken
+        );
+
+        Assert.False(body.WasRead);
+        await Assert.ThrowsAsync<AnthropicIOException>(() =>
+            response.Deserialize(TestContext.Current.CancellationToken)
+        );
+        Assert.Equal(1, handler.RequestCount);
+    }
+
+    [Fact]
+    public async Task ParsedCall_SendsThroughClientItWasGiven()
+    {
+        var raw = new Mock<IAnthropicClientWithRawResponse>();
+        raw.Setup(r =>
+                r.Execute(
+                    It.IsAny<HttpRequest<MessageCountTokensParams>>(),
+                    It.IsAny<CancellationToken>()
+                )
+            )
+            .ReturnsAsync(
+                new HttpResponse()
+                {
+                    RawMessage = new HttpResponseMessage()
+                    {
+                        StatusCode = HttpStatusCode.OK,
+                        Content = new StringContent("{}"),
+                    },
+                }
+            );
+        var client = new Mock<IAnthropicClient>();
+        client.Setup(c => c.WithRawResponse).Returns(raw.Object);
+        var service = new MessageService(client.Object);
+
+        await service.CountTokens(
+            new()
+            {
+                Messages = [new UserMessageParam("Hello, world")],
+                Model = Model.ClaudeOpus5_5,
+            },
+            TestContext.Current.CancellationToken
+        );
+
+        raw.VerifyAll();
+    }
+
+    [Fact]
+    public async Task NextPage_RetriesDroppedBody()
+    {
+        var firstPage = "{\"last_id\":\"cursor\"}";
+        var handler = new StubHandler(
+            () =>
+                new HttpResponseMessage()
+                {
+                    StatusCode = HttpStatusCode.OK,
+                    Content = new StringContent(firstPage),
+                },
+            () =>
+                new HttpResponseMessage()
+                {
+                    StatusCode = HttpStatusCode.OK,
+                    Content = new StreamContent(
+                        new StubStream(_ => throw new IOException("Connection reset"))
+                    ),
+                },
+            () =>
+                new HttpResponseMessage()
+                {
+                    StatusCode = HttpStatusCode.OK,
+                    Content = new StringContent("{}"),
+                }
+        );
+        AnthropicClient client = new()
+        {
+            HttpClient = new HttpClient(handler),
+            MaxRetries = 1,
+            ApiKey = "my-anthropic-api-key",
+        };
+        var page = await client.Messages.Batches.List(new(), TestContext.Current.CancellationToken);
+
+        await page.Next(TestContext.Current.CancellationToken);
+
+        Assert.Equal(3, handler.RequestCount);
+    }
+
+    [Fact]
+    public async Task StreamingCall_DoesNotRetryDroppedBody()
+    {
+        var handler = new StubHandler(
+            () =>
+                new HttpResponseMessage()
+                {
+                    StatusCode = HttpStatusCode.OK,
+                    Content = new StreamContent(
+                        new StubStream(_ => throw new IOException("Connection reset"))
+                    ),
+                },
+            () =>
+                new HttpResponseMessage()
+                {
+                    StatusCode = HttpStatusCode.OK,
+                    Content = new StringContent("{}"),
+                }
+        );
+        AnthropicClient client = new()
+        {
+            HttpClient = new HttpClient(handler),
+            MaxRetries = 1,
+            ApiKey = "my-anthropic-api-key",
+        };
+
+        await Assert.ThrowsAnyAsync<Exception>(async () =>
+        {
+            await foreach (
+                var _ in client.Messages.CreateStreaming(
+                    new()
+                    {
+                        MaxTokens = 1024,
+                        Messages = [new UserMessageParam("Hello, Claude")],
+                        Model = Model.ClaudeOpus5_5,
+                    },
+                    TestContext.Current.CancellationToken
+                )
+            ) { }
+        });
+
+        Assert.Equal(1, handler.RequestCount);
     }
 }

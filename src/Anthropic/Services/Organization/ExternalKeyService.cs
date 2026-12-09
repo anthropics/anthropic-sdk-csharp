@@ -11,7 +11,7 @@ namespace Anthropic.Services.Organization;
 /// <inheritdoc/>
 public sealed class ExternalKeyService : IExternalKeyService
 {
-    readonly Lazy<IExternalKeyServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<ExternalKeyServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IExternalKeyServiceWithRawResponse WithRawResponse
@@ -40,10 +40,10 @@ public sealed class ExternalKeyService : IExternalKeyService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Create(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.CreateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -52,10 +52,10 @@ public sealed class ExternalKeyService : IExternalKeyService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -76,10 +76,10 @@ public sealed class ExternalKeyService : IExternalKeyService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Update(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.UpdateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -100,10 +100,10 @@ public sealed class ExternalKeyService : IExternalKeyService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -112,10 +112,10 @@ public sealed class ExternalKeyService : IExternalKeyService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Delete(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.DeleteCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -136,10 +136,10 @@ public sealed class ExternalKeyService : IExternalKeyService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Validate(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ValidateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -179,16 +179,23 @@ public sealed class ExternalKeyServiceWithRawResponse : IExternalKeyServiceWithR
         CancellationToken cancellationToken = default
     )
     {
+        return await this.CreateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ExternalKeyCreateParams, ExternalKey> CreateCall(
+        ExternalKeyCreateParams parameters
+    )
+    {
         HttpRequest<ExternalKeyCreateParams> request = new()
         {
             Method = HttpMethod.Post,
             Params = parameters,
             SpanName = "anthropic.organization.external_keys.create",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var externalKey = await response
                     .Deserialize<ExternalKey>(token)
@@ -214,6 +221,13 @@ public sealed class ExternalKeyServiceWithRawResponse : IExternalKeyServiceWithR
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ExternalKeyRetrieveParams, ExternalKey> RetrieveCall(
+        ExternalKeyRetrieveParams parameters
+    )
+    {
         if (parameters.ExternalKeyID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.ExternalKeyID' cannot be null");
@@ -229,10 +243,10 @@ public sealed class ExternalKeyServiceWithRawResponse : IExternalKeyServiceWithR
                 new("anthropic.organization.external_key.id", parameters.ExternalKeyID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var externalKey = await response
                     .Deserialize<ExternalKey>(token)
@@ -264,6 +278,13 @@ public sealed class ExternalKeyServiceWithRawResponse : IExternalKeyServiceWithR
         CancellationToken cancellationToken = default
     )
     {
+        return await this.UpdateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ExternalKeyUpdateParams, ExternalKey> UpdateCall(
+        ExternalKeyUpdateParams parameters
+    )
+    {
         if (parameters.ExternalKeyID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.ExternalKeyID' cannot be null");
@@ -279,10 +300,10 @@ public sealed class ExternalKeyServiceWithRawResponse : IExternalKeyServiceWithR
                 new("anthropic.organization.external_key.id", parameters.ExternalKeyID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var externalKey = await response
                     .Deserialize<ExternalKey>(token)
@@ -314,6 +335,13 @@ public sealed class ExternalKeyServiceWithRawResponse : IExternalKeyServiceWithR
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ExternalKeyListParams, ExternalKeyListPage> ListCall(
+        ExternalKeyListParams? parameters
+    )
+    {
         parameters ??= new();
 
         HttpRequest<ExternalKeyListParams> request = new()
@@ -322,10 +350,10 @@ public sealed class ExternalKeyServiceWithRawResponse : IExternalKeyServiceWithR
             Params = parameters,
             SpanName = "anthropic.organization.external_keys.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<ExternalKeyListPageResponse>(token)
@@ -334,7 +362,11 @@ public sealed class ExternalKeyServiceWithRawResponse : IExternalKeyServiceWithR
                 {
                     page.Validate();
                 }
-                return new ExternalKeyListPage(this, parameters, page);
+                return new ExternalKeyListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }
@@ -343,6 +375,13 @@ public sealed class ExternalKeyServiceWithRawResponse : IExternalKeyServiceWithR
     public async Task<HttpResponse<ExternalKeyDeleteResponse>> Delete(
         ExternalKeyDeleteParams parameters,
         CancellationToken cancellationToken = default
+    )
+    {
+        return await this.DeleteCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ExternalKeyDeleteParams, ExternalKeyDeleteResponse> DeleteCall(
+        ExternalKeyDeleteParams parameters
     )
     {
         if (parameters.ExternalKeyID == null)
@@ -360,10 +399,10 @@ public sealed class ExternalKeyServiceWithRawResponse : IExternalKeyServiceWithR
                 new("anthropic.organization.external_key.id", parameters.ExternalKeyID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var externalKey = await response
                     .Deserialize<ExternalKeyDeleteResponse>(token)
@@ -395,6 +434,13 @@ public sealed class ExternalKeyServiceWithRawResponse : IExternalKeyServiceWithR
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ValidateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ExternalKeyValidateParams, ExternalKeyValidateResponse> ValidateCall(
+        ExternalKeyValidateParams parameters
+    )
+    {
         if (parameters.ExternalKeyID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.ExternalKeyID' cannot be null");
@@ -410,10 +456,10 @@ public sealed class ExternalKeyServiceWithRawResponse : IExternalKeyServiceWithR
                 new("anthropic.organization.external_key.id", parameters.ExternalKeyID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var deserializedResponse = await response
                     .Deserialize<ExternalKeyValidateResponse>(token)

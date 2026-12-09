@@ -46,7 +46,8 @@ public sealed record class BetaComplianceReviewCase : JsonModel
     }
 
     /// <summary>
-    /// The action that Anthropic took before it sent the case. Null when it took none.
+    /// The action that Anthropic took before it sent the case. Null when none of
+    /// this field's types applied to the case at that time.
     /// </summary>
     public required BetaComplianceReviewEnforcementAction? EnforcementAction
     {

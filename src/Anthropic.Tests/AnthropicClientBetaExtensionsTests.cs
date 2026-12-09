@@ -23,6 +23,11 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
         AnthropicThinkingMode thinkingMode = AnthropicThinkingMode.Adaptive
     ) => client.Beta.AsIChatClient(modelId, defaultMaxOutputTokens, thinkingMode);
 
+    protected override AITool CreateRawTool(string json) =>
+        JsonSerializer.Deserialize<BetaToolUnion>(json)!.AsAITool();
+
+    protected override System.Type ContentBlockUnion => typeof(BetaContentBlock);
+
     [Fact]
     public void AsIChatClient_ReturnsValidChatClient()
     {
@@ -1752,6 +1757,230 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
         Assert.NotNull(capturedUserAgentValues);
         Assert.Contains(capturedUserAgentValues, v => v.Contains("MEAI"));
         Assert.Contains(capturedUserAgentValues, v => v.Contains("AnthropicClient"));
+    }
+
+    [Theory]
+    [InlineData(false, null, "mcp-client-2025-11-20")]
+    [InlineData(true, null, "mcp-client-2025-11-20")]
+    [InlineData(false, "mcp-client-2025-04-04", "mcp-client-2025-04-04")]
+    public async Task GetResponseAsync_SendsMcpCallsAndResultsBack(
+        bool streaming,
+        string? callerBeta,
+        string expectedBeta
+    )
+    {
+        VerbatimHttpHandler firstHandler = new(
+            expectedRequest: "",
+            actualResponse: streaming
+                ? """
+                event: message_start
+                data: {"type":"message_start","message":{"id":"msg_01","type":"message","role":"assistant","model":"claude-haiku-4-5","content":[],"stop_reason":null,"stop_sequence":null,"usage":{"input_tokens":10,"output_tokens":0}}}
+
+                event: content_block_start
+                data: {"type":"content_block_start","index":0,"content_block":{"type":"mcp_tool_use","id":"mcptoolu_01","name":"lookup","server_name":"crm","input":{}}}
+
+                event: content_block_delta
+                data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"{\"name\":\"Acme\"}"}}
+
+                event: content_block_stop
+                data: {"type":"content_block_stop","index":0}
+
+                event: content_block_start
+                data: {"type":"content_block_start","index":1,"content_block":{"type":"mcp_tool_result","tool_use_id":"mcptoolu_01","is_error":false,"content":[{"type":"text","text":"Gold plan"}]}}
+
+                event: content_block_stop
+                data: {"type":"content_block_stop","index":1}
+
+                event: message_delta
+                data: {"type":"message_delta","delta":{"stop_reason":"end_turn","stop_sequence":null},"usage":{"output_tokens":5}}
+
+                event: message_stop
+                data: {"type":"message_stop"}
+
+                """
+                : """
+                {
+                    "id": "msg_01",
+                    "type": "message",
+                    "role": "assistant",
+                    "model": "claude-haiku-4-5",
+                    "content": [
+                        {
+                            "type": "mcp_tool_use",
+                            "id": "mcptoolu_01",
+                            "name": "lookup",
+                            "server_name": "crm",
+                            "input": { "name": "Acme" }
+                        },
+                        {
+                            "type": "mcp_tool_result",
+                            "tool_use_id": "mcptoolu_01",
+                            "is_error": false,
+                            "content": [{ "type": "text", "text": "Gold plan" }]
+                        }
+                    ],
+                    "stop_reason": "end_turn",
+                    "usage": { "input_tokens": 10, "output_tokens": 5 }
+                }
+                """
+        );
+        IChatClient firstClient = CreateChatClient(firstHandler, "claude-haiku-4-5");
+        ChatResponse first = streaming
+            ? await firstClient
+                .GetStreamingResponseAsync(
+                    "Look up Acme",
+                    new(),
+                    TestContext.Current.CancellationToken
+                )
+                .ToChatResponseAsync(TestContext.Current.CancellationToken)
+            : await firstClient.GetResponseAsync(
+                "Look up Acme",
+                new(),
+                TestContext.Current.CancellationToken
+            );
+        McpServerToolCallContent call = Assert.Single(
+            first.Messages[0].Contents.OfType<McpServerToolCallContent>()
+        );
+        Assert.Equal("Acme", call.Arguments?["name"]?.ToString());
+
+        List<string> betas = [];
+        VerbatimHttpHandler secondHandler = new(
+            expectedRequest: """
+            {
+                "model": "claude-haiku-4-5",
+                "messages": [
+                    { "role": "user", "content": [{ "type": "text", "text": "Look up Acme" }] },
+                    {
+                        "role": "assistant",
+                        "content": [
+                            {
+                                "type": "mcp_tool_use",
+                                "id": "mcptoolu_01",
+                                "name": "lookup",
+                                "server_name": "crm",
+                                "input": { "name": "Acme" }
+                            },
+                            {
+                                "type": "mcp_tool_result",
+                                "tool_use_id": "mcptoolu_01",
+                                "is_error": false,
+                                "content": [{ "type": "text", "text": "Gold plan" }]
+                            }
+                        ]
+                    },
+                    { "role": "user", "content": [{ "type": "text", "text": "Thanks" }] }
+                ],
+                "max_tokens": 1024
+            }
+            """,
+            actualResponse: """
+            {
+                "id": "msg_02",
+                "type": "message",
+                "role": "assistant",
+                "model": "claude-haiku-4-5",
+                "content": [{ "type": "text", "text": "Done." }],
+                "stop_reason": "end_turn",
+                "usage": { "input_tokens": 10, "output_tokens": 5 }
+            }
+            """
+        )
+        {
+            OnRequestHeaders = headers => betas.AddRange(headers.GetValues("anthropic-beta")),
+        };
+        ChatOptions options = new();
+        if (callerBeta is not null)
+        {
+            options.RawRepresentationFactory = _ => new MessageCreateParams
+            {
+                MaxTokens = 1024,
+                Messages = [],
+                Model = "claude-haiku-4-5",
+                Betas = [callerBeta],
+            };
+        }
+        await CreateChatClient(secondHandler, "claude-haiku-4-5")
+            .GetResponseAsync(
+                [
+                    new(ChatRole.User, "Look up Acme"),
+                    .. first.Messages,
+                    new(ChatRole.User, "Thanks"),
+                ],
+                options,
+                TestContext.Current.CancellationToken
+            );
+        Assert.Equal(expectedBeta, Assert.Single(betas));
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_AddsNoMcpBetaWhenTheCallerSetsMcpServers()
+    {
+        const string call = """
+            { "type": "mcp_tool_use", "id": "mcptoolu_01", "name": "lookup", "server_name": "crm", "input": {} }
+            """;
+        const string result = """
+            { "type": "mcp_tool_result", "tool_use_id": "mcptoolu_01", "is_error": false, "content": [] }
+            """;
+        bool? hasBetaHeader = null;
+        VerbatimHttpHandler handler = new(
+            expectedRequest: $$"""
+            {
+                "model": "claude-haiku-4-5",
+                "messages": [
+                    { "role": "user", "content": [{ "type": "text", "text": "Look up Acme" }] },
+                    { "role": "assistant", "content": [{{call}}, {{result}}] },
+                    { "role": "user", "content": [{ "type": "text", "text": "Thanks" }] }
+                ],
+                "max_tokens": 1024,
+                "mcp_servers": [{ "name": "crm", "type": "url", "url": "https://mcp.example.com" }]
+            }
+            """,
+            actualResponse: """
+            {
+                "id": "msg_02",
+                "type": "message",
+                "role": "assistant",
+                "model": "claude-haiku-4-5",
+                "content": [{ "type": "text", "text": "Done." }],
+                "stop_reason": "end_turn",
+                "usage": { "input_tokens": 10, "output_tokens": 5 }
+            }
+            """
+        )
+        {
+            OnRequestHeaders = headers => hasBetaHeader = headers.Contains("anthropic-beta"),
+        };
+        ChatOptions options = new()
+        {
+            RawRepresentationFactory = _ => new MessageCreateParams
+            {
+                MaxTokens = 1024,
+                Messages = [],
+                Model = "claude-haiku-4-5",
+                McpServers = [new() { Name = "crm", Url = "https://mcp.example.com" }],
+            },
+        };
+        ToolCallContent callContent = new("mcptoolu_01")
+        {
+            AdditionalProperties = new() { ["anthropic:server_tool_block"] = call },
+        };
+        ToolResultContent resultContent = new("mcptoolu_01")
+        {
+            AdditionalProperties = new() { ["anthropic:server_tool_block"] = result },
+        };
+
+        await CreateChatClient(handler, "claude-haiku-4-5")
+            .GetResponseAsync(
+                [
+                    new(ChatRole.User, "Look up Acme"),
+                    new(ChatRole.Assistant, [callContent, resultContent]),
+                    new(ChatRole.User, "Thanks"),
+                ],
+                options,
+                TestContext.Current.CancellationToken
+            );
+
+        Assert.False(hasBetaHeader);
     }
 
     [Fact]

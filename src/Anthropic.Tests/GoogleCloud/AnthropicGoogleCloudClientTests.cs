@@ -167,13 +167,20 @@ public class AnthropicGoogleCloudClientTests : IDisposable
             ClientOptions = new() { HttpClient = httpClient },
         };
 
-    private static async Task SendWorkspaceRequest(IAnthropicClient client)
+    private static async Task SendRequest(IAnthropicClient client, string path)
     {
         using var response = await client.WithRawResponse.Execute(
-            new HttpRequest<BlankParams> { Method = HttpMethod.Post, Params = new() },
+            new HttpRequest<BlankParams>
+            {
+                Method = HttpMethod.Post,
+                Params = new() { Path = path },
+            },
             TestContext.Current.CancellationToken
         );
     }
+
+    private static Task SendWorkspaceRequest(IAnthropicClient client) =>
+        SendRequest(client, "/v1/messages");
 
     private static async Task SendOrganizationRequest(IAnthropicClient client)
     {
@@ -188,6 +195,46 @@ public class AnthropicGoogleCloudClientTests : IDisposable
             cancellationToken: TestContext.Current.CancellationToken
         );
     }
+
+    private static readonly string[] s_organizationRouteFamilies =
+    [
+        "compliance",
+        "organizations",
+        "user_profiles",
+    ];
+
+    private static readonly string[] s_workspaceRouteFamilies =
+    [
+        "agents",
+        "deployment_runs",
+        "deployments",
+        "dreams",
+        "environments",
+        "files",
+        "memory_stores",
+        "messages",
+        "models",
+        "sessions",
+        "skills",
+        "tunnels",
+        "vaults",
+    ];
+
+    public static TheoryData<string, string> RouteFamilyBaseUrls() =>
+        new(
+            s_organizationRouteFamilies
+                .Select(family => (family, OrganizationBaseUrl))
+                .Concat(s_workspaceRouteFamilies.Select(family => (family, WorkspaceBaseUrl)))
+        );
+
+    private static IEnumerable<string> GeneratedRoutes() =>
+        typeof(ParamsBase)
+            .Assembly.GetExportedTypes()
+            .Where(type => type.IsSubclassOf(typeof(ParamsBase)) && !type.IsAbstract)
+            .Select(type => ((ParamsBase)Activator.CreateInstance(type)!).Route)
+            .OfType<string>();
+
+    private static string RouteFamily(string route) => route.Split('/')[2];
 
     #region Validation
 
@@ -933,14 +980,64 @@ public class AnthropicGoogleCloudClientTests : IDisposable
         var (httpClient, captured) = CreateCapturingClient();
         var client = NewClient(DerivedOptions(httpClient));
 
-        using var response = await client.WithRawResponse.Execute(
-            new HttpRequest<BlankParams>
-            {
-                Method = HttpMethod.Post,
-                Params = new() { Path = path },
-            },
-            TestContext.Current.CancellationToken
+        await SendRequest(client, path);
+
+        var req = Assert.Single(captured);
+        Assert.Equal(expectedBaseUrl + path, req.RequestUri!.AbsoluteUri);
+    }
+
+    [Fact]
+    public async Task ComplianceReviewRoute_SentToOrganizationBase()
+    {
+        var (httpClient, captured) = CreateCapturingClient();
+        var client = NewClient(DerivedOptions(httpClient));
+
+        await client.Beta.Compliance.Review.Cases.List(
+            cancellationToken: TestContext.Current.CancellationToken
         );
+        await client.Beta.Compliance.Review.Cases.Retrieve(
+            "rvc_123",
+            cancellationToken: TestContext.Current.CancellationToken
+        );
+
+        Assert.Equal(
+            [
+                OrganizationBaseUrl + "/v1/compliance/review/cases",
+                OrganizationBaseUrl + "/v1/compliance/review/cases/rvc_123",
+            ],
+            captured.Select(req => req.RequestUri!.AbsoluteUri)
+        );
+    }
+
+    [Fact]
+    public async Task ComplianceReviewRoute_NeedsNoWorkspaceId()
+    {
+        var (httpClient, captured) = CreateCapturingClient();
+        var client = NewClient(DerivedOptions(httpClient, workspaceId: null));
+
+        await client.Beta.Compliance.Review.Cases.List(
+            cancellationToken: TestContext.Current.CancellationToken
+        );
+
+        var req = Assert.Single(captured);
+        Assert.Equal(
+            OrganizationBaseUrl + "/v1/compliance/review/cases",
+            req.RequestUri!.AbsoluteUri
+        );
+    }
+
+    [Theory]
+    [InlineData("/v1/compliance/review/notices", OrganizationBaseUrl)]
+    [InlineData("/v1/compliance/review", OrganizationBaseUrl)]
+    [InlineData("/v1/compliance/activities", OrganizationBaseUrl)]
+    [InlineData("/v1/compliance", WorkspaceBaseUrl)]
+    [InlineData("/v1/compliances/x", WorkspaceBaseUrl)]
+    public async Task ComplianceRoute_MatchesPathPrefix(string path, string expectedBaseUrl)
+    {
+        var (httpClient, captured) = CreateCapturingClient();
+        var client = NewClient(DerivedOptions(httpClient));
+
+        await SendRequest(client, path);
 
         var req = Assert.Single(captured);
         Assert.Equal(expectedBaseUrl + path, req.RequestUri!.AbsoluteUri);
@@ -957,6 +1054,51 @@ public class AnthropicGoogleCloudClientTests : IDisposable
         var req = Assert.Single(captured);
         Assert.Equal(WorkspaceBaseUrl + "/v1/messages", req.RequestUri!.AbsoluteUri);
         Assert.Equal("Bearer tok", req.Headers.GetValues("Authorization").Single());
+    }
+
+    [Fact]
+    public void GeneratedRouteFamilies_AllHaveAnEndpointDecision()
+    {
+        var generatedFamilies = GeneratedRoutes().Select(RouteFamily).Distinct().ToList();
+
+        var undecidedFamilies = generatedFamilies
+            .Except(s_organizationRouteFamilies)
+            .Except(s_workspaceRouteFamilies)
+            .ToList();
+
+        Assert.Contains("messages", generatedFamilies);
+        Assert.Contains("compliance", generatedFamilies);
+        Assert.True(generatedFamilies.Count >= 10, $"Found {generatedFamilies.Count} families.");
+        Assert.True(
+            undecidedFamilies.Count == 0,
+            $"No endpoint decision for /v1/ route families: {string.Join(", ", undecidedFamilies)}."
+                + " Decide whether Google Cloud serves each at the organization or the workspace"
+                + " endpoint. For the organization endpoint, add it to IsOrganizationRoute in"
+                + " src/Anthropic.GoogleCloud/GoogleCloudAdaptationHandler.cs. Then add it to"
+                + $" {nameof(s_organizationRouteFamilies)} or {nameof(s_workspaceRouteFamilies)}."
+        );
+    }
+
+    [Theory]
+    [MemberData(nameof(RouteFamilyBaseUrls))]
+    public async Task GeneratedRoutes_SentToBaseForTheirFamily(
+        string family,
+        string expectedBaseUrl
+    )
+    {
+        var routes = GeneratedRoutes().Where(route => RouteFamily(route) == family).ToList();
+        var (httpClient, captured) = CreateCapturingClient();
+        var client = NewClient(DerivedOptions(httpClient));
+
+        foreach (var route in routes)
+        {
+            await SendRequest(client, route);
+        }
+
+        Assert.Equal(
+            routes.Select(route => new Uri(expectedBaseUrl + route).AbsoluteUri),
+            captured.Select(req => req.RequestUri!.AbsoluteUri)
+        );
     }
 
     [Fact]

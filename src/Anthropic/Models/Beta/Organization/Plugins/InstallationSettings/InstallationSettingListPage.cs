@@ -13,12 +13,46 @@ namespace Anthropic.Models.Beta.Organization.Plugins.InstallationSettings;
 /// <summary>
 /// A single page from the paginated endpoint that <see cref="IInstallationSettingService.List(InstallationSettingListParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class InstallationSettingListPage(
-    IInstallationSettingServiceWithRawResponse service,
-    InstallationSettingListParams parameters,
-    InstallationSettingListPageResponse response
-) : IPage<BetaPluginInstallationSetting>
+public sealed class InstallationSettingListPage : IPage<BetaPluginInstallationSetting>
 {
+    readonly InstallationSettingListParams parameters;
+    readonly InstallationSettingListPageResponse response;
+    readonly Func<
+        InstallationSettingListParams,
+        CancellationToken,
+        Task<InstallationSettingListPage>
+    > getPage;
+
+    public InstallationSettingListPage(
+        IInstallationSettingServiceWithRawResponse service,
+        InstallationSettingListParams parameters,
+        InstallationSettingListPageResponse response
+    )
+        : this(
+            parameters,
+            response,
+            async (next, token) =>
+            {
+                using var nextResponse = await service.List(next, token).ConfigureAwait(false);
+                return await nextResponse.Deserialize(token).ConfigureAwait(false);
+            }
+        ) { }
+
+    internal InstallationSettingListPage(
+        InstallationSettingListParams parameters,
+        InstallationSettingListPageResponse response,
+        Func<
+            InstallationSettingListParams,
+            CancellationToken,
+            Task<InstallationSettingListPage>
+        > getPage
+    )
+    {
+        this.parameters = parameters;
+        this.response = response;
+        this.getPage = getPage;
+    }
+
     /// <inheritdoc/>
     public IReadOnlyList<BetaPluginInstallationSetting> Items
     {
@@ -52,10 +86,8 @@ public sealed class InstallationSettingListPage(
     {
         var nextCursor =
             response.NextPage ?? throw new InvalidOperationException("Cannot request next page");
-        using var nextResponse = await service
-            .List(parameters with { Page = nextCursor }, cancellationToken)
+        return await getPage(parameters with { Page = nextCursor }, cancellationToken)
             .ConfigureAwait(false);
-        return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

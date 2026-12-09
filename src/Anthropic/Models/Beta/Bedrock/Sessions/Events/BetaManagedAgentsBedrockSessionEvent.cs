@@ -512,57 +512,6 @@ public record class BetaManagedAgentsBedrockSessionEvent : ModelBase
         }
     }
 
-    public string? McpServerName
-    {
-        get
-        {
-            return this.Value switch
-            {
-                BetaManagedAgentsBedrockUserMessageEvent _ => null,
-                BetaManagedAgentsBedrockUserInterruptEvent _ => null,
-                BetaManagedAgentsBedrockUserToolConfirmationEvent _ => null,
-                BetaManagedAgentsBedrockUserCustomToolResultEvent _ => null,
-                BetaManagedAgentsBedrockUserDefineOutcomeEvent _ => null,
-                BetaManagedAgentsUserToolResultEvent _ => null,
-                BetaManagedAgentsBedrockSystemMessageEvent _ => null,
-                BetaManagedAgentsAgentCustomToolUseEvent _ => null,
-                BetaManagedAgentsAgentMessageEvent _ => null,
-                BetaManagedAgentsAgentThinkingEvent _ => null,
-                BetaManagedAgentsAgentMcpToolUseEvent x => x.McpServerName,
-                BetaManagedAgentsBedrockAgentMcpToolResultEvent _ => null,
-                BetaManagedAgentsAgentToolUseEvent _ => null,
-                BetaManagedAgentsBedrockAgentToolResultEvent _ => null,
-                BetaManagedAgentsAgentThreadMessageReceivedEvent _ => null,
-                BetaManagedAgentsAgentThreadMessageSentEvent _ => null,
-                BetaManagedAgentsAgentThreadContextCompactedEvent _ => null,
-                BetaManagedAgentsBedrockSessionErrorEvent _ => null,
-                BetaManagedAgentsSessionStatusRescheduledEvent _ => null,
-                BetaManagedAgentsSessionStatusRunningEvent _ => null,
-                BetaManagedAgentsSessionStatusIdleEvent _ => null,
-                BetaManagedAgentsSessionStatusTerminatedEvent _ => null,
-                BetaManagedAgentsSessionThreadCreatedEvent _ => null,
-                BetaManagedAgentsSessionThreadStatusRunningEvent _ => null,
-                BetaManagedAgentsSessionThreadStatusIdleEvent _ => null,
-                BetaManagedAgentsSessionThreadStatusTerminatedEvent _ => null,
-                BetaManagedAgentsSessionThreadStatusRescheduledEvent _ => null,
-                BetaManagedAgentsBedrockSessionUpdatedEvent _ => null,
-                BetaManagedAgentsSessionDeletedEvent _ => null,
-                BetaManagedAgentsSessionUsageEvent _ => null,
-                BetaManagedAgentsBedrockAgentMcpElicitationEvent x => x.McpServerName,
-                BetaManagedAgentsBedrockUserMcpElicitationResponseEvent _ => null,
-                BetaManagedAgentsSpanModelRequestStartEvent _ => null,
-                BetaManagedAgentsSpanModelRequestEndEvent _ => null,
-                BetaManagedAgentsSpanOutcomeEvaluationStartEvent _ => null,
-                BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent _ => null,
-                BetaManagedAgentsSpanOutcomeEvaluationEndEvent _ => null,
-                _ => WrappedJsonSerializer.GetNullableClassProperty<string>(
-                    this.Json,
-                    "mcp_server_name"
-                ),
-            };
-        }
-    }
-
     public ApiEnum<string, BetaManagedAgentsAgentEvaluatedPermission>? EvaluatedPermission
     {
         get
@@ -576,7 +525,7 @@ public record class BetaManagedAgentsBedrockSessionEvent : ModelBase
                 BetaManagedAgentsBedrockUserDefineOutcomeEvent _ => null,
                 BetaManagedAgentsUserToolResultEvent _ => null,
                 BetaManagedAgentsBedrockSystemMessageEvent _ => null,
-                BetaManagedAgentsAgentCustomToolUseEvent _ => null,
+                BetaManagedAgentsAgentCustomToolUseEvent x => x.EvaluatedPermission,
                 BetaManagedAgentsAgentMessageEvent _ => null,
                 BetaManagedAgentsAgentThinkingEvent _ => null,
                 BetaManagedAgentsAgentMcpToolUseEvent x => x.EvaluatedPermission,
@@ -626,7 +575,7 @@ public record class BetaManagedAgentsBedrockSessionEvent : ModelBase
                 BetaManagedAgentsBedrockUserDefineOutcomeEvent _ => null,
                 BetaManagedAgentsUserToolResultEvent _ => null,
                 BetaManagedAgentsBedrockSystemMessageEvent _ => null,
-                BetaManagedAgentsAgentCustomToolUseEvent _ => null,
+                BetaManagedAgentsAgentCustomToolUseEvent x => x.Evaluation,
                 BetaManagedAgentsAgentMessageEvent _ => null,
                 BetaManagedAgentsAgentThinkingEvent _ => null,
                 BetaManagedAgentsAgentMcpToolUseEvent x => x.Evaluation,
@@ -661,6 +610,57 @@ public record class BetaManagedAgentsBedrockSessionEvent : ModelBase
                         this.Json,
                         "evaluation"
                     ),
+            };
+        }
+    }
+
+    public string? McpServerName
+    {
+        get
+        {
+            return this.Value switch
+            {
+                BetaManagedAgentsBedrockUserMessageEvent _ => null,
+                BetaManagedAgentsBedrockUserInterruptEvent _ => null,
+                BetaManagedAgentsBedrockUserToolConfirmationEvent _ => null,
+                BetaManagedAgentsBedrockUserCustomToolResultEvent _ => null,
+                BetaManagedAgentsBedrockUserDefineOutcomeEvent _ => null,
+                BetaManagedAgentsUserToolResultEvent _ => null,
+                BetaManagedAgentsBedrockSystemMessageEvent _ => null,
+                BetaManagedAgentsAgentCustomToolUseEvent _ => null,
+                BetaManagedAgentsAgentMessageEvent _ => null,
+                BetaManagedAgentsAgentThinkingEvent _ => null,
+                BetaManagedAgentsAgentMcpToolUseEvent x => x.McpServerName,
+                BetaManagedAgentsBedrockAgentMcpToolResultEvent _ => null,
+                BetaManagedAgentsAgentToolUseEvent _ => null,
+                BetaManagedAgentsBedrockAgentToolResultEvent _ => null,
+                BetaManagedAgentsAgentThreadMessageReceivedEvent _ => null,
+                BetaManagedAgentsAgentThreadMessageSentEvent _ => null,
+                BetaManagedAgentsAgentThreadContextCompactedEvent _ => null,
+                BetaManagedAgentsBedrockSessionErrorEvent _ => null,
+                BetaManagedAgentsSessionStatusRescheduledEvent _ => null,
+                BetaManagedAgentsSessionStatusRunningEvent _ => null,
+                BetaManagedAgentsSessionStatusIdleEvent _ => null,
+                BetaManagedAgentsSessionStatusTerminatedEvent _ => null,
+                BetaManagedAgentsSessionThreadCreatedEvent _ => null,
+                BetaManagedAgentsSessionThreadStatusRunningEvent _ => null,
+                BetaManagedAgentsSessionThreadStatusIdleEvent _ => null,
+                BetaManagedAgentsSessionThreadStatusTerminatedEvent _ => null,
+                BetaManagedAgentsSessionThreadStatusRescheduledEvent _ => null,
+                BetaManagedAgentsBedrockSessionUpdatedEvent _ => null,
+                BetaManagedAgentsSessionDeletedEvent _ => null,
+                BetaManagedAgentsSessionUsageEvent _ => null,
+                BetaManagedAgentsBedrockAgentMcpElicitationEvent x => x.McpServerName,
+                BetaManagedAgentsBedrockUserMcpElicitationResponseEvent _ => null,
+                BetaManagedAgentsSpanModelRequestStartEvent _ => null,
+                BetaManagedAgentsSpanModelRequestEndEvent _ => null,
+                BetaManagedAgentsSpanOutcomeEvaluationStartEvent _ => null,
+                BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent _ => null,
+                BetaManagedAgentsSpanOutcomeEvaluationEndEvent _ => null,
+                _ => WrappedJsonSerializer.GetNullableClassProperty<string>(
+                    this.Json,
+                    "mcp_server_name"
+                ),
             };
         }
     }

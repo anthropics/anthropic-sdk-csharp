@@ -137,6 +137,7 @@ public class CategoryTest : TestBase
     [InlineData(Category.FrontierLlm)]
     [InlineData(Category.ReasoningExtraction)]
     [InlineData(Category.GeneralHarms)]
+    [InlineData(Category.Cryptanalysis)]
     public void Validation_Works(Category rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -162,6 +163,7 @@ public class CategoryTest : TestBase
     [InlineData(Category.FrontierLlm, 2, "frontier_llm")]
     [InlineData(Category.ReasoningExtraction, 3, "reasoning_extraction")]
     [InlineData(Category.GeneralHarms, 4, "general_harms")]
+    [InlineData(Category.Cryptanalysis, 1701055960, "cryptanalysis")]
     public void EnumMemberSerializationRoundtrip_Works(
         Category rawValue,
         int number,

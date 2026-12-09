@@ -13,16 +13,36 @@ public class WebFetchToolResultBlockTest : TestBase
         var model = new WebFetchToolResultBlock
         {
             Caller = new DirectCaller(),
-            Content = new WebFetchToolResultErrorBlock(
-                WebFetchToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new WebFetchBlock()
+            {
+                Content = new()
+                {
+                    Citations = new(true),
+                    Source = new PlainTextSource(
+                        "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                    ),
+                    Title = "Claude Shannon - Wikipedia",
+                },
+                RetrievedAt = "2025-08-25T10:30:00Z",
+                Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+            },
             ToolUseID = "srvtoolu_c",
         };
 
         WebFetchToolResultBlockCaller expectedCaller = new DirectCaller();
-        WebFetchToolResultBlockContent expectedContent = new WebFetchToolResultErrorBlock(
-            WebFetchToolResultErrorCode.InvalidToolInput
-        );
+        WebFetchToolResultBlockContent expectedContent = new WebFetchBlock()
+        {
+            Content = new()
+            {
+                Citations = new(true),
+                Source = new PlainTextSource(
+                    "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                ),
+                Title = "Claude Shannon - Wikipedia",
+            },
+            RetrievedAt = "2025-08-25T10:30:00Z",
+            Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+        };
         string expectedToolUseID = "srvtoolu_c";
         JsonElement expectedType = JsonSerializer.SerializeToElement("web_fetch_tool_result");
 
@@ -38,9 +58,19 @@ public class WebFetchToolResultBlockTest : TestBase
         var model = new WebFetchToolResultBlock
         {
             Caller = new DirectCaller(),
-            Content = new WebFetchToolResultErrorBlock(
-                WebFetchToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new WebFetchBlock()
+            {
+                Content = new()
+                {
+                    Citations = new(true),
+                    Source = new PlainTextSource(
+                        "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                    ),
+                    Title = "Claude Shannon - Wikipedia",
+                },
+                RetrievedAt = "2025-08-25T10:30:00Z",
+                Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+            },
             ToolUseID = "srvtoolu_c",
         };
 
@@ -59,9 +89,19 @@ public class WebFetchToolResultBlockTest : TestBase
         var model = new WebFetchToolResultBlock
         {
             Caller = new DirectCaller(),
-            Content = new WebFetchToolResultErrorBlock(
-                WebFetchToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new WebFetchBlock()
+            {
+                Content = new()
+                {
+                    Citations = new(true),
+                    Source = new PlainTextSource(
+                        "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                    ),
+                    Title = "Claude Shannon - Wikipedia",
+                },
+                RetrievedAt = "2025-08-25T10:30:00Z",
+                Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+            },
             ToolUseID = "srvtoolu_c",
         };
 
@@ -73,9 +113,19 @@ public class WebFetchToolResultBlockTest : TestBase
         Assert.NotNull(deserialized);
 
         WebFetchToolResultBlockCaller expectedCaller = new DirectCaller();
-        WebFetchToolResultBlockContent expectedContent = new WebFetchToolResultErrorBlock(
-            WebFetchToolResultErrorCode.InvalidToolInput
-        );
+        WebFetchToolResultBlockContent expectedContent = new WebFetchBlock()
+        {
+            Content = new()
+            {
+                Citations = new(true),
+                Source = new PlainTextSource(
+                    "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                ),
+                Title = "Claude Shannon - Wikipedia",
+            },
+            RetrievedAt = "2025-08-25T10:30:00Z",
+            Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+        };
         string expectedToolUseID = "srvtoolu_c";
         JsonElement expectedType = JsonSerializer.SerializeToElement("web_fetch_tool_result");
 
@@ -91,9 +141,19 @@ public class WebFetchToolResultBlockTest : TestBase
         var model = new WebFetchToolResultBlock
         {
             Caller = new DirectCaller(),
-            Content = new WebFetchToolResultErrorBlock(
-                WebFetchToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new WebFetchBlock()
+            {
+                Content = new()
+                {
+                    Citations = new(true),
+                    Source = new PlainTextSource(
+                        "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                    ),
+                    Title = "Claude Shannon - Wikipedia",
+                },
+                RetrievedAt = "2025-08-25T10:30:00Z",
+                Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+            },
             ToolUseID = "srvtoolu_c",
         };
 
@@ -106,9 +166,19 @@ public class WebFetchToolResultBlockTest : TestBase
         var model = new WebFetchToolResultBlock
         {
             Caller = new DirectCaller(),
-            Content = new WebFetchToolResultErrorBlock(
-                WebFetchToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new WebFetchBlock()
+            {
+                Content = new()
+                {
+                    Citations = new(true),
+                    Source = new PlainTextSource(
+                        "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                    ),
+                    Title = "Claude Shannon - Wikipedia",
+                },
+                RetrievedAt = "2025-08-25T10:30:00Z",
+                Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+            },
             ToolUseID = "srvtoolu_c",
         };
 
@@ -339,11 +409,13 @@ public class WebFetchToolResultBlockContentTest : TestBase
             Content = new()
             {
                 Citations = new(true),
-                Source = new Base64PdfSource("U3RhaW5sZXNzIHJvY2tz"),
-                Title = "title",
+                Source = new PlainTextSource(
+                    "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                ),
+                Title = "Claude Shannon - Wikipedia",
             },
-            RetrievedAt = "retrieved_at",
-            Url = "url",
+            RetrievedAt = "2025-08-25T10:30:00Z",
+            Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
         };
         value.Validate();
     }
@@ -371,11 +443,13 @@ public class WebFetchToolResultBlockContentTest : TestBase
             Content = new()
             {
                 Citations = new(true),
-                Source = new Base64PdfSource("U3RhaW5sZXNzIHJvY2tz"),
-                Title = "title",
+                Source = new PlainTextSource(
+                    "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                ),
+                Title = "Claude Shannon - Wikipedia",
             },
-            RetrievedAt = "retrieved_at",
-            Url = "url",
+            RetrievedAt = "2025-08-25T10:30:00Z",
+            Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<WebFetchToolResultBlockContent>(

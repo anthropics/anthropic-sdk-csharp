@@ -15,7 +15,7 @@ public class BetaComplianceReviewCaseTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            EnforcementAction = new("type"),
+            EnforcementAction = new BetaComplianceReviewRefusalAction(),
             OrganizationID = "organization_id",
             PolicyCategories = [BetaComplianceReviewPolicyCategory.Cyber],
             Status = new BetaComplianceReviewCaseOpen(),
@@ -26,7 +26,8 @@ public class BetaComplianceReviewCaseTest : TestBase
 
         string expectedID = "id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        BetaComplianceReviewEnforcementAction expectedEnforcementAction = new("type");
+        BetaComplianceReviewEnforcementAction expectedEnforcementAction =
+            new BetaComplianceReviewRefusalAction();
         string expectedOrganizationID = "organization_id";
         List<ApiEnum<string, BetaComplianceReviewPolicyCategory>> expectedPolicyCategories =
         [
@@ -68,7 +69,7 @@ public class BetaComplianceReviewCaseTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            EnforcementAction = new("type"),
+            EnforcementAction = new BetaComplianceReviewRefusalAction(),
             OrganizationID = "organization_id",
             PolicyCategories = [BetaComplianceReviewPolicyCategory.Cyber],
             Status = new BetaComplianceReviewCaseOpen(),
@@ -93,7 +94,7 @@ public class BetaComplianceReviewCaseTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            EnforcementAction = new("type"),
+            EnforcementAction = new BetaComplianceReviewRefusalAction(),
             OrganizationID = "organization_id",
             PolicyCategories = [BetaComplianceReviewPolicyCategory.Cyber],
             Status = new BetaComplianceReviewCaseOpen(),
@@ -111,7 +112,8 @@ public class BetaComplianceReviewCaseTest : TestBase
 
         string expectedID = "id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        BetaComplianceReviewEnforcementAction expectedEnforcementAction = new("type");
+        BetaComplianceReviewEnforcementAction expectedEnforcementAction =
+            new BetaComplianceReviewRefusalAction();
         string expectedOrganizationID = "organization_id";
         List<ApiEnum<string, BetaComplianceReviewPolicyCategory>> expectedPolicyCategories =
         [
@@ -153,7 +155,7 @@ public class BetaComplianceReviewCaseTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            EnforcementAction = new("type"),
+            EnforcementAction = new BetaComplianceReviewRefusalAction(),
             OrganizationID = "organization_id",
             PolicyCategories = [BetaComplianceReviewPolicyCategory.Cyber],
             Status = new BetaComplianceReviewCaseOpen(),
@@ -172,7 +174,7 @@ public class BetaComplianceReviewCaseTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            EnforcementAction = new("type"),
+            EnforcementAction = new BetaComplianceReviewRefusalAction(),
             OrganizationID = "organization_id",
             PolicyCategories = [BetaComplianceReviewPolicyCategory.Cyber],
             Status = new BetaComplianceReviewCaseOpen(),

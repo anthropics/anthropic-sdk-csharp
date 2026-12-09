@@ -17,7 +17,7 @@ public sealed class ExternalStorageService : IExternalStorageService
         request.Headers.Add("anthropic-beta", "efs-2026-10-01");
     }
 
-    readonly Lazy<IExternalStorageServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<ExternalStorageServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IExternalStorageServiceWithRawResponse WithRawResponse
@@ -48,10 +48,10 @@ public sealed class ExternalStorageService : IExternalStorageService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Create(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.CreateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -60,10 +60,10 @@ public sealed class ExternalStorageService : IExternalStorageService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -90,10 +90,10 @@ public sealed class ExternalStorageService : IExternalStorageService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Update(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.UpdateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -118,10 +118,10 @@ public sealed class ExternalStorageService : IExternalStorageService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -130,10 +130,10 @@ public sealed class ExternalStorageService : IExternalStorageService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Delete(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.DeleteCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -160,10 +160,10 @@ public sealed class ExternalStorageService : IExternalStorageService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Activate(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ActivateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -209,6 +209,13 @@ public sealed class ExternalStorageServiceWithRawResponse : IExternalStorageServ
         CancellationToken cancellationToken = default
     )
     {
+        return await this.CreateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ExternalStorageCreateParams, BetaExternalStorage> CreateCall(
+        ExternalStorageCreateParams parameters
+    )
+    {
         HttpRequest<ExternalStorageCreateParams> request = new()
         {
             Method = HttpMethod.Post,
@@ -216,10 +223,10 @@ public sealed class ExternalStorageServiceWithRawResponse : IExternalStorageServ
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.organization.external_storage.create",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaExternalStorage = await response
                     .Deserialize<BetaExternalStorage>(token)
@@ -245,6 +252,13 @@ public sealed class ExternalStorageServiceWithRawResponse : IExternalStorageServ
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ExternalStorageRetrieveParams, BetaExternalStorage> RetrieveCall(
+        ExternalStorageRetrieveParams parameters
+    )
+    {
         if (parameters.ExternalStorageID == null)
         {
             throw new AnthropicInvalidDataException(
@@ -263,10 +277,10 @@ public sealed class ExternalStorageServiceWithRawResponse : IExternalStorageServ
                 new("anthropic.organization.external_storage.id", parameters.ExternalStorageID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaExternalStorage = await response
                     .Deserialize<BetaExternalStorage>(token)
@@ -304,6 +318,13 @@ public sealed class ExternalStorageServiceWithRawResponse : IExternalStorageServ
         CancellationToken cancellationToken = default
     )
     {
+        return await this.UpdateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ExternalStorageUpdateParams, BetaExternalStorage> UpdateCall(
+        ExternalStorageUpdateParams parameters
+    )
+    {
         if (parameters.ExternalStorageID == null)
         {
             throw new AnthropicInvalidDataException(
@@ -322,10 +343,10 @@ public sealed class ExternalStorageServiceWithRawResponse : IExternalStorageServ
                 new("anthropic.organization.external_storage.id", parameters.ExternalStorageID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaExternalStorage = await response
                     .Deserialize<BetaExternalStorage>(token)
@@ -361,6 +382,13 @@ public sealed class ExternalStorageServiceWithRawResponse : IExternalStorageServ
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ExternalStorageListParams, ExternalStorageListPage> ListCall(
+        ExternalStorageListParams? parameters
+    )
+    {
         parameters ??= new();
 
         HttpRequest<ExternalStorageListParams> request = new()
@@ -370,10 +398,10 @@ public sealed class ExternalStorageServiceWithRawResponse : IExternalStorageServ
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.organization.external_storage.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<ExternalStorageListPageResponse>(token)
@@ -382,7 +410,11 @@ public sealed class ExternalStorageServiceWithRawResponse : IExternalStorageServ
                 {
                     page.Validate();
                 }
-                return new ExternalStorageListPage(this, parameters, page);
+                return new ExternalStorageListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }
@@ -391,6 +423,13 @@ public sealed class ExternalStorageServiceWithRawResponse : IExternalStorageServ
     public async Task<HttpResponse<BetaDeletedExternalStorage>> Delete(
         ExternalStorageDeleteParams parameters,
         CancellationToken cancellationToken = default
+    )
+    {
+        return await this.DeleteCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ExternalStorageDeleteParams, BetaDeletedExternalStorage> DeleteCall(
+        ExternalStorageDeleteParams parameters
     )
     {
         if (parameters.ExternalStorageID == null)
@@ -411,10 +450,10 @@ public sealed class ExternalStorageServiceWithRawResponse : IExternalStorageServ
                 new("anthropic.organization.external_storage.id", parameters.ExternalStorageID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaDeletedExternalStorage = await response
                     .Deserialize<BetaDeletedExternalStorage>(token)
@@ -452,6 +491,13 @@ public sealed class ExternalStorageServiceWithRawResponse : IExternalStorageServ
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ActivateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ExternalStorageActivateParams, BetaExternalStorage> ActivateCall(
+        ExternalStorageActivateParams parameters
+    )
+    {
         if (parameters.ExternalStorageID == null)
         {
             throw new AnthropicInvalidDataException(
@@ -470,10 +516,10 @@ public sealed class ExternalStorageServiceWithRawResponse : IExternalStorageServ
                 new("anthropic.organization.external_storage.id", parameters.ExternalStorageID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaExternalStorage = await response
                     .Deserialize<BetaExternalStorage>(token)

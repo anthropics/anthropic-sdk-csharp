@@ -12,7 +12,7 @@ namespace Anthropic.Services.Organization;
 /// <inheritdoc/>
 public sealed class RbacRoleService : IRbacRoleService
 {
-    readonly Lazy<IRbacRoleServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<RbacRoleServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IRbacRoleServiceWithRawResponse WithRawResponse
@@ -48,10 +48,10 @@ public sealed class RbacRoleService : IRbacRoleService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -72,10 +72,10 @@ public sealed class RbacRoleService : IRbacRoleService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 }
 
@@ -109,6 +109,13 @@ public sealed class RbacRoleServiceWithRawResponse : IRbacRoleServiceWithRawResp
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<RbacRoleRetrieveParams, RbacRole> RetrieveCall(
+        RbacRoleRetrieveParams parameters
+    )
+    {
         if (parameters.RbacRoleID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.RbacRoleID' cannot be null");
@@ -121,10 +128,10 @@ public sealed class RbacRoleServiceWithRawResponse : IRbacRoleServiceWithRawResp
             SpanName = "anthropic.organization.rbac_roles.retrieve",
             SpanResourceIds = [new("anthropic.organization.rbac_role.id", parameters.RbacRoleID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var rbacRole = await response.Deserialize<RbacRole>(token).ConfigureAwait(false);
                 if (this._client.ResponseValidation)
@@ -154,6 +161,11 @@ public sealed class RbacRoleServiceWithRawResponse : IRbacRoleServiceWithRawResp
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<RbacRoleListParams, RbacRoleListPage> ListCall(RbacRoleListParams? parameters)
+    {
         parameters ??= new();
 
         HttpRequest<RbacRoleListParams> request = new()
@@ -162,10 +174,10 @@ public sealed class RbacRoleServiceWithRawResponse : IRbacRoleServiceWithRawResp
             Params = parameters,
             SpanName = "anthropic.organization.rbac_roles.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<RbacRoleListPageResponse>(token)
@@ -174,7 +186,11 @@ public sealed class RbacRoleServiceWithRawResponse : IRbacRoleServiceWithRawResp
                 {
                     page.Validate();
                 }
-                return new RbacRoleListPage(this, parameters, page);
+                return new RbacRoleListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

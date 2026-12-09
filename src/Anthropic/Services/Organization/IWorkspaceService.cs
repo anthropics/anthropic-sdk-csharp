@@ -71,6 +71,7 @@ public interface IWorkspaceService
     /// <summary>
     /// Update Workspace
     /// </summary>
+    /// <exception cref="AnthropicBaaConfirmationRequiredException"/>
     /// <exception cref="AnthropicExternalKeyValidationFailedException"/>
     /// <exception cref="AnthropicExternalKeyValidationTimedOutException"/>
     /// <exception cref="AnthropicKeyProfileMismatchException"/>

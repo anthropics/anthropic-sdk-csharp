@@ -17,7 +17,7 @@ public sealed class RbacGroupService : IRbacGroupService
         request.Headers.Add("anthropic-beta", "ce-claude-code-managed-settings-2026-10-06");
     }
 
-    readonly Lazy<IRbacGroupServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<RbacGroupServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IRbacGroupServiceWithRawResponse WithRawResponse
@@ -46,10 +46,10 @@ public sealed class RbacGroupService : IRbacGroupService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -70,10 +70,10 @@ public sealed class RbacGroupService : IRbacGroupService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -82,10 +82,10 @@ public sealed class RbacGroupService : IRbacGroupService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Delete(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.DeleteCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -106,10 +106,10 @@ public sealed class RbacGroupService : IRbacGroupService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Set(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.SetCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -145,6 +145,13 @@ public sealed class RbacGroupServiceWithRawResponse : IRbacGroupServiceWithRawRe
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<RbacGroupRetrieveParams, BetaClaudeCodeRbacGroupManagedSettings> RetrieveCall(
+        RbacGroupRetrieveParams parameters
+    )
+    {
         if (parameters.RbacGroupID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.RbacGroupID' cannot be null");
@@ -164,10 +171,10 @@ public sealed class RbacGroupServiceWithRawResponse : IRbacGroupServiceWithRawRe
                 ),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaClaudeCodeRbacGroupManagedSettings = await response
                     .Deserialize<BetaClaudeCodeRbacGroupManagedSettings>(token)
@@ -199,6 +206,13 @@ public sealed class RbacGroupServiceWithRawResponse : IRbacGroupServiceWithRawRe
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<RbacGroupListParams, RbacGroupListPage> ListCall(
+        RbacGroupListParams? parameters
+    )
+    {
         parameters ??= new();
 
         HttpRequest<RbacGroupListParams> request = new()
@@ -208,10 +222,10 @@ public sealed class RbacGroupServiceWithRawResponse : IRbacGroupServiceWithRawRe
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.organization.claude_code.managed_settings.rbac_groups.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<RbacGroupListPageResponse>(token)
@@ -220,7 +234,11 @@ public sealed class RbacGroupServiceWithRawResponse : IRbacGroupServiceWithRawRe
                 {
                     page.Validate();
                 }
-                return new RbacGroupListPage(this, parameters, page);
+                return new RbacGroupListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }
@@ -230,6 +248,14 @@ public sealed class RbacGroupServiceWithRawResponse : IRbacGroupServiceWithRawRe
         RbacGroupDeleteParams parameters,
         CancellationToken cancellationToken = default
     )
+    {
+        return await this.DeleteCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<
+        RbacGroupDeleteParams,
+        BetaDeletedClaudeCodeRbacGroupManagedSettings
+    > DeleteCall(RbacGroupDeleteParams parameters)
     {
         if (parameters.RbacGroupID == null)
         {
@@ -250,10 +276,10 @@ public sealed class RbacGroupServiceWithRawResponse : IRbacGroupServiceWithRawRe
                 ),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaDeletedClaudeCodeRbacGroupManagedSettings = await response
                     .Deserialize<BetaDeletedClaudeCodeRbacGroupManagedSettings>(token)
@@ -285,6 +311,13 @@ public sealed class RbacGroupServiceWithRawResponse : IRbacGroupServiceWithRawRe
         CancellationToken cancellationToken = default
     )
     {
+        return await this.SetCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<RbacGroupSetParams, BetaClaudeCodeRbacGroupManagedSettings> SetCall(
+        RbacGroupSetParams parameters
+    )
+    {
         if (parameters.RbacGroupID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.RbacGroupID' cannot be null");
@@ -304,10 +337,10 @@ public sealed class RbacGroupServiceWithRawResponse : IRbacGroupServiceWithRawRe
                 ),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaClaudeCodeRbacGroupManagedSettings = await response
                     .Deserialize<BetaClaudeCodeRbacGroupManagedSettings>(token)

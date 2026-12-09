@@ -12,7 +12,7 @@ namespace Anthropic.Services.Beta.Organization.RbacGroups;
 /// <inheritdoc/>
 public sealed class MemberService : IMemberService
 {
-    readonly Lazy<IMemberServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<MemberServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IMemberServiceWithRawResponse WithRawResponse
@@ -41,10 +41,10 @@ public sealed class MemberService : IMemberService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -65,10 +65,10 @@ public sealed class MemberService : IMemberService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Add(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.AddCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -87,10 +87,10 @@ public sealed class MemberService : IMemberService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Remove(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RemoveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -126,6 +126,11 @@ public sealed class MemberServiceWithRawResponse : IMemberServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<MemberListParams, MemberListPage> ListCall(MemberListParams parameters)
+    {
         if (parameters.RbacGroupID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.RbacGroupID' cannot be null");
@@ -139,10 +144,10 @@ public sealed class MemberServiceWithRawResponse : IMemberServiceWithRawResponse
             SpanName = "anthropic.organization.rbac_groups.members.list",
             SpanResourceIds = [new("anthropic.organization.rbac_group.id", parameters.RbacGroupID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<MemberListPageResponse>(token)
@@ -151,7 +156,11 @@ public sealed class MemberServiceWithRawResponse : IMemberServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new MemberListPage(this, parameters, page);
+                return new MemberListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }
@@ -174,6 +183,11 @@ public sealed class MemberServiceWithRawResponse : IMemberServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.AddCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<MemberAddParams, BetaRbacGroupMember> AddCall(MemberAddParams parameters)
+    {
         if (parameters.RbacGroupID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.RbacGroupID' cannot be null");
@@ -187,10 +201,10 @@ public sealed class MemberServiceWithRawResponse : IMemberServiceWithRawResponse
             SpanName = "anthropic.organization.rbac_groups.members.add",
             SpanResourceIds = [new("anthropic.organization.rbac_group.id", parameters.RbacGroupID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaRbacGroupMember = await response
                     .Deserialize<BetaRbacGroupMember>(token)
@@ -226,6 +240,13 @@ public sealed class MemberServiceWithRawResponse : IMemberServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RemoveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<MemberRemoveParams, BetaDeletedRbacGroupMember> RemoveCall(
+        MemberRemoveParams parameters
+    )
+    {
         if (parameters.UserID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.UserID' cannot be null");
@@ -243,10 +264,10 @@ public sealed class MemberServiceWithRawResponse : IMemberServiceWithRawResponse
                 new("anthropic.organization.rbac_group.member.id", parameters.UserID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaDeletedRbacGroupMember = await response
                     .Deserialize<BetaDeletedRbacGroupMember>(token)

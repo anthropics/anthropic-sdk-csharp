@@ -129,6 +129,7 @@ public enum Category
     FrontierLlm = 2,
     ReasoningExtraction = 3,
     GeneralHarms = 4,
+    Cryptanalysis = 1701055960,
 }
 
 sealed class CategoryConverter : JsonConverter<Category>
@@ -146,6 +147,7 @@ sealed class CategoryConverter : JsonConverter<Category>
             "frontier_llm" => Category.FrontierLlm,
             "reasoning_extraction" => Category.ReasoningExtraction,
             "general_harms" => Category.GeneralHarms,
+            "cryptanalysis" => Category.Cryptanalysis,
             _ => (Category)(-1),
         };
     }
@@ -161,6 +163,7 @@ sealed class CategoryConverter : JsonConverter<Category>
                 Category.FrontierLlm => "frontier_llm",
                 Category.ReasoningExtraction => "reasoning_extraction",
                 Category.GeneralHarms => "general_harms",
+                Category.Cryptanalysis => "cryptanalysis",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

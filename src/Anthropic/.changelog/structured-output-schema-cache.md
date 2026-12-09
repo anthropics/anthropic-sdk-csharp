@@ -1,0 +1,3 @@
+perf(helpers): allocate less memory for each structured output call
+
+`CreateJsonFormat<T>` and `CreateBetaJsonFormat<T>` now infer the schema of `T` once and return the same read-only `Schema` on later calls. `StructuredOutput.Parse<T>(JsonElement)` and `StructuredOutputModel.FromJsonElement<T>` no longer copy the element to a string. For an element with invalid UTF-8, they now throw `JsonException`, not `InvalidOperationException`. They do not throw when `T` has no property for that value, or when that property keeps it as raw JSON (`JsonElement`, `object` or extension data). Reading such a value as a string later throws `InvalidOperationException`.

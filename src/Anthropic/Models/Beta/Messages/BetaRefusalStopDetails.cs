@@ -227,6 +227,14 @@ public enum Category
     /// work might sometimes trigger this category.
     /// </summary>
     GeneralHarms = 4,
+
+    /// <summary>
+    /// The request could help with research aimed at breaking widely used cryptography
+    /// deployed in real-world systems, including legacy or deprecated schemes, or
+    /// at solving the math problems that this cryptography relies on. Benign math
+    /// and cybersecurity work can also trigger this category.
+    /// </summary>
+    Cryptanalysis = 1701055960,
 }
 
 sealed class CategoryConverter : JsonConverter<Category>
@@ -244,6 +252,7 @@ sealed class CategoryConverter : JsonConverter<Category>
             "frontier_llm" => Category.FrontierLlm,
             "reasoning_extraction" => Category.ReasoningExtraction,
             "general_harms" => Category.GeneralHarms,
+            "cryptanalysis" => Category.Cryptanalysis,
             _ => (Category)(-1),
         };
     }
@@ -259,6 +268,7 @@ sealed class CategoryConverter : JsonConverter<Category>
                 Category.FrontierLlm => "frontier_llm",
                 Category.ReasoningExtraction => "reasoning_extraction",
                 Category.GeneralHarms => "general_harms",
+                Category.Cryptanalysis => "cryptanalysis",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

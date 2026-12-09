@@ -19,7 +19,7 @@ public sealed class BedrockEventService : IBedrockEventService
         request.Headers.Add("anthropic-beta", "managed-agents-2026-04-01");
     }
 
-    readonly Lazy<IBedrockEventServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<BedrockEventServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IBedrockEventServiceWithRawResponse WithRawResponse
@@ -50,10 +50,10 @@ public sealed class BedrockEventService : IBedrockEventService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -131,6 +131,13 @@ public sealed class BedrockEventServiceWithRawResponse : IBedrockEventServiceWit
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<BedrockEventListParams, BedrockEventListPage> ListCall(
+        BedrockEventListParams parameters
+    )
+    {
         if (parameters.ThreadID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.ThreadID' cannot be null");
@@ -152,10 +159,10 @@ public sealed class BedrockEventServiceWithRawResponse : IBedrockEventServiceWit
                 new("anthropic.session.thread.id", parameters.ThreadID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<BedrockEventListPageResponse>(token)
@@ -164,7 +171,11 @@ public sealed class BedrockEventServiceWithRawResponse : IBedrockEventServiceWit
                 {
                     page.Validate();
                 }
-                return new BedrockEventListPage(this, parameters, page);
+                return new BedrockEventListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }
@@ -217,6 +228,7 @@ public sealed class BedrockEventServiceWithRawResponse : IBedrockEventServiceWit
             await foreach (
                 var betaManagedAgentsStreamBedrockSessionThreadEvents in Sse.Enumerate<BetaManagedAgentsStreamBedrockSessionThreadEvents>(
                     response.RawMessage,
+                    this._client.StreamIdleTimeout,
                     token
                 )
             )

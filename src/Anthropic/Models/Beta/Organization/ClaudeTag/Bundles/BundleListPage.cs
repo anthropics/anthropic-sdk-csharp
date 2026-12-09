@@ -13,12 +13,38 @@ namespace Anthropic.Models.Beta.Organization.ClaudeTag.Bundles;
 /// <summary>
 /// A single page from the paginated endpoint that <see cref="IBundleService.List(BundleListParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class BundleListPage(
-    IBundleServiceWithRawResponse service,
-    BundleListParams parameters,
-    BundleListPageResponse response
-) : IPage<BetaClaudeTagBundle>
+public sealed class BundleListPage : IPage<BetaClaudeTagBundle>
 {
+    readonly BundleListParams parameters;
+    readonly BundleListPageResponse response;
+    readonly Func<BundleListParams, CancellationToken, Task<BundleListPage>> getPage;
+
+    public BundleListPage(
+        IBundleServiceWithRawResponse service,
+        BundleListParams parameters,
+        BundleListPageResponse response
+    )
+        : this(
+            parameters,
+            response,
+            async (next, token) =>
+            {
+                using var nextResponse = await service.List(next, token).ConfigureAwait(false);
+                return await nextResponse.Deserialize(token).ConfigureAwait(false);
+            }
+        ) { }
+
+    internal BundleListPage(
+        BundleListParams parameters,
+        BundleListPageResponse response,
+        Func<BundleListParams, CancellationToken, Task<BundleListPage>> getPage
+    )
+    {
+        this.parameters = parameters;
+        this.response = response;
+        this.getPage = getPage;
+    }
+
     /// <inheritdoc/>
     public IReadOnlyList<BetaClaudeTagBundle> Items
     {
@@ -50,10 +76,8 @@ public sealed class BundleListPage(
     {
         var nextCursor =
             response.NextPage ?? throw new InvalidOperationException("Cannot request next page");
-        using var nextResponse = await service
-            .List(parameters with { Page = nextCursor }, cancellationToken)
+        return await getPage(parameters with { Page = nextCursor }, cancellationToken)
             .ConfigureAwait(false);
-        return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

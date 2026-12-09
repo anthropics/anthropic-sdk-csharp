@@ -10,7 +10,7 @@ public class SummaryServiceTest : TestBase
         var page = await this
             .client.WithQuery("beta=true")
             .Beta.Organization.Analytics.Summaries.List(
-                new() { StartingDate = "2019-12-27" },
+                new() { StartingDate = "2026-09-01" },
                 TestContext.Current.CancellationToken
             );
         page.Validate();

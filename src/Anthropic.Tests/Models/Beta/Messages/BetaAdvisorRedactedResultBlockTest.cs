@@ -11,12 +11,13 @@ public class BetaAdvisorRedactedResultBlockTest : TestBase
     {
         var model = new BetaAdvisorRedactedResultBlock
         {
-            EncryptedContent = "encrypted_content",
-            StopReason = "stop_reason",
+            EncryptedContent = "EqQBCkYIBRgCIiQ5ZjE0N2M2OC0yYWIxLTRkZTktYjA3ZC1hZTUyMzkxYjhkMmU",
+            StopReason = "end_turn",
         };
 
-        string expectedEncryptedContent = "encrypted_content";
-        string expectedStopReason = "stop_reason";
+        string expectedEncryptedContent =
+            "EqQBCkYIBRgCIiQ5ZjE0N2M2OC0yYWIxLTRkZTktYjA3ZC1hZTUyMzkxYjhkMmU";
+        string expectedStopReason = "end_turn";
         JsonElement expectedType = JsonSerializer.SerializeToElement("advisor_redacted_result");
 
         Assert.Equal(expectedEncryptedContent, model.EncryptedContent);
@@ -29,8 +30,8 @@ public class BetaAdvisorRedactedResultBlockTest : TestBase
     {
         var model = new BetaAdvisorRedactedResultBlock
         {
-            EncryptedContent = "encrypted_content",
-            StopReason = "stop_reason",
+            EncryptedContent = "EqQBCkYIBRgCIiQ5ZjE0N2M2OC0yYWIxLTRkZTktYjA3ZC1hZTUyMzkxYjhkMmU",
+            StopReason = "end_turn",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -47,8 +48,8 @@ public class BetaAdvisorRedactedResultBlockTest : TestBase
     {
         var model = new BetaAdvisorRedactedResultBlock
         {
-            EncryptedContent = "encrypted_content",
-            StopReason = "stop_reason",
+            EncryptedContent = "EqQBCkYIBRgCIiQ5ZjE0N2M2OC0yYWIxLTRkZTktYjA3ZC1hZTUyMzkxYjhkMmU",
+            StopReason = "end_turn",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -58,8 +59,9 @@ public class BetaAdvisorRedactedResultBlockTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        string expectedEncryptedContent = "encrypted_content";
-        string expectedStopReason = "stop_reason";
+        string expectedEncryptedContent =
+            "EqQBCkYIBRgCIiQ5ZjE0N2M2OC0yYWIxLTRkZTktYjA3ZC1hZTUyMzkxYjhkMmU";
+        string expectedStopReason = "end_turn";
         JsonElement expectedType = JsonSerializer.SerializeToElement("advisor_redacted_result");
 
         Assert.Equal(expectedEncryptedContent, deserialized.EncryptedContent);
@@ -72,8 +74,8 @@ public class BetaAdvisorRedactedResultBlockTest : TestBase
     {
         var model = new BetaAdvisorRedactedResultBlock
         {
-            EncryptedContent = "encrypted_content",
-            StopReason = "stop_reason",
+            EncryptedContent = "EqQBCkYIBRgCIiQ5ZjE0N2M2OC0yYWIxLTRkZTktYjA3ZC1hZTUyMzkxYjhkMmU",
+            StopReason = "end_turn",
         };
 
         model.Validate();
@@ -84,8 +86,8 @@ public class BetaAdvisorRedactedResultBlockTest : TestBase
     {
         var model = new BetaAdvisorRedactedResultBlock
         {
-            EncryptedContent = "encrypted_content",
-            StopReason = "stop_reason",
+            EncryptedContent = "EqQBCkYIBRgCIiQ5ZjE0N2M2OC0yYWIxLTRkZTktYjA3ZC1hZTUyMzkxYjhkMmU",
+            StopReason = "end_turn",
         };
 
         BetaAdvisorRedactedResultBlock copied = new(model);

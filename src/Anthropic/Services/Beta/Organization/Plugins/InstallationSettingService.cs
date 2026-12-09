@@ -17,7 +17,7 @@ public sealed class InstallationSettingService : IInstallationSettingService
         request.Headers.Add("anthropic-beta", "ce-plugins-2026-09-01");
     }
 
-    readonly Lazy<IInstallationSettingServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<InstallationSettingServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IInstallationSettingServiceWithRawResponse WithRawResponse
@@ -48,10 +48,10 @@ public sealed class InstallationSettingService : IInstallationSettingService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -72,10 +72,10 @@ public sealed class InstallationSettingService : IInstallationSettingService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Remove(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RemoveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -94,10 +94,10 @@ public sealed class InstallationSettingService : IInstallationSettingService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Set(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.SetCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -136,6 +136,13 @@ public sealed class InstallationSettingServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<InstallationSettingListParams, InstallationSettingListPage> ListCall(
+        InstallationSettingListParams parameters
+    )
+    {
         if (parameters.PluginID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.PluginID' cannot be null");
@@ -149,10 +156,10 @@ public sealed class InstallationSettingServiceWithRawResponse
             SpanName = "anthropic.organization.plugins.installation_settings.list",
             SpanResourceIds = [new("anthropic.organization.plugin.id", parameters.PluginID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<InstallationSettingListPageResponse>(token)
@@ -161,7 +168,11 @@ public sealed class InstallationSettingServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new InstallationSettingListPage(this, parameters, page);
+                return new InstallationSettingListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }
@@ -184,6 +195,14 @@ public sealed class InstallationSettingServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RemoveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<
+        InstallationSettingRemoveParams,
+        BetaDeletedPluginInstallationSetting
+    > RemoveCall(InstallationSettingRemoveParams parameters)
+    {
         if (parameters.Target == null)
         {
             throw new AnthropicInvalidDataException("'parameters.Target' cannot be null");
@@ -201,10 +220,10 @@ public sealed class InstallationSettingServiceWithRawResponse
                 new("anthropic.organization.plugin.installation_setting.id", parameters.Target),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaDeletedPluginInstallationSetting = await response
                     .Deserialize<BetaDeletedPluginInstallationSetting>(token)
@@ -234,6 +253,13 @@ public sealed class InstallationSettingServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.SetCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<InstallationSettingSetParams, BetaPluginInstallationSetting> SetCall(
+        InstallationSettingSetParams parameters
+    )
+    {
         if (parameters.Target == null)
         {
             throw new AnthropicInvalidDataException("'parameters.Target' cannot be null");
@@ -251,10 +277,10 @@ public sealed class InstallationSettingServiceWithRawResponse
                 new("anthropic.organization.plugin.installation_setting.id", parameters.Target),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaPluginInstallationSetting = await response
                     .Deserialize<BetaPluginInstallationSetting>(token)

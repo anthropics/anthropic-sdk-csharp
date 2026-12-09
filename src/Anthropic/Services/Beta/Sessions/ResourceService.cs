@@ -17,7 +17,7 @@ public sealed class ResourceService : IResourceService
         request.Headers.Add("anthropic-beta", "managed-agents-2026-04-01");
     }
 
-    readonly Lazy<IResourceServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<ResourceServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IResourceServiceWithRawResponse WithRawResponse
@@ -46,10 +46,10 @@ public sealed class ResourceService : IResourceService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -68,10 +68,10 @@ public sealed class ResourceService : IResourceService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Update(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.UpdateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -90,10 +90,10 @@ public sealed class ResourceService : IResourceService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -114,10 +114,10 @@ public sealed class ResourceService : IResourceService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Delete(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.DeleteCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -136,10 +136,10 @@ public sealed class ResourceService : IResourceService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Add(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.AddCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -175,6 +175,13 @@ public sealed class ResourceServiceWithRawResponse : IResourceServiceWithRawResp
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ResourceRetrieveParams, ResourceRetrieveResponse> RetrieveCall(
+        ResourceRetrieveParams parameters
+    )
+    {
         if (parameters.ResourceID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.ResourceID' cannot be null");
@@ -192,10 +199,10 @@ public sealed class ResourceServiceWithRawResponse : IResourceServiceWithRawResp
                 new("anthropic.session.resource.id", parameters.ResourceID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var resource = await response
                     .Deserialize<ResourceRetrieveResponse>(token)
@@ -225,6 +232,13 @@ public sealed class ResourceServiceWithRawResponse : IResourceServiceWithRawResp
         CancellationToken cancellationToken = default
     )
     {
+        return await this.UpdateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ResourceUpdateParams, ResourceUpdateResponse> UpdateCall(
+        ResourceUpdateParams parameters
+    )
+    {
         if (parameters.ResourceID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.ResourceID' cannot be null");
@@ -242,10 +256,10 @@ public sealed class ResourceServiceWithRawResponse : IResourceServiceWithRawResp
                 new("anthropic.session.resource.id", parameters.ResourceID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var resource = await response
                     .Deserialize<ResourceUpdateResponse>(token)
@@ -275,6 +289,11 @@ public sealed class ResourceServiceWithRawResponse : IResourceServiceWithRawResp
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ResourceListParams, ResourceListPage> ListCall(ResourceListParams parameters)
+    {
         if (parameters.SessionID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.SessionID' cannot be null");
@@ -288,10 +307,10 @@ public sealed class ResourceServiceWithRawResponse : IResourceServiceWithRawResp
             SpanName = "anthropic.sessions.resources.list",
             SpanResourceIds = [new("anthropic.session.id", parameters.SessionID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<ResourceListPageResponse>(token)
@@ -300,7 +319,11 @@ public sealed class ResourceServiceWithRawResponse : IResourceServiceWithRawResp
                 {
                     page.Validate();
                 }
-                return new ResourceListPage(this, parameters, page);
+                return new ResourceListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }
@@ -323,6 +346,13 @@ public sealed class ResourceServiceWithRawResponse : IResourceServiceWithRawResp
         CancellationToken cancellationToken = default
     )
     {
+        return await this.DeleteCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ResourceDeleteParams, BetaManagedAgentsDeleteSessionResource> DeleteCall(
+        ResourceDeleteParams parameters
+    )
+    {
         if (parameters.ResourceID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.ResourceID' cannot be null");
@@ -340,10 +370,10 @@ public sealed class ResourceServiceWithRawResponse : IResourceServiceWithRawResp
                 new("anthropic.session.resource.id", parameters.ResourceID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsDeleteSessionResource = await response
                     .Deserialize<BetaManagedAgentsDeleteSessionResource>(token)
@@ -373,6 +403,13 @@ public sealed class ResourceServiceWithRawResponse : IResourceServiceWithRawResp
         CancellationToken cancellationToken = default
     )
     {
+        return await this.AddCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ResourceAddParams, BetaManagedAgentsFileResource> AddCall(
+        ResourceAddParams parameters
+    )
+    {
         if (parameters.SessionID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.SessionID' cannot be null");
@@ -386,10 +423,10 @@ public sealed class ResourceServiceWithRawResponse : IResourceServiceWithRawResp
             SpanName = "anthropic.sessions.resources.add",
             SpanResourceIds = [new("anthropic.session.id", parameters.SessionID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsFileResource = await response
                     .Deserialize<BetaManagedAgentsFileResource>(token)

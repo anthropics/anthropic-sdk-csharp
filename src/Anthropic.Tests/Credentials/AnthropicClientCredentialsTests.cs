@@ -256,6 +256,7 @@ public class AnthropicClientCredentialsTests
             nameof(ClientOptions.ResponseValidation),
             nameof(ClientOptions.MaxRetries),
             nameof(ClientOptions.Timeout),
+            nameof(ClientOptions.StreamIdleTimeout),
             nameof(ClientOptions.OpenTelemetry),
             nameof(ClientOptions.OpenTelemetryRequest),
             nameof(ClientOptions.ExtraHeaders),

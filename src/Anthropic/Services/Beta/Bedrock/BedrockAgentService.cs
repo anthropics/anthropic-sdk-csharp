@@ -18,7 +18,7 @@ public sealed class BedrockAgentService : IBedrockAgentService
         request.Headers.Add("anthropic-beta", "managed-agents-2026-04-01");
     }
 
-    readonly Lazy<IBedrockAgentServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<BedrockAgentServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IBedrockAgentServiceWithRawResponse WithRawResponse
@@ -56,10 +56,10 @@ public sealed class BedrockAgentService : IBedrockAgentService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Create(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.CreateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -68,10 +68,10 @@ public sealed class BedrockAgentService : IBedrockAgentService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -92,10 +92,10 @@ public sealed class BedrockAgentService : IBedrockAgentService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Update(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.UpdateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -116,10 +116,10 @@ public sealed class BedrockAgentService : IBedrockAgentService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -128,10 +128,10 @@ public sealed class BedrockAgentService : IBedrockAgentService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Archive(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ArchiveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -179,6 +179,13 @@ public sealed class BedrockAgentServiceWithRawResponse : IBedrockAgentServiceWit
         CancellationToken cancellationToken = default
     )
     {
+        return await this.CreateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<BedrockAgentCreateParams, BetaManagedAgentsBedrockAgent> CreateCall(
+        BedrockAgentCreateParams parameters
+    )
+    {
         HttpRequest<BedrockAgentCreateParams> request = new()
         {
             Method = HttpMethod.Post,
@@ -190,10 +197,10 @@ public sealed class BedrockAgentServiceWithRawResponse : IBedrockAgentServiceWit
             },
             SpanName = "anthropic.agents.create",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsBedrockAgent = await response
                     .Deserialize<BetaManagedAgentsBedrockAgent>(token)
@@ -219,6 +226,13 @@ public sealed class BedrockAgentServiceWithRawResponse : IBedrockAgentServiceWit
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<BedrockAgentRetrieveParams, BetaManagedAgentsBedrockAgent> RetrieveCall(
+        BedrockAgentRetrieveParams parameters
+    )
+    {
         if (parameters.AgentID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.AgentID' cannot be null");
@@ -236,10 +250,10 @@ public sealed class BedrockAgentServiceWithRawResponse : IBedrockAgentServiceWit
             SpanName = "anthropic.agents.retrieve",
             SpanResourceIds = [new("gen_ai.agent.id", parameters.AgentID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsBedrockAgent = await response
                     .Deserialize<BetaManagedAgentsBedrockAgent>(token)
@@ -271,6 +285,13 @@ public sealed class BedrockAgentServiceWithRawResponse : IBedrockAgentServiceWit
         CancellationToken cancellationToken = default
     )
     {
+        return await this.UpdateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<BedrockAgentUpdateParams, BetaManagedAgentsBedrockAgent> UpdateCall(
+        BedrockAgentUpdateParams parameters
+    )
+    {
         if (parameters.AgentID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.AgentID' cannot be null");
@@ -288,10 +309,10 @@ public sealed class BedrockAgentServiceWithRawResponse : IBedrockAgentServiceWit
             SpanName = "anthropic.agents.update",
             SpanResourceIds = [new("gen_ai.agent.id", parameters.AgentID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsBedrockAgent = await response
                     .Deserialize<BetaManagedAgentsBedrockAgent>(token)
@@ -323,6 +344,13 @@ public sealed class BedrockAgentServiceWithRawResponse : IBedrockAgentServiceWit
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<BedrockAgentListParams, BedrockAgentListPage> ListCall(
+        BedrockAgentListParams? parameters
+    )
+    {
         parameters ??= new();
 
         HttpRequest<BedrockAgentListParams> request = new()
@@ -336,10 +364,10 @@ public sealed class BedrockAgentServiceWithRawResponse : IBedrockAgentServiceWit
             },
             SpanName = "anthropic.agents.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<BedrockAgentListPageResponse>(token)
@@ -348,7 +376,11 @@ public sealed class BedrockAgentServiceWithRawResponse : IBedrockAgentServiceWit
                 {
                     page.Validate();
                 }
-                return new BedrockAgentListPage(this, parameters, page);
+                return new BedrockAgentListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }
@@ -357,6 +389,13 @@ public sealed class BedrockAgentServiceWithRawResponse : IBedrockAgentServiceWit
     public async Task<HttpResponse<BetaManagedAgentsBedrockAgent>> Archive(
         BedrockAgentArchiveParams parameters,
         CancellationToken cancellationToken = default
+    )
+    {
+        return await this.ArchiveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<BedrockAgentArchiveParams, BetaManagedAgentsBedrockAgent> ArchiveCall(
+        BedrockAgentArchiveParams parameters
     )
     {
         if (parameters.AgentID == null)
@@ -376,10 +415,10 @@ public sealed class BedrockAgentServiceWithRawResponse : IBedrockAgentServiceWit
             SpanName = "anthropic.agents.archive",
             SpanResourceIds = [new("gen_ai.agent.id", parameters.AgentID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsBedrockAgent = await response
                     .Deserialize<BetaManagedAgentsBedrockAgent>(token)

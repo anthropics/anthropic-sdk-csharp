@@ -55,6 +55,33 @@ public record class DeploymentUpdateParams : ParamsBase
     }
 
     /// <summary>
+    /// Whether the agent in future sessions can keep working and respond to messages
+    /// while its tool calls run. With `enabled`, the request gets a 400 if a model
+    /// that the agent can use does not support async tools. Omit to preserve; cannot
+    /// be null. Applies from the next run.
+    /// </summary>
+    public BetaManagedAgentsSessionAsyncToolsParams? AsyncTools
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<BetaManagedAgentsSessionAsyncToolsParams>(
+                "async_tools"
+            );
+        }
+        init
+        {
+            if (value == null)
+            {
+                this._rawBodyData.Remove("async_tools");
+                return;
+            }
+
+            this._rawBodyData.Set("async_tools", value);
+        }
+    }
+
+    /// <summary>
     /// Spend ceiling for future sessions. Full replacement. Omit to preserve; send
     /// null to clear (sessions created afterwards are uncapped). The deployment agent's
     /// model must have a public list price, or the request is rejected; a multiagent

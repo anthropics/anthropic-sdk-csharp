@@ -11,16 +11,23 @@ public class BetaCodeExecutionToolResultBlockTest : TestBase
     {
         var model = new BetaCodeExecutionToolResultBlock
         {
-            Content = new BetaCodeExecutionToolResultError(
-                BetaCodeExecutionToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new BetaCodeExecutionResultBlock()
+            {
+                Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+                ReturnCode = 0,
+                Stderr = "",
+                Stdout = "Mean: 5.5\nStandard deviation: 2.87\nSaved histogram.png\n",
+            },
             ToolUseID = "srvtoolu_c",
         };
 
-        BetaCodeExecutionToolResultBlockContent expectedContent =
-            new BetaCodeExecutionToolResultError(
-                BetaCodeExecutionToolResultErrorCode.InvalidToolInput
-            );
+        BetaCodeExecutionToolResultBlockContent expectedContent = new BetaCodeExecutionResultBlock()
+        {
+            Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+            ReturnCode = 0,
+            Stderr = "",
+            Stdout = "Mean: 5.5\nStandard deviation: 2.87\nSaved histogram.png\n",
+        };
         string expectedToolUseID = "srvtoolu_c";
         JsonElement expectedType = JsonSerializer.SerializeToElement("code_execution_tool_result");
 
@@ -34,9 +41,13 @@ public class BetaCodeExecutionToolResultBlockTest : TestBase
     {
         var model = new BetaCodeExecutionToolResultBlock
         {
-            Content = new BetaCodeExecutionToolResultError(
-                BetaCodeExecutionToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new BetaCodeExecutionResultBlock()
+            {
+                Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+                ReturnCode = 0,
+                Stderr = "",
+                Stdout = "Mean: 5.5\nStandard deviation: 2.87\nSaved histogram.png\n",
+            },
             ToolUseID = "srvtoolu_c",
         };
 
@@ -54,9 +65,13 @@ public class BetaCodeExecutionToolResultBlockTest : TestBase
     {
         var model = new BetaCodeExecutionToolResultBlock
         {
-            Content = new BetaCodeExecutionToolResultError(
-                BetaCodeExecutionToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new BetaCodeExecutionResultBlock()
+            {
+                Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+                ReturnCode = 0,
+                Stderr = "",
+                Stdout = "Mean: 5.5\nStandard deviation: 2.87\nSaved histogram.png\n",
+            },
             ToolUseID = "srvtoolu_c",
         };
 
@@ -67,10 +82,13 @@ public class BetaCodeExecutionToolResultBlockTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        BetaCodeExecutionToolResultBlockContent expectedContent =
-            new BetaCodeExecutionToolResultError(
-                BetaCodeExecutionToolResultErrorCode.InvalidToolInput
-            );
+        BetaCodeExecutionToolResultBlockContent expectedContent = new BetaCodeExecutionResultBlock()
+        {
+            Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+            ReturnCode = 0,
+            Stderr = "",
+            Stdout = "Mean: 5.5\nStandard deviation: 2.87\nSaved histogram.png\n",
+        };
         string expectedToolUseID = "srvtoolu_c";
         JsonElement expectedType = JsonSerializer.SerializeToElement("code_execution_tool_result");
 
@@ -84,9 +102,13 @@ public class BetaCodeExecutionToolResultBlockTest : TestBase
     {
         var model = new BetaCodeExecutionToolResultBlock
         {
-            Content = new BetaCodeExecutionToolResultError(
-                BetaCodeExecutionToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new BetaCodeExecutionResultBlock()
+            {
+                Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+                ReturnCode = 0,
+                Stderr = "",
+                Stdout = "Mean: 5.5\nStandard deviation: 2.87\nSaved histogram.png\n",
+            },
             ToolUseID = "srvtoolu_c",
         };
 
@@ -98,9 +120,13 @@ public class BetaCodeExecutionToolResultBlockTest : TestBase
     {
         var model = new BetaCodeExecutionToolResultBlock
         {
-            Content = new BetaCodeExecutionToolResultError(
-                BetaCodeExecutionToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new BetaCodeExecutionResultBlock()
+            {
+                Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+                ReturnCode = 0,
+                Stderr = "",
+                Stdout = "Mean: 5.5\nStandard deviation: 2.87\nSaved histogram.png\n",
+            },
             ToolUseID = "srvtoolu_c",
         };
 

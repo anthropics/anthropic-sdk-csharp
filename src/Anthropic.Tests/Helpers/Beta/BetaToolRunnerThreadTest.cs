@@ -583,6 +583,73 @@ public class BetaToolRunnerThreadTest
         Assert.Equal(7, transport.JsonBodies[5]["messages"]!.AsArray().Count);
     }
 
+    /// <summary>What a caller does with each reply but the final one of a run.</summary>
+    static Action<BetaToolRunner, BetaMessage> AfterReplyNamed(string name)
+    {
+        var kept = new List<BetaMessageParam> { User("Weather?") };
+        void SetParams(BetaToolRunner runner, BetaMessage reply, long maxTokens)
+        {
+            kept.Add(Copy(reply));
+            kept.Add(Mine(Calls(reply)));
+            runner.SetParams(Params() with { Messages = [.. kept], MaxTokens = maxTokens });
+        }
+
+        return name switch
+        {
+            "params with another field after the replay" => (runner, reply) =>
+                SetParams(runner, reply, reply.ID == "msg_a" ? 1024 : 2048),
+            "params with other messages" => (runner, reply) => SetParams(runner, reply, 1024),
+            "pushed messages" => (runner, reply) =>
+                runner.PushMessages(Copy(reply), Mine(Calls(reply))),
+            "added tool" => (runner, reply) =>
+                runner.AddTools(Tool($"tool_after_{reply.ID}", new Counter())),
+            "nothing" => (_, _) => { },
+            _ => throw new ArgumentOutOfRangeException(nameof(name), name, null),
+        };
+    }
+
+    [Theory]
+    [InlineData("params with another field after the replay", false, true)]
+    [InlineData("params with another field after the replay", true, true)]
+    [InlineData("params with other messages", false, false)]
+    [InlineData("params with other messages", true, false)]
+    [InlineData("pushed messages", false, false)]
+    [InlineData("pushed messages", true, false)]
+    [InlineData("added tool", false, false)]
+    [InlineData("added tool", true, false)]
+    [InlineData("nothing", false, false)]
+    [InlineData("nothing", true, false)]
+    public async Task ThreadGoneAgainRightAfterAReplayStopsThreadingOnlyWithTheSameRequestFields(
+        string name,
+        bool streaming,
+        bool changesTheRequestFields
+    )
+    {
+        var transport = Replies(streaming, ToolUse("msg_a", "toolu_1"))
+            .EnqueueJson(404, ThreadError("thread_not_found"));
+        EnqueueReplies(transport, streaming, ToolUse("msg_b", "toolu_2"))
+            .EnqueueJson(404, ThreadError("thread_not_found"));
+        EnqueueReplies(transport, streaming, ToolUse("msg_c", "toolu_3"), Final("msg_d"));
+        var runner = Messages(transport).ToolRunner(Params(), [Tool("get_weather", new Counter())]);
+        var afterReply = AfterReplyNamed(name);
+
+        await RunReplies(runner, streaming, reply => afterReply(runner, reply));
+
+        Assert.Equal(6, transport.RequestCount);
+        AssertCreate(transport.JsonBodies[2]);
+        AssertContinue(transport.JsonBodies[3], "msg_b");
+        if (changesTheRequestFields)
+        {
+            AssertCreate(transport.JsonBodies[4]);
+            Assert.Equal(2048, transport.JsonBodies[4]["max_tokens"]!.GetValue<long>());
+            AssertContinue(transport.JsonBodies[5], "msg_c");
+            return;
+        }
+
+        Assert.False(transport.JsonBodies[4].ContainsKey("thread"));
+        Assert.False(transport.JsonBodies[5].ContainsKey("thread"));
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]

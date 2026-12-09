@@ -13,12 +13,46 @@ namespace Anthropic.Models.Beta.Bedrock.MemoryStores.MemoryVersions;
 /// <summary>
 /// A single page from the paginated endpoint that <see cref="IBedrockMemoryVersionService.List(BedrockMemoryVersionListParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class BedrockMemoryVersionListPage(
-    IBedrockMemoryVersionServiceWithRawResponse service,
-    BedrockMemoryVersionListParams parameters,
-    BedrockMemoryVersionListPageResponse response
-) : IPage<BetaManagedAgentsBedrockMemoryVersion>
+public sealed class BedrockMemoryVersionListPage : IPage<BetaManagedAgentsBedrockMemoryVersion>
 {
+    readonly BedrockMemoryVersionListParams parameters;
+    readonly BedrockMemoryVersionListPageResponse response;
+    readonly Func<
+        BedrockMemoryVersionListParams,
+        CancellationToken,
+        Task<BedrockMemoryVersionListPage>
+    > getPage;
+
+    public BedrockMemoryVersionListPage(
+        IBedrockMemoryVersionServiceWithRawResponse service,
+        BedrockMemoryVersionListParams parameters,
+        BedrockMemoryVersionListPageResponse response
+    )
+        : this(
+            parameters,
+            response,
+            async (next, token) =>
+            {
+                using var nextResponse = await service.List(next, token).ConfigureAwait(false);
+                return await nextResponse.Deserialize(token).ConfigureAwait(false);
+            }
+        ) { }
+
+    internal BedrockMemoryVersionListPage(
+        BedrockMemoryVersionListParams parameters,
+        BedrockMemoryVersionListPageResponse response,
+        Func<
+            BedrockMemoryVersionListParams,
+            CancellationToken,
+            Task<BedrockMemoryVersionListPage>
+        > getPage
+    )
+    {
+        this.parameters = parameters;
+        this.response = response;
+        this.getPage = getPage;
+    }
+
     /// <inheritdoc/>
     public IReadOnlyList<BetaManagedAgentsBedrockMemoryVersion> Items
     {
@@ -53,10 +87,8 @@ public sealed class BedrockMemoryVersionListPage(
     {
         var nextCursor =
             response.NextPage ?? throw new InvalidOperationException("Cannot request next page");
-        using var nextResponse = await service
-            .List(parameters with { Page = nextCursor }, cancellationToken)
+        return await getPage(parameters with { Page = nextCursor }, cancellationToken)
             .ConfigureAwait(false);
-        return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

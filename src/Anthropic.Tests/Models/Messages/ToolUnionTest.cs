@@ -486,6 +486,17 @@ public class ToolUnionTest : TestBase
     }
 
     [Fact]
+    public void WaitTool20261101ValidationWorks()
+    {
+        ToolUnion value = new WaitTool20261101()
+        {
+            CacheControl = new() { Ttl = Ttl.Ttl5m },
+            MaxWaitSeconds = 1,
+        };
+        value.Validate();
+    }
+
+    [Fact]
     public void ToolSerializationRoundtripWorks()
     {
         ToolUnion value = new Tool()
@@ -1078,6 +1089,23 @@ public class ToolUnionTest : TestBase
             CacheControl = new() { Ttl = Ttl.Ttl5m },
             DeferLoading = true,
             Strict = true,
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ToolUnion>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void WaitTool20261101SerializationRoundtripWorks()
+    {
+        ToolUnion value = new WaitTool20261101()
+        {
+            CacheControl = new() { Ttl = Ttl.Ttl5m },
+            MaxWaitSeconds = 1,
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ToolUnion>(

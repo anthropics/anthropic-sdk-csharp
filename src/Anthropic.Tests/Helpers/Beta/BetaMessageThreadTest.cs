@@ -356,7 +356,14 @@ public class BetaMessageThreadTest
             .EnqueueJson(200, Reply("msg_c"))
             .EnqueueJson(200, Reply("msg_d"));
         var thread = Messages(transport)
-            .Thread(Params() with { System = "Be brief.", UnsupportedRequestBehavior = behavior });
+            .Thread(
+                Params() with
+                {
+                    System = "Be brief.",
+                    Tools = [WeatherTool()],
+                    UnsupportedRequestBehavior = behavior,
+                }
+            );
         foreach (var text in new[] { "m1", "m2", "m3", "m4" })
         {
             await thread.Send(User(text), TestContext.Current.CancellationToken);
@@ -419,6 +426,235 @@ public class BetaMessageThreadTest
         AssertContinue(transport.JsonBodies[last - 2], "msg_c");
         AssertCreate(transport.JsonBodies[last - 1]);
         AssertContinue(transport.JsonBodies[last], "msg_d");
+    }
+
+    static BetaMessageThread ThreadThatContinuesUnthreaded(FakeTransport transport) =>
+        Messages(transport)
+            .Thread(
+                Params() with
+                {
+                    UnsupportedRequestBehavior = BetaUnsupportedRequestBehavior.ContinueUnthreaded,
+                }
+            );
+
+    static ThreadSendParams MoreTokens(ThreadSendParams fields) => fields with { MaxTokens = 2048 };
+
+    static Func<ThreadSendParams, ThreadSendParams> Thinking(string thinking) =>
+        fields =>
+        {
+            var body = fields.RawBodyData.ToDictionary(field => field.Key, field => field.Value);
+            body["max_tokens"] = JsonSerializer.SerializeToElement(4096);
+            body["thinking"] = JsonSerializer.Deserialize<JsonElement>(thinking);
+            return ThreadSendParams.FromRawUnchecked(
+                fields.RawHeaderData,
+                fields.RawQueryData,
+                body
+            );
+        };
+
+    /// <summary>What a caller does around a turn that replaces a thread the API did not find.</summary>
+    sealed class AroundAReplay(
+        bool changesTheRequestFields,
+        Func<ThreadSendParams, ThreadSendParams>? onTheReplayedTurn = null,
+        Action<BetaMessageThread>? beforeTheNextTurn = null,
+        Func<ThreadSendParams, ThreadSendParams>? onTheNextTurn = null
+    )
+    {
+        public bool ChangesTheRequestFields => changesTheRequestFields;
+
+        public Func<ThreadSendParams, ThreadSendParams>? OnTheReplayedTurn => onTheReplayedTurn;
+
+        public Action<BetaMessageThread>? BeforeTheNextTurn => beforeTheNextTurn;
+
+        public Func<ThreadSendParams, ThreadSendParams>? OnTheNextTurn => onTheNextTurn;
+    }
+
+    static readonly Dictionary<string, AroundAReplay> s_aroundAReplay = new()
+    {
+        ["update"] = new(true, beforeTheNextTurn: thread => thread.Update(MoreTokens)),
+        ["override on the replayed turn"] = new(true, onTheReplayedTurn: MoreTokens),
+        ["override on the next turn"] = new(true, onTheNextTurn: MoreTokens),
+        ["nothing"] = new(false),
+        ["update to the same value"] = new(
+            false,
+            beforeTheNextTurn: thread => thread.Update(fields => fields with { MaxTokens = 1024 })
+        ),
+        ["update that returns what it was given"] = new(
+            false,
+            beforeTheNextTurn: thread => thread.Update(fields => fields)
+        ),
+        ["override that returns what it was given"] = new(false, onTheNextTurn: fields => fields),
+        ["same override on both turns"] = new(
+            false,
+            onTheReplayedTurn: MoreTokens,
+            onTheNextTurn: MoreTokens
+        ),
+        ["same override with its keys in another order"] = new(
+            false,
+            onTheReplayedTurn: Thinking("""{"type":"enabled","budget_tokens":1024}"""),
+            onTheNextTurn: Thinking("""{"budget_tokens":1024,"type":"enabled"}""")
+        ),
+        ["appended message"] = new(false, beforeTheNextTurn: thread => thread.Append(User("More"))),
+    };
+
+    public static TheoryData<string, string> AroundAReplayCases()
+    {
+        var data = new TheoryData<string, string>();
+        foreach (var name in s_aroundAReplay.Keys)
+        {
+            data.Add(name, "Send");
+            data.Add(name, "SendStreaming");
+        }
+        return data;
+    }
+
+    [Theory]
+    [MemberData(nameof(AroundAReplayCases))]
+    public async Task ThreadNotFoundAgainRightAfterAReplayStopsThreadingOnlyWithTheSameRequestFields(
+        string name,
+        string entryPoint
+    )
+    {
+        var caller = s_aroundAReplay[name];
+        var transport = new FakeTransport();
+        EnqueueReply(transport, entryPoint, "msg_a")
+            .EnqueueJson(404, ThreadError("thread_not_found"));
+        EnqueueReply(transport, entryPoint, "msg_b")
+            .EnqueueJson(404, ThreadError("thread_not_found"));
+        EnqueueReply(transport, entryPoint, "msg_c");
+        EnqueueReply(transport, entryPoint, "msg_d");
+        var thread = ThreadThatContinuesUnthreaded(transport);
+
+        await Turn(thread, entryPoint, [User("m1")]);
+        await Turn(thread, entryPoint, [User("m2")], caller.OnTheReplayedTurn);
+        caller.BeforeTheNextTurn?.Invoke(thread);
+        await Turn(thread, entryPoint, [User("m3")], caller.OnTheNextTurn);
+        await Turn(thread, entryPoint, [User("m4")]);
+
+        Assert.Equal(6, transport.RequestCount);
+        AssertCreate(transport.JsonBodies[2]);
+        AssertContinue(transport.JsonBodies[3], "msg_b");
+        if (caller.ChangesTheRequestFields)
+        {
+            AssertCreate(transport.JsonBodies[4]);
+            AssertContinue(transport.JsonBodies[5], "msg_c");
+            return;
+        }
+
+        Assert.False(transport.JsonBodies[4].ContainsKey("thread"));
+        Assert.False(transport.JsonBodies[5].ContainsKey("thread"));
+    }
+
+    [Fact]
+    public async Task ThreadNotFoundOnEveryTurnStopsThreadingOnceTheRequestFieldsStayTheSame()
+    {
+        var transport = Replies(Reply("msg_a"))
+            .EnqueueJson(404, ThreadError("thread_not_found"))
+            .EnqueueJson(200, Reply("msg_b"))
+            .EnqueueJson(404, ThreadError("thread_not_found"))
+            .EnqueueJson(200, Reply("msg_c"))
+            .EnqueueJson(404, ThreadError("thread_not_found"))
+            .EnqueueJson(200, Reply("msg_d"));
+        var thread = ThreadThatContinuesUnthreaded(transport);
+
+        await thread.Send(User("m1"), TestContext.Current.CancellationToken);
+        thread.Update(MoreTokens);
+        await thread.Send(User("m2"), TestContext.Current.CancellationToken);
+        thread.Update(fields => fields with { MaxTokens = 1024 });
+        await thread.Send(User("m3"), TestContext.Current.CancellationToken);
+        await thread.Send(User("m4"), TestContext.Current.CancellationToken);
+
+        Assert.Equal(7, transport.RequestCount);
+        AssertCreate(transport.JsonBodies[2]);
+        Assert.Equal(2048, transport.JsonBodies[2]["max_tokens"]!.GetValue<long>());
+        AssertContinue(transport.JsonBodies[3], "msg_b");
+        AssertCreate(transport.JsonBodies[4]);
+        Assert.Equal(1024, transport.JsonBodies[4]["max_tokens"]!.GetValue<long>());
+        AssertContinue(transport.JsonBodies[5], "msg_c");
+        Assert.False(transport.JsonBodies[6].ContainsKey("thread"));
+        Assert.Null(thread.PreviousMessageID);
+    }
+
+    [Fact]
+    public async Task UpdateWhileAReplayStreamsChangesTheRequestFieldsOfTheNextTurn()
+    {
+        var transport = Replies(Reply("msg_a"))
+            .EnqueueJson(404, ThreadError("thread_not_found"))
+            .EnqueueSse(WholeStream("msg_b"))
+            .EnqueueJson(404, ThreadError("thread_not_found"))
+            .EnqueueJson(200, Reply("msg_c"))
+            .EnqueueJson(200, Reply("msg_d"));
+        var thread = ThreadThatContinuesUnthreaded(transport);
+        await thread.Send(User("m1"), TestContext.Current.CancellationToken);
+
+        await foreach (
+            var streamEvent in thread.SendStreaming(
+                User("m2"),
+                TestContext.Current.CancellationToken
+            )
+        )
+        {
+            if (streamEvent.Json.GetProperty("type").GetString() == "message_start")
+            {
+                thread.Update(MoreTokens);
+            }
+        }
+        await thread.Send(User("m3"), TestContext.Current.CancellationToken);
+        await thread.Send(User("m4"), TestContext.Current.CancellationToken);
+
+        Assert.Equal(1024, transport.JsonBodies[2]["max_tokens"]!.GetValue<long>());
+        AssertContinue(transport.JsonBodies[3], "msg_b");
+        Assert.Equal(2048, transport.JsonBodies[3]["max_tokens"]!.GetValue<long>());
+        AssertCreate(transport.JsonBodies[4]);
+        AssertContinue(transport.JsonBodies[5], "msg_c");
+    }
+
+    [Fact]
+    public async Task ReplayThatFailedCountsWithTheRequestFieldsOfTheTurnThatSendsItAgain()
+    {
+        var transport = Replies(Reply("msg_a"))
+            .EnqueueJson(404, ThreadError("thread_not_found"))
+            .EnqueueJson(500, ThreadError(null, "api_error"))
+            .EnqueueJson(200, Reply("msg_b"))
+            .EnqueueJson(404, ThreadError("thread_not_found"))
+            .EnqueueJson(200, Reply("msg_c"));
+        var thread = ThreadThatContinuesUnthreaded(transport);
+        await thread.Send(User("m1"), TestContext.Current.CancellationToken);
+        await Assert.ThrowsAnyAsync<AnthropicApiException>(() =>
+            thread.Send(User("m2"), TestContext.Current.CancellationToken)
+        );
+
+        thread.Update(MoreTokens);
+        await thread.Send(User("m2"), TestContext.Current.CancellationToken);
+        await thread.Send(User("m3"), TestContext.Current.CancellationToken);
+
+        AssertCreate(transport.JsonBodies[3]);
+        AssertContinue(transport.JsonBodies[4], "msg_b");
+        Assert.False(transport.JsonBodies[5].ContainsKey("thread"));
+    }
+
+    [Fact]
+    public async Task ContainerOfTheReplyToAReplayChangesTheRequestFieldsOnce()
+    {
+        var transport = Replies(Reply("msg_a"))
+            .EnqueueJson(404, ThreadError("thread_not_found"))
+            .EnqueueJson(200, Reply("msg_b", container: "container_a"))
+            .EnqueueJson(404, ThreadError("thread_not_found"))
+            .EnqueueJson(200, Reply("msg_c", container: "container_a"))
+            .EnqueueJson(404, ThreadError("thread_not_found"))
+            .EnqueueJson(200, Reply("msg_d", container: "container_a"));
+        var thread = ThreadThatContinuesUnthreaded(transport);
+
+        foreach (var text in new[] { "m1", "m2", "m3", "m4" })
+        {
+            await thread.Send(User(text), TestContext.Current.CancellationToken);
+        }
+
+        Assert.False(transport.JsonBodies[2].ContainsKey("container"));
+        AssertCreate(transport.JsonBodies[4]);
+        Assert.Equal("container_a", transport.JsonBodies[4]["container"]!.GetValue<string>());
+        AssertContinue(transport.JsonBodies[5], "msg_c");
+        Assert.False(transport.JsonBodies[6].ContainsKey("thread"));
     }
 
     static async Task Turn(

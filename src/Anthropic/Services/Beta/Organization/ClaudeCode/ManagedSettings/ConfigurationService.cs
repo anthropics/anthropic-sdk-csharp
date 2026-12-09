@@ -16,7 +16,7 @@ public sealed class ConfigurationService : IConfigurationService
         request.Headers.Add("anthropic-beta", "ce-claude-code-managed-settings-2026-10-06");
     }
 
-    readonly Lazy<IConfigurationServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<ConfigurationServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IConfigurationServiceWithRawResponse WithRawResponse
@@ -47,10 +47,10 @@ public sealed class ConfigurationService : IConfigurationService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -59,10 +59,10 @@ public sealed class ConfigurationService : IConfigurationService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Update(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.UpdateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 }
 
@@ -90,6 +90,14 @@ public sealed class ConfigurationServiceWithRawResponse : IConfigurationServiceW
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<
+        ConfigurationRetrieveParams,
+        BetaClaudeCodeManagedSettingsConfiguration
+    > RetrieveCall(ConfigurationRetrieveParams? parameters)
+    {
         parameters ??= new();
 
         HttpRequest<ConfigurationRetrieveParams> request = new()
@@ -99,10 +107,10 @@ public sealed class ConfigurationServiceWithRawResponse : IConfigurationServiceW
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.organization.claude_code.managed_settings.configuration.retrieve",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaClaudeCodeManagedSettingsConfiguration = await response
                     .Deserialize<BetaClaudeCodeManagedSettingsConfiguration>(token)
@@ -122,6 +130,14 @@ public sealed class ConfigurationServiceWithRawResponse : IConfigurationServiceW
         CancellationToken cancellationToken = default
     )
     {
+        return await this.UpdateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<
+        ConfigurationUpdateParams,
+        BetaClaudeCodeManagedSettingsConfiguration
+    > UpdateCall(ConfigurationUpdateParams? parameters)
+    {
         parameters ??= new();
 
         HttpRequest<ConfigurationUpdateParams> request = new()
@@ -131,10 +147,10 @@ public sealed class ConfigurationServiceWithRawResponse : IConfigurationServiceW
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.organization.claude_code.managed_settings.configuration.update",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaClaudeCodeManagedSettingsConfiguration = await response
                     .Deserialize<BetaClaudeCodeManagedSettingsConfiguration>(token)

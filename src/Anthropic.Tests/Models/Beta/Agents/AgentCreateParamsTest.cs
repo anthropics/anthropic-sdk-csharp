@@ -832,6 +832,7 @@ public class ToolTest : TestBase
                 Required = ["string"],
             },
             Name = "name",
+            PermissionPolicy = new Agents::BetaManagedAgentsAlwaysAllowPolicy(),
         };
         value.Validate();
     }
@@ -910,6 +911,7 @@ public class ToolTest : TestBase
                 Required = ["string"],
             },
             Name = "name",
+            PermissionPolicy = new Agents::BetaManagedAgentsAlwaysAllowPolicy(),
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<Agents::Tool>(
@@ -982,6 +984,7 @@ public class ToolTest : TestBase
                 Required = ["string"],
             },
             Name = "name",
+            PermissionPolicy = new Agents::BetaManagedAgentsAlwaysAllowPolicy(),
         };
         Assert.Equal(Agents::ToolType.Custom, value.Type.Value());
     }

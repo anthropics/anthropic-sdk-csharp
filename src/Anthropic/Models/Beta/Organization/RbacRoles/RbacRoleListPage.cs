@@ -13,12 +13,38 @@ namespace Anthropic.Models.Beta.Organization.RbacRoles;
 /// <summary>
 /// A single page from the paginated endpoint that <see cref="IRbacRoleService.List(RbacRoleListParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class RbacRoleListPage(
-    IRbacRoleServiceWithRawResponse service,
-    RbacRoleListParams parameters,
-    RbacRoleListPageResponse response
-) : IPage<BetaRbacRole>
+public sealed class RbacRoleListPage : IPage<BetaRbacRole>
 {
+    readonly RbacRoleListParams parameters;
+    readonly RbacRoleListPageResponse response;
+    readonly Func<RbacRoleListParams, CancellationToken, Task<RbacRoleListPage>> getPage;
+
+    public RbacRoleListPage(
+        IRbacRoleServiceWithRawResponse service,
+        RbacRoleListParams parameters,
+        RbacRoleListPageResponse response
+    )
+        : this(
+            parameters,
+            response,
+            async (next, token) =>
+            {
+                using var nextResponse = await service.List(next, token).ConfigureAwait(false);
+                return await nextResponse.Deserialize(token).ConfigureAwait(false);
+            }
+        ) { }
+
+    internal RbacRoleListPage(
+        RbacRoleListParams parameters,
+        RbacRoleListPageResponse response,
+        Func<RbacRoleListParams, CancellationToken, Task<RbacRoleListPage>> getPage
+    )
+    {
+        this.parameters = parameters;
+        this.response = response;
+        this.getPage = getPage;
+    }
+
     /// <inheritdoc/>
     public IReadOnlyList<BetaRbacRole> Items
     {
@@ -49,10 +75,8 @@ public sealed class RbacRoleListPage(
     {
         var nextCursor =
             response.NextPage ?? throw new InvalidOperationException("Cannot request next page");
-        using var nextResponse = await service
-            .List(parameters with { Page = nextCursor }, cancellationToken)
+        return await getPage(parameters with { Page = nextCursor }, cancellationToken)
             .ConfigureAwait(false);
-        return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

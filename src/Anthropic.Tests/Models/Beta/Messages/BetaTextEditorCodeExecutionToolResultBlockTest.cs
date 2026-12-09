@@ -12,19 +12,25 @@ public class BetaTextEditorCodeExecutionToolResultBlockTest : TestBase
     {
         var model = new BetaTextEditorCodeExecutionToolResultBlock
         {
-            Content = new BetaTextEditorCodeExecutionToolResultError()
+            Content = new BetaTextEditorCodeExecutionViewResultBlock()
             {
-                ErrorCode = BetaTextEditorCodeExecutionToolResultErrorErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
+                Content = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}",
+                FileType = FileType.Text,
+                NumLines = 4,
+                StartLine = 1,
+                TotalLines = 4,
             },
             ToolUseID = "srvtoolu_c",
         };
 
         BetaTextEditorCodeExecutionToolResultBlockContent expectedContent =
-            new BetaTextEditorCodeExecutionToolResultError()
+            new BetaTextEditorCodeExecutionViewResultBlock()
             {
-                ErrorCode = BetaTextEditorCodeExecutionToolResultErrorErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
+                Content = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}",
+                FileType = FileType.Text,
+                NumLines = 4,
+                StartLine = 1,
+                TotalLines = 4,
             };
         string expectedToolUseID = "srvtoolu_c";
         JsonElement expectedType = JsonSerializer.SerializeToElement(
@@ -41,10 +47,13 @@ public class BetaTextEditorCodeExecutionToolResultBlockTest : TestBase
     {
         var model = new BetaTextEditorCodeExecutionToolResultBlock
         {
-            Content = new BetaTextEditorCodeExecutionToolResultError()
+            Content = new BetaTextEditorCodeExecutionViewResultBlock()
             {
-                ErrorCode = BetaTextEditorCodeExecutionToolResultErrorErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
+                Content = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}",
+                FileType = FileType.Text,
+                NumLines = 4,
+                StartLine = 1,
+                TotalLines = 4,
             },
             ToolUseID = "srvtoolu_c",
         };
@@ -63,10 +72,13 @@ public class BetaTextEditorCodeExecutionToolResultBlockTest : TestBase
     {
         var model = new BetaTextEditorCodeExecutionToolResultBlock
         {
-            Content = new BetaTextEditorCodeExecutionToolResultError()
+            Content = new BetaTextEditorCodeExecutionViewResultBlock()
             {
-                ErrorCode = BetaTextEditorCodeExecutionToolResultErrorErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
+                Content = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}",
+                FileType = FileType.Text,
+                NumLines = 4,
+                StartLine = 1,
+                TotalLines = 4,
             },
             ToolUseID = "srvtoolu_c",
         };
@@ -79,10 +91,13 @@ public class BetaTextEditorCodeExecutionToolResultBlockTest : TestBase
         Assert.NotNull(deserialized);
 
         BetaTextEditorCodeExecutionToolResultBlockContent expectedContent =
-            new BetaTextEditorCodeExecutionToolResultError()
+            new BetaTextEditorCodeExecutionViewResultBlock()
             {
-                ErrorCode = BetaTextEditorCodeExecutionToolResultErrorErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
+                Content = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}",
+                FileType = FileType.Text,
+                NumLines = 4,
+                StartLine = 1,
+                TotalLines = 4,
             };
         string expectedToolUseID = "srvtoolu_c";
         JsonElement expectedType = JsonSerializer.SerializeToElement(
@@ -99,10 +114,13 @@ public class BetaTextEditorCodeExecutionToolResultBlockTest : TestBase
     {
         var model = new BetaTextEditorCodeExecutionToolResultBlock
         {
-            Content = new BetaTextEditorCodeExecutionToolResultError()
+            Content = new BetaTextEditorCodeExecutionViewResultBlock()
             {
-                ErrorCode = BetaTextEditorCodeExecutionToolResultErrorErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
+                Content = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}",
+                FileType = FileType.Text,
+                NumLines = 4,
+                StartLine = 1,
+                TotalLines = 4,
             },
             ToolUseID = "srvtoolu_c",
         };
@@ -115,10 +133,13 @@ public class BetaTextEditorCodeExecutionToolResultBlockTest : TestBase
     {
         var model = new BetaTextEditorCodeExecutionToolResultBlock
         {
-            Content = new BetaTextEditorCodeExecutionToolResultError()
+            Content = new BetaTextEditorCodeExecutionViewResultBlock()
             {
-                ErrorCode = BetaTextEditorCodeExecutionToolResultErrorErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
+                Content = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}",
+                FileType = FileType.Text,
+                NumLines = 4,
+                StartLine = 1,
+                TotalLines = 4,
             },
             ToolUseID = "srvtoolu_c",
         };
@@ -149,11 +170,11 @@ public class BetaTextEditorCodeExecutionToolResultBlockContentTest : TestBase
         BetaTextEditorCodeExecutionToolResultBlockContent value =
             new BetaTextEditorCodeExecutionViewResultBlock()
             {
-                Content = "content",
+                Content = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}",
                 FileType = FileType.Text,
-                NumLines = 0,
-                StartLine = 0,
-                TotalLines = 0,
+                NumLines = 4,
+                StartLine = 1,
+                TotalLines = 4,
             };
         value.Validate();
     }
@@ -162,7 +183,7 @@ public class BetaTextEditorCodeExecutionToolResultBlockContentTest : TestBase
     public void BetaTextEditorCodeExecutionCreateResultBlockValidationWorks()
     {
         BetaTextEditorCodeExecutionToolResultBlockContent value =
-            new BetaTextEditorCodeExecutionCreateResultBlock(true);
+            new BetaTextEditorCodeExecutionCreateResultBlock(false);
         value.Validate();
     }
 
@@ -172,11 +193,11 @@ public class BetaTextEditorCodeExecutionToolResultBlockContentTest : TestBase
         BetaTextEditorCodeExecutionToolResultBlockContent value =
             new BetaTextEditorCodeExecutionStrReplaceResultBlock()
             {
-                Lines = ["string"],
-                NewLines = 0,
-                NewStart = 0,
-                OldLines = 0,
-                OldStart = 0,
+                Lines = ["-  \"debug\": true", "+  \"debug\": false"],
+                NewLines = 1,
+                NewStart = 3,
+                OldLines = 1,
+                OldStart = 3,
             };
         value.Validate();
     }
@@ -206,11 +227,11 @@ public class BetaTextEditorCodeExecutionToolResultBlockContentTest : TestBase
         BetaTextEditorCodeExecutionToolResultBlockContent value =
             new BetaTextEditorCodeExecutionViewResultBlock()
             {
-                Content = "content",
+                Content = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}",
                 FileType = FileType.Text,
-                NumLines = 0,
-                StartLine = 0,
-                TotalLines = 0,
+                NumLines = 4,
+                StartLine = 1,
+                TotalLines = 4,
             };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized =
@@ -226,7 +247,7 @@ public class BetaTextEditorCodeExecutionToolResultBlockContentTest : TestBase
     public void BetaTextEditorCodeExecutionCreateResultBlockSerializationRoundtripWorks()
     {
         BetaTextEditorCodeExecutionToolResultBlockContent value =
-            new BetaTextEditorCodeExecutionCreateResultBlock(true);
+            new BetaTextEditorCodeExecutionCreateResultBlock(false);
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized =
             JsonSerializer.Deserialize<BetaTextEditorCodeExecutionToolResultBlockContent>(
@@ -243,11 +264,11 @@ public class BetaTextEditorCodeExecutionToolResultBlockContentTest : TestBase
         BetaTextEditorCodeExecutionToolResultBlockContent value =
             new BetaTextEditorCodeExecutionStrReplaceResultBlock()
             {
-                Lines = ["string"],
-                NewLines = 0,
-                NewStart = 0,
-                OldLines = 0,
-                OldStart = 0,
+                Lines = ["-  \"debug\": true", "+  \"debug\": false"],
+                NewLines = 1,
+                NewStart = 3,
+                OldLines = 1,
+                OldStart = 3,
             };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized =

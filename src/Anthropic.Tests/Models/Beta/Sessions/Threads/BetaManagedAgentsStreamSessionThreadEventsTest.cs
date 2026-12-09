@@ -82,6 +82,8 @@ public class BetaManagedAgentsStreamSessionThreadEventsTest : TestBase
                 },
                 Name = "name",
                 ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                EvaluatedPermission = BetaManagedAgentsAgentEvaluatedPermission.Allow,
+                Evaluation = new BetaManagedAgentsAgentToolEvaluationAlwaysAllow(),
                 SessionThreadID = "session_thread_id",
             };
         value.Validate();
@@ -820,6 +822,8 @@ public class BetaManagedAgentsStreamSessionThreadEventsTest : TestBase
                 },
                 Name = "name",
                 ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                EvaluatedPermission = BetaManagedAgentsAgentEvaluatedPermission.Allow,
+                Evaluation = new BetaManagedAgentsAgentToolEvaluationAlwaysAllow(),
                 SessionThreadID = "session_thread_id",
             };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -1786,6 +1790,8 @@ public class BetaManagedAgentsStreamSessionThreadEventsTest : TestBase
                 },
                 Name = "name",
                 ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                EvaluatedPermission = BetaManagedAgentsAgentEvaluatedPermission.Allow,
+                Evaluation = new BetaManagedAgentsAgentToolEvaluationAlwaysAllow(),
                 SessionThreadID = "session_thread_id",
             };
         Assert.Equal(
