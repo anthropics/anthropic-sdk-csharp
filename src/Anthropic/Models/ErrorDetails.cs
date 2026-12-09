@@ -14,6 +14,7 @@ using Anthropic.Models.Beta.Organization.ConnectorRequestBlocks;
 using Anthropic.Models.Beta.Organization.ConnectorRequests;
 using Anthropic.Models.Beta.Organization.Connectors;
 using Anthropic.Models.Beta.Organization.ExternalStorage;
+using Anthropic.Models.Beta.Organization.IPAllowlist;
 using Anthropic.Models.Beta.Organization.RbacGroups;
 using Anthropic.Models.Beta.Organization.SpendLimits;
 using Anthropic.Models.Beta.Organization.Users;
@@ -268,6 +269,24 @@ public record class ErrorDetails : ModelBase
                     ErrorDetailsErrorCode.StorageChangedConcurrently,
                 Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ =>
                     ErrorDetailsErrorCode.WorkspaceChangedConcurrently,
+                BetaIPNotInAllowedRangeErrorDetails _ => ErrorDetailsErrorCode.IPNotInAllowedRange,
+                BetaIPAllowlistCannotRemoveLastRangeErrorDetails _ =>
+                    ErrorDetailsErrorCode.IPAllowlistCannotRemoveLastRange,
+                BetaIPAllowlistDuplicateRangeErrorDetails _ =>
+                    ErrorDetailsErrorCode.IPAllowlistDuplicateRange,
+                BetaIPAllowlistRangeTooBroadErrorDetails _ =>
+                    ErrorDetailsErrorCode.IPAllowlistRangeTooBroad,
+                BetaIPAllowlistTooManyChangesErrorDetails _ =>
+                    ErrorDetailsErrorCode.IPAllowlistTooManyChanges,
+                BetaIPAllowlistTooManyRangesErrorDetails _ =>
+                    ErrorDetailsErrorCode.IPAllowlistTooManyRanges,
+                BetaIPAllowlistWouldLockOutErrorDetails _ =>
+                    ErrorDetailsErrorCode.IPAllowlistWouldLockOut,
+                BetaIPAllowlistChangesDisabledErrorDetails _ =>
+                    ErrorDetailsErrorCode.IPAllowlistChangesDisabled,
+                BetaIPAllowlistBusyErrorDetails _ => ErrorDetailsErrorCode.IPAllowlistBusy,
+                BetaIPAllowlistVersionMismatchErrorDetails _ =>
+                    ErrorDetailsErrorCode.IPAllowlistVersionMismatch,
                 BetaReportPageTooLargeErrorDetails _ => ErrorDetailsErrorCode.ReportPageTooLarge,
                 BetaTooManyReportGroupsErrorDetails _ => ErrorDetailsErrorCode.TooManyReportGroups,
                 BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ =>
@@ -476,6 +495,16 @@ public record class ErrorDetails : ModelBase
                 BetaStorageProfileStillRequiredErrorDetails _ => null,
                 BetaStorageChangedConcurrentlyErrorDetails _ => null,
                 Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => null,
+                BetaIPNotInAllowedRangeErrorDetails _ => null,
+                BetaIPAllowlistCannotRemoveLastRangeErrorDetails _ => null,
+                BetaIPAllowlistDuplicateRangeErrorDetails _ => null,
+                BetaIPAllowlistRangeTooBroadErrorDetails _ => null,
+                BetaIPAllowlistTooManyChangesErrorDetails _ => null,
+                BetaIPAllowlistTooManyRangesErrorDetails _ => null,
+                BetaIPAllowlistWouldLockOutErrorDetails _ => null,
+                BetaIPAllowlistChangesDisabledErrorDetails _ => null,
+                BetaIPAllowlistBusyErrorDetails _ => null,
+                BetaIPAllowlistVersionMismatchErrorDetails _ => null,
                 BetaReportPageTooLargeErrorDetails _ => null,
                 BetaTooManyReportGroupsErrorDetails _ => null,
                 BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => null,
@@ -525,6 +554,196 @@ public record class ErrorDetails : ModelBase
                     this.Json,
                     "paths"
                 ),
+            };
+        }
+    }
+
+    public string? IPRange
+    {
+        get
+        {
+            return this.Value switch
+            {
+                Messages::AvailableToolsLimitExceededErrorDetails _ => null,
+                ClaudeCodeKeyCreatorNotMemberErrorDetails _ => null,
+                ClaudeCodeVersionTooOldErrorDetails _ => null,
+                CmekKeyDisabledErrorDetails _ => null,
+                CmekKeyNetworkBlockedErrorDetails _ => null,
+                Messages::CompactionBlockAmbiguousErrorDetails _ => null,
+                Messages::CompactionBlockMisplacedErrorDetails _ => null,
+                Messages::CompactionContentMismatchErrorDetails _ => null,
+                Messages::CompactionIncompleteTurnErrorDetails _ => null,
+                Messages::CompactionNothingToSummarizeErrorDetails _ => null,
+                Messages::CompactionSignatureInvalidErrorDetails _ => null,
+                Messages::CompactionTooManyToolReferencesErrorDetails _ => null,
+                Messages::CompactionToolChangesMismatchErrorDetails _ => null,
+                Messages::ImageDimensionsTooLargeErrorDetails _ => null,
+                InferenceGeoRequiredErrorDetails _ => null,
+                Messages::MediaDownloadFailedErrorDetails _ => null,
+                Messages::MediaProcessingFailedErrorDetails _ => null,
+                OrganizationOnHoldErrorDetails _ => null,
+                OrganizationUrlFetchDisabledErrorDetails _ => null,
+                RequestBodyEncodingInvalidErrorDetails _ => null,
+                RequestBodyEncodingUnsupportedErrorDetails _ => null,
+                RequestJsonValuesLimitExceededErrorDetails _ => null,
+                Messages::ThreadAlreadyContinuedErrorDetails _ => null,
+                Messages::ThreadContinueInFlightErrorDetails _ => null,
+                Messages::ThreadFingerprintMismatchErrorDetails _ => null,
+                Messages::ThreadUnsupportedRequestErrorDetails _ => null,
+                Messages::ToolNameConflictErrorDetails _ => null,
+                Messages::ToolReferenceUnresolvedErrorDetails _ => null,
+                UserProfileRequiredErrorDetails _ => null,
+                LinkedOrganizationBillingUnavailableErrorDetails _ => null,
+                LinkedOrganizationSpendLimitReachedErrorDetails _ => null,
+                LinkedBillingRequiredErrorDetails _ => null,
+                UserProfileBillingNotAuthorizedErrorDetails _ => null,
+                UserProfileNotBillableErrorDetails _ => null,
+                Messages::ThreadNotFoundErrorDetails _ => null,
+                Skills::SkillReadBlockedUndecryptableErrorDetails _ => null,
+                RequestBodyTooLargeAfterDecodingErrorDetails _ => null,
+                ContractSpendLimitReachedErrorDetails _ => null,
+                EnforcedSpendLimitReachedErrorDetails _ => null,
+                RampLimitExceededErrorDetails _ => null,
+                CmekKeyUnreachableErrorDetails _ => null,
+                StorageNotReadyErrorDetails _ => null,
+                Messages::CompactionUnavailableErrorDetails _ => null,
+                Messages::DocumentTextLimitExceededErrorDetails _ => null,
+                WorkspaceHumanReviewDisabledErrorDetails _ => null,
+                Files::StorageQuotaExceededErrorDetails _ => null,
+                Files::FileNotDownloadableErrorDetails _ => null,
+                Files::FileExpiredErrorDetails _ => null,
+                CmekContextUnavailableErrorDetails _ => null,
+                ApiKeys::OrgApiKeyLimitExceededErrorDetails _ => null,
+                ApiKeys::WorkspaceApiKeyLimitExceededErrorDetails _ => null,
+                ApiKeyRequesterUnconfirmedErrorDetails _ => null,
+                SandboxEgressRestrictedErrorDetails _ => null,
+                UserProfileNotFoundErrorDetails _ => null,
+                ExternalKeyInWorkspacePolicyErrorDetails _ => null,
+                AlreadyMemberErrorDetails _ => null,
+                CannotInviteEmailsWithUnverifiedDomainsErrorDetails _ => null,
+                EmailDomainNotAllowedErrorDetails _ => null,
+                InviteAlreadyExistsErrorDetails _ => null,
+                OrgMemberLimitExceededErrorDetails _ => null,
+                RbacGroupGrantsOwnerAccessErrorDetails _ => null,
+                RbacGroupOwnerAccessUnconfirmedErrorDetails _ => null,
+                CannotRemoveLastMemberErrorDetails _ => null,
+                ConcurrentMembershipChangeErrorDetails _ => null,
+                ExternalKeyValidationFailedErrorDetails _ => null,
+                ExternalKeyValidationTimedOutErrorDetails _ => null,
+                KeyProfileMismatchErrorDetails _ => null,
+                WorkspacePolicyViolationErrorDetails _ => null,
+                ExternalKeyChangedErrorDetails _ => null,
+                WorkspaceCreatedIncompleteErrorDetails _ => null,
+                BaaConfirmationRequiredErrorDetails _ => null,
+                StorageProfileMismatchErrorDetails _ => null,
+                UserProfileClearedErrorDetails _ => null,
+                ChangeOutcomeUnknownErrorDetails _ => null,
+                StorageAttachedDuringArchiveErrorDetails _ => null,
+                WorkspaceMemberLimitExceededErrorDetails _ => null,
+                ComplianceApiInUseErrorDetails _ => null,
+                OrganizationTypeNotSupportedErrorDetails _ => null,
+                ParentOrganizationRequiredErrorDetails _ => null,
+                RbacRoleNotFoundErrorDetails _ => null,
+                Environments::BetaEnvironmentCreateDisabledErrorDetails _ => null,
+                Environments::BetaEnvironmentArchivedErrorDetails _ => null,
+                Environments::BetaInvalidConfigTypeChangeErrorDetails _ => null,
+                Environments::BetaEnvironmentUpdateDisabledErrorDetails _ => null,
+                BetaHeartbeatPreconditionFailedErrorDetails _ => null,
+                Environments::BetaInvalidMetadataErrorDetails _ => null,
+                BetaAuthorizationCheckUnavailableErrorDetails _ => null,
+                BetaEligibilityListNotFoundErrorDetails _ => null,
+                BetaEligibilityListFileRetiredErrorDetails _ => null,
+                BetaGrantRequiredErrorDetails _ => null,
+                BetaOrganizationNotEligibleErrorDetails _ => null,
+                BetaProviderNotAllowedErrorDetails _ => null,
+                BetaUnsupportedRegionErrorDetails _ => null,
+                BetaStorageAlreadyRegisteredErrorDetails _ => null,
+                BetaInvalidStorageArnErrorDetails _ => null,
+                BetaExternalStorageInUseErrorDetails _ => null,
+                BetaExternalStorageInWorkspacePolicyErrorDetails _ => null,
+                BetaStorageVerificationFailedErrorDetails _ => null,
+                BetaCmekNotApprovedErrorDetails _ => null,
+                BetaExternalKeyNotFoundErrorDetails _ => null,
+                BetaExternalKeyProviderMismatchErrorDetails _ => null,
+                BetaGcpProjectNotVerifiedErrorDetails _ => null,
+                BetaRegionNotSupportedErrorDetails _ => null,
+                BetaStorageNotApprovedErrorDetails _ => null,
+                BetaGcpProjectControlledByAnotherOrganizationErrorDetails _ => null,
+                BetaStorageInUseErrorDetails _ => null,
+                BetaCannotSignOutPrimaryOwnerErrorDetails _ => null,
+                BetaCannotSignOutSelfErrorDetails _ => null,
+                BetaOrganizationNotEnrolledInBetaErrorDetails _ => null,
+                BetaCannotSignOutManagedMemberErrorDetails _ => null,
+                BetaCannotSignOutMembershipAdminErrorDetails _ => null,
+                BetaCannotSignOutOwnerErrorDetails _ => null,
+                BetaCannotSignOutPrivilegedMemberErrorDetails _ => null,
+                BetaApprovalRequiredErrorDetails _ => null,
+                BetaExternalStorageNotAvailableErrorDetails _ => null,
+                BetaHumanReviewNotAvailableErrorDetails _ => null,
+                Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => null,
+                BetaStorageCapacityReachedErrorDetails _ => null,
+                BetaStorageNotAttachableErrorDetails _ => null,
+                Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => null,
+                BetaStorageAttachLimitReachedErrorDetails _ => null,
+                BetaStorageProfileStillRequiredErrorDetails _ => null,
+                BetaStorageChangedConcurrentlyErrorDetails _ => null,
+                Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => null,
+                BetaIPNotInAllowedRangeErrorDetails _ => null,
+                BetaIPAllowlistCannotRemoveLastRangeErrorDetails _ => null,
+                BetaIPAllowlistDuplicateRangeErrorDetails x => x.IPRange,
+                BetaIPAllowlistRangeTooBroadErrorDetails x => x.IPRange,
+                BetaIPAllowlistTooManyChangesErrorDetails _ => null,
+                BetaIPAllowlistTooManyRangesErrorDetails _ => null,
+                BetaIPAllowlistWouldLockOutErrorDetails _ => null,
+                BetaIPAllowlistChangesDisabledErrorDetails _ => null,
+                BetaIPAllowlistBusyErrorDetails _ => null,
+                BetaIPAllowlistVersionMismatchErrorDetails _ => null,
+                BetaReportPageTooLargeErrorDetails _ => null,
+                BetaTooManyReportGroupsErrorDetails _ => null,
+                BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => null,
+                BetaUnsupportedCharsetErrorDetails _ => null,
+                Plugins::BetaPluginNameTakenErrorDetails _ => null,
+                Plugins::BetaSkillNameTakenErrorDetails _ => null,
+                Plugins::BetaRegistrationPendingErrorDetails _ => null,
+                Plugins::BetaScanFailedErrorDetails _ => null,
+                Plugins::BetaScanPendingErrorDetails _ => null,
+                BetaTooManyConnectorsErrorDetails _ => null,
+                BetaTooManyConnectorRequestsErrorDetails _ => null,
+                BetaConnectorPreviouslyRemovedErrorDetails _ => null,
+                BetaConnectorRequestDeniedErrorDetails _ => null,
+                BetaConnectorRequiresSetupErrorDetails _ => null,
+                BetaConnectorUnavailableErrorDetails _ => null,
+                BetaLegalAttestationRequiredErrorDetails _ => null,
+                BetaBlockNotRemovedErrorDetails _ => null,
+                BetaConnectorRequestApprovedErrorDetails _ => null,
+                BetaBlockNotRecordedErrorDetails _ => null,
+                BetaRequestBodyTimeoutErrorDetails _ => null,
+                BetaSettingsDocumentLimitExceededErrorDetails _ => null,
+                BetaSettingsHistoryLimitExceededErrorDetails _ => null,
+                BetaCmekFeatureUnsupportedErrorDetails _ => null,
+                BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => null,
+                BetaRbacGroupOrderLimitExceededErrorDetails _ => null,
+                BetaRbacGroupNotFoundErrorDetails _ => null,
+                BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => null,
+                BetaApiKeyScopeMissingErrorDetails _ => null,
+                BetaClaudeTagWritesNotEnabledErrorDetails _ => null,
+                BetaComplianceConfigurationRestrictedErrorDetails _ => null,
+                BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => null,
+                Environments::BetaEnvironmentNotFoundErrorDetails _ => null,
+                BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => null,
+                BetaSlackChannelSetUpSettingsConflictErrorDetails _ => null,
+                BetaBundleAttachmentNotSupportedErrorDetails _ => null,
+                BetaBundleOnCallErrorDetails _ => null,
+                BetaCmekNotRuledOutErrorDetails _ => null,
+                BetaCmekOperationUnsupportedErrorDetails _ => null,
+                BetaPluginLimitExceededErrorDetails _ => null,
+                BetaPluginNotAvailableErrorDetails _ => null,
+                BetaRemoteSessionsNotEnabledErrorDetails _ => null,
+                BetaRepositoryLimitExceededErrorDetails _ => null,
+                BetaRepositoryNotAvailableErrorDetails _ => null,
+                BetaRepositoryReadOnlyErrorDetails _ => null,
+                BetaRepositoryRenamedErrorDetails _ => null,
+                _ => WrappedJsonSerializer.GetNullableClassProperty<string>(this.Json, "ip_range"),
             };
         }
     }
@@ -659,6 +878,16 @@ public record class ErrorDetails : ModelBase
                 BetaStorageProfileStillRequiredErrorDetails _ => null,
                 BetaStorageChangedConcurrentlyErrorDetails _ => null,
                 Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => null,
+                BetaIPNotInAllowedRangeErrorDetails _ => null,
+                BetaIPAllowlistCannotRemoveLastRangeErrorDetails _ => null,
+                BetaIPAllowlistDuplicateRangeErrorDetails _ => null,
+                BetaIPAllowlistRangeTooBroadErrorDetails _ => null,
+                BetaIPAllowlistTooManyChangesErrorDetails _ => null,
+                BetaIPAllowlistTooManyRangesErrorDetails _ => null,
+                BetaIPAllowlistWouldLockOutErrorDetails _ => null,
+                BetaIPAllowlistChangesDisabledErrorDetails _ => null,
+                BetaIPAllowlistBusyErrorDetails _ => null,
+                BetaIPAllowlistVersionMismatchErrorDetails _ => null,
                 BetaReportPageTooLargeErrorDetails _ => null,
                 BetaTooManyReportGroupsErrorDetails _ => null,
                 BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => null,
@@ -839,6 +1068,16 @@ public record class ErrorDetails : ModelBase
                 BetaStorageProfileStillRequiredErrorDetails _ => null,
                 BetaStorageChangedConcurrentlyErrorDetails _ => null,
                 Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => null,
+                BetaIPNotInAllowedRangeErrorDetails _ => null,
+                BetaIPAllowlistCannotRemoveLastRangeErrorDetails _ => null,
+                BetaIPAllowlistDuplicateRangeErrorDetails _ => null,
+                BetaIPAllowlistRangeTooBroadErrorDetails _ => null,
+                BetaIPAllowlistTooManyChangesErrorDetails _ => null,
+                BetaIPAllowlistTooManyRangesErrorDetails _ => null,
+                BetaIPAllowlistWouldLockOutErrorDetails _ => null,
+                BetaIPAllowlistChangesDisabledErrorDetails _ => null,
+                BetaIPAllowlistBusyErrorDetails _ => null,
+                BetaIPAllowlistVersionMismatchErrorDetails _ => null,
                 BetaReportPageTooLargeErrorDetails _ => null,
                 BetaTooManyReportGroupsErrorDetails _ => null,
                 BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => null,
@@ -1022,6 +1261,16 @@ public record class ErrorDetails : ModelBase
                 BetaStorageProfileStillRequiredErrorDetails _ => null,
                 BetaStorageChangedConcurrentlyErrorDetails _ => null,
                 Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => null,
+                BetaIPNotInAllowedRangeErrorDetails _ => null,
+                BetaIPAllowlistCannotRemoveLastRangeErrorDetails _ => null,
+                BetaIPAllowlistDuplicateRangeErrorDetails _ => null,
+                BetaIPAllowlistRangeTooBroadErrorDetails _ => null,
+                BetaIPAllowlistTooManyChangesErrorDetails _ => null,
+                BetaIPAllowlistTooManyRangesErrorDetails _ => null,
+                BetaIPAllowlistWouldLockOutErrorDetails _ => null,
+                BetaIPAllowlistChangesDisabledErrorDetails _ => null,
+                BetaIPAllowlistBusyErrorDetails _ => null,
+                BetaIPAllowlistVersionMismatchErrorDetails _ => null,
                 BetaReportPageTooLargeErrorDetails _ => null,
                 BetaTooManyReportGroupsErrorDetails _ => null,
                 BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => null,
@@ -1205,6 +1454,16 @@ public record class ErrorDetails : ModelBase
                 BetaStorageProfileStillRequiredErrorDetails _ => null,
                 BetaStorageChangedConcurrentlyErrorDetails _ => null,
                 Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => null,
+                BetaIPNotInAllowedRangeErrorDetails _ => null,
+                BetaIPAllowlistCannotRemoveLastRangeErrorDetails _ => null,
+                BetaIPAllowlistDuplicateRangeErrorDetails _ => null,
+                BetaIPAllowlistRangeTooBroadErrorDetails _ => null,
+                BetaIPAllowlistTooManyChangesErrorDetails _ => null,
+                BetaIPAllowlistTooManyRangesErrorDetails _ => null,
+                BetaIPAllowlistWouldLockOutErrorDetails _ => null,
+                BetaIPAllowlistChangesDisabledErrorDetails _ => null,
+                BetaIPAllowlistBusyErrorDetails _ => null,
+                BetaIPAllowlistVersionMismatchErrorDetails _ => null,
                 BetaReportPageTooLargeErrorDetails _ => null,
                 BetaTooManyReportGroupsErrorDetails _ => null,
                 BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => null,
@@ -2163,6 +2422,81 @@ public record class ErrorDetails : ModelBase
 
     public ErrorDetails(
         Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaIPNotInAllowedRangeErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(
+        BetaIPAllowlistCannotRemoveLastRangeErrorDetails value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(
+        BetaIPAllowlistDuplicateRangeErrorDetails value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaIPAllowlistRangeTooBroadErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(
+        BetaIPAllowlistTooManyChangesErrorDetails value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaIPAllowlistTooManyRangesErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaIPAllowlistWouldLockOutErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(
+        BetaIPAllowlistChangesDisabledErrorDetails value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaIPAllowlistBusyErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(
+        BetaIPAllowlistVersionMismatchErrorDetails value,
         JsonElement? element = null
     )
     {
@@ -5332,6 +5666,236 @@ public record class ErrorDetails : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaIPNotInAllowedRangeErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaIPNotInAllowedRange(out var value)) {
+    ///     // `value` is of type `BetaIPNotInAllowedRangeErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaIPNotInAllowedRange(
+        [NotNullWhen(true)] out BetaIPNotInAllowedRangeErrorDetails? value
+    )
+    {
+        value = this.Value as BetaIPNotInAllowedRangeErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaIPAllowlistCannotRemoveLastRangeErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaIPAllowlistCannotRemoveLastRange(out var value)) {
+    ///     // `value` is of type `BetaIPAllowlistCannotRemoveLastRangeErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaIPAllowlistCannotRemoveLastRange(
+        [NotNullWhen(true)] out BetaIPAllowlistCannotRemoveLastRangeErrorDetails? value
+    )
+    {
+        value = this.Value as BetaIPAllowlistCannotRemoveLastRangeErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaIPAllowlistDuplicateRangeErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaIPAllowlistDuplicateRange(out var value)) {
+    ///     // `value` is of type `BetaIPAllowlistDuplicateRangeErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaIPAllowlistDuplicateRange(
+        [NotNullWhen(true)] out BetaIPAllowlistDuplicateRangeErrorDetails? value
+    )
+    {
+        value = this.Value as BetaIPAllowlistDuplicateRangeErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaIPAllowlistRangeTooBroadErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaIPAllowlistRangeTooBroad(out var value)) {
+    ///     // `value` is of type `BetaIPAllowlistRangeTooBroadErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaIPAllowlistRangeTooBroad(
+        [NotNullWhen(true)] out BetaIPAllowlistRangeTooBroadErrorDetails? value
+    )
+    {
+        value = this.Value as BetaIPAllowlistRangeTooBroadErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaIPAllowlistTooManyChangesErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaIPAllowlistTooManyChanges(out var value)) {
+    ///     // `value` is of type `BetaIPAllowlistTooManyChangesErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaIPAllowlistTooManyChanges(
+        [NotNullWhen(true)] out BetaIPAllowlistTooManyChangesErrorDetails? value
+    )
+    {
+        value = this.Value as BetaIPAllowlistTooManyChangesErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaIPAllowlistTooManyRangesErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaIPAllowlistTooManyRanges(out var value)) {
+    ///     // `value` is of type `BetaIPAllowlistTooManyRangesErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaIPAllowlistTooManyRanges(
+        [NotNullWhen(true)] out BetaIPAllowlistTooManyRangesErrorDetails? value
+    )
+    {
+        value = this.Value as BetaIPAllowlistTooManyRangesErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaIPAllowlistWouldLockOutErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaIPAllowlistWouldLockOut(out var value)) {
+    ///     // `value` is of type `BetaIPAllowlistWouldLockOutErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaIPAllowlistWouldLockOut(
+        [NotNullWhen(true)] out BetaIPAllowlistWouldLockOutErrorDetails? value
+    )
+    {
+        value = this.Value as BetaIPAllowlistWouldLockOutErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaIPAllowlistChangesDisabledErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaIPAllowlistChangesDisabled(out var value)) {
+    ///     // `value` is of type `BetaIPAllowlistChangesDisabledErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaIPAllowlistChangesDisabled(
+        [NotNullWhen(true)] out BetaIPAllowlistChangesDisabledErrorDetails? value
+    )
+    {
+        value = this.Value as BetaIPAllowlistChangesDisabledErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaIPAllowlistBusyErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaIPAllowlistBusy(out var value)) {
+    ///     // `value` is of type `BetaIPAllowlistBusyErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaIPAllowlistBusy(
+        [NotNullWhen(true)] out BetaIPAllowlistBusyErrorDetails? value
+    )
+    {
+        value = this.Value as BetaIPAllowlistBusyErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaIPAllowlistVersionMismatchErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaIPAllowlistVersionMismatch(out var value)) {
+    ///     // `value` is of type `BetaIPAllowlistVersionMismatchErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaIPAllowlistVersionMismatch(
+        [NotNullWhen(true)] out BetaIPAllowlistVersionMismatchErrorDetails? value
+    )
+    {
+        value = this.Value as BetaIPAllowlistVersionMismatchErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
     /// type <see cref="BetaReportPageTooLargeErrorDetails"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
@@ -6501,6 +7065,16 @@ public record class ErrorDetails : ModelBase
     ///     (BetaStorageProfileStillRequiredErrorDetails value) =&gt; {...},
     ///     (BetaStorageChangedConcurrentlyErrorDetails value) =&gt; {...},
     ///     (Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails value) =&gt; {...},
+    ///     (BetaIPNotInAllowedRangeErrorDetails value) =&gt; {...},
+    ///     (BetaIPAllowlistCannotRemoveLastRangeErrorDetails value) =&gt; {...},
+    ///     (BetaIPAllowlistDuplicateRangeErrorDetails value) =&gt; {...},
+    ///     (BetaIPAllowlistRangeTooBroadErrorDetails value) =&gt; {...},
+    ///     (BetaIPAllowlistTooManyChangesErrorDetails value) =&gt; {...},
+    ///     (BetaIPAllowlistTooManyRangesErrorDetails value) =&gt; {...},
+    ///     (BetaIPAllowlistWouldLockOutErrorDetails value) =&gt; {...},
+    ///     (BetaIPAllowlistChangesDisabledErrorDetails value) =&gt; {...},
+    ///     (BetaIPAllowlistBusyErrorDetails value) =&gt; {...},
+    ///     (BetaIPAllowlistVersionMismatchErrorDetails value) =&gt; {...},
     ///     (BetaReportPageTooLargeErrorDetails value) =&gt; {...},
     ///     (BetaTooManyReportGroupsErrorDetails value) =&gt; {...},
     ///     (BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails value) =&gt; {...},
@@ -6675,6 +7249,16 @@ public record class ErrorDetails : ModelBase
         Action<BetaStorageProfileStillRequiredErrorDetails> betaStorageProfileStillRequired,
         Action<BetaStorageChangedConcurrentlyErrorDetails> betaStorageChangedConcurrently,
         Action<Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails> betaWorkspaceChangedConcurrently,
+        Action<BetaIPNotInAllowedRangeErrorDetails> betaIPNotInAllowedRange,
+        Action<BetaIPAllowlistCannotRemoveLastRangeErrorDetails> betaIPAllowlistCannotRemoveLastRange,
+        Action<BetaIPAllowlistDuplicateRangeErrorDetails> betaIPAllowlistDuplicateRange,
+        Action<BetaIPAllowlistRangeTooBroadErrorDetails> betaIPAllowlistRangeTooBroad,
+        Action<BetaIPAllowlistTooManyChangesErrorDetails> betaIPAllowlistTooManyChanges,
+        Action<BetaIPAllowlistTooManyRangesErrorDetails> betaIPAllowlistTooManyRanges,
+        Action<BetaIPAllowlistWouldLockOutErrorDetails> betaIPAllowlistWouldLockOut,
+        Action<BetaIPAllowlistChangesDisabledErrorDetails> betaIPAllowlistChangesDisabled,
+        Action<BetaIPAllowlistBusyErrorDetails> betaIPAllowlistBusy,
+        Action<BetaIPAllowlistVersionMismatchErrorDetails> betaIPAllowlistVersionMismatch,
         Action<BetaReportPageTooLargeErrorDetails> betaReportPageTooLarge,
         Action<BetaTooManyReportGroupsErrorDetails> betaTooManyReportGroups,
         Action<BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails> betaSpendLimitsAdminApiWritesNotEnabled,
@@ -7096,6 +7680,36 @@ public record class ErrorDetails : ModelBase
             case Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails value:
                 betaWorkspaceChangedConcurrently(value);
                 break;
+            case BetaIPNotInAllowedRangeErrorDetails value:
+                betaIPNotInAllowedRange(value);
+                break;
+            case BetaIPAllowlistCannotRemoveLastRangeErrorDetails value:
+                betaIPAllowlistCannotRemoveLastRange(value);
+                break;
+            case BetaIPAllowlistDuplicateRangeErrorDetails value:
+                betaIPAllowlistDuplicateRange(value);
+                break;
+            case BetaIPAllowlistRangeTooBroadErrorDetails value:
+                betaIPAllowlistRangeTooBroad(value);
+                break;
+            case BetaIPAllowlistTooManyChangesErrorDetails value:
+                betaIPAllowlistTooManyChanges(value);
+                break;
+            case BetaIPAllowlistTooManyRangesErrorDetails value:
+                betaIPAllowlistTooManyRanges(value);
+                break;
+            case BetaIPAllowlistWouldLockOutErrorDetails value:
+                betaIPAllowlistWouldLockOut(value);
+                break;
+            case BetaIPAllowlistChangesDisabledErrorDetails value:
+                betaIPAllowlistChangesDisabled(value);
+                break;
+            case BetaIPAllowlistBusyErrorDetails value:
+                betaIPAllowlistBusy(value);
+                break;
+            case BetaIPAllowlistVersionMismatchErrorDetails value:
+                betaIPAllowlistVersionMismatch(value);
+                break;
             case BetaReportPageTooLargeErrorDetails value:
                 betaReportPageTooLarge(value);
                 break;
@@ -7377,6 +7991,16 @@ public record class ErrorDetails : ModelBase
     ///     (BetaStorageProfileStillRequiredErrorDetails value) =&gt; {...},
     ///     (BetaStorageChangedConcurrentlyErrorDetails value) =&gt; {...},
     ///     (Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails value) =&gt; {...},
+    ///     (BetaIPNotInAllowedRangeErrorDetails value) =&gt; {...},
+    ///     (BetaIPAllowlistCannotRemoveLastRangeErrorDetails value) =&gt; {...},
+    ///     (BetaIPAllowlistDuplicateRangeErrorDetails value) =&gt; {...},
+    ///     (BetaIPAllowlistRangeTooBroadErrorDetails value) =&gt; {...},
+    ///     (BetaIPAllowlistTooManyChangesErrorDetails value) =&gt; {...},
+    ///     (BetaIPAllowlistTooManyRangesErrorDetails value) =&gt; {...},
+    ///     (BetaIPAllowlistWouldLockOutErrorDetails value) =&gt; {...},
+    ///     (BetaIPAllowlistChangesDisabledErrorDetails value) =&gt; {...},
+    ///     (BetaIPAllowlistBusyErrorDetails value) =&gt; {...},
+    ///     (BetaIPAllowlistVersionMismatchErrorDetails value) =&gt; {...},
     ///     (BetaReportPageTooLargeErrorDetails value) =&gt; {...},
     ///     (BetaTooManyReportGroupsErrorDetails value) =&gt; {...},
     ///     (BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails value) =&gt; {...},
@@ -7584,6 +8208,19 @@ public record class ErrorDetails : ModelBase
             Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails,
             T
         > betaWorkspaceChangedConcurrently,
+        Func<BetaIPNotInAllowedRangeErrorDetails, T> betaIPNotInAllowedRange,
+        Func<
+            BetaIPAllowlistCannotRemoveLastRangeErrorDetails,
+            T
+        > betaIPAllowlistCannotRemoveLastRange,
+        Func<BetaIPAllowlistDuplicateRangeErrorDetails, T> betaIPAllowlistDuplicateRange,
+        Func<BetaIPAllowlistRangeTooBroadErrorDetails, T> betaIPAllowlistRangeTooBroad,
+        Func<BetaIPAllowlistTooManyChangesErrorDetails, T> betaIPAllowlistTooManyChanges,
+        Func<BetaIPAllowlistTooManyRangesErrorDetails, T> betaIPAllowlistTooManyRanges,
+        Func<BetaIPAllowlistWouldLockOutErrorDetails, T> betaIPAllowlistWouldLockOut,
+        Func<BetaIPAllowlistChangesDisabledErrorDetails, T> betaIPAllowlistChangesDisabled,
+        Func<BetaIPAllowlistBusyErrorDetails, T> betaIPAllowlistBusy,
+        Func<BetaIPAllowlistVersionMismatchErrorDetails, T> betaIPAllowlistVersionMismatch,
         Func<BetaReportPageTooLargeErrorDetails, T> betaReportPageTooLarge,
         Func<BetaTooManyReportGroupsErrorDetails, T> betaTooManyReportGroups,
         Func<
@@ -7836,6 +8473,21 @@ public record class ErrorDetails : ModelBase
             ),
             Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails value =>
                 betaWorkspaceChangedConcurrently(value),
+            BetaIPNotInAllowedRangeErrorDetails value => betaIPNotInAllowedRange(value),
+            BetaIPAllowlistCannotRemoveLastRangeErrorDetails value =>
+                betaIPAllowlistCannotRemoveLastRange(value),
+            BetaIPAllowlistDuplicateRangeErrorDetails value => betaIPAllowlistDuplicateRange(value),
+            BetaIPAllowlistRangeTooBroadErrorDetails value => betaIPAllowlistRangeTooBroad(value),
+            BetaIPAllowlistTooManyChangesErrorDetails value => betaIPAllowlistTooManyChanges(value),
+            BetaIPAllowlistTooManyRangesErrorDetails value => betaIPAllowlistTooManyRanges(value),
+            BetaIPAllowlistWouldLockOutErrorDetails value => betaIPAllowlistWouldLockOut(value),
+            BetaIPAllowlistChangesDisabledErrorDetails value => betaIPAllowlistChangesDisabled(
+                value
+            ),
+            BetaIPAllowlistBusyErrorDetails value => betaIPAllowlistBusy(value),
+            BetaIPAllowlistVersionMismatchErrorDetails value => betaIPAllowlistVersionMismatch(
+                value
+            ),
             BetaReportPageTooLargeErrorDetails value => betaReportPageTooLarge(value),
             BetaTooManyReportGroupsErrorDetails value => betaTooManyReportGroups(value),
             BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails value =>
@@ -8320,6 +8972,39 @@ public record class ErrorDetails : ModelBase
         Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails value
     ) => new(value);
 
+    public static implicit operator ErrorDetails(BetaIPNotInAllowedRangeErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(
+        BetaIPAllowlistCannotRemoveLastRangeErrorDetails value
+    ) => new(value);
+
+    public static implicit operator ErrorDetails(BetaIPAllowlistDuplicateRangeErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(BetaIPAllowlistRangeTooBroadErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(BetaIPAllowlistTooManyChangesErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(BetaIPAllowlistTooManyRangesErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(BetaIPAllowlistWouldLockOutErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(
+        BetaIPAllowlistChangesDisabledErrorDetails value
+    ) => new(value);
+
+    public static implicit operator ErrorDetails(BetaIPAllowlistBusyErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(
+        BetaIPAllowlistVersionMismatchErrorDetails value
+    ) => new(value);
+
     public static implicit operator ErrorDetails(BetaReportPageTooLargeErrorDetails value) =>
         new(value);
 
@@ -8616,6 +9301,17 @@ public record class ErrorDetails : ModelBase
             (betaStorageProfileStillRequired) => betaStorageProfileStillRequired.Validate(),
             (betaStorageChangedConcurrently) => betaStorageChangedConcurrently.Validate(),
             (betaWorkspaceChangedConcurrently) => betaWorkspaceChangedConcurrently.Validate(),
+            (betaIPNotInAllowedRange) => betaIPNotInAllowedRange.Validate(),
+            (betaIPAllowlistCannotRemoveLastRange) =>
+                betaIPAllowlistCannotRemoveLastRange.Validate(),
+            (betaIPAllowlistDuplicateRange) => betaIPAllowlistDuplicateRange.Validate(),
+            (betaIPAllowlistRangeTooBroad) => betaIPAllowlistRangeTooBroad.Validate(),
+            (betaIPAllowlistTooManyChanges) => betaIPAllowlistTooManyChanges.Validate(),
+            (betaIPAllowlistTooManyRanges) => betaIPAllowlistTooManyRanges.Validate(),
+            (betaIPAllowlistWouldLockOut) => betaIPAllowlistWouldLockOut.Validate(),
+            (betaIPAllowlistChangesDisabled) => betaIPAllowlistChangesDisabled.Validate(),
+            (betaIPAllowlistBusy) => betaIPAllowlistBusy.Validate(),
+            (betaIPAllowlistVersionMismatch) => betaIPAllowlistVersionMismatch.Validate(),
             (betaReportPageTooLarge) => betaReportPageTooLarge.Validate(),
             (betaTooManyReportGroups) => betaTooManyReportGroups.Validate(),
             (betaSpendLimitsAdminApiWritesNotEnabled) =>
@@ -8820,51 +9516,61 @@ public record class ErrorDetails : ModelBase
             BetaStorageProfileStillRequiredErrorDetails _ => 121,
             BetaStorageChangedConcurrentlyErrorDetails _ => 122,
             Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => 123,
-            BetaReportPageTooLargeErrorDetails _ => 124,
-            BetaTooManyReportGroupsErrorDetails _ => 125,
-            BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => 126,
-            BetaUnsupportedCharsetErrorDetails _ => 127,
-            Plugins::BetaPluginNameTakenErrorDetails _ => 128,
-            Plugins::BetaSkillNameTakenErrorDetails _ => 129,
-            Plugins::BetaRegistrationPendingErrorDetails _ => 130,
-            Plugins::BetaScanFailedErrorDetails _ => 131,
-            Plugins::BetaScanPendingErrorDetails _ => 132,
-            BetaTooManyConnectorsErrorDetails _ => 133,
-            BetaTooManyConnectorRequestsErrorDetails _ => 134,
-            BetaConnectorPreviouslyRemovedErrorDetails _ => 135,
-            BetaConnectorRequestDeniedErrorDetails _ => 136,
-            BetaConnectorRequiresSetupErrorDetails _ => 137,
-            BetaConnectorUnavailableErrorDetails _ => 138,
-            BetaLegalAttestationRequiredErrorDetails _ => 139,
-            BetaBlockNotRemovedErrorDetails _ => 140,
-            BetaConnectorRequestApprovedErrorDetails _ => 141,
-            BetaBlockNotRecordedErrorDetails _ => 142,
-            BetaRequestBodyTimeoutErrorDetails _ => 143,
-            BetaSettingsDocumentLimitExceededErrorDetails _ => 144,
-            BetaSettingsHistoryLimitExceededErrorDetails _ => 145,
-            BetaCmekFeatureUnsupportedErrorDetails _ => 146,
-            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 147,
-            BetaRbacGroupOrderLimitExceededErrorDetails _ => 148,
-            BetaRbacGroupNotFoundErrorDetails _ => 149,
-            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 150,
-            BetaApiKeyScopeMissingErrorDetails _ => 151,
-            BetaClaudeTagWritesNotEnabledErrorDetails _ => 152,
-            BetaComplianceConfigurationRestrictedErrorDetails _ => 153,
-            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 154,
-            Environments::BetaEnvironmentNotFoundErrorDetails _ => 155,
-            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 156,
-            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 157,
-            BetaBundleAttachmentNotSupportedErrorDetails _ => 158,
-            BetaBundleOnCallErrorDetails _ => 159,
-            BetaCmekNotRuledOutErrorDetails _ => 160,
-            BetaCmekOperationUnsupportedErrorDetails _ => 161,
-            BetaPluginLimitExceededErrorDetails _ => 162,
-            BetaPluginNotAvailableErrorDetails _ => 163,
-            BetaRemoteSessionsNotEnabledErrorDetails _ => 164,
-            BetaRepositoryLimitExceededErrorDetails _ => 165,
-            BetaRepositoryNotAvailableErrorDetails _ => 166,
-            BetaRepositoryReadOnlyErrorDetails _ => 167,
-            BetaRepositoryRenamedErrorDetails _ => 168,
+            BetaIPNotInAllowedRangeErrorDetails _ => 124,
+            BetaIPAllowlistCannotRemoveLastRangeErrorDetails _ => 125,
+            BetaIPAllowlistDuplicateRangeErrorDetails _ => 126,
+            BetaIPAllowlistRangeTooBroadErrorDetails _ => 127,
+            BetaIPAllowlistTooManyChangesErrorDetails _ => 128,
+            BetaIPAllowlistTooManyRangesErrorDetails _ => 129,
+            BetaIPAllowlistWouldLockOutErrorDetails _ => 130,
+            BetaIPAllowlistChangesDisabledErrorDetails _ => 131,
+            BetaIPAllowlistBusyErrorDetails _ => 132,
+            BetaIPAllowlistVersionMismatchErrorDetails _ => 133,
+            BetaReportPageTooLargeErrorDetails _ => 134,
+            BetaTooManyReportGroupsErrorDetails _ => 135,
+            BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => 136,
+            BetaUnsupportedCharsetErrorDetails _ => 137,
+            Plugins::BetaPluginNameTakenErrorDetails _ => 138,
+            Plugins::BetaSkillNameTakenErrorDetails _ => 139,
+            Plugins::BetaRegistrationPendingErrorDetails _ => 140,
+            Plugins::BetaScanFailedErrorDetails _ => 141,
+            Plugins::BetaScanPendingErrorDetails _ => 142,
+            BetaTooManyConnectorsErrorDetails _ => 143,
+            BetaTooManyConnectorRequestsErrorDetails _ => 144,
+            BetaConnectorPreviouslyRemovedErrorDetails _ => 145,
+            BetaConnectorRequestDeniedErrorDetails _ => 146,
+            BetaConnectorRequiresSetupErrorDetails _ => 147,
+            BetaConnectorUnavailableErrorDetails _ => 148,
+            BetaLegalAttestationRequiredErrorDetails _ => 149,
+            BetaBlockNotRemovedErrorDetails _ => 150,
+            BetaConnectorRequestApprovedErrorDetails _ => 151,
+            BetaBlockNotRecordedErrorDetails _ => 152,
+            BetaRequestBodyTimeoutErrorDetails _ => 153,
+            BetaSettingsDocumentLimitExceededErrorDetails _ => 154,
+            BetaSettingsHistoryLimitExceededErrorDetails _ => 155,
+            BetaCmekFeatureUnsupportedErrorDetails _ => 156,
+            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 157,
+            BetaRbacGroupOrderLimitExceededErrorDetails _ => 158,
+            BetaRbacGroupNotFoundErrorDetails _ => 159,
+            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 160,
+            BetaApiKeyScopeMissingErrorDetails _ => 161,
+            BetaClaudeTagWritesNotEnabledErrorDetails _ => 162,
+            BetaComplianceConfigurationRestrictedErrorDetails _ => 163,
+            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 164,
+            Environments::BetaEnvironmentNotFoundErrorDetails _ => 165,
+            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 166,
+            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 167,
+            BetaBundleAttachmentNotSupportedErrorDetails _ => 168,
+            BetaBundleOnCallErrorDetails _ => 169,
+            BetaCmekNotRuledOutErrorDetails _ => 170,
+            BetaCmekOperationUnsupportedErrorDetails _ => 171,
+            BetaPluginLimitExceededErrorDetails _ => 172,
+            BetaPluginNotAvailableErrorDetails _ => 173,
+            BetaRemoteSessionsNotEnabledErrorDetails _ => 174,
+            BetaRepositoryLimitExceededErrorDetails _ => 175,
+            BetaRepositoryNotAvailableErrorDetails _ => 176,
+            BetaRepositoryReadOnlyErrorDetails _ => 177,
+            BetaRepositoryRenamedErrorDetails _ => 178,
             _ => -1,
         };
     }
@@ -11474,6 +12180,215 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
 
                 return new(element);
             }
+            case "ip_not_in_allowed_range":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaIPNotInAllowedRangeErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "ip_allowlist_cannot_remove_last_range":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaIPAllowlistCannotRemoveLastRangeErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "ip_allowlist_duplicate_range":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaIPAllowlistDuplicateRangeErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "ip_allowlist_range_too_broad":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaIPAllowlistRangeTooBroadErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "ip_allowlist_too_many_changes":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaIPAllowlistTooManyChangesErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "ip_allowlist_too_many_ranges":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaIPAllowlistTooManyRangesErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "ip_allowlist_would_lock_out":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaIPAllowlistWouldLockOutErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "ip_allowlist_changes_disabled":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaIPAllowlistChangesDisabledErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "ip_allowlist_busy":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<BetaIPAllowlistBusyErrorDetails>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "ip_allowlist_version_mismatch":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaIPAllowlistVersionMismatchErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
             case "report_page_too_large":
             {
                 try
@@ -12559,6 +13474,16 @@ public enum ErrorDetailsErrorCode
     StorageProfileStillRequired = 488961029,
     StorageChangedConcurrently = 1131762667,
     WorkspaceChangedConcurrently = 1043618038,
+    IPNotInAllowedRange = 587095783,
+    IPAllowlistCannotRemoveLastRange = 209349061,
+    IPAllowlistDuplicateRange = 1433083178,
+    IPAllowlistRangeTooBroad = 2003919063,
+    IPAllowlistTooManyChanges = 8708497,
+    IPAllowlistTooManyRanges = 670695816,
+    IPAllowlistWouldLockOut = 1935194151,
+    IPAllowlistChangesDisabled = 683837239,
+    IPAllowlistBusy = 470067474,
+    IPAllowlistVersionMismatch = 1294497933,
     ReportPageTooLarge = 1839073878,
     TooManyReportGroups = 742100333,
     SpendLimitsAdminApiWritesNotEnabled = 75,
@@ -12762,6 +13687,17 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
             "storage_profile_still_required" => ErrorDetailsErrorCode.StorageProfileStillRequired,
             "storage_changed_concurrently" => ErrorDetailsErrorCode.StorageChangedConcurrently,
             "workspace_changed_concurrently" => ErrorDetailsErrorCode.WorkspaceChangedConcurrently,
+            "ip_not_in_allowed_range" => ErrorDetailsErrorCode.IPNotInAllowedRange,
+            "ip_allowlist_cannot_remove_last_range" =>
+                ErrorDetailsErrorCode.IPAllowlistCannotRemoveLastRange,
+            "ip_allowlist_duplicate_range" => ErrorDetailsErrorCode.IPAllowlistDuplicateRange,
+            "ip_allowlist_range_too_broad" => ErrorDetailsErrorCode.IPAllowlistRangeTooBroad,
+            "ip_allowlist_too_many_changes" => ErrorDetailsErrorCode.IPAllowlistTooManyChanges,
+            "ip_allowlist_too_many_ranges" => ErrorDetailsErrorCode.IPAllowlistTooManyRanges,
+            "ip_allowlist_would_lock_out" => ErrorDetailsErrorCode.IPAllowlistWouldLockOut,
+            "ip_allowlist_changes_disabled" => ErrorDetailsErrorCode.IPAllowlistChangesDisabled,
+            "ip_allowlist_busy" => ErrorDetailsErrorCode.IPAllowlistBusy,
+            "ip_allowlist_version_mismatch" => ErrorDetailsErrorCode.IPAllowlistVersionMismatch,
             "report_page_too_large" => ErrorDetailsErrorCode.ReportPageTooLarge,
             "too_many_report_groups" => ErrorDetailsErrorCode.TooManyReportGroups,
             "spend_limits_admin_api_writes_not_enabled" =>
@@ -12990,6 +13926,17 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                 ErrorDetailsErrorCode.StorageChangedConcurrently => "storage_changed_concurrently",
                 ErrorDetailsErrorCode.WorkspaceChangedConcurrently =>
                     "workspace_changed_concurrently",
+                ErrorDetailsErrorCode.IPNotInAllowedRange => "ip_not_in_allowed_range",
+                ErrorDetailsErrorCode.IPAllowlistCannotRemoveLastRange =>
+                    "ip_allowlist_cannot_remove_last_range",
+                ErrorDetailsErrorCode.IPAllowlistDuplicateRange => "ip_allowlist_duplicate_range",
+                ErrorDetailsErrorCode.IPAllowlistRangeTooBroad => "ip_allowlist_range_too_broad",
+                ErrorDetailsErrorCode.IPAllowlistTooManyChanges => "ip_allowlist_too_many_changes",
+                ErrorDetailsErrorCode.IPAllowlistTooManyRanges => "ip_allowlist_too_many_ranges",
+                ErrorDetailsErrorCode.IPAllowlistWouldLockOut => "ip_allowlist_would_lock_out",
+                ErrorDetailsErrorCode.IPAllowlistChangesDisabled => "ip_allowlist_changes_disabled",
+                ErrorDetailsErrorCode.IPAllowlistBusy => "ip_allowlist_busy",
+                ErrorDetailsErrorCode.IPAllowlistVersionMismatch => "ip_allowlist_version_mismatch",
                 ErrorDetailsErrorCode.ReportPageTooLarge => "report_page_too_large",
                 ErrorDetailsErrorCode.TooManyReportGroups => "too_many_report_groups",
                 ErrorDetailsErrorCode.SpendLimitsAdminApiWritesNotEnabled =>

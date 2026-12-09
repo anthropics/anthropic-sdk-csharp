@@ -23,6 +23,7 @@ using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles.Targets;
 using Anthropic.Models.Beta.Organization.ConnectorRequests;
 using Anthropic.Models.Beta.Organization.ConnectorRequests.Requesters;
 using Anthropic.Models.Beta.Organization.Connectors.RbacRoles;
+using Anthropic.Models.Beta.Organization.IPAllowlist;
 using Anthropic.Models.Beta.Organization.Plugins.InstallationSettings;
 using Anthropic.Models.Beta.Organization.Plugins.Versions;
 using Anthropic.Models.Beta.Organization.RbacRoles;
@@ -977,6 +978,8 @@ public abstract record class ModelBase
                 string,
                 ComplianceSettings::BetaComplianceSettingsStateParamType
             >(),
+            new ApiEnumConverter<string, BetaIPAllowlistAdminAccessType>(),
+            new ApiEnumConverter<string, BetaIPAllowlistEnforcementType>(),
             new ApiEnumConverter<string, Analytics::BetaAnalyticsActorTypeValue>(),
             new ApiEnumConverter<string, Analytics::BetaAnalyticsActorType>(),
             new ApiEnumConverter<string, Analytics::BetaAnalyticsArtifactGroupBy>(),

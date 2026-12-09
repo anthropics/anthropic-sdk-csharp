@@ -14,6 +14,7 @@ using Anthropic.Models.Beta.Organization.ClaudeTag;
 using Anthropic.Models.Beta.Organization.ConnectorRequestBlocks;
 using Anthropic.Models.Beta.Organization.ConnectorRequests;
 using Anthropic.Models.Beta.Organization.Connectors;
+using Anthropic.Models.Beta.Organization.IPAllowlist;
 using Anthropic.Models.Beta.Organization.Plugins;
 using Anthropic.Models.Beta.Organization.RbacGroups;
 using Anthropic.Models.Beta.Organization.SpendLimits;
@@ -945,6 +946,85 @@ public class ErrorDetailsTest : TestBase
         ErrorDetails value = new BetaWorkspaceChangedConcurrentlyErrorDetails(
             BetaWorkspaceChangedConcurrentlyField.InferenceDataPrivacyHumanReview
         );
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaIPNotInAllowedRangeValidationWorks()
+    {
+        ErrorDetails value = new BetaIPNotInAllowedRangeErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaIPAllowlistCannotRemoveLastRangeValidationWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistCannotRemoveLastRangeErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaIPAllowlistDuplicateRangeValidationWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistDuplicateRangeErrorDetails("ip_range");
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaIPAllowlistRangeTooBroadValidationWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistRangeTooBroadErrorDetails()
+        {
+            IPRange = "ip_range",
+            MinPrefixLength = 0,
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaIPAllowlistTooManyChangesValidationWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistTooManyChangesErrorDetails()
+        {
+            Added = 0,
+            MaxChanges = 0,
+            Removed = 0,
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaIPAllowlistTooManyRangesValidationWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistTooManyRangesErrorDetails(0);
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaIPAllowlistWouldLockOutValidationWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistWouldLockOutErrorDetails("current_ip");
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaIPAllowlistChangesDisabledValidationWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistChangesDisabledErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaIPAllowlistBusyValidationWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistBusyErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaIPAllowlistVersionMismatchValidationWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistVersionMismatchErrorDetails();
         value.Validate();
     }
 
@@ -2930,6 +3010,145 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaIPNotInAllowedRangeSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaIPNotInAllowedRangeErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaIPAllowlistCannotRemoveLastRangeSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistCannotRemoveLastRangeErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaIPAllowlistDuplicateRangeSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistDuplicateRangeErrorDetails("ip_range");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaIPAllowlistRangeTooBroadSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistRangeTooBroadErrorDetails()
+        {
+            IPRange = "ip_range",
+            MinPrefixLength = 0,
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaIPAllowlistTooManyChangesSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistTooManyChangesErrorDetails()
+        {
+            Added = 0,
+            MaxChanges = 0,
+            Removed = 0,
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaIPAllowlistTooManyRangesSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistTooManyRangesErrorDetails(0);
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaIPAllowlistWouldLockOutSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistWouldLockOutErrorDetails("current_ip");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaIPAllowlistChangesDisabledSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistChangesDisabledErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaIPAllowlistBusySerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistBusyErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaIPAllowlistVersionMismatchSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistVersionMismatchErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
     public void BetaReportPageTooLargeSerializationRoundtripWorks()
     {
         ErrorDetails value = new BetaReportPageTooLargeErrorDetails();
@@ -4520,6 +4739,88 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaIPNotInAllowedRangeErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaIPNotInAllowedRangeErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.IPNotInAllowedRange, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaIPAllowlistCannotRemoveLastRangeErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistCannotRemoveLastRangeErrorDetails();
+        Assert.Equal(
+            ErrorDetailsErrorCode.IPAllowlistCannotRemoveLastRange,
+            value.ErrorCode.Value()
+        );
+    }
+
+    [Fact]
+    public void BetaIPAllowlistDuplicateRangeErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistDuplicateRangeErrorDetails("ip_range");
+        Assert.Equal(ErrorDetailsErrorCode.IPAllowlistDuplicateRange, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaIPAllowlistRangeTooBroadErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistRangeTooBroadErrorDetails()
+        {
+            IPRange = "ip_range",
+            MinPrefixLength = 0,
+        };
+        Assert.Equal(ErrorDetailsErrorCode.IPAllowlistRangeTooBroad, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaIPAllowlistTooManyChangesErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistTooManyChangesErrorDetails()
+        {
+            Added = 0,
+            MaxChanges = 0,
+            Removed = 0,
+        };
+        Assert.Equal(ErrorDetailsErrorCode.IPAllowlistTooManyChanges, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaIPAllowlistTooManyRangesErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistTooManyRangesErrorDetails(0);
+        Assert.Equal(ErrorDetailsErrorCode.IPAllowlistTooManyRanges, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaIPAllowlistWouldLockOutErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistWouldLockOutErrorDetails("current_ip");
+        Assert.Equal(ErrorDetailsErrorCode.IPAllowlistWouldLockOut, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaIPAllowlistChangesDisabledErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistChangesDisabledErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.IPAllowlistChangesDisabled, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaIPAllowlistBusyErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistBusyErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.IPAllowlistBusy, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaIPAllowlistVersionMismatchErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistVersionMismatchErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.IPAllowlistVersionMismatch, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void BetaReportPageTooLargeErrorCodeWorks()
     {
         ErrorDetails value = new BetaReportPageTooLargeErrorDetails();
@@ -4878,6 +5179,7 @@ public class ErrorDetailsTest : TestBase
                   "paths": [
                     "string"
                   ],
+                  "ip_range": "ip_range",
                   "plugin_id": "plugin_id",
                   "plugin_version_id": "plugin_version_id",
                   "slack_channel_id": "slack_channel_id",
@@ -4893,6 +5195,7 @@ public class ErrorDetailsTest : TestBase
         ApiEnum<string, ErrorDetailsErrorCode> expectedErrorCode =
             ErrorDetailsErrorCode.AvailableToolsLimitExceeded;
         List<string> expectedPaths = ["string"];
+        string expectedIPRange = "ip_range";
         string expectedPluginID = "plugin_id";
         string expectedPluginVersionID = "plugin_version_id";
         string expectedSlackChannelID = "slack_channel_id";
@@ -4905,6 +5208,7 @@ public class ErrorDetailsTest : TestBase
         {
             Assert.Equal(expectedPaths[i], value.Paths[i]);
         }
+        Assert.Equal(expectedIPRange, value.IPRange);
         Assert.Equal(expectedPluginID, value.PluginID);
         Assert.Equal(expectedPluginVersionID, value.PluginVersionID);
         Assert.Equal(expectedSlackChannelID, value.SlackChannelID);
@@ -4919,6 +5223,7 @@ public class ErrorDetailsTest : TestBase
 
         Assert.Throws<AnthropicInvalidDataException>(() => emptyValue.ErrorCode);
         Assert.Null(emptyValue.Paths);
+        Assert.Null(emptyValue.IPRange);
         Assert.Null(emptyValue.PluginID);
         Assert.Null(emptyValue.PluginVersionID);
         Assert.Null(emptyValue.SlackChannelID);
@@ -4928,6 +5233,9 @@ public class ErrorDetailsTest : TestBase
             JsonSerializer.Deserialize<JsonElement>(
                 """
                 {
+                  "ip_range": [
+                    "invalid"
+                  ],
                   "plugin_id": [
                     "invalid"
                   ],
@@ -4942,6 +5250,7 @@ public class ErrorDetailsTest : TestBase
             )
         );
 
+        Assert.Null(mismatchedValue.IPRange);
         Assert.Null(mismatchedValue.PluginID);
         Assert.Null(mismatchedValue.PluginVersionID);
         Assert.Null(mismatchedValue.SlackChannelID);
@@ -5075,6 +5384,16 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.StorageProfileStillRequired)]
     [InlineData(ErrorDetailsErrorCode.StorageChangedConcurrently)]
     [InlineData(ErrorDetailsErrorCode.WorkspaceChangedConcurrently)]
+    [InlineData(ErrorDetailsErrorCode.IPNotInAllowedRange)]
+    [InlineData(ErrorDetailsErrorCode.IPAllowlistCannotRemoveLastRange)]
+    [InlineData(ErrorDetailsErrorCode.IPAllowlistDuplicateRange)]
+    [InlineData(ErrorDetailsErrorCode.IPAllowlistRangeTooBroad)]
+    [InlineData(ErrorDetailsErrorCode.IPAllowlistTooManyChanges)]
+    [InlineData(ErrorDetailsErrorCode.IPAllowlistTooManyRanges)]
+    [InlineData(ErrorDetailsErrorCode.IPAllowlistWouldLockOut)]
+    [InlineData(ErrorDetailsErrorCode.IPAllowlistChangesDisabled)]
+    [InlineData(ErrorDetailsErrorCode.IPAllowlistBusy)]
+    [InlineData(ErrorDetailsErrorCode.IPAllowlistVersionMismatch)]
     [InlineData(ErrorDetailsErrorCode.ReportPageTooLarge)]
     [InlineData(ErrorDetailsErrorCode.TooManyReportGroups)]
     [InlineData(ErrorDetailsErrorCode.SpendLimitsAdminApiWritesNotEnabled)]
@@ -5503,6 +5822,48 @@ public class ErrorDetailsErrorCodeTest : TestBase
         ErrorDetailsErrorCode.WorkspaceChangedConcurrently,
         1043618038,
         "workspace_changed_concurrently"
+    )]
+    [InlineData(ErrorDetailsErrorCode.IPNotInAllowedRange, 587095783, "ip_not_in_allowed_range")]
+    [InlineData(
+        ErrorDetailsErrorCode.IPAllowlistCannotRemoveLastRange,
+        209349061,
+        "ip_allowlist_cannot_remove_last_range"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.IPAllowlistDuplicateRange,
+        1433083178,
+        "ip_allowlist_duplicate_range"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.IPAllowlistRangeTooBroad,
+        2003919063,
+        "ip_allowlist_range_too_broad"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.IPAllowlistTooManyChanges,
+        8708497,
+        "ip_allowlist_too_many_changes"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.IPAllowlistTooManyRanges,
+        670695816,
+        "ip_allowlist_too_many_ranges"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.IPAllowlistWouldLockOut,
+        1935194151,
+        "ip_allowlist_would_lock_out"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.IPAllowlistChangesDisabled,
+        683837239,
+        "ip_allowlist_changes_disabled"
+    )]
+    [InlineData(ErrorDetailsErrorCode.IPAllowlistBusy, 470067474, "ip_allowlist_busy")]
+    [InlineData(
+        ErrorDetailsErrorCode.IPAllowlistVersionMismatch,
+        1294497933,
+        "ip_allowlist_version_mismatch"
     )]
     [InlineData(ErrorDetailsErrorCode.ReportPageTooLarge, 1839073878, "report_page_too_large")]
     [InlineData(ErrorDetailsErrorCode.TooManyReportGroups, 742100333, "too_many_report_groups")]

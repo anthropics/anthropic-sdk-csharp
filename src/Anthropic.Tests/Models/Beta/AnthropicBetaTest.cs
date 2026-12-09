@@ -64,6 +64,7 @@ public class AnthropicBetaTest : TestBase
     [InlineData(AnthropicBeta.Skills2025_10_02)]
     [InlineData(AnthropicBeta.CacheDiagnosis2026_04_07)]
     [InlineData(AnthropicBeta.CEUserManagement2026_07_13)]
+    [InlineData(AnthropicBeta.AdminIPAllowlist2026_10_22)]
     [InlineData(AnthropicBeta.CEClaudeCodeManagedSettings2026_10_06)]
     [InlineData(AnthropicBeta.CEConnectors2026_09_16)]
     [InlineData(AnthropicBeta.Efs2026_10_01)]
@@ -182,6 +183,11 @@ public class AnthropicBetaTest : TestBase
     [InlineData(AnthropicBeta.Skills2025_10_02, 53, "skills-2025-10-02")]
     [InlineData(AnthropicBeta.CacheDiagnosis2026_04_07, 54, "cache-diagnosis-2026-04-07")]
     [InlineData(AnthropicBeta.CEUserManagement2026_07_13, 55, "ce-user-management-2026-07-13")]
+    [InlineData(
+        AnthropicBeta.AdminIPAllowlist2026_10_22,
+        849924627,
+        "admin-ip-allowlist-2026-10-22"
+    )]
     [InlineData(
         AnthropicBeta.CEClaudeCodeManagedSettings2026_10_06,
         56,

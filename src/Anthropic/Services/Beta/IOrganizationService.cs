@@ -49,6 +49,8 @@ public interface IOrganizationService
 
     Organization::IComplianceSettingService ComplianceSettings { get; }
 
+    Organization::IIPAllowlistService IPAllowlist { get; }
+
     Organization::IAnalyticsService Analytics { get; }
 
     Organization::ISpendLimitService SpendLimits { get; }
@@ -119,6 +121,8 @@ public interface IOrganizationServiceWithRawResponse
     Organization::IRateLimitServiceWithRawResponse RateLimits { get; }
 
     Organization::IComplianceSettingServiceWithRawResponse ComplianceSettings { get; }
+
+    Organization::IIPAllowlistServiceWithRawResponse IPAllowlist { get; }
 
     Organization::IAnalyticsServiceWithRawResponse Analytics { get; }
 

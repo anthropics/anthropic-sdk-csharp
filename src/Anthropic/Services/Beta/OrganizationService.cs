@@ -46,6 +46,7 @@ public sealed class OrganizationService : IOrganizationService
         _workspaces = new(() => new Organization::WorkspaceService(client));
         _rateLimits = new(() => new Organization::RateLimitService(client));
         _complianceSettings = new(() => new Organization::ComplianceSettingService(client));
+        _ipAllowlist = new(() => new Organization::IPAllowlistService(client));
         _analytics = new(() => new Organization::AnalyticsService(client));
         _spendLimits = new(() => new Organization::SpendLimitService(client));
         _rbacGroups = new(() => new Organization::RbacGroupService(client));
@@ -125,6 +126,12 @@ public sealed class OrganizationService : IOrganizationService
     public Organization::IComplianceSettingService ComplianceSettings
     {
         get { return _complianceSettings.Value; }
+    }
+
+    readonly Lazy<Organization::IIPAllowlistService> _ipAllowlist;
+    public Organization::IIPAllowlistService IPAllowlist
+    {
+        get { return _ipAllowlist.Value; }
     }
 
     readonly Lazy<Organization::IAnalyticsService> _analytics;
@@ -252,6 +259,7 @@ public sealed class OrganizationServiceWithRawResponse : IOrganizationServiceWit
         _complianceSettings = new(() =>
             new Organization::ComplianceSettingServiceWithRawResponse(client)
         );
+        _ipAllowlist = new(() => new Organization::IPAllowlistServiceWithRawResponse(client));
         _analytics = new(() => new Organization::AnalyticsServiceWithRawResponse(client));
         _spendLimits = new(() => new Organization::SpendLimitServiceWithRawResponse(client));
         _rbacGroups = new(() => new Organization::RbacGroupServiceWithRawResponse(client));
@@ -339,6 +347,12 @@ public sealed class OrganizationServiceWithRawResponse : IOrganizationServiceWit
     public Organization::IComplianceSettingServiceWithRawResponse ComplianceSettings
     {
         get { return _complianceSettings.Value; }
+    }
+
+    readonly Lazy<Organization::IIPAllowlistServiceWithRawResponse> _ipAllowlist;
+    public Organization::IIPAllowlistServiceWithRawResponse IPAllowlist
+    {
+        get { return _ipAllowlist.Value; }
     }
 
     readonly Lazy<Organization::IAnalyticsServiceWithRawResponse> _analytics;

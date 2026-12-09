@@ -14,6 +14,7 @@ using Anthropic.Models.Beta.Organization.ConnectorRequestBlocks;
 using Anthropic.Models.Beta.Organization.ConnectorRequests;
 using Anthropic.Models.Beta.Organization.Connectors;
 using Anthropic.Models.Beta.Organization.ExternalStorage;
+using Anthropic.Models.Beta.Organization.IPAllowlist;
 using Anthropic.Models.Beta.Organization.Plugins;
 using Anthropic.Models.Beta.Organization.RbacGroups;
 using Anthropic.Models.Beta.Organization.SpendLimits;
@@ -525,6 +526,60 @@ public class AnthropicExceptionFactory
             },
         [(400, "invite_already_exists")] = (statusCode, responseBody, response) =>
             new AnthropicInviteAlreadyExistsException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "ip_allowlist_cannot_remove_last_range")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaIPAllowlistCannotRemoveLastRangeException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "ip_allowlist_duplicate_range")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaIPAllowlistDuplicateRangeException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "ip_allowlist_range_too_broad")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaIPAllowlistRangeTooBroadException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "ip_allowlist_too_many_changes")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaIPAllowlistTooManyChangesException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "ip_allowlist_too_many_ranges")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaIPAllowlistTooManyRangesException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "ip_allowlist_would_lock_out")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaIPAllowlistWouldLockOutException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,
@@ -1171,6 +1226,24 @@ public class AnthropicExceptionFactory
                 WorkspaceID = response?.WorkspaceID,
                 RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
+        [(403, "ip_allowlist_changes_disabled")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaIPAllowlistChangesDisabledException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(403, "ip_not_in_allowed_range")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaIPNotInAllowedRangeException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
         [(403, "linked_billing_required")] = (statusCode, responseBody, response) =>
             new AnthropicLinkedBillingRequiredException()
             {
@@ -1351,6 +1424,24 @@ public class AnthropicExceptionFactory
             response
         ) =>
             new AnthropicBetaGcpProjectControlledByAnotherOrganizationException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(409, "ip_allowlist_busy")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaIPAllowlistBusyException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(409, "ip_allowlist_version_mismatch")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaIPAllowlistVersionMismatchException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,
