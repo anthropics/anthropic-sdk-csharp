@@ -86,15 +86,7 @@ public class BetaRawMessageStartEventTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
-                InputTransformations =
-                [
-                    new Messages::BetaThinkingDroppedInputTransformation()
-                    {
-                        Path = "path",
-                        Reason =
-                            Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                    },
-                ],
+                InputTransformations = [],
             },
         };
 
@@ -163,15 +155,7 @@ public class BetaRawMessageStartEventTest : TestBase
                 ServiceTier = Messages::BetaUsageServiceTier.Standard,
                 Speed = Messages::BetaUsageSpeed.Standard,
             },
-            InputTransformations =
-            [
-                new Messages::BetaThinkingDroppedInputTransformation()
-                {
-                    Path = "path",
-                    Reason =
-                        Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                },
-            ],
+            InputTransformations = [],
         };
         JsonElement expectedType = JsonSerializer.SerializeToElement("message_start");
 
@@ -257,15 +241,7 @@ public class BetaRawMessageStartEventTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
-                InputTransformations =
-                [
-                    new Messages::BetaThinkingDroppedInputTransformation()
-                    {
-                        Path = "path",
-                        Reason =
-                            Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                    },
-                ],
+                InputTransformations = [],
             },
         };
 
@@ -356,15 +332,7 @@ public class BetaRawMessageStartEventTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
-                InputTransformations =
-                [
-                    new Messages::BetaThinkingDroppedInputTransformation()
-                    {
-                        Path = "path",
-                        Reason =
-                            Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                    },
-                ],
+                InputTransformations = [],
             },
         };
 
@@ -440,15 +408,7 @@ public class BetaRawMessageStartEventTest : TestBase
                 ServiceTier = Messages::BetaUsageServiceTier.Standard,
                 Speed = Messages::BetaUsageSpeed.Standard,
             },
-            InputTransformations =
-            [
-                new Messages::BetaThinkingDroppedInputTransformation()
-                {
-                    Path = "path",
-                    Reason =
-                        Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                },
-            ],
+            InputTransformations = [],
         };
         JsonElement expectedType = JsonSerializer.SerializeToElement("message_start");
 
@@ -534,15 +494,7 @@ public class BetaRawMessageStartEventTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
-                InputTransformations =
-                [
-                    new Messages::BetaThinkingDroppedInputTransformation()
-                    {
-                        Path = "path",
-                        Reason =
-                            Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                    },
-                ],
+                InputTransformations = [],
             },
         };
 
@@ -627,15 +579,7 @@ public class BetaRawMessageStartEventTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
-                InputTransformations =
-                [
-                    new Messages::BetaThinkingDroppedInputTransformation()
-                    {
-                        Path = "path",
-                        Reason =
-                            Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                    },
-                ],
+                InputTransformations = [],
             },
         };
 

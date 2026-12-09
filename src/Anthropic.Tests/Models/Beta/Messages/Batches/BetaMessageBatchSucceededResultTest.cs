@@ -87,15 +87,7 @@ public class BetaMessageBatchSucceededResultTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
-                InputTransformations =
-                [
-                    new Messages::BetaThinkingDroppedInputTransformation()
-                    {
-                        Path = "path",
-                        Reason =
-                            Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                    },
-                ],
+                InputTransformations = [],
             },
         };
 
@@ -164,15 +156,7 @@ public class BetaMessageBatchSucceededResultTest : TestBase
                 ServiceTier = Messages::BetaUsageServiceTier.Standard,
                 Speed = Messages::BetaUsageSpeed.Standard,
             },
-            InputTransformations =
-            [
-                new Messages::BetaThinkingDroppedInputTransformation()
-                {
-                    Path = "path",
-                    Reason =
-                        Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                },
-            ],
+            InputTransformations = [],
         };
         JsonElement expectedType = JsonSerializer.SerializeToElement("succeeded");
 
@@ -258,15 +242,7 @@ public class BetaMessageBatchSucceededResultTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
-                InputTransformations =
-                [
-                    new Messages::BetaThinkingDroppedInputTransformation()
-                    {
-                        Path = "path",
-                        Reason =
-                            Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                    },
-                ],
+                InputTransformations = [],
             },
         };
 
@@ -357,15 +333,7 @@ public class BetaMessageBatchSucceededResultTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
-                InputTransformations =
-                [
-                    new Messages::BetaThinkingDroppedInputTransformation()
-                    {
-                        Path = "path",
-                        Reason =
-                            Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                    },
-                ],
+                InputTransformations = [],
             },
         };
 
@@ -441,15 +409,7 @@ public class BetaMessageBatchSucceededResultTest : TestBase
                 ServiceTier = Messages::BetaUsageServiceTier.Standard,
                 Speed = Messages::BetaUsageSpeed.Standard,
             },
-            InputTransformations =
-            [
-                new Messages::BetaThinkingDroppedInputTransformation()
-                {
-                    Path = "path",
-                    Reason =
-                        Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                },
-            ],
+            InputTransformations = [],
         };
         JsonElement expectedType = JsonSerializer.SerializeToElement("succeeded");
 
@@ -535,15 +495,7 @@ public class BetaMessageBatchSucceededResultTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
-                InputTransformations =
-                [
-                    new Messages::BetaThinkingDroppedInputTransformation()
-                    {
-                        Path = "path",
-                        Reason =
-                            Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                    },
-                ],
+                InputTransformations = [],
             },
         };
 
@@ -628,15 +580,7 @@ public class BetaMessageBatchSucceededResultTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
-                InputTransformations =
-                [
-                    new Messages::BetaThinkingDroppedInputTransformation()
-                    {
-                        Path = "path",
-                        Reason =
-                            Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                    },
-                ],
+                InputTransformations = [],
             },
         };
 
