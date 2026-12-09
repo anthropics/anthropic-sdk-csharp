@@ -188,6 +188,12 @@ public sealed class TargetServiceWithRawResponse : ITargetServiceWithRawResponse
                 {
                     betaClaudeTagBundleTarget.Validate();
                 }
+                Tracing.SetCreatedId(
+                    response.Span,
+                    "anthropic.organization.claude_tag.bundle.target.id",
+                    betaClaudeTagBundleTarget,
+                    static created => created.ID
+                );
                 return betaClaudeTagBundleTarget;
             }
         );
