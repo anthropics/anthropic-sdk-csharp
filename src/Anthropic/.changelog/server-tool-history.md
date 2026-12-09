@@ -1,8 +1,0 @@
-fix(meai): send server tool calls and results back in the chat history
-
-The `IChatClient` adapters used to leave server tool blocks out of follow-up requests. They now send web search, web fetch, code execution and tool search calls and results back. Calls that have their result also go back from a history that was saved as JSON. The beta client also sends MCP and advisor calls and results back.
-Follow-up requests use more input tokens, and saved histories are larger.
-A request that continues a response with finish reason `pause_turn` must declare the same tools as the request that paused. A code execution call that waits runs in a new container, unless you set the response's container through `RawRepresentationFactory`. A call that still waits for its result is sent only from the messages that the client returned, not from copies loaded from JSON. A call waits only after finish reason `pause_turn` or `tool_calls`. If a loaded history ends with the reply that holds such a call, all server tool blocks of that reply are left out, as before. They are also left out when you send the earlier history again after a stream broke, if the call's result had started to arrive.
-To save a loaded history again with your own source-generated `JsonSerializerContext`, add `[JsonSerializable(typeof(JsonElement))]` to it.
-When streaming with the beta client, an MCP call now arrives when it is complete, with its arguments, and advisor results arrive too.
-An advisor result is now a `ToolResultContent`. So is a result of a server tool that this SDK doesn't know, except when streaming, where it is still left out.
