@@ -8,6 +8,7 @@ using Anthropic.Models.Beta;
 using Anthropic.Models.Beta.Environments;
 using Anthropic.Models.Beta.Environments.Work;
 using Anthropic.Models.Beta.Organization;
+using Anthropic.Models.Beta.Organization.Apps.ProjectTagKeys;
 using Anthropic.Models.Beta.Organization.ClaudeCode.ManagedSettings;
 using Anthropic.Models.Beta.Organization.ClaudeTag;
 using Anthropic.Models.Beta.Organization.ConnectorRequestBlocks;
@@ -524,6 +525,15 @@ public class AnthropicExceptionFactory
                 WorkspaceID = response?.WorkspaceID,
                 RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
+        [(400, "invalid_tag_value")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaInvalidTagValueException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
         [(400, "invite_already_exists")] = (statusCode, responseBody, response) =>
             new AnthropicInviteAlreadyExistsException()
             {
@@ -947,6 +957,42 @@ public class AnthropicExceptionFactory
                 WorkspaceID = response?.WorkspaceID,
                 RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
+        [(400, "tag_key_archived")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaTagKeyArchivedException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "tag_key_not_list")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaTagKeyNotListException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "tag_value_archived")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaTagValueArchivedException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "tag_value_not_on_list")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaTagValueNotOnListException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
         [(400, "thread_already_continued")] = (statusCode, responseBody, response) =>
             new AnthropicThreadAlreadyContinuedException()
             {
@@ -1001,8 +1047,26 @@ public class AnthropicExceptionFactory
                 WorkspaceID = response?.WorkspaceID,
                 RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
+        [(400, "too_many_listed_tag_values")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaTooManyListedTagValuesException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
         [(400, "too_many_report_groups")] = (statusCode, responseBody, response) =>
             new AnthropicBetaTooManyReportGroupsException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "too_many_unlisted_tag_values")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaTooManyUnlistedTagValuesException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,
@@ -1030,6 +1094,15 @@ public class AnthropicExceptionFactory
             },
         [(400, "transcripts_storage_required")] = (statusCode, responseBody, response) =>
             new AnthropicBetaTranscriptsStorageRequiredException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "unknown_tag_key")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaUnknownTagKeyException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,

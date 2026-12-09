@@ -73,6 +73,8 @@ public interface IOrganizationService
 
     Organization::IWebhookService Webhooks { get; }
 
+    Organization::IAppService Apps { get; }
+
     Organization::IClaudeCodeService ClaudeCode { get; }
 
     Organization::IClaudeTagService ClaudeTag { get; }
@@ -145,6 +147,8 @@ public interface IOrganizationServiceWithRawResponse
     Organization::ITelemetryDestinationServiceWithRawResponse TelemetryDestinations { get; }
 
     Organization::IWebhookServiceWithRawResponse Webhooks { get; }
+
+    Organization::IAppServiceWithRawResponse Apps { get; }
 
     Organization::IClaudeCodeServiceWithRawResponse ClaudeCode { get; }
 

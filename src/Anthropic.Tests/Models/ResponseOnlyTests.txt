@@ -1184,6 +1184,7 @@ src/Anthropic.Tests/Models/Beta/Compliance/Review/Items/BetaComplianceReviewUser
 src/Anthropic.Tests/Models/Beta/Organization/BetaApprovalRequiredErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/BetaAuthorizationCheckUnavailableErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/BetaHumanReviewNotAvailableErrorDetailsTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/BetaInvalidTagValueErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/BetaLegalAttestationRequiredErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/BetaOrganizationTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/BetaOrganizationNotEligibleErrorDetailsTest.cs
@@ -1538,6 +1539,18 @@ src/Anthropic.Tests/Models/Beta/Organization/Webhooks/BetaOrganizationWebhookEnd
 src/Anthropic.Tests/Models/Beta/Organization/Webhooks/BetaOrganizationWebhookEndpointSigningSecretTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/Webhooks/BetaOrganizationWebhookEndpointStateTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/Webhooks/WebhookListPageResponseTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/Apps/ProjectTagKeys/BetaProjectTagKeyTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/Apps/ProjectTagKeys/BetaTagKeyArchivedErrorDetailsTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/Apps/ProjectTagKeys/BetaTagKeyNotListErrorDetailsTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/Apps/ProjectTagKeys/BetaTagValueArchivedErrorDetailsTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/Apps/ProjectTagKeys/BetaTagValueNotOnListErrorDetailsTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/Apps/ProjectTagKeys/BetaTooManyListedTagValuesErrorDetailsTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/Apps/ProjectTagKeys/BetaTooManyUnlistedTagValuesErrorDetailsTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/Apps/ProjectTagKeys/BetaUnknownTagKeyErrorDetailsTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/Apps/ProjectTagKeys/ProjectTagKeyListPageResponseTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/Apps/ProjectTagKeys/Values/BetaProjectTagValueTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/Apps/ProjectTagKeys/Values/ValueListPageResponseTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/Apps/Projects/Tags/BetaProjectTagsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ClaudeCode/ManagedSettings/BetaCmekFeatureUnsupportedErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ClaudeCode/ManagedSettings/BetaRbacGroupManagedSettingsNotFoundErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ClaudeCode/ManagedSettings/BetaRbacGroupOrderLimitExceededErrorDetailsTest.cs

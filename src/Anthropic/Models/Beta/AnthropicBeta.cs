@@ -97,6 +97,7 @@ public enum AnthropicBeta
     AdminIPAllowlist2026_10_22 = 849924627,
     CEClaudeCodeManagedSettings2026_10_06 = 56,
     CEConnectors2026_09_16 = 1826618460,
+    CEProjectTags2026_10_09 = 316274497,
     Efs2026_10_01 = 79987699,
     GoogleManagedDataControls2026_09_01 = 106673710,
     PlatformEfsAttestation2026_11_05 = 937348647,
@@ -178,6 +179,7 @@ sealed class AnthropicBetaConverter : JsonConverter<AnthropicBeta>
             "ce-claude-code-managed-settings-2026-10-06" =>
                 AnthropicBeta.CEClaudeCodeManagedSettings2026_10_06,
             "ce-connectors-2026-09-16" => AnthropicBeta.CEConnectors2026_09_16,
+            "ce-project-tags-2026-10-09" => AnthropicBeta.CEProjectTags2026_10_09,
             "efs-2026-10-01" => AnthropicBeta.Efs2026_10_01,
             "google-managed-data-controls-2026-09-01" =>
                 AnthropicBeta.GoogleManagedDataControls2026_09_01,
@@ -265,6 +267,7 @@ sealed class AnthropicBetaConverter : JsonConverter<AnthropicBeta>
                 AnthropicBeta.CEClaudeCodeManagedSettings2026_10_06 =>
                     "ce-claude-code-managed-settings-2026-10-06",
                 AnthropicBeta.CEConnectors2026_09_16 => "ce-connectors-2026-09-16",
+                AnthropicBeta.CEProjectTags2026_10_09 => "ce-project-tags-2026-10-09",
                 AnthropicBeta.Efs2026_10_01 => "efs-2026-10-01",
                 AnthropicBeta.GoogleManagedDataControls2026_09_01 =>
                     "google-managed-data-controls-2026-09-01",

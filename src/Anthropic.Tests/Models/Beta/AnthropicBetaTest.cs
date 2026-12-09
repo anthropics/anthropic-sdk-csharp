@@ -67,6 +67,7 @@ public class AnthropicBetaTest : TestBase
     [InlineData(AnthropicBeta.AdminIPAllowlist2026_10_22)]
     [InlineData(AnthropicBeta.CEClaudeCodeManagedSettings2026_10_06)]
     [InlineData(AnthropicBeta.CEConnectors2026_09_16)]
+    [InlineData(AnthropicBeta.CEProjectTags2026_10_09)]
     [InlineData(AnthropicBeta.Efs2026_10_01)]
     [InlineData(AnthropicBeta.GoogleManagedDataControls2026_09_01)]
     [InlineData(AnthropicBeta.PlatformEfsAttestation2026_11_05)]
@@ -194,6 +195,7 @@ public class AnthropicBetaTest : TestBase
         "ce-claude-code-managed-settings-2026-10-06"
     )]
     [InlineData(AnthropicBeta.CEConnectors2026_09_16, 1826618460, "ce-connectors-2026-09-16")]
+    [InlineData(AnthropicBeta.CEProjectTags2026_10_09, 316274497, "ce-project-tags-2026-10-09")]
     [InlineData(AnthropicBeta.Efs2026_10_01, 79987699, "efs-2026-10-01")]
     [InlineData(
         AnthropicBeta.GoogleManagedDataControls2026_09_01,

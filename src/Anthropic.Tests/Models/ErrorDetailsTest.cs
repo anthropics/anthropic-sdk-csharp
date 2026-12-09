@@ -9,6 +9,7 @@ using Anthropic.Models.Beta;
 using Anthropic.Models.Beta.Environments;
 using Anthropic.Models.Beta.Environments.Work;
 using Anthropic.Models.Beta.Organization;
+using Anthropic.Models.Beta.Organization.Apps.ProjectTagKeys;
 using Anthropic.Models.Beta.Organization.ClaudeCode.ManagedSettings;
 using Anthropic.Models.Beta.Organization.ClaudeTag;
 using Anthropic.Models.Beta.Organization.ConnectorRequestBlocks;
@@ -1162,6 +1163,62 @@ public class ErrorDetailsTest : TestBase
     public void BetaBlockNotRecordedValidationWorks()
     {
         ErrorDetails value = new BetaBlockNotRecordedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaTagKeyNotListValidationWorks()
+    {
+        ErrorDetails value = new BetaTagKeyNotListErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaInvalidTagValueValidationWorks()
+    {
+        ErrorDetails value = new BetaInvalidTagValueErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaTagKeyArchivedValidationWorks()
+    {
+        ErrorDetails value = new BetaTagKeyArchivedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaTooManyListedTagValuesValidationWorks()
+    {
+        ErrorDetails value = new BetaTooManyListedTagValuesErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaTagValueArchivedValidationWorks()
+    {
+        ErrorDetails value = new BetaTagValueArchivedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaTagValueNotOnListValidationWorks()
+    {
+        ErrorDetails value = new BetaTagValueNotOnListErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaTooManyUnlistedTagValuesValidationWorks()
+    {
+        ErrorDetails value = new BetaTooManyUnlistedTagValuesErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaUnknownTagKeyValidationWorks()
+    {
+        ErrorDetails value = new BetaUnknownTagKeyErrorDetails();
         value.Validate();
     }
 
@@ -3400,6 +3457,110 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaTagKeyNotListSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaTagKeyNotListErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaInvalidTagValueSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaInvalidTagValueErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaTagKeyArchivedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaTagKeyArchivedErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaTooManyListedTagValuesSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaTooManyListedTagValuesErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaTagValueArchivedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaTagValueArchivedErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaTagValueNotOnListSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaTagValueNotOnListErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaTooManyUnlistedTagValuesSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaTooManyUnlistedTagValuesErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaUnknownTagKeySerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaUnknownTagKeyErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
     public void BetaRequestBodyTimeoutSerializationRoundtripWorks()
     {
         ErrorDetails value = new BetaRequestBodyTimeoutErrorDetails();
@@ -4961,6 +5122,62 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaTagKeyNotListErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaTagKeyNotListErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.TagKeyNotList, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaInvalidTagValueErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaInvalidTagValueErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.InvalidTagValue, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaTagKeyArchivedErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaTagKeyArchivedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.TagKeyArchived, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaTooManyListedTagValuesErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaTooManyListedTagValuesErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.TooManyListedTagValues, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaTagValueArchivedErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaTagValueArchivedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.TagValueArchived, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaTagValueNotOnListErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaTagValueNotOnListErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.TagValueNotOnList, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaTooManyUnlistedTagValuesErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaTooManyUnlistedTagValuesErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.TooManyUnlistedTagValues, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaUnknownTagKeyErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaUnknownTagKeyErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.UnknownTagKey, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void BetaRequestBodyTimeoutErrorCodeWorks()
     {
         ErrorDetails value = new BetaRequestBodyTimeoutErrorDetails();
@@ -5413,6 +5630,14 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.BlockNotRemoved)]
     [InlineData(ErrorDetailsErrorCode.ConnectorRequestApproved)]
     [InlineData(ErrorDetailsErrorCode.BlockNotRecorded)]
+    [InlineData(ErrorDetailsErrorCode.TagKeyNotList)]
+    [InlineData(ErrorDetailsErrorCode.InvalidTagValue)]
+    [InlineData(ErrorDetailsErrorCode.TagKeyArchived)]
+    [InlineData(ErrorDetailsErrorCode.TooManyListedTagValues)]
+    [InlineData(ErrorDetailsErrorCode.TagValueArchived)]
+    [InlineData(ErrorDetailsErrorCode.TagValueNotOnList)]
+    [InlineData(ErrorDetailsErrorCode.TooManyUnlistedTagValues)]
+    [InlineData(ErrorDetailsErrorCode.UnknownTagKey)]
     [InlineData(ErrorDetailsErrorCode.RequestBodyTimeout)]
     [InlineData(ErrorDetailsErrorCode.SettingsDocumentLimitExceeded)]
     [InlineData(ErrorDetailsErrorCode.SettingsHistoryLimitExceeded)]
@@ -5912,6 +6137,22 @@ public class ErrorDetailsErrorCodeTest : TestBase
         "connector_request_approved"
     )]
     [InlineData(ErrorDetailsErrorCode.BlockNotRecorded, 1404885692, "block_not_recorded")]
+    [InlineData(ErrorDetailsErrorCode.TagKeyNotList, 69894102, "tag_key_not_list")]
+    [InlineData(ErrorDetailsErrorCode.InvalidTagValue, 620051946, "invalid_tag_value")]
+    [InlineData(ErrorDetailsErrorCode.TagKeyArchived, 199075331, "tag_key_archived")]
+    [InlineData(
+        ErrorDetailsErrorCode.TooManyListedTagValues,
+        596264464,
+        "too_many_listed_tag_values"
+    )]
+    [InlineData(ErrorDetailsErrorCode.TagValueArchived, 1546351146, "tag_value_archived")]
+    [InlineData(ErrorDetailsErrorCode.TagValueNotOnList, 1459489503, "tag_value_not_on_list")]
+    [InlineData(
+        ErrorDetailsErrorCode.TooManyUnlistedTagValues,
+        733669282,
+        "too_many_unlisted_tag_values"
+    )]
+    [InlineData(ErrorDetailsErrorCode.UnknownTagKey, 1412909597, "unknown_tag_key")]
     [InlineData(ErrorDetailsErrorCode.RequestBodyTimeout, 82, "request_body_timeout")]
     [InlineData(
         ErrorDetailsErrorCode.SettingsDocumentLimitExceeded,

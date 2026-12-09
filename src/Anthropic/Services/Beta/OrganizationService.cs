@@ -58,6 +58,7 @@ public sealed class OrganizationService : IOrganizationService
         _connectorRequestBlocks = new(() => new Organization::ConnectorRequestBlockService(client));
         _telemetryDestinations = new(() => new Organization::TelemetryDestinationService(client));
         _webhooks = new(() => new Organization::WebhookService(client));
+        _apps = new(() => new Organization::AppService(client));
         _claudeCode = new(() => new Organization::ClaudeCodeService(client));
         _claudeTag = new(() => new Organization::ClaudeTagService(client));
     }
@@ -200,6 +201,12 @@ public sealed class OrganizationService : IOrganizationService
         get { return _webhooks.Value; }
     }
 
+    readonly Lazy<Organization::IAppService> _apps;
+    public Organization::IAppService Apps
+    {
+        get { return _apps.Value; }
+    }
+
     readonly Lazy<Organization::IClaudeCodeService> _claudeCode;
     public Organization::IClaudeCodeService ClaudeCode
     {
@@ -279,6 +286,7 @@ public sealed class OrganizationServiceWithRawResponse : IOrganizationServiceWit
             new Organization::TelemetryDestinationServiceWithRawResponse(client)
         );
         _webhooks = new(() => new Organization::WebhookServiceWithRawResponse(client));
+        _apps = new(() => new Organization::AppServiceWithRawResponse(client));
         _claudeCode = new(() => new Organization::ClaudeCodeServiceWithRawResponse(client));
         _claudeTag = new(() => new Organization::ClaudeTagServiceWithRawResponse(client));
     }
@@ -419,6 +427,12 @@ public sealed class OrganizationServiceWithRawResponse : IOrganizationServiceWit
     public Organization::IWebhookServiceWithRawResponse Webhooks
     {
         get { return _webhooks.Value; }
+    }
+
+    readonly Lazy<Organization::IAppServiceWithRawResponse> _apps;
+    public Organization::IAppServiceWithRawResponse Apps
+    {
+        get { return _apps.Value; }
     }
 
     readonly Lazy<Organization::IClaudeCodeServiceWithRawResponse> _claudeCode;
