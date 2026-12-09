@@ -990,6 +990,7 @@ public record class Tool : ModelBase
                 BetaToolSearchToolBm25_20251119 x => x.CacheControl,
                 BetaToolSearchToolRegex20251119 x => x.CacheControl,
                 BetaMcpToolset x => x.CacheControl,
+                BetaWaitTool20261101 x => x.CacheControl,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<BetaCacheControlEphemeral>(
                     this.Json,
                     "cache_control"
@@ -1032,6 +1033,7 @@ public record class Tool : ModelBase
                 BetaToolSearchToolBm25_20251119 x => x.DeferLoading,
                 BetaToolSearchToolRegex20251119 x => x.DeferLoading,
                 BetaMcpToolset _ => null,
+                BetaWaitTool20261101 _ => null,
                 _ => WrappedJsonSerializer.GetNullableStructProperty<bool>(
                     this.Json,
                     "defer_loading"
@@ -1074,6 +1076,7 @@ public record class Tool : ModelBase
                 BetaToolSearchToolBm25_20251119 x => x.Strict,
                 BetaToolSearchToolRegex20251119 x => x.Strict,
                 BetaMcpToolset _ => null,
+                BetaWaitTool20261101 _ => null,
                 _ => WrappedJsonSerializer.GetNullableStructProperty<bool>(this.Json, "strict"),
             };
         }
@@ -1113,6 +1116,7 @@ public record class Tool : ModelBase
                 BetaToolSearchToolBm25_20251119 _ => null,
                 BetaToolSearchToolRegex20251119 _ => null,
                 BetaMcpToolset _ => null,
+                BetaWaitTool20261101 _ => null,
                 _ => WrappedJsonSerializer.GetNullableStructProperty<long>(
                     this.Json,
                     "display_height_px"
@@ -1155,6 +1159,7 @@ public record class Tool : ModelBase
                 BetaToolSearchToolBm25_20251119 _ => null,
                 BetaToolSearchToolRegex20251119 _ => null,
                 BetaMcpToolset _ => null,
+                BetaWaitTool20261101 _ => null,
                 _ => WrappedJsonSerializer.GetNullableStructProperty<long>(
                     this.Json,
                     "display_width_px"
@@ -1197,6 +1202,7 @@ public record class Tool : ModelBase
                 BetaToolSearchToolBm25_20251119 _ => null,
                 BetaToolSearchToolRegex20251119 _ => null,
                 BetaMcpToolset _ => null,
+                BetaWaitTool20261101 _ => null,
                 _ => WrappedJsonSerializer.GetNullableStructProperty<long>(
                     this.Json,
                     "display_number"
@@ -1239,6 +1245,7 @@ public record class Tool : ModelBase
                 BetaToolSearchToolBm25_20251119 _ => null,
                 BetaToolSearchToolRegex20251119 _ => null,
                 BetaMcpToolset _ => null,
+                BetaWaitTool20261101 _ => null,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<IReadOnlyList<string>>(
                     this.Json,
                     "allowed_domains"
@@ -1281,6 +1288,7 @@ public record class Tool : ModelBase
                 BetaToolSearchToolBm25_20251119 _ => null,
                 BetaToolSearchToolRegex20251119 _ => null,
                 BetaMcpToolset _ => null,
+                BetaWaitTool20261101 _ => null,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<IReadOnlyList<string>>(
                     this.Json,
                     "blocked_domains"
@@ -1323,6 +1331,7 @@ public record class Tool : ModelBase
                 BetaToolSearchToolBm25_20251119 _ => null,
                 BetaToolSearchToolRegex20251119 _ => null,
                 BetaMcpToolset _ => null,
+                BetaWaitTool20261101 _ => null,
                 _ => WrappedJsonSerializer.GetNullableStructProperty<long>(this.Json, "max_uses"),
             };
         }
@@ -1362,6 +1371,7 @@ public record class Tool : ModelBase
                 BetaToolSearchToolBm25_20251119 _ => null,
                 BetaToolSearchToolRegex20251119 _ => null,
                 BetaMcpToolset _ => null,
+                BetaWaitTool20261101 _ => null,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<BetaUserLocation>(
                     this.Json,
                     "user_location"
@@ -1404,6 +1414,7 @@ public record class Tool : ModelBase
                 BetaToolSearchToolBm25_20251119 _ => null,
                 BetaToolSearchToolRegex20251119 _ => null,
                 BetaMcpToolset _ => null,
+                BetaWaitTool20261101 _ => null,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<BetaCitationsConfigParam>(
                     this.Json,
                     "citations"
@@ -1446,6 +1457,7 @@ public record class Tool : ModelBase
                 BetaToolSearchToolBm25_20251119 _ => null,
                 BetaToolSearchToolRegex20251119 _ => null,
                 BetaMcpToolset _ => null,
+                BetaWaitTool20261101 _ => null,
                 _ => WrappedJsonSerializer.GetNullableStructProperty<long>(
                     this.Json,
                     "max_content_tokens"
@@ -1488,6 +1500,7 @@ public record class Tool : ModelBase
                 BetaToolSearchToolBm25_20251119 _ => null,
                 BetaToolSearchToolRegex20251119 _ => null,
                 BetaMcpToolset _ => null,
+                BetaWaitTool20261101 _ => null,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<BetaWebFetchUrlSources>(
                     this.Json,
                     "url_sources"
@@ -1530,6 +1543,7 @@ public record class Tool : ModelBase
                 BetaToolSearchToolBm25_20251119 _ => null,
                 BetaToolSearchToolRegex20251119 _ => null,
                 BetaMcpToolset _ => null,
+                BetaWaitTool20261101 _ => null,
                 _ => WrappedJsonSerializer.GetNullableStructProperty<bool>(this.Json, "use_cache"),
             };
         }
@@ -1698,6 +1712,12 @@ public record class Tool : ModelBase
     }
 
     public Tool(BetaMcpToolset value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public Tool(BetaWaitTool20261101 value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -2343,6 +2363,27 @@ public record class Tool : ModelBase
     }
 
     /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaWaitTool20261101"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaWaitTool20261101(out var value)) {
+    ///     // `value` is of type `BetaWaitTool20261101`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaWaitTool20261101([NotNullWhen(true)] out BetaWaitTool20261101? value)
+    {
+        value = this.Value as BetaWaitTool20261101;
+        return value != null;
+    }
+
+    /// <summary>
     /// Calls the function parameter corresponding to the variant the instance was constructed with.
     ///
     /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
@@ -2383,7 +2424,8 @@ public record class Tool : ModelBase
     ///     (BetaAdvisorTool20260301 value) =&gt; {...},
     ///     (BetaToolSearchToolBm25_20251119 value) =&gt; {...},
     ///     (BetaToolSearchToolRegex20251119 value) =&gt; {...},
-    ///     (BetaMcpToolset value) =&gt; {...}
+    ///     (BetaMcpToolset value) =&gt; {...},
+    ///     (BetaWaitTool20261101 value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -2416,7 +2458,8 @@ public record class Tool : ModelBase
         System::Action<BetaAdvisorTool20260301> betaAdvisorTool20260301,
         System::Action<BetaToolSearchToolBm25_20251119> betaToolSearchToolBm25_20251119,
         System::Action<BetaToolSearchToolRegex20251119> betaToolSearchToolRegex20251119,
-        System::Action<BetaMcpToolset> betaMcpToolset
+        System::Action<BetaMcpToolset> betaMcpToolset,
+        System::Action<BetaWaitTool20261101> betaWaitTool20261101
     )
     {
         switch (this.Value)
@@ -2505,6 +2548,9 @@ public record class Tool : ModelBase
             case BetaMcpToolset value:
                 betaMcpToolset(value);
                 break;
+            case BetaWaitTool20261101 value:
+                betaWaitTool20261101(value);
+                break;
             default:
                 throw new AnthropicInvalidDataException("Data did not match any variant of Tool");
         }
@@ -2552,7 +2598,8 @@ public record class Tool : ModelBase
     ///     (BetaAdvisorTool20260301 value) =&gt; {...},
     ///     (BetaToolSearchToolBm25_20251119 value) =&gt; {...},
     ///     (BetaToolSearchToolRegex20251119 value) =&gt; {...},
-    ///     (BetaMcpToolset value) =&gt; {...}
+    ///     (BetaMcpToolset value) =&gt; {...},
+    ///     (BetaWaitTool20261101 value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -2585,7 +2632,8 @@ public record class Tool : ModelBase
         System::Func<BetaAdvisorTool20260301, T> betaAdvisorTool20260301,
         System::Func<BetaToolSearchToolBm25_20251119, T> betaToolSearchToolBm25_20251119,
         System::Func<BetaToolSearchToolRegex20251119, T> betaToolSearchToolRegex20251119,
-        System::Func<BetaMcpToolset, T> betaMcpToolset
+        System::Func<BetaMcpToolset, T> betaMcpToolset,
+        System::Func<BetaWaitTool20261101, T> betaWaitTool20261101
     )
     {
         return this.Value switch
@@ -2618,6 +2666,7 @@ public record class Tool : ModelBase
             BetaToolSearchToolBm25_20251119 value => betaToolSearchToolBm25_20251119(value),
             BetaToolSearchToolRegex20251119 value => betaToolSearchToolRegex20251119(value),
             BetaMcpToolset value => betaMcpToolset(value),
+            BetaWaitTool20261101 value => betaWaitTool20261101(value),
             _ => throw new AnthropicInvalidDataException("Data did not match any variant of Tool"),
         };
     }
@@ -2678,6 +2727,8 @@ public record class Tool : ModelBase
 
     public static implicit operator Tool(BetaMcpToolset value) => new(value);
 
+    public static implicit operator Tool(BetaWaitTool20261101 value) => new(value);
+
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
     /// (based on its own <c>Validate</c> method).
@@ -2722,7 +2773,8 @@ public record class Tool : ModelBase
             (betaAdvisorTool20260301) => betaAdvisorTool20260301.Validate(),
             (betaToolSearchToolBm25_20251119) => betaToolSearchToolBm25_20251119.Validate(),
             (betaToolSearchToolRegex20251119) => betaToolSearchToolRegex20251119.Validate(),
-            (betaMcpToolset) => betaMcpToolset.Validate()
+            (betaMcpToolset) => betaMcpToolset.Validate(),
+            (betaWaitTool20261101) => betaWaitTool20261101.Validate()
         );
     }
 
@@ -2779,6 +2831,7 @@ public record class Tool : ModelBase
             BetaToolSearchToolBm25_20251119 _ => 25,
             BetaToolSearchToolRegex20251119 _ => 26,
             BetaMcpToolset _ => 27,
+            BetaWaitTool20261101 _ => 28,
             _ => -1,
         };
     }
@@ -3243,6 +3296,20 @@ sealed class ToolConverter : JsonConverter<Tool>
         try
         {
             var deserialized = JsonSerializer.Deserialize<BetaMcpToolset>(element, options);
+            if (deserialized != null)
+            {
+                deserialized.Validate();
+                return new(deserialized, element);
+            }
+        }
+        catch (System::Exception e) when (e is JsonException || e is AnthropicInvalidDataException)
+        {
+            // ignore
+        }
+
+        try
+        {
+            var deserialized = JsonSerializer.Deserialize<BetaWaitTool20261101>(element, options);
             if (deserialized != null)
             {
                 deserialized.Validate();

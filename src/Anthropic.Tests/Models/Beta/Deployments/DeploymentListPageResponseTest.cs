@@ -4,6 +4,7 @@ using System.Text.Json;
 using Anthropic.Core;
 using Anthropic.Models.Beta;
 using Anthropic.Models.Beta.Deployments;
+using Anthropic.Models.Beta.Sessions;
 using Anthropic.Models.Beta.Sessions.Events;
 
 namespace Anthropic.Tests.Models.Beta.Deployments;
@@ -22,6 +23,7 @@ public class DeploymentListPageResponseTest : TestBase
                     ID = "depl_011CZkZcDH3vPqd7xnEfwTai",
                     Agent = new() { ID = "agent_011CZkYpogX7uDKUyvBTophP", Version = 1 },
                     ArchivedAt = null,
+                    AsyncTools = new BetaManagedAgentsSessionAsyncToolsDisabled(),
                     CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
                     Description =
                         "Compiles yesterday's orders into a report every weekday morning.",
@@ -69,6 +71,7 @@ public class DeploymentListPageResponseTest : TestBase
                 ID = "depl_011CZkZcDH3vPqd7xnEfwTai",
                 Agent = new() { ID = "agent_011CZkYpogX7uDKUyvBTophP", Version = 1 },
                 ArchivedAt = null,
+                AsyncTools = new BetaManagedAgentsSessionAsyncToolsDisabled(),
                 CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
                 Description = "Compiles yesterday's orders into a report every weekday morning.",
                 EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -127,6 +130,7 @@ public class DeploymentListPageResponseTest : TestBase
                     ID = "depl_011CZkZcDH3vPqd7xnEfwTai",
                     Agent = new() { ID = "agent_011CZkYpogX7uDKUyvBTophP", Version = 1 },
                     ArchivedAt = null,
+                    AsyncTools = new BetaManagedAgentsSessionAsyncToolsDisabled(),
                     CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
                     Description =
                         "Compiles yesterday's orders into a report every weekday morning.",
@@ -188,6 +192,7 @@ public class DeploymentListPageResponseTest : TestBase
                     ID = "depl_011CZkZcDH3vPqd7xnEfwTai",
                     Agent = new() { ID = "agent_011CZkYpogX7uDKUyvBTophP", Version = 1 },
                     ArchivedAt = null,
+                    AsyncTools = new BetaManagedAgentsSessionAsyncToolsDisabled(),
                     CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
                     Description =
                         "Compiles yesterday's orders into a report every weekday morning.",
@@ -242,6 +247,7 @@ public class DeploymentListPageResponseTest : TestBase
                 ID = "depl_011CZkZcDH3vPqd7xnEfwTai",
                 Agent = new() { ID = "agent_011CZkYpogX7uDKUyvBTophP", Version = 1 },
                 ArchivedAt = null,
+                AsyncTools = new BetaManagedAgentsSessionAsyncToolsDisabled(),
                 CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
                 Description = "Compiles yesterday's orders into a report every weekday morning.",
                 EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -300,6 +306,7 @@ public class DeploymentListPageResponseTest : TestBase
                     ID = "depl_011CZkZcDH3vPqd7xnEfwTai",
                     Agent = new() { ID = "agent_011CZkYpogX7uDKUyvBTophP", Version = 1 },
                     ArchivedAt = null,
+                    AsyncTools = new BetaManagedAgentsSessionAsyncToolsDisabled(),
                     CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
                     Description =
                         "Compiles yesterday's orders into a report every weekday morning.",
@@ -355,6 +362,7 @@ public class DeploymentListPageResponseTest : TestBase
                     ID = "depl_011CZkZcDH3vPqd7xnEfwTai",
                     Agent = new() { ID = "agent_011CZkYpogX7uDKUyvBTophP", Version = 1 },
                     ArchivedAt = null,
+                    AsyncTools = new BetaManagedAgentsSessionAsyncToolsDisabled(),
                     CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
                     Description =
                         "Compiles yesterday's orders into a report every weekday morning.",
@@ -410,6 +418,7 @@ public class DeploymentListPageResponseTest : TestBase
                     ID = "depl_011CZkZcDH3vPqd7xnEfwTai",
                     Agent = new() { ID = "agent_011CZkYpogX7uDKUyvBTophP", Version = 1 },
                     ArchivedAt = null,
+                    AsyncTools = new BetaManagedAgentsSessionAsyncToolsDisabled(),
                     CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
                     Description =
                         "Compiles yesterday's orders into a report every weekday morning.",
@@ -464,6 +473,7 @@ public class DeploymentListPageResponseTest : TestBase
                     ID = "depl_011CZkZcDH3vPqd7xnEfwTai",
                     Agent = new() { ID = "agent_011CZkYpogX7uDKUyvBTophP", Version = 1 },
                     ArchivedAt = null,
+                    AsyncTools = new BetaManagedAgentsSessionAsyncToolsDisabled(),
                     CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
                     Description =
                         "Compiles yesterday's orders into a report every weekday morning.",
@@ -521,6 +531,7 @@ public class DeploymentListPageResponseTest : TestBase
                     ID = "depl_011CZkZcDH3vPqd7xnEfwTai",
                     Agent = new() { ID = "agent_011CZkYpogX7uDKUyvBTophP", Version = 1 },
                     ArchivedAt = null,
+                    AsyncTools = new BetaManagedAgentsSessionAsyncToolsDisabled(),
                     CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
                     Description =
                         "Compiles yesterday's orders into a report every weekday morning.",
@@ -577,6 +588,7 @@ public class DeploymentListPageResponseTest : TestBase
                     ID = "depl_011CZkZcDH3vPqd7xnEfwTai",
                     Agent = new() { ID = "agent_011CZkYpogX7uDKUyvBTophP", Version = 1 },
                     ArchivedAt = null,
+                    AsyncTools = new BetaManagedAgentsSessionAsyncToolsDisabled(),
                     CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
                     Description =
                         "Compiles yesterday's orders into a report every weekday morning.",

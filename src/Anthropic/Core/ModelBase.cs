@@ -179,6 +179,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, ToolBash20250124AllowedCaller>(),
             new ApiEnumConverter<string, ToolChoiceType>(),
             new ApiEnumConverter<string, BlockType>(),
+            new ApiEnumConverter<string, ToolResultBlockParamStatus>(),
             new ApiEnumConverter<string, ToolSearchToolBm25_20251119Type>(),
             new ApiEnumConverter<string, ToolSearchToolBm25_20251119AllowedCaller>(),
             new ApiEnumConverter<string, ToolSearchToolRegex20251119Type>(),
@@ -407,6 +408,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Messages::BetaToolComputerUse20250124AllowedCaller>(),
             new ApiEnumConverter<string, Messages::BetaToolComputerUse20251124AllowedCaller>(),
             new ApiEnumConverter<string, Messages::BlockType>(),
+            new ApiEnumConverter<string, Messages::BetaToolResultBlockParamStatus>(),
             new ApiEnumConverter<string, Messages::BetaToolSearchToolBm25_20251119Type>(),
             new ApiEnumConverter<string, Messages::BetaToolSearchToolBm25_20251119AllowedCaller>(),
             new ApiEnumConverter<string, Messages::BetaToolSearchToolRegex20251119Type>(),
@@ -466,6 +468,11 @@ public abstract record class ModelBase
                 Agents::BetaManagedAgentsBashToolConfigParamsPermissionPolicyType
             >(),
             new ApiEnumConverter<string, Agents::Type>(),
+            new ApiEnumConverter<string, Agents::BetaManagedAgentsCustomToolPermissionPolicyType>(),
+            new ApiEnumConverter<
+                string,
+                Agents::BetaManagedAgentsCustomToolParamsPermissionPolicyType
+            >(),
             new ApiEnumConverter<
                 string,
                 Agents::BetaManagedAgentsEditToolConfigPermissionPolicyType
@@ -598,6 +605,8 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Sessions::SkillType>(),
             new ApiEnumConverter<string, Sessions::BetaManagedAgentsSessionAgentToolType>(),
             new ApiEnumConverter<string, Sessions::BetaManagedAgentsSessionAgentUpdateToolType>(),
+            new ApiEnumConverter<string, Sessions::BetaManagedAgentsSessionAsyncToolsType>(),
+            new ApiEnumConverter<string, Sessions::BetaManagedAgentsSessionAsyncToolsParamsType>(),
             new ApiEnumConverter<string, Sessions::BetaManagedAgentsSessionMultiagentType>(),
             new ApiEnumConverter<
                 string,

@@ -57,6 +57,20 @@ public sealed record class BetaManagedAgentsSession : JsonModel
     }
 
     /// <summary>
+    /// Whether the agent can keep working and respond to messages while its tool
+    /// calls run.
+    /// </summary>
+    public required BetaManagedAgentsSessionAsyncTools AsyncTools
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<BetaManagedAgentsSessionAsyncTools>("async_tools");
+        }
+        init { this._rawData.Set("async_tools", value); }
+    }
+
+    /// <summary>
     /// The session's enforced spend ceiling, or null when no budget is set.
     /// </summary>
     public required BetaManagedAgentsBudgetLimit? Budget
@@ -257,6 +271,7 @@ public sealed record class BetaManagedAgentsSession : JsonModel
         _ = this.ID;
         this.Agent.Validate();
         _ = this.ArchivedAt;
+        this.AsyncTools.Validate();
         this.Budget?.Validate();
         _ = this.CreatedAt;
         _ = this.EnvironmentID;

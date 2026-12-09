@@ -11,6 +11,7 @@ public class BetaModelCapabilitiesTest : TestBase
     {
         var model = new BetaModelCapabilities
         {
+            AsyncTools = new(true),
             Batch = new(true),
             Citations = new(true),
             CodeExecution = new(true),
@@ -53,6 +54,7 @@ public class BetaModelCapabilitiesTest : TestBase
             },
         };
 
+        BetaCapabilitySupport expectedAsyncTools = new(true);
         BetaCapabilitySupport expectedBatch = new(true);
         BetaCapabilitySupport expectedCitations = new(true);
         BetaCapabilitySupport expectedCodeExecution = new(true);
@@ -98,6 +100,7 @@ public class BetaModelCapabilitiesTest : TestBase
             },
         };
 
+        Assert.Equal(expectedAsyncTools, model.AsyncTools);
         Assert.Equal(expectedBatch, model.Batch);
         Assert.Equal(expectedCitations, model.Citations);
         Assert.Equal(expectedCodeExecution, model.CodeExecution);
@@ -116,6 +119,7 @@ public class BetaModelCapabilitiesTest : TestBase
     {
         var model = new BetaModelCapabilities
         {
+            AsyncTools = new(true),
             Batch = new(true),
             Citations = new(true),
             CodeExecution = new(true),
@@ -172,6 +176,7 @@ public class BetaModelCapabilitiesTest : TestBase
     {
         var model = new BetaModelCapabilities
         {
+            AsyncTools = new(true),
             Batch = new(true),
             Citations = new(true),
             CodeExecution = new(true),
@@ -221,6 +226,7 @@ public class BetaModelCapabilitiesTest : TestBase
         );
         Assert.NotNull(deserialized);
 
+        BetaCapabilitySupport expectedAsyncTools = new(true);
         BetaCapabilitySupport expectedBatch = new(true);
         BetaCapabilitySupport expectedCitations = new(true);
         BetaCapabilitySupport expectedCodeExecution = new(true);
@@ -266,6 +272,7 @@ public class BetaModelCapabilitiesTest : TestBase
             },
         };
 
+        Assert.Equal(expectedAsyncTools, deserialized.AsyncTools);
         Assert.Equal(expectedBatch, deserialized.Batch);
         Assert.Equal(expectedCitations, deserialized.Citations);
         Assert.Equal(expectedCodeExecution, deserialized.CodeExecution);
@@ -284,6 +291,7 @@ public class BetaModelCapabilitiesTest : TestBase
     {
         var model = new BetaModelCapabilities
         {
+            AsyncTools = new(true),
             Batch = new(true),
             Citations = new(true),
             CodeExecution = new(true),
@@ -334,6 +342,7 @@ public class BetaModelCapabilitiesTest : TestBase
     {
         var model = new BetaModelCapabilities
         {
+            AsyncTools = new(true),
             Batch = new(true),
             Citations = new(true),
             CodeExecution = new(true),

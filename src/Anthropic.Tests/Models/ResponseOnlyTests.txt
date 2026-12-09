@@ -816,6 +816,9 @@ src/Anthropic.Tests/Models/Beta/Sessions/BetaManagedAgentsOutcomeEvaluationResou
 src/Anthropic.Tests/Models/Beta/Sessions/BetaManagedAgentsServerToolUsageTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/BetaManagedAgentsSessionTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/BetaManagedAgentsSessionAgentTest.cs
+src/Anthropic.Tests/Models/Beta/Sessions/BetaManagedAgentsSessionAsyncToolsTest.cs
+src/Anthropic.Tests/Models/Beta/Sessions/BetaManagedAgentsSessionAsyncToolsDisabledTest.cs
+src/Anthropic.Tests/Models/Beta/Sessions/BetaManagedAgentsSessionAsyncToolsEnabledTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/BetaManagedAgentsSessionMultiagentTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/BetaManagedAgentsSessionMultiagentCoordinatorTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/BetaManagedAgentsSessionMultiagentSubagentsTest.cs

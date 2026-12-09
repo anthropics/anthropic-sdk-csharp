@@ -16,6 +16,7 @@ public class ToolResultBlockParamTest : TestBase
             CacheControl = new() { Ttl = Ttl.Ttl5m },
             Content = "string",
             IsError = true,
+            Status = ToolResultBlockParamStatus.Running,
             ToolsetName = "toolset_name",
         };
 
@@ -24,6 +25,8 @@ public class ToolResultBlockParamTest : TestBase
         CacheControlEphemeral expectedCacheControl = new() { Ttl = Ttl.Ttl5m };
         ToolResultBlockParamContent expectedContent = "string";
         bool expectedIsError = true;
+        ApiEnum<string, ToolResultBlockParamStatus> expectedStatus =
+            ToolResultBlockParamStatus.Running;
         string expectedToolsetName = "toolset_name";
 
         Assert.Equal(expectedToolUseID, model.ToolUseID);
@@ -31,6 +34,7 @@ public class ToolResultBlockParamTest : TestBase
         Assert.Equal(expectedCacheControl, model.CacheControl);
         Assert.Equal(expectedContent, model.Content);
         Assert.Equal(expectedIsError, model.IsError);
+        Assert.Equal(expectedStatus, model.Status);
         Assert.Equal(expectedToolsetName, model.ToolsetName);
     }
 
@@ -43,6 +47,7 @@ public class ToolResultBlockParamTest : TestBase
             CacheControl = new() { Ttl = Ttl.Ttl5m },
             Content = "string",
             IsError = true,
+            Status = ToolResultBlockParamStatus.Running,
             ToolsetName = "toolset_name",
         };
 
@@ -64,6 +69,7 @@ public class ToolResultBlockParamTest : TestBase
             CacheControl = new() { Ttl = Ttl.Ttl5m },
             Content = "string",
             IsError = true,
+            Status = ToolResultBlockParamStatus.Running,
             ToolsetName = "toolset_name",
         };
 
@@ -79,6 +85,8 @@ public class ToolResultBlockParamTest : TestBase
         CacheControlEphemeral expectedCacheControl = new() { Ttl = Ttl.Ttl5m };
         ToolResultBlockParamContent expectedContent = "string";
         bool expectedIsError = true;
+        ApiEnum<string, ToolResultBlockParamStatus> expectedStatus =
+            ToolResultBlockParamStatus.Running;
         string expectedToolsetName = "toolset_name";
 
         Assert.Equal(expectedToolUseID, deserialized.ToolUseID);
@@ -86,6 +94,7 @@ public class ToolResultBlockParamTest : TestBase
         Assert.Equal(expectedCacheControl, deserialized.CacheControl);
         Assert.Equal(expectedContent, deserialized.Content);
         Assert.Equal(expectedIsError, deserialized.IsError);
+        Assert.Equal(expectedStatus, deserialized.Status);
         Assert.Equal(expectedToolsetName, deserialized.ToolsetName);
     }
 
@@ -98,6 +107,7 @@ public class ToolResultBlockParamTest : TestBase
             CacheControl = new() { Ttl = Ttl.Ttl5m },
             Content = "string",
             IsError = true,
+            Status = ToolResultBlockParamStatus.Running,
             ToolsetName = "toolset_name",
         };
 
@@ -118,6 +128,8 @@ public class ToolResultBlockParamTest : TestBase
         Assert.False(model.RawData.ContainsKey("content"));
         Assert.Null(model.IsError);
         Assert.False(model.RawData.ContainsKey("is_error"));
+        Assert.Null(model.Status);
+        Assert.False(model.RawData.ContainsKey("status"));
     }
 
     [Fact]
@@ -145,12 +157,15 @@ public class ToolResultBlockParamTest : TestBase
             // Null should be interpreted as omitted for these properties
             Content = null,
             IsError = null,
+            Status = null,
         };
 
         Assert.Null(model.Content);
         Assert.False(model.RawData.ContainsKey("content"));
         Assert.Null(model.IsError);
         Assert.False(model.RawData.ContainsKey("is_error"));
+        Assert.Null(model.Status);
+        Assert.False(model.RawData.ContainsKey("status"));
     }
 
     [Fact]
@@ -162,18 +177,22 @@ public class ToolResultBlockParamTest : TestBase
             CacheControl = new() { Ttl = Ttl.Ttl5m },
             Content = "string",
             IsError = true,
+            Status = ToolResultBlockParamStatus.Running,
             ToolsetName = "toolset_name",
         } with
         {
             // Null should be interpreted as omitted for these properties
             Content = null,
             IsError = null,
+            Status = null,
         };
 
         Assert.Null(model.Content);
         Assert.False(model.RawData.ContainsKey("content"));
         Assert.Null(model.IsError);
         Assert.False(model.RawData.ContainsKey("is_error"));
+        Assert.Null(model.Status);
+        Assert.False(model.RawData.ContainsKey("status"));
     }
 
     [Fact]
@@ -188,6 +207,7 @@ public class ToolResultBlockParamTest : TestBase
             // Null should be interpreted as omitted for these properties
             Content = null,
             IsError = null,
+            Status = null,
         };
 
         model.Validate();
@@ -201,6 +221,7 @@ public class ToolResultBlockParamTest : TestBase
             ToolUseID = "tool_use_id",
             Content = "string",
             IsError = true,
+            Status = ToolResultBlockParamStatus.Running,
         };
 
         Assert.Null(model.CacheControl);
@@ -217,6 +238,7 @@ public class ToolResultBlockParamTest : TestBase
             ToolUseID = "tool_use_id",
             Content = "string",
             IsError = true,
+            Status = ToolResultBlockParamStatus.Running,
         };
 
         model.Validate();
@@ -230,6 +252,7 @@ public class ToolResultBlockParamTest : TestBase
             ToolUseID = "tool_use_id",
             Content = "string",
             IsError = true,
+            Status = ToolResultBlockParamStatus.Running,
 
             CacheControl = null,
             ToolsetName = null,
@@ -249,6 +272,7 @@ public class ToolResultBlockParamTest : TestBase
             ToolUseID = "tool_use_id",
             Content = "string",
             IsError = true,
+            Status = ToolResultBlockParamStatus.Running,
 
             CacheControl = null,
             ToolsetName = null,
@@ -266,6 +290,7 @@ public class ToolResultBlockParamTest : TestBase
             CacheControl = new() { Ttl = Ttl.Ttl5m },
             Content = "string",
             IsError = true,
+            Status = ToolResultBlockParamStatus.Running,
             ToolsetName = "toolset_name",
         };
 
@@ -847,6 +872,74 @@ public class BlockTypeTest : TestBase
         );
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ApiEnum<string, BlockType>>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class ToolResultBlockParamStatusTest : TestBase
+{
+    [Theory]
+    [InlineData(ToolResultBlockParamStatus.Running)]
+    [InlineData(ToolResultBlockParamStatus.Completed)]
+    [InlineData(ToolResultBlockParamStatus.Failed)]
+    public void Validation_Works(ToolResultBlockParamStatus rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, ToolResultBlockParamStatus> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<string, ToolResultBlockParamStatus>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+
+        Assert.NotNull(value);
+        Assert.Throws<AnthropicInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(ToolResultBlockParamStatus.Running, 1021872976, "running")]
+    [InlineData(ToolResultBlockParamStatus.Completed, 944373460, "completed")]
+    [InlineData(ToolResultBlockParamStatus.Failed, 434644459, "failed")]
+    public void EnumMemberSerializationRoundtrip_Works(
+        ToolResultBlockParamStatus rawValue,
+        int number,
+        string apiValue
+    )
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, ToolResultBlockParamStatus> value = rawValue;
+        string apiJson = JsonSerializer.Serialize(apiValue, ModelBase.SerializerOptions);
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, ToolResultBlockParamStatus>>(
+            apiJson,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(number, (int)rawValue);
+        Assert.Equal(apiJson, json);
+        Assert.NotNull(deserialized);
+        Assert.Equal(rawValue, deserialized.Value());
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<string, ToolResultBlockParamStatus>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, ToolResultBlockParamStatus>>(
             json,
             ModelBase.SerializerOptions
         );

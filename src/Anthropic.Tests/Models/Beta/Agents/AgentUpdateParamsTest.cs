@@ -732,6 +732,7 @@ public class AgentUpdateParamsToolTest : TestBase
                 Required = ["string"],
             },
             Name = "name",
+            PermissionPolicy = new Agents::BetaManagedAgentsAlwaysAllowPolicy(),
         };
         value.Validate();
     }
@@ -811,6 +812,7 @@ public class AgentUpdateParamsToolTest : TestBase
                 Required = ["string"],
             },
             Name = "name",
+            PermissionPolicy = new Agents::BetaManagedAgentsAlwaysAllowPolicy(),
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<Agents::AgentUpdateParamsTool>(
@@ -884,6 +886,7 @@ public class AgentUpdateParamsToolTest : TestBase
                 Required = ["string"],
             },
             Name = "name",
+            PermissionPolicy = new Agents::BetaManagedAgentsAlwaysAllowPolicy(),
         };
         Assert.Equal(Agents::AgentUpdateParamsToolType.Custom, value.Type.Value());
     }

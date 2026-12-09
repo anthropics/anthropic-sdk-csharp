@@ -20,6 +20,8 @@ public class BetaManagedAgentsAgentCustomToolUseEventTest : TestBase
             },
             Name = "name",
             ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            EvaluatedPermission = BetaManagedAgentsAgentEvaluatedPermission.Allow,
+            Evaluation = new BetaManagedAgentsAgentToolEvaluationAlwaysAllow(),
             SessionThreadID = "session_thread_id",
         };
 
@@ -31,6 +33,10 @@ public class BetaManagedAgentsAgentCustomToolUseEventTest : TestBase
         string expectedName = "name";
         DateTimeOffset expectedProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         JsonElement expectedType = JsonSerializer.SerializeToElement("agent.custom_tool_use");
+        ApiEnum<string, BetaManagedAgentsAgentEvaluatedPermission> expectedEvaluatedPermission =
+            BetaManagedAgentsAgentEvaluatedPermission.Allow;
+        BetaManagedAgentsAgentToolEvaluation expectedEvaluation =
+            new BetaManagedAgentsAgentToolEvaluationAlwaysAllow();
         string expectedSessionThreadID = "session_thread_id";
 
         Assert.Equal(expectedID, model.ID);
@@ -44,6 +50,8 @@ public class BetaManagedAgentsAgentCustomToolUseEventTest : TestBase
         Assert.Equal(expectedName, model.Name);
         Assert.Equal(expectedProcessedAt, model.ProcessedAt);
         Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
+        Assert.Equal(expectedEvaluatedPermission, model.EvaluatedPermission);
+        Assert.Equal(expectedEvaluation, model.Evaluation);
         Assert.Equal(expectedSessionThreadID, model.SessionThreadID);
     }
 
@@ -59,6 +67,8 @@ public class BetaManagedAgentsAgentCustomToolUseEventTest : TestBase
             },
             Name = "name",
             ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            EvaluatedPermission = BetaManagedAgentsAgentEvaluatedPermission.Allow,
+            Evaluation = new BetaManagedAgentsAgentToolEvaluationAlwaysAllow(),
             SessionThreadID = "session_thread_id",
         };
 
@@ -83,6 +93,8 @@ public class BetaManagedAgentsAgentCustomToolUseEventTest : TestBase
             },
             Name = "name",
             ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            EvaluatedPermission = BetaManagedAgentsAgentEvaluatedPermission.Allow,
+            Evaluation = new BetaManagedAgentsAgentToolEvaluationAlwaysAllow(),
             SessionThreadID = "session_thread_id",
         };
 
@@ -101,6 +113,10 @@ public class BetaManagedAgentsAgentCustomToolUseEventTest : TestBase
         string expectedName = "name";
         DateTimeOffset expectedProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         JsonElement expectedType = JsonSerializer.SerializeToElement("agent.custom_tool_use");
+        ApiEnum<string, BetaManagedAgentsAgentEvaluatedPermission> expectedEvaluatedPermission =
+            BetaManagedAgentsAgentEvaluatedPermission.Allow;
+        BetaManagedAgentsAgentToolEvaluation expectedEvaluation =
+            new BetaManagedAgentsAgentToolEvaluationAlwaysAllow();
         string expectedSessionThreadID = "session_thread_id";
 
         Assert.Equal(expectedID, deserialized.ID);
@@ -114,11 +130,54 @@ public class BetaManagedAgentsAgentCustomToolUseEventTest : TestBase
         Assert.Equal(expectedName, deserialized.Name);
         Assert.Equal(expectedProcessedAt, deserialized.ProcessedAt);
         Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));
+        Assert.Equal(expectedEvaluatedPermission, deserialized.EvaluatedPermission);
+        Assert.Equal(expectedEvaluation, deserialized.Evaluation);
         Assert.Equal(expectedSessionThreadID, deserialized.SessionThreadID);
     }
 
     [Fact]
     public void Validation_Works()
+    {
+        var model = new BetaManagedAgentsAgentCustomToolUseEvent
+        {
+            ID = "id",
+            Input = new Dictionary<string, JsonElement>()
+            {
+                { "foo", JsonSerializer.SerializeToElement("bar") },
+            },
+            Name = "name",
+            ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            EvaluatedPermission = BetaManagedAgentsAgentEvaluatedPermission.Allow,
+            Evaluation = new BetaManagedAgentsAgentToolEvaluationAlwaysAllow(),
+            SessionThreadID = "session_thread_id",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new BetaManagedAgentsAgentCustomToolUseEvent
+        {
+            ID = "id",
+            Input = new Dictionary<string, JsonElement>()
+            {
+                { "foo", JsonSerializer.SerializeToElement("bar") },
+            },
+            Name = "name",
+            ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            SessionThreadID = "session_thread_id",
+        };
+
+        Assert.Null(model.EvaluatedPermission);
+        Assert.False(model.RawData.ContainsKey("evaluated_permission"));
+        Assert.Null(model.Evaluation);
+        Assert.False(model.RawData.ContainsKey("evaluation"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
         var model = new BetaManagedAgentsAgentCustomToolUseEvent
         {
@@ -136,6 +195,81 @@ public class BetaManagedAgentsAgentCustomToolUseEventTest : TestBase
     }
 
     [Fact]
+    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
+    {
+        var model = new BetaManagedAgentsAgentCustomToolUseEvent
+        {
+            ID = "id",
+            Input = new Dictionary<string, JsonElement>()
+            {
+                { "foo", JsonSerializer.SerializeToElement("bar") },
+            },
+            Name = "name",
+            ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            SessionThreadID = "session_thread_id",
+
+            // Null should be interpreted as omitted for these properties
+            EvaluatedPermission = null,
+            Evaluation = null,
+        };
+
+        Assert.Null(model.EvaluatedPermission);
+        Assert.False(model.RawData.ContainsKey("evaluated_permission"));
+        Assert.Null(model.Evaluation);
+        Assert.False(model.RawData.ContainsKey("evaluation"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullInWithAreUnset_Works()
+    {
+        var model = new BetaManagedAgentsAgentCustomToolUseEvent
+        {
+            ID = "id",
+            Input = new Dictionary<string, JsonElement>()
+            {
+                { "foo", JsonSerializer.SerializeToElement("bar") },
+            },
+            Name = "name",
+            ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            EvaluatedPermission = BetaManagedAgentsAgentEvaluatedPermission.Allow,
+            Evaluation = new BetaManagedAgentsAgentToolEvaluationAlwaysAllow(),
+            SessionThreadID = "session_thread_id",
+        } with
+        {
+            // Null should be interpreted as omitted for these properties
+            EvaluatedPermission = null,
+            Evaluation = null,
+        };
+
+        Assert.Null(model.EvaluatedPermission);
+        Assert.False(model.RawData.ContainsKey("evaluated_permission"));
+        Assert.Null(model.Evaluation);
+        Assert.False(model.RawData.ContainsKey("evaluation"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new BetaManagedAgentsAgentCustomToolUseEvent
+        {
+            ID = "id",
+            Input = new Dictionary<string, JsonElement>()
+            {
+                { "foo", JsonSerializer.SerializeToElement("bar") },
+            },
+            Name = "name",
+            ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            SessionThreadID = "session_thread_id",
+
+            // Null should be interpreted as omitted for these properties
+            EvaluatedPermission = null,
+            Evaluation = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
         var model = new BetaManagedAgentsAgentCustomToolUseEvent
@@ -147,6 +281,8 @@ public class BetaManagedAgentsAgentCustomToolUseEventTest : TestBase
             },
             Name = "name",
             ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            EvaluatedPermission = BetaManagedAgentsAgentEvaluatedPermission.Allow,
+            Evaluation = new BetaManagedAgentsAgentToolEvaluationAlwaysAllow(),
         };
 
         Assert.Null(model.SessionThreadID);
@@ -165,6 +301,8 @@ public class BetaManagedAgentsAgentCustomToolUseEventTest : TestBase
             },
             Name = "name",
             ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            EvaluatedPermission = BetaManagedAgentsAgentEvaluatedPermission.Allow,
+            Evaluation = new BetaManagedAgentsAgentToolEvaluationAlwaysAllow(),
         };
 
         model.Validate();
@@ -182,6 +320,8 @@ public class BetaManagedAgentsAgentCustomToolUseEventTest : TestBase
             },
             Name = "name",
             ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            EvaluatedPermission = BetaManagedAgentsAgentEvaluatedPermission.Allow,
+            Evaluation = new BetaManagedAgentsAgentToolEvaluationAlwaysAllow(),
 
             SessionThreadID = null,
         };
@@ -202,6 +342,8 @@ public class BetaManagedAgentsAgentCustomToolUseEventTest : TestBase
             },
             Name = "name",
             ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            EvaluatedPermission = BetaManagedAgentsAgentEvaluatedPermission.Allow,
+            Evaluation = new BetaManagedAgentsAgentToolEvaluationAlwaysAllow(),
 
             SessionThreadID = null,
         };
@@ -221,6 +363,8 @@ public class BetaManagedAgentsAgentCustomToolUseEventTest : TestBase
             },
             Name = "name",
             ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            EvaluatedPermission = BetaManagedAgentsAgentEvaluatedPermission.Allow,
+            Evaluation = new BetaManagedAgentsAgentToolEvaluationAlwaysAllow(),
             SessionThreadID = "session_thread_id",
         };
 

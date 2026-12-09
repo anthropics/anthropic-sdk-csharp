@@ -20,6 +20,7 @@ public class BetaManagedAgentsDeploymentTest : TestBase
             ID = "depl_011CZkZcDH3vPqd7xnEfwTai",
             Agent = new() { ID = "agent_011CZkYpogX7uDKUyvBTophP", Version = 1 },
             ArchivedAt = null,
+            AsyncTools = new BetaManagedAgentsSessionAsyncToolsDisabled(),
             CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
             Description = "Compiles yesterday's orders into a report every weekday morning.",
             EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -56,6 +57,8 @@ public class BetaManagedAgentsDeploymentTest : TestBase
             ID = "agent_011CZkYpogX7uDKUyvBTophP",
             Version = 1,
         };
+        BetaManagedAgentsSessionAsyncTools expectedAsyncTools =
+            new BetaManagedAgentsSessionAsyncToolsDisabled();
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z");
         string expectedDescription =
             "Compiles yesterday's orders into a report every weekday morning.";
@@ -92,6 +95,7 @@ public class BetaManagedAgentsDeploymentTest : TestBase
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedAgent, model.Agent);
         Assert.Null(model.ArchivedAt);
+        Assert.Equal(expectedAsyncTools, model.AsyncTools);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedDescription, model.Description);
         Assert.Equal(expectedEnvironmentID, model.EnvironmentID);
@@ -134,6 +138,7 @@ public class BetaManagedAgentsDeploymentTest : TestBase
             ID = "depl_011CZkZcDH3vPqd7xnEfwTai",
             Agent = new() { ID = "agent_011CZkYpogX7uDKUyvBTophP", Version = 1 },
             ArchivedAt = null,
+            AsyncTools = new BetaManagedAgentsSessionAsyncToolsDisabled(),
             CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
             Description = "Compiles yesterday's orders into a report every weekday morning.",
             EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -181,6 +186,7 @@ public class BetaManagedAgentsDeploymentTest : TestBase
             ID = "depl_011CZkZcDH3vPqd7xnEfwTai",
             Agent = new() { ID = "agent_011CZkYpogX7uDKUyvBTophP", Version = 1 },
             ArchivedAt = null,
+            AsyncTools = new BetaManagedAgentsSessionAsyncToolsDisabled(),
             CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
             Description = "Compiles yesterday's orders into a report every weekday morning.",
             EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -224,6 +230,8 @@ public class BetaManagedAgentsDeploymentTest : TestBase
             ID = "agent_011CZkYpogX7uDKUyvBTophP",
             Version = 1,
         };
+        BetaManagedAgentsSessionAsyncTools expectedAsyncTools =
+            new BetaManagedAgentsSessionAsyncToolsDisabled();
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z");
         string expectedDescription =
             "Compiles yesterday's orders into a report every weekday morning.";
@@ -260,6 +268,7 @@ public class BetaManagedAgentsDeploymentTest : TestBase
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedAgent, deserialized.Agent);
         Assert.Null(deserialized.ArchivedAt);
+        Assert.Equal(expectedAsyncTools, deserialized.AsyncTools);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedDescription, deserialized.Description);
         Assert.Equal(expectedEnvironmentID, deserialized.EnvironmentID);
@@ -302,6 +311,7 @@ public class BetaManagedAgentsDeploymentTest : TestBase
             ID = "depl_011CZkZcDH3vPqd7xnEfwTai",
             Agent = new() { ID = "agent_011CZkYpogX7uDKUyvBTophP", Version = 1 },
             ArchivedAt = null,
+            AsyncTools = new BetaManagedAgentsSessionAsyncToolsDisabled(),
             CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
             Description = "Compiles yesterday's orders into a report every weekday morning.",
             EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -343,6 +353,7 @@ public class BetaManagedAgentsDeploymentTest : TestBase
             ID = "depl_011CZkZcDH3vPqd7xnEfwTai",
             Agent = new() { ID = "agent_011CZkYpogX7uDKUyvBTophP", Version = 1 },
             ArchivedAt = null,
+            AsyncTools = new BetaManagedAgentsSessionAsyncToolsDisabled(),
             CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
             Description = "Compiles yesterday's orders into a report every weekday morning.",
             EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -384,6 +395,7 @@ public class BetaManagedAgentsDeploymentTest : TestBase
             ID = "depl_011CZkZcDH3vPqd7xnEfwTai",
             Agent = new() { ID = "agent_011CZkYpogX7uDKUyvBTophP", Version = 1 },
             ArchivedAt = null,
+            AsyncTools = new BetaManagedAgentsSessionAsyncToolsDisabled(),
             CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
             Description = "Compiles yesterday's orders into a report every weekday morning.",
             EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -424,6 +436,7 @@ public class BetaManagedAgentsDeploymentTest : TestBase
             ID = "depl_011CZkZcDH3vPqd7xnEfwTai",
             Agent = new() { ID = "agent_011CZkYpogX7uDKUyvBTophP", Version = 1 },
             ArchivedAt = null,
+            AsyncTools = new BetaManagedAgentsSessionAsyncToolsDisabled(),
             CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
             Description = "Compiles yesterday's orders into a report every weekday morning.",
             EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -467,6 +480,7 @@ public class BetaManagedAgentsDeploymentTest : TestBase
             ID = "depl_011CZkZcDH3vPqd7xnEfwTai",
             Agent = new() { ID = "agent_011CZkYpogX7uDKUyvBTophP", Version = 1 },
             ArchivedAt = null,
+            AsyncTools = new BetaManagedAgentsSessionAsyncToolsDisabled(),
             CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
             Description = "Compiles yesterday's orders into a report every weekday morning.",
             EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -509,6 +523,7 @@ public class BetaManagedAgentsDeploymentTest : TestBase
             ID = "depl_011CZkZcDH3vPqd7xnEfwTai",
             Agent = new() { ID = "agent_011CZkYpogX7uDKUyvBTophP", Version = 1 },
             ArchivedAt = null,
+            AsyncTools = new BetaManagedAgentsSessionAsyncToolsDisabled(),
             CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
             Description = "Compiles yesterday's orders into a report every weekday morning.",
             EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",

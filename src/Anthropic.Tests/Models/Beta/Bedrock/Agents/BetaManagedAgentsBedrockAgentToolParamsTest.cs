@@ -72,6 +72,7 @@ public class BetaManagedAgentsBedrockAgentToolParamsTest : TestBase
                 Required = ["string"],
             },
             Name = "name",
+            PermissionPolicy = new BetaManagedAgentsAlwaysAllowPolicy(),
         };
         value.Validate();
     }
@@ -176,6 +177,7 @@ public class BetaManagedAgentsBedrockAgentToolParamsTest : TestBase
                 Required = ["string"],
             },
             Name = "name",
+            PermissionPolicy = new BetaManagedAgentsAlwaysAllowPolicy(),
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<BetaManagedAgentsBedrockAgentToolParams>(
@@ -283,6 +285,7 @@ public class BetaManagedAgentsBedrockAgentToolParamsTest : TestBase
                 Required = ["string"],
             },
             Name = "name",
+            PermissionPolicy = new BetaManagedAgentsAlwaysAllowPolicy(),
         };
         Assert.Equal(BetaManagedAgentsBedrockAgentToolParamsType.Custom, value.Type.Value());
     }

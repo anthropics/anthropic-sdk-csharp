@@ -1846,6 +1846,17 @@ public class ToolTest : TestBase
     }
 
     [Fact]
+    public void BetaWaitTool20261101ValidationWorks()
+    {
+        Tool value = new BetaWaitTool20261101()
+        {
+            CacheControl = new() { Ttl = Ttl.Ttl5m },
+            MaxWaitSeconds = 1,
+        };
+        value.Validate();
+    }
+
+    [Fact]
     public void BetaSerializationRoundtripWorks()
     {
         Tool value = new BetaTool()
@@ -2557,6 +2568,20 @@ public class ToolTest : TestBase
                     Description = "description",
                 },
             ],
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Tool>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaWaitTool20261101SerializationRoundtripWorks()
+    {
+        Tool value = new BetaWaitTool20261101()
+        {
+            CacheControl = new() { Ttl = Ttl.Ttl5m },
+            MaxWaitSeconds = 1,
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<Tool>(element, ModelBase.SerializerOptions);

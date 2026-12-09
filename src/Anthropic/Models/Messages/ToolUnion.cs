@@ -47,6 +47,7 @@ public record class ToolUnion : ModelBase
                 WebFetchTool20260318 x => x.CacheControl,
                 ToolSearchToolBm25_20251119 x => x.CacheControl,
                 ToolSearchToolRegex20251119 x => x.CacheControl,
+                WaitTool20261101 x => x.CacheControl,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<CacheControlEphemeral>(
                     this.Json,
                     "cache_control"
@@ -82,6 +83,7 @@ public record class ToolUnion : ModelBase
                 WebFetchTool20260318 x => x.DeferLoading,
                 ToolSearchToolBm25_20251119 x => x.DeferLoading,
                 ToolSearchToolRegex20251119 x => x.DeferLoading,
+                WaitTool20261101 _ => null,
                 _ => WrappedJsonSerializer.GetNullableStructProperty<bool>(
                     this.Json,
                     "defer_loading"
@@ -117,6 +119,7 @@ public record class ToolUnion : ModelBase
                 WebFetchTool20260318 x => x.Strict,
                 ToolSearchToolBm25_20251119 x => x.Strict,
                 ToolSearchToolRegex20251119 x => x.Strict,
+                WaitTool20261101 _ => null,
                 _ => WrappedJsonSerializer.GetNullableStructProperty<bool>(this.Json, "strict"),
             };
         }
@@ -149,6 +152,7 @@ public record class ToolUnion : ModelBase
                 WebFetchTool20260318 x => x.AllowedDomains,
                 ToolSearchToolBm25_20251119 _ => null,
                 ToolSearchToolRegex20251119 _ => null,
+                WaitTool20261101 _ => null,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<IReadOnlyList<string>>(
                     this.Json,
                     "allowed_domains"
@@ -184,6 +188,7 @@ public record class ToolUnion : ModelBase
                 WebFetchTool20260318 x => x.BlockedDomains,
                 ToolSearchToolBm25_20251119 _ => null,
                 ToolSearchToolRegex20251119 _ => null,
+                WaitTool20261101 _ => null,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<IReadOnlyList<string>>(
                     this.Json,
                     "blocked_domains"
@@ -219,6 +224,7 @@ public record class ToolUnion : ModelBase
                 WebFetchTool20260318 x => x.MaxUses,
                 ToolSearchToolBm25_20251119 _ => null,
                 ToolSearchToolRegex20251119 _ => null,
+                WaitTool20261101 _ => null,
                 _ => WrappedJsonSerializer.GetNullableStructProperty<long>(this.Json, "max_uses"),
             };
         }
@@ -251,6 +257,7 @@ public record class ToolUnion : ModelBase
                 WebFetchTool20260318 _ => null,
                 ToolSearchToolBm25_20251119 _ => null,
                 ToolSearchToolRegex20251119 _ => null,
+                WaitTool20261101 _ => null,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<UserLocation>(
                     this.Json,
                     "user_location"
@@ -286,6 +293,7 @@ public record class ToolUnion : ModelBase
                 WebFetchTool20260318 x => x.Citations,
                 ToolSearchToolBm25_20251119 _ => null,
                 ToolSearchToolRegex20251119 _ => null,
+                WaitTool20261101 _ => null,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<CitationsConfigParam>(
                     this.Json,
                     "citations"
@@ -321,6 +329,7 @@ public record class ToolUnion : ModelBase
                 WebFetchTool20260318 x => x.MaxContentTokens,
                 ToolSearchToolBm25_20251119 _ => null,
                 ToolSearchToolRegex20251119 _ => null,
+                WaitTool20261101 _ => null,
                 _ => WrappedJsonSerializer.GetNullableStructProperty<long>(
                     this.Json,
                     "max_content_tokens"
@@ -356,6 +365,7 @@ public record class ToolUnion : ModelBase
                 WebFetchTool20260318 x => x.UrlSources,
                 ToolSearchToolBm25_20251119 _ => null,
                 ToolSearchToolRegex20251119 _ => null,
+                WaitTool20261101 _ => null,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<WebFetchUrlSources>(
                     this.Json,
                     "url_sources"
@@ -391,6 +401,7 @@ public record class ToolUnion : ModelBase
                 WebFetchTool20260318 x => x.UseCache,
                 ToolSearchToolBm25_20251119 _ => null,
                 ToolSearchToolRegex20251119 _ => null,
+                WaitTool20261101 _ => null,
                 _ => WrappedJsonSerializer.GetNullableStructProperty<bool>(this.Json, "use_cache"),
             };
         }
@@ -517,6 +528,12 @@ public record class ToolUnion : ModelBase
     }
 
     public ToolUnion(ToolSearchToolRegex20251119 value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ToolUnion(WaitTool20261101 value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -983,6 +1000,27 @@ public record class ToolUnion : ModelBase
     }
 
     /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="WaitTool20261101"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickWaitTool20261101(out var value)) {
+    ///     // `value` is of type `WaitTool20261101`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickWaitTool20261101([NotNullWhen(true)] out WaitTool20261101? value)
+    {
+        value = this.Value as WaitTool20261101;
+        return value != null;
+    }
+
+    /// <summary>
     /// Calls the function parameter corresponding to the variant the instance was constructed with.
     ///
     /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
@@ -1016,7 +1054,8 @@ public record class ToolUnion : ModelBase
     ///     (WebSearchTool20260318 value) =&gt; {...},
     ///     (WebFetchTool20260318 value) =&gt; {...},
     ///     (ToolSearchToolBm25_20251119 value) =&gt; {...},
-    ///     (ToolSearchToolRegex20251119 value) =&gt; {...}
+    ///     (ToolSearchToolRegex20251119 value) =&gt; {...},
+    ///     (WaitTool20261101 value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -1042,7 +1081,8 @@ public record class ToolUnion : ModelBase
         System::Action<WebSearchTool20260318> webSearchTool20260318,
         System::Action<WebFetchTool20260318> webFetchTool20260318,
         System::Action<ToolSearchToolBm25_20251119> searchToolBm25_20251119,
-        System::Action<ToolSearchToolRegex20251119> searchToolRegex20251119
+        System::Action<ToolSearchToolRegex20251119> searchToolRegex20251119,
+        System::Action<WaitTool20261101> waitTool20261101
     )
     {
         switch (this.Value)
@@ -1110,6 +1150,9 @@ public record class ToolUnion : ModelBase
             case ToolSearchToolRegex20251119 value:
                 searchToolRegex20251119(value);
                 break;
+            case WaitTool20261101 value:
+                waitTool20261101(value);
+                break;
             default:
                 throw new AnthropicInvalidDataException(
                     "Data did not match any variant of ToolUnion"
@@ -1152,7 +1195,8 @@ public record class ToolUnion : ModelBase
     ///     (WebSearchTool20260318 value) =&gt; {...},
     ///     (WebFetchTool20260318 value) =&gt; {...},
     ///     (ToolSearchToolBm25_20251119 value) =&gt; {...},
-    ///     (ToolSearchToolRegex20251119 value) =&gt; {...}
+    ///     (ToolSearchToolRegex20251119 value) =&gt; {...},
+    ///     (WaitTool20261101 value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -1178,7 +1222,8 @@ public record class ToolUnion : ModelBase
         System::Func<WebSearchTool20260318, T> webSearchTool20260318,
         System::Func<WebFetchTool20260318, T> webFetchTool20260318,
         System::Func<ToolSearchToolBm25_20251119, T> searchToolBm25_20251119,
-        System::Func<ToolSearchToolRegex20251119, T> searchToolRegex20251119
+        System::Func<ToolSearchToolRegex20251119, T> searchToolRegex20251119,
+        System::Func<WaitTool20261101, T> waitTool20261101
     )
     {
         return this.Value switch
@@ -1204,6 +1249,7 @@ public record class ToolUnion : ModelBase
             WebFetchTool20260318 value => webFetchTool20260318(value),
             ToolSearchToolBm25_20251119 value => searchToolBm25_20251119(value),
             ToolSearchToolRegex20251119 value => searchToolRegex20251119(value),
+            WaitTool20261101 value => waitTool20261101(value),
             _ => throw new AnthropicInvalidDataException(
                 "Data did not match any variant of ToolUnion"
             ),
@@ -1252,6 +1298,8 @@ public record class ToolUnion : ModelBase
 
     public static implicit operator ToolUnion(ToolSearchToolRegex20251119 value) => new(value);
 
+    public static implicit operator ToolUnion(WaitTool20261101 value) => new(value);
+
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
     /// (based on its own <c>Validate</c> method).
@@ -1289,7 +1337,8 @@ public record class ToolUnion : ModelBase
             (webSearchTool20260318) => webSearchTool20260318.Validate(),
             (webFetchTool20260318) => webFetchTool20260318.Validate(),
             (searchToolBm25_20251119) => searchToolBm25_20251119.Validate(),
-            (searchToolRegex20251119) => searchToolRegex20251119.Validate()
+            (searchToolRegex20251119) => searchToolRegex20251119.Validate(),
+            (waitTool20261101) => waitTool20261101.Validate()
         );
     }
 
@@ -1339,6 +1388,7 @@ public record class ToolUnion : ModelBase
             WebFetchTool20260318 _ => 18,
             ToolSearchToolBm25_20251119 _ => 19,
             ToolSearchToolRegex20251119 _ => 20,
+            WaitTool20261101 _ => 21,
             _ => -1,
         };
     }
@@ -1657,6 +1707,20 @@ sealed class ToolUnionConverter : JsonConverter<ToolUnion>
                 element,
                 options
             );
+            if (deserialized != null)
+            {
+                deserialized.Validate();
+                return new(deserialized, element);
+            }
+        }
+        catch (System::Exception e) when (e is JsonException || e is AnthropicInvalidDataException)
+        {
+            // ignore
+        }
+
+        try
+        {
+            var deserialized = JsonSerializer.Deserialize<WaitTool20261101>(element, options);
             if (deserialized != null)
             {
                 deserialized.Validate();
