@@ -1,9 +1,11 @@
 using System;
 using System.IO;
 using System.Net.Http;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Anthropic;
+using Anthropic.Core;
 using Anthropic.Models.Messages;
 using Moq;
 using Moq.Protected;
@@ -131,4 +133,72 @@ public class ResponseStreamTest : TestBase
 
         Assert.IsNotType<TimeoutException>(e.InnerException);
     }
+
+#if !NET
+    sealed class RecordingStream : MemoryStream
+    {
+        public byte[]? LastBuffer;
+        public bool Silent;
+        byte[]? _timedOutBuffer;
+
+        public RecordingStream(string text)
+            : base(Encoding.UTF8.GetBytes(text)) { }
+
+        public override bool CanSeek => false;
+
+        public override Task<int> ReadAsync(
+            byte[] buffer,
+            int offset,
+            int count,
+            CancellationToken cancellationToken
+        )
+        {
+            this.LastBuffer = buffer;
+            if (this.Silent)
+            {
+                this._timedOutBuffer = buffer;
+                return new TaskCompletionSource<int>().Task;
+            }
+
+            var read = this.Read(buffer, offset, count);
+            // Stands in for the timed-out read writing to its buffer late.
+            this._timedOutBuffer.AsSpan().Clear();
+            return Task.FromResult(read);
+        }
+    }
+
+    [Fact]
+    public async Task Reads_ReuseBufferUntilOneTimesOut()
+    {
+        var body = new RecordingStream("abcdefghijkl");
+        using var stream = await ResponseStream.Open(
+            new HttpResponseMessage() { Content = new StreamContent(body) },
+            TimeSpan.FromMilliseconds(10),
+            TestContext.Current.CancellationToken
+        );
+        async Task<string> Read(int count)
+        {
+            var buffer = new byte[count];
+            var read = await stream.ReadAsync(
+                buffer,
+                0,
+                count,
+                TestContext.Current.CancellationToken
+            );
+            return Encoding.UTF8.GetString(buffer, 0, read);
+        }
+
+        Assert.Equal("ab", await Read(2));
+        Assert.Equal("cdef", await Read(4));
+        var previous = body.LastBuffer;
+        Assert.Equal("ghi", await Read(3));
+        Assert.Same(previous, body.LastBuffer);
+
+        body.Silent = true;
+        await Assert.ThrowsAsync<TaskCanceledException>(() => Read(3));
+        body.Silent = false;
+
+        Assert.Equal("jkl", await Read(3));
+    }
+#endif
 }

@@ -21,6 +21,7 @@ sealed class ResponseStream : Stream
 
 #if !NET
     Task? _canceled;
+    byte[]? _spareBuffer;
 #endif
 
     ResponseStream(
@@ -150,14 +151,18 @@ sealed class ResponseStream : Stream
                     .ConfigureAwait(false);
             }
 
-            // A read that ignores its token can still write to its buffer after the timeout.
-            var bytes = new byte[Math.Min(count, 8192)];
+            // A read that ignores its token can still write to its buffer after the timeout, so
+            // only the buffer of a read that finished is used again.
+            count = Math.Min(count, 8192);
+            var bytes = this._spareBuffer?.Length >= count ? this._spareBuffer : new byte[count];
+            this._spareBuffer = null;
             var read = await this.BeforeTimeout(
-                    this._body.ReadAsync(bytes, 0, bytes.Length, timeout.Token),
+                    this._body.ReadAsync(bytes, 0, count, timeout.Token),
                     timeout
                 )
                 .ConfigureAwait(false);
             Array.Copy(bytes, 0, buffer, offset, read);
+            this._spareBuffer = bytes;
             return read;
         }
         catch (IOException e)
