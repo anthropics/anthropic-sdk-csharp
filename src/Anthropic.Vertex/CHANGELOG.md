@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.6](https://github.com/anthropics/anthropic-sdk-csharp/compare/Vertex-v1.0.5...Vertex-v1.0.6) (2026-12-09)
+
+### Performance Improvements
+
+* **vertex:** allocate less memory for large image and PDF requests
+
+  Request bodies no longer escape `+`, `<`, `>`, `&`, `'`, backticks or most non-ASCII text as `\uXXXX`. The JSON means the same.
+
 ## [1.0.5](https://github.com/anthropics/anthropic-sdk-csharp/compare/Vertex-v1.0.4...Vertex-v1.0.5) (2026-12-07)
 
 ### Bug Fixes

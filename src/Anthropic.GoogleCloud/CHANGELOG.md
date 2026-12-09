@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.4](https://github.com/anthropics/anthropic-sdk-csharp/compare/GoogleCloud-v1.0.3...GoogleCloud-v1.0.4) (2026-12-09)
+
+### Bug Fixes
+
+* **google-cloud:** send compliance routes to the organization endpoint
+
 ## [1.0.3](https://github.com/anthropics/anthropic-sdk-csharp/compare/GoogleCloud-v1.0.2...GoogleCloud-v1.0.3) (2026-12-07)
 
 ### Bug Fixes
