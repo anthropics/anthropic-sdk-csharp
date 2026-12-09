@@ -29,7 +29,7 @@ public sealed record class AnalyticsOfficeProductMetrics : JsonModel
     }
 
     /// <summary>
-    /// Number of distinct MCP connectors used. Approximate (HLL, typical error &lt;2%)
+    /// Number of distinct MCP connectors used. Approximate (typical error &lt;2%)
     /// in date-range mode. Null on aggregated rows where a distinct count cannot
     /// be computed.
     /// </summary>
@@ -44,9 +44,9 @@ public sealed record class AnalyticsOfficeProductMetrics : JsonModel
     }
 
     /// <summary>
-    /// Number of distinct Office Agent sessions. Approximate (HLL, typical error
-    /// &lt;2%) in date-range mode. Null on aggregated rows where a distinct count
-    /// cannot be computed.
+    /// Number of distinct Office Agent sessions. Approximate (typical error &lt;2%)
+    /// in date-range mode. Null on aggregated rows where a distinct count cannot
+    /// be computed.
     /// </summary>
     public required long? DistinctSessionCount
     {
@@ -59,8 +59,8 @@ public sealed record class AnalyticsOfficeProductMetrics : JsonModel
     }
 
     /// <summary>
-    /// Number of distinct skills used. Approximate (HLL, typical error &lt;2%) in
-    /// date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+    /// Number of distinct skills used. Approximate (typical error &lt;2%) in date-range
+    /// mode. Null on aggregated rows where a distinct count cannot be computed.
     /// </summary>
     public required long? DistinctSkillsUsedCount
     {

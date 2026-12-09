@@ -52,7 +52,7 @@ public sealed record class BetaAnalyticsChatCoworkUnifiedChatMetrics : JsonModel
     /// <summary>
     /// Same measure as `chat_metrics.distinct_connectors_used_count`, for activity
     /// recorded while members had Chat and Cowork unified turned on. Approximate
-    /// (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where
+    /// (typical error &lt;2%) in date-range mode. Null on aggregated rows where
     /// a distinct count cannot be computed.
     /// </summary>
     public required long? DistinctConnectorsUsedCount
@@ -68,7 +68,7 @@ public sealed record class BetaAnalyticsChatCoworkUnifiedChatMetrics : JsonModel
     /// <summary>
     /// Number of distinct chat conversations the user participated in while they
     /// had Chat and Cowork unified turned on. A chat can be left out on a day when
-    /// all its messages count in `sessions.message_count`. Approximate (HLL, typical
+    /// all its messages count in `sessions.message_count`. Approximate (typical
     /// error &lt;2%) in date-range mode. Null on aggregated rows where a distinct
     /// count cannot be computed.
     /// </summary>
@@ -87,7 +87,7 @@ public sealed record class BetaAnalyticsChatCoworkUnifiedChatMetrics : JsonModel
     /// unified turned on, such as files they upload and images Claude's tools return
     /// while it works. Unlike `chat_metrics.distinct_files_uploaded_count`, it often
     /// includes files Claude delivers to them in Chat. Long text pasted into Chat
-    /// usually counts as one file. Approximate (HLL, typical error &lt;2%) in date-range
+    /// usually counts as one file. Approximate (typical error &lt;2%) in date-range
     /// mode. Null on aggregated rows where a distinct count cannot be computed.
     /// </summary>
     public required long? DistinctFilesUploadedCount
@@ -120,7 +120,7 @@ public sealed record class BetaAnalyticsChatCoworkUnifiedChatMetrics : JsonModel
     /// <summary>
     /// Same measure as `chat_metrics.distinct_projects_used_count`, for activity
     /// recorded while members had Chat and Cowork unified turned on. Approximate
-    /// (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where
+    /// (typical error &lt;2%) in date-range mode. Null on aggregated rows where
     /// a distinct count cannot be computed.
     /// </summary>
     public required long? DistinctProjectsUsedCount
@@ -148,7 +148,7 @@ public sealed record class BetaAnalyticsChatCoworkUnifiedChatMetrics : JsonModel
 
     /// <summary>
     /// Same measure as `chat_metrics.distinct_skills_used_count`, for activity recorded
-    /// while members had Chat and Cowork unified turned on. Approximate (HLL, typical
+    /// while members had Chat and Cowork unified turned on. Approximate (typical
     /// error &lt;2%) in date-range mode. Null on aggregated rows where a distinct
     /// count cannot be computed.
     /// </summary>

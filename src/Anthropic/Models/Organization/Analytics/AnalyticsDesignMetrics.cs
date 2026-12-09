@@ -30,7 +30,7 @@ public sealed record class AnalyticsDesignMetrics : JsonModel
 
     /// <summary>
     /// Number of distinct Claude Design projects the user worked in. Approximate
-    /// (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where
+    /// (typical error &lt;2%) in date-range mode. Null on aggregated rows where
     /// a distinct count cannot be computed.
     /// </summary>
     public required long? DistinctProjectsUsedCount
@@ -44,9 +44,9 @@ public sealed record class AnalyticsDesignMetrics : JsonModel
     }
 
     /// <summary>
-    /// Number of distinct Claude Design sessions. Approximate (HLL, typical error
-    /// &lt;2%) in date-range mode. Null on aggregated rows where a distinct count
-    /// cannot be computed.
+    /// Number of distinct Claude Design sessions. Approximate (typical error &lt;2%)
+    /// in date-range mode. Null on aggregated rows where a distinct count cannot
+    /// be computed.
     /// </summary>
     public required long? DistinctSessionCount
     {

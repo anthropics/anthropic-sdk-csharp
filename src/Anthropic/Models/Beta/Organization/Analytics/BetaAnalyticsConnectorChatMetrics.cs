@@ -20,7 +20,7 @@ public sealed record class BetaAnalyticsConnectorChatMetrics : JsonModel
 {
     /// <summary>
     /// Number of distinct conversations in which the connector was used. Approximate
-    /// (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where
+    /// (typical error &lt;2%) in date-range mode. Null on aggregated rows where
     /// a distinct count cannot be computed.
     /// </summary>
     public required long? DistinctConversationConnectorUsedCount
