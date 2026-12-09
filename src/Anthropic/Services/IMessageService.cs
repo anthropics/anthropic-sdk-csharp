@@ -74,6 +74,7 @@ public interface IMessageService
     /// <exception cref="AnthropicUserProfileRequiredException"/>
     /// <exception cref="AnthropicLinkedOrganizationBillingUnavailableException"/>
     /// <exception cref="AnthropicLinkedOrganizationSpendLimitReachedException"/>
+    /// <exception cref="AnthropicLinkedBillingRequiredException"/>
     /// <exception cref="AnthropicUserProfileBillingNotAuthorizedException"/>
     /// <exception cref="AnthropicUserProfileNotBillableException"/>
     /// <exception cref="AnthropicThreadNotFoundException"/>
@@ -131,6 +132,7 @@ public interface IMessageService
     /// <exception cref="AnthropicUserProfileRequiredException"/>
     /// <exception cref="AnthropicLinkedOrganizationBillingUnavailableException"/>
     /// <exception cref="AnthropicLinkedOrganizationSpendLimitReachedException"/>
+    /// <exception cref="AnthropicLinkedBillingRequiredException"/>
     /// <exception cref="AnthropicUserProfileBillingNotAuthorizedException"/>
     /// <exception cref="AnthropicUserProfileNotBillableException"/>
     /// <exception cref="AnthropicThreadNotFoundException"/>

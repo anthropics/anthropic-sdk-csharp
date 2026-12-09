@@ -263,6 +263,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void LinkedBillingRequiredValidationWorks()
+    {
+        ErrorDetails value = new LinkedBillingRequiredErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
     public void UserProfileBillingNotAuthorizedValidationWorks()
     {
         ErrorDetails value = new UserProfileBillingNotAuthorizedErrorDetails();
@@ -1669,6 +1676,19 @@ public class ErrorDetailsTest : TestBase
     public void LinkedOrganizationSpendLimitReachedSerializationRoundtripWorks()
     {
         ErrorDetails value = new LinkedOrganizationSpendLimitReachedErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void LinkedBillingRequiredSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new LinkedBillingRequiredErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -3793,6 +3813,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void LinkedBillingRequiredErrorCodeWorks()
+    {
+        ErrorDetails value = new LinkedBillingRequiredErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.LinkedBillingRequired, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void UserProfileBillingNotAuthorizedErrorCodeWorks()
     {
         ErrorDetails value = new UserProfileBillingNotAuthorizedErrorDetails();
@@ -4955,6 +4982,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.UserProfileRequired)]
     [InlineData(ErrorDetailsErrorCode.LinkedOrganizationBillingUnavailable)]
     [InlineData(ErrorDetailsErrorCode.LinkedOrganizationSpendLimitReached)]
+    [InlineData(ErrorDetailsErrorCode.LinkedBillingRequired)]
     [InlineData(ErrorDetailsErrorCode.UserProfileBillingNotAuthorized)]
     [InlineData(ErrorDetailsErrorCode.UserProfileNotBillable)]
     [InlineData(ErrorDetailsErrorCode.ThreadNotFound)]
@@ -5195,6 +5223,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
         24,
         "linked_organization_spend_limit_reached"
     )]
+    [InlineData(ErrorDetailsErrorCode.LinkedBillingRequired, 1904427794, "linked_billing_required")]
     [InlineData(
         ErrorDetailsErrorCode.UserProfileBillingNotAuthorized,
         25,

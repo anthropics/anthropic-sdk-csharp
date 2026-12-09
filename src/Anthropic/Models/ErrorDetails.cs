@@ -110,6 +110,7 @@ public record class ErrorDetails : ModelBase
                     ErrorDetailsErrorCode.LinkedOrganizationBillingUnavailable,
                 LinkedOrganizationSpendLimitReachedErrorDetails _ =>
                     ErrorDetailsErrorCode.LinkedOrganizationSpendLimitReached,
+                LinkedBillingRequiredErrorDetails _ => ErrorDetailsErrorCode.LinkedBillingRequired,
                 UserProfileBillingNotAuthorizedErrorDetails _ =>
                     ErrorDetailsErrorCode.UserProfileBillingNotAuthorized,
                 UserProfileNotBillableErrorDetails _ =>
@@ -382,6 +383,7 @@ public record class ErrorDetails : ModelBase
                 UserProfileRequiredErrorDetails _ => null,
                 LinkedOrganizationBillingUnavailableErrorDetails _ => null,
                 LinkedOrganizationSpendLimitReachedErrorDetails _ => null,
+                LinkedBillingRequiredErrorDetails _ => null,
                 UserProfileBillingNotAuthorizedErrorDetails _ => null,
                 UserProfileNotBillableErrorDetails _ => null,
                 Messages::ThreadNotFoundErrorDetails _ => null,
@@ -564,6 +566,7 @@ public record class ErrorDetails : ModelBase
                 UserProfileRequiredErrorDetails _ => null,
                 LinkedOrganizationBillingUnavailableErrorDetails _ => null,
                 LinkedOrganizationSpendLimitReachedErrorDetails _ => null,
+                LinkedBillingRequiredErrorDetails _ => null,
                 UserProfileBillingNotAuthorizedErrorDetails _ => null,
                 UserProfileNotBillableErrorDetails _ => null,
                 Messages::ThreadNotFoundErrorDetails _ => null,
@@ -743,6 +746,7 @@ public record class ErrorDetails : ModelBase
                 UserProfileRequiredErrorDetails _ => null,
                 LinkedOrganizationBillingUnavailableErrorDetails _ => null,
                 LinkedOrganizationSpendLimitReachedErrorDetails _ => null,
+                LinkedBillingRequiredErrorDetails _ => null,
                 UserProfileBillingNotAuthorizedErrorDetails _ => null,
                 UserProfileNotBillableErrorDetails _ => null,
                 Messages::ThreadNotFoundErrorDetails _ => null,
@@ -925,6 +929,7 @@ public record class ErrorDetails : ModelBase
                 UserProfileRequiredErrorDetails _ => null,
                 LinkedOrganizationBillingUnavailableErrorDetails _ => null,
                 LinkedOrganizationSpendLimitReachedErrorDetails _ => null,
+                LinkedBillingRequiredErrorDetails _ => null,
                 UserProfileBillingNotAuthorizedErrorDetails _ => null,
                 UserProfileNotBillableErrorDetails _ => null,
                 Messages::ThreadNotFoundErrorDetails _ => null,
@@ -1107,6 +1112,7 @@ public record class ErrorDetails : ModelBase
                 UserProfileRequiredErrorDetails _ => null,
                 LinkedOrganizationBillingUnavailableErrorDetails _ => null,
                 LinkedOrganizationSpendLimitReachedErrorDetails _ => null,
+                LinkedBillingRequiredErrorDetails _ => null,
                 UserProfileBillingNotAuthorizedErrorDetails _ => null,
                 UserProfileNotBillableErrorDetails _ => null,
                 Messages::ThreadNotFoundErrorDetails _ => null,
@@ -1499,6 +1505,12 @@ public record class ErrorDetails : ModelBase
         LinkedOrganizationSpendLimitReachedErrorDetails value,
         JsonElement? element = null
     )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(LinkedBillingRequiredErrorDetails value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -3186,6 +3198,29 @@ public record class ErrorDetails : ModelBase
     )
     {
         value = this.Value as LinkedOrganizationSpendLimitReachedErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="LinkedBillingRequiredErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickLinkedBillingRequired(out var value)) {
+    ///     // `value` is of type `LinkedBillingRequiredErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickLinkedBillingRequired(
+        [NotNullWhen(true)] out LinkedBillingRequiredErrorDetails? value
+    )
+    {
+        value = this.Value as LinkedBillingRequiredErrorDetails;
         return value != null;
     }
 
@@ -6373,6 +6408,7 @@ public record class ErrorDetails : ModelBase
     ///     (UserProfileRequiredErrorDetails value) =&gt; {...},
     ///     (LinkedOrganizationBillingUnavailableErrorDetails value) =&gt; {...},
     ///     (LinkedOrganizationSpendLimitReachedErrorDetails value) =&gt; {...},
+    ///     (LinkedBillingRequiredErrorDetails value) =&gt; {...},
     ///     (UserProfileBillingNotAuthorizedErrorDetails value) =&gt; {...},
     ///     (UserProfileNotBillableErrorDetails value) =&gt; {...},
     ///     (Messages::ThreadNotFoundErrorDetails value) =&gt; {...},
@@ -6546,6 +6582,7 @@ public record class ErrorDetails : ModelBase
         Action<UserProfileRequiredErrorDetails> userProfileRequired,
         Action<LinkedOrganizationBillingUnavailableErrorDetails> linkedOrganizationBillingUnavailable,
         Action<LinkedOrganizationSpendLimitReachedErrorDetails> linkedOrganizationSpendLimitReached,
+        Action<LinkedBillingRequiredErrorDetails> linkedBillingRequired,
         Action<UserProfileBillingNotAuthorizedErrorDetails> userProfileBillingNotAuthorized,
         Action<UserProfileNotBillableErrorDetails> userProfileNotBillable,
         Action<Messages::ThreadNotFoundErrorDetails> threadNotFound,
@@ -6779,6 +6816,9 @@ public record class ErrorDetails : ModelBase
                 break;
             case LinkedOrganizationSpendLimitReachedErrorDetails value:
                 linkedOrganizationSpendLimitReached(value);
+                break;
+            case LinkedBillingRequiredErrorDetails value:
+                linkedBillingRequired(value);
                 break;
             case UserProfileBillingNotAuthorizedErrorDetails value:
                 userProfileBillingNotAuthorized(value);
@@ -7244,6 +7284,7 @@ public record class ErrorDetails : ModelBase
     ///     (UserProfileRequiredErrorDetails value) =&gt; {...},
     ///     (LinkedOrganizationBillingUnavailableErrorDetails value) =&gt; {...},
     ///     (LinkedOrganizationSpendLimitReachedErrorDetails value) =&gt; {...},
+    ///     (LinkedBillingRequiredErrorDetails value) =&gt; {...},
     ///     (UserProfileBillingNotAuthorizedErrorDetails value) =&gt; {...},
     ///     (UserProfileNotBillableErrorDetails value) =&gt; {...},
     ///     (Messages::ThreadNotFoundErrorDetails value) =&gt; {...},
@@ -7426,6 +7467,7 @@ public record class ErrorDetails : ModelBase
             LinkedOrganizationSpendLimitReachedErrorDetails,
             T
         > linkedOrganizationSpendLimitReached,
+        Func<LinkedBillingRequiredErrorDetails, T> linkedBillingRequired,
         Func<UserProfileBillingNotAuthorizedErrorDetails, T> userProfileBillingNotAuthorized,
         Func<UserProfileNotBillableErrorDetails, T> userProfileNotBillable,
         Func<Messages::ThreadNotFoundErrorDetails, T> threadNotFound,
@@ -7660,6 +7702,7 @@ public record class ErrorDetails : ModelBase
                 linkedOrganizationBillingUnavailable(value),
             LinkedOrganizationSpendLimitReachedErrorDetails value =>
                 linkedOrganizationSpendLimitReached(value),
+            LinkedBillingRequiredErrorDetails value => linkedBillingRequired(value),
             UserProfileBillingNotAuthorizedErrorDetails value => userProfileBillingNotAuthorized(
                 value
             ),
@@ -7973,6 +8016,9 @@ public record class ErrorDetails : ModelBase
     public static implicit operator ErrorDetails(
         LinkedOrganizationSpendLimitReachedErrorDetails value
     ) => new(value);
+
+    public static implicit operator ErrorDetails(LinkedBillingRequiredErrorDetails value) =>
+        new(value);
 
     public static implicit operator ErrorDetails(
         UserProfileBillingNotAuthorizedErrorDetails value
@@ -8473,6 +8519,7 @@ public record class ErrorDetails : ModelBase
             (linkedOrganizationBillingUnavailable) =>
                 linkedOrganizationBillingUnavailable.Validate(),
             (linkedOrganizationSpendLimitReached) => linkedOrganizationSpendLimitReached.Validate(),
+            (linkedBillingRequired) => linkedBillingRequired.Validate(),
             (userProfileBillingNotAuthorized) => userProfileBillingNotAuthorized.Validate(),
             (userProfileNotBillable) => userProfileNotBillable.Validate(),
             (threadNotFound) => threadNotFound.Validate(),
@@ -8680,143 +8727,144 @@ public record class ErrorDetails : ModelBase
             UserProfileRequiredErrorDetails _ => 28,
             LinkedOrganizationBillingUnavailableErrorDetails _ => 29,
             LinkedOrganizationSpendLimitReachedErrorDetails _ => 30,
-            UserProfileBillingNotAuthorizedErrorDetails _ => 31,
-            UserProfileNotBillableErrorDetails _ => 32,
-            Messages::ThreadNotFoundErrorDetails _ => 33,
-            Skills::SkillReadBlockedUndecryptableErrorDetails _ => 34,
-            RequestBodyTooLargeAfterDecodingErrorDetails _ => 35,
-            ContractSpendLimitReachedErrorDetails _ => 36,
-            EnforcedSpendLimitReachedErrorDetails _ => 37,
-            RampLimitExceededErrorDetails _ => 38,
-            CmekKeyUnreachableErrorDetails _ => 39,
-            StorageNotReadyErrorDetails _ => 40,
-            Messages::CompactionUnavailableErrorDetails _ => 41,
-            Messages::DocumentTextLimitExceededErrorDetails _ => 42,
-            WorkspaceHumanReviewDisabledErrorDetails _ => 43,
-            Files::StorageQuotaExceededErrorDetails _ => 44,
-            Files::FileNotDownloadableErrorDetails _ => 45,
-            Files::FileExpiredErrorDetails _ => 46,
-            CmekContextUnavailableErrorDetails _ => 47,
-            ApiKeys::OrgApiKeyLimitExceededErrorDetails _ => 48,
-            ApiKeys::WorkspaceApiKeyLimitExceededErrorDetails _ => 49,
-            ApiKeyRequesterUnconfirmedErrorDetails _ => 50,
-            SandboxEgressRestrictedErrorDetails _ => 51,
-            UserProfileNotFoundErrorDetails _ => 52,
-            ExternalKeyInWorkspacePolicyErrorDetails _ => 53,
-            AlreadyMemberErrorDetails _ => 54,
-            CannotInviteEmailsWithUnverifiedDomainsErrorDetails _ => 55,
-            EmailDomainNotAllowedErrorDetails _ => 56,
-            InviteAlreadyExistsErrorDetails _ => 57,
-            OrgMemberLimitExceededErrorDetails _ => 58,
-            RbacGroupGrantsOwnerAccessErrorDetails _ => 59,
-            RbacGroupOwnerAccessUnconfirmedErrorDetails _ => 60,
-            CannotRemoveLastMemberErrorDetails _ => 61,
-            ConcurrentMembershipChangeErrorDetails _ => 62,
-            ExternalKeyValidationFailedErrorDetails _ => 63,
-            ExternalKeyValidationTimedOutErrorDetails _ => 64,
-            KeyProfileMismatchErrorDetails _ => 65,
-            WorkspacePolicyViolationErrorDetails _ => 66,
-            ExternalKeyChangedErrorDetails _ => 67,
-            WorkspaceCreatedIncompleteErrorDetails _ => 68,
-            BaaConfirmationRequiredErrorDetails _ => 69,
-            StorageProfileMismatchErrorDetails _ => 70,
-            UserProfileClearedErrorDetails _ => 71,
-            ChangeOutcomeUnknownErrorDetails _ => 72,
-            StorageAttachedDuringArchiveErrorDetails _ => 73,
-            WorkspaceMemberLimitExceededErrorDetails _ => 74,
-            ComplianceApiInUseErrorDetails _ => 75,
-            OrganizationTypeNotSupportedErrorDetails _ => 76,
-            ParentOrganizationRequiredErrorDetails _ => 77,
-            RbacRoleNotFoundErrorDetails _ => 78,
-            Environments::BetaEnvironmentCreateDisabledErrorDetails _ => 79,
-            Environments::BetaEnvironmentArchivedErrorDetails _ => 80,
-            Environments::BetaInvalidConfigTypeChangeErrorDetails _ => 81,
-            Environments::BetaEnvironmentUpdateDisabledErrorDetails _ => 82,
-            BetaHeartbeatPreconditionFailedErrorDetails _ => 83,
-            Environments::BetaInvalidMetadataErrorDetails _ => 84,
-            BetaAuthorizationCheckUnavailableErrorDetails _ => 85,
-            BetaEligibilityListNotFoundErrorDetails _ => 86,
-            BetaEligibilityListFileRetiredErrorDetails _ => 87,
-            BetaGrantRequiredErrorDetails _ => 88,
-            BetaOrganizationNotEligibleErrorDetails _ => 89,
-            BetaProviderNotAllowedErrorDetails _ => 90,
-            BetaUnsupportedRegionErrorDetails _ => 91,
-            BetaStorageAlreadyRegisteredErrorDetails _ => 92,
-            BetaInvalidStorageArnErrorDetails _ => 93,
-            BetaExternalStorageInUseErrorDetails _ => 94,
-            BetaExternalStorageInWorkspacePolicyErrorDetails _ => 95,
-            BetaStorageVerificationFailedErrorDetails _ => 96,
-            BetaCmekNotApprovedErrorDetails _ => 97,
-            BetaExternalKeyNotFoundErrorDetails _ => 98,
-            BetaExternalKeyProviderMismatchErrorDetails _ => 99,
-            BetaGcpProjectNotVerifiedErrorDetails _ => 100,
-            BetaRegionNotSupportedErrorDetails _ => 101,
-            BetaStorageNotApprovedErrorDetails _ => 102,
-            BetaGcpProjectControlledByAnotherOrganizationErrorDetails _ => 103,
-            BetaStorageInUseErrorDetails _ => 104,
-            BetaCannotSignOutPrimaryOwnerErrorDetails _ => 105,
-            BetaCannotSignOutSelfErrorDetails _ => 106,
-            BetaOrganizationNotEnrolledInBetaErrorDetails _ => 107,
-            BetaCannotSignOutManagedMemberErrorDetails _ => 108,
-            BetaCannotSignOutMembershipAdminErrorDetails _ => 109,
-            BetaCannotSignOutOwnerErrorDetails _ => 110,
-            BetaCannotSignOutPrivilegedMemberErrorDetails _ => 111,
-            BetaApprovalRequiredErrorDetails _ => 112,
-            BetaExternalStorageNotAvailableErrorDetails _ => 113,
-            BetaHumanReviewNotAvailableErrorDetails _ => 114,
-            Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => 115,
-            BetaStorageCapacityReachedErrorDetails _ => 116,
-            BetaStorageNotAttachableErrorDetails _ => 117,
-            Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => 118,
-            BetaStorageAttachLimitReachedErrorDetails _ => 119,
-            BetaStorageProfileStillRequiredErrorDetails _ => 120,
-            BetaStorageChangedConcurrentlyErrorDetails _ => 121,
-            Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => 122,
-            BetaReportPageTooLargeErrorDetails _ => 123,
-            BetaTooManyReportGroupsErrorDetails _ => 124,
-            BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => 125,
-            BetaUnsupportedCharsetErrorDetails _ => 126,
-            Plugins::BetaPluginNameTakenErrorDetails _ => 127,
-            Plugins::BetaSkillNameTakenErrorDetails _ => 128,
-            Plugins::BetaRegistrationPendingErrorDetails _ => 129,
-            Plugins::BetaScanFailedErrorDetails _ => 130,
-            Plugins::BetaScanPendingErrorDetails _ => 131,
-            BetaTooManyConnectorsErrorDetails _ => 132,
-            BetaTooManyConnectorRequestsErrorDetails _ => 133,
-            BetaConnectorPreviouslyRemovedErrorDetails _ => 134,
-            BetaConnectorRequestDeniedErrorDetails _ => 135,
-            BetaConnectorRequiresSetupErrorDetails _ => 136,
-            BetaConnectorUnavailableErrorDetails _ => 137,
-            BetaLegalAttestationRequiredErrorDetails _ => 138,
-            BetaBlockNotRemovedErrorDetails _ => 139,
-            BetaConnectorRequestApprovedErrorDetails _ => 140,
-            BetaBlockNotRecordedErrorDetails _ => 141,
-            BetaRequestBodyTimeoutErrorDetails _ => 142,
-            BetaSettingsDocumentLimitExceededErrorDetails _ => 143,
-            BetaSettingsHistoryLimitExceededErrorDetails _ => 144,
-            BetaCmekFeatureUnsupportedErrorDetails _ => 145,
-            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 146,
-            BetaRbacGroupOrderLimitExceededErrorDetails _ => 147,
-            BetaRbacGroupNotFoundErrorDetails _ => 148,
-            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 149,
-            BetaApiKeyScopeMissingErrorDetails _ => 150,
-            BetaClaudeTagWritesNotEnabledErrorDetails _ => 151,
-            BetaComplianceConfigurationRestrictedErrorDetails _ => 152,
-            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 153,
-            Environments::BetaEnvironmentNotFoundErrorDetails _ => 154,
-            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 155,
-            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 156,
-            BetaBundleAttachmentNotSupportedErrorDetails _ => 157,
-            BetaBundleOnCallErrorDetails _ => 158,
-            BetaCmekNotRuledOutErrorDetails _ => 159,
-            BetaCmekOperationUnsupportedErrorDetails _ => 160,
-            BetaPluginLimitExceededErrorDetails _ => 161,
-            BetaPluginNotAvailableErrorDetails _ => 162,
-            BetaRemoteSessionsNotEnabledErrorDetails _ => 163,
-            BetaRepositoryLimitExceededErrorDetails _ => 164,
-            BetaRepositoryNotAvailableErrorDetails _ => 165,
-            BetaRepositoryReadOnlyErrorDetails _ => 166,
-            BetaRepositoryRenamedErrorDetails _ => 167,
+            LinkedBillingRequiredErrorDetails _ => 31,
+            UserProfileBillingNotAuthorizedErrorDetails _ => 32,
+            UserProfileNotBillableErrorDetails _ => 33,
+            Messages::ThreadNotFoundErrorDetails _ => 34,
+            Skills::SkillReadBlockedUndecryptableErrorDetails _ => 35,
+            RequestBodyTooLargeAfterDecodingErrorDetails _ => 36,
+            ContractSpendLimitReachedErrorDetails _ => 37,
+            EnforcedSpendLimitReachedErrorDetails _ => 38,
+            RampLimitExceededErrorDetails _ => 39,
+            CmekKeyUnreachableErrorDetails _ => 40,
+            StorageNotReadyErrorDetails _ => 41,
+            Messages::CompactionUnavailableErrorDetails _ => 42,
+            Messages::DocumentTextLimitExceededErrorDetails _ => 43,
+            WorkspaceHumanReviewDisabledErrorDetails _ => 44,
+            Files::StorageQuotaExceededErrorDetails _ => 45,
+            Files::FileNotDownloadableErrorDetails _ => 46,
+            Files::FileExpiredErrorDetails _ => 47,
+            CmekContextUnavailableErrorDetails _ => 48,
+            ApiKeys::OrgApiKeyLimitExceededErrorDetails _ => 49,
+            ApiKeys::WorkspaceApiKeyLimitExceededErrorDetails _ => 50,
+            ApiKeyRequesterUnconfirmedErrorDetails _ => 51,
+            SandboxEgressRestrictedErrorDetails _ => 52,
+            UserProfileNotFoundErrorDetails _ => 53,
+            ExternalKeyInWorkspacePolicyErrorDetails _ => 54,
+            AlreadyMemberErrorDetails _ => 55,
+            CannotInviteEmailsWithUnverifiedDomainsErrorDetails _ => 56,
+            EmailDomainNotAllowedErrorDetails _ => 57,
+            InviteAlreadyExistsErrorDetails _ => 58,
+            OrgMemberLimitExceededErrorDetails _ => 59,
+            RbacGroupGrantsOwnerAccessErrorDetails _ => 60,
+            RbacGroupOwnerAccessUnconfirmedErrorDetails _ => 61,
+            CannotRemoveLastMemberErrorDetails _ => 62,
+            ConcurrentMembershipChangeErrorDetails _ => 63,
+            ExternalKeyValidationFailedErrorDetails _ => 64,
+            ExternalKeyValidationTimedOutErrorDetails _ => 65,
+            KeyProfileMismatchErrorDetails _ => 66,
+            WorkspacePolicyViolationErrorDetails _ => 67,
+            ExternalKeyChangedErrorDetails _ => 68,
+            WorkspaceCreatedIncompleteErrorDetails _ => 69,
+            BaaConfirmationRequiredErrorDetails _ => 70,
+            StorageProfileMismatchErrorDetails _ => 71,
+            UserProfileClearedErrorDetails _ => 72,
+            ChangeOutcomeUnknownErrorDetails _ => 73,
+            StorageAttachedDuringArchiveErrorDetails _ => 74,
+            WorkspaceMemberLimitExceededErrorDetails _ => 75,
+            ComplianceApiInUseErrorDetails _ => 76,
+            OrganizationTypeNotSupportedErrorDetails _ => 77,
+            ParentOrganizationRequiredErrorDetails _ => 78,
+            RbacRoleNotFoundErrorDetails _ => 79,
+            Environments::BetaEnvironmentCreateDisabledErrorDetails _ => 80,
+            Environments::BetaEnvironmentArchivedErrorDetails _ => 81,
+            Environments::BetaInvalidConfigTypeChangeErrorDetails _ => 82,
+            Environments::BetaEnvironmentUpdateDisabledErrorDetails _ => 83,
+            BetaHeartbeatPreconditionFailedErrorDetails _ => 84,
+            Environments::BetaInvalidMetadataErrorDetails _ => 85,
+            BetaAuthorizationCheckUnavailableErrorDetails _ => 86,
+            BetaEligibilityListNotFoundErrorDetails _ => 87,
+            BetaEligibilityListFileRetiredErrorDetails _ => 88,
+            BetaGrantRequiredErrorDetails _ => 89,
+            BetaOrganizationNotEligibleErrorDetails _ => 90,
+            BetaProviderNotAllowedErrorDetails _ => 91,
+            BetaUnsupportedRegionErrorDetails _ => 92,
+            BetaStorageAlreadyRegisteredErrorDetails _ => 93,
+            BetaInvalidStorageArnErrorDetails _ => 94,
+            BetaExternalStorageInUseErrorDetails _ => 95,
+            BetaExternalStorageInWorkspacePolicyErrorDetails _ => 96,
+            BetaStorageVerificationFailedErrorDetails _ => 97,
+            BetaCmekNotApprovedErrorDetails _ => 98,
+            BetaExternalKeyNotFoundErrorDetails _ => 99,
+            BetaExternalKeyProviderMismatchErrorDetails _ => 100,
+            BetaGcpProjectNotVerifiedErrorDetails _ => 101,
+            BetaRegionNotSupportedErrorDetails _ => 102,
+            BetaStorageNotApprovedErrorDetails _ => 103,
+            BetaGcpProjectControlledByAnotherOrganizationErrorDetails _ => 104,
+            BetaStorageInUseErrorDetails _ => 105,
+            BetaCannotSignOutPrimaryOwnerErrorDetails _ => 106,
+            BetaCannotSignOutSelfErrorDetails _ => 107,
+            BetaOrganizationNotEnrolledInBetaErrorDetails _ => 108,
+            BetaCannotSignOutManagedMemberErrorDetails _ => 109,
+            BetaCannotSignOutMembershipAdminErrorDetails _ => 110,
+            BetaCannotSignOutOwnerErrorDetails _ => 111,
+            BetaCannotSignOutPrivilegedMemberErrorDetails _ => 112,
+            BetaApprovalRequiredErrorDetails _ => 113,
+            BetaExternalStorageNotAvailableErrorDetails _ => 114,
+            BetaHumanReviewNotAvailableErrorDetails _ => 115,
+            Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => 116,
+            BetaStorageCapacityReachedErrorDetails _ => 117,
+            BetaStorageNotAttachableErrorDetails _ => 118,
+            Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => 119,
+            BetaStorageAttachLimitReachedErrorDetails _ => 120,
+            BetaStorageProfileStillRequiredErrorDetails _ => 121,
+            BetaStorageChangedConcurrentlyErrorDetails _ => 122,
+            Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => 123,
+            BetaReportPageTooLargeErrorDetails _ => 124,
+            BetaTooManyReportGroupsErrorDetails _ => 125,
+            BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => 126,
+            BetaUnsupportedCharsetErrorDetails _ => 127,
+            Plugins::BetaPluginNameTakenErrorDetails _ => 128,
+            Plugins::BetaSkillNameTakenErrorDetails _ => 129,
+            Plugins::BetaRegistrationPendingErrorDetails _ => 130,
+            Plugins::BetaScanFailedErrorDetails _ => 131,
+            Plugins::BetaScanPendingErrorDetails _ => 132,
+            BetaTooManyConnectorsErrorDetails _ => 133,
+            BetaTooManyConnectorRequestsErrorDetails _ => 134,
+            BetaConnectorPreviouslyRemovedErrorDetails _ => 135,
+            BetaConnectorRequestDeniedErrorDetails _ => 136,
+            BetaConnectorRequiresSetupErrorDetails _ => 137,
+            BetaConnectorUnavailableErrorDetails _ => 138,
+            BetaLegalAttestationRequiredErrorDetails _ => 139,
+            BetaBlockNotRemovedErrorDetails _ => 140,
+            BetaConnectorRequestApprovedErrorDetails _ => 141,
+            BetaBlockNotRecordedErrorDetails _ => 142,
+            BetaRequestBodyTimeoutErrorDetails _ => 143,
+            BetaSettingsDocumentLimitExceededErrorDetails _ => 144,
+            BetaSettingsHistoryLimitExceededErrorDetails _ => 145,
+            BetaCmekFeatureUnsupportedErrorDetails _ => 146,
+            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 147,
+            BetaRbacGroupOrderLimitExceededErrorDetails _ => 148,
+            BetaRbacGroupNotFoundErrorDetails _ => 149,
+            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 150,
+            BetaApiKeyScopeMissingErrorDetails _ => 151,
+            BetaClaudeTagWritesNotEnabledErrorDetails _ => 152,
+            BetaComplianceConfigurationRestrictedErrorDetails _ => 153,
+            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 154,
+            Environments::BetaEnvironmentNotFoundErrorDetails _ => 155,
+            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 156,
+            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 157,
+            BetaBundleAttachmentNotSupportedErrorDetails _ => 158,
+            BetaBundleOnCallErrorDetails _ => 159,
+            BetaCmekNotRuledOutErrorDetails _ => 160,
+            BetaCmekOperationUnsupportedErrorDetails _ => 161,
+            BetaPluginLimitExceededErrorDetails _ => 162,
+            BetaPluginNotAvailableErrorDetails _ => 163,
+            BetaRemoteSessionsNotEnabledErrorDetails _ => 164,
+            BetaRepositoryLimitExceededErrorDetails _ => 165,
+            BetaRepositoryNotAvailableErrorDetails _ => 166,
+            BetaRepositoryReadOnlyErrorDetails _ => 167,
+            BetaRepositoryRenamedErrorDetails _ => 168,
             _ => -1,
         };
     }
@@ -9475,6 +9523,27 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
                 {
                     var deserialized =
                         JsonSerializer.Deserialize<LinkedOrganizationSpendLimitReachedErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "linked_billing_required":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<LinkedBillingRequiredErrorDetails>(
                             element,
                             options
                         );
@@ -12397,6 +12466,7 @@ public enum ErrorDetailsErrorCode
     UserProfileRequired = 22,
     LinkedOrganizationBillingUnavailable = 23,
     LinkedOrganizationSpendLimitReached = 24,
+    LinkedBillingRequired = 1904427794,
     UserProfileBillingNotAuthorized = 25,
     UserProfileNotBillable = 26,
     ThreadNotFound = 27,
@@ -12584,6 +12654,7 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                 ErrorDetailsErrorCode.LinkedOrganizationBillingUnavailable,
             "linked_organization_spend_limit_reached" =>
                 ErrorDetailsErrorCode.LinkedOrganizationSpendLimitReached,
+            "linked_billing_required" => ErrorDetailsErrorCode.LinkedBillingRequired,
             "user_profile_billing_not_authorized" =>
                 ErrorDetailsErrorCode.UserProfileBillingNotAuthorized,
             "user_profile_not_billable" => ErrorDetailsErrorCode.UserProfileNotBillable,
@@ -12799,6 +12870,7 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                     "linked_organization_billing_unavailable",
                 ErrorDetailsErrorCode.LinkedOrganizationSpendLimitReached =>
                     "linked_organization_spend_limit_reached",
+                ErrorDetailsErrorCode.LinkedBillingRequired => "linked_billing_required",
                 ErrorDetailsErrorCode.UserProfileBillingNotAuthorized =>
                     "user_profile_billing_not_authorized",
                 ErrorDetailsErrorCode.UserProfileNotBillable => "user_profile_not_billable",

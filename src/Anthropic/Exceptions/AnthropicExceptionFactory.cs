@@ -1171,6 +1171,15 @@ public class AnthropicExceptionFactory
                 WorkspaceID = response?.WorkspaceID,
                 RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
+        [(403, "linked_billing_required")] = (statusCode, responseBody, response) =>
+            new AnthropicLinkedBillingRequiredException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
         [(403, "organization_level_scoped_api_key_required")] = (
             statusCode,
             responseBody,
