@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
@@ -12089,6 +12090,8 @@ public abstract class AnthropicClientExtensionsTestsBase
     {
         public Action<HttpRequestHeaders>? OnRequestHeaders { get; set; }
 
+        public HttpStatusCode StatusCode { get; set; } = HttpStatusCode.OK;
+
         protected override async Task<HttpResponseMessage> SendAsync(
             HttpRequestMessage request,
             CancellationToken cancellationToken
@@ -12113,7 +12116,7 @@ public abstract class AnthropicClientExtensionsTestsBase
                 );
             }
 
-            return new()
+            return new(StatusCode)
             {
                 Content = new StringContent(actualResponse, Encoding.UTF8, "application/json"),
             };

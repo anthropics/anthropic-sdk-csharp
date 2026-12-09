@@ -11,6 +11,8 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Anthropic.Core;
+using Anthropic.Core.Telemetry;
+using Anthropic.Exceptions;
 using Anthropic.Models.Beta.Files;
 using Anthropic.Models.Beta.Messages;
 using Anthropic.Services.Beta;
@@ -1416,6 +1418,7 @@ public static class AnthropicBetaClientExtensions
                     List<BetaRequestMcpServerUrlDefinition>? mcpServers =
                         createParams.McpServers?.ToList();
                     List<BetaSkillParams>? skills = null;
+                    HashSet<string?>? ownToolsetServers = null;
                     foreach (var tool in tools)
                     {
                         switch (tool)
@@ -1509,20 +1512,54 @@ public static class AnthropicBetaClientExtensions
 
                             case HostedMcpServerTool mcp:
                                 (betaHeaders ??= []).Add("mcp-client-2025-11-20");
-                                (mcpServers ??= []).Add(
-                                    mcp.AllowedTools is { Count: > 0 } allowedTools
-                                        ? new()
+
+                                ownToolsetServers ??=
+                                [
+                                    .. (createParams.Tools ?? [])
+                                        .Concat(
+                                            tools.OfType<BetaToolUnionAITool>().Select(t => t.Tool)
+                                        )
+                                        .Where(t => t.Json.Text("type") == "mcp_toolset")
+                                        .Select(t => t.Json.Text("mcp_server_name")),
+                                ];
+
+                                // Callers can refer to the server by the tool's name.
+                                string serverName =
+                                    ownToolsetServers.Contains(mcp.Name)
+                                    && !ownToolsetServers.Contains(mcp.ServerName)
+                                    && !(createParams.McpServers ?? [])
+                                        .Select(s => s.RawData.Text("name"))
+                                        .Concat(
+                                            tools
+                                                .OfType<HostedMcpServerTool>()
+                                                .Select(t => t.ServerName)
+                                        )
+                                        .Contains(mcp.Name)
+                                        ? mcp.Name
+                                        : mcp.ServerName;
+                                (mcpServers ??= []).Add(ToMcpServer(mcp, serverName));
+
+                                if (mcp.AllowedTools is { } allowedTools)
+                                {
+                                    (createdTools ??= []).Add(
+                                        new BetaMcpToolset(serverName)
                                         {
-                                            Name = mcp.Name,
-                                            Url = mcp.ServerAddress,
-                                            ToolConfiguration = new()
-                                            {
-                                                AllowedTools = [.. allowedTools],
-                                                Enabled = true,
-                                            },
+                                            DefaultConfig = new() { Enabled = false },
+                                            Configs = allowedTools
+                                                .Distinct()
+                                                .ToDictionary(
+                                                    name => name,
+                                                    _ => new BetaMcpToolConfig() { Enabled = true }
+                                                ),
                                         }
-                                        : new() { Name = mcp.Name, Url = mcp.ServerAddress }
-                                );
+                                    );
+                                }
+                                // The API takes one toolset per server, so the caller's own stands
+                                // in for one that would only name the server.
+                                else if (!ownToolsetServers.Contains(serverName))
+                                {
+                                    (createdTools ??= []).Add(new BetaMcpToolset(serverName));
+                                }
                                 break;
                         }
                     }
@@ -1733,6 +1770,57 @@ public static class AnthropicBetaClientExtensions
                 _ => new BetaThinkingConfigAdaptive(),
             };
 
+        private static BetaRequestMcpServerUrlDefinition ToMcpServer(
+            HostedMcpServerTool mcp,
+            string name
+        )
+        {
+            // The API runs MCP tools itself, with no step at which the caller could approve a call.
+            if (mcp.ApprovalMode is not (null or HostedMcpServerToolNeverRequireApprovalMode))
+            {
+                throw new AnthropicException(
+                    $"MCP server '{mcp.ServerName}' requires approval for tool calls, which isn't supported. "
+                        + "Set ApprovalMode to NeverRequire, and limit the tools with AllowedTools."
+                );
+            }
+
+            BetaRequestMcpServerUrlDefinition server = new()
+            {
+                Name = name,
+                Url = mcp.ServerAddress,
+            };
+
+            foreach (
+                KeyValuePair<string, string> header in mcp.Headers
+                    ?? Enumerable.Empty<KeyValuePair<string, string>>()
+            )
+            {
+                if (
+                    !string.Equals(header.Key, "Authorization", StringComparison.OrdinalIgnoreCase)
+                    || !AuthenticationHeaderValue.TryParse(
+                        header.Value,
+                        out AuthenticationHeaderValue? authorization
+                    )
+                    || !string.Equals(
+                        authorization.Scheme,
+                        "Bearer",
+                        StringComparison.OrdinalIgnoreCase
+                    )
+                    || authorization.Parameter is not { } token
+                )
+                {
+                    throw new AnthropicException(
+                        $"The '{header.Key}' header of MCP server '{mcp.ServerName}' can't be sent. "
+                            + "Only an 'Authorization' header with a 'Bearer' token is supported."
+                    );
+                }
+
+                server = server with { AuthorizationToken = token };
+            }
+
+            return server;
+        }
+
         private static MessageCreateParams AddMeaiHeaders(MessageCreateParams createParams)
         {
             Dictionary<string, JsonElement> mergedHeaders = new(
@@ -1915,7 +2003,20 @@ public static class AnthropicBetaClientExtensions
                     return new McpServerToolResultContent(mcpToolResult.ToolUseID)
                     {
                         Outputs = mcpToolResult.IsError
-                            ? [new ErrorContent(mcpToolResult.Content.Value?.ToString())]
+                            ?
+                            [
+                                new ErrorContent(
+                                    mcpToolResult.Content.Value switch
+                                    {
+                                        string s => s,
+                                        IReadOnlyList<BetaTextBlock> texts => string.Join(
+                                            "\n",
+                                            texts.Select(text => text.Text)
+                                        ),
+                                        _ => null,
+                                    }
+                                ),
+                            ]
                             : mcpToolResult.Content.Value switch
                             {
                                 string s => [new TextContent(s)],
