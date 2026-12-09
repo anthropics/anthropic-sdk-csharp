@@ -36,8 +36,9 @@ public record struct ClientOptions
     /// <para>When <see cref="Handlers"/> is non-empty, the handlers are attached to
     /// this client when the first request is sent.</para>
     ///
-    /// <para>Note: The HttpClient has a built-in timeout, which defaults to 100 seconds. When passing a custom HttpClient,
-    /// this timeout may conflict with the SDK's own timeout handler and cause premature cancellation.</para>
+    /// <para>An <c>HttpClient</c> that you pass has its own timeout, 100 seconds by default, which cuts off longer
+    /// requests even when <see cref="Timeout"/> is longer. Set it to
+    /// <c>System.Threading.Timeout.InfiniteTimeSpan</c> so that only <see cref="Timeout"/> applies.</para>
     /// </summary>
     public HttpClient HttpClient
     {
