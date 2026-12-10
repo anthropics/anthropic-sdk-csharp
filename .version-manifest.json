@@ -1,9 +1,9 @@
 {
-  "src/Anthropic": "13.19.0",
-  "src/Anthropic.Foundry": "1.0.1",
-  "src/Anthropic.Bedrock": "1.1.2",
-  "src/Anthropic.Vertex": "1.0.6",
-  "src/Anthropic.Aws": "1.0.3",
-  "src/Anthropic.GoogleCloud": "1.0.4",
-  "src/Anthropic.Mcp": "1.0.1"
+  "src/Anthropic": "13.20.0",
+  "src/Anthropic.Foundry": "1.0.2",
+  "src/Anthropic.Bedrock": "1.1.3",
+  "src/Anthropic.Vertex": "1.0.7",
+  "src/Anthropic.Aws": "1.0.4",
+  "src/Anthropic.GoogleCloud": "1.0.5",
+  "src/Anthropic.Mcp": "1.0.2"
 }
