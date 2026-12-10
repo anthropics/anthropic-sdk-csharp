@@ -12,18 +12,18 @@ public class TextEditorCodeExecutionStrReplaceResultBlockTest : TestBase
     {
         var model = new TextEditorCodeExecutionStrReplaceResultBlock
         {
-            Lines = ["string"],
-            NewLines = 0,
-            NewStart = 0,
-            OldLines = 0,
-            OldStart = 0,
+            Lines = ["-  \"debug\": true", "+  \"debug\": false"],
+            NewLines = 1,
+            NewStart = 3,
+            OldLines = 1,
+            OldStart = 3,
         };
 
-        List<string> expectedLines = ["string"];
-        long expectedNewLines = 0;
-        long expectedNewStart = 0;
-        long expectedOldLines = 0;
-        long expectedOldStart = 0;
+        List<string> expectedLines = ["-  \"debug\": true", "+  \"debug\": false"];
+        long expectedNewLines = 1;
+        long expectedNewStart = 3;
+        long expectedOldLines = 1;
+        long expectedOldStart = 3;
         JsonElement expectedType = JsonSerializer.SerializeToElement(
             "text_editor_code_execution_str_replace_result"
         );
@@ -46,11 +46,11 @@ public class TextEditorCodeExecutionStrReplaceResultBlockTest : TestBase
     {
         var model = new TextEditorCodeExecutionStrReplaceResultBlock
         {
-            Lines = ["string"],
-            NewLines = 0,
-            NewStart = 0,
-            OldLines = 0,
-            OldStart = 0,
+            Lines = ["-  \"debug\": true", "+  \"debug\": false"],
+            NewLines = 1,
+            NewStart = 3,
+            OldLines = 1,
+            OldStart = 3,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -67,11 +67,11 @@ public class TextEditorCodeExecutionStrReplaceResultBlockTest : TestBase
     {
         var model = new TextEditorCodeExecutionStrReplaceResultBlock
         {
-            Lines = ["string"],
-            NewLines = 0,
-            NewStart = 0,
-            OldLines = 0,
-            OldStart = 0,
+            Lines = ["-  \"debug\": true", "+  \"debug\": false"],
+            NewLines = 1,
+            NewStart = 3,
+            OldLines = 1,
+            OldStart = 3,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -81,11 +81,11 @@ public class TextEditorCodeExecutionStrReplaceResultBlockTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        List<string> expectedLines = ["string"];
-        long expectedNewLines = 0;
-        long expectedNewStart = 0;
-        long expectedOldLines = 0;
-        long expectedOldStart = 0;
+        List<string> expectedLines = ["-  \"debug\": true", "+  \"debug\": false"];
+        long expectedNewLines = 1;
+        long expectedNewStart = 3;
+        long expectedOldLines = 1;
+        long expectedOldStart = 3;
         JsonElement expectedType = JsonSerializer.SerializeToElement(
             "text_editor_code_execution_str_replace_result"
         );
@@ -108,11 +108,11 @@ public class TextEditorCodeExecutionStrReplaceResultBlockTest : TestBase
     {
         var model = new TextEditorCodeExecutionStrReplaceResultBlock
         {
-            Lines = ["string"],
-            NewLines = 0,
-            NewStart = 0,
-            OldLines = 0,
-            OldStart = 0,
+            Lines = ["-  \"debug\": true", "+  \"debug\": false"],
+            NewLines = 1,
+            NewStart = 3,
+            OldLines = 1,
+            OldStart = 3,
         };
 
         model.Validate();
@@ -123,11 +123,11 @@ public class TextEditorCodeExecutionStrReplaceResultBlockTest : TestBase
     {
         var model = new TextEditorCodeExecutionStrReplaceResultBlock
         {
-            Lines = ["string"],
-            NewLines = 0,
-            NewStart = 0,
-            OldLines = 0,
-            OldStart = 0,
+            Lines = ["-  \"debug\": true", "+  \"debug\": false"],
+            NewLines = 1,
+            NewStart = 3,
+            OldLines = 1,
+            OldStart = 3,
         };
 
         TextEditorCodeExecutionStrReplaceResultBlock copied = new(model);

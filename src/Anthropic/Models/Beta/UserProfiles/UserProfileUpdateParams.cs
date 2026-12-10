@@ -8,7 +8,6 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Anthropic.Core;
 using Anthropic.Exceptions;
-using Anthropic.Services.Beta;
 
 namespace Anthropic.Models.Beta.UserProfiles;
 
@@ -49,21 +48,6 @@ public record class UserProfileUpdateParams : ParamsBase
     }
 
     /// <summary>
-    /// If present, replaces the stored external_id. Omit to leave unchanged. Maximum
-    /// 255 characters. Legacy field, accepted only under the `user-profiles-2026-03-24`
-    /// and `user-profiles-2026-08-18` beta headers; without one of them, send `external_user_details.reference_id`.
-    /// </summary>
-    public string? ExternalID
-    {
-        get
-        {
-            this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<string>("external_id");
-        }
-        init { this._rawBodyData.Set("external_id", value); }
-    }
-
-    /// <summary>
     /// Details about the entity this profile represents, as the platform states them.
     /// Each field sent replaces the stored value; omit a field to leave it unchanged.
     /// Once set, a value cannot be cleared and `null` is rejected. Not accepted under
@@ -87,34 +71,6 @@ public record class UserProfileUpdateParams : ParamsBase
             }
 
             this._rawBodyData.Set("external_user_details", value);
-        }
-    }
-
-    /// <summary>
-    /// If present, replaces the stored account creation time. Omit to leave unchanged;
-    /// once set, the value cannot be cleared and `null` is rejected. Must be a complete
-    /// RFC 3339 timestamp no more than 1 minute in the future. Legacy field, accepted
-    /// only under the `user-profiles-2026-08-18` beta header; without a legacy header,
-    /// send `external_user_details.onboarded_at`.
-    /// </summary>
-    public DateTimeOffset? ExternalUserOnboardedAt
-    {
-        get
-        {
-            this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableStruct<DateTimeOffset>(
-                "external_user_onboarded_at"
-            );
-        }
-        init
-        {
-            if (value == null)
-            {
-                this._rawBodyData.Remove("external_user_onboarded_at");
-                return;
-            }
-
-            this._rawBodyData.Set("external_user_onboarded_at", value);
         }
     }
 
@@ -157,6 +113,42 @@ public record class UserProfileUpdateParams : ParamsBase
             return this._rawBodyData.GetNullableClass<string>("name");
         }
         init { this._rawBodyData.Set("name", value); }
+    }
+
+    /// <summary>
+    /// Policy attestations to merge into the stored set, keyed by attestation key
+    /// (for example `efs_edc_20261119`). Each value says how the platform established
+    /// the attestation, and replaces the stored value whole. A key sent with `null`
+    /// is withdrawn. Keys not provided are left unchanged. Keys must be attestation
+    /// keys that Anthropic has published; any other key is rejected. Needs the `platform-efs-attestation-2026-11-05`
+    /// beta header, and only platforms that Anthropic has approved for this can
+    /// send it.
+    /// </summary>
+    public IReadOnlyDictionary<string, BetaUserProfilePolicyAttestationParams?>? PolicyAttestations
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<
+                FrozenDictionary<string, BetaUserProfilePolicyAttestationParams?>
+            >("policy_attestations");
+        }
+        init
+        {
+            if (value == null)
+            {
+                this._rawBodyData.Remove("policy_attestations");
+                return;
+            }
+
+            this._rawBodyData.Set<FrozenDictionary<
+                string,
+                BetaUserProfilePolicyAttestationParams?
+            >?>(
+                "policy_attestations",
+                value == null ? null : FrozenDictionary.ToFrozenDictionary(value)
+            );
+        }
     }
 
     /// <summary>
@@ -323,7 +315,6 @@ public record class UserProfileUpdateParams : ParamsBase
     internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
     {
         ParamsBase.AddDefaultHeaders(request, options);
-        UserProfileService.AddDefaultHeaders(request);
         foreach (var item in this.RawHeaderData)
         {
             ParamsBase.AddHeaderElementToRequest(request, item.Key, item.Value);

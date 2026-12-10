@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Anthropic.Core;
 using Anthropic.Models;
 using Anthropic.Models.Beta.Organization.ServiceAccounts;
+using Anthropic.Models.Organization;
 using ServiceAccounts = Anthropic.Services.Beta.Organization.ServiceAccounts;
 
 namespace Anthropic.Services.Beta.Organization;
@@ -39,11 +40,11 @@ public interface IServiceAccountService
     /// <para>Create a service account.</para>
     ///
     /// <para>A service account is a named workload identity that federation rules
-    /// target. `organization_role` is `developer` (default) or `admin`; a rule may only
-    /// be created or retargeted to grant `org:admin` scope when the target's
-    /// `organization_role` is `admin`. Creating an `admin`-role service account
-    /// requires an interactive credential (a user OAuth token or a Console session) — a
-    /// workload may only create `developer`-role service accounts.</para>
+    /// target. `organization_role` is `developer` (default) or `admin`. A token with
+    /// `org:admin` scope can do only what the service account's roles allow. Creating
+    /// an `admin`-role service account requires an interactive credential (a user OAuth
+    /// token or a Console session) — a workload may only create `developer`-role
+    /// service accounts.</para>
     /// </summary>
     /// <exception cref="AnthropicSandboxEgressRestrictedException"/>
     Task<BetaServiceAccount> Create(
@@ -127,6 +128,7 @@ public interface IServiceAccountService
     /// still targets this service account, same as issuer archival; archive those rules
     /// first or change their target to another service account.</para>
     /// </summary>
+    /// <exception cref="AnthropicApiKeyRequesterUnconfirmedException"/>
     /// <exception cref="AnthropicSandboxEgressRestrictedException"/>
     Task<BetaServiceAccount> Archive(
         ServiceAccountArchiveParams parameters,

@@ -137,6 +137,7 @@ public class ContentBlockParamTest : TestBase
             CacheControl = new() { Ttl = Ttl.Ttl5m },
             Content = "string",
             IsError = true,
+            Status = ToolResultBlockParamStatus.Running,
             ToolsetName = "toolset_name",
         };
         value.Validate();
@@ -439,6 +440,7 @@ public class ContentBlockParamTest : TestBase
             CacheControl = new() { Ttl = Ttl.Ttl5m },
             Content = "string",
             IsError = true,
+            Status = ToolResultBlockParamStatus.Running,
             ToolsetName = "toolset_name",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -753,6 +755,7 @@ public class ContentBlockParamTest : TestBase
             CacheControl = new() { Ttl = Ttl.Ttl5m },
             Content = "string",
             IsError = true,
+            Status = ToolResultBlockParamStatus.Running,
             ToolsetName = "toolset_name",
         };
         Assert.Equal(ContentBlockParamType.ToolResult, value.Type.Value());

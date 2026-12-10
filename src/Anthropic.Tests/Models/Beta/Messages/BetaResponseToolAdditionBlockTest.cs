@@ -130,8 +130,28 @@ public class BetaResponseToolAdditionBlockToolTest : TestBase
                 {
                     Properties = new Dictionary<string, JsonElement>()
                     {
-                        { "location", JsonSerializer.SerializeToElement("bar") },
-                        { "unit", JsonSerializer.SerializeToElement("bar") },
+                        {
+                            "location",
+                            JsonSerializer.Deserialize<JsonElement>(
+                                """
+                                {
+                                  "description": "The city and state, e.g. San Francisco, CA",
+                                  "type": "string"
+                                }
+                                """
+                            )
+                        },
+                        {
+                            "unit",
+                            JsonSerializer.Deserialize<JsonElement>(
+                                """
+                                {
+                                  "description": "Unit for the output - one of (celsius, fahrenheit)",
+                                  "type": "string"
+                                }
+                                """
+                            )
+                        },
                     },
                     Required = ["location"],
                 },
@@ -209,8 +229,28 @@ public class BetaResponseToolAdditionBlockToolTest : TestBase
                 {
                     Properties = new Dictionary<string, JsonElement>()
                     {
-                        { "location", JsonSerializer.SerializeToElement("bar") },
-                        { "unit", JsonSerializer.SerializeToElement("bar") },
+                        {
+                            "location",
+                            JsonSerializer.Deserialize<JsonElement>(
+                                """
+                                {
+                                  "description": "The city and state, e.g. San Francisco, CA",
+                                  "type": "string"
+                                }
+                                """
+                            )
+                        },
+                        {
+                            "unit",
+                            JsonSerializer.Deserialize<JsonElement>(
+                                """
+                                {
+                                  "description": "Unit for the output - one of (celsius, fahrenheit)",
+                                  "type": "string"
+                                }
+                                """
+                            )
+                        },
                     },
                     Required = ["location"],
                 },
@@ -276,8 +316,28 @@ public class BetaResponseToolAdditionBlockToolTest : TestBase
                 {
                     Properties = new Dictionary<string, JsonElement>()
                     {
-                        { "location", JsonSerializer.SerializeToElement("bar") },
-                        { "unit", JsonSerializer.SerializeToElement("bar") },
+                        {
+                            "location",
+                            JsonSerializer.Deserialize<JsonElement>(
+                                """
+                                {
+                                  "description": "The city and state, e.g. San Francisco, CA",
+                                  "type": "string"
+                                }
+                                """
+                            )
+                        },
+                        {
+                            "unit",
+                            JsonSerializer.Deserialize<JsonElement>(
+                                """
+                                {
+                                  "description": "Unit for the output - one of (celsius, fahrenheit)",
+                                  "type": "string"
+                                }
+                                """
+                            )
+                        },
                     },
                     Required = ["location"],
                 },

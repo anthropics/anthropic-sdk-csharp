@@ -2,13 +2,15 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using Anthropic.Exceptions;
+using Anthropic.Models.Beta.Sessions;
 using Anthropic.Models.Beta.Sessions.Events;
 
 namespace Anthropic.Helpers;
 
 /// <summary>
-/// Folds <c>event_start</c> / <c>event_delta</c> preview events from a session stream
-/// into per-event-id <see cref="BetaManagedAgentsAgentMessageEvent"/> snapshots.
+/// Folds <c>event_start</c> / <c>event_delta</c> preview events from a session or thread stream
+/// into per-event-id <see cref="BetaManagedAgentsAgentMessageEvent"/> snapshots. Takes the events
+/// of a stream from the Claude API or from Amazon Bedrock.
 ///
 /// <code>
 /// var aggregator = new BetaManagedAgentsEventAggregator();
@@ -63,90 +65,110 @@ public sealed class BetaManagedAgentsEventAggregator
     {
         if (events.TryPickStartEvent(out var startEvent))
         {
-            // agent.message is the only aggregated preview type; previews of any
-            // other type (agent.thinking, types this SDK version doesn't know yet)
-            // aren't tracked, so their deltas fall through to the drop below.
-            if (startEvent.Event.TryPickAgentMessage(out var agentMessagePreview))
-            {
-                if (this._finalizedEventIDs.Contains(agentMessagePreview.ID))
-                {
-                    // A straggler restart must not clobber canonical content.
-                    return;
-                }
-
-                this._agentMessages[agentMessagePreview.ID] = new()
-                {
-                    ID = agentMessagePreview.ID,
-                    Content = [],
-                    ProcessedAt = default,
-                };
-            }
+            this.OpenPreview(startEvent);
         }
         else if (events.TryPickDeltaEvent(out var deltaEvent))
         {
-            if (this._finalizedEventIDs.Contains(deltaEvent.EventID))
-            {
-                // A straggler delta must not clobber canonical content.
-                return;
-            }
-
-            if (!this._agentMessages.TryGetValue(deltaEvent.EventID, out var message))
-            {
-                // Not an aggregated agent.message preview — drop the delta.
-                return;
-            }
-
-            var rawIndex = deltaEvent.Delta.Index ?? 0;
-            var content = new List<BetaManagedAgentsAgentMessageEventContent>(message.Content);
-            if (rawIndex < 0 || rawIndex > content.Count)
-            {
-                throw new AnthropicInvalidDataException(
-                    $"Received event_delta for event '{deltaEvent.EventID}' with content index {rawIndex} "
-                        + $"but only {content.Count} content block(s) accumulated"
-                );
-            }
-
-            // In range, so the long index fits in an int.
-            int index = (int)rawIndex;
-            if (index == content.Count)
-            {
-                content.Add(deltaEvent.Delta.Content);
-            }
-            else if (content[index].TryPickBetaManagedAgentsTextBlock(out var accumulated))
-            {
-                content[index] = accumulated with
-                {
-                    Text = accumulated.Text + deltaEvent.Delta.Content.Text,
-                };
-            }
-            else
-            {
-                // Text can't extend a non-text block; drop the fragment rather than fail the stream.
-                return;
-            }
-            this._agentMessages[deltaEvent.EventID] = message with { Content = content };
+            this.AppendDelta(deltaEvent);
         }
         else if (events.TryPickAgentMessageEvent(out var agentMessageEvent))
         {
-            // The buffered event is canonical and replaces any lossy preview.
-            this._agentMessages[agentMessageEvent.ID] = agentMessageEvent;
-            this._finalizedEventIDs.Add(agentMessageEvent.ID);
+            this.ReplacePreview(agentMessageEvent);
         }
         else if (events.TryPickSpanModelRequestEndEvent(out _))
         {
-            // The producing model request ended (possibly mid-stream); previews
-            // still open will never be completed, so they're dropped. Canonical
-            // agent.message snapshots survive. Rebuilding (rather than removing
-            // in place) keeps enumeration in insertion order — Dictionary reuses
-            // freed slots, so removals would let later ids jump the order.
-            var canonical = this
-                ._agentMessages.Where(entry => this._finalizedEventIDs.Contains(entry.Key))
-                .ToList();
-            this._agentMessages.Clear();
-            foreach (var entry in canonical)
+            this.DropOpenPreviews();
+        }
+    }
+
+    internal void OpenPreview(BetaManagedAgentsStartEvent startEvent)
+    {
+        // agent.message is the only aggregated preview type; previews of any
+        // other type (agent.thinking, types this SDK version doesn't know yet)
+        // aren't tracked, so their deltas fall through to the drop below.
+        if (startEvent.Event.TryPickAgentMessage(out var agentMessagePreview))
+        {
+            if (this._finalizedEventIDs.Contains(agentMessagePreview.ID))
             {
-                this._agentMessages[entry.Key] = entry.Value;
+                // A straggler restart must not clobber canonical content.
+                return;
             }
+
+            this._agentMessages[agentMessagePreview.ID] = new()
+            {
+                ID = agentMessagePreview.ID,
+                Content = [],
+                ProcessedAt = default,
+            };
+        }
+    }
+
+    internal void AppendDelta(BetaManagedAgentsDeltaEvent deltaEvent)
+    {
+        if (this._finalizedEventIDs.Contains(deltaEvent.EventID))
+        {
+            // A straggler delta must not clobber canonical content.
+            return;
+        }
+
+        if (!this._agentMessages.TryGetValue(deltaEvent.EventID, out var message))
+        {
+            // Not an aggregated agent.message preview — drop the delta.
+            return;
+        }
+
+        var rawIndex = deltaEvent.Delta.Index ?? 0;
+        var content = new List<BetaManagedAgentsAgentMessageEventContent>(message.Content);
+        if (rawIndex < 0 || rawIndex > content.Count)
+        {
+            throw new AnthropicInvalidDataException(
+                $"Received event_delta for event '{deltaEvent.EventID}' with content index {rawIndex} "
+                    + $"but only {content.Count} content block(s) accumulated"
+            );
+        }
+
+        // In range, so the long index fits in an int.
+        int index = (int)rawIndex;
+        if (index == content.Count)
+        {
+            content.Add(deltaEvent.Delta.Content);
+        }
+        else if (content[index].TryPickBetaManagedAgentsTextBlock(out var accumulated))
+        {
+            content[index] = accumulated with
+            {
+                Text = accumulated.Text + deltaEvent.Delta.Content.Text,
+            };
+        }
+        else
+        {
+            // Text can't extend a non-text block; drop the fragment rather than fail the stream.
+            return;
+        }
+        this._agentMessages[deltaEvent.EventID] = message with { Content = content };
+    }
+
+    internal void ReplacePreview(BetaManagedAgentsAgentMessageEvent agentMessageEvent)
+    {
+        // The buffered event is canonical and replaces any lossy preview.
+        this._agentMessages[agentMessageEvent.ID] = agentMessageEvent;
+        this._finalizedEventIDs.Add(agentMessageEvent.ID);
+    }
+
+    internal void DropOpenPreviews()
+    {
+        // The producing model request ended (possibly mid-stream); previews
+        // still open will never be completed, so they're dropped. Canonical
+        // agent.message snapshots survive. Rebuilding (rather than removing
+        // in place) keeps enumeration in insertion order — Dictionary reuses
+        // freed slots, so removals would let later ids jump the order.
+        var canonical = this
+            ._agentMessages.Where(entry => this._finalizedEventIDs.Contains(entry.Key))
+            .ToList();
+        this._agentMessages.Clear();
+        foreach (var entry in canonical)
+        {
+            this._agentMessages[entry.Key] = entry.Value;
         }
     }
 

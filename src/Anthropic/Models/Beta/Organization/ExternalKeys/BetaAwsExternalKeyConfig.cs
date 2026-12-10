@@ -52,9 +52,9 @@ public sealed record class BetaAwsExternalKeyConfig : JsonModel
     }
 
     /// <summary>
-    /// IAM role ARN. Deprecated; this field is ignored.
+    /// IAM role ARN. This field is ignored.
     /// </summary>
-    [Obsolete("deprecated")]
+    [Obsolete("Leave this field out.")]
     public string? RoleArn
     {
         get

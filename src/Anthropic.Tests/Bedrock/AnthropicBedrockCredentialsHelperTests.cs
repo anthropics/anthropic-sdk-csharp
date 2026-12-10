@@ -1,13 +1,17 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using Amazon;
 using Amazon.Runtime;
+using Amazon.Runtime.Credentials;
 using Anthropic.Bedrock;
+using static Anthropic.Tests.Bedrock.AnthropicBedrockProviderCredentialsTests;
 
 namespace Anthropic.Tests.Bedrock;
 
@@ -19,6 +23,8 @@ public sealed class AnthropicBedrockCredentialsHelperTests : IDisposable
 
     private readonly Dictionary<string, string?> _original = [];
     private readonly string? _originalSdkRegion = AWSConfigs.AWSRegion;
+    private readonly List<DefaultAWSCredentialsIdentityResolver.CredentialsGenerator>? _originalSdkGenerators =
+        AWSConfigs.AWSCredentialsGenerators;
 
     public AnthropicBedrockCredentialsHelperTests()
     {
@@ -36,6 +42,7 @@ public sealed class AnthropicBedrockCredentialsHelperTests : IDisposable
             Environment.SetEnvironmentVariable(variable.Key, variable.Value);
         }
         AWSConfigs.AWSRegion = _originalSdkRegion;
+        AWSConfigs.AWSCredentialsGenerators = _originalSdkGenerators;
         FallbackRegionFactory.Reset();
     }
 
@@ -108,5 +115,118 @@ public sealed class AnthropicBedrockCredentialsHelperTests : IDisposable
         var credentials = await AnthropicBedrockCredentialsHelper.FromEnv();
 
         Assert.Equal("us-west-2", credentials?.Region);
+    }
+
+    [Fact]
+    public async Task FromEnv_RenewedCredentials_SignsWithTheNewKeys()
+    {
+        var keysFile = Path.GetTempFileName();
+        try
+        {
+            var print = RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? "type" : "cat";
+            using var provider = new ProcessAWSCredentials($"{print} \"{keysFile}\"");
+            File.WriteAllText(keysFile, ProcessOutput("first"));
+            var credentials = await CredentialsFrom(provider);
+
+            File.WriteAllText(keysFile, ProcessOutput("second"));
+            provider.ClearCredentials();
+            using var request = await Sign(credentials, "second-secret");
+
+            Assert.Contains(
+                "Credential=second-key/",
+                request.Headers.GetValues("Authorization").Single()
+            );
+            Assert.Equal(["second-token"], request.Headers.GetValues("x-amz-security-token"));
+        }
+        finally
+        {
+            File.Delete(keysFile);
+        }
+
+        static string ProcessOutput(string name) =>
+            $$"""
+                {"Version":1,"AccessKeyId":"{{name}}-key","SecretAccessKey":"{{name}}-secret","SessionToken":"{{name}}-token"}
+                """;
+    }
+
+    [Fact]
+    public async Task FromEnv_ProviderThatTheApplicationDefines_IsReadOnce()
+    {
+        var provider = new StubProvider();
+        var credentials = await CredentialsFrom(provider);
+
+        provider.Next = () => Keys("second");
+        using var request = await Sign(
+            Assert.IsType<AnthropicBedrockPrivateKeyCredentials>(credentials),
+            "first-secret"
+        );
+
+        Assert.Equal(["first-token"], request.Headers.GetValues("x-amz-security-token"));
+    }
+
+    [Fact]
+    public async Task FromEnv_SubclassOfAnAwsSdkProvider_IsReadOnce()
+    {
+        using var provider = new RefreshingStubProvider();
+
+        Assert.IsType<AnthropicBedrockPrivateKeyCredentials>(await CredentialsFrom(provider));
+    }
+
+    [Fact]
+    public void IsAwsSdkProvider_AssumedRole_DependsOnTheSourceOfTheRole()
+    {
+        static bool RoleFrom(AWSCredentials source)
+        {
+            const string Arn = "arn:aws:iam::123456789012:role/test";
+            using var inner = new AssumeRoleAWSCredentials(source, Arn, "test");
+            using var outer = new AssumeRoleAWSCredentials(inner, Arn, "test");
+            return AnthropicBedrockCredentialsHelper.IsAwsSdkProvider(outer);
+        }
+
+        Assert.True(RoleFrom(new BasicAWSCredentials("key", "secret")));
+        Assert.False(RoleFrom(new StubProvider()));
+    }
+
+    private sealed class RefreshingStubProvider : RefreshingAWSCredentials
+    {
+        protected override CredentialsRefreshState GenerateNewCredentials() =>
+            new(new("key", "secret", "token"), DateTime.UtcNow.AddHours(1));
+    }
+
+    [Fact]
+    public async Task FromEnv_KeysInEnvironmentVariables_AreReadOnce()
+    {
+        SetEnvironmentVariable("AWS_SESSION_TOKEN", SessionToken);
+        var credentials = await AnthropicBedrockCredentialsHelper.FromEnv();
+
+        SetEnvironmentVariable("AWS_SECRET_ACCESS_KEY", "second-secret");
+        SetEnvironmentVariable("AWS_SESSION_TOKEN", "second-token");
+        using var request = await Sign(
+            Assert.IsType<AnthropicBedrockPrivateKeyCredentials>(credentials),
+            SecretKey
+        );
+
+        Assert.Equal([SessionToken], request.Headers.GetValues("x-amz-security-token"));
+    }
+
+    [Fact]
+    public async Task FromEnv_KeysInAProfile_ReturnsPrivateKeyCredentials()
+    {
+        Assert.IsType<AnthropicBedrockPrivateKeyCredentials>(
+            await CredentialsFrom(new BasicAWSCredentials("key", "secret"))
+        );
+        Assert.IsType<AnthropicBedrockPrivateKeyCredentials>(
+            await CredentialsFrom(new SessionAWSCredentials("key", "secret", "token"))
+        );
+    }
+
+    private async Task<IAnthropicBedrockCredentials> CredentialsFrom(AWSCredentials provider)
+    {
+        AWSConfigs.AWSCredentialsGenerators = [() => provider];
+        // The AWS SDK keeps the provider it resolved until this variable or a key variable changes.
+        SetEnvironmentVariable("AWS_PROFILE", Guid.NewGuid().ToString("N"));
+        var credentials = await AnthropicBedrockCredentialsHelper.FromEnv();
+        Assert.NotNull(credentials);
+        return credentials;
     }
 }

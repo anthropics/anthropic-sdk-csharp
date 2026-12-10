@@ -13,12 +13,38 @@ namespace Anthropic.Models.Beta.Sessions.Threads;
 /// <summary>
 /// A single page from the paginated endpoint that <see cref="IThreadService.List(ThreadListParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class ThreadListPage(
-    IThreadServiceWithRawResponse service,
-    ThreadListParams parameters,
-    ThreadListPageResponse response
-) : IPage<BetaManagedAgentsSessionThread>
+public sealed class ThreadListPage : IPage<BetaManagedAgentsSessionThread>
 {
+    readonly ThreadListParams parameters;
+    readonly ThreadListPageResponse response;
+    readonly Func<ThreadListParams, CancellationToken, Task<ThreadListPage>> getPage;
+
+    public ThreadListPage(
+        IThreadServiceWithRawResponse service,
+        ThreadListParams parameters,
+        ThreadListPageResponse response
+    )
+        : this(
+            parameters,
+            response,
+            async (next, token) =>
+            {
+                using var nextResponse = await service.List(next, token).ConfigureAwait(false);
+                return await nextResponse.Deserialize(token).ConfigureAwait(false);
+            }
+        ) { }
+
+    internal ThreadListPage(
+        ThreadListParams parameters,
+        ThreadListPageResponse response,
+        Func<ThreadListParams, CancellationToken, Task<ThreadListPage>> getPage
+    )
+    {
+        this.parameters = parameters;
+        this.response = response;
+        this.getPage = getPage;
+    }
+
     /// <inheritdoc/>
     public IReadOnlyList<BetaManagedAgentsSessionThread> Items
     {
@@ -50,10 +76,8 @@ public sealed class ThreadListPage(
     {
         var nextCursor =
             response.NextPage ?? throw new InvalidOperationException("Cannot request next page");
-        using var nextResponse = await service
-            .List(parameters with { Page = nextCursor }, cancellationToken)
+        return await getPage(parameters with { Page = nextCursor }, cancellationToken)
             .ConfigureAwait(false);
-        return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -63,9 +87,12 @@ public sealed class ThreadListPage(
     }
 
     public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this.Items)),
-            ModelBase.ToStringSerializerOptions
+        FriendlyJsonPrinter.Redact(
+            JsonSerializer.Serialize(
+                FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this.Items)),
+                ModelBase.ToStringSerializerOptions
+            ),
+            "mcp_servers.url"
         );
 
     public override bool Equals(object? obj)

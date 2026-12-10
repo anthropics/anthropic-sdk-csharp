@@ -15,12 +15,16 @@ sealed class JsonModelConverter<TModel, TFromRaw> : JsonConverter<TModel>
         JsonSerializerOptions options
     )
     {
-        var rawData = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(
-            ref reader,
-            options
-        );
-        if (rawData == null)
-            return null;
+        if (reader.TokenType != JsonTokenType.StartObject)
+            throw new JsonException();
+
+        // Deserializing straight into a dictionary would scan the object one more time.
+        var element = JsonElement.ParseValue(ref reader);
+        var rawData = new Dictionary<string, JsonElement>(element.GetPropertyCount());
+        foreach (var property in element.EnumerateObject())
+        {
+            rawData[property.Name] = property.Value;
+        }
 
         return new TFromRaw().FromRawUnchecked(rawData);
     }

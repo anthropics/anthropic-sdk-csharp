@@ -20,6 +20,7 @@ internal sealed class GoogleCloudAdaptationHandler : DelegatingHandler
 {
     internal const string OrganizationPathPrefix = "/v1/organizations/";
     internal const string UserProfilesPath = "/v1/user_profiles";
+    internal const string CompliancePathPrefix = "/v1/compliance/";
 
     private readonly GoogleCloudClientOptions _googleCloudConfig;
     private readonly string? _workspaceBaseUrl;
@@ -100,6 +101,7 @@ internal sealed class GoogleCloudAdaptationHandler : DelegatingHandler
 
     private static bool IsOrganizationRoute(string path) =>
         path.StartsWith(OrganizationPathPrefix, StringComparison.Ordinal)
+        || path.StartsWith(CompliancePathPrefix, StringComparison.Ordinal)
         || path.Equals(UserProfilesPath, StringComparison.Ordinal)
         || path.StartsWith(UserProfilesPath + "/", StringComparison.Ordinal);
 

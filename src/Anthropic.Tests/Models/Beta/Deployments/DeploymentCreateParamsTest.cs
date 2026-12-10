@@ -31,6 +31,7 @@ public class DeploymentCreateParamsTest : TestBase
                 ),
             ],
             Name = "Daily order report",
+            AsyncTools = new Sessions::BetaManagedAgentsSessionAsyncToolsEnabledParams(),
             Budget = new(new BetaMonetaryAmount() { Amount = "2500", Currency = BetaCurrency.Usd }),
             Description = "description",
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
@@ -61,6 +62,8 @@ public class DeploymentCreateParamsTest : TestBase
             ),
         ];
         string expectedName = "Daily order report";
+        Sessions::BetaManagedAgentsSessionAsyncToolsParams expectedAsyncTools =
+            new Sessions::BetaManagedAgentsSessionAsyncToolsEnabledParams();
         Sessions::BetaManagedAgentsBudgetLimit expectedBudget = new(
             new BetaMonetaryAmount() { Amount = "2500", Currency = BetaCurrency.Usd }
         );
@@ -91,6 +94,7 @@ public class DeploymentCreateParamsTest : TestBase
             Assert.Equal(expectedInitialEvents[i], parameters.InitialEvents[i]);
         }
         Assert.Equal(expectedName, parameters.Name);
+        Assert.Equal(expectedAsyncTools, parameters.AsyncTools);
         Assert.Equal(expectedBudget, parameters.Budget);
         Assert.Equal(expectedDescription, parameters.Description);
         Assert.NotNull(parameters.Metadata);
@@ -146,6 +150,8 @@ public class DeploymentCreateParamsTest : TestBase
             Schedule = new() { Expression = "0 9 * * 1-5", Timezone = "America/Los_Angeles" },
         };
 
+        Assert.Null(parameters.AsyncTools);
+        Assert.False(parameters.RawBodyData.ContainsKey("async_tools"));
         Assert.Null(parameters.Metadata);
         Assert.False(parameters.RawBodyData.ContainsKey("metadata"));
         Assert.Null(parameters.Resources);
@@ -181,6 +187,7 @@ public class DeploymentCreateParamsTest : TestBase
             Schedule = new() { Expression = "0 9 * * 1-5", Timezone = "America/Los_Angeles" },
 
             // Null should be interpreted as omitted for these properties
+            AsyncTools = null,
             Metadata = null,
             Resources = null,
             VaultIds = null,
@@ -188,6 +195,8 @@ public class DeploymentCreateParamsTest : TestBase
             WorkspaceID = null,
         };
 
+        Assert.Null(parameters.AsyncTools);
+        Assert.False(parameters.RawBodyData.ContainsKey("async_tools"));
         Assert.Null(parameters.Metadata);
         Assert.False(parameters.RawBodyData.ContainsKey("metadata"));
         Assert.Null(parameters.Resources);
@@ -218,6 +227,7 @@ public class DeploymentCreateParamsTest : TestBase
                 ),
             ],
             Name = "Daily order report",
+            AsyncTools = new Sessions::BetaManagedAgentsSessionAsyncToolsEnabledParams(),
             Budget = new(new BetaMonetaryAmount() { Amount = "2500", Currency = BetaCurrency.Usd }),
             Description = "description",
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
@@ -236,6 +246,7 @@ public class DeploymentCreateParamsTest : TestBase
         } with
         {
             // Null should be interpreted as omitted for these properties
+            AsyncTools = null,
             Metadata = null,
             Resources = null,
             VaultIds = null,
@@ -243,6 +254,8 @@ public class DeploymentCreateParamsTest : TestBase
             WorkspaceID = null,
         };
 
+        Assert.Null(parameters.AsyncTools);
+        Assert.False(parameters.RawBodyData.ContainsKey("async_tools"));
         Assert.Null(parameters.Metadata);
         Assert.False(parameters.RawBodyData.ContainsKey("metadata"));
         Assert.Null(parameters.Resources);
@@ -273,6 +286,7 @@ public class DeploymentCreateParamsTest : TestBase
                 ),
             ],
             Name = "Daily order report",
+            AsyncTools = new Sessions::BetaManagedAgentsSessionAsyncToolsEnabledParams(),
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Resources =
             [
@@ -313,6 +327,7 @@ public class DeploymentCreateParamsTest : TestBase
                 ),
             ],
             Name = "Daily order report",
+            AsyncTools = new Sessions::BetaManagedAgentsSessionAsyncToolsEnabledParams(),
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },
             Resources =
             [
@@ -417,6 +432,7 @@ public class DeploymentCreateParamsTest : TestBase
                 ),
             ],
             Name = "Daily order report",
+            AsyncTools = new Sessions::BetaManagedAgentsSessionAsyncToolsEnabledParams(),
             Budget = new(new BetaMonetaryAmount() { Amount = "2500", Currency = BetaCurrency.Usd }),
             Description = "description",
             Metadata = new Dictionary<string, string>() { { "foo", "string" } },

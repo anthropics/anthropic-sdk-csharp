@@ -18,6 +18,7 @@ public class BetaModelInfoTest : TestBase
             AllowedFallbackModels = ["string"],
             Capabilities = new()
             {
+                AsyncTools = new(true),
                 Batch = new(true),
                 Citations = new(true),
                 CodeExecution = new(true),
@@ -73,6 +74,7 @@ public class BetaModelInfoTest : TestBase
         List<string> expectedAllowedFallbackModels = ["string"];
         BetaModelCapabilities expectedCapabilities = new()
         {
+            AsyncTools = new(true),
             Batch = new(true),
             Citations = new(true),
             CodeExecution = new(true),
@@ -152,6 +154,7 @@ public class BetaModelInfoTest : TestBase
             AllowedFallbackModels = ["string"],
             Capabilities = new()
             {
+                AsyncTools = new(true),
                 Batch = new(true),
                 Citations = new(true),
                 CodeExecution = new(true),
@@ -221,6 +224,7 @@ public class BetaModelInfoTest : TestBase
             AllowedFallbackModels = ["string"],
             Capabilities = new()
             {
+                AsyncTools = new(true),
                 Batch = new(true),
                 Citations = new(true),
                 CodeExecution = new(true),
@@ -283,6 +287,7 @@ public class BetaModelInfoTest : TestBase
         List<string> expectedAllowedFallbackModels = ["string"];
         BetaModelCapabilities expectedCapabilities = new()
         {
+            AsyncTools = new(true),
             Batch = new(true),
             Citations = new(true),
             CodeExecution = new(true),
@@ -362,6 +367,7 @@ public class BetaModelInfoTest : TestBase
             AllowedFallbackModels = ["string"],
             Capabilities = new()
             {
+                AsyncTools = new(true),
                 Batch = new(true),
                 Citations = new(true),
                 CodeExecution = new(true),
@@ -425,6 +431,7 @@ public class BetaModelInfoTest : TestBase
             AllowedFallbackModels = ["string"],
             Capabilities = new()
             {
+                AsyncTools = new(true),
                 Batch = new(true),
                 Citations = new(true),
                 CodeExecution = new(true),

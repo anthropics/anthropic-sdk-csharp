@@ -86,7 +86,7 @@ internal static class MantleAwsSigner
     // SigV4 requires query parameters to be sorted by key, then value, and
     // percent-encoded using RFC 3986. We round-trip through unescape/escape to
     // normalize any inconsistent encoding (e.g. %2f → %2F) before sorting.
-    static string CanonicalizeQueryString(Uri uri)
+    internal static string CanonicalizeQueryString(Uri uri)
     {
         var query = uri.Query;
         if (string.IsNullOrEmpty(query) || query == "?")

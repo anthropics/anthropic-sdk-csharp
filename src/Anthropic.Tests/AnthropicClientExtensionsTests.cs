@@ -22,6 +22,11 @@ public class AnthropicClientExtensionsTests : AnthropicClientExtensionsTestsBase
         AnthropicThinkingMode thinkingMode = AnthropicThinkingMode.Adaptive
     ) => client.AsIChatClient(modelId, defaultMaxOutputTokens, thinkingMode);
 
+    protected override AITool CreateRawTool(string json) =>
+        JsonSerializer.Deserialize<ToolUnion>(json)!.AsAITool();
+
+    protected override System.Type ContentBlockUnion => typeof(ContentBlock);
+
     [Fact]
     public void AsIChatClient_ReturnsValidChatClient()
     {
@@ -856,6 +861,84 @@ public class AnthropicClientExtensionsTests : AnthropicClientExtensionsTestsBase
         Assert.NotNull(capturedUserAgentValues);
         Assert.Contains(capturedUserAgentValues, v => v.Contains("MEAI"));
         Assert.Contains(capturedUserAgentValues, v => v.Contains("AnthropicClient"));
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_LeavesOutMcpAndAdvisorBlocksFromTheBetaClient()
+    {
+        VerbatimHttpHandler betaHandler = new(
+            expectedRequest: "",
+            actualResponse: """
+            {
+                "id": "msg_01",
+                "type": "message",
+                "role": "assistant",
+                "model": "claude-haiku-4-5",
+                "content": [
+                    {
+                        "type": "mcp_tool_use",
+                        "id": "mcptoolu_01",
+                        "name": "lookup",
+                        "server_name": "crm",
+                        "input": {}
+                    },
+                    {
+                        "type": "mcp_tool_result",
+                        "tool_use_id": "mcptoolu_01",
+                        "is_error": false,
+                        "content": "Gold plan"
+                    },
+                    { "type": "server_tool_use", "id": "srvtoolu_01", "name": "advisor", "input": {} },
+                    {
+                        "type": "advisor_tool_result",
+                        "tool_use_id": "srvtoolu_01",
+                        "content": { "type": "advisor_result", "text": "Check the plan." }
+                    },
+                    { "type": "text", "text": "Found it." }
+                ],
+                "stop_reason": "end_turn",
+                "usage": { "input_tokens": 10, "output_tokens": 5 }
+            }
+            """
+        );
+        ChatResponse betaResponse = await CreateAnthropicClient(betaHandler)
+            .Beta.AsIChatClient("claude-haiku-4-5")
+            .GetResponseAsync("Look up Acme", new(), TestContext.Current.CancellationToken);
+
+        VerbatimHttpHandler handler = new(
+            expectedRequest: """
+            {
+                "model": "claude-haiku-4-5",
+                "messages": [
+                    { "role": "user", "content": [{ "type": "text", "text": "Look up Acme" }] },
+                    { "role": "assistant", "content": [{ "type": "text", "text": "Found it." }] },
+                    { "role": "user", "content": [{ "type": "text", "text": "Thanks" }] }
+                ],
+                "max_tokens": 1024
+            }
+            """,
+            actualResponse: """
+            {
+                "id": "msg_02",
+                "type": "message",
+                "role": "assistant",
+                "model": "claude-haiku-4-5",
+                "content": [{ "type": "text", "text": "Done." }],
+                "stop_reason": "end_turn",
+                "usage": { "input_tokens": 10, "output_tokens": 5 }
+            }
+            """
+        );
+        await CreateChatClient(handler, "claude-haiku-4-5")
+            .GetResponseAsync(
+                [
+                    new(ChatRole.User, "Look up Acme"),
+                    .. betaResponse.Messages,
+                    new(ChatRole.User, "Thanks"),
+                ],
+                new(),
+                TestContext.Current.CancellationToken
+            );
     }
 
     [Fact]

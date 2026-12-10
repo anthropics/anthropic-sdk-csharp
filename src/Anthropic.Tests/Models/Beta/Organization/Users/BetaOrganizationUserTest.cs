@@ -15,14 +15,14 @@ public class BetaOrganizationUserTest : TestBase
         {
             ID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
             AddedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
-            Email = "user@emaildomain.com",
+            Email = "user@example.com",
             Name = "Jane Doe",
             Role = BetaOrganizationRole.Admin,
         };
 
         string expectedID = "user_01WxYzAbCdEfGhJkMnPqRsTu";
         DateTimeOffset expectedAddedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z");
-        string expectedEmail = "user@emaildomain.com";
+        string expectedEmail = "user@example.com";
         string expectedName = "Jane Doe";
         ApiEnum<string, BetaOrganizationRole> expectedRole = BetaOrganizationRole.Admin;
         JsonElement expectedType = JsonSerializer.SerializeToElement("user");
@@ -42,7 +42,7 @@ public class BetaOrganizationUserTest : TestBase
         {
             ID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
             AddedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
-            Email = "user@emaildomain.com",
+            Email = "user@example.com",
             Name = "Jane Doe",
             Role = BetaOrganizationRole.Admin,
         };
@@ -63,7 +63,7 @@ public class BetaOrganizationUserTest : TestBase
         {
             ID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
             AddedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
-            Email = "user@emaildomain.com",
+            Email = "user@example.com",
             Name = "Jane Doe",
             Role = BetaOrganizationRole.Admin,
         };
@@ -77,7 +77,7 @@ public class BetaOrganizationUserTest : TestBase
 
         string expectedID = "user_01WxYzAbCdEfGhJkMnPqRsTu";
         DateTimeOffset expectedAddedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z");
-        string expectedEmail = "user@emaildomain.com";
+        string expectedEmail = "user@example.com";
         string expectedName = "Jane Doe";
         ApiEnum<string, BetaOrganizationRole> expectedRole = BetaOrganizationRole.Admin;
         JsonElement expectedType = JsonSerializer.SerializeToElement("user");
@@ -97,7 +97,7 @@ public class BetaOrganizationUserTest : TestBase
         {
             ID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
             AddedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
-            Email = "user@emaildomain.com",
+            Email = "user@example.com",
             Name = "Jane Doe",
             Role = BetaOrganizationRole.Admin,
         };
@@ -112,7 +112,7 @@ public class BetaOrganizationUserTest : TestBase
         {
             ID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
             AddedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
-            Email = "user@emaildomain.com",
+            Email = "user@example.com",
             Name = "Jane Doe",
             Role = BetaOrganizationRole.Admin,
         };

@@ -15,15 +15,28 @@ public class BetaTelemetryDestinationDeliveryHealthTest : TestBase
             LastError = "last_error",
             LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Traces = new()
+            {
+                LastError = "last_error",
+                LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            },
         };
 
         string expectedLastError = "last_error";
         DateTimeOffset expectedLastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         DateTimeOffset expectedLastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        BetaTelemetryDestinationSignalDeliveryHealth expectedTraces = new()
+        {
+            LastError = "last_error",
+            LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+        };
 
         Assert.Equal(expectedLastError, model.LastError);
         Assert.Equal(expectedLastErrorAt, model.LastErrorAt);
         Assert.Equal(expectedLastSuccessAt, model.LastSuccessAt);
+        Assert.Equal(expectedTraces, model.Traces);
     }
 
     [Fact]
@@ -34,6 +47,12 @@ public class BetaTelemetryDestinationDeliveryHealthTest : TestBase
             LastError = "last_error",
             LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Traces = new()
+            {
+                LastError = "last_error",
+                LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            },
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -53,6 +72,12 @@ public class BetaTelemetryDestinationDeliveryHealthTest : TestBase
             LastError = "last_error",
             LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Traces = new()
+            {
+                LastError = "last_error",
+                LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            },
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -65,10 +90,17 @@ public class BetaTelemetryDestinationDeliveryHealthTest : TestBase
         string expectedLastError = "last_error";
         DateTimeOffset expectedLastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         DateTimeOffset expectedLastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        BetaTelemetryDestinationSignalDeliveryHealth expectedTraces = new()
+        {
+            LastError = "last_error",
+            LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+        };
 
         Assert.Equal(expectedLastError, deserialized.LastError);
         Assert.Equal(expectedLastErrorAt, deserialized.LastErrorAt);
         Assert.Equal(expectedLastSuccessAt, deserialized.LastSuccessAt);
+        Assert.Equal(expectedTraces, deserialized.Traces);
     }
 
     [Fact]
@@ -79,6 +111,12 @@ public class BetaTelemetryDestinationDeliveryHealthTest : TestBase
             LastError = "last_error",
             LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Traces = new()
+            {
+                LastError = "last_error",
+                LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            },
         };
 
         model.Validate();
@@ -92,6 +130,12 @@ public class BetaTelemetryDestinationDeliveryHealthTest : TestBase
             LastError = "last_error",
             LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Traces = new()
+            {
+                LastError = "last_error",
+                LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            },
         };
 
         BetaTelemetryDestinationDeliveryHealth copied = new(model);

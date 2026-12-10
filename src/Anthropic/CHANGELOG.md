@@ -1,5 +1,291 @@
 # Changelog
 
+## [13.20.0](https://github.com/anthropics/anthropic-sdk-csharp/compare/Anthropic-v13.19.0...Anthropic-v13.20.0) (2026-12-10)
+
+### Features
+
+* **api:** add claude.ai Project filtering and grouping to the usage and cost reports
+* **api:** add delivery_health.traces to beta telemetry destinations
+* **api:** add Project tag filtering and grouping to the usage and cost reports
+* **api:** add support for Project tags in the Admin API
+
+
+### Bug Fixes
+
+* **client:** record the created resource's ID on spans for union responses
+* **deps:** require System.Text.Json 10.0.16
+
+  This version fixes CVE-2026-128145. An app that pins System.Text.Json, System.Text.Encodings.Web or System.IO.Pipelines below 10.0.16 gets build error NU1605 until it raises the pin. On .NET Framework, this also applies to Microsoft.Bcl.AsyncInterfaces.
+
+* **meai:** report the error text of a failed MCP tool call
+
+  When an `mcp_tool_result` block with `is_error` holds a list of text blocks, the beta `IChatClient` gave its `ErrorContent` a .NET type name as the message. The message is now the text of the blocks, one per line.
+
+* **meai:** send `HostedMcpServerTool` requests that the API accepts
+
+  The beta `IChatClient` used to send a `HostedMcpServerTool` in a form that the API answers with a 400. Each server is now sent under its `ServerName`, with an `mcp_toolset` tool that refers to it.
+  `AllowedTools` turns on only the tools it lists. An empty list turns on none.
+  An `Authorization` header with a `Bearer` token is sent as the server's authorization token. Any other header throws `AnthropicException`, and so does an `ApprovalMode` other than `NeverRequire`, because the API has no way to honor them.
+  To configure the server's tools yourself, leave `AllowedTools` unset and add your own `BetaMcpToolset` with the same server name. It is then the only toolset sent for that server.
+  A `BetaMcpToolset` named `"mcp"` that you added to get around the 400 keeps working. The server is then sent under that name, with your toolset.
+
+
+### Performance Improvements
+
+* **client:** allocate less when deserializing models
+* **client:** allocate less when streaming on .NET Framework
+
+
+### Chores
+
+* **docs:** clarify plugin usage and unified chat counts in analytics
+* **docs:** correct the descriptions of plugin warnings and `reach`
+
+  A warning in a marketplace validation report can be a note that leaves nothing out of the plugin. The descriptions no longer say that every warning is something left out.
+
+  A shell command marked with `!` in the text of a plugin's skills or commands can make the plugin's `reach` `privileged`. The description of `reach` now says so.
+
+* **docs:** simplify descriptions of analytics counts
+* **docs:** state the 456-day limit on how far back usage reports can start
+
+
+### Documentation
+
+* **api:** clarify when linked_billing_required is returned
+* **client:** say that a passed HttpClient's own timeout cuts off longer requests
+
+## [13.19.0](https://github.com/anthropics/anthropic-sdk-csharp/compare/Anthropic-v13.18.0...Anthropic-v13.19.0) (2026-12-09)
+
+### Features
+
+* **api:** add async tools and Managed Agents custom tool policies
+
+  Adds `status` on tool results, the `wait_20261101` tool and `capabilities.async_tools`. Managed Agents gains `async_tools` on sessions and deployments, and `permission_policy` on custom tools.
+
+* **api:** add Claude Tag Bundle repositories and plugins endpoints
+* **api:** add compliance_api_in_use error for compliance settings updates
+* **api:** add Connectors, Connector Requests and Connector Request Blocks to the Admin API
+* **api:** add cryptanalysis refusal category
+* **api:** add error codes for JSON value and document text limits
+* **api:** add session error types for images and documents that an agent went on without
+* **api:** add support for reading and replacing the IP allowlist
+* **api:** add the baa_confirmation_required error to workspace create and update
+* **api:** add the inference_geo_required error code to messages
+* **api:** add the linked_billing_required error code
+* **api:** add the media_download_failed and media_processing_failed error codes
+* **api:** name the compliance review case action refusal
+
+
+### Bug Fixes
+
+* **client:** retry requests whose connection drops while the response body is read
+
+  A request whose connection drops while its response body is read is now sent again, up to `MaxRetries`.
+  This can repeat a POST that already succeeded; set `MaxRetries` to 0 to turn retries off.
+  Streams and responses read through `WithRawResponse` are not retried.
+
+* **client:** run more than two requests at a time on .NET Framework
+* **client:** time out streams that send no data for 5 minutes
+* **meai:** send server tool calls and results back in the chat history
+
+  The `IChatClient` adapters used to leave server tool blocks out of follow-up requests. They now send web search, web fetch, code execution and tool search calls and results back. Calls that have their result also go back from a history that was saved as JSON. The beta client also sends MCP and advisor calls and results back.
+  Follow-up requests use more input tokens, and saved histories are larger.
+  A request that continues a response with finish reason `pause_turn` must declare the same tools as the request that paused. A code execution call that waits runs in a new container, unless you set the response's container through `RawRepresentationFactory`. A call that still waits for its result is sent only from the messages that the client returned, not from copies loaded from JSON. A call waits only after finish reason `pause_turn` or `tool_calls`. If a loaded history ends with the reply that holds such a call, all server tool blocks of that reply are left out, as before. They are also left out when you send the earlier history again after a stream broke, if the call's result had started to arrive.
+  To save a loaded history again with your own source-generated `JsonSerializerContext`, add `[JsonSerializable(typeof(JsonElement))]` to it.
+  When streaming with the beta client, an MCP call now arrives when it is complete, with its arguments, and advisor results arrive too.
+  An advisor result is now a `ToolResultContent`. So is a result of a server tool that this SDK doesn't know, except when streaming, where it is still left out.
+
+* **threads:** keep threading when `thread_not_found` follows a change to the request
+
+
+### Performance Improvements
+
+* **helpers:** allocate less memory for each structured output call
+
+  `CreateJsonFormat<T>` and `CreateBetaJsonFormat<T>` now infer the schema of `T` once and return the same read-only `Schema` on later calls. `StructuredOutput.Parse<T>(JsonElement)` and `StructuredOutputModel.FromJsonElement<T>` no longer copy the element to a string. For an element with invalid UTF-8, they now throw `JsonException`, not `InvalidOperationException`. They do not throw when `T` has no property for that value, or when that property keeps it as raw JSON (`JsonElement`, `object` or extension data). Reading such a value as a string later throws `InvalidOperationException`.
+
+* **helpers:** allocate less memory for refusal fallback requests with large images and PDFs
+
+  Request bodies that `BetaRefusalFallbackHandler` rewrites no longer escape `+`, `<`, `>`, `&`, `'`, backticks or most non-ASCII text as `\uXXXX`. The JSON means the same.
+
+
+### Chores
+
+* **api:** remove retired Claude Mythos Preview model
+* **docs:** add deprecation messages to deprecated fields
+* **docs:** clarify what the Analytics file count includes
+* **docs:** clarify when a plugin's skill name is already taken
+* **docs:** drop workspace removal advice from telemetry destinations
+* **docs:** say that Managed Agents keeps queued messages after an error
+* **internal:** build each request before sending it
+* **internal:** give each page a function that gets the next page
+
+
+### Documentation
+
+* **api:** list the supported order_by values for the analytics endpoints
+* **api:** name the action that a compliance review case records
+* **api:** say what to check when storage_not_ready lasts
+* name the current permission for detaching External Storage
+
+## [13.18.0](https://github.com/anthropics/anthropic-sdk-csharp/compare/Anthropic-v13.17.0...Anthropic-v13.18.0) (2026-12-07)
+
+### Features
+
+* **api:** add plugin_id to organization skills analytics
+* **api:** add policy attestations and eligibility lists to beta user profiles
+
+  The beta user profiles resource no longer sends a beta value by default and has the same fields as the generally available resource, plus policy_attestations. It keeps the enrollment URL method.
+
+  Added: policy_attestations, eligibility list methods (list, retrieve, download), programs, enforcement_status, enforcement_actions and a filter on enforcement status when listing.
+
+  Removed: trust_grants and its type, external_id and external_user_onboarded_at. Use programs, external_user_details.reference_id and external_user_details.onboarded_at.
+
+  To read or write policy_attestations, pass the beta value platform-efs-attestation-2026-11-05. Each value is an object, or null to withdraw it. The eligibility list methods send that beta value themselves. Passing user-profiles-2026-08-18 or user-profiles-2026-09-04 returns that older format, which these types do not describe.
+
+* **api:** add storage_capacity_reached error code on workspaces
+* **api:** add typed errors for the eligibility list methods
+* **api:** add user_profile_ids filter to list workspaces
+
+
+### Bug Fixes
+
+* **client:** hide sensitive values in ToString()
+
+  A property that the API marks as sensitive now prints `REDACTED` in `ToString()`. Read its value from the property.
+
+* **client:** raise the connection error when a download loses its connection
+
+  Reading a response's body now raises `AnthropicIOException` when the connection drops, where it raised `HttpIOException` or `HttpRequestException`. An error response whose body is cut off raises the exception for its status.
+
+* **credentials:** raise the connection error when a token request loses its connection
+
+  A token request for workload identity or a saved login now raises `AnthropicIOException` when its connection fails, where it raised `WorkloadIdentityException`. Code that catches `WorkloadIdentityException` for a failed connection should catch `AnthropicIOException` instead. A client call now retries a token request that fails this way, up to `MaxRetries`.
+
+* **deps:** require System.Text.Json 10.0.13
+
+  An app that pins System.Text.Json below 10.0.13 gets build error NU1605 until it raises the pin.
+
+* **pagination:** auto-paging continues past an empty page while last_id is set
+* **tools:** don't run tools for a turn that the caller takes over
+
+  When you call `SetParams()` or `PushMessages()` while handling a message, the beta tool runner no longer runs that message's tool calls.
+
+
+### Performance Improvements
+
+* **client:** speed up deserialization of unions
+
+  Unions now read their JSON the way models already do.
+  If you deserialize a union with your own `JsonSerializerOptions`, `AllowDuplicateProperties = false` no longer rejects a repeated property name inside the union, and a custom `JsonConverter<JsonElement>` is no longer consulted for the union's value.
+  Reads through the client are unaffected.
+
+
+### Chores
+
+* **docs:** clarify that a service account's roles limit its org:admin token
+* **docs:** clarify when a user profile can be deleted
+* **docs:** correct the availability note on the project usage endpoint
+* **docs:** reword Claude Code managed settings descriptions
+* **docs:** update telemetry destination descriptions
+
+
+### Documentation
+
+* **api:** say which user a compliance review item's actor names
+
+## [13.17.0](https://github.com/anthropics/anthropic-sdk-csharp/compare/Anthropic-v13.16.0...Anthropic-v13.17.0) (2026-12-03)
+
+### Features
+
+* **api:** add the beta analytics list of projects in the new projects experience
+* **api:** add the organization_url_fetch_disabled error code
+
+
+### Bug Fixes
+
+* **client:** don't blame the connection when an upload stream can't be read
+* **client:** name the host and the cause in connection error messages
+* **client:** percent-encode query strings with uppercase hex digits
+
+  The raw URL and the `url.query` and `url.full` span attributes change case: `%5b` becomes `%5B`. Decoded values stay the same.
+
+* **client:** return null when a null enum converts to a nullable enum type
+* **client:** throw when a null number or boolean enum converts to its raw value
+* **client:** use the API's error message, not the whole response body, as the error message
+* **streaming:** raise the connection error when a JSONL stream's connection drops
+
+  A connection that drops while a JSONL stream such as message batch results is read used to end the iteration with .NET's own `System.IO.IOException`, which is an `HttpIOException` on .NET 8 and later.
+  The iteration now ends with `AnthropicIOException`, after the complete lines that arrived, and the original exception is at the end of its `InnerException` chain, inside an `HttpRequestException`.
+  Code that catches `IOException` around such a stream should catch `AnthropicIOException` instead.
+  The request is not sent again.
+
+* **streaming:** raise the connection error when a stream's connection drops
+
+  A connection that drops while a stream is read used to end the iteration with .NET's own `System.IO.IOException`, which is an `HttpIOException` on .NET 8 and later.
+  The iteration now ends with `AnthropicIOException`, and the original exception is at the end of its `InnerException` chain, inside an `HttpRequestException`.
+  Code that catches `IOException` around a stream should catch `AnthropicIOException` instead.
+  The request is not sent again.
+
+
+### Performance Improvements
+
+* **client:** speed up deserialization of large responses
+* **client:** use less memory and time to build requests
+* **helpers:** parse structured output text once in `Parsed()`
+
+
+### Chores
+
+* **docs:** clarify what a federation rule's match must contain
+
+
+### Documentation
+
+* **api:** clarify that max_tokens applies to each model call
+* **api:** clarify when SCIM-provisioned RBAC groups can be changed
+* **api:** say to retry storage_not_ready in a minute
+
+## [13.16.0](https://github.com/anthropics/anthropic-sdk-csharp/compare/Anthropic-v13.15.0...Anthropic-v13.16.0) (2026-12-01)
+
+### Features
+
+* **api:** add support for Claude Managed Agents on Amazon Bedrock
+* **api:** add the storage_not_ready error code
+
+## [13.15.0](https://github.com/anthropics/anthropic-sdk-csharp/compare/Anthropic-v13.14.0...Anthropic-v13.15.0) (2026-11-30)
+
+### Features
+
+* **api:** add api_key_requester_unconfirmed error code to the Admin API
+* **api:** add error codes for cost report size limits
+* **api:** add the user_profile_cleared error code to workspace updates
+
+
+### Bug Fixes
+
+* **client:** let threads build requests from the same messages at once
+
+
+### Chores
+
+* **api:** remove retired Claude Sonnet 4.5 models
+* **docs:** clarify which speed needs the fast mode beta header
+* **docs:** explain the compliance review policy category values
+
+## [13.14.0](https://github.com/anthropics/anthropic-sdk-csharp/compare/Anthropic-v13.13.0...Anthropic-v13.14.0) (2026-11-24)
+
+### Features
+
+* **api:** add Google-managed data controls for Google Cloud projects
+* **api:** add Google-managed data controls for user profiles
+* **api:** add support for compliance review cases, notices, and items
+
+
+### Chores
+
+* **docs:** name both causes of the tool use limit error
+
 ## [13.13.0](https://github.com/anthropics/anthropic-sdk-csharp/compare/Anthropic-v13.12.0...Anthropic-v13.13.0) (2026-11-23)
 
 ### Features

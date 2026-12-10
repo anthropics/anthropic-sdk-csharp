@@ -86,8 +86,7 @@ public sealed record class BetaPluginMarketplaceValidationReport : JsonModel
     }
 
     /// <summary>
-    /// One entry per plugin that would synchronize with some of its contents left
-    /// out, keyed by the plugin's name in marketplace.json.
+    /// One entry per plugin that has warnings, keyed by the plugin's name in marketplace.json.
     /// </summary>
     public required IReadOnlyList<BetaPluginMarketplaceValidationPluginWarnings> PluginWarnings
     {

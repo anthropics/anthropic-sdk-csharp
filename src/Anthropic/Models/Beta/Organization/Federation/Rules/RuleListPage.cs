@@ -13,12 +13,38 @@ namespace Anthropic.Models.Beta.Organization.Federation.Rules;
 /// <summary>
 /// A single page from the paginated endpoint that <see cref="IRuleService.List(RuleListParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class RuleListPage(
-    IRuleServiceWithRawResponse service,
-    RuleListParams parameters,
-    RuleListPageResponse response
-) : IPage<BetaFederationRule>
+public sealed class RuleListPage : IPage<BetaFederationRule>
 {
+    readonly RuleListParams parameters;
+    readonly RuleListPageResponse response;
+    readonly Func<RuleListParams, CancellationToken, Task<RuleListPage>> getPage;
+
+    public RuleListPage(
+        IRuleServiceWithRawResponse service,
+        RuleListParams parameters,
+        RuleListPageResponse response
+    )
+        : this(
+            parameters,
+            response,
+            async (next, token) =>
+            {
+                using var nextResponse = await service.List(next, token).ConfigureAwait(false);
+                return await nextResponse.Deserialize(token).ConfigureAwait(false);
+            }
+        ) { }
+
+    internal RuleListPage(
+        RuleListParams parameters,
+        RuleListPageResponse response,
+        Func<RuleListParams, CancellationToken, Task<RuleListPage>> getPage
+    )
+    {
+        this.parameters = parameters;
+        this.response = response;
+        this.getPage = getPage;
+    }
+
     /// <inheritdoc/>
     public IReadOnlyList<BetaFederationRule> Items
     {
@@ -50,10 +76,8 @@ public sealed class RuleListPage(
     {
         var nextCursor =
             response.NextPage ?? throw new InvalidOperationException("Cannot request next page");
-        using var nextResponse = await service
-            .List(parameters with { Page = nextCursor }, cancellationToken)
+        return await getPage(parameters with { Page = nextCursor }, cancellationToken)
             .ConfigureAwait(false);
-        return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

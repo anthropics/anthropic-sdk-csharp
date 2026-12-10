@@ -9,8 +9,7 @@ using Anthropic.Exceptions;
 namespace Anthropic.Models.Beta.Organization.ClaudeTag;
 
 /// <summary>
-/// This Bundle's instructions are managed in claude.ai and can't be changed through
-/// the API.
+/// This Bundle is managed in claude.ai and can't be changed through the API.
 /// </summary>
 [JsonConverter(
     typeof(JsonModelConverter<BetaBundleOnCallErrorDetails, BetaBundleOnCallErrorDetailsFromRaw>)

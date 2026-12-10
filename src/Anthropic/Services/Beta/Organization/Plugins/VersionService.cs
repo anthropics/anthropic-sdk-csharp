@@ -17,7 +17,7 @@ public sealed class VersionService : IVersionService
         request.Headers.Add("anthropic-beta", "ce-plugins-2026-09-01");
     }
 
-    readonly Lazy<IVersionServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<VersionServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IVersionServiceWithRawResponse WithRawResponse
@@ -46,10 +46,10 @@ public sealed class VersionService : IVersionService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Create(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.CreateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -68,10 +68,10 @@ public sealed class VersionService : IVersionService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -90,10 +90,10 @@ public sealed class VersionService : IVersionService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -150,6 +150,13 @@ public sealed class VersionServiceWithRawResponse : IVersionServiceWithRawRespon
         CancellationToken cancellationToken = default
     )
     {
+        return await this.CreateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<VersionCreateParams, BetaPluginVersion> CreateCall(
+        VersionCreateParams parameters
+    )
+    {
         if (parameters.PluginID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.PluginID' cannot be null");
@@ -163,10 +170,10 @@ public sealed class VersionServiceWithRawResponse : IVersionServiceWithRawRespon
             SpanName = "anthropic.organization.plugins.versions.create",
             SpanResourceIds = [new("anthropic.organization.plugin.id", parameters.PluginID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaPluginVersion = await response
                     .Deserialize<BetaPluginVersion>(token)
@@ -202,6 +209,13 @@ public sealed class VersionServiceWithRawResponse : IVersionServiceWithRawRespon
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<VersionRetrieveParams, BetaPluginVersion> RetrieveCall(
+        VersionRetrieveParams parameters
+    )
+    {
         if (parameters.Version == null)
         {
             throw new AnthropicInvalidDataException("'parameters.Version' cannot be null");
@@ -219,10 +233,10 @@ public sealed class VersionServiceWithRawResponse : IVersionServiceWithRawRespon
                 new("anthropic.organization.plugin.version.id", parameters.Version),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaPluginVersion = await response
                     .Deserialize<BetaPluginVersion>(token)
@@ -252,6 +266,11 @@ public sealed class VersionServiceWithRawResponse : IVersionServiceWithRawRespon
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<VersionListParams, VersionListPage> ListCall(VersionListParams parameters)
+    {
         if (parameters.PluginID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.PluginID' cannot be null");
@@ -265,10 +284,10 @@ public sealed class VersionServiceWithRawResponse : IVersionServiceWithRawRespon
             SpanName = "anthropic.organization.plugins.versions.list",
             SpanResourceIds = [new("anthropic.organization.plugin.id", parameters.PluginID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<VersionListPageResponse>(token)
@@ -277,7 +296,11 @@ public sealed class VersionServiceWithRawResponse : IVersionServiceWithRawRespon
                 {
                     page.Validate();
                 }
-                return new VersionListPage(this, parameters, page);
+                return new VersionListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

@@ -66,6 +66,8 @@ public sealed record class BetaManagedAgentsUrlMcpServerParams : JsonModel
         _ = this.Url;
     }
 
+    internal override string Redact(string json) => FriendlyJsonPrinter.Redact(json, "url");
+
     public BetaManagedAgentsUrlMcpServerParams()
     {
         this.Type = JsonSerializer.SerializeToElement("url");

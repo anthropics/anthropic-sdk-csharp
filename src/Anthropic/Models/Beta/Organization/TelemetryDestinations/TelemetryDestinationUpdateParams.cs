@@ -21,7 +21,7 @@ namespace Anthropic.Models.Beta.Organization.TelemetryDestinations;
 /// <para>If another request changes the destination while the update runs, the API
 /// returns a 409 `conflict_error`. Read the destination again, then retry the update.</para>
 ///
-/// <para>See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-and-health)
+/// <para>See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health)
 /// to learn more about changing a destination.</para>
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
@@ -157,8 +157,7 @@ public record class TelemetryDestinationUpdateParams : ParamsBase
     /// The new workspace scope, in the same form as on create. The field can't be `null`.
     ///
     /// <para>The API refuses an update that changes the type or sends `workspace_ids`
-    /// while the destination's list has more than 750 workspaces. Remove workspaces
-    /// one at a time until 750 or fewer remain, then send the update again.</para>
+    /// while the destination's list has more than 750 workspaces.</para>
     /// </summary>
     public BetaTelemetryDestinationWorkspacesParams? Workspaces
     {
@@ -268,21 +267,24 @@ public record class TelemetryDestinationUpdateParams : ParamsBase
     }
 
     public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(
-                new Dictionary<string, JsonElement>()
-                {
-                    ["DestinationID"] = JsonSerializer.SerializeToElement(this.DestinationID),
-                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
-                    ),
-                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
-                    ),
-                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
-                }
+        FriendlyJsonPrinter.Redact(
+            JsonSerializer.Serialize(
+                FriendlyJsonPrinter.PrintValue(
+                    new Dictionary<string, JsonElement>()
+                    {
+                        ["DestinationID"] = JsonSerializer.SerializeToElement(this.DestinationID),
+                        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
+                            JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
+                        ),
+                        ["QueryData"] = FriendlyJsonPrinter.PrintValue(
+                            JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
+                        ),
+                        ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
+                    }
+                ),
+                ModelBase.ToStringSerializerOptions
             ),
-            ModelBase.ToStringSerializerOptions
+            "BodyData.headers"
         );
 
     public virtual bool Equals(TelemetryDestinationUpdateParams? other)

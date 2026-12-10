@@ -193,21 +193,30 @@ public record class CredentialCreateParams : ParamsBase
     }
 
     public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(
-                new Dictionary<string, JsonElement>()
-                {
-                    ["VaultID"] = JsonSerializer.SerializeToElement(this.VaultID),
-                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
-                    ),
-                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
-                    ),
-                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
-                }
+        FriendlyJsonPrinter.Redact(
+            JsonSerializer.Serialize(
+                FriendlyJsonPrinter.PrintValue(
+                    new Dictionary<string, JsonElement>()
+                    {
+                        ["VaultID"] = JsonSerializer.SerializeToElement(this.VaultID),
+                        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
+                            JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
+                        ),
+                        ["QueryData"] = FriendlyJsonPrinter.PrintValue(
+                            JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
+                        ),
+                        ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
+                    }
+                ),
+                ModelBase.ToStringSerializerOptions
             ),
-            ModelBase.ToStringSerializerOptions
+            "auth.access_token",
+            "auth.mcp_server_url",
+            "refresh.refresh_token",
+            "refresh.token_endpoint",
+            "token_endpoint_auth.client_secret",
+            "auth.token",
+            "auth.secret_value"
         );
 
     public virtual bool Equals(CredentialCreateParams? other)
@@ -267,17 +276,11 @@ public record class Auth : ModelBase
 {
     public object? Value { get; } = null;
 
-    JsonElement? _element = null;
+    LazyJsonElement _element;
 
     public JsonElement Json
     {
-        get
-        {
-            return this._element ??= JsonSerializer.SerializeToElement(
-                this.Value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return this._element.Get(this.Value); }
     }
 
     public string? McpServerUrl
@@ -541,10 +544,24 @@ public record class Auth : ModelBase
     }
 
     public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(this.Json),
-            ModelBase.ToStringSerializerOptions
+        FriendlyJsonPrinter.Redact(
+            JsonSerializer.Serialize(
+                FriendlyJsonPrinter.PrintValue(this.Json),
+                ModelBase.ToStringSerializerOptions
+            ),
+            "access_token",
+            "mcp_server_url",
+            "refresh.refresh_token",
+            "refresh.token_endpoint",
+            "token_endpoint_auth.client_secret",
+            "token",
+            "secret_value"
         );
+
+    internal override bool OwnsJson() => this._element.OwnsJson(this.Value);
+
+    internal void WriteTo(Utf8JsonWriter writer, JsonSerializerOptions options) =>
+        this._element.WriteTo(this.Value, writer, options);
 
     int VariantIndex()
     {
@@ -566,7 +583,7 @@ sealed class AuthConverter : JsonConverter<Auth>
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {
@@ -651,7 +668,7 @@ sealed class AuthConverter : JsonConverter<Auth>
 
     public override void Write(Utf8JsonWriter writer, Auth value, JsonSerializerOptions options)
     {
-        JsonSerializer.Serialize(writer, value.Json, options);
+        value.WriteTo(writer, options);
     }
 }
 

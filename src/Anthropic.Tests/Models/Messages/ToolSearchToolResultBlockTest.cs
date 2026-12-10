@@ -12,19 +12,13 @@ public class ToolSearchToolResultBlockTest : TestBase
     {
         var model = new ToolSearchToolResultBlock
         {
-            Content = new ToolSearchToolResultError()
-            {
-                ErrorCode = ToolSearchToolResultErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
-            },
+            Content = new ToolSearchToolSearchResultBlock([new("get_weather")]),
             ToolUseID = "srvtoolu_c",
         };
 
-        ToolSearchToolResultBlockContent expectedContent = new ToolSearchToolResultError()
-        {
-            ErrorCode = ToolSearchToolResultErrorCode.InvalidToolInput,
-            ErrorMessage = "error_message",
-        };
+        ToolSearchToolResultBlockContent expectedContent = new ToolSearchToolSearchResultBlock(
+            [new("get_weather")]
+        );
         string expectedToolUseID = "srvtoolu_c";
         JsonElement expectedType = JsonSerializer.SerializeToElement("tool_search_tool_result");
 
@@ -38,11 +32,7 @@ public class ToolSearchToolResultBlockTest : TestBase
     {
         var model = new ToolSearchToolResultBlock
         {
-            Content = new ToolSearchToolResultError()
-            {
-                ErrorCode = ToolSearchToolResultErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
-            },
+            Content = new ToolSearchToolSearchResultBlock([new("get_weather")]),
             ToolUseID = "srvtoolu_c",
         };
 
@@ -60,11 +50,7 @@ public class ToolSearchToolResultBlockTest : TestBase
     {
         var model = new ToolSearchToolResultBlock
         {
-            Content = new ToolSearchToolResultError()
-            {
-                ErrorCode = ToolSearchToolResultErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
-            },
+            Content = new ToolSearchToolSearchResultBlock([new("get_weather")]),
             ToolUseID = "srvtoolu_c",
         };
 
@@ -75,11 +61,9 @@ public class ToolSearchToolResultBlockTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        ToolSearchToolResultBlockContent expectedContent = new ToolSearchToolResultError()
-        {
-            ErrorCode = ToolSearchToolResultErrorCode.InvalidToolInput,
-            ErrorMessage = "error_message",
-        };
+        ToolSearchToolResultBlockContent expectedContent = new ToolSearchToolSearchResultBlock(
+            [new("get_weather")]
+        );
         string expectedToolUseID = "srvtoolu_c";
         JsonElement expectedType = JsonSerializer.SerializeToElement("tool_search_tool_result");
 
@@ -93,11 +77,7 @@ public class ToolSearchToolResultBlockTest : TestBase
     {
         var model = new ToolSearchToolResultBlock
         {
-            Content = new ToolSearchToolResultError()
-            {
-                ErrorCode = ToolSearchToolResultErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
-            },
+            Content = new ToolSearchToolSearchResultBlock([new("get_weather")]),
             ToolUseID = "srvtoolu_c",
         };
 
@@ -109,11 +89,7 @@ public class ToolSearchToolResultBlockTest : TestBase
     {
         var model = new ToolSearchToolResultBlock
         {
-            Content = new ToolSearchToolResultError()
-            {
-                ErrorCode = ToolSearchToolResultErrorCode.InvalidToolInput,
-                ErrorMessage = "error_message",
-            },
+            Content = new ToolSearchToolSearchResultBlock([new("get_weather")]),
             ToolUseID = "srvtoolu_c",
         };
 
@@ -140,7 +116,7 @@ public class ToolSearchToolResultBlockContentTest : TestBase
     public void ToolSearchToolSearchResultBlockValidationWorks()
     {
         ToolSearchToolResultBlockContent value = new ToolSearchToolSearchResultBlock(
-            [new("tool_name")]
+            [new("get_weather")]
         );
         value.Validate();
     }
@@ -166,7 +142,7 @@ public class ToolSearchToolResultBlockContentTest : TestBase
     public void ToolSearchToolSearchResultBlockSerializationRoundtripWorks()
     {
         ToolSearchToolResultBlockContent value = new ToolSearchToolSearchResultBlock(
-            [new("tool_name")]
+            [new("get_weather")]
         );
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ToolSearchToolResultBlockContent>(

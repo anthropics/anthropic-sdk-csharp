@@ -92,6 +92,33 @@ public record class DeploymentCreateParams : ParamsBase
     }
 
     /// <summary>
+    /// Whether the agent can keep working and respond to messages while its tool
+    /// calls run. Applies to each session created from this deployment. With `enabled`,
+    /// the request gets a 400 if a model that the agent can use does not support
+    /// async tools. Defaults to `{"type": "disabled"}`.
+    /// </summary>
+    public Sessions::BetaManagedAgentsSessionAsyncToolsParams? AsyncTools
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<Sessions::BetaManagedAgentsSessionAsyncToolsParams>(
+                "async_tools"
+            );
+        }
+        init
+        {
+            if (value == null)
+            {
+                this._rawBodyData.Remove("async_tools");
+                return;
+            }
+
+            this._rawBodyData.Set("async_tools", value);
+        }
+    }
+
+    /// <summary>
     /// Enforced spend ceiling stamped onto each session created from this deployment,
     /// copied at session-creation time. Omit to leave sessions uncapped. The deployment
     /// agent's model must have a public list price, or the request is rejected; a
@@ -321,20 +348,23 @@ public record class DeploymentCreateParams : ParamsBase
     }
 
     public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(
-                new Dictionary<string, JsonElement>()
-                {
-                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
-                    ),
-                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
-                    ),
-                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
-                }
+        FriendlyJsonPrinter.Redact(
+            JsonSerializer.Serialize(
+                FriendlyJsonPrinter.PrintValue(
+                    new Dictionary<string, JsonElement>()
+                    {
+                        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
+                            JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
+                        ),
+                        ["QueryData"] = FriendlyJsonPrinter.PrintValue(
+                            JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
+                        ),
+                        ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
+                    }
+                ),
+                ModelBase.ToStringSerializerOptions
             ),
-            ModelBase.ToStringSerializerOptions
+            "resources.authorization_token"
         );
 
     public virtual bool Equals(DeploymentCreateParams? other)
@@ -389,17 +419,11 @@ public record class Agent : ModelBase
 {
     public object? Value { get; } = null;
 
-    JsonElement? _element = null;
+    LazyJsonElement _element;
 
     public JsonElement Json
     {
-        get
-        {
-            return this._element ??= JsonSerializer.SerializeToElement(
-                this.Value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return this._element.Get(this.Value); }
     }
 
     public Agent(string value, JsonElement? element = null)
@@ -578,6 +602,11 @@ public record class Agent : ModelBase
             ModelBase.ToStringSerializerOptions
         );
 
+    internal override bool OwnsJson() => this._element.OwnsJson(this.Value);
+
+    internal void WriteTo(Utf8JsonWriter writer, JsonSerializerOptions options) =>
+        this._element.WriteTo(this.Value, writer, options);
+
     int VariantIndex()
     {
         return this.Value switch
@@ -597,7 +626,7 @@ sealed class AgentConverter : JsonConverter<Agent>
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {
@@ -653,7 +682,7 @@ sealed class AgentConverter : JsonConverter<Agent>
 
     public override void Write(Utf8JsonWriter writer, Agent value, JsonSerializerOptions options)
     {
-        JsonSerializer.Serialize(writer, value.Json, options);
+        value.WriteTo(writer, options);
     }
 }
 
@@ -665,17 +694,11 @@ public record class Resource : ModelBase
 {
     public object? Value { get; } = null;
 
-    JsonElement? _element = null;
+    LazyJsonElement _element;
 
     public JsonElement Json
     {
-        get
-        {
-            return this._element ??= JsonSerializer.SerializeToElement(
-                this.Value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return this._element.Get(this.Value); }
     }
 
     public ApiEnum<string, ResourceType> Type
@@ -954,10 +977,18 @@ public record class Resource : ModelBase
     }
 
     public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(this.Json),
-            ModelBase.ToStringSerializerOptions
+        FriendlyJsonPrinter.Redact(
+            JsonSerializer.Serialize(
+                FriendlyJsonPrinter.PrintValue(this.Json),
+                ModelBase.ToStringSerializerOptions
+            ),
+            "authorization_token"
         );
+
+    internal override bool OwnsJson() => this._element.OwnsJson(this.Value);
+
+    internal void WriteTo(Utf8JsonWriter writer, JsonSerializerOptions options) =>
+        this._element.WriteTo(this.Value, writer, options);
 
     int VariantIndex()
     {
@@ -979,7 +1010,7 @@ sealed class ResourceConverter : JsonConverter<Resource>
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {
@@ -1064,7 +1095,7 @@ sealed class ResourceConverter : JsonConverter<Resource>
 
     public override void Write(Utf8JsonWriter writer, Resource value, JsonSerializerOptions options)
     {
-        JsonSerializer.Serialize(writer, value.Json, options);
+        value.WriteTo(writer, options);
     }
 }
 

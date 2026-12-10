@@ -88,15 +88,7 @@ public class BetaMessageBatchResultTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
-                InputTransformations =
-                [
-                    new Messages::BetaThinkingDroppedInputTransformation()
-                    {
-                        Path = "path",
-                        Reason =
-                            Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                    },
-                ],
+                InputTransformations = [],
             }
         );
         value.Validate();
@@ -206,15 +198,7 @@ public class BetaMessageBatchResultTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
-                InputTransformations =
-                [
-                    new Messages::BetaThinkingDroppedInputTransformation()
-                    {
-                        Path = "path",
-                        Reason =
-                            Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                    },
-                ],
+                InputTransformations = [],
             }
         );
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -348,15 +332,7 @@ public class BetaMessageBatchResultTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
-                InputTransformations =
-                [
-                    new Messages::BetaThinkingDroppedInputTransformation()
-                    {
-                        Path = "path",
-                        Reason =
-                            Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                    },
-                ],
+                InputTransformations = [],
             }
         );
         Assert.Equal(BetaMessageBatchResultType.Succeeded, value.Type.Value());

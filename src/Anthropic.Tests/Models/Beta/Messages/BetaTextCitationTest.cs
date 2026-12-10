@@ -15,7 +15,7 @@ public class BetaTextCitationTest : TestBase
             CitedText = "The grass is green. The sky is blue.",
             DocumentIndex = 0,
             DocumentTitle = "My Document",
-            EndCharIndex = 0,
+            EndCharIndex = 36,
             FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
             StartCharIndex = 0,
         };
@@ -30,7 +30,7 @@ public class BetaTextCitationTest : TestBase
             CitedText = "The grass is green. The sky is blue.",
             DocumentIndex = 0,
             DocumentTitle = "My Document",
-            EndPageNumber = 0,
+            EndPageNumber = 2,
             FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
             StartPageNumber = 1,
         };
@@ -45,7 +45,7 @@ public class BetaTextCitationTest : TestBase
             CitedText = "The grass is green. The sky is blue.",
             DocumentIndex = 0,
             DocumentTitle = "My Document",
-            EndBlockIndex = 0,
+            EndBlockIndex = 1,
             FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
             StartBlockIndex = 0,
         };
@@ -71,11 +71,11 @@ public class BetaTextCitationTest : TestBase
         BetaTextCitation value = new BetaCitationSearchResultLocation()
         {
             CitedText = "The grass is green. The sky is blue.",
-            EndBlockIndex = 0,
+            EndBlockIndex = 1,
             SearchResultIndex = 0,
-            Source = "source",
+            Source = "https://example.com/colors-of-nature",
             StartBlockIndex = 0,
-            Title = "title",
+            Title = "Colors of nature",
         };
         value.Validate();
     }
@@ -88,7 +88,7 @@ public class BetaTextCitationTest : TestBase
             CitedText = "The grass is green. The sky is blue.",
             DocumentIndex = 0,
             DocumentTitle = "My Document",
-            EndCharIndex = 0,
+            EndCharIndex = 36,
             FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
             StartCharIndex = 0,
         };
@@ -109,7 +109,7 @@ public class BetaTextCitationTest : TestBase
             CitedText = "The grass is green. The sky is blue.",
             DocumentIndex = 0,
             DocumentTitle = "My Document",
-            EndPageNumber = 0,
+            EndPageNumber = 2,
             FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
             StartPageNumber = 1,
         };
@@ -130,7 +130,7 @@ public class BetaTextCitationTest : TestBase
             CitedText = "The grass is green. The sky is blue.",
             DocumentIndex = 0,
             DocumentTitle = "My Document",
-            EndBlockIndex = 0,
+            EndBlockIndex = 1,
             FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
             StartBlockIndex = 0,
         };
@@ -168,11 +168,11 @@ public class BetaTextCitationTest : TestBase
         BetaTextCitation value = new BetaCitationSearchResultLocation()
         {
             CitedText = "The grass is green. The sky is blue.",
-            EndBlockIndex = 0,
+            EndBlockIndex = 1,
             SearchResultIndex = 0,
-            Source = "source",
+            Source = "https://example.com/colors-of-nature",
             StartBlockIndex = 0,
-            Title = "title",
+            Title = "Colors of nature",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<BetaTextCitation>(
@@ -191,7 +191,7 @@ public class BetaTextCitationTest : TestBase
             CitedText = "The grass is green. The sky is blue.",
             DocumentIndex = 0,
             DocumentTitle = "My Document",
-            EndCharIndex = 0,
+            EndCharIndex = 36,
             FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
             StartCharIndex = 0,
         };
@@ -206,7 +206,7 @@ public class BetaTextCitationTest : TestBase
             CitedText = "The grass is green. The sky is blue.",
             DocumentIndex = 0,
             DocumentTitle = "My Document",
-            EndPageNumber = 0,
+            EndPageNumber = 2,
             FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
             StartPageNumber = 1,
         };
@@ -221,7 +221,7 @@ public class BetaTextCitationTest : TestBase
             CitedText = "The grass is green. The sky is blue.",
             DocumentIndex = 0,
             DocumentTitle = "My Document",
-            EndBlockIndex = 0,
+            EndBlockIndex = 1,
             FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
             StartBlockIndex = 0,
         };
@@ -247,11 +247,11 @@ public class BetaTextCitationTest : TestBase
         BetaTextCitation value = new BetaCitationSearchResultLocation()
         {
             CitedText = "The grass is green. The sky is blue.",
-            EndBlockIndex = 0,
+            EndBlockIndex = 1,
             SearchResultIndex = 0,
-            Source = "source",
+            Source = "https://example.com/colors-of-nature",
             StartBlockIndex = 0,
-            Title = "title",
+            Title = "Colors of nature",
         };
         Assert.Equal(BetaTextCitationType.SearchResultLocation, value.Type.Value());
     }
@@ -268,7 +268,7 @@ public class BetaTextCitationTest : TestBase
                   "document_title": "My Document",
                   "file_id": "file_011CNha8iCJcU1wXNR6q4V8w",
                   "type": "char_location",
-                  "end_block_index": 0,
+                  "end_block_index": 1,
                   "start_block_index": 0,
                   "title": "title"
                 }
@@ -282,7 +282,7 @@ public class BetaTextCitationTest : TestBase
         string expectedDocumentTitle = "My Document";
         string expectedFileID = "file_011CNha8iCJcU1wXNR6q4V8w";
         ApiEnum<string, BetaTextCitationType> expectedType = BetaTextCitationType.CharLocation;
-        long expectedEndBlockIndex = 0;
+        long expectedEndBlockIndex = 1;
         long expectedStartBlockIndex = 0;
         string expectedTitle = "title";
 

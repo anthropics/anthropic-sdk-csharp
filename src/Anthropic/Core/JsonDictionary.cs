@@ -27,6 +27,12 @@ sealed class JsonDictionary
     /// </summary>
     readonly ConcurrentDictionary<string, object?> _deserializedData;
 
+    /// <summary>
+    /// Whether this dictionary serialized every element itself, rather than being
+    /// given elements whose document the caller can dispose.
+    /// </summary>
+    public bool OwnsElements { get; }
+
     Dictionary<string, JsonElement> MutableRawData
     {
         get
@@ -44,6 +50,7 @@ sealed class JsonDictionary
         _rawData = new Dictionary<string, JsonElement>();
         // How many properties will be set is unknown, so this keeps the default capacity.
         _deserializedData = new(concurrencyLevel: 1, capacity: 31);
+        OwnsElements = true;
     }
 
     public JsonDictionary(IReadOnlyDictionary<string, JsonElement> dictionary)
@@ -67,6 +74,7 @@ sealed class JsonDictionary
             dictionary._deserializedData,
             EqualityComparer<string>.Default
         );
+        OwnsElements = dictionary.OwnsElements;
     }
 
     /// <summary>

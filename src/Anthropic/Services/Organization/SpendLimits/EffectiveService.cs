@@ -10,7 +10,7 @@ namespace Anthropic.Services.Organization.SpendLimits;
 /// <inheritdoc/>
 public sealed class EffectiveService : IEffectiveService
 {
-    readonly Lazy<IEffectiveServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<EffectiveServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IEffectiveServiceWithRawResponse WithRawResponse
@@ -39,10 +39,10 @@ public sealed class EffectiveService : IEffectiveService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 }
 
@@ -68,6 +68,13 @@ public sealed class EffectiveServiceWithRawResponse : IEffectiveServiceWithRawRe
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<EffectiveListParams, EffectiveListPage> ListCall(
+        EffectiveListParams? parameters
+    )
+    {
         parameters ??= new();
 
         HttpRequest<EffectiveListParams> request = new()
@@ -76,10 +83,10 @@ public sealed class EffectiveServiceWithRawResponse : IEffectiveServiceWithRawRe
             Params = parameters,
             SpanName = "anthropic.organization.spend_limits.effective.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<EffectiveListPageResponse>(token)
@@ -88,7 +95,11 @@ public sealed class EffectiveServiceWithRawResponse : IEffectiveServiceWithRawRe
                 {
                     page.Validate();
                 }
-                return new EffectiveListPage(this, parameters, page);
+                return new EffectiveListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

@@ -215,6 +215,8 @@ public sealed record class BetaSelfHostedWork : JsonModel
         }
     }
 
+    internal override string Redact(string json) => FriendlyJsonPrinter.Redact(json, "secret");
+
     public BetaSelfHostedWork()
     {
         this.Type = JsonSerializer.SerializeToElement("work");

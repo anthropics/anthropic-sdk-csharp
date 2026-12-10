@@ -56,6 +56,32 @@ public record class SessionCreateParams : ParamsBase
     }
 
     /// <summary>
+    /// Whether the agent can keep working and respond to messages while its tool
+    /// calls run. Defaults to disabled. Supported on select models; with `enabled`,
+    /// session creation fails with an error if the model does not support async tools.
+    /// </summary>
+    public BetaManagedAgentsSessionAsyncToolsParams? AsyncTools
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<BetaManagedAgentsSessionAsyncToolsParams>(
+                "async_tools"
+            );
+        }
+        init
+        {
+            if (value == null)
+            {
+                this._rawBodyData.Remove("async_tools");
+                return;
+            }
+
+            this._rawBodyData.Set("async_tools", value);
+        }
+    }
+
+    /// <summary>
     /// Enforced spend ceiling for the session. Omit to create an uncapped session.
     /// Every model the session can run — the agent's model and each callable agent's
     /// model — must have a public list price, or the request is rejected with reason `model_not_budgetable`.
@@ -302,20 +328,24 @@ public record class SessionCreateParams : ParamsBase
     }
 
     public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(
-                new Dictionary<string, JsonElement>()
-                {
-                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
-                    ),
-                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
-                    ),
-                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
-                }
+        FriendlyJsonPrinter.Redact(
+            JsonSerializer.Serialize(
+                FriendlyJsonPrinter.PrintValue(
+                    new Dictionary<string, JsonElement>()
+                    {
+                        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
+                            JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
+                        ),
+                        ["QueryData"] = FriendlyJsonPrinter.PrintValue(
+                            JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
+                        ),
+                        ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
+                    }
+                ),
+                ModelBase.ToStringSerializerOptions
             ),
-            ModelBase.ToStringSerializerOptions
+            "mcp_servers.url",
+            "resources.authorization_token"
         );
 
     public virtual bool Equals(SessionCreateParams? other)
@@ -371,17 +401,11 @@ public record class Agent : ModelBase
 {
     public object? Value { get; } = null;
 
-    JsonElement? _element = null;
+    LazyJsonElement _element;
 
     public JsonElement Json
     {
-        get
-        {
-            return this._element ??= JsonSerializer.SerializeToElement(
-                this.Value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return this._element.Get(this.Value); }
     }
 
     public string? ID
@@ -642,10 +666,18 @@ public record class Agent : ModelBase
     }
 
     public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(this.Json),
-            ModelBase.ToStringSerializerOptions
+        FriendlyJsonPrinter.Redact(
+            JsonSerializer.Serialize(
+                FriendlyJsonPrinter.PrintValue(this.Json),
+                ModelBase.ToStringSerializerOptions
+            ),
+            "mcp_servers.url"
         );
+
+    internal override bool OwnsJson() => this._element.OwnsJson(this.Value);
+
+    internal void WriteTo(Utf8JsonWriter writer, JsonSerializerOptions options) =>
+        this._element.WriteTo(this.Value, writer, options);
 
     int VariantIndex()
     {
@@ -667,7 +699,7 @@ sealed class AgentConverter : JsonConverter<Agent>
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {
@@ -743,7 +775,7 @@ sealed class AgentConverter : JsonConverter<Agent>
 
     public override void Write(Utf8JsonWriter writer, Agent value, JsonSerializerOptions options)
     {
-        JsonSerializer.Serialize(writer, value.Json, options);
+        value.WriteTo(writer, options);
     }
 }
 
@@ -756,17 +788,11 @@ public record class InitialEvent : ModelBase
 {
     public object? Value { get; } = null;
 
-    JsonElement? _element = null;
+    LazyJsonElement _element;
 
     public JsonElement Json
     {
-        get
-        {
-            return this._element ??= JsonSerializer.SerializeToElement(
-                this.Value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return this._element.Get(this.Value); }
     }
 
     public ApiEnum<string, InitialEventType> Type
@@ -981,6 +1007,11 @@ public record class InitialEvent : ModelBase
             ModelBase.ToStringSerializerOptions
         );
 
+    internal override bool OwnsJson() => this._element.OwnsJson(this.Value);
+
+    internal void WriteTo(Utf8JsonWriter writer, JsonSerializerOptions options) =>
+        this._element.WriteTo(this.Value, writer, options);
+
     int VariantIndex()
     {
         return this.Value switch
@@ -1000,7 +1031,7 @@ sealed class InitialEventConverter : JsonConverter<InitialEvent>
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {
@@ -1068,7 +1099,7 @@ sealed class InitialEventConverter : JsonConverter<InitialEvent>
         JsonSerializerOptions options
     )
     {
-        JsonSerializer.Serialize(writer, value.Json, options);
+        value.WriteTo(writer, options);
     }
 }
 
@@ -1124,17 +1155,11 @@ public record class Resource : ModelBase
 {
     public object? Value { get; } = null;
 
-    JsonElement? _element = null;
+    LazyJsonElement _element;
 
     public JsonElement Json
     {
-        get
-        {
-            return this._element ??= JsonSerializer.SerializeToElement(
-                this.Value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return this._element.Get(this.Value); }
     }
 
     public ApiEnum<string, ResourceType> Type
@@ -1401,10 +1426,18 @@ public record class Resource : ModelBase
     }
 
     public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(this.Json),
-            ModelBase.ToStringSerializerOptions
+        FriendlyJsonPrinter.Redact(
+            JsonSerializer.Serialize(
+                FriendlyJsonPrinter.PrintValue(this.Json),
+                ModelBase.ToStringSerializerOptions
+            ),
+            "authorization_token"
         );
+
+    internal override bool OwnsJson() => this._element.OwnsJson(this.Value);
+
+    internal void WriteTo(Utf8JsonWriter writer, JsonSerializerOptions options) =>
+        this._element.WriteTo(this.Value, writer, options);
 
     int VariantIndex()
     {
@@ -1426,7 +1459,7 @@ sealed class ResourceConverter : JsonConverter<Resource>
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {
@@ -1511,7 +1544,7 @@ sealed class ResourceConverter : JsonConverter<Resource>
 
     public override void Write(Utf8JsonWriter writer, Resource value, JsonSerializerOptions options)
     {
-        JsonSerializer.Serialize(writer, value.Json, options);
+        value.WriteTo(writer, options);
     }
 }
 

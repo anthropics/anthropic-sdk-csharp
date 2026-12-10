@@ -30,8 +30,9 @@ namespace Anthropic.Models.Beta.Organization.Analytics.UsageReport;
 public record class UsageReportListParams : ParamsBase
 {
     /// <summary>
-    /// Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365
-    /// days and no earlier than 2026-01-01T00:00:00Z.
+    /// Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z
+    /// and, on the first page, on a UTC day no more than 456 days before the current
+    /// UTC day.
     /// </summary>
     public required DateTimeOffset StartingAt
     {

@@ -70,9 +70,9 @@ public sealed record class AnalyticsCoworkMetrics : JsonModel
     }
 
     /// <summary>
-    /// Number of distinct connectors used in Cowork sessions. Approximate (HLL,
-    /// typical error &lt;2%) in date-range mode. Null on aggregated rows where a
-    /// distinct count cannot be computed.
+    /// Number of distinct connectors used in Cowork sessions. Approximate (typical
+    /// error &lt;2%) in date-range mode. Null on aggregated rows where a distinct
+    /// count cannot be computed.
     /// </summary>
     public required long? DistinctConnectorsUsedCount
     {
@@ -86,9 +86,9 @@ public sealed record class AnalyticsCoworkMetrics : JsonModel
 
     /// <summary>
     /// Number of distinct plugins used in Cowork sessions. Null while Cowork plugin-use
-    /// metrics are not enabled for this organization. Approximate (HLL, typical
-    /// error &lt;2%) in date-range mode. Null on aggregated rows where a distinct
-    /// count cannot be computed.
+    /// metrics are not enabled for this organization. Approximate (typical error
+    /// &lt;2%) in date-range mode. Null on aggregated rows where a distinct count
+    /// cannot be computed.
     /// </summary>
     public required long? DistinctPluginsUsedCount
     {
@@ -101,9 +101,8 @@ public sealed record class AnalyticsCoworkMetrics : JsonModel
     }
 
     /// <summary>
-    /// Number of distinct Cowork sessions. Approximate (HLL, typical error &lt;2%)
-    /// in date-range mode. Null on aggregated rows where a distinct count cannot
-    /// be computed.
+    /// Number of distinct Cowork sessions. Approximate (typical error &lt;2%) in
+    /// date-range mode. Null on aggregated rows where a distinct count cannot be computed.
     /// </summary>
     public required long? DistinctSessionCount
     {
@@ -116,9 +115,9 @@ public sealed record class AnalyticsCoworkMetrics : JsonModel
     }
 
     /// <summary>
-    /// Number of distinct skills used in Cowork sessions. Approximate (HLL, typical
-    /// error &lt;2%) in date-range mode. Null on aggregated rows where a distinct
-    /// count cannot be computed.
+    /// Number of distinct skills used in Cowork sessions. Approximate (typical error
+    /// &lt;2%) in date-range mode. Null on aggregated rows where a distinct count
+    /// cannot be computed.
     /// </summary>
     public required long? DistinctSkillsUsedCount
     {
@@ -217,7 +216,7 @@ public sealed record class AnalyticsCoworkMetrics : JsonModel
     /// <summary>
     /// Number of distinct Cowork sessions with at least one successful file-edit
     /// tool call. Null while the file-edit metrics are not enabled for this organization.
-    /// Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated
+    /// Approximate (typical error &lt;2%) in date-range mode. Null on aggregated
     /// rows where a distinct count cannot be computed.
     /// </summary>
     public required long? SessionsWithFileEditsCount

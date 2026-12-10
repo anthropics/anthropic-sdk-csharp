@@ -14,7 +14,7 @@ namespace Anthropic.Models.Beta.Organization.TelemetryDestinations;
 /// on its own in some cases. The `reason` of the disabled state says whether a caller
 /// or the API disabled the destination and, when the API did, why.</para>
 ///
-/// <para>See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-and-health)
+/// <para>See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health)
 /// to learn when the API disables a destination.</para>
 /// </summary>
 [JsonConverter(typeof(BetaTelemetryDestinationStateConverter))]
@@ -22,17 +22,11 @@ public record class BetaTelemetryDestinationState : ModelBase
 {
     public object? Value { get; } = null;
 
-    JsonElement? _element = null;
+    LazyJsonElement _element;
 
     public JsonElement Json
     {
-        get
-        {
-            return this._element ??= JsonSerializer.SerializeToElement(
-                this.Value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return this._element.Get(this.Value); }
     }
 
     public ApiEnum<string, BetaTelemetryDestinationStateType> Type
@@ -239,6 +233,11 @@ public record class BetaTelemetryDestinationState : ModelBase
             ModelBase.ToStringSerializerOptions
         );
 
+    internal override bool OwnsJson() => this._element.OwnsJson(this.Value);
+
+    internal void WriteTo(Utf8JsonWriter writer, JsonSerializerOptions options) =>
+        this._element.WriteTo(this.Value, writer, options);
+
     int VariantIndex()
     {
         return this.Value switch
@@ -258,7 +257,7 @@ sealed class BetaTelemetryDestinationStateConverter : JsonConverter<BetaTelemetr
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {
@@ -326,7 +325,7 @@ sealed class BetaTelemetryDestinationStateConverter : JsonConverter<BetaTelemetr
         JsonSerializerOptions options
     )
     {
-        JsonSerializer.Serialize(writer, value.Json, options);
+        value.WriteTo(writer, options);
     }
 }
 

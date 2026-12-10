@@ -376,7 +376,7 @@ public class BetaToolRunnerTest
             .ReturnsAsync(() =>
             {
                 callCount++;
-                if (callCount == 1)
+                if (callCount <= 2)
                 {
                     return MakeMessage(
                         [
@@ -405,20 +405,16 @@ public class BetaToolRunnerTest
         {
             if (callCount == 1)
             {
-                // Remove the tool while the runner is yielding the tool_use turn — before it
-                // executes the calls for the assistant message just returned.
                 runner.PushMessages(
                     MakeSystemToolChangeMessage(MakeToolRemovalBlock("get_weather"))
                 );
             }
         }
 
-        // The removal is folded from the live params at dispatch, so the removed tool
-        // never runs — its side effects don't fire only to have the results dropped.
         Assert.False(toolExecuted);
         mock.Verify(
             s => s.Create(It.IsAny<MessageCreateParams>(), It.IsAny<CancellationToken>()),
-            Times.Exactly(2)
+            Times.Exactly(3)
         );
     }
 

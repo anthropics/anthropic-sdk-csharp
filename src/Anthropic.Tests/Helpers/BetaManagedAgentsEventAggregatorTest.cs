@@ -1,9 +1,13 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using Anthropic.Core;
 using Anthropic.Exceptions;
 using Anthropic.Helpers;
+using BedrockEvents = Anthropic.Models.Beta.Bedrock.Sessions.Events;
+using BedrockThreads = Anthropic.Models.Beta.Bedrock.Sessions.Threads;
 using Events = Anthropic.Models.Beta.Sessions.Events;
+using Threads = Anthropic.Models.Beta.Sessions.Threads;
 
 namespace Anthropic.Tests.Helpers;
 
@@ -17,6 +21,46 @@ public class BetaManagedAgentsEventAggregatorTest
         );
         Assert.NotNull(deserialized);
         return deserialized;
+    }
+
+    static T SseEvent<T>(string json)
+    {
+        var deserialized = JsonSerializer.Deserialize<T>(json, ModelBase.SerializerOptions);
+        Assert.NotNull(deserialized);
+        return deserialized;
+    }
+
+    static BetaManagedAgentsEventAggregator AggregateAs(Type union, params string[] stream)
+    {
+        BetaManagedAgentsEventAggregator aggregator = new();
+        foreach (var json in stream)
+        {
+            if (union == typeof(Events::BetaManagedAgentsStreamSessionEvents))
+            {
+                aggregator.Aggregate(SseEvent<Events::BetaManagedAgentsStreamSessionEvents>(json));
+            }
+            else if (union == typeof(Threads::BetaManagedAgentsStreamSessionThreadEvents))
+            {
+                aggregator.Aggregate(
+                    SseEvent<Threads::BetaManagedAgentsStreamSessionThreadEvents>(json)
+                );
+            }
+            else if (union == typeof(BedrockEvents::BetaManagedAgentsStreamBedrockSessionEvents))
+            {
+                aggregator.Aggregate(
+                    SseEvent<BedrockEvents::BetaManagedAgentsStreamBedrockSessionEvents>(json)
+                );
+            }
+            else
+            {
+                aggregator.Aggregate(
+                    SseEvent<BedrockThreads::BetaManagedAgentsStreamBedrockSessionThreadEvents>(
+                        json
+                    )
+                );
+            }
+        }
+        return aggregator;
     }
 
     static Events::BetaManagedAgentsStreamSessionEvents EventStart(string eventID)
@@ -309,6 +353,64 @@ public class BetaManagedAgentsEventAggregatorTest
         );
 
         Assert.Empty(aggregator.AgentMessages);
+    }
+
+    [Theory]
+    [InlineData(typeof(Events::BetaManagedAgentsStreamSessionEvents))]
+    [InlineData(typeof(Threads::BetaManagedAgentsStreamSessionThreadEvents))]
+    [InlineData(typeof(BedrockEvents::BetaManagedAgentsStreamBedrockSessionEvents))]
+    [InlineData(typeof(BedrockThreads::BetaManagedAgentsStreamBedrockSessionThreadEvents))]
+    public void EveryStreamFoldsTheSameWay(Type union)
+    {
+        var aggregator = AggregateAs(
+            union,
+            """{"type":"event_start","event":{"type":"agent.message","id":"evt_1"}}""",
+            """{"type":"event_delta","event_id":"evt_1","delta":{"type":"content_delta","index":0,"content":{"type":"text","text":"Hel"}}}""",
+            """{"type":"agent.tool_result","id":"evt_2","tool_use_id":"evt_0","content":[{"type":"text","text":"ok"}],"is_error":false,"processed_at":"2024-01-01T00:00:00Z"}""",
+            """{"type":"session.future","id":"evt_3"}""",
+            """{"type":"event_delta","event_id":"evt_1","delta":{"type":"content_delta","index":0,"content":{"type":"text","text":"lo"}}}"""
+        );
+
+        Assert.Single(aggregator.AgentMessages);
+        Assert.Equal("Hello", aggregator.GetAgentMessageText("evt_1"));
+    }
+
+    [Theory]
+    [InlineData(typeof(Events::BetaManagedAgentsStreamSessionEvents))]
+    [InlineData(typeof(Threads::BetaManagedAgentsStreamSessionThreadEvents))]
+    [InlineData(typeof(BedrockEvents::BetaManagedAgentsStreamBedrockSessionEvents))]
+    [InlineData(typeof(BedrockThreads::BetaManagedAgentsStreamBedrockSessionThreadEvents))]
+    public void EveryStreamsModelRequestEndKeepsCanonicalMessages(Type union)
+    {
+        var aggregator = AggregateAs(
+            union,
+            """{"type":"event_start","event":{"type":"agent.message","id":"evt_1"}}""",
+            """{"type":"agent.message","id":"evt_1","processed_at":"2024-01-01T00:00:00Z","content":[{"type":"text","text":"complete"}]}""",
+            """{"type":"event_start","event":{"type":"agent.message","id":"evt_2"}}""",
+            """{"type":"span.model_request_end","id":"sevt_2","model_request_start_id":"sevt_1","is_error":true,"processed_at":"2024-01-01T00:00:00Z"}"""
+        );
+
+        var survivor = Assert.Single(aggregator.AgentMessages);
+        Assert.Equal("evt_1", survivor.Key);
+        Assert.Equal("complete", aggregator.GetAgentMessageText("evt_1"));
+    }
+
+    // Every stream union converts implicitly from this class. If this call stops compiling
+    // (CS0121), a second Aggregate has become an instance overload; keep it an extension.
+    [Fact]
+    public void EventClassTheUnionsShareStillConvertsImplicitly()
+    {
+        BetaManagedAgentsEventAggregator aggregator = new();
+        Events::BetaManagedAgentsAgentMessageEvent message = new()
+        {
+            ID = "evt_1",
+            Content = [new Events::BetaManagedAgentsTextBlock { Text = "complete" }],
+            ProcessedAt = System.DateTimeOffset.Parse("2024-01-01T00:00:00Z"),
+        };
+
+        aggregator.Aggregate(message);
+
+        Assert.Equal("complete", aggregator.GetAgentMessageText("evt_1"));
     }
 
     [Fact]

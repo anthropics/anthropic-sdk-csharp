@@ -33,7 +33,7 @@ public interface IWorkspaceService
     /// page is empty. The list includes archived workspaces.</para>
     ///
     /// <para>See the [OpenTelemetry export
-    /// guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-workspaces-for-a-destination)
+    /// guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination)
     /// to learn more about choosing the workspaces of a destination.</para>
     /// </summary>
     Task<WorkspaceListPage> List(
@@ -61,7 +61,7 @@ public interface IWorkspaceService
     /// update its `workspaces`.</para>
     ///
     /// <para>See the [OpenTelemetry export
-    /// guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-workspaces-for-a-destination)
+    /// guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination)
     /// to learn more about choosing the workspaces of a destination.</para>
     /// </summary>
     Task<BetaTelemetryDestinationWorkspace> Add(
@@ -86,7 +86,7 @@ public interface IWorkspaceService
     /// whose `workspaces.type` is `all` doesn't have a list, so the API returns 400.</para>
     ///
     /// <para>See the [OpenTelemetry export
-    /// guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-workspaces-for-a-destination)
+    /// guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination)
     /// to learn more about choosing the workspaces of a destination.</para>
     /// </summary>
     Task<BetaDeletedTelemetryDestinationWorkspace> Remove(

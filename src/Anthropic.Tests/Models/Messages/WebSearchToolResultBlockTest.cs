@@ -13,13 +13,33 @@ public class WebSearchToolResultBlockTest : TestBase
         var model = new WebSearchToolResultBlock
         {
             Caller = new DirectCaller(),
-            Content = new WebSearchToolResultError(WebSearchToolResultErrorCode.InvalidToolInput),
+            Content = new(
+                [
+                    new WebSearchResultBlock()
+                    {
+                        EncryptedContent =
+                            "EqgfCioIARgBIiQ3YTAwMjY1Mi1mZjM5LTQ1NGUtODgxNC1kNjNjNTk1ZWI3Y2M",
+                        PageAge = "April 30, 2025",
+                        Title = "Claude Shannon - Wikipedia",
+                        Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+                    },
+                ]
+            ),
             ToolUseID = "srvtoolu_c",
         };
 
         WebSearchToolResultBlockCaller expectedCaller = new DirectCaller();
-        WebSearchToolResultBlockContent expectedContent = new WebSearchToolResultError(
-            WebSearchToolResultErrorCode.InvalidToolInput
+        WebSearchToolResultBlockContent expectedContent = new(
+            [
+                new WebSearchResultBlock()
+                {
+                    EncryptedContent =
+                        "EqgfCioIARgBIiQ3YTAwMjY1Mi1mZjM5LTQ1NGUtODgxNC1kNjNjNTk1ZWI3Y2M",
+                    PageAge = "April 30, 2025",
+                    Title = "Claude Shannon - Wikipedia",
+                    Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+                },
+            ]
         );
         string expectedToolUseID = "srvtoolu_c";
         JsonElement expectedType = JsonSerializer.SerializeToElement("web_search_tool_result");
@@ -36,7 +56,18 @@ public class WebSearchToolResultBlockTest : TestBase
         var model = new WebSearchToolResultBlock
         {
             Caller = new DirectCaller(),
-            Content = new WebSearchToolResultError(WebSearchToolResultErrorCode.InvalidToolInput),
+            Content = new(
+                [
+                    new WebSearchResultBlock()
+                    {
+                        EncryptedContent =
+                            "EqgfCioIARgBIiQ3YTAwMjY1Mi1mZjM5LTQ1NGUtODgxNC1kNjNjNTk1ZWI3Y2M",
+                        PageAge = "April 30, 2025",
+                        Title = "Claude Shannon - Wikipedia",
+                        Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+                    },
+                ]
+            ),
             ToolUseID = "srvtoolu_c",
         };
 
@@ -55,7 +86,18 @@ public class WebSearchToolResultBlockTest : TestBase
         var model = new WebSearchToolResultBlock
         {
             Caller = new DirectCaller(),
-            Content = new WebSearchToolResultError(WebSearchToolResultErrorCode.InvalidToolInput),
+            Content = new(
+                [
+                    new WebSearchResultBlock()
+                    {
+                        EncryptedContent =
+                            "EqgfCioIARgBIiQ3YTAwMjY1Mi1mZjM5LTQ1NGUtODgxNC1kNjNjNTk1ZWI3Y2M",
+                        PageAge = "April 30, 2025",
+                        Title = "Claude Shannon - Wikipedia",
+                        Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+                    },
+                ]
+            ),
             ToolUseID = "srvtoolu_c",
         };
 
@@ -67,8 +109,17 @@ public class WebSearchToolResultBlockTest : TestBase
         Assert.NotNull(deserialized);
 
         WebSearchToolResultBlockCaller expectedCaller = new DirectCaller();
-        WebSearchToolResultBlockContent expectedContent = new WebSearchToolResultError(
-            WebSearchToolResultErrorCode.InvalidToolInput
+        WebSearchToolResultBlockContent expectedContent = new(
+            [
+                new WebSearchResultBlock()
+                {
+                    EncryptedContent =
+                        "EqgfCioIARgBIiQ3YTAwMjY1Mi1mZjM5LTQ1NGUtODgxNC1kNjNjNTk1ZWI3Y2M",
+                    PageAge = "April 30, 2025",
+                    Title = "Claude Shannon - Wikipedia",
+                    Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+                },
+            ]
         );
         string expectedToolUseID = "srvtoolu_c";
         JsonElement expectedType = JsonSerializer.SerializeToElement("web_search_tool_result");
@@ -85,7 +136,18 @@ public class WebSearchToolResultBlockTest : TestBase
         var model = new WebSearchToolResultBlock
         {
             Caller = new DirectCaller(),
-            Content = new WebSearchToolResultError(WebSearchToolResultErrorCode.InvalidToolInput),
+            Content = new(
+                [
+                    new WebSearchResultBlock()
+                    {
+                        EncryptedContent =
+                            "EqgfCioIARgBIiQ3YTAwMjY1Mi1mZjM5LTQ1NGUtODgxNC1kNjNjNTk1ZWI3Y2M",
+                        PageAge = "April 30, 2025",
+                        Title = "Claude Shannon - Wikipedia",
+                        Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+                    },
+                ]
+            ),
             ToolUseID = "srvtoolu_c",
         };
 
@@ -98,7 +160,18 @@ public class WebSearchToolResultBlockTest : TestBase
         var model = new WebSearchToolResultBlock
         {
             Caller = new DirectCaller(),
-            Content = new WebSearchToolResultError(WebSearchToolResultErrorCode.InvalidToolInput),
+            Content = new(
+                [
+                    new WebSearchResultBlock()
+                    {
+                        EncryptedContent =
+                            "EqgfCioIARgBIiQ3YTAwMjY1Mi1mZjM5LTQ1NGUtODgxNC1kNjNjNTk1ZWI3Y2M",
+                        PageAge = "April 30, 2025",
+                        Title = "Claude Shannon - Wikipedia",
+                        Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+                    },
+                ]
+            ),
             ToolUseID = "srvtoolu_c",
         };
 

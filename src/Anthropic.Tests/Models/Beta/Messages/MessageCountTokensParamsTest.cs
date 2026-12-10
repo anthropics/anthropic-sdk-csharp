@@ -103,8 +103,28 @@ public class MessageCountTokensParamsTest : TestBase
                     {
                         Properties = new Dictionary<string, JsonElement>()
                         {
-                            { "location", JsonSerializer.SerializeToElement("bar") },
-                            { "unit", JsonSerializer.SerializeToElement("bar") },
+                            {
+                                "location",
+                                JsonSerializer.Deserialize<JsonElement>(
+                                    """
+                                    {
+                                      "description": "The city and state, e.g. San Francisco, CA",
+                                      "type": "string"
+                                    }
+                                    """
+                                )
+                            },
+                            {
+                                "unit",
+                                JsonSerializer.Deserialize<JsonElement>(
+                                    """
+                                    {
+                                      "description": "Unit for the output - one of (celsius, fahrenheit)",
+                                      "type": "string"
+                                    }
+                                    """
+                                )
+                            },
                         },
                         Required = ["location"],
                     },
@@ -220,8 +240,28 @@ public class MessageCountTokensParamsTest : TestBase
                 {
                     Properties = new Dictionary<string, JsonElement>()
                     {
-                        { "location", JsonSerializer.SerializeToElement("bar") },
-                        { "unit", JsonSerializer.SerializeToElement("bar") },
+                        {
+                            "location",
+                            JsonSerializer.Deserialize<JsonElement>(
+                                """
+                                {
+                                  "description": "The city and state, e.g. San Francisco, CA",
+                                  "type": "string"
+                                }
+                                """
+                            )
+                        },
+                        {
+                            "unit",
+                            JsonSerializer.Deserialize<JsonElement>(
+                                """
+                                {
+                                  "description": "Unit for the output - one of (celsius, fahrenheit)",
+                                  "type": "string"
+                                }
+                                """
+                            )
+                        },
                     },
                     Required = ["location"],
                 },
@@ -494,8 +534,28 @@ public class MessageCountTokensParamsTest : TestBase
                     {
                         Properties = new Dictionary<string, JsonElement>()
                         {
-                            { "location", JsonSerializer.SerializeToElement("bar") },
-                            { "unit", JsonSerializer.SerializeToElement("bar") },
+                            {
+                                "location",
+                                JsonSerializer.Deserialize<JsonElement>(
+                                    """
+                                    {
+                                      "description": "The city and state, e.g. San Francisco, CA",
+                                      "type": "string"
+                                    }
+                                    """
+                                )
+                            },
+                            {
+                                "unit",
+                                JsonSerializer.Deserialize<JsonElement>(
+                                    """
+                                    {
+                                      "description": "Unit for the output - one of (celsius, fahrenheit)",
+                                      "type": "string"
+                                    }
+                                    """
+                                )
+                            },
                         },
                         Required = ["location"],
                     },
@@ -619,8 +679,28 @@ public class MessageCountTokensParamsTest : TestBase
                     {
                         Properties = new Dictionary<string, JsonElement>()
                         {
-                            { "location", JsonSerializer.SerializeToElement("bar") },
-                            { "unit", JsonSerializer.SerializeToElement("bar") },
+                            {
+                                "location",
+                                JsonSerializer.Deserialize<JsonElement>(
+                                    """
+                                    {
+                                      "description": "The city and state, e.g. San Francisco, CA",
+                                      "type": "string"
+                                    }
+                                    """
+                                )
+                            },
+                            {
+                                "unit",
+                                JsonSerializer.Deserialize<JsonElement>(
+                                    """
+                                    {
+                                      "description": "Unit for the output - one of (celsius, fahrenheit)",
+                                      "type": "string"
+                                    }
+                                    """
+                                )
+                            },
                         },
                         Required = ["location"],
                     },
@@ -726,8 +806,28 @@ public class MessageCountTokensParamsTest : TestBase
                     {
                         Properties = new Dictionary<string, JsonElement>()
                         {
-                            { "location", JsonSerializer.SerializeToElement("bar") },
-                            { "unit", JsonSerializer.SerializeToElement("bar") },
+                            {
+                                "location",
+                                JsonSerializer.Deserialize<JsonElement>(
+                                    """
+                                    {
+                                      "description": "The city and state, e.g. San Francisco, CA",
+                                      "type": "string"
+                                    }
+                                    """
+                                )
+                            },
+                            {
+                                "unit",
+                                JsonSerializer.Deserialize<JsonElement>(
+                                    """
+                                    {
+                                      "description": "Unit for the output - one of (celsius, fahrenheit)",
+                                      "type": "string"
+                                    }
+                                    """
+                                )
+                            },
                         },
                         Required = ["location"],
                     },
@@ -910,8 +1010,28 @@ public class MessageCountTokensParamsTest : TestBase
                     {
                         Properties = new Dictionary<string, JsonElement>()
                         {
-                            { "location", JsonSerializer.SerializeToElement("bar") },
-                            { "unit", JsonSerializer.SerializeToElement("bar") },
+                            {
+                                "location",
+                                JsonSerializer.Deserialize<JsonElement>(
+                                    """
+                                    {
+                                      "description": "The city and state, e.g. San Francisco, CA",
+                                      "type": "string"
+                                    }
+                                    """
+                                )
+                            },
+                            {
+                                "unit",
+                                JsonSerializer.Deserialize<JsonElement>(
+                                    """
+                                    {
+                                      "description": "Unit for the output - one of (celsius, fahrenheit)",
+                                      "type": "string"
+                                    }
+                                    """
+                                )
+                            },
                         },
                         Required = ["location"],
                     },
@@ -1099,8 +1219,28 @@ public class ToolTest : TestBase
             {
                 Properties = new Dictionary<string, JsonElement>()
                 {
-                    { "location", JsonSerializer.SerializeToElement("bar") },
-                    { "unit", JsonSerializer.SerializeToElement("bar") },
+                    {
+                        "location",
+                        JsonSerializer.Deserialize<JsonElement>(
+                            """
+                            {
+                              "description": "The city and state, e.g. San Francisco, CA",
+                              "type": "string"
+                            }
+                            """
+                        )
+                    },
+                    {
+                        "unit",
+                        JsonSerializer.Deserialize<JsonElement>(
+                            """
+                            {
+                              "description": "Unit for the output - one of (celsius, fahrenheit)",
+                              "type": "string"
+                            }
+                            """
+                        )
+                    },
                 },
                 Required = ["location"],
             },
@@ -1706,6 +1846,17 @@ public class ToolTest : TestBase
     }
 
     [Fact]
+    public void BetaWaitTool20261101ValidationWorks()
+    {
+        Tool value = new BetaWaitTool20261101()
+        {
+            CacheControl = new() { Ttl = Ttl.Ttl5m },
+            MaxWaitSeconds = 1,
+        };
+        value.Validate();
+    }
+
+    [Fact]
     public void BetaSerializationRoundtripWorks()
     {
         Tool value = new BetaTool()
@@ -1714,8 +1865,28 @@ public class ToolTest : TestBase
             {
                 Properties = new Dictionary<string, JsonElement>()
                 {
-                    { "location", JsonSerializer.SerializeToElement("bar") },
-                    { "unit", JsonSerializer.SerializeToElement("bar") },
+                    {
+                        "location",
+                        JsonSerializer.Deserialize<JsonElement>(
+                            """
+                            {
+                              "description": "The city and state, e.g. San Francisco, CA",
+                              "type": "string"
+                            }
+                            """
+                        )
+                    },
+                    {
+                        "unit",
+                        JsonSerializer.Deserialize<JsonElement>(
+                            """
+                            {
+                              "description": "Unit for the output - one of (celsius, fahrenheit)",
+                              "type": "string"
+                            }
+                            """
+                        )
+                    },
                 },
                 Required = ["location"],
             },
@@ -2397,6 +2568,20 @@ public class ToolTest : TestBase
                     Description = "description",
                 },
             ],
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Tool>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaWaitTool20261101SerializationRoundtripWorks()
+    {
+        Tool value = new BetaWaitTool20261101()
+        {
+            CacheControl = new() { Ttl = Ttl.Ttl5m },
+            MaxWaitSeconds = 1,
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<Tool>(element, ModelBase.SerializerOptions);

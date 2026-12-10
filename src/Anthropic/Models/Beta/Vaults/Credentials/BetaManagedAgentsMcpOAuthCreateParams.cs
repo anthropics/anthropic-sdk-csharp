@@ -99,6 +99,16 @@ public sealed record class BetaManagedAgentsMcpOAuthCreateParams : JsonModel
         this.Refresh?.Validate();
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(
+            json,
+            "access_token",
+            "mcp_server_url",
+            "refresh.refresh_token",
+            "refresh.token_endpoint",
+            "token_endpoint_auth.client_secret"
+        );
+
     public BetaManagedAgentsMcpOAuthCreateParams()
     {
         this.Type = JsonSerializer.SerializeToElement("mcp_oauth");

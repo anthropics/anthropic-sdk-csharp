@@ -63,7 +63,7 @@ public static class AWSSigner
         }
 
         // Create the canonical request
-        var canonicalQuerystring = "";
+        var canonicalQuerystring = MantleAwsSigner.CanonicalizeQueryString(uri);
         var canonicalHeaders = CanonicalizeHeaders(headers);
         var signedHeaders = CanonicalizeHeaderNames(headers);
         var canonicalRequest =

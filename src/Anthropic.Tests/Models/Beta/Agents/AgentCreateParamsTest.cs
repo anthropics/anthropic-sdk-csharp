@@ -17,7 +17,13 @@ public class AgentCreateParamsTest : TestBase
     {
         var parameters = new Agents::AgentCreateParams
         {
-            Model = Agents::BetaManagedAgentsModel.ClaudeOpus5_5,
+            Model = new Agents::BetaManagedAgentsModelConfigParams()
+            {
+                ID = Agents::BetaManagedAgentsModel.ClaudeOpus5_5,
+                Effort = Agents::BetaManagedAgentsEffortLevel.High,
+                InferenceGeo = "inference_geo",
+                Speed = Agents::BetaManagedAgentsModelConfigParamsSpeed.Standard,
+            },
             Name = "My First Agent",
             Description = "A general-purpose starter agent.",
             ExecutionIdentity = new Agents::BetaManagedAgentsAwsRoleExecutionIdentityParams(
@@ -89,7 +95,13 @@ public class AgentCreateParamsTest : TestBase
             WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
         };
 
-        Agents::Model expectedModel = Agents::BetaManagedAgentsModel.ClaudeOpus5_5;
+        Agents::Model expectedModel = new Agents::BetaManagedAgentsModelConfigParams()
+        {
+            ID = Agents::BetaManagedAgentsModel.ClaudeOpus5_5,
+            Effort = Agents::BetaManagedAgentsEffortLevel.High,
+            InferenceGeo = "inference_geo",
+            Speed = Agents::BetaManagedAgentsModelConfigParamsSpeed.Standard,
+        };
         string expectedName = "My First Agent";
         string expectedDescription = "A general-purpose starter agent.";
         Agents::BetaManagedAgentsExecutionIdentityParams expectedExecutionIdentity =
@@ -204,7 +216,13 @@ public class AgentCreateParamsTest : TestBase
     {
         var parameters = new Agents::AgentCreateParams
         {
-            Model = Agents::BetaManagedAgentsModel.ClaudeOpus5_5,
+            Model = new Agents::BetaManagedAgentsModelConfigParams()
+            {
+                ID = Agents::BetaManagedAgentsModel.ClaudeOpus5_5,
+                Effort = Agents::BetaManagedAgentsEffortLevel.High,
+                InferenceGeo = "inference_geo",
+                Speed = Agents::BetaManagedAgentsModelConfigParamsSpeed.Standard,
+            },
             Name = "My First Agent",
             Description = "A general-purpose starter agent.",
             ExecutionIdentity = new Agents::BetaManagedAgentsAwsRoleExecutionIdentityParams(
@@ -256,7 +274,13 @@ public class AgentCreateParamsTest : TestBase
     {
         var parameters = new Agents::AgentCreateParams
         {
-            Model = Agents::BetaManagedAgentsModel.ClaudeOpus5_5,
+            Model = new Agents::BetaManagedAgentsModelConfigParams()
+            {
+                ID = Agents::BetaManagedAgentsModel.ClaudeOpus5_5,
+                Effort = Agents::BetaManagedAgentsEffortLevel.High,
+                InferenceGeo = "inference_geo",
+                Speed = Agents::BetaManagedAgentsModelConfigParamsSpeed.Standard,
+            },
             Name = "My First Agent",
             Description = "A general-purpose starter agent.",
             ExecutionIdentity = new Agents::BetaManagedAgentsAwsRoleExecutionIdentityParams(
@@ -316,7 +340,13 @@ public class AgentCreateParamsTest : TestBase
     {
         var parameters = new Agents::AgentCreateParams
         {
-            Model = Agents::BetaManagedAgentsModel.ClaudeOpus5_5,
+            Model = new Agents::BetaManagedAgentsModelConfigParams()
+            {
+                ID = Agents::BetaManagedAgentsModel.ClaudeOpus5_5,
+                Effort = Agents::BetaManagedAgentsEffortLevel.High,
+                InferenceGeo = "inference_geo",
+                Speed = Agents::BetaManagedAgentsModelConfigParamsSpeed.Standard,
+            },
             Name = "My First Agent",
             Description = "A general-purpose starter agent.",
             ExecutionIdentity = new Agents::BetaManagedAgentsAwsRoleExecutionIdentityParams(
@@ -416,7 +446,13 @@ public class AgentCreateParamsTest : TestBase
     {
         var parameters = new Agents::AgentCreateParams
         {
-            Model = Agents::BetaManagedAgentsModel.ClaudeOpus5_5,
+            Model = new Agents::BetaManagedAgentsModelConfigParams()
+            {
+                ID = Agents::BetaManagedAgentsModel.ClaudeOpus5_5,
+                Effort = Agents::BetaManagedAgentsEffortLevel.High,
+                InferenceGeo = "inference_geo",
+                Speed = Agents::BetaManagedAgentsModelConfigParamsSpeed.Standard,
+            },
             Name = "My First Agent",
             McpServers =
             [
@@ -474,7 +510,13 @@ public class AgentCreateParamsTest : TestBase
     {
         var parameters = new Agents::AgentCreateParams
         {
-            Model = Agents::BetaManagedAgentsModel.ClaudeOpus5_5,
+            Model = new Agents::BetaManagedAgentsModelConfigParams()
+            {
+                ID = Agents::BetaManagedAgentsModel.ClaudeOpus5_5,
+                Effort = Agents::BetaManagedAgentsEffortLevel.High,
+                InferenceGeo = "inference_geo",
+                Speed = Agents::BetaManagedAgentsModelConfigParamsSpeed.Standard,
+            },
             Name = "My First Agent",
             McpServers =
             [
@@ -537,7 +579,13 @@ public class AgentCreateParamsTest : TestBase
     {
         Agents::AgentCreateParams parameters = new()
         {
-            Model = Agents::BetaManagedAgentsModel.ClaudeOpus5_5,
+            Model = new Agents::BetaManagedAgentsModelConfigParams()
+            {
+                ID = Agents::BetaManagedAgentsModel.ClaudeOpus5_5,
+                Effort = Agents::BetaManagedAgentsEffortLevel.High,
+                InferenceGeo = "inference_geo",
+                Speed = Agents::BetaManagedAgentsModelConfigParamsSpeed.Standard,
+            },
             Name = "My First Agent",
         };
 
@@ -552,7 +600,13 @@ public class AgentCreateParamsTest : TestBase
         HttpRequestMessage requestMessage = new();
         Agents::AgentCreateParams parameters = new()
         {
-            Model = Agents::BetaManagedAgentsModel.ClaudeOpus5_5,
+            Model = new Agents::BetaManagedAgentsModelConfigParams()
+            {
+                ID = Agents::BetaManagedAgentsModel.ClaudeOpus5_5,
+                Effort = Agents::BetaManagedAgentsEffortLevel.High,
+                InferenceGeo = "inference_geo",
+                Speed = Agents::BetaManagedAgentsModelConfigParamsSpeed.Standard,
+            },
             Name = "My First Agent",
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
             WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
@@ -575,7 +629,13 @@ public class AgentCreateParamsTest : TestBase
     {
         var parameters = new Agents::AgentCreateParams
         {
-            Model = Agents::BetaManagedAgentsModel.ClaudeOpus5_5,
+            Model = new Agents::BetaManagedAgentsModelConfigParams()
+            {
+                ID = Agents::BetaManagedAgentsModel.ClaudeOpus5_5,
+                Effort = Agents::BetaManagedAgentsEffortLevel.High,
+                InferenceGeo = "inference_geo",
+                Speed = Agents::BetaManagedAgentsModelConfigParamsSpeed.Standard,
+            },
             Name = "My First Agent",
             Description = "A general-purpose starter agent.",
             ExecutionIdentity = new Agents::BetaManagedAgentsAwsRoleExecutionIdentityParams(
@@ -772,6 +832,7 @@ public class ToolTest : TestBase
                 Required = ["string"],
             },
             Name = "name",
+            PermissionPolicy = new Agents::BetaManagedAgentsAlwaysAllowPolicy(),
         };
         value.Validate();
     }
@@ -850,6 +911,7 @@ public class ToolTest : TestBase
                 Required = ["string"],
             },
             Name = "name",
+            PermissionPolicy = new Agents::BetaManagedAgentsAlwaysAllowPolicy(),
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<Agents::Tool>(
@@ -922,6 +984,7 @@ public class ToolTest : TestBase
                 Required = ["string"],
             },
             Name = "name",
+            PermissionPolicy = new Agents::BetaManagedAgentsAlwaysAllowPolicy(),
         };
         Assert.Equal(Agents::ToolType.Custom, value.Type.Value());
     }

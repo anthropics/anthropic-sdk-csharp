@@ -18,8 +18,28 @@ public class BetaResponseToolUnionTest : TestBase
             {
                 Properties = new Dictionary<string, JsonElement>()
                 {
-                    { "location", JsonSerializer.SerializeToElement("bar") },
-                    { "unit", JsonSerializer.SerializeToElement("bar") },
+                    {
+                        "location",
+                        JsonSerializer.Deserialize<JsonElement>(
+                            """
+                            {
+                              "description": "The city and state, e.g. San Francisco, CA",
+                              "type": "string"
+                            }
+                            """
+                        )
+                    },
+                    {
+                        "unit",
+                        JsonSerializer.Deserialize<JsonElement>(
+                            """
+                            {
+                              "description": "Unit for the output - one of (celsius, fahrenheit)",
+                              "type": "string"
+                            }
+                            """
+                        )
+                    },
                 },
                 Required = ["location"],
             },
@@ -624,6 +644,17 @@ public class BetaResponseToolUnionTest : TestBase
     }
 
     [Fact]
+    public void WaitTool20261101ValidationWorks()
+    {
+        BetaResponseToolUnion value = new BetaWaitTool20261101()
+        {
+            CacheControl = new() { Ttl = Ttl.Ttl5m },
+            MaxWaitSeconds = 1,
+        };
+        value.Validate();
+    }
+
+    [Fact]
     public void BetaResponseToolSerializationRoundtripWorks()
     {
         BetaResponseToolUnion value = new BetaResponseTool()
@@ -632,8 +663,28 @@ public class BetaResponseToolUnionTest : TestBase
             {
                 Properties = new Dictionary<string, JsonElement>()
                 {
-                    { "location", JsonSerializer.SerializeToElement("bar") },
-                    { "unit", JsonSerializer.SerializeToElement("bar") },
+                    {
+                        "location",
+                        JsonSerializer.Deserialize<JsonElement>(
+                            """
+                            {
+                              "description": "The city and state, e.g. San Francisco, CA",
+                              "type": "string"
+                            }
+                            """
+                        )
+                    },
+                    {
+                        "unit",
+                        JsonSerializer.Deserialize<JsonElement>(
+                            """
+                            {
+                              "description": "Unit for the output - one of (celsius, fahrenheit)",
+                              "type": "string"
+                            }
+                            """
+                        )
+                    },
                 },
                 Required = ["location"],
             },
@@ -1395,6 +1446,23 @@ public class BetaResponseToolUnionTest : TestBase
                     Description = "description",
                 },
             ],
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<BetaResponseToolUnion>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void WaitTool20261101SerializationRoundtripWorks()
+    {
+        BetaResponseToolUnion value = new BetaWaitTool20261101()
+        {
+            CacheControl = new() { Ttl = Ttl.Ttl5m },
+            MaxWaitSeconds = 1,
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<BetaResponseToolUnion>(

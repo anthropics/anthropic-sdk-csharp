@@ -20,8 +20,8 @@ public sealed record class AnalyticsConnectorCoworkMetrics : JsonModel
 {
     /// <summary>
     /// Number of distinct Cowork sessions in which the connector was used. Approximate
-    /// (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where
-    /// a distinct count cannot be computed.
+    /// (typical error &lt;2%) in date-range mode. Null on aggregated rows where a
+    /// distinct count cannot be computed.
     /// </summary>
     public required long? DistinctSessionConnectorUsedCount
     {

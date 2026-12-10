@@ -15,17 +15,11 @@ public record class BetaManagedAgentsSessionEvent : ModelBase
 {
     public object? Value { get; } = null;
 
-    JsonElement? _element = null;
+    LazyJsonElement _element;
 
     public JsonElement Json
     {
-        get
-        {
-            return this._element ??= JsonSerializer.SerializeToElement(
-                this.Value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return this._element.Get(this.Value); }
     }
 
     public string ID
@@ -462,7 +456,7 @@ public record class BetaManagedAgentsSessionEvent : ModelBase
                 BetaManagedAgentsUserInterruptEvent _ => null,
                 BetaManagedAgentsUserToolConfirmationEvent _ => null,
                 BetaManagedAgentsUserCustomToolResultEvent _ => null,
-                BetaManagedAgentsAgentCustomToolUseEvent _ => null,
+                BetaManagedAgentsAgentCustomToolUseEvent x => x.EvaluatedPermission,
                 BetaManagedAgentsAgentMessageEvent _ => null,
                 BetaManagedAgentsAgentThinkingEvent _ => null,
                 BetaManagedAgentsAgentMcpToolUseEvent x => x.EvaluatedPermission,
@@ -517,7 +511,7 @@ public record class BetaManagedAgentsSessionEvent : ModelBase
                 BetaManagedAgentsUserInterruptEvent _ => null,
                 BetaManagedAgentsUserToolConfirmationEvent _ => null,
                 BetaManagedAgentsUserCustomToolResultEvent _ => null,
-                BetaManagedAgentsAgentCustomToolUseEvent _ => null,
+                BetaManagedAgentsAgentCustomToolUseEvent x => x.Evaluation,
                 BetaManagedAgentsAgentMessageEvent _ => null,
                 BetaManagedAgentsAgentThinkingEvent _ => null,
                 BetaManagedAgentsAgentMcpToolUseEvent x => x.Evaluation,
@@ -2999,10 +2993,18 @@ public record class BetaManagedAgentsSessionEvent : ModelBase
     }
 
     public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(this.Json),
-            ModelBase.ToStringSerializerOptions
+        FriendlyJsonPrinter.Redact(
+            JsonSerializer.Serialize(
+                FriendlyJsonPrinter.PrintValue(this.Json),
+                ModelBase.ToStringSerializerOptions
+            ),
+            "mcp_servers.url"
         );
+
+    internal override bool OwnsJson() => this._element.OwnsJson(this.Value);
+
+    internal void WriteTo(Utf8JsonWriter writer, JsonSerializerOptions options) =>
+        this._element.WriteTo(this.Value, writer, options);
 
     int VariantIndex()
     {
@@ -3063,7 +3065,7 @@ sealed class BetaManagedAgentsSessionEventConverter : JsonConverter<BetaManagedA
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {
@@ -3971,7 +3973,7 @@ sealed class BetaManagedAgentsSessionEventConverter : JsonConverter<BetaManagedA
         JsonSerializerOptions options
     )
     {
-        JsonSerializer.Serialize(writer, value.Json, options);
+        value.WriteTo(writer, options);
     }
 }
 

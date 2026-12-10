@@ -77,15 +77,7 @@ public class BetaMessageTest : TestBase
                 ServiceTier = Messages::BetaUsageServiceTier.Standard,
                 Speed = Messages::BetaUsageSpeed.Standard,
             },
-            InputTransformations =
-            [
-                new Messages::BetaThinkingDroppedInputTransformation()
-                {
-                    Path = "path",
-                    Reason =
-                        Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                },
-            ],
+            InputTransformations = [],
         };
 
         string expectedID = "msg_013Zva2CMHLNnXjNJJKqJ2EF";
@@ -151,15 +143,7 @@ public class BetaMessageTest : TestBase
             ServiceTier = Messages::BetaUsageServiceTier.Standard,
             Speed = Messages::BetaUsageSpeed.Standard,
         };
-        List<Messages::BetaInputTransformation> expectedInputTransformations =
-        [
-            new Messages::BetaThinkingDroppedInputTransformation()
-            {
-                Path = "path",
-                Reason =
-                    Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-            },
-        ];
+        List<Messages::BetaInputTransformation> expectedInputTransformations = [];
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedContainer, model.Container);
@@ -253,15 +237,7 @@ public class BetaMessageTest : TestBase
                 ServiceTier = Messages::BetaUsageServiceTier.Standard,
                 Speed = Messages::BetaUsageSpeed.Standard,
             },
-            InputTransformations =
-            [
-                new Messages::BetaThinkingDroppedInputTransformation()
-                {
-                    Path = "path",
-                    Reason =
-                        Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                },
-            ],
+            InputTransformations = [],
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -341,15 +317,7 @@ public class BetaMessageTest : TestBase
                 ServiceTier = Messages::BetaUsageServiceTier.Standard,
                 Speed = Messages::BetaUsageSpeed.Standard,
             },
-            InputTransformations =
-            [
-                new Messages::BetaThinkingDroppedInputTransformation()
-                {
-                    Path = "path",
-                    Reason =
-                        Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                },
-            ],
+            InputTransformations = [],
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -422,15 +390,7 @@ public class BetaMessageTest : TestBase
             ServiceTier = Messages::BetaUsageServiceTier.Standard,
             Speed = Messages::BetaUsageSpeed.Standard,
         };
-        List<Messages::BetaInputTransformation> expectedInputTransformations =
-        [
-            new Messages::BetaThinkingDroppedInputTransformation()
-            {
-                Path = "path",
-                Reason =
-                    Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-            },
-        ];
+        List<Messages::BetaInputTransformation> expectedInputTransformations = [];
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedContainer, deserialized.Container);
@@ -524,15 +484,7 @@ public class BetaMessageTest : TestBase
                 ServiceTier = Messages::BetaUsageServiceTier.Standard,
                 Speed = Messages::BetaUsageSpeed.Standard,
             },
-            InputTransformations =
-            [
-                new Messages::BetaThinkingDroppedInputTransformation()
-                {
-                    Path = "path",
-                    Reason =
-                        Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                },
-            ],
+            InputTransformations = [],
         };
 
         model.Validate();
@@ -904,15 +856,7 @@ public class BetaMessageTest : TestBase
                 ServiceTier = Messages::BetaUsageServiceTier.Standard,
                 Speed = Messages::BetaUsageSpeed.Standard,
             },
-            InputTransformations =
-            [
-                new Messages::BetaThinkingDroppedInputTransformation()
-                {
-                    Path = "path",
-                    Reason =
-                        Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                },
-            ],
+            InputTransformations = [],
         };
 
         Messages::BetaMessage copied = new(model);

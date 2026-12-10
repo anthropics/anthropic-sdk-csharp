@@ -12,16 +12,24 @@ public class BetaBashCodeExecutionToolResultBlockTest : TestBase
     {
         var model = new BetaBashCodeExecutionToolResultBlock
         {
-            Content = new BetaBashCodeExecutionToolResultError(
-                BetaBashCodeExecutionToolResultErrorErrorCode.InvalidToolInput
-            ),
+            Content = new BetaBashCodeExecutionResultBlock()
+            {
+                Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+                ReturnCode = 0,
+                Stderr = "",
+                Stdout = "Wrote 120 rows to report.csv\n",
+            },
             ToolUseID = "srvtoolu_c",
         };
 
         BetaBashCodeExecutionToolResultBlockContent expectedContent =
-            new BetaBashCodeExecutionToolResultError(
-                BetaBashCodeExecutionToolResultErrorErrorCode.InvalidToolInput
-            );
+            new BetaBashCodeExecutionResultBlock()
+            {
+                Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+                ReturnCode = 0,
+                Stderr = "",
+                Stdout = "Wrote 120 rows to report.csv\n",
+            };
         string expectedToolUseID = "srvtoolu_c";
         JsonElement expectedType = JsonSerializer.SerializeToElement(
             "bash_code_execution_tool_result"
@@ -37,9 +45,13 @@ public class BetaBashCodeExecutionToolResultBlockTest : TestBase
     {
         var model = new BetaBashCodeExecutionToolResultBlock
         {
-            Content = new BetaBashCodeExecutionToolResultError(
-                BetaBashCodeExecutionToolResultErrorErrorCode.InvalidToolInput
-            ),
+            Content = new BetaBashCodeExecutionResultBlock()
+            {
+                Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+                ReturnCode = 0,
+                Stderr = "",
+                Stdout = "Wrote 120 rows to report.csv\n",
+            },
             ToolUseID = "srvtoolu_c",
         };
 
@@ -57,9 +69,13 @@ public class BetaBashCodeExecutionToolResultBlockTest : TestBase
     {
         var model = new BetaBashCodeExecutionToolResultBlock
         {
-            Content = new BetaBashCodeExecutionToolResultError(
-                BetaBashCodeExecutionToolResultErrorErrorCode.InvalidToolInput
-            ),
+            Content = new BetaBashCodeExecutionResultBlock()
+            {
+                Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+                ReturnCode = 0,
+                Stderr = "",
+                Stdout = "Wrote 120 rows to report.csv\n",
+            },
             ToolUseID = "srvtoolu_c",
         };
 
@@ -71,9 +87,13 @@ public class BetaBashCodeExecutionToolResultBlockTest : TestBase
         Assert.NotNull(deserialized);
 
         BetaBashCodeExecutionToolResultBlockContent expectedContent =
-            new BetaBashCodeExecutionToolResultError(
-                BetaBashCodeExecutionToolResultErrorErrorCode.InvalidToolInput
-            );
+            new BetaBashCodeExecutionResultBlock()
+            {
+                Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+                ReturnCode = 0,
+                Stderr = "",
+                Stdout = "Wrote 120 rows to report.csv\n",
+            };
         string expectedToolUseID = "srvtoolu_c";
         JsonElement expectedType = JsonSerializer.SerializeToElement(
             "bash_code_execution_tool_result"
@@ -89,9 +109,13 @@ public class BetaBashCodeExecutionToolResultBlockTest : TestBase
     {
         var model = new BetaBashCodeExecutionToolResultBlock
         {
-            Content = new BetaBashCodeExecutionToolResultError(
-                BetaBashCodeExecutionToolResultErrorErrorCode.InvalidToolInput
-            ),
+            Content = new BetaBashCodeExecutionResultBlock()
+            {
+                Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+                ReturnCode = 0,
+                Stderr = "",
+                Stdout = "Wrote 120 rows to report.csv\n",
+            },
             ToolUseID = "srvtoolu_c",
         };
 
@@ -103,9 +127,13 @@ public class BetaBashCodeExecutionToolResultBlockTest : TestBase
     {
         var model = new BetaBashCodeExecutionToolResultBlock
         {
-            Content = new BetaBashCodeExecutionToolResultError(
-                BetaBashCodeExecutionToolResultErrorErrorCode.InvalidToolInput
-            ),
+            Content = new BetaBashCodeExecutionResultBlock()
+            {
+                Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+                ReturnCode = 0,
+                Stderr = "",
+                Stdout = "Wrote 120 rows to report.csv\n",
+            },
             ToolUseID = "srvtoolu_c",
         };
 
@@ -132,10 +160,10 @@ public class BetaBashCodeExecutionToolResultBlockContentTest : TestBase
     {
         BetaBashCodeExecutionToolResultBlockContent value = new BetaBashCodeExecutionResultBlock()
         {
-            Content = [new("file_id")],
+            Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
             ReturnCode = 0,
-            Stderr = "stderr",
-            Stdout = "stdout",
+            Stderr = "",
+            Stdout = "Wrote 120 rows to report.csv\n",
         };
         value.Validate();
     }
@@ -161,10 +189,10 @@ public class BetaBashCodeExecutionToolResultBlockContentTest : TestBase
     {
         BetaBashCodeExecutionToolResultBlockContent value = new BetaBashCodeExecutionResultBlock()
         {
-            Content = [new("file_id")],
+            Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
             ReturnCode = 0,
-            Stderr = "stderr",
-            Stdout = "stdout",
+            Stderr = "",
+            Stdout = "Wrote 120 rows to report.csv\n",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<BetaBashCodeExecutionToolResultBlockContent>(

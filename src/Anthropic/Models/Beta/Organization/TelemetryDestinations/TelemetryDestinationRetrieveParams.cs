@@ -13,7 +13,7 @@ namespace Anthropic.Models.Beta.Organization.TelemetryDestinations;
 /// <summary>
 /// Read a destination's configuration, state, and most recent delivery results.
 ///
-/// <para>See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-and-health)
+/// <para>See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health)
 /// to learn how the API delivers spans and when it disables a destination.</para>
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with

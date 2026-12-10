@@ -12,15 +12,33 @@ public class BetaWebSearchToolResultBlockTest : TestBase
     {
         var model = new BetaWebSearchToolResultBlock
         {
-            Content = new BetaWebSearchToolResultError(
-                BetaWebSearchToolResultErrorCode.InvalidToolInput
+            Content = new(
+                [
+                    new BetaWebSearchResultBlock()
+                    {
+                        EncryptedContent =
+                            "EqgfCioIARgBIiQ3YTAwMjY1Mi1mZjM5LTQ1NGUtODgxNC1kNjNjNTk1ZWI3Y2M",
+                        PageAge = "April 30, 2025",
+                        Title = "Claude Shannon - Wikipedia",
+                        Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+                    },
+                ]
             ),
             ToolUseID = "srvtoolu_c",
             Caller = new BetaDirectCaller(),
         };
 
-        BetaWebSearchToolResultBlockContent expectedContent = new BetaWebSearchToolResultError(
-            BetaWebSearchToolResultErrorCode.InvalidToolInput
+        BetaWebSearchToolResultBlockContent expectedContent = new(
+            [
+                new BetaWebSearchResultBlock()
+                {
+                    EncryptedContent =
+                        "EqgfCioIARgBIiQ3YTAwMjY1Mi1mZjM5LTQ1NGUtODgxNC1kNjNjNTk1ZWI3Y2M",
+                    PageAge = "April 30, 2025",
+                    Title = "Claude Shannon - Wikipedia",
+                    Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+                },
+            ]
         );
         string expectedToolUseID = "srvtoolu_c";
         JsonElement expectedType = JsonSerializer.SerializeToElement("web_search_tool_result");
@@ -37,8 +55,17 @@ public class BetaWebSearchToolResultBlockTest : TestBase
     {
         var model = new BetaWebSearchToolResultBlock
         {
-            Content = new BetaWebSearchToolResultError(
-                BetaWebSearchToolResultErrorCode.InvalidToolInput
+            Content = new(
+                [
+                    new BetaWebSearchResultBlock()
+                    {
+                        EncryptedContent =
+                            "EqgfCioIARgBIiQ3YTAwMjY1Mi1mZjM5LTQ1NGUtODgxNC1kNjNjNTk1ZWI3Y2M",
+                        PageAge = "April 30, 2025",
+                        Title = "Claude Shannon - Wikipedia",
+                        Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+                    },
+                ]
             ),
             ToolUseID = "srvtoolu_c",
             Caller = new BetaDirectCaller(),
@@ -58,8 +85,17 @@ public class BetaWebSearchToolResultBlockTest : TestBase
     {
         var model = new BetaWebSearchToolResultBlock
         {
-            Content = new BetaWebSearchToolResultError(
-                BetaWebSearchToolResultErrorCode.InvalidToolInput
+            Content = new(
+                [
+                    new BetaWebSearchResultBlock()
+                    {
+                        EncryptedContent =
+                            "EqgfCioIARgBIiQ3YTAwMjY1Mi1mZjM5LTQ1NGUtODgxNC1kNjNjNTk1ZWI3Y2M",
+                        PageAge = "April 30, 2025",
+                        Title = "Claude Shannon - Wikipedia",
+                        Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+                    },
+                ]
             ),
             ToolUseID = "srvtoolu_c",
             Caller = new BetaDirectCaller(),
@@ -72,8 +108,17 @@ public class BetaWebSearchToolResultBlockTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        BetaWebSearchToolResultBlockContent expectedContent = new BetaWebSearchToolResultError(
-            BetaWebSearchToolResultErrorCode.InvalidToolInput
+        BetaWebSearchToolResultBlockContent expectedContent = new(
+            [
+                new BetaWebSearchResultBlock()
+                {
+                    EncryptedContent =
+                        "EqgfCioIARgBIiQ3YTAwMjY1Mi1mZjM5LTQ1NGUtODgxNC1kNjNjNTk1ZWI3Y2M",
+                    PageAge = "April 30, 2025",
+                    Title = "Claude Shannon - Wikipedia",
+                    Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+                },
+            ]
         );
         string expectedToolUseID = "srvtoolu_c";
         JsonElement expectedType = JsonSerializer.SerializeToElement("web_search_tool_result");
@@ -90,8 +135,17 @@ public class BetaWebSearchToolResultBlockTest : TestBase
     {
         var model = new BetaWebSearchToolResultBlock
         {
-            Content = new BetaWebSearchToolResultError(
-                BetaWebSearchToolResultErrorCode.InvalidToolInput
+            Content = new(
+                [
+                    new BetaWebSearchResultBlock()
+                    {
+                        EncryptedContent =
+                            "EqgfCioIARgBIiQ3YTAwMjY1Mi1mZjM5LTQ1NGUtODgxNC1kNjNjNTk1ZWI3Y2M",
+                        PageAge = "April 30, 2025",
+                        Title = "Claude Shannon - Wikipedia",
+                        Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+                    },
+                ]
             ),
             ToolUseID = "srvtoolu_c",
             Caller = new BetaDirectCaller(),
@@ -105,8 +159,17 @@ public class BetaWebSearchToolResultBlockTest : TestBase
     {
         var model = new BetaWebSearchToolResultBlock
         {
-            Content = new BetaWebSearchToolResultError(
-                BetaWebSearchToolResultErrorCode.InvalidToolInput
+            Content = new(
+                [
+                    new BetaWebSearchResultBlock()
+                    {
+                        EncryptedContent =
+                            "EqgfCioIARgBIiQ3YTAwMjY1Mi1mZjM5LTQ1NGUtODgxNC1kNjNjNTk1ZWI3Y2M",
+                        PageAge = "April 30, 2025",
+                        Title = "Claude Shannon - Wikipedia",
+                        Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+                    },
+                ]
             ),
             ToolUseID = "srvtoolu_c",
         };
@@ -120,8 +183,17 @@ public class BetaWebSearchToolResultBlockTest : TestBase
     {
         var model = new BetaWebSearchToolResultBlock
         {
-            Content = new BetaWebSearchToolResultError(
-                BetaWebSearchToolResultErrorCode.InvalidToolInput
+            Content = new(
+                [
+                    new BetaWebSearchResultBlock()
+                    {
+                        EncryptedContent =
+                            "EqgfCioIARgBIiQ3YTAwMjY1Mi1mZjM5LTQ1NGUtODgxNC1kNjNjNTk1ZWI3Y2M",
+                        PageAge = "April 30, 2025",
+                        Title = "Claude Shannon - Wikipedia",
+                        Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+                    },
+                ]
             ),
             ToolUseID = "srvtoolu_c",
         };
@@ -134,8 +206,17 @@ public class BetaWebSearchToolResultBlockTest : TestBase
     {
         var model = new BetaWebSearchToolResultBlock
         {
-            Content = new BetaWebSearchToolResultError(
-                BetaWebSearchToolResultErrorCode.InvalidToolInput
+            Content = new(
+                [
+                    new BetaWebSearchResultBlock()
+                    {
+                        EncryptedContent =
+                            "EqgfCioIARgBIiQ3YTAwMjY1Mi1mZjM5LTQ1NGUtODgxNC1kNjNjNTk1ZWI3Y2M",
+                        PageAge = "April 30, 2025",
+                        Title = "Claude Shannon - Wikipedia",
+                        Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+                    },
+                ]
             ),
             ToolUseID = "srvtoolu_c",
 
@@ -152,8 +233,17 @@ public class BetaWebSearchToolResultBlockTest : TestBase
     {
         var model = new BetaWebSearchToolResultBlock
         {
-            Content = new BetaWebSearchToolResultError(
-                BetaWebSearchToolResultErrorCode.InvalidToolInput
+            Content = new(
+                [
+                    new BetaWebSearchResultBlock()
+                    {
+                        EncryptedContent =
+                            "EqgfCioIARgBIiQ3YTAwMjY1Mi1mZjM5LTQ1NGUtODgxNC1kNjNjNTk1ZWI3Y2M",
+                        PageAge = "April 30, 2025",
+                        Title = "Claude Shannon - Wikipedia",
+                        Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+                    },
+                ]
             ),
             ToolUseID = "srvtoolu_c",
             Caller = new BetaDirectCaller(),
@@ -172,8 +262,17 @@ public class BetaWebSearchToolResultBlockTest : TestBase
     {
         var model = new BetaWebSearchToolResultBlock
         {
-            Content = new BetaWebSearchToolResultError(
-                BetaWebSearchToolResultErrorCode.InvalidToolInput
+            Content = new(
+                [
+                    new BetaWebSearchResultBlock()
+                    {
+                        EncryptedContent =
+                            "EqgfCioIARgBIiQ3YTAwMjY1Mi1mZjM5LTQ1NGUtODgxNC1kNjNjNTk1ZWI3Y2M",
+                        PageAge = "April 30, 2025",
+                        Title = "Claude Shannon - Wikipedia",
+                        Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+                    },
+                ]
             ),
             ToolUseID = "srvtoolu_c",
 
@@ -189,8 +288,17 @@ public class BetaWebSearchToolResultBlockTest : TestBase
     {
         var model = new BetaWebSearchToolResultBlock
         {
-            Content = new BetaWebSearchToolResultError(
-                BetaWebSearchToolResultErrorCode.InvalidToolInput
+            Content = new(
+                [
+                    new BetaWebSearchResultBlock()
+                    {
+                        EncryptedContent =
+                            "EqgfCioIARgBIiQ3YTAwMjY1Mi1mZjM5LTQ1NGUtODgxNC1kNjNjNTk1ZWI3Y2M",
+                        PageAge = "April 30, 2025",
+                        Title = "Claude Shannon - Wikipedia",
+                        Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+                    },
+                ]
             ),
             ToolUseID = "srvtoolu_c",
             Caller = new BetaDirectCaller(),

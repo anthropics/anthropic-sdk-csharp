@@ -11,6 +11,8 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Anthropic.Core;
+using Anthropic.Core.Telemetry;
+using Anthropic.Exceptions;
 using Anthropic.Models.Beta.Files;
 using Anthropic.Models.Beta.Messages;
 using Anthropic.Services.Beta;
@@ -46,7 +48,7 @@ public static class AnthropicBetaClientExtensions
     /// <code>
     /// var options = new ChatOptions
     /// {
-    ///     ModelId = "claude-sonnet-4-5-20250929",
+    ///     ModelId = "claude-sonnet-5-5",
     ///     MaxOutputTokens = 4096,
     ///     Tools =
     ///     [
@@ -282,14 +284,18 @@ public static class AnthropicBetaClientExtensions
 
             List<BetaMessageParam> messageParams = CreateMessageParams(
                 messages,
+                options,
                 out List<BetaTextBlockParam>? systemMessages,
-                out bool hasHostedFiles
+                out bool hasHostedFiles,
+                out HashSet<string> historyBetas,
+                out ServerToolHistory.Keeper keeper
             );
             MessageCreateParams createParams = GetMessageCreateParams(
                 messageParams,
                 systemMessages,
                 options,
-                hasHostedFiles
+                hasHostedFiles,
+                historyBetas
             );
 
             // When thinking is enabled, the auto-increased max_tokens may exceed the
@@ -319,14 +325,19 @@ public static class AnthropicBetaClientExtensions
 
             var createResult = await messageService.Create(createParams, cancellationToken);
 
-            ChatMessage m = new(
-                ChatRole.Assistant,
-                [.. createResult.Content.Select(b => ContentBlockValueToAIContent(b.Value))]
-            )
+            ChatMessage m = new(ChatRole.Assistant, [])
             {
                 CreatedAt = DateTimeOffset.UtcNow,
                 MessageId = createResult.ID,
             };
+
+            foreach (var block in createResult.Content)
+            {
+                keeper.Start(block.Json);
+                m.Contents.Add(keeper.Keep(ContentBlockValueToAIContent(block.Value), block.Json));
+            }
+
+            keeper.Stop(createResult.StopReason?.Raw());
 
             return new(m)
             {
@@ -353,14 +364,18 @@ public static class AnthropicBetaClientExtensions
 
             List<BetaMessageParam> messageParams = CreateMessageParams(
                 messages,
+                options,
                 out List<BetaTextBlockParam>? systemMessages,
-                out bool hasHostedFiles
+                out bool hasHostedFiles,
+                out HashSet<string> historyBetas,
+                out ServerToolHistory.Keeper keeper
             );
             MessageCreateParams createParams = GetMessageCreateParams(
                 messageParams,
                 systemMessages,
                 options,
-                hasHostedFiles
+                hasHostedFiles,
+                historyBetas
             );
 
             string? messageId = null;
@@ -418,6 +433,7 @@ public static class AnthropicBetaClientExtensions
 
                     case BetaRawMessageDeltaEvent rawMessageDelta:
                         finishReason = ToFinishReason(rawMessageDelta.Delta.StopReason);
+                        keeper.Stop(rawMessageDelta.Delta.StopReason?.Raw());
                         if (rawMessageDelta.Usage is { } deltaUsage)
                         {
                             // https://platform.claude.com/docs/en/build-with-claude/streaming
@@ -439,6 +455,7 @@ public static class AnthropicBetaClientExtensions
                         break;
 
                     case BetaRawContentBlockStartEvent contentBlockStart:
+                        keeper.Start(contentBlockStart.ContentBlock.Json);
                         switch (contentBlockStart.ContentBlock.Value)
                         {
                             case BetaTextBlock text:
@@ -469,7 +486,7 @@ public static class AnthropicBetaClientExtensions
 
                             case BetaToolUseBlock toolUse:
                                 streamingFunctions ??= [];
-                                streamingFunctions[contentBlockStart.Index] = new()
+                                streamingFunctions[contentBlockStart.Index] = new(keeper)
                                 {
                                     CallId = toolUse.ID,
                                     Name = toolUse.Name,
@@ -479,14 +496,17 @@ public static class AnthropicBetaClientExtensions
 
                             case BetaServerToolUseBlock serverToolUse:
                                 streamingFunctions ??= [];
-                                streamingFunctions[contentBlockStart.Index] = new()
+                                streamingFunctions[contentBlockStart.Index] = new(keeper)
                                 {
-                                    CallId = serverToolUse.ID,
-                                    ServerToolName = serverToolUse.Name.Value(),
-                                    InitialInput = serverToolUse.Input is { Count: > 0 }
-                                        ? serverToolUse.Input
-                                        : null,
                                     RawRepresentation = serverToolUse,
+                                };
+                                break;
+
+                            case BetaMcpToolUseBlock mcpToolUse:
+                                streamingFunctions ??= [];
+                                streamingFunctions[contentBlockStart.Index] = new(keeper)
+                                {
+                                    RawRepresentation = mcpToolUse,
                                 };
                                 break;
 
@@ -495,13 +515,16 @@ public static class AnthropicBetaClientExtensions
                             case BetaCodeExecutionToolResultBlock:
                             case BetaBashCodeExecutionToolResultBlock:
                             case BetaTextEditorCodeExecutionToolResultBlock:
-                            case BetaMcpToolUseBlock:
+                            case BetaAdvisorToolResultBlock:
                             case BetaMcpToolResultBlock:
                             case BetaToolSearchToolResultBlock:
                             case BetaContainerUploadBlock:
                                 contents.Add(
-                                    ContentBlockValueToAIContent(
-                                        contentBlockStart.ContentBlock.Value
+                                    keeper.Keep(
+                                        ContentBlockValueToAIContent(
+                                            contentBlockStart.ContentBlock.Value
+                                        ),
+                                        contentBlockStart.ContentBlock.Json
                                     )
                                 );
                                 break;
@@ -646,16 +669,28 @@ public static class AnthropicBetaClientExtensions
 
         private static List<BetaMessageParam> CreateMessageParams(
             IEnumerable<ChatMessage> messages,
+            ChatOptions? options,
             out List<BetaTextBlockParam>? systemMessages,
-            out bool hasHostedFiles
+            out bool hasHostedFiles,
+            out HashSet<string> historyBetas,
+            out ServerToolHistory.Keeper keeper
         )
         {
             List<BetaMessageParam> messageParams = [];
             Dictionary<string, string>? toolsetNames = null;
             systemMessages = null;
             hasHostedFiles = false;
+            historyBetas = [];
 
-            foreach (ChatMessage message in NormalizeConsecutiveSystemMessages(messages))
+            List<ChatMessage> history = NormalizeConsecutiveSystemMessages(messages);
+            var serverToolBlocks = ServerToolHistory.GetSendableBlocks(
+                history,
+                options,
+                canAddBetas: true
+            );
+            keeper = new(serverToolBlocks.Keys);
+
+            foreach (ChatMessage message in history)
             {
                 if (message.Role == ChatRole.System)
                 {
@@ -712,6 +747,23 @@ public static class AnthropicBetaClientExtensions
                         case AIContent ac
                             when ac.RawRepresentation is BetaContentBlockParam rawContent:
                             contents.Add(rawContent);
+                            break;
+
+                        // The API takes server tool blocks in assistant messages only.
+                        case AIContent ac
+                            when message.Role == ChatRole.Assistant
+                                && serverToolBlocks.TryGetValue(ac, out JsonElement block):
+                            if (ServerToolHistory.GetRequiredBeta(block) is { } beta)
+                            {
+                                historyBetas.Add(beta);
+                            }
+
+                            contents.Add(
+                                JsonSerializer.Deserialize<BetaContentBlockParam>(
+                                    block,
+                                    ModelBase.SerializerOptions
+                                )!
+                            );
                             break;
 
                         case TextContent tc:
@@ -1219,7 +1271,8 @@ public static class AnthropicBetaClientExtensions
             List<BetaMessageParam> messages,
             List<BetaTextBlockParam>? systemMessages,
             ChatOptions? options,
-            bool hasHostedFiles
+            bool hasHostedFiles,
+            HashSet<string> historyBetas
         )
         {
             // Get the initial MessageCreateParams, either with a raw representation provided by the options
@@ -1266,6 +1319,24 @@ public static class AnthropicBetaClientExtensions
             if (hasHostedFiles)
             {
                 (betaHeaders ??= []).Add("files-api-2025-04-14");
+            }
+
+            // The API refuses some of the history's blocks without their beta. Add it unless the
+            // caller already asked for that beta with another date, such as mcp-client-2025-04-04.
+            foreach (string beta in historyBetas)
+            {
+                string anyVersion = beta.Substring(0, beta.Length - "yyyy-mm-dd".Length);
+
+                // A caller that sets MCP servers already sends an MCP beta, maybe in the client's
+                // headers, which createParams.Betas doesn't include.
+                bool callerSendsIt =
+                    (anyVersion == "mcp-client-" && createParams.McpServers is { Count: > 0 })
+                    || betaHeaders?.Any(b => b.StartsWith(anyVersion, StringComparison.Ordinal))
+                        is true;
+                if (!callerSendsIt)
+                {
+                    (betaHeaders ??= []).Add(beta);
+                }
             }
 
             // The context_management parameter is beta-gated: if a raw-representation
@@ -1347,6 +1418,7 @@ public static class AnthropicBetaClientExtensions
                     List<BetaRequestMcpServerUrlDefinition>? mcpServers =
                         createParams.McpServers?.ToList();
                     List<BetaSkillParams>? skills = null;
+                    HashSet<string?>? ownToolsetServers = null;
                     foreach (var tool in tools)
                     {
                         switch (tool)
@@ -1440,20 +1512,54 @@ public static class AnthropicBetaClientExtensions
 
                             case HostedMcpServerTool mcp:
                                 (betaHeaders ??= []).Add("mcp-client-2025-11-20");
-                                (mcpServers ??= []).Add(
-                                    mcp.AllowedTools is { Count: > 0 } allowedTools
-                                        ? new()
+
+                                ownToolsetServers ??=
+                                [
+                                    .. (createParams.Tools ?? [])
+                                        .Concat(
+                                            tools.OfType<BetaToolUnionAITool>().Select(t => t.Tool)
+                                        )
+                                        .Where(t => t.Json.Text("type") == "mcp_toolset")
+                                        .Select(t => t.Json.Text("mcp_server_name")),
+                                ];
+
+                                // Callers can refer to the server by the tool's name.
+                                string serverName =
+                                    ownToolsetServers.Contains(mcp.Name)
+                                    && !ownToolsetServers.Contains(mcp.ServerName)
+                                    && !(createParams.McpServers ?? [])
+                                        .Select(s => s.RawData.Text("name"))
+                                        .Concat(
+                                            tools
+                                                .OfType<HostedMcpServerTool>()
+                                                .Select(t => t.ServerName)
+                                        )
+                                        .Contains(mcp.Name)
+                                        ? mcp.Name
+                                        : mcp.ServerName;
+                                (mcpServers ??= []).Add(ToMcpServer(mcp, serverName));
+
+                                if (mcp.AllowedTools is { } allowedTools)
+                                {
+                                    (createdTools ??= []).Add(
+                                        new BetaMcpToolset(serverName)
                                         {
-                                            Name = mcp.Name,
-                                            Url = mcp.ServerAddress,
-                                            ToolConfiguration = new()
-                                            {
-                                                AllowedTools = [.. allowedTools],
-                                                Enabled = true,
-                                            },
+                                            DefaultConfig = new() { Enabled = false },
+                                            Configs = allowedTools
+                                                .Distinct()
+                                                .ToDictionary(
+                                                    name => name,
+                                                    _ => new BetaMcpToolConfig() { Enabled = true }
+                                                ),
                                         }
-                                        : new() { Name = mcp.Name, Url = mcp.ServerAddress }
-                                );
+                                    );
+                                }
+                                // The API takes one toolset per server, so the caller's own stands
+                                // in for one that would only name the server.
+                                else if (!ownToolsetServers.Contains(serverName))
+                                {
+                                    (createdTools ??= []).Add(new BetaMcpToolset(serverName));
+                                }
                                 break;
                         }
                     }
@@ -1677,6 +1783,57 @@ public static class AnthropicBetaClientExtensions
                 _ => new BetaThinkingConfigAdaptive(),
             };
 
+        private static BetaRequestMcpServerUrlDefinition ToMcpServer(
+            HostedMcpServerTool mcp,
+            string name
+        )
+        {
+            // The API runs MCP tools itself, with no step at which the caller could approve a call.
+            if (mcp.ApprovalMode is not (null or HostedMcpServerToolNeverRequireApprovalMode))
+            {
+                throw new AnthropicException(
+                    $"MCP server '{mcp.ServerName}' requires approval for tool calls, which isn't supported. "
+                        + "Set ApprovalMode to NeverRequire, and limit the tools with AllowedTools."
+                );
+            }
+
+            BetaRequestMcpServerUrlDefinition server = new()
+            {
+                Name = name,
+                Url = mcp.ServerAddress,
+            };
+
+            foreach (
+                KeyValuePair<string, string> header in mcp.Headers
+                    ?? Enumerable.Empty<KeyValuePair<string, string>>()
+            )
+            {
+                if (
+                    !string.Equals(header.Key, "Authorization", StringComparison.OrdinalIgnoreCase)
+                    || !AuthenticationHeaderValue.TryParse(
+                        header.Value,
+                        out AuthenticationHeaderValue? authorization
+                    )
+                    || !string.Equals(
+                        authorization.Scheme,
+                        "Bearer",
+                        StringComparison.OrdinalIgnoreCase
+                    )
+                    || authorization.Parameter is not { } token
+                )
+                {
+                    throw new AnthropicException(
+                        $"The '{header.Key}' header of MCP server '{mcp.ServerName}' can't be sent. "
+                            + "Only an 'Authorization' header with a 'Bearer' token is supported."
+                    );
+                }
+
+                server = server with { AuthorizationToken = token };
+            }
+
+            return server;
+        }
+
         private static MessageCreateParams AddMeaiHeaders(MessageCreateParams createParams)
         {
             Dictionary<string, JsonElement> mergedHeaders = new(
@@ -1778,8 +1935,6 @@ public static class AnthropicBetaClientExtensions
                 BetaStopReason.Refusal => ChatFinishReason.ContentFilter,
                 // Anything else (pause_turn, compaction, or a stop reason newer than this SDK) marks a turn
                 // the caller has to act on, so surface the wire value instead of folding it into Stop.
-                // Note that CreateMessageParams does not yet round-trip server-tool blocks, so re-sending a
-                // paused turn through this client restarts the server-side loop rather than resuming it.
                 _ => FromRaw(stopReason.Raw()),
             };
 
@@ -1861,7 +2016,20 @@ public static class AnthropicBetaClientExtensions
                     return new McpServerToolResultContent(mcpToolResult.ToolUseID)
                     {
                         Outputs = mcpToolResult.IsError
-                            ? [new ErrorContent(mcpToolResult.Content.Value?.ToString())]
+                            ?
+                            [
+                                new ErrorContent(
+                                    mcpToolResult.Content.Value switch
+                                    {
+                                        string s => s,
+                                        IReadOnlyList<BetaTextBlock> texts => string.Join(
+                                            "\n",
+                                            texts.Select(text => text.Text)
+                                        ),
+                                        _ => null,
+                                    }
+                                ),
+                            ]
                             : mcpToolResult.Content.Value switch
                             {
                                 string s => [new TextContent(s)],
@@ -2250,92 +2418,47 @@ public static class AnthropicBetaClientExtensions
 
         private static AIContent CreateStreamingToolCallContent(StreamingFunctionData functionData)
         {
-            if (functionData.ServerToolName is not Name serverToolName)
+            string arguments = functionData.Arguments.ToString();
+
+            BetaContentBlock? serverToolCall = functionData.RawRepresentation switch
             {
-                var fcc = FunctionCallContent.CreateFromParsedArguments(
-                    functionData.Arguments.ToString(),
-                    functionData.CallId,
-                    functionData.Name,
-                    json =>
-                        json.Length == 0
-                            ? null
-                            : (Dictionary<string, object?>?)
-                                JsonSerializer.Deserialize(
-                                    json,
-                                    AIJsonUtilities.DefaultOptions.GetTypeInfo(
-                                        typeof(Dictionary<string, object?>)
-                                    )
-                                )
+                BetaServerToolUseBlock serverToolUse => StreamedToolInput.WithMergedInput(
+                    serverToolUse,
+                    [arguments],
+                    BetaServerToolUseBlock.FromRawUnchecked
+                ),
+                BetaMcpToolUseBlock mcpToolUse => StreamedToolInput.WithMergedInput(
+                    mcpToolUse,
+                    [arguments],
+                    BetaMcpToolUseBlock.FromRawUnchecked
+                ),
+                _ => null,
+            };
+            if (serverToolCall is not null)
+            {
+                return functionData.Keeper.Keep(
+                    ContentBlockValueToAIContent(serverToolCall.Value),
+                    serverToolCall.Json
                 );
-                fcc.RawRepresentation = functionData.RawRepresentation;
-                return fcc;
             }
 
-            IReadOnlyDictionary<string, JsonElement>? input = functionData.InitialInput;
-            if (functionData.Arguments.Length > 0)
-            {
-                try
-                {
-                    input = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(
-                        functionData.Arguments.ToString()
-                    );
-                }
-                catch (JsonException) { }
-            }
-
-            switch (serverToolName)
-            {
-                case Name.WebSearch:
-                case Name.WebFetch:
-                    WebSearchToolCallContent wsc = new(functionData.CallId)
-                    {
-                        RawRepresentation = functionData.RawRepresentation,
-                    };
-                    if (
-                        input?.TryGetValue("query", out JsonElement queryElement) == true
-                        && queryElement.ValueKind == JsonValueKind.String
-                    )
-                    {
-                        (wsc.Queries ??= []).Add(queryElement.GetString()!);
-                    }
-
-                    return wsc;
-
-                case Name.CodeExecution:
-                case Name.BashCodeExecution:
-                case Name.TextEditorCodeExecution:
-                    CodeInterpreterToolCallContent cic = new(functionData.CallId)
-                    {
-                        RawRepresentation = functionData.RawRepresentation,
-                    };
-
-                    // CodeExecution (Python) uses "code"; Bash/TextEditor use "command".
-                    if (
-                        (
-                            input?.TryGetValue("code", out JsonElement codeElement) == true
-                            || input?.TryGetValue("command", out codeElement) == true
-                        )
-                        && codeElement.ValueKind == JsonValueKind.String
-                    )
-                    {
-                        string code = codeElement.GetString()!;
-                        string mediaType =
-                            serverToolName == Name.CodeExecution ? "text/x-python"
-                            : serverToolName == Name.BashCodeExecution ? "application/x-sh"
-                            : "text/plain";
-                        (cic.Inputs ??= []).Add(
-                            new DataContent(Encoding.UTF8.GetBytes(code), mediaType)
-                        );
-                    }
-
-                    return cic;
-
-                default:
-                    return new ToolCallContent(functionData.CallId)
-                    {
-                        RawRepresentation = functionData.RawRepresentation,
-                    };
-            }
+            var fcc = FunctionCallContent.CreateFromParsedArguments(
+                arguments,
+                functionData.CallId,
+                functionData.Name,
+                json =>
+                    json.Length == 0
+                        ? null
+                        : (Dictionary<string, object?>?)
+                            JsonSerializer.Deserialize(
+                                json,
+                                AIJsonUtilities.DefaultOptions.GetTypeInfo(
+                                    typeof(Dictionary<string, object?>)
+                                )
+                            )
+            );
+            fcc.RawRepresentation = functionData.RawRepresentation;
+            return fcc;
         }
 
         private static AIAnnotation? ToAIAnnotation(BetaTextCitation citation)
@@ -2404,12 +2527,11 @@ public static class AnthropicBetaClientExtensions
             return annotation;
         }
 
-        private sealed class StreamingFunctionData
+        private sealed class StreamingFunctionData(ServerToolHistory.Keeper keeper)
         {
+            public ServerToolHistory.Keeper Keeper { get; } = keeper;
             public string CallId { get; set; } = "";
             public string Name { get; set; } = "";
-            public Name? ServerToolName { get; set; }
-            public IReadOnlyDictionary<string, JsonElement>? InitialInput { get; set; }
             public object? RawRepresentation { get; set; }
             public StringBuilder Arguments { get; } = new();
         }

@@ -14,7 +14,7 @@ public class CitationPageLocationTest : TestBase
             CitedText = "The grass is green. The sky is blue.",
             DocumentIndex = 0,
             DocumentTitle = "My Document",
-            EndPageNumber = 0,
+            EndPageNumber = 2,
             FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
             StartPageNumber = 1,
         };
@@ -22,7 +22,7 @@ public class CitationPageLocationTest : TestBase
         string expectedCitedText = "The grass is green. The sky is blue.";
         long expectedDocumentIndex = 0;
         string expectedDocumentTitle = "My Document";
-        long expectedEndPageNumber = 0;
+        long expectedEndPageNumber = 2;
         string expectedFileID = "file_011CNha8iCJcU1wXNR6q4V8w";
         long expectedStartPageNumber = 1;
         JsonElement expectedType = JsonSerializer.SerializeToElement("page_location");
@@ -44,7 +44,7 @@ public class CitationPageLocationTest : TestBase
             CitedText = "The grass is green. The sky is blue.",
             DocumentIndex = 0,
             DocumentTitle = "My Document",
-            EndPageNumber = 0,
+            EndPageNumber = 2,
             FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
             StartPageNumber = 1,
         };
@@ -66,7 +66,7 @@ public class CitationPageLocationTest : TestBase
             CitedText = "The grass is green. The sky is blue.",
             DocumentIndex = 0,
             DocumentTitle = "My Document",
-            EndPageNumber = 0,
+            EndPageNumber = 2,
             FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
             StartPageNumber = 1,
         };
@@ -81,7 +81,7 @@ public class CitationPageLocationTest : TestBase
         string expectedCitedText = "The grass is green. The sky is blue.";
         long expectedDocumentIndex = 0;
         string expectedDocumentTitle = "My Document";
-        long expectedEndPageNumber = 0;
+        long expectedEndPageNumber = 2;
         string expectedFileID = "file_011CNha8iCJcU1wXNR6q4V8w";
         long expectedStartPageNumber = 1;
         JsonElement expectedType = JsonSerializer.SerializeToElement("page_location");
@@ -103,7 +103,7 @@ public class CitationPageLocationTest : TestBase
             CitedText = "The grass is green. The sky is blue.",
             DocumentIndex = 0,
             DocumentTitle = "My Document",
-            EndPageNumber = 0,
+            EndPageNumber = 2,
             FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
             StartPageNumber = 1,
         };
@@ -119,7 +119,7 @@ public class CitationPageLocationTest : TestBase
             CitedText = "The grass is green. The sky is blue.",
             DocumentIndex = 0,
             DocumentTitle = "My Document",
-            EndPageNumber = 0,
+            EndPageNumber = 2,
             FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
             StartPageNumber = 1,
         };

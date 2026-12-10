@@ -15,7 +15,7 @@ namespace Anthropic.Models.Beta.Organization.TelemetryDestinations;
 /// Changes to these fields don't change `updated_at`. The values can lag behind the
 /// latest deliveries.</para>
 ///
-/// <para>See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-and-health)
+/// <para>See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health)
 /// to learn how the API delivers spans and when it disables a destination.</para>
 /// </summary>
 [JsonConverter(
@@ -27,8 +27,10 @@ namespace Anthropic.Models.Beta.Organization.TelemetryDestinations;
 public sealed record class BetaTelemetryDestinationDeliveryHealth : JsonModel
 {
     /// <summary>
-    /// A message that describes the most recent failed delivery to the destination,
-    /// or `null` if no delivery has failed yet.
+    /// Deprecated: read `delivery_health.traces.last_error` instead.
+    ///
+    /// <para>A message that describes the most recent failed delivery to the destination,
+    /// or `null` if no delivery has failed yet.</para>
     ///
     /// <para>Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection
     /// failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status
@@ -40,7 +42,7 @@ public sealed record class BetaTelemetryDestinationDeliveryHealth : JsonModel
     /// delivery doesn't clear them. If `last_success_at` is later than `last_error_at`,
     /// a delivery has succeeded since this failure.</para>
     ///
-    /// <para>See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-errors)
+    /// <para>See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-errors)
     /// to learn the likely cause of each error.</para>
     /// </summary>
     public required string? LastError
@@ -54,8 +56,10 @@ public sealed record class BetaTelemetryDestinationDeliveryHealth : JsonModel
     }
 
     /// <summary>
-    /// Time of the failure that `last_error` describes. Changes together with `last_error`.
-    /// Null until a delivery first fails.
+    /// Deprecated: read `delivery_health.traces.last_error_at` instead.
+    ///
+    /// <para>Time of the failure that `last_error` describes. Changes together with
+    /// `last_error`. Null until a delivery first fails.</para>
     /// </summary>
     public required DateTimeOffset? LastErrorAt
     {
@@ -68,8 +72,10 @@ public sealed record class BetaTelemetryDestinationDeliveryHealth : JsonModel
     }
 
     /// <summary>
-    /// Time of the most recent successful delivery to the destination, or `null`
-    /// if no delivery has succeeded yet.
+    /// Deprecated: read `delivery_health.traces.last_success_at` instead.
+    ///
+    /// <para>Time of the most recent successful delivery to the destination, or `null`
+    /// if no delivery has succeeded yet.</para>
     /// </summary>
     public required DateTimeOffset? LastSuccessAt
     {
@@ -81,12 +87,28 @@ public sealed record class BetaTelemetryDestinationDeliveryHealth : JsonModel
         init { this._rawData.Set("last_success_at", value); }
     }
 
+    /// <summary>
+    /// The most recent results of the deliveries of spans to this destination.
+    /// </summary>
+    public required BetaTelemetryDestinationSignalDeliveryHealth Traces
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<BetaTelemetryDestinationSignalDeliveryHealth>(
+                "traces"
+            );
+        }
+        init { this._rawData.Set("traces", value); }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
         _ = this.LastError;
         _ = this.LastErrorAt;
         _ = this.LastSuccessAt;
+        this.Traces.Validate();
     }
 
     public BetaTelemetryDestinationDeliveryHealth() { }

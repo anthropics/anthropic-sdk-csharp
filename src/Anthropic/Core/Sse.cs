@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Net.Http;
 using System.Net.ServerSentEvents;
 using System.Runtime.CompilerServices;
@@ -10,17 +12,19 @@ namespace Anthropic.Core;
 
 static class Sse
 {
+    internal static IAsyncEnumerable<T> Enumerate<T>(
+        HttpResponseMessage response,
+        CancellationToken cancellationToken = default
+    ) => Enumerate<T>(response, null, cancellationToken: cancellationToken);
+
     internal static async IAsyncEnumerable<T> Enumerate<T>(
         HttpResponseMessage response,
+        TimeSpan? idleTimeout,
         [EnumeratorCancellation] CancellationToken cancellationToken = default
     )
     {
-        using var stream = await response
-            .Content.ReadAsStreamAsync(
-#if NET
-                cancellationToken
-#endif
-            )
+        using var stream = await ResponseStream
+            .Open(response, idleTimeout, cancellationToken)
             .ConfigureAwait(false);
 
         await foreach (var item in SseParser.Create(stream).EnumerateAsync(cancellationToken))
@@ -36,7 +40,15 @@ static class Sse
                     continue;
                 case "error":
                     throw new AnthropicSseException(
-                        string.Format("SSE error returned from server: '{0}'", item.Data)
+                        AnthropicServiceException.FormatMessage(
+                            null,
+                            WrappedJsonSerializer.ParseOrDefault(item.Data),
+                            item.Data,
+                            response.Headers.TryGetValues("request-id", out var requestIDValues)
+                                ? Enumerable.FirstOrDefault(requestIDValues)
+                                : null,
+                            response.RequestMessage?.RequestUri?.AbsolutePath
+                        )
                     )
                     {
                         Body = WrappedJsonSerializer.ParseOrDefault(item.Data),

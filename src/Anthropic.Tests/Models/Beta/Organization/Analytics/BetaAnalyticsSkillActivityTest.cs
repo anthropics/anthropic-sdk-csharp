@@ -28,6 +28,7 @@ public class BetaAnalyticsSkillActivityTest : TestBase
                 Powerpoint = new(0),
                 Word = new(0),
             },
+            PluginID = "plugin_id",
             ShareStatus = ShareStatus.Organization,
             SkillDisplayName = "skill_display_name",
             SkillName = "skill_name",
@@ -54,6 +55,7 @@ public class BetaAnalyticsSkillActivityTest : TestBase
             Powerpoint = new(0),
             Word = new(0),
         };
+        string expectedPluginID = "plugin_id";
         ApiEnum<string, ShareStatus> expectedShareStatus = ShareStatus.Organization;
         string expectedSkillDisplayName = "skill_display_name";
         string expectedSkillName = "skill_name";
@@ -77,6 +79,7 @@ public class BetaAnalyticsSkillActivityTest : TestBase
         Assert.Equal(expectedEstimatedOverageSpend, model.EstimatedOverageSpend);
         Assert.Equal(expectedInvocationCount, model.InvocationCount);
         Assert.Equal(expectedOfficeMetrics, model.OfficeMetrics);
+        Assert.Equal(expectedPluginID, model.PluginID);
         Assert.Equal(expectedShareStatus, model.ShareStatus);
         Assert.Equal(expectedSkillDisplayName, model.SkillDisplayName);
         Assert.Equal(expectedSkillName, model.SkillName);
@@ -108,6 +111,7 @@ public class BetaAnalyticsSkillActivityTest : TestBase
                 Powerpoint = new(0),
                 Word = new(0),
             },
+            PluginID = "plugin_id",
             ShareStatus = ShareStatus.Organization,
             SkillDisplayName = "skill_display_name",
             SkillName = "skill_name",
@@ -148,6 +152,7 @@ public class BetaAnalyticsSkillActivityTest : TestBase
                 Powerpoint = new(0),
                 Word = new(0),
             },
+            PluginID = "plugin_id",
             ShareStatus = ShareStatus.Organization,
             SkillDisplayName = "skill_display_name",
             SkillName = "skill_name",
@@ -181,6 +186,7 @@ public class BetaAnalyticsSkillActivityTest : TestBase
             Powerpoint = new(0),
             Word = new(0),
         };
+        string expectedPluginID = "plugin_id";
         ApiEnum<string, ShareStatus> expectedShareStatus = ShareStatus.Organization;
         string expectedSkillDisplayName = "skill_display_name";
         string expectedSkillName = "skill_name";
@@ -204,6 +210,7 @@ public class BetaAnalyticsSkillActivityTest : TestBase
         Assert.Equal(expectedEstimatedOverageSpend, deserialized.EstimatedOverageSpend);
         Assert.Equal(expectedInvocationCount, deserialized.InvocationCount);
         Assert.Equal(expectedOfficeMetrics, deserialized.OfficeMetrics);
+        Assert.Equal(expectedPluginID, deserialized.PluginID);
         Assert.Equal(expectedShareStatus, deserialized.ShareStatus);
         Assert.Equal(expectedSkillDisplayName, deserialized.SkillDisplayName);
         Assert.Equal(expectedSkillName, deserialized.SkillName);
@@ -235,6 +242,7 @@ public class BetaAnalyticsSkillActivityTest : TestBase
                 Powerpoint = new(0),
                 Word = new(0),
             },
+            PluginID = "plugin_id",
             ShareStatus = ShareStatus.Organization,
             SkillDisplayName = "skill_display_name",
             SkillName = "skill_name",
@@ -269,6 +277,7 @@ public class BetaAnalyticsSkillActivityTest : TestBase
                 Powerpoint = new(0),
                 Word = new(0),
             },
+            PluginID = "plugin_id",
             ShareStatus = ShareStatus.Organization,
             SkillDisplayName = "skill_display_name",
             SkillName = "skill_name",
@@ -307,6 +316,7 @@ public class BetaAnalyticsSkillActivityTest : TestBase
                 Powerpoint = new(0),
                 Word = new(0),
             },
+            PluginID = "plugin_id",
             ShareStatus = ShareStatus.Organization,
             SkillDisplayName = "skill_display_name",
             SkillName = "skill_name",
@@ -336,6 +346,7 @@ public class BetaAnalyticsSkillActivityTest : TestBase
                 Powerpoint = new(0),
                 Word = new(0),
             },
+            PluginID = "plugin_id",
             ShareStatus = ShareStatus.Organization,
             SkillDisplayName = "skill_display_name",
             SkillName = "skill_name",
@@ -380,6 +391,7 @@ public class BetaAnalyticsSkillActivityTest : TestBase
                 Powerpoint = new(0),
                 Word = new(0),
             },
+            PluginID = "plugin_id",
             ShareStatus = ShareStatus.Organization,
             SkillDisplayName = "skill_display_name",
             SkillName = "skill_name",
@@ -415,6 +427,7 @@ public class BetaAnalyticsSkillActivityTest : TestBase
                 Powerpoint = new(0),
                 Word = new(0),
             },
+            PluginID = "plugin_id",
             ShareStatus = ShareStatus.Organization,
             SkillDisplayName = "skill_display_name",
             SkillName = "skill_name",

@@ -35,8 +35,9 @@ public record class MessageCreateParams : ParamsBase
     /// <summary>
     /// The maximum number of tokens to generate before stopping.
     ///
-    /// <para>Note that our models may stop _before_ reaching this maximum. This parameter
-    /// only specifies the absolute maximum number of tokens to generate.</para>
+    /// <para>Note that our models may stop _before_ reaching this maximum. The limit
+    /// applies to each call to the requested model. A request that uses server tools
+    /// can call the model more than once, so `usage.output_tokens` can exceed `max_tokens`.</para>
     ///
     /// <para>Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pre-warming-the-cache)
     /// without generating a response.</para>
@@ -383,12 +384,12 @@ public record class MessageCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// Deprecated: Use `output_config.format` instead. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
-    ///
-    /// <para>A schema to specify Claude's output format in responses. This parameter
-    /// will be removed in a future release.</para>
+    /// A schema to specify Claude's output format in responses. `output_config.format`
+    /// replaces this parameter. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
     /// </summary>
-    [System::Obsolete("deprecated")]
+    [System::Obsolete(
+        "Use `output_config.format` instead. This parameter will be removed in a future release."
+    )]
     public BetaJsonOutputFormat? OutputFormat
     {
         get
@@ -429,8 +430,8 @@ public record class MessageCreateParams : ParamsBase
     /// <summary>
     /// The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
     ///
-    /// <para>Some models require the `fast-mode-2026-02-01` beta header for any `speed`
-    /// value. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode)
+    /// <para>Some models require the `fast-mode-2026-02-01` beta header when `speed`
+    /// is `"fast"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode)
     /// for which models.</para>
     /// </summary>
     public ApiEnum<string, Speed>? Speed
@@ -769,20 +770,24 @@ public record class MessageCreateParams : ParamsBase
     }
 
     public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(
-                new Dictionary<string, JsonElement>()
-                {
-                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
-                    ),
-                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
-                    ),
-                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
-                }
+        FriendlyJsonPrinter.Redact(
+            JsonSerializer.Serialize(
+                FriendlyJsonPrinter.PrintValue(
+                    new Dictionary<string, JsonElement>()
+                    {
+                        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
+                            JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
+                        ),
+                        ["QueryData"] = FriendlyJsonPrinter.PrintValue(
+                            JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
+                        ),
+                        ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
+                    }
+                ),
+                ModelBase.ToStringSerializerOptions
             ),
-            ModelBase.ToStringSerializerOptions
+            "mcp_servers.url",
+            "mcp_servers.authorization_token"
         );
 
     public virtual bool Equals(MessageCreateParams? other)
@@ -836,17 +841,11 @@ public record class Container : ModelBase
 {
     public object? Value { get; } = null;
 
-    JsonElement? _element = null;
+    LazyJsonElement _element;
 
     public JsonElement Json
     {
-        get
-        {
-            return this._element ??= JsonSerializer.SerializeToElement(
-                this.Value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return this._element.Get(this.Value); }
     }
 
     public Container(BetaContainerParams value, JsonElement? element = null)
@@ -1023,6 +1022,11 @@ public record class Container : ModelBase
             ModelBase.ToStringSerializerOptions
         );
 
+    internal override bool OwnsJson() => this._element.OwnsJson(this.Value);
+
+    internal void WriteTo(Utf8JsonWriter writer, JsonSerializerOptions options) =>
+        this._element.WriteTo(this.Value, writer, options);
+
     int VariantIndex()
     {
         return this.Value switch
@@ -1042,7 +1046,7 @@ sealed class ContainerConverter : JsonConverter<Container?>
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         try
         {
             var deserialized = JsonSerializer.Deserialize<BetaContainerParams>(element, options);
@@ -1079,7 +1083,13 @@ sealed class ContainerConverter : JsonConverter<Container?>
         JsonSerializerOptions options
     )
     {
-        JsonSerializer.Serialize(writer, value?.Json, options);
+        if (value == null)
+        {
+            writer.WriteNullValue();
+            return;
+        }
+
+        value.WriteTo(writer, options);
     }
 }
 
@@ -1108,17 +1118,11 @@ public record class FallbackCreditToken : ModelBase
 {
     public object? Value { get; } = null;
 
-    JsonElement? _element = null;
+    LazyJsonElement _element;
 
     public JsonElement Json
     {
-        get
-        {
-            return this._element ??= JsonSerializer.SerializeToElement(
-                this.Value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return this._element.Get(this.Value); }
     }
 
     public FallbackCreditToken(string value, JsonElement? element = null)
@@ -1303,6 +1307,11 @@ public record class FallbackCreditToken : ModelBase
             ModelBase.ToStringSerializerOptions
         );
 
+    internal override bool OwnsJson() => this._element.OwnsJson(this.Value);
+
+    internal void WriteTo(Utf8JsonWriter writer, JsonSerializerOptions options) =>
+        this._element.WriteTo(this.Value, writer, options);
+
     int VariantIndex()
     {
         return this.Value switch
@@ -1322,7 +1331,7 @@ sealed class FallbackCreditTokenConverter : JsonConverter<FallbackCreditToken?>
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         try
         {
             var deserialized = JsonSerializer.Deserialize<BetaFallbackCreditTokenParam>(
@@ -1362,7 +1371,13 @@ sealed class FallbackCreditTokenConverter : JsonConverter<FallbackCreditToken?>
         JsonSerializerOptions options
     )
     {
-        JsonSerializer.Serialize(writer, value?.Json, options);
+        if (value == null)
+        {
+            writer.WriteNullValue();
+            return;
+        }
+
+        value.WriteTo(writer, options);
     }
 }
 
@@ -1420,8 +1435,8 @@ sealed class ServiceTierConverter : JsonConverter<ServiceTier>
 /// <summary>
 /// The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
 ///
-/// <para>Some models require the `fast-mode-2026-02-01` beta header for any `speed`
-/// value. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode)
+/// <para>Some models require the `fast-mode-2026-02-01` beta header when `speed`
+/// is `"fast"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode)
 /// for which models.</para>
 /// </summary>
 [JsonConverter(typeof(SpeedConverter))]
@@ -1475,17 +1490,11 @@ public record class MessageCreateParamsSystem : ModelBase
 {
     public object? Value { get; } = null;
 
-    JsonElement? _element = null;
+    LazyJsonElement _element;
 
     public JsonElement Json
     {
-        get
-        {
-            return this._element ??= JsonSerializer.SerializeToElement(
-                this.Value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return this._element.Get(this.Value); }
     }
 
     public MessageCreateParamsSystem(string value, JsonElement? element = null)
@@ -1679,6 +1688,11 @@ public record class MessageCreateParamsSystem : ModelBase
             ModelBase.ToStringSerializerOptions
         );
 
+    internal override bool OwnsJson() => this._element.OwnsJson(this.Value);
+
+    internal void WriteTo(Utf8JsonWriter writer, JsonSerializerOptions options) =>
+        this._element.WriteTo(this.Value, writer, options);
+
     int VariantIndex()
     {
         return this.Value switch
@@ -1698,7 +1712,7 @@ sealed class MessageCreateParamsSystemConverter : JsonConverter<MessageCreatePar
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         try
         {
             var deserialized = JsonSerializer.Deserialize<string>(element, options);
@@ -1741,6 +1755,6 @@ sealed class MessageCreateParamsSystemConverter : JsonConverter<MessageCreatePar
         JsonSerializerOptions options
     )
     {
-        JsonSerializer.Serialize(writer, value.Json, options);
+        value.WriteTo(writer, options);
     }
 }

@@ -111,7 +111,8 @@ public record class WorkspaceCreateParams : ParamsBase
     /// ID of a user profile to attach to the Workspace. Every inference request through
     /// the Workspace must then name this user profile; the API rejects a request
     /// that names none or a different one. The user profile can't be replaced or
-    /// removed later; only deleting the user profile clears it.
+    /// removed later, and it can't be deleted until every Workspace that has it
+    /// is archived.
     /// </summary>
     public string? UserProfileID
     {

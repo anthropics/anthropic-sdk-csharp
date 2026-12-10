@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Text.Json;
 using Anthropic.Core;
 using Anthropic.Exceptions;
@@ -329,6 +331,32 @@ public class ClearToolInputsTest : TestBase
 
         Assert.Equal(value, deserialized);
     }
+
+#if NET
+    [Fact]
+    public void StringsSerializationWithoutCopyWorks()
+    {
+        string text = new('a', 1_000_000);
+        using var writer = new Utf8JsonWriter(Stream.Null);
+        // Grows the writer's buffer, so that its growth isn't counted below.
+        JsonSerializer.Serialize(
+            writer,
+            new ClearToolInputs(new List<string> { text }),
+            ModelBase.SerializerOptions
+        );
+        writer.Reset();
+        ClearToolInputs value = new(new List<string> { text });
+        long allocatedBefore = GC.GetAllocatedBytesForCurrentThread();
+
+        JsonSerializer.Serialize(writer, value, ModelBase.SerializerOptions);
+
+        Assert.InRange(
+            GC.GetAllocatedBytesForCurrentThread() - allocatedBefore,
+            0,
+            text.Length - 1
+        );
+    }
+#endif
 }
 
 public class TriggerTest : TestBase

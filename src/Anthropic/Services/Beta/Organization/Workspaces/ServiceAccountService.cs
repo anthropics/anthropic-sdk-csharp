@@ -13,7 +13,7 @@ namespace Anthropic.Services.Beta.Organization.Workspaces;
 /// <inheritdoc/>
 public sealed class ServiceAccountService : IServiceAccountService
 {
-    readonly Lazy<IServiceAccountServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<ServiceAccountServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IServiceAccountServiceWithRawResponse WithRawResponse
@@ -44,10 +44,10 @@ public sealed class ServiceAccountService : IServiceAccountService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -72,10 +72,10 @@ public sealed class ServiceAccountService : IServiceAccountService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Update(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.UpdateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -100,10 +100,10 @@ public sealed class ServiceAccountService : IServiceAccountService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -124,10 +124,10 @@ public sealed class ServiceAccountService : IServiceAccountService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Add(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.AddCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -146,10 +146,10 @@ public sealed class ServiceAccountService : IServiceAccountService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Remove(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RemoveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -193,6 +193,14 @@ public sealed class ServiceAccountServiceWithRawResponse : IServiceAccountServic
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<
+        ServiceAccountRetrieveParams,
+        ServiceAccounts::BetaServiceAccountWorkspaceMember
+    > RetrieveCall(ServiceAccountRetrieveParams parameters)
+    {
         if (parameters.ServiceAccountID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.ServiceAccountID' cannot be null");
@@ -213,10 +221,10 @@ public sealed class ServiceAccountServiceWithRawResponse : IServiceAccountServic
                 ),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaServiceAccountWorkspaceMember = await response
                     .Deserialize<ServiceAccounts::BetaServiceAccountWorkspaceMember>(token)
@@ -252,6 +260,14 @@ public sealed class ServiceAccountServiceWithRawResponse : IServiceAccountServic
         CancellationToken cancellationToken = default
     )
     {
+        return await this.UpdateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<
+        ServiceAccountUpdateParams,
+        ServiceAccounts::BetaServiceAccountWorkspaceMember
+    > UpdateCall(ServiceAccountUpdateParams parameters)
+    {
         if (parameters.ServiceAccountID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.ServiceAccountID' cannot be null");
@@ -272,10 +288,10 @@ public sealed class ServiceAccountServiceWithRawResponse : IServiceAccountServic
                 ),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaServiceAccountWorkspaceMember = await response
                     .Deserialize<ServiceAccounts::BetaServiceAccountWorkspaceMember>(token)
@@ -311,6 +327,13 @@ public sealed class ServiceAccountServiceWithRawResponse : IServiceAccountServic
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ServiceAccountListParams, ServiceAccountListPage> ListCall(
+        ServiceAccountListParams parameters
+    )
+    {
         if (parameters.WorkspaceID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.WorkspaceID' cannot be null");
@@ -324,10 +347,10 @@ public sealed class ServiceAccountServiceWithRawResponse : IServiceAccountServic
             SpanName = "anthropic.organization.workspaces.service_accounts.list",
             SpanResourceIds = [new("anthropic.organization.workspace.id", parameters.WorkspaceID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<ServiceAccountListPageResponse>(token)
@@ -336,7 +359,11 @@ public sealed class ServiceAccountServiceWithRawResponse : IServiceAccountServic
                 {
                     page.Validate();
                 }
-                return new ServiceAccountListPage(this, parameters, page);
+                return new ServiceAccountListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }
@@ -359,6 +386,14 @@ public sealed class ServiceAccountServiceWithRawResponse : IServiceAccountServic
         CancellationToken cancellationToken = default
     )
     {
+        return await this.AddCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<
+        ServiceAccountAddParams,
+        ServiceAccounts::BetaServiceAccountWorkspaceMember
+    > AddCall(ServiceAccountAddParams parameters)
+    {
         if (parameters.WorkspaceID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.WorkspaceID' cannot be null");
@@ -372,10 +407,10 @@ public sealed class ServiceAccountServiceWithRawResponse : IServiceAccountServic
             SpanName = "anthropic.organization.workspaces.service_accounts.add",
             SpanResourceIds = [new("anthropic.organization.workspace.id", parameters.WorkspaceID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaServiceAccountWorkspaceMember = await response
                     .Deserialize<ServiceAccounts::BetaServiceAccountWorkspaceMember>(token)
@@ -411,6 +446,13 @@ public sealed class ServiceAccountServiceWithRawResponse : IServiceAccountServic
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RemoveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ServiceAccountRemoveParams, ServiceAccountRemoveResponse> RemoveCall(
+        ServiceAccountRemoveParams parameters
+    )
+    {
         if (parameters.ServiceAccountID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.ServiceAccountID' cannot be null");
@@ -431,10 +473,10 @@ public sealed class ServiceAccountServiceWithRawResponse : IServiceAccountServic
                 ),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var serviceAccount = await response
                     .Deserialize<ServiceAccountRemoveResponse>(token)

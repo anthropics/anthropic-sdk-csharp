@@ -64,8 +64,13 @@ public class AnthropicBetaTest : TestBase
     [InlineData(AnthropicBeta.Skills2025_10_02)]
     [InlineData(AnthropicBeta.CacheDiagnosis2026_04_07)]
     [InlineData(AnthropicBeta.CEUserManagement2026_07_13)]
+    [InlineData(AnthropicBeta.AdminIPAllowlist2026_10_22)]
     [InlineData(AnthropicBeta.CEClaudeCodeManagedSettings2026_10_06)]
+    [InlineData(AnthropicBeta.CEConnectors2026_09_16)]
+    [InlineData(AnthropicBeta.CEProjectTags2026_10_09)]
     [InlineData(AnthropicBeta.Efs2026_10_01)]
+    [InlineData(AnthropicBeta.GoogleManagedDataControls2026_09_01)]
+    [InlineData(AnthropicBeta.PlatformEfsAttestation2026_11_05)]
     [InlineData(AnthropicBeta.UserProfilesBilling2026_10_01)]
     public void Validation_Works(AnthropicBeta rawValue)
     {
@@ -180,11 +185,28 @@ public class AnthropicBetaTest : TestBase
     [InlineData(AnthropicBeta.CacheDiagnosis2026_04_07, 54, "cache-diagnosis-2026-04-07")]
     [InlineData(AnthropicBeta.CEUserManagement2026_07_13, 55, "ce-user-management-2026-07-13")]
     [InlineData(
+        AnthropicBeta.AdminIPAllowlist2026_10_22,
+        849924627,
+        "admin-ip-allowlist-2026-10-22"
+    )]
+    [InlineData(
         AnthropicBeta.CEClaudeCodeManagedSettings2026_10_06,
         56,
         "ce-claude-code-managed-settings-2026-10-06"
     )]
+    [InlineData(AnthropicBeta.CEConnectors2026_09_16, 1826618460, "ce-connectors-2026-09-16")]
+    [InlineData(AnthropicBeta.CEProjectTags2026_10_09, 316274497, "ce-project-tags-2026-10-09")]
     [InlineData(AnthropicBeta.Efs2026_10_01, 79987699, "efs-2026-10-01")]
+    [InlineData(
+        AnthropicBeta.GoogleManagedDataControls2026_09_01,
+        106673710,
+        "google-managed-data-controls-2026-09-01"
+    )]
+    [InlineData(
+        AnthropicBeta.PlatformEfsAttestation2026_11_05,
+        937348647,
+        "platform-efs-attestation-2026-11-05"
+    )]
     [InlineData(
         AnthropicBeta.UserProfilesBilling2026_10_01,
         57,

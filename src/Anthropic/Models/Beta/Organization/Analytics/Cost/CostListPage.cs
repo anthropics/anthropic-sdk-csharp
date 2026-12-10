@@ -13,12 +13,38 @@ namespace Anthropic.Models.Beta.Organization.Analytics.Cost;
 /// <summary>
 /// A single page from the paginated endpoint that <see cref="ICostService.List(CostListParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class CostListPage(
-    ICostServiceWithRawResponse service,
-    CostListParams parameters,
-    CostListPageResponse response
-) : IPage<BetaAnalyticsCostItem>
+public sealed class CostListPage : IPage<BetaAnalyticsCostItem>
 {
+    readonly CostListParams parameters;
+    readonly CostListPageResponse response;
+    readonly Func<CostListParams, CancellationToken, Task<CostListPage>> getPage;
+
+    public CostListPage(
+        ICostServiceWithRawResponse service,
+        CostListParams parameters,
+        CostListPageResponse response
+    )
+        : this(
+            parameters,
+            response,
+            async (next, token) =>
+            {
+                using var nextResponse = await service.List(next, token).ConfigureAwait(false);
+                return await nextResponse.Deserialize(token).ConfigureAwait(false);
+            }
+        ) { }
+
+    internal CostListPage(
+        CostListParams parameters,
+        CostListPageResponse response,
+        Func<CostListParams, CancellationToken, Task<CostListPage>> getPage
+    )
+    {
+        this.parameters = parameters;
+        this.response = response;
+        this.getPage = getPage;
+    }
+
     /// <inheritdoc/>
     public IReadOnlyList<BetaAnalyticsCostItem> Items
     {
@@ -54,10 +80,8 @@ public sealed class CostListPage(
     {
         var nextCursor =
             response.NextPage ?? throw new InvalidOperationException("Cannot request next page");
-        using var nextResponse = await service
-            .List(parameters with { Page = nextCursor }, cancellationToken)
+        return await getPage(parameters with { Page = nextCursor }, cancellationToken)
             .ConfigureAwait(false);
-        return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

@@ -39,6 +39,8 @@ public interface IOrganizationService
 
     Organization::IExternalStorageService ExternalStorage { get; }
 
+    Organization::IProviderService Providers { get; }
+
     Organization::IUserService Users { get; }
 
     Organization::IWorkspaceService Workspaces { get; }
@@ -46,6 +48,8 @@ public interface IOrganizationService
     Organization::IRateLimitService RateLimits { get; }
 
     Organization::IComplianceSettingService ComplianceSettings { get; }
+
+    Organization::IIPAllowlistService IPAllowlist { get; }
 
     Organization::IAnalyticsService Analytics { get; }
 
@@ -59,9 +63,17 @@ public interface IOrganizationService
 
     Organization::IPluginMarketplaceService PluginMarketplaces { get; }
 
+    Organization::IConnectorService Connectors { get; }
+
+    Organization::IConnectorRequestService ConnectorRequests { get; }
+
+    Organization::IConnectorRequestBlockService ConnectorRequestBlocks { get; }
+
     Organization::ITelemetryDestinationService TelemetryDestinations { get; }
 
     Organization::IWebhookService Webhooks { get; }
+
+    Organization::IAppService Apps { get; }
 
     Organization::IClaudeCodeService ClaudeCode { get; }
 
@@ -102,6 +114,8 @@ public interface IOrganizationServiceWithRawResponse
 
     Organization::IExternalStorageServiceWithRawResponse ExternalStorage { get; }
 
+    Organization::IProviderServiceWithRawResponse Providers { get; }
+
     Organization::IUserServiceWithRawResponse Users { get; }
 
     Organization::IWorkspaceServiceWithRawResponse Workspaces { get; }
@@ -109,6 +123,8 @@ public interface IOrganizationServiceWithRawResponse
     Organization::IRateLimitServiceWithRawResponse RateLimits { get; }
 
     Organization::IComplianceSettingServiceWithRawResponse ComplianceSettings { get; }
+
+    Organization::IIPAllowlistServiceWithRawResponse IPAllowlist { get; }
 
     Organization::IAnalyticsServiceWithRawResponse Analytics { get; }
 
@@ -122,9 +138,17 @@ public interface IOrganizationServiceWithRawResponse
 
     Organization::IPluginMarketplaceServiceWithRawResponse PluginMarketplaces { get; }
 
+    Organization::IConnectorServiceWithRawResponse Connectors { get; }
+
+    Organization::IConnectorRequestServiceWithRawResponse ConnectorRequests { get; }
+
+    Organization::IConnectorRequestBlockServiceWithRawResponse ConnectorRequestBlocks { get; }
+
     Organization::ITelemetryDestinationServiceWithRawResponse TelemetryDestinations { get; }
 
     Organization::IWebhookServiceWithRawResponse Webhooks { get; }
+
+    Organization::IAppServiceWithRawResponse Apps { get; }
 
     Organization::IClaudeCodeServiceWithRawResponse ClaudeCode { get; }
 

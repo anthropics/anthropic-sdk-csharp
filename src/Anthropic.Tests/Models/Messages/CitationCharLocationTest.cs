@@ -14,7 +14,7 @@ public class CitationCharLocationTest : TestBase
             CitedText = "The grass is green. The sky is blue.",
             DocumentIndex = 0,
             DocumentTitle = "My Document",
-            EndCharIndex = 0,
+            EndCharIndex = 36,
             FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
             StartCharIndex = 0,
         };
@@ -22,7 +22,7 @@ public class CitationCharLocationTest : TestBase
         string expectedCitedText = "The grass is green. The sky is blue.";
         long expectedDocumentIndex = 0;
         string expectedDocumentTitle = "My Document";
-        long expectedEndCharIndex = 0;
+        long expectedEndCharIndex = 36;
         string expectedFileID = "file_011CNha8iCJcU1wXNR6q4V8w";
         long expectedStartCharIndex = 0;
         JsonElement expectedType = JsonSerializer.SerializeToElement("char_location");
@@ -44,7 +44,7 @@ public class CitationCharLocationTest : TestBase
             CitedText = "The grass is green. The sky is blue.",
             DocumentIndex = 0,
             DocumentTitle = "My Document",
-            EndCharIndex = 0,
+            EndCharIndex = 36,
             FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
             StartCharIndex = 0,
         };
@@ -66,7 +66,7 @@ public class CitationCharLocationTest : TestBase
             CitedText = "The grass is green. The sky is blue.",
             DocumentIndex = 0,
             DocumentTitle = "My Document",
-            EndCharIndex = 0,
+            EndCharIndex = 36,
             FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
             StartCharIndex = 0,
         };
@@ -81,7 +81,7 @@ public class CitationCharLocationTest : TestBase
         string expectedCitedText = "The grass is green. The sky is blue.";
         long expectedDocumentIndex = 0;
         string expectedDocumentTitle = "My Document";
-        long expectedEndCharIndex = 0;
+        long expectedEndCharIndex = 36;
         string expectedFileID = "file_011CNha8iCJcU1wXNR6q4V8w";
         long expectedStartCharIndex = 0;
         JsonElement expectedType = JsonSerializer.SerializeToElement("char_location");
@@ -103,7 +103,7 @@ public class CitationCharLocationTest : TestBase
             CitedText = "The grass is green. The sky is blue.",
             DocumentIndex = 0,
             DocumentTitle = "My Document",
-            EndCharIndex = 0,
+            EndCharIndex = 36,
             FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
             StartCharIndex = 0,
         };
@@ -119,7 +119,7 @@ public class CitationCharLocationTest : TestBase
             CitedText = "The grass is green. The sky is blue.",
             DocumentIndex = 0,
             DocumentTitle = "My Document",
-            EndCharIndex = 0,
+            EndCharIndex = 36,
             FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
             StartCharIndex = 0,
         };

@@ -18,7 +18,7 @@ public sealed class TelemetryDestinationService : ITelemetryDestinationService
         request.Headers.Add("anthropic-beta", "telemetry-destinations-2026-08-11");
     }
 
-    readonly Lazy<ITelemetryDestinationServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<TelemetryDestinationServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public ITelemetryDestinationServiceWithRawResponse WithRawResponse
@@ -56,10 +56,10 @@ public sealed class TelemetryDestinationService : ITelemetryDestinationService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Create(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.CreateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -68,10 +68,10 @@ public sealed class TelemetryDestinationService : ITelemetryDestinationService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -92,10 +92,10 @@ public sealed class TelemetryDestinationService : ITelemetryDestinationService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Update(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.UpdateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -116,10 +116,10 @@ public sealed class TelemetryDestinationService : ITelemetryDestinationService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -128,10 +128,10 @@ public sealed class TelemetryDestinationService : ITelemetryDestinationService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Delete(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.DeleteCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -152,10 +152,10 @@ public sealed class TelemetryDestinationService : ITelemetryDestinationService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Test(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.TestCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -204,6 +204,13 @@ public sealed class TelemetryDestinationServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.CreateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<TelemetryDestinationCreateParams, BetaTelemetryDestination> CreateCall(
+        TelemetryDestinationCreateParams parameters
+    )
+    {
         HttpRequest<TelemetryDestinationCreateParams> request = new()
         {
             Method = HttpMethod.Post,
@@ -211,10 +218,10 @@ public sealed class TelemetryDestinationServiceWithRawResponse
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.organization.telemetry_destinations.create",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaTelemetryDestination = await response
                     .Deserialize<BetaTelemetryDestination>(token)
@@ -240,6 +247,13 @@ public sealed class TelemetryDestinationServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<TelemetryDestinationRetrieveParams, BetaTelemetryDestination> RetrieveCall(
+        TelemetryDestinationRetrieveParams parameters
+    )
+    {
         if (parameters.DestinationID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.DestinationID' cannot be null");
@@ -256,10 +270,10 @@ public sealed class TelemetryDestinationServiceWithRawResponse
                 new("anthropic.organization.telemetry_destination.id", parameters.DestinationID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaTelemetryDestination = await response
                     .Deserialize<BetaTelemetryDestination>(token)
@@ -291,6 +305,13 @@ public sealed class TelemetryDestinationServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.UpdateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<TelemetryDestinationUpdateParams, BetaTelemetryDestination> UpdateCall(
+        TelemetryDestinationUpdateParams parameters
+    )
+    {
         if (parameters.DestinationID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.DestinationID' cannot be null");
@@ -307,10 +328,10 @@ public sealed class TelemetryDestinationServiceWithRawResponse
                 new("anthropic.organization.telemetry_destination.id", parameters.DestinationID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaTelemetryDestination = await response
                     .Deserialize<BetaTelemetryDestination>(token)
@@ -342,6 +363,13 @@ public sealed class TelemetryDestinationServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<TelemetryDestinationListParams, TelemetryDestinationListPage> ListCall(
+        TelemetryDestinationListParams? parameters
+    )
+    {
         parameters ??= new();
 
         HttpRequest<TelemetryDestinationListParams> request = new()
@@ -351,10 +379,10 @@ public sealed class TelemetryDestinationServiceWithRawResponse
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.organization.telemetry_destinations.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<TelemetryDestinationListPageResponse>(token)
@@ -363,7 +391,11 @@ public sealed class TelemetryDestinationServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new TelemetryDestinationListPage(this, parameters, page);
+                return new TelemetryDestinationListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }
@@ -372,6 +404,13 @@ public sealed class TelemetryDestinationServiceWithRawResponse
     public async Task<HttpResponse<BetaDeletedTelemetryDestination>> Delete(
         TelemetryDestinationDeleteParams parameters,
         CancellationToken cancellationToken = default
+    )
+    {
+        return await this.DeleteCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<TelemetryDestinationDeleteParams, BetaDeletedTelemetryDestination> DeleteCall(
+        TelemetryDestinationDeleteParams parameters
     )
     {
         if (parameters.DestinationID == null)
@@ -390,10 +429,10 @@ public sealed class TelemetryDestinationServiceWithRawResponse
                 new("anthropic.organization.telemetry_destination.id", parameters.DestinationID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaDeletedTelemetryDestination = await response
                     .Deserialize<BetaDeletedTelemetryDestination>(token)
@@ -425,6 +464,14 @@ public sealed class TelemetryDestinationServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.TestCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<
+        TelemetryDestinationTestParams,
+        BetaTelemetryDestinationTestResponse
+    > TestCall(TelemetryDestinationTestParams parameters)
+    {
         if (parameters.DestinationID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.DestinationID' cannot be null");
@@ -441,10 +488,10 @@ public sealed class TelemetryDestinationServiceWithRawResponse
                 new("anthropic.organization.telemetry_destination.id", parameters.DestinationID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaTelemetryDestinationTestResponse = await response
                     .Deserialize<BetaTelemetryDestinationTestResponse>(token)

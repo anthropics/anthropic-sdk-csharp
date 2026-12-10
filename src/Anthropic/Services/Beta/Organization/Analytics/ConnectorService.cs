@@ -11,7 +11,7 @@ namespace Anthropic.Services.Beta.Organization.Analytics;
 /// <inheritdoc/>
 public sealed class ConnectorService : IConnectorService
 {
-    readonly Lazy<IConnectorServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<ConnectorServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IConnectorServiceWithRawResponse WithRawResponse
@@ -40,10 +40,10 @@ public sealed class ConnectorService : IConnectorService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 }
 
@@ -69,6 +69,13 @@ public sealed class ConnectorServiceWithRawResponse : IConnectorServiceWithRawRe
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ConnectorListParams, ConnectorListPage> ListCall(
+        ConnectorListParams? parameters
+    )
+    {
         parameters ??= new();
 
         HttpRequest<ConnectorListParams> request = new()
@@ -78,10 +85,10 @@ public sealed class ConnectorServiceWithRawResponse : IConnectorServiceWithRawRe
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.organization.analytics.connectors.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<ConnectorListPageResponse>(token)
@@ -90,7 +97,11 @@ public sealed class ConnectorServiceWithRawResponse : IConnectorServiceWithRawRe
                 {
                     page.Validate();
                 }
-                return new ConnectorListPage(this, parameters, page);
+                return new ConnectorListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

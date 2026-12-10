@@ -85,6 +85,37 @@ public sealed record class ToolResultBlockParam : JsonModel
     }
 
     /// <summary>
+    /// The state of the tool call after this result. `running` keeps the call open,
+    /// so that later `user` messages can send more results for it. `running` works
+    /// only for a call to a custom tool that the request defines, and only when
+    /// the model made that call directly, not from code execution. The request must
+    /// then declare the `wait_20261101` tool. `completed` and `failed` end the call,
+    /// and `failed` means the same as `is_error: true`. `status` and `is_error` cannot
+    /// be sent together. Without `status`, the call ends as `failed` if `is_error`
+    /// is true, and as `completed` otherwise.
+    /// </summary>
+    public ApiEnum<string, ToolResultBlockParamStatus>? Status
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<ApiEnum<string, ToolResultBlockParamStatus>>(
+                "status"
+            );
+        }
+        init
+        {
+            if (value == null)
+            {
+                this._rawData.Remove("status");
+                return;
+            }
+
+            this._rawData.Set("status", value);
+        }
+    }
+
+    /// <summary>
     /// For a toolset member tool_result, the toolset family of the paired tool_use.
     /// </summary>
     public string? ToolsetName
@@ -108,6 +139,7 @@ public sealed record class ToolResultBlockParam : JsonModel
         this.CacheControl?.Validate();
         this.Content?.Validate();
         _ = this.IsError;
+        this.Status?.Validate();
         _ = this.ToolsetName;
     }
 
@@ -166,17 +198,11 @@ public record class ToolResultBlockParamContent : ModelBase
 {
     public object? Value { get; } = null;
 
-    JsonElement? _element = null;
+    LazyJsonElement _element;
 
     public JsonElement Json
     {
-        get
-        {
-            return this._element ??= JsonSerializer.SerializeToElement(
-                this.Value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return this._element.Get(this.Value); }
     }
 
     public ToolResultBlockParamContent(string value, JsonElement? element = null)
@@ -359,6 +385,11 @@ public record class ToolResultBlockParamContent : ModelBase
             ModelBase.ToStringSerializerOptions
         );
 
+    internal override bool OwnsJson() => this._element.OwnsJson(this.Value);
+
+    internal void WriteTo(Utf8JsonWriter writer, JsonSerializerOptions options) =>
+        this._element.WriteTo(this.Value, writer, options);
+
     int VariantIndex()
     {
         return this.Value switch
@@ -378,7 +409,7 @@ sealed class ToolResultBlockParamContentConverter : JsonConverter<ToolResultBloc
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         try
         {
             var deserialized = JsonSerializer.Deserialize<string>(element, options);
@@ -414,7 +445,7 @@ sealed class ToolResultBlockParamContentConverter : JsonConverter<ToolResultBloc
         JsonSerializerOptions options
     )
     {
-        JsonSerializer.Serialize(writer, value.Json, options);
+        value.WriteTo(writer, options);
     }
 }
 
@@ -423,17 +454,11 @@ public record class Block : ModelBase
 {
     public object? Value { get; } = null;
 
-    JsonElement? _element = null;
+    LazyJsonElement _element;
 
     public JsonElement Json
     {
-        get
-        {
-            return this._element ??= JsonSerializer.SerializeToElement(
-                this.Value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return this._element.Get(this.Value); }
     }
 
     public ApiEnum<string, BlockType> Type
@@ -820,6 +845,11 @@ public record class Block : ModelBase
             ModelBase.ToStringSerializerOptions
         );
 
+    internal override bool OwnsJson() => this._element.OwnsJson(this.Value);
+
+    internal void WriteTo(Utf8JsonWriter writer, JsonSerializerOptions options) =>
+        this._element.WriteTo(this.Value, writer, options);
+
     int VariantIndex()
     {
         return this.Value switch
@@ -843,7 +873,7 @@ sealed class BlockConverter : JsonConverter<Block>
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {
@@ -982,7 +1012,7 @@ sealed class BlockConverter : JsonConverter<Block>
 
     public override void Write(Utf8JsonWriter writer, Block value, JsonSerializerOptions options)
     {
-        JsonSerializer.Serialize(writer, value.Json, options);
+        value.WriteTo(writer, options);
     }
 }
 
@@ -1033,6 +1063,62 @@ sealed class BlockTypeConverter : JsonConverter<BlockType>
                 BlockType.Document => "document",
                 BlockType.ToolReference => "tool_reference",
                 BlockType.BrowserState => "browser_state",
+                _ => throw new AnthropicInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
+}
+
+/// <summary>
+/// The state of the tool call after this result. `running` keeps the call open,
+/// so that later `user` messages can send more results for it. `running` works only
+/// for a call to a custom tool that the request defines, and only when the model
+/// made that call directly, not from code execution. The request must then declare
+/// the `wait_20261101` tool. `completed` and `failed` end the call, and `failed`
+/// means the same as `is_error: true`. `status` and `is_error` cannot be sent together.
+/// Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+/// </summary>
+[JsonConverter(typeof(ToolResultBlockParamStatusConverter))]
+public enum ToolResultBlockParamStatus
+{
+    Running = 1021872976,
+    Completed = 944373460,
+    Failed = 434644459,
+}
+
+sealed class ToolResultBlockParamStatusConverter : JsonConverter<ToolResultBlockParamStatus>
+{
+    public override ToolResultBlockParamStatus Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "running" => ToolResultBlockParamStatus.Running,
+            "completed" => ToolResultBlockParamStatus.Completed,
+            "failed" => ToolResultBlockParamStatus.Failed,
+            _ => (ToolResultBlockParamStatus)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        ToolResultBlockParamStatus value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                ToolResultBlockParamStatus.Running => "running",
+                ToolResultBlockParamStatus.Completed => "completed",
+                ToolResultBlockParamStatus.Failed => "failed",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

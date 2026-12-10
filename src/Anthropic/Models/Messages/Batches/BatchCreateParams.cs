@@ -303,8 +303,9 @@ public sealed record class Params : JsonModel
     /// <summary>
     /// The maximum number of tokens to generate before stopping.
     ///
-    /// <para>Note that our models may stop _before_ reaching this maximum. This parameter
-    /// only specifies the absolute maximum number of tokens to generate.</para>
+    /// <para>Note that our models may stop _before_ reaching this maximum. The limit
+    /// applies to each call to the requested model. A request that uses server tools
+    /// can call the model more than once, so `usage.output_tokens` can exceed `max_tokens`.</para>
     ///
     /// <para>Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pre-warming-the-cache)
     /// without generating a response.</para>
@@ -538,8 +539,8 @@ public sealed record class Params : JsonModel
     /// <summary>
     /// The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
     ///
-    /// <para>Some models require the `fast-mode-2026-02-01` beta header for any `speed`
-    /// value. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode)
+    /// <para>Some models require the `fast-mode-2026-02-01` beta header when `speed`
+    /// is `"fast"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode)
     /// for which models.</para>
     /// </summary>
     public ApiEnum<string, Speed>? Speed
@@ -879,8 +880,8 @@ sealed class ServiceTierConverter : JsonConverter<ServiceTier>
 /// <summary>
 /// The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
 ///
-/// <para>Some models require the `fast-mode-2026-02-01` beta header for any `speed`
-/// value. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode)
+/// <para>Some models require the `fast-mode-2026-02-01` beta header when `speed`
+/// is `"fast"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode)
 /// for which models.</para>
 /// </summary>
 [JsonConverter(typeof(SpeedConverter))]
@@ -934,17 +935,11 @@ public record class ParamsSystem : ModelBase
 {
     public object? Value { get; } = null;
 
-    JsonElement? _element = null;
+    LazyJsonElement _element;
 
     public JsonElement Json
     {
-        get
-        {
-            return this._element ??= JsonSerializer.SerializeToElement(
-                this.Value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return this._element.Get(this.Value); }
     }
 
     public ParamsSystem(string value, JsonElement? element = null)
@@ -1133,6 +1128,11 @@ public record class ParamsSystem : ModelBase
             ModelBase.ToStringSerializerOptions
         );
 
+    internal override bool OwnsJson() => this._element.OwnsJson(this.Value);
+
+    internal void WriteTo(Utf8JsonWriter writer, JsonSerializerOptions options) =>
+        this._element.WriteTo(this.Value, writer, options);
+
     int VariantIndex()
     {
         return this.Value switch
@@ -1152,7 +1152,7 @@ sealed class ParamsSystemConverter : JsonConverter<ParamsSystem>
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         try
         {
             var deserialized = JsonSerializer.Deserialize<string>(element, options);
@@ -1192,6 +1192,6 @@ sealed class ParamsSystemConverter : JsonConverter<ParamsSystem>
         JsonSerializerOptions options
     )
     {
-        JsonSerializer.Serialize(writer, value.Json, options);
+        value.WriteTo(writer, options);
     }
 }

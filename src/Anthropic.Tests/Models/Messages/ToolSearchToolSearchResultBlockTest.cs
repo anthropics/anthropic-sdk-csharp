@@ -10,9 +10,9 @@ public class ToolSearchToolSearchResultBlockTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new ToolSearchToolSearchResultBlock { ToolReferences = [new("tool_name")] };
+        var model = new ToolSearchToolSearchResultBlock { ToolReferences = [new("get_weather")] };
 
-        List<ToolReferenceBlock> expectedToolReferences = [new("tool_name")];
+        List<ToolReferenceBlock> expectedToolReferences = [new("get_weather")];
         JsonElement expectedType = JsonSerializer.SerializeToElement(
             "tool_search_tool_search_result"
         );
@@ -28,7 +28,7 @@ public class ToolSearchToolSearchResultBlockTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new ToolSearchToolSearchResultBlock { ToolReferences = [new("tool_name")] };
+        var model = new ToolSearchToolSearchResultBlock { ToolReferences = [new("get_weather")] };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ToolSearchToolSearchResultBlock>(
@@ -42,7 +42,7 @@ public class ToolSearchToolSearchResultBlockTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new ToolSearchToolSearchResultBlock { ToolReferences = [new("tool_name")] };
+        var model = new ToolSearchToolSearchResultBlock { ToolReferences = [new("get_weather")] };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ToolSearchToolSearchResultBlock>(
@@ -51,7 +51,7 @@ public class ToolSearchToolSearchResultBlockTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        List<ToolReferenceBlock> expectedToolReferences = [new("tool_name")];
+        List<ToolReferenceBlock> expectedToolReferences = [new("get_weather")];
         JsonElement expectedType = JsonSerializer.SerializeToElement(
             "tool_search_tool_search_result"
         );
@@ -67,7 +67,7 @@ public class ToolSearchToolSearchResultBlockTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new ToolSearchToolSearchResultBlock { ToolReferences = [new("tool_name")] };
+        var model = new ToolSearchToolSearchResultBlock { ToolReferences = [new("get_weather")] };
 
         model.Validate();
     }
@@ -75,7 +75,7 @@ public class ToolSearchToolSearchResultBlockTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new ToolSearchToolSearchResultBlock { ToolReferences = [new("tool_name")] };
+        var model = new ToolSearchToolSearchResultBlock { ToolReferences = [new("get_weather")] };
 
         ToolSearchToolSearchResultBlock copied = new(model);
 

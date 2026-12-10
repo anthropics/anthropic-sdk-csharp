@@ -11,14 +11,14 @@ public class SummaryListParamsTest : TestBase
     {
         var parameters = new SummaryListParams
         {
-            StartingDate = "2019-12-27",
+            StartingDate = "2026-09-01",
             EndingDate = "2019-12-27",
             Filter = ["string"],
             Limit = 1,
             Page = "page",
         };
 
-        string expectedStartingDate = "2019-12-27";
+        string expectedStartingDate = "2026-09-01";
         string expectedEndingDate = "2019-12-27";
         List<string> expectedFilter = ["string"];
         long expectedLimit = 1;
@@ -39,7 +39,7 @@ public class SummaryListParamsTest : TestBase
     [Fact]
     public void OptionalNullableParamsUnsetAreNotSet_Works()
     {
-        var parameters = new SummaryListParams { StartingDate = "2019-12-27" };
+        var parameters = new SummaryListParams { StartingDate = "2026-09-01" };
 
         Assert.Null(parameters.EndingDate);
         Assert.False(parameters.RawQueryData.ContainsKey("ending_date"));
@@ -56,7 +56,7 @@ public class SummaryListParamsTest : TestBase
     {
         var parameters = new SummaryListParams
         {
-            StartingDate = "2019-12-27",
+            StartingDate = "2026-09-01",
 
             EndingDate = null,
             Filter = null,
@@ -79,7 +79,7 @@ public class SummaryListParamsTest : TestBase
     {
         SummaryListParams parameters = new()
         {
-            StartingDate = "2019-12-27",
+            StartingDate = "2026-09-01",
             EndingDate = "2019-12-27",
             Filter = ["string"],
             Limit = 1,
@@ -91,7 +91,7 @@ public class SummaryListParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.anthropic.com/v1/organizations/analytics/summaries?starting_date=2019-12-27&ending_date=2019-12-27&filter%5b%5d=string&limit=1&page=page"
+                    "https://api.anthropic.com/v1/organizations/analytics/summaries?starting_date=2026-09-01&ending_date=2019-12-27&filter%5B%5D=string&limit=1&page=page"
                 ),
                 url
             )
@@ -103,7 +103,7 @@ public class SummaryListParamsTest : TestBase
     {
         var parameters = new SummaryListParams
         {
-            StartingDate = "2019-12-27",
+            StartingDate = "2026-09-01",
             EndingDate = "2019-12-27",
             Filter = ["string"],
             Limit = 1,

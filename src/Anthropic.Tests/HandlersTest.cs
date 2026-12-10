@@ -187,7 +187,7 @@ public class HandlersTest : TestBase
         {
             MaxTokens = 64,
             Messages = [new BetaUserMessageParam { Content = "hello" }],
-            Model = Messages::Model.ClaudeSonnet4_5,
+            Model = Messages::Model.ClaudeSonnet5_5,
         };
 
         // Beta Create derives a per-request client via WithOptions (max_tokens-based
@@ -211,4 +211,84 @@ public class HandlersTest : TestBase
             new AnthropicClient() { Handlers = new List<DelegatingHandler> { handler } }
         );
     }
+
+#if !NET
+    [Theory]
+    [InlineData(2, int.MaxValue)]
+    [InlineData(10, 10)]
+    public async Task DefaultHttpClient_RemovesOnlyTheDefaultConnectionLimit(int before, int after)
+    {
+        // .NET Framework limits a remote host to 2 by default, but not a local one.
+        var servicePoint = ServicePointManager.FindServicePoint(new Uri("http://localhost"));
+        servicePoint.ConnectionLimit = before;
+
+        AnthropicClient client = new() { MaxRetries = 0 };
+
+        // The handler sets the limit before it connects, so it doesn't matter if the request fails.
+        await Record.ExceptionAsync(() =>
+            client.WithRawResponse.Execute(
+                new HttpRequest<BlankParams> { Method = HttpMethod.Get, Params = new() },
+                TestContext.Current.CancellationToken
+            )
+        );
+
+        Assert.Equal(after, servicePoint.ConnectionLimit);
+    }
+
+    sealed class RecordingProxy : IWebProxy
+    {
+        public static readonly Uri Proxied = new("http://proxied.invalid");
+
+        public int? CallingThread;
+        public int Lookups;
+        public int LookupsOnCallingThread;
+
+        public ICredentials? Credentials { get; set; }
+
+        // Other tests run at the same time, so only this test's host goes through the proxy.
+        public bool IsBypassed(Uri host) => host.Host != Proxied.Host;
+
+        public Uri GetProxy(Uri destination)
+        {
+            Lookups++;
+            if (CallingThread == Environment.CurrentManagedThreadId)
+            {
+                LookupsOnCallingThread++;
+            }
+            return new("http://127.0.0.1:1");
+        }
+    }
+
+    [Fact]
+    public async Task DefaultHttpClient_DoesNotLookUpTheProxyOnTheCallingThread()
+    {
+        AnthropicClient client = new();
+        RecordingProxy proxy = new();
+        var previous = WebRequest.DefaultWebProxy;
+        WebRequest.DefaultWebProxy = proxy;
+        try
+        {
+            // Only the first request runs the check.
+            for (var i = 0; i < 2; i++)
+            {
+                proxy.CallingThread = Environment.CurrentManagedThreadId;
+                var response = client.HttpClient.GetAsync(
+                    RecordingProxy.Proxied,
+                    TestContext.Current.CancellationToken
+                );
+                proxy.CallingThread = null;
+
+                // Nothing listens at the proxy's address, so the request fails after the lookup.
+                await Record.ExceptionAsync(() => response);
+            }
+        }
+        finally
+        {
+            WebRequest.DefaultWebProxy = previous;
+        }
+
+        Assert.NotEqual(0, proxy.Lookups);
+        Assert.Equal(0, proxy.LookupsOnCallingThread);
+    }
+#endif
 }

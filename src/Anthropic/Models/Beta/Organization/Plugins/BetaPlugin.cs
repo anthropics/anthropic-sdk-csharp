@@ -230,15 +230,21 @@ public sealed record class BetaPlugin : JsonModel
     /// or settings, or has a skill, command, or other Markdown file whose frontmatter
     /// pre-approves tools (`allowed-tools` with any value other than an empty one
     /// or one that names only `AskUserQuestion`, `TodoWrite`, and `ToolSearch`).
-    /// Otherwise it is `contained`.</para>
+    /// It is also `privileged` if it is not `remote` and the text of any of its skills
+    /// or commands contains a shell command marked with `!`, because Claude Code
+    /// can run such a command when it loads that text. The same is true of text
+    /// that could become such a command when an argument or a plugin option is filled
+    /// in. Text in other Markdown files can count too, for example in any file named
+    /// `SKILL.md`, or in every Markdown file if the server cannot tell which ones
+    /// Claude Code would load. Otherwise it is `contained`.</para>
     ///
-    /// <para>If the frontmatter of a skill, command, or other Markdown file that
-    /// could change the value could not be read, or was past a size limit, the version
-    /// is `null` or `privileged` (or `remote`, if something else it declares makes
-    /// it `remote`), not `contained`. The value is normally worked out when a version
-    /// is stored, under the rules of that time, so an older version can be `null`,
-    /// `contained` where the same files stored today would be `privileged`, `remote`,
-    /// or `null`, or `privileged` where they would be `remote`.</para>
+    /// <para>If the frontmatter or text of a skill, command, or other Markdown file
+    /// that could change the value could not be read, or was past a size limit,
+    /// the version is `null` or `privileged` (or `remote`, if something else it
+    /// declares makes it `remote`), not `contained`. The value is normally worked
+    /// out when a version is stored, under the rules of that time, so an older version
+    /// can be `null`, `contained` where the same files stored today would be `privileged`,
+    /// `remote`, or `null`, or `privileged` where they would be `contained` or `remote`.</para>
     /// </summary>
     public required ApiEnum<string, Reach>? Reach
     {
@@ -388,17 +394,11 @@ public record class CreatedBy : ModelBase
 {
     public object? Value { get; } = null;
 
-    JsonElement? _element = null;
+    LazyJsonElement _element;
 
     public JsonElement Json
     {
-        get
-        {
-            return this._element ??= JsonSerializer.SerializeToElement(
-                this.Value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return this._element.Get(this.Value); }
     }
 
     public ApiEnum<string, CreatedByType> Type
@@ -594,6 +594,11 @@ public record class CreatedBy : ModelBase
             ModelBase.ToStringSerializerOptions
         );
 
+    internal override bool OwnsJson() => this._element.OwnsJson(this.Value);
+
+    internal void WriteTo(Utf8JsonWriter writer, JsonSerializerOptions options) =>
+        this._element.WriteTo(this.Value, writer, options);
+
     int VariantIndex()
     {
         return this.Value switch
@@ -613,7 +618,7 @@ sealed class CreatedByConverter : JsonConverter<CreatedBy?>
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {
@@ -679,7 +684,13 @@ sealed class CreatedByConverter : JsonConverter<CreatedBy?>
         JsonSerializerOptions options
     )
     {
-        JsonSerializer.Serialize(writer, value?.Json, options);
+        if (value == null)
+        {
+            writer.WriteNullValue();
+            return;
+        }
+
+        value.WriteTo(writer, options);
     }
 }
 
@@ -794,17 +805,11 @@ public record class Owner : ModelBase
 {
     public object? Value { get; } = null;
 
-    JsonElement? _element = null;
+    LazyJsonElement _element;
 
     public JsonElement Json
     {
-        get
-        {
-            return this._element ??= JsonSerializer.SerializeToElement(
-                this.Value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return this._element.Get(this.Value); }
     }
 
     public ApiEnum<string, OwnerTypeValue> Type
@@ -998,6 +1003,11 @@ public record class Owner : ModelBase
             ModelBase.ToStringSerializerOptions
         );
 
+    internal override bool OwnsJson() => this._element.OwnsJson(this.Value);
+
+    internal void WriteTo(Utf8JsonWriter writer, JsonSerializerOptions options) =>
+        this._element.WriteTo(this.Value, writer, options);
+
     int VariantIndex()
     {
         return this.Value switch
@@ -1017,7 +1027,7 @@ sealed class OwnerConverter : JsonConverter<Owner>
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {
@@ -1079,7 +1089,7 @@ sealed class OwnerConverter : JsonConverter<Owner>
 
     public override void Write(Utf8JsonWriter writer, Owner value, JsonSerializerOptions options)
     {
-        JsonSerializer.Serialize(writer, value.Json, options);
+        value.WriteTo(writer, options);
     }
 }
 
@@ -1136,15 +1146,21 @@ sealed class OwnerTypeValueConverter : JsonConverter<OwnerTypeValue>
 /// (any file in a `workflows/` folder at its root counts as one), or settings, or
 /// has a skill, command, or other Markdown file whose frontmatter pre-approves tools
 /// (`allowed-tools` with any value other than an empty one or one that names only
-/// `AskUserQuestion`, `TodoWrite`, and `ToolSearch`). Otherwise it is `contained`.</para>
+/// `AskUserQuestion`, `TodoWrite`, and `ToolSearch`). It is also `privileged` if
+/// it is not `remote` and the text of any of its skills or commands contains a shell
+/// command marked with `!`, because Claude Code can run such a command when it loads
+/// that text. The same is true of text that could become such a command when an
+/// argument or a plugin option is filled in. Text in other Markdown files can count
+/// too, for example in any file named `SKILL.md`, or in every Markdown file if the
+/// server cannot tell which ones Claude Code would load. Otherwise it is `contained`.</para>
 ///
-/// <para>If the frontmatter of a skill, command, or other Markdown file that could
-/// change the value could not be read, or was past a size limit, the version is `null`
-/// or `privileged` (or `remote`, if something else it declares makes it `remote`),
-/// not `contained`. The value is normally worked out when a version is stored, under
-/// the rules of that time, so an older version can be `null`, `contained` where
-/// the same files stored today would be `privileged`, `remote`, or `null`, or `privileged`
-/// where they would be `remote`.</para>
+/// <para>If the frontmatter or text of a skill, command, or other Markdown file that
+/// could change the value could not be read, or was past a size limit, the version
+/// is `null` or `privileged` (or `remote`, if something else it declares makes it
+/// `remote`), not `contained`. The value is normally worked out when a version is
+/// stored, under the rules of that time, so an older version can be `null`, `contained`
+/// where the same files stored today would be `privileged`, `remote`, or `null`,
+/// or `privileged` where they would be `contained` or `remote`.</para>
 /// </summary>
 [JsonConverter(typeof(ReachConverter))]
 public enum Reach

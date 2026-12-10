@@ -14,7 +14,7 @@ public class BetaCitationContentBlockLocationTest : TestBase
             CitedText = "The grass is green. The sky is blue.",
             DocumentIndex = 0,
             DocumentTitle = "My Document",
-            EndBlockIndex = 0,
+            EndBlockIndex = 1,
             FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
             StartBlockIndex = 0,
         };
@@ -22,7 +22,7 @@ public class BetaCitationContentBlockLocationTest : TestBase
         string expectedCitedText = "The grass is green. The sky is blue.";
         long expectedDocumentIndex = 0;
         string expectedDocumentTitle = "My Document";
-        long expectedEndBlockIndex = 0;
+        long expectedEndBlockIndex = 1;
         string expectedFileID = "file_011CNha8iCJcU1wXNR6q4V8w";
         long expectedStartBlockIndex = 0;
         JsonElement expectedType = JsonSerializer.SerializeToElement("content_block_location");
@@ -44,7 +44,7 @@ public class BetaCitationContentBlockLocationTest : TestBase
             CitedText = "The grass is green. The sky is blue.",
             DocumentIndex = 0,
             DocumentTitle = "My Document",
-            EndBlockIndex = 0,
+            EndBlockIndex = 1,
             FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
             StartBlockIndex = 0,
         };
@@ -66,7 +66,7 @@ public class BetaCitationContentBlockLocationTest : TestBase
             CitedText = "The grass is green. The sky is blue.",
             DocumentIndex = 0,
             DocumentTitle = "My Document",
-            EndBlockIndex = 0,
+            EndBlockIndex = 1,
             FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
             StartBlockIndex = 0,
         };
@@ -81,7 +81,7 @@ public class BetaCitationContentBlockLocationTest : TestBase
         string expectedCitedText = "The grass is green. The sky is blue.";
         long expectedDocumentIndex = 0;
         string expectedDocumentTitle = "My Document";
-        long expectedEndBlockIndex = 0;
+        long expectedEndBlockIndex = 1;
         string expectedFileID = "file_011CNha8iCJcU1wXNR6q4V8w";
         long expectedStartBlockIndex = 0;
         JsonElement expectedType = JsonSerializer.SerializeToElement("content_block_location");
@@ -103,7 +103,7 @@ public class BetaCitationContentBlockLocationTest : TestBase
             CitedText = "The grass is green. The sky is blue.",
             DocumentIndex = 0,
             DocumentTitle = "My Document",
-            EndBlockIndex = 0,
+            EndBlockIndex = 1,
             FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
             StartBlockIndex = 0,
         };
@@ -119,7 +119,7 @@ public class BetaCitationContentBlockLocationTest : TestBase
             CitedText = "The grass is green. The sky is blue.",
             DocumentIndex = 0,
             DocumentTitle = "My Document",
-            EndBlockIndex = 0,
+            EndBlockIndex = 1,
             FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
             StartBlockIndex = 0,
         };

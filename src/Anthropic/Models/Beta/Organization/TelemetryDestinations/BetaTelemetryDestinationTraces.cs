@@ -51,7 +51,8 @@ public sealed record class BetaTelemetryDestinationTraces : JsonModel
     /// The full URL that the API posts traces to, exactly as registered, or `null`
     /// if the destination doesn't have one.
     ///
-    /// <para>When it is `null`, the API posts traces to `endpoint_url` with `/v1/traces` appended.</para>
+    /// <para>When it is `null`, the API posts traces to the destination's `endpoint_url`
+    /// with `/v1/traces` appended.</para>
     /// </summary>
     public required string? EndpointUrl
     {

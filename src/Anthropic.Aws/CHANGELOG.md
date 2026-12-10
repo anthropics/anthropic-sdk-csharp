@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.0.4](https://github.com/anthropics/anthropic-sdk-csharp/compare/Aws-v1.0.3...Aws-v1.0.4) (2026-12-10)
+
+### Bug Fixes
+
+* **deps:** require System.Text.Json 10.0.16
+
+  This version fixes CVE-2026-128145. An app that pins System.Text.Json, System.Text.Encodings.Web or System.IO.Pipelines below 10.0.16 gets build error NU1605 until it raises the pin. On .NET Framework, this also applies to Microsoft.Bcl.AsyncInterfaces.
+
+## [1.0.3](https://github.com/anthropics/anthropic-sdk-csharp/compare/Aws-v1.0.2...Aws-v1.0.3) (2026-12-07)
+
+### Bug Fixes
+
+* **deps:** require System.Text.Json 10.0.13
+
+  An app that pins System.Text.Json below 10.0.13 gets build error NU1605 until it raises the pin.
+
 ## [1.0.2](https://github.com/anthropics/anthropic-sdk-csharp/compare/Aws-v1.0.1...Aws-v1.0.2) (2026-11-19)
 
 ### Bug Fixes

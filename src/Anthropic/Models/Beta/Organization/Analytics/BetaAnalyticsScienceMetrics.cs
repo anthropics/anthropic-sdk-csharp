@@ -29,9 +29,9 @@ public sealed record class BetaAnalyticsScienceMetrics : JsonModel
     }
 
     /// <summary>
-    /// Number of distinct Claude Science sessions. Approximate (HLL, typical error
-    /// &lt;2%) in date-range mode. Null on aggregated rows where a distinct count
-    /// cannot be computed.
+    /// Number of distinct Claude Science sessions. Approximate (typical error &lt;2%)
+    /// in date-range mode. Null on aggregated rows where a distinct count cannot
+    /// be computed.
     /// </summary>
     public required long? DistinctSessionCount
     {

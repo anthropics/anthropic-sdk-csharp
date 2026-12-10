@@ -66,6 +66,9 @@ public sealed record class CredentialListPageResponse : JsonModel
         _ = this.NextPage;
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(json, "auth.mcp_server_url", "refresh.token_endpoint");
+
     public CredentialListPageResponse() { }
 
 #pragma warning disable CS8618

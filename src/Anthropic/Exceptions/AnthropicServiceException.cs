@@ -1,5 +1,8 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Net.Http;
+using System.Text.Encodings.Web;
 using System.Text.Json;
 using Anthropic.Core;
 using Anthropic.Models;
@@ -124,4 +127,111 @@ public class AnthropicServiceException : AnthropicException
                 ) ?? default;
         }
     }
+
+    internal static string FormatMessage(
+        int? statusCode,
+        JsonElement body,
+        string responseBody,
+        string? requestID,
+        string? path
+    )
+    {
+        var apiMessage = NonEmpty(
+            WrappedJsonSerializer.GetNullableClassProperty<string>(
+                WrappedJsonSerializer.GetNullableStructProperty<JsonElement>(body, "error")
+                    ?? default,
+                "message"
+            )
+        );
+        var text = apiMessage ?? NonEmpty(responseBody) ?? "status code (no body)";
+        var statusAndText = statusCode == null ? text : string.Format("{0} {1}", statusCode, text);
+
+        var items = new List<string>();
+        foreach (
+            var (label, value) in new (string, string?)[]
+            {
+                (
+                    "error_code",
+                    NonEmpty(
+                        WrappedJsonSerializer.GetNullableClassProperty<string>(
+                            WrappedJsonSerializer.GetNullableStructProperty<JsonElement>(
+                                WrappedJsonSerializer.GetNullableStructProperty<JsonElement>(
+                                    body,
+                                    "error"
+                                ) ?? default,
+                                "details"
+                            ) ?? default,
+                            "error_code"
+                        )
+                    )
+                ),
+                (
+                    "request_id",
+                    NonEmpty(requestID)
+                        ?? NonEmpty(
+                            WrappedJsonSerializer.GetNullableClassProperty<string>(
+                                body,
+                                "request_id"
+                            )
+                        )
+                ),
+                ("path", path),
+                (
+                    "type",
+                    NonEmpty(
+                        WrappedJsonSerializer.GetNullableClassProperty<string>(
+                            WrappedJsonSerializer.GetNullableStructProperty<JsonElement>(
+                                body,
+                                "error"
+                            ) ?? default,
+                            "type"
+                        )
+                    )
+                ),
+            }
+        )
+        {
+            if (value != null)
+            {
+                items.Add(string.Format("{0}: {1}", label, value));
+            }
+        }
+
+        var message =
+            items.Count == 0
+                ? statusAndText
+                : string.Format("{0} ({1})", statusAndText, string.Join(", ", items));
+
+        var details =
+            WrappedJsonSerializer.GetNullableStructProperty<JsonElement>(
+                WrappedJsonSerializer.GetNullableStructProperty<JsonElement>(body, "error")
+                    ?? default,
+                "details"
+            ) ?? default;
+        return
+            apiMessage != null
+            && details.ValueKind != JsonValueKind.Undefined
+            && (
+                details.ValueKind != JsonValueKind.Object
+                || Enumerable.Any(
+                    details.EnumerateObject(),
+                    (property) => !property.NameEquals("error_code")
+                )
+            )
+            ? string.Format(
+                "{0}\n\n{1}",
+                message,
+                JsonSerializer.Serialize(details, DetailsSerializerOptions)
+            )
+            : message;
+    }
+
+    static readonly JsonSerializerOptions DetailsSerializerOptions = new()
+    {
+        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+        NewLine = "\n",
+        WriteIndented = true,
+    };
+
+    static string? NonEmpty(string? value) => string.IsNullOrEmpty(value) ? null : value;
 }

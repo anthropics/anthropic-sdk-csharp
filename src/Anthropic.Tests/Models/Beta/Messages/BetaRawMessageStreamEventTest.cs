@@ -86,15 +86,7 @@ public class BetaRawMessageStreamEventTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
-                InputTransformations =
-                [
-                    new Messages::BetaThinkingDroppedInputTransformation()
-                    {
-                        Path = "path",
-                        Reason =
-                            Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                    },
-                ],
+                InputTransformations = [],
             }
         );
         value.Validate();
@@ -202,7 +194,7 @@ public class BetaRawMessageStreamEventTest : TestBase
                         CitedText = "The grass is green. The sky is blue.",
                         DocumentIndex = 0,
                         DocumentTitle = "My Document",
-                        EndCharIndex = 0,
+                        EndCharIndex = 36,
                         FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
                         StartCharIndex = 0,
                     },
@@ -309,15 +301,7 @@ public class BetaRawMessageStreamEventTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
-                InputTransformations =
-                [
-                    new Messages::BetaThinkingDroppedInputTransformation()
-                    {
-                        Path = "path",
-                        Reason =
-                            Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                    },
-                ],
+                InputTransformations = [],
             }
         );
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -443,7 +427,7 @@ public class BetaRawMessageStreamEventTest : TestBase
                         CitedText = "The grass is green. The sky is blue.",
                         DocumentIndex = 0,
                         DocumentTitle = "My Document",
-                        EndCharIndex = 0,
+                        EndCharIndex = 36,
                         FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
                         StartCharIndex = 0,
                     },
@@ -568,15 +552,7 @@ public class BetaRawMessageStreamEventTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
-                InputTransformations =
-                [
-                    new Messages::BetaThinkingDroppedInputTransformation()
-                    {
-                        Path = "path",
-                        Reason =
-                            Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                    },
-                ],
+                InputTransformations = [],
             }
         );
         Assert.Equal(Messages::BetaRawMessageStreamEventType.MessageStart, value.Type.Value());
@@ -684,7 +660,7 @@ public class BetaRawMessageStreamEventTest : TestBase
                         CitedText = "The grass is green. The sky is blue.",
                         DocumentIndex = 0,
                         DocumentTitle = "My Document",
-                        EndCharIndex = 0,
+                        EndCharIndex = 36,
                         FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
                         StartCharIndex = 0,
                     },

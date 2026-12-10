@@ -13,14 +13,14 @@ public class ArtifactListParamsTest : TestBase
     {
         var parameters = new ArtifactListParams
         {
-            Date = "2019-12-27",
+            Date = "2026-09-01",
             Filter = ["string"],
             GroupBy = [AnalyticsArtifactGroupBy.Product],
             Limit = 1,
             Page = "page",
         };
 
-        string expectedDate = "2019-12-27";
+        string expectedDate = "2026-09-01";
         List<string> expectedFilter = ["string"];
         List<ApiEnum<string, AnalyticsArtifactGroupBy>> expectedGroupBy =
         [
@@ -49,7 +49,7 @@ public class ArtifactListParamsTest : TestBase
     [Fact]
     public void OptionalNullableParamsUnsetAreNotSet_Works()
     {
-        var parameters = new ArtifactListParams { Date = "2019-12-27" };
+        var parameters = new ArtifactListParams { Date = "2026-09-01" };
 
         Assert.Null(parameters.Filter);
         Assert.False(parameters.RawQueryData.ContainsKey("filter"));
@@ -66,7 +66,7 @@ public class ArtifactListParamsTest : TestBase
     {
         var parameters = new ArtifactListParams
         {
-            Date = "2019-12-27",
+            Date = "2026-09-01",
 
             Filter = null,
             GroupBy = null,
@@ -89,7 +89,7 @@ public class ArtifactListParamsTest : TestBase
     {
         ArtifactListParams parameters = new()
         {
-            Date = "2019-12-27",
+            Date = "2026-09-01",
             Filter = ["string"],
             GroupBy = [AnalyticsArtifactGroupBy.Product],
             Limit = 1,
@@ -101,7 +101,7 @@ public class ArtifactListParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.anthropic.com/v1/organizations/analytics/artifacts?date=2019-12-27&filter%5b%5d=string&group_by%5b%5d=product&limit=1&page=page"
+                    "https://api.anthropic.com/v1/organizations/analytics/artifacts?date=2026-09-01&filter%5B%5D=string&group_by%5B%5D=product&limit=1&page=page"
                 ),
                 url
             )
@@ -113,7 +113,7 @@ public class ArtifactListParamsTest : TestBase
     {
         var parameters = new ArtifactListParams
         {
-            Date = "2019-12-27",
+            Date = "2026-09-01",
             Filter = ["string"],
             GroupBy = [AnalyticsArtifactGroupBy.Product],
             Limit = 1,

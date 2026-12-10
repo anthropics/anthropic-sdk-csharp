@@ -22,9 +22,10 @@ namespace Anthropic.Models.Beta.Sessions.Events;
 public sealed record class BetaManagedAgentsUserCustomToolResultEventParams : JsonModel
 {
     /// <summary>
-    /// The id of the `agent.custom_tool_use` event this result corresponds to. It
-    /// is also listed in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids)
-    /// `stop_reason.event_ids` field.
+    /// The id of the `agent.custom_tool_use` event this result corresponds to. A
+    /// `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids)
+    /// `stop_reason.event_ids` field can also list the id, but that event can come
+    /// much later, or never.
     /// </summary>
     public required string CustomToolUseID
     {
@@ -169,17 +170,11 @@ public record class BetaManagedAgentsUserCustomToolResultEventParamsContent : Mo
 {
     public object? Value { get; } = null;
 
-    JsonElement? _element = null;
+    LazyJsonElement _element;
 
     public JsonElement Json
     {
-        get
-        {
-            return this._element ??= JsonSerializer.SerializeToElement(
-                this.Value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return this._element.Get(this.Value); }
     }
 
     public ApiEnum<string, BetaManagedAgentsUserCustomToolResultEventParamsContentType> Type
@@ -501,6 +496,11 @@ public record class BetaManagedAgentsUserCustomToolResultEventParamsContent : Mo
             ModelBase.ToStringSerializerOptions
         );
 
+    internal override bool OwnsJson() => this._element.OwnsJson(this.Value);
+
+    internal void WriteTo(Utf8JsonWriter writer, JsonSerializerOptions options) =>
+        this._element.WriteTo(this.Value, writer, options);
+
     int VariantIndex()
     {
         return this.Value switch
@@ -523,7 +523,7 @@ sealed class BetaManagedAgentsUserCustomToolResultEventParamsContentConverter
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {
@@ -630,7 +630,7 @@ sealed class BetaManagedAgentsUserCustomToolResultEventParamsContentConverter
         JsonSerializerOptions options
     )
     {
-        JsonSerializer.Serialize(writer, value.Json, options);
+        value.WriteTo(writer, options);
     }
 }
 

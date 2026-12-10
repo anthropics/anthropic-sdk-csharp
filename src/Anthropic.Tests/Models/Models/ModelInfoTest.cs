@@ -16,6 +16,7 @@ public class ModelInfoTest : TestBase
             ID = "claude-opus-5-5",
             Capabilities = new()
             {
+                AsyncTools = new(true),
                 Batch = new(true),
                 Citations = new(true),
                 CodeExecution = new(true),
@@ -69,6 +70,7 @@ public class ModelInfoTest : TestBase
         string expectedID = "claude-opus-5-5";
         ModelCapabilities expectedCapabilities = new()
         {
+            AsyncTools = new(true),
             Batch = new(true),
             Citations = new(true),
             CodeExecution = new(true),
@@ -140,6 +142,7 @@ public class ModelInfoTest : TestBase
             ID = "claude-opus-5-5",
             Capabilities = new()
             {
+                AsyncTools = new(true),
                 Batch = new(true),
                 Citations = new(true),
                 CodeExecution = new(true),
@@ -204,6 +207,7 @@ public class ModelInfoTest : TestBase
             ID = "claude-opus-5-5",
             Capabilities = new()
             {
+                AsyncTools = new(true),
                 Batch = new(true),
                 Citations = new(true),
                 CodeExecution = new(true),
@@ -264,6 +268,7 @@ public class ModelInfoTest : TestBase
         string expectedID = "claude-opus-5-5";
         ModelCapabilities expectedCapabilities = new()
         {
+            AsyncTools = new(true),
             Batch = new(true),
             Citations = new(true),
             CodeExecution = new(true),
@@ -335,6 +340,7 @@ public class ModelInfoTest : TestBase
             ID = "claude-opus-5-5",
             Capabilities = new()
             {
+                AsyncTools = new(true),
                 Batch = new(true),
                 Citations = new(true),
                 CodeExecution = new(true),
@@ -396,6 +402,7 @@ public class ModelInfoTest : TestBase
             ID = "claude-opus-5-5",
             Capabilities = new()
             {
+                AsyncTools = new(true),
                 Batch = new(true),
                 Citations = new(true),
                 CodeExecution = new(true),

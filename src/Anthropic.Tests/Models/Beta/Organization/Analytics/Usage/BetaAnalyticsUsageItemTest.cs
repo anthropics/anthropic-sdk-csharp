@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Text.Json;
 using Anthropic.Core;
 using Anthropic.Models.Beta.Organization.Analytics;
@@ -19,13 +20,14 @@ public class BetaAnalyticsUsageItemTest : TestBase
                 Actor = new BetaAnalyticsReportUserActor()
                 {
                     Deleted = false,
-                    EmailAddress = "user@emaildomain.com",
+                    EmailAddress = "user@example.com",
                     Name = "Jane Doe",
                     UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                 },
                 ActorType = BetaAnalyticsActorType.UserActor,
                 AgentID = "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
-                ApiKeyID = "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+                ApiKeyID = "apikey_01BcDeFgHjKmNpQrStUvWxYz",
+                ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
                 ClaudeTagCategory = BetaAnalyticsClaudeTagCategory.Dm,
                 ClaudeTagUserID = "U0123ABCDEF",
                 ContextWindow = BetaAnalyticsContextWindow.From0To200k,
@@ -40,8 +42,15 @@ public class BetaAnalyticsUsageItemTest : TestBase
                 SessionID = "sesn_0187kPDyNCwibNNvfaPEApCJ",
                 SlackChannelID = "C0123ABCDEF",
                 Speed = BetaAnalyticsSpeed.Fast,
+                Tags = new Dictionary<string, IReadOnlyDictionary<string, string?>>()
+                {
+                    {
+                        "foo",
+                        new Dictionary<string, string?>() { { "foo", "string" } }
+                    },
+                },
                 UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
-                WorkspaceID = "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+                WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
             },
             StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z"),
             Usage = new()
@@ -62,13 +71,14 @@ public class BetaAnalyticsUsageItemTest : TestBase
             Actor = new BetaAnalyticsReportUserActor()
             {
                 Deleted = false,
-                EmailAddress = "user@emaildomain.com",
+                EmailAddress = "user@example.com",
                 Name = "Jane Doe",
                 UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
             },
             ActorType = BetaAnalyticsActorType.UserActor,
             AgentID = "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
-            ApiKeyID = "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+            ApiKeyID = "apikey_01BcDeFgHjKmNpQrStUvWxYz",
+            ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
             ClaudeTagCategory = BetaAnalyticsClaudeTagCategory.Dm,
             ClaudeTagUserID = "U0123ABCDEF",
             ContextWindow = BetaAnalyticsContextWindow.From0To200k,
@@ -83,8 +93,15 @@ public class BetaAnalyticsUsageItemTest : TestBase
             SessionID = "sesn_0187kPDyNCwibNNvfaPEApCJ",
             SlackChannelID = "C0123ABCDEF",
             Speed = BetaAnalyticsSpeed.Fast,
+            Tags = new Dictionary<string, IReadOnlyDictionary<string, string?>>()
+            {
+                {
+                    "foo",
+                    new Dictionary<string, string?>() { { "foo", "string" } }
+                },
+            },
             UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
-            WorkspaceID = "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+            WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
         };
         DateTimeOffset expectedStartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z");
         BetaAnalyticsUsageMetrics expectedUsage = new()
@@ -115,13 +132,14 @@ public class BetaAnalyticsUsageItemTest : TestBase
                 Actor = new BetaAnalyticsReportUserActor()
                 {
                     Deleted = false,
-                    EmailAddress = "user@emaildomain.com",
+                    EmailAddress = "user@example.com",
                     Name = "Jane Doe",
                     UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                 },
                 ActorType = BetaAnalyticsActorType.UserActor,
                 AgentID = "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
-                ApiKeyID = "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+                ApiKeyID = "apikey_01BcDeFgHjKmNpQrStUvWxYz",
+                ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
                 ClaudeTagCategory = BetaAnalyticsClaudeTagCategory.Dm,
                 ClaudeTagUserID = "U0123ABCDEF",
                 ContextWindow = BetaAnalyticsContextWindow.From0To200k,
@@ -136,8 +154,15 @@ public class BetaAnalyticsUsageItemTest : TestBase
                 SessionID = "sesn_0187kPDyNCwibNNvfaPEApCJ",
                 SlackChannelID = "C0123ABCDEF",
                 Speed = BetaAnalyticsSpeed.Fast,
+                Tags = new Dictionary<string, IReadOnlyDictionary<string, string?>>()
+                {
+                    {
+                        "foo",
+                        new Dictionary<string, string?>() { { "foo", "string" } }
+                    },
+                },
                 UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
-                WorkspaceID = "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+                WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
             },
             StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z"),
             Usage = new()
@@ -172,13 +197,14 @@ public class BetaAnalyticsUsageItemTest : TestBase
                 Actor = new BetaAnalyticsReportUserActor()
                 {
                     Deleted = false,
-                    EmailAddress = "user@emaildomain.com",
+                    EmailAddress = "user@example.com",
                     Name = "Jane Doe",
                     UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                 },
                 ActorType = BetaAnalyticsActorType.UserActor,
                 AgentID = "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
-                ApiKeyID = "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+                ApiKeyID = "apikey_01BcDeFgHjKmNpQrStUvWxYz",
+                ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
                 ClaudeTagCategory = BetaAnalyticsClaudeTagCategory.Dm,
                 ClaudeTagUserID = "U0123ABCDEF",
                 ContextWindow = BetaAnalyticsContextWindow.From0To200k,
@@ -193,8 +219,15 @@ public class BetaAnalyticsUsageItemTest : TestBase
                 SessionID = "sesn_0187kPDyNCwibNNvfaPEApCJ",
                 SlackChannelID = "C0123ABCDEF",
                 Speed = BetaAnalyticsSpeed.Fast,
+                Tags = new Dictionary<string, IReadOnlyDictionary<string, string?>>()
+                {
+                    {
+                        "foo",
+                        new Dictionary<string, string?>() { { "foo", "string" } }
+                    },
+                },
                 UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
-                WorkspaceID = "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+                WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
             },
             StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z"),
             Usage = new()
@@ -222,13 +255,14 @@ public class BetaAnalyticsUsageItemTest : TestBase
             Actor = new BetaAnalyticsReportUserActor()
             {
                 Deleted = false,
-                EmailAddress = "user@emaildomain.com",
+                EmailAddress = "user@example.com",
                 Name = "Jane Doe",
                 UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
             },
             ActorType = BetaAnalyticsActorType.UserActor,
             AgentID = "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
-            ApiKeyID = "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+            ApiKeyID = "apikey_01BcDeFgHjKmNpQrStUvWxYz",
+            ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
             ClaudeTagCategory = BetaAnalyticsClaudeTagCategory.Dm,
             ClaudeTagUserID = "U0123ABCDEF",
             ContextWindow = BetaAnalyticsContextWindow.From0To200k,
@@ -243,8 +277,15 @@ public class BetaAnalyticsUsageItemTest : TestBase
             SessionID = "sesn_0187kPDyNCwibNNvfaPEApCJ",
             SlackChannelID = "C0123ABCDEF",
             Speed = BetaAnalyticsSpeed.Fast,
+            Tags = new Dictionary<string, IReadOnlyDictionary<string, string?>>()
+            {
+                {
+                    "foo",
+                    new Dictionary<string, string?>() { { "foo", "string" } }
+                },
+            },
             UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
-            WorkspaceID = "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+            WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
         };
         DateTimeOffset expectedStartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z");
         BetaAnalyticsUsageMetrics expectedUsage = new()
@@ -275,13 +316,14 @@ public class BetaAnalyticsUsageItemTest : TestBase
                 Actor = new BetaAnalyticsReportUserActor()
                 {
                     Deleted = false,
-                    EmailAddress = "user@emaildomain.com",
+                    EmailAddress = "user@example.com",
                     Name = "Jane Doe",
                     UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                 },
                 ActorType = BetaAnalyticsActorType.UserActor,
                 AgentID = "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
-                ApiKeyID = "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+                ApiKeyID = "apikey_01BcDeFgHjKmNpQrStUvWxYz",
+                ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
                 ClaudeTagCategory = BetaAnalyticsClaudeTagCategory.Dm,
                 ClaudeTagUserID = "U0123ABCDEF",
                 ContextWindow = BetaAnalyticsContextWindow.From0To200k,
@@ -296,8 +338,15 @@ public class BetaAnalyticsUsageItemTest : TestBase
                 SessionID = "sesn_0187kPDyNCwibNNvfaPEApCJ",
                 SlackChannelID = "C0123ABCDEF",
                 Speed = BetaAnalyticsSpeed.Fast,
+                Tags = new Dictionary<string, IReadOnlyDictionary<string, string?>>()
+                {
+                    {
+                        "foo",
+                        new Dictionary<string, string?>() { { "foo", "string" } }
+                    },
+                },
                 UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
-                WorkspaceID = "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+                WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
             },
             StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z"),
             Usage = new()
@@ -326,13 +375,14 @@ public class BetaAnalyticsUsageItemTest : TestBase
                 Actor = new BetaAnalyticsReportUserActor()
                 {
                     Deleted = false,
-                    EmailAddress = "user@emaildomain.com",
+                    EmailAddress = "user@example.com",
                     Name = "Jane Doe",
                     UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                 },
                 ActorType = BetaAnalyticsActorType.UserActor,
                 AgentID = "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
-                ApiKeyID = "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+                ApiKeyID = "apikey_01BcDeFgHjKmNpQrStUvWxYz",
+                ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
                 ClaudeTagCategory = BetaAnalyticsClaudeTagCategory.Dm,
                 ClaudeTagUserID = "U0123ABCDEF",
                 ContextWindow = BetaAnalyticsContextWindow.From0To200k,
@@ -347,8 +397,15 @@ public class BetaAnalyticsUsageItemTest : TestBase
                 SessionID = "sesn_0187kPDyNCwibNNvfaPEApCJ",
                 SlackChannelID = "C0123ABCDEF",
                 Speed = BetaAnalyticsSpeed.Fast,
+                Tags = new Dictionary<string, IReadOnlyDictionary<string, string?>>()
+                {
+                    {
+                        "foo",
+                        new Dictionary<string, string?>() { { "foo", "string" } }
+                    },
+                },
                 UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
-                WorkspaceID = "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+                WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
             },
             StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z"),
             Usage = new()

@@ -67,7 +67,10 @@ internal sealed class VertexAdaptationHandler : DelegatingHandler
         var contentStream = new MemoryStream();
         requestMessage.Content = new StreamContent(contentStream);
         requestMessage.Content.Headers.ContentType = new("application/json");
-        using var writer = new Utf8JsonWriter(contentStream);
+        using var writer = new Utf8JsonWriter(
+            contentStream,
+            new() { Encoder = ModelBase.SerializerOptions.Encoder }
+        );
         {
             bodyContent.WriteTo(writer);
             await writer.FlushAsync(cancellationToken).ConfigureAwait(false);
@@ -160,6 +163,16 @@ internal sealed class VertexAdaptationHandler : DelegatingHandler
         {
             throw new NotSupportedException(
                 "The UserProfiles resource is not supported on Vertex."
+            );
+        }
+
+        if (
+            requestMessage.RequestUri.Segments.Length >= 3
+            && requestMessage.RequestUri.Segments[2].Trim('/') is "organizations"
+        )
+        {
+            throw new NotSupportedException(
+                "The Organization resource is not supported on Vertex."
             );
         }
 

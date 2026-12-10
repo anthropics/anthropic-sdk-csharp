@@ -18,7 +18,7 @@ public sealed class DeploymentService : IDeploymentService
         request.Headers.Add("anthropic-beta", "managed-agents-2026-04-01");
     }
 
-    readonly Lazy<IDeploymentServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<DeploymentServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IDeploymentServiceWithRawResponse WithRawResponse
@@ -47,10 +47,10 @@ public sealed class DeploymentService : IDeploymentService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Create(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.CreateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -59,10 +59,10 @@ public sealed class DeploymentService : IDeploymentService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -83,10 +83,10 @@ public sealed class DeploymentService : IDeploymentService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Update(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.UpdateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -107,10 +107,10 @@ public sealed class DeploymentService : IDeploymentService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -119,10 +119,10 @@ public sealed class DeploymentService : IDeploymentService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Archive(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ArchiveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -143,10 +143,10 @@ public sealed class DeploymentService : IDeploymentService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Pause(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.PauseCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -167,10 +167,10 @@ public sealed class DeploymentService : IDeploymentService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Run(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RunCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -191,10 +191,10 @@ public sealed class DeploymentService : IDeploymentService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Unpause(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.UnpauseCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -234,6 +234,13 @@ public sealed class DeploymentServiceWithRawResponse : IDeploymentServiceWithRaw
         CancellationToken cancellationToken = default
     )
     {
+        return await this.CreateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<DeploymentCreateParams, BetaManagedAgentsDeployment> CreateCall(
+        DeploymentCreateParams parameters
+    )
+    {
         HttpRequest<DeploymentCreateParams> request = new()
         {
             Method = HttpMethod.Post,
@@ -241,10 +248,10 @@ public sealed class DeploymentServiceWithRawResponse : IDeploymentServiceWithRaw
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.deployments.create",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsDeployment = await response
                     .Deserialize<BetaManagedAgentsDeployment>(token)
@@ -270,6 +277,13 @@ public sealed class DeploymentServiceWithRawResponse : IDeploymentServiceWithRaw
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<DeploymentRetrieveParams, BetaManagedAgentsDeployment> RetrieveCall(
+        DeploymentRetrieveParams parameters
+    )
+    {
         if (parameters.DeploymentID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.DeploymentID' cannot be null");
@@ -283,10 +297,10 @@ public sealed class DeploymentServiceWithRawResponse : IDeploymentServiceWithRaw
             SpanName = "anthropic.deployments.retrieve",
             SpanResourceIds = [new("anthropic.deployment.id", parameters.DeploymentID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsDeployment = await response
                     .Deserialize<BetaManagedAgentsDeployment>(token)
@@ -318,6 +332,13 @@ public sealed class DeploymentServiceWithRawResponse : IDeploymentServiceWithRaw
         CancellationToken cancellationToken = default
     )
     {
+        return await this.UpdateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<DeploymentUpdateParams, BetaManagedAgentsDeployment> UpdateCall(
+        DeploymentUpdateParams parameters
+    )
+    {
         if (parameters.DeploymentID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.DeploymentID' cannot be null");
@@ -331,10 +352,10 @@ public sealed class DeploymentServiceWithRawResponse : IDeploymentServiceWithRaw
             SpanName = "anthropic.deployments.update",
             SpanResourceIds = [new("anthropic.deployment.id", parameters.DeploymentID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsDeployment = await response
                     .Deserialize<BetaManagedAgentsDeployment>(token)
@@ -366,6 +387,13 @@ public sealed class DeploymentServiceWithRawResponse : IDeploymentServiceWithRaw
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<DeploymentListParams, DeploymentListPage> ListCall(
+        DeploymentListParams? parameters
+    )
+    {
         parameters ??= new();
 
         HttpRequest<DeploymentListParams> request = new()
@@ -375,10 +403,10 @@ public sealed class DeploymentServiceWithRawResponse : IDeploymentServiceWithRaw
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.deployments.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<DeploymentListPageResponse>(token)
@@ -387,7 +415,11 @@ public sealed class DeploymentServiceWithRawResponse : IDeploymentServiceWithRaw
                 {
                     page.Validate();
                 }
-                return new DeploymentListPage(this, parameters, page);
+                return new DeploymentListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }
@@ -396,6 +428,13 @@ public sealed class DeploymentServiceWithRawResponse : IDeploymentServiceWithRaw
     public async Task<HttpResponse<BetaManagedAgentsDeployment>> Archive(
         DeploymentArchiveParams parameters,
         CancellationToken cancellationToken = default
+    )
+    {
+        return await this.ArchiveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<DeploymentArchiveParams, BetaManagedAgentsDeployment> ArchiveCall(
+        DeploymentArchiveParams parameters
     )
     {
         if (parameters.DeploymentID == null)
@@ -411,10 +450,10 @@ public sealed class DeploymentServiceWithRawResponse : IDeploymentServiceWithRaw
             SpanName = "anthropic.deployments.archive",
             SpanResourceIds = [new("anthropic.deployment.id", parameters.DeploymentID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsDeployment = await response
                     .Deserialize<BetaManagedAgentsDeployment>(token)
@@ -446,6 +485,13 @@ public sealed class DeploymentServiceWithRawResponse : IDeploymentServiceWithRaw
         CancellationToken cancellationToken = default
     )
     {
+        return await this.PauseCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<DeploymentPauseParams, BetaManagedAgentsDeployment> PauseCall(
+        DeploymentPauseParams parameters
+    )
+    {
         if (parameters.DeploymentID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.DeploymentID' cannot be null");
@@ -459,10 +505,10 @@ public sealed class DeploymentServiceWithRawResponse : IDeploymentServiceWithRaw
             SpanName = "anthropic.deployments.pause",
             SpanResourceIds = [new("anthropic.deployment.id", parameters.DeploymentID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsDeployment = await response
                     .Deserialize<BetaManagedAgentsDeployment>(token)
@@ -494,6 +540,13 @@ public sealed class DeploymentServiceWithRawResponse : IDeploymentServiceWithRaw
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RunCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<DeploymentRunParams, BetaManagedAgentsDeploymentRun> RunCall(
+        DeploymentRunParams parameters
+    )
+    {
         if (parameters.DeploymentID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.DeploymentID' cannot be null");
@@ -507,10 +560,10 @@ public sealed class DeploymentServiceWithRawResponse : IDeploymentServiceWithRaw
             SpanName = "anthropic.deployments.run",
             SpanResourceIds = [new("anthropic.deployment.id", parameters.DeploymentID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsDeploymentRun = await response
                     .Deserialize<BetaManagedAgentsDeploymentRun>(token)
@@ -542,6 +595,13 @@ public sealed class DeploymentServiceWithRawResponse : IDeploymentServiceWithRaw
         CancellationToken cancellationToken = default
     )
     {
+        return await this.UnpauseCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<DeploymentUnpauseParams, BetaManagedAgentsDeployment> UnpauseCall(
+        DeploymentUnpauseParams parameters
+    )
+    {
         if (parameters.DeploymentID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.DeploymentID' cannot be null");
@@ -555,10 +615,10 @@ public sealed class DeploymentServiceWithRawResponse : IDeploymentServiceWithRaw
             SpanName = "anthropic.deployments.unpause",
             SpanResourceIds = [new("anthropic.deployment.id", parameters.DeploymentID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsDeployment = await response
                     .Deserialize<BetaManagedAgentsDeployment>(token)

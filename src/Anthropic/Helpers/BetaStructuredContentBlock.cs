@@ -35,8 +35,7 @@ public sealed class BetaStructuredContentBlock<T>
 
         try
         {
-            var jsonElement = JsonSerializer.Deserialize<JsonElement>(textBlock.Text);
-            _parsed = StructuredOutput.Parse<T?>(jsonElement);
+            _parsed = StructuredOutput.Parse<T>(textBlock.Text);
             return _parsed;
         }
         catch (JsonException e)

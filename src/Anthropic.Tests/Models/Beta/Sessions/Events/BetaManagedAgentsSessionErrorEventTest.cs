@@ -320,6 +320,75 @@ public class ErrorTest : TestBase
     }
 
     [Fact]
+    public void BetaManagedAgentsMediaDownloadFailedValidationWorks()
+    {
+        Error value = new BetaManagedAgentsMediaDownloadFailedError()
+        {
+            ContentIndex = 1,
+            EventID = "sevt_011CZkZXy8kGbPEW7fRoP1vU",
+            Message =
+                "The agent went on without an image or document that could not be downloaded.",
+            RetryStatus = new BetaManagedAgentsRetryStatusRetrying(),
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaManagedAgentsMediaProcessingFailedValidationWorks()
+    {
+        Error value = new BetaManagedAgentsMediaProcessingFailedError()
+        {
+            ContentIndex = 1,
+            EventID = "sevt_011CZkZXy8kGbPEW7fRoP1vU",
+            Message = "The agent went on without an image or document that could not be read.",
+            RetryStatus = new BetaManagedAgentsRetryStatusRetrying(),
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaManagedAgentsImageDimensionsTooLargeValidationWorks()
+    {
+        Error value = new BetaManagedAgentsImageDimensionsTooLargeError()
+        {
+            ContentIndex = 1,
+            EventID = "sevt_011CZkZXy8kGbPEW7fRoP1vU",
+            Message =
+                "The agent went on without an image that is over the limit on its width or height.",
+            RetryStatus = new BetaManagedAgentsRetryStatusRetrying(),
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaManagedAgentsFileNotFoundValidationWorks()
+    {
+        Error value = new BetaManagedAgentsFileNotFoundError()
+        {
+            ContentIndex = 1,
+            EventID = "sevt_011CZkZXy8kGbPEW7fRoP1vU",
+            Message =
+                "The agent went on without an image or document whose File no longer exists or cannot be accessed.",
+            RetryStatus = new BetaManagedAgentsRetryStatusRetrying(),
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaManagedAgentsMediaRejectedValidationWorks()
+    {
+        Error value = new BetaManagedAgentsMediaRejectedError()
+        {
+            ContentIndex = 1,
+            EventID = "sevt_011CZkZXy8kGbPEW7fRoP1vU",
+            Message =
+                "The agent went on without an image or document after a model request was rejected. The image or document may be fine.",
+            RetryStatus = new BetaManagedAgentsRetryStatusRetrying(),
+        };
+        value.Validate();
+    }
+
+    [Fact]
     public void BetaManagedAgentsUnknownSerializationRoundtripWorks()
     {
         Error value = new BetaManagedAgentsUnknownError()
@@ -542,6 +611,90 @@ public class ErrorTest : TestBase
     }
 
     [Fact]
+    public void BetaManagedAgentsMediaDownloadFailedSerializationRoundtripWorks()
+    {
+        Error value = new BetaManagedAgentsMediaDownloadFailedError()
+        {
+            ContentIndex = 1,
+            EventID = "sevt_011CZkZXy8kGbPEW7fRoP1vU",
+            Message =
+                "The agent went on without an image or document that could not be downloaded.",
+            RetryStatus = new BetaManagedAgentsRetryStatusRetrying(),
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaManagedAgentsMediaProcessingFailedSerializationRoundtripWorks()
+    {
+        Error value = new BetaManagedAgentsMediaProcessingFailedError()
+        {
+            ContentIndex = 1,
+            EventID = "sevt_011CZkZXy8kGbPEW7fRoP1vU",
+            Message = "The agent went on without an image or document that could not be read.",
+            RetryStatus = new BetaManagedAgentsRetryStatusRetrying(),
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaManagedAgentsImageDimensionsTooLargeSerializationRoundtripWorks()
+    {
+        Error value = new BetaManagedAgentsImageDimensionsTooLargeError()
+        {
+            ContentIndex = 1,
+            EventID = "sevt_011CZkZXy8kGbPEW7fRoP1vU",
+            Message =
+                "The agent went on without an image that is over the limit on its width or height.",
+            RetryStatus = new BetaManagedAgentsRetryStatusRetrying(),
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaManagedAgentsFileNotFoundSerializationRoundtripWorks()
+    {
+        Error value = new BetaManagedAgentsFileNotFoundError()
+        {
+            ContentIndex = 1,
+            EventID = "sevt_011CZkZXy8kGbPEW7fRoP1vU",
+            Message =
+                "The agent went on without an image or document whose File no longer exists or cannot be accessed.",
+            RetryStatus = new BetaManagedAgentsRetryStatusRetrying(),
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaManagedAgentsMediaRejectedSerializationRoundtripWorks()
+    {
+        Error value = new BetaManagedAgentsMediaRejectedError()
+        {
+            ContentIndex = 1,
+            EventID = "sevt_011CZkZXy8kGbPEW7fRoP1vU",
+            Message =
+                "The agent went on without an image or document after a model request was rejected. The image or document may be fine.",
+            RetryStatus = new BetaManagedAgentsRetryStatusRetrying(),
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
     public void BetaManagedAgentsUnknownTypeWorks()
     {
         Error value = new BetaManagedAgentsUnknownError()
@@ -719,6 +872,75 @@ public class ErrorTest : TestBase
     }
 
     [Fact]
+    public void BetaManagedAgentsMediaDownloadFailedTypeWorks()
+    {
+        Error value = new BetaManagedAgentsMediaDownloadFailedError()
+        {
+            ContentIndex = 1,
+            EventID = "sevt_011CZkZXy8kGbPEW7fRoP1vU",
+            Message =
+                "The agent went on without an image or document that could not be downloaded.",
+            RetryStatus = new BetaManagedAgentsRetryStatusRetrying(),
+        };
+        Assert.Equal(ErrorType.MediaDownloadFailedError, value.Type.Value());
+    }
+
+    [Fact]
+    public void BetaManagedAgentsMediaProcessingFailedTypeWorks()
+    {
+        Error value = new BetaManagedAgentsMediaProcessingFailedError()
+        {
+            ContentIndex = 1,
+            EventID = "sevt_011CZkZXy8kGbPEW7fRoP1vU",
+            Message = "The agent went on without an image or document that could not be read.",
+            RetryStatus = new BetaManagedAgentsRetryStatusRetrying(),
+        };
+        Assert.Equal(ErrorType.MediaProcessingFailedError, value.Type.Value());
+    }
+
+    [Fact]
+    public void BetaManagedAgentsImageDimensionsTooLargeTypeWorks()
+    {
+        Error value = new BetaManagedAgentsImageDimensionsTooLargeError()
+        {
+            ContentIndex = 1,
+            EventID = "sevt_011CZkZXy8kGbPEW7fRoP1vU",
+            Message =
+                "The agent went on without an image that is over the limit on its width or height.",
+            RetryStatus = new BetaManagedAgentsRetryStatusRetrying(),
+        };
+        Assert.Equal(ErrorType.ImageDimensionsTooLargeError, value.Type.Value());
+    }
+
+    [Fact]
+    public void BetaManagedAgentsFileNotFoundTypeWorks()
+    {
+        Error value = new BetaManagedAgentsFileNotFoundError()
+        {
+            ContentIndex = 1,
+            EventID = "sevt_011CZkZXy8kGbPEW7fRoP1vU",
+            Message =
+                "The agent went on without an image or document whose File no longer exists or cannot be accessed.",
+            RetryStatus = new BetaManagedAgentsRetryStatusRetrying(),
+        };
+        Assert.Equal(ErrorType.FileNotFoundError, value.Type.Value());
+    }
+
+    [Fact]
+    public void BetaManagedAgentsMediaRejectedTypeWorks()
+    {
+        Error value = new BetaManagedAgentsMediaRejectedError()
+        {
+            ContentIndex = 1,
+            EventID = "sevt_011CZkZXy8kGbPEW7fRoP1vU",
+            Message =
+                "The agent went on without an image or document after a model request was rejected. The image or document may be fine.",
+            RetryStatus = new BetaManagedAgentsRetryStatusRetrying(),
+        };
+        Assert.Equal(ErrorType.MediaRejectedError, value.Type.Value());
+    }
+
+    [Fact]
     public void UnknownVariantCommonProperties_Works()
     {
         Error value = new(
@@ -728,7 +950,9 @@ public class ErrorTest : TestBase
                   "message": "message",
                   "type": "unknown_error",
                   "mcp_server_name": "mcp_server_name",
-                  "repository_url": "https://github.com/example-org/example-repo"
+                  "repository_url": "https://github.com/example-org/example-repo",
+                  "content_index": 1,
+                  "event_id": "sevt_011CZkZXy8kGbPEW7fRoP1vU"
                 }
                 """
             )
@@ -739,11 +963,15 @@ public class ErrorTest : TestBase
         ApiEnum<string, ErrorType> expectedType = ErrorType.UnknownError;
         string expectedMcpServerName = "mcp_server_name";
         string expectedRepositoryUrl = "https://github.com/example-org/example-repo";
+        int expectedContentIndex = 1;
+        string expectedEventID = "sevt_011CZkZXy8kGbPEW7fRoP1vU";
 
         Assert.Equal(expectedMessage, value.Message);
         Assert.Equal(expectedType, value.Type);
         Assert.Equal(expectedMcpServerName, value.McpServerName);
         Assert.Equal(expectedRepositoryUrl, value.RepositoryUrl);
+        Assert.Equal(expectedContentIndex, value.ContentIndex);
+        Assert.Equal(expectedEventID, value.EventID);
 
         Error emptyValue = new(JsonSerializer.Deserialize<JsonElement>("{}"));
 
@@ -751,6 +979,8 @@ public class ErrorTest : TestBase
         Assert.Throws<AnthropicInvalidDataException>(() => emptyValue.Type);
         Assert.Null(emptyValue.McpServerName);
         Assert.Null(emptyValue.RepositoryUrl);
+        Assert.Null(emptyValue.ContentIndex);
+        Assert.Null(emptyValue.EventID);
 
         Error mismatchedValue = new(
             JsonSerializer.Deserialize<JsonElement>(
@@ -764,6 +994,12 @@ public class ErrorTest : TestBase
                   ],
                   "repository_url": [
                     "invalid"
+                  ],
+                  "content_index": [
+                    "invalid"
+                  ],
+                  "event_id": [
+                    "invalid"
                   ]
                 }
                 """
@@ -773,6 +1009,8 @@ public class ErrorTest : TestBase
         Assert.Throws<AnthropicInvalidDataException>(() => mismatchedValue.Message);
         Assert.Null(mismatchedValue.McpServerName);
         Assert.Null(mismatchedValue.RepositoryUrl);
+        Assert.Null(mismatchedValue.ContentIndex);
+        Assert.Null(mismatchedValue.EventID);
     }
 }
 
@@ -794,6 +1032,11 @@ public class ErrorTypeTest : TestBase
     [InlineData(ErrorType.RepositoryNotFoundError)]
     [InlineData(ErrorType.RepositoryCheckoutError)]
     [InlineData(ErrorType.RepositoryCloneError)]
+    [InlineData(ErrorType.MediaDownloadFailedError)]
+    [InlineData(ErrorType.MediaProcessingFailedError)]
+    [InlineData(ErrorType.ImageDimensionsTooLargeError)]
+    [InlineData(ErrorType.FileNotFoundError)]
+    [InlineData(ErrorType.MediaRejectedError)]
     public void Validation_Works(ErrorType rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -829,6 +1072,15 @@ public class ErrorTypeTest : TestBase
     [InlineData(ErrorType.RepositoryNotFoundError, 12, "repository_not_found_error")]
     [InlineData(ErrorType.RepositoryCheckoutError, 13, "repository_checkout_error")]
     [InlineData(ErrorType.RepositoryCloneError, 14, "repository_clone_error")]
+    [InlineData(ErrorType.MediaDownloadFailedError, 889799414, "media_download_failed_error")]
+    [InlineData(ErrorType.MediaProcessingFailedError, 1448039711, "media_processing_failed_error")]
+    [InlineData(
+        ErrorType.ImageDimensionsTooLargeError,
+        698863716,
+        "image_dimensions_too_large_error"
+    )]
+    [InlineData(ErrorType.FileNotFoundError, 65662917, "file_not_found_error")]
+    [InlineData(ErrorType.MediaRejectedError, 1615579847, "media_rejected_error")]
     public void EnumMemberSerializationRoundtrip_Works(
         ErrorType rawValue,
         int number,

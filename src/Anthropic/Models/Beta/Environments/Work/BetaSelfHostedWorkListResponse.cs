@@ -61,6 +61,8 @@ public sealed record class BetaSelfHostedWorkListResponse : JsonModel
         _ = this.NextPage;
     }
 
+    internal override string Redact(string json) => FriendlyJsonPrinter.Redact(json, "data.secret");
+
     public BetaSelfHostedWorkListResponse() { }
 
 #pragma warning disable CS8618

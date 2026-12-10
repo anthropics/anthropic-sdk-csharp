@@ -1,8 +1,15 @@
+using System.Collections.Generic;
+using System.Linq;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using Anthropic.Exceptions;
 using Anthropic.Models;
 using Anthropic.Models.Beta;
+using Anthropic.Models.Beta.Bedrock.MemoryStores;
+using Anthropic.Models.Beta.Bedrock.MemoryStores.MemoryVersions;
+using Anthropic.Models.Beta.Bedrock.Sessions.Threads;
+using Anthropic.Models.Beta.Compliance.Review;
+using Anthropic.Models.Beta.Compliance.Review.Items;
 using Anthropic.Models.Beta.Environments.Work;
 using Anthropic.Models.Beta.MemoryStores.Memories;
 using Anthropic.Models.Beta.MemoryStores.MemoryVersions;
@@ -13,6 +20,10 @@ using Anthropic.Models.Beta.Organization.ClaudeCode.ManagedSettings.Configuratio
 using Anthropic.Models.Beta.Organization.ClaudeCode.ManagedSettings.RbacGroups;
 using Anthropic.Models.Beta.Organization.ClaudeTag;
 using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles.Targets;
+using Anthropic.Models.Beta.Organization.ConnectorRequests;
+using Anthropic.Models.Beta.Organization.ConnectorRequests.Requesters;
+using Anthropic.Models.Beta.Organization.Connectors.RbacRoles;
+using Anthropic.Models.Beta.Organization.IPAllowlist;
 using Anthropic.Models.Beta.Organization.Plugins.InstallationSettings;
 using Anthropic.Models.Beta.Organization.Plugins.Versions;
 using Anthropic.Models.Beta.Organization.RbacRoles;
@@ -40,11 +51,16 @@ using Agents = Anthropic.Models.Beta.Agents;
 using Analytics = Anthropic.Models.Beta.Organization.Analytics;
 using ApiKeys = Anthropic.Models.Organization.ApiKeys;
 using Batches = Anthropic.Models.Messages.Batches;
+using BedrockAgents = Anthropic.Models.Beta.Bedrock.Agents;
+using BedrockSessions = Anthropic.Models.Beta.Bedrock.Sessions;
 using BetaFiles = Anthropic.Models.Beta.Files;
 using BetaSkills = Anthropic.Models.Beta.Skills;
+using Cases = Anthropic.Models.Beta.Compliance.Review.Cases;
 using ComplianceSettings = Anthropic.Models.Beta.Organization.ComplianceSettings;
+using Connectors = Anthropic.Models.Beta.Organization.Connectors;
 using CostReport = Anthropic.Models.Beta.Organization.Analytics.CostReport;
 using Credentials = Anthropic.Models.Beta.Vaults.Credentials;
+using DataControls = Anthropic.Models.Beta.UserProfiles.Providers.Google.DataControls;
 using DeploymentRuns = Anthropic.Models.Beta.DeploymentRuns;
 using Deployments = Anthropic.Models.Beta.Deployments;
 using Dreams = Anthropic.Models.Beta.Dreams;
@@ -58,6 +74,7 @@ using Issuers = Anthropic.Models.Beta.Organization.Federation.Issuers;
 using Messages = Anthropic.Models.Beta.Messages;
 using MessagesBatches = Anthropic.Models.Beta.Messages.Batches;
 using Models = Anthropic.Models.Beta.Models;
+using Notices = Anthropic.Models.Beta.Compliance.Review.Notices;
 using OrganizationApiKeys = Anthropic.Models.Beta.Organization.ApiKeys;
 using OrganizationExternalKeys = Anthropic.Models.Beta.Organization.ExternalKeys;
 using OrganizationInvites = Anthropic.Models.Beta.Organization.Invites;
@@ -68,10 +85,12 @@ using OrganizationSpendLimits = Anthropic.Models.Beta.Organization.SpendLimits;
 using Permissions = Anthropic.Models.Beta.Organization.RbacRoles.Permissions;
 using PluginMarketplaces = Anthropic.Models.Beta.Organization.PluginMarketplaces;
 using Plugins = Anthropic.Models.Beta.Organization.Plugins;
+using ProjectsDataControls = Anthropic.Models.Beta.Organization.Providers.Google.Projects.DataControls;
 using RateLimits = Anthropic.Models.Organization.Workspaces.RateLimits;
 using RbacGroups = Anthropic.Models.Organization.RbacGroups;
 using ServiceAccounts = Anthropic.Models.Organization.ServiceAccounts;
 using Sessions = Anthropic.Models.Beta.Sessions;
+using SessionsEvents = Anthropic.Models.Beta.Bedrock.Sessions.Events;
 using Shares = Anthropic.Models.Beta.Organization.Plugins.Shares;
 using Skills = Anthropic.Models.Skills;
 using SpendLimits = Anthropic.Models.Organization.SpendLimits;
@@ -160,6 +179,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, ToolBash20250124AllowedCaller>(),
             new ApiEnumConverter<string, ToolChoiceType>(),
             new ApiEnumConverter<string, BlockType>(),
+            new ApiEnumConverter<string, ToolResultBlockParamStatus>(),
             new ApiEnumConverter<string, ToolSearchToolBm25_20251119Type>(),
             new ApiEnumConverter<string, ToolSearchToolBm25_20251119AllowedCaller>(),
             new ApiEnumConverter<string, ToolSearchToolRegex20251119Type>(),
@@ -388,6 +408,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Messages::BetaToolComputerUse20250124AllowedCaller>(),
             new ApiEnumConverter<string, Messages::BetaToolComputerUse20251124AllowedCaller>(),
             new ApiEnumConverter<string, Messages::BlockType>(),
+            new ApiEnumConverter<string, Messages::BetaToolResultBlockParamStatus>(),
             new ApiEnumConverter<string, Messages::BetaToolSearchToolBm25_20251119Type>(),
             new ApiEnumConverter<string, Messages::BetaToolSearchToolBm25_20251119AllowedCaller>(),
             new ApiEnumConverter<string, Messages::BetaToolSearchToolRegex20251119Type>(),
@@ -447,6 +468,11 @@ public abstract record class ModelBase
                 Agents::BetaManagedAgentsBashToolConfigParamsPermissionPolicyType
             >(),
             new ApiEnumConverter<string, Agents::Type>(),
+            new ApiEnumConverter<string, Agents::BetaManagedAgentsCustomToolPermissionPolicyType>(),
+            new ApiEnumConverter<
+                string,
+                Agents::BetaManagedAgentsCustomToolParamsPermissionPolicyType
+            >(),
             new ApiEnumConverter<
                 string,
                 Agents::BetaManagedAgentsEditToolConfigPermissionPolicyType
@@ -579,6 +605,8 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Sessions::SkillType>(),
             new ApiEnumConverter<string, Sessions::BetaManagedAgentsSessionAgentToolType>(),
             new ApiEnumConverter<string, Sessions::BetaManagedAgentsSessionAgentUpdateToolType>(),
+            new ApiEnumConverter<string, Sessions::BetaManagedAgentsSessionAsyncToolsType>(),
+            new ApiEnumConverter<string, Sessions::BetaManagedAgentsSessionAsyncToolsParamsType>(),
             new ApiEnumConverter<string, Sessions::BetaManagedAgentsSessionMultiagentType>(),
             new ApiEnumConverter<
                 string,
@@ -629,7 +657,15 @@ public abstract record class ModelBase
             >(),
             new ApiEnumConverter<string, Events::SourceType>(),
             new ApiEnumConverter<string, Events::BetaManagedAgentsEventParamsType>(),
+            new ApiEnumConverter<
+                string,
+                Events::BetaManagedAgentsFileNotFoundErrorRetryStatusType
+            >(),
             new ApiEnumConverter<string, Events::BetaManagedAgentsImageBlockSourceType>(),
+            new ApiEnumConverter<
+                string,
+                Events::BetaManagedAgentsImageDimensionsTooLargeErrorRetryStatusType
+            >(),
             new ApiEnumConverter<
                 string,
                 Events::BetaManagedAgentsMcpAuthenticationFailedErrorRetryStatusType
@@ -637,6 +673,18 @@ public abstract record class ModelBase
             new ApiEnumConverter<
                 string,
                 Events::BetaManagedAgentsMcpConnectionFailedErrorRetryStatusType
+            >(),
+            new ApiEnumConverter<
+                string,
+                Events::BetaManagedAgentsMediaDownloadFailedErrorRetryStatusType
+            >(),
+            new ApiEnumConverter<
+                string,
+                Events::BetaManagedAgentsMediaProcessingFailedErrorRetryStatusType
+            >(),
+            new ApiEnumConverter<
+                string,
+                Events::BetaManagedAgentsMediaRejectedErrorRetryStatusType
             >(),
             new ApiEnumConverter<
                 string,
@@ -785,6 +833,12 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, BetaSkills::Type>(),
             new ApiEnumConverter<string, BetaWebhookEventDataType>(),
             new ApiEnumConverter<string, UserProfiles::BetaUserProfileAccessType>(),
+            new ApiEnumConverter<string, UserProfiles::Status>(),
+            new ApiEnumConverter<string, UserProfiles::BetaUserProfileEfsFeatureStatus>(),
+            new ApiEnumConverter<string, UserProfiles::BetaUserProfileEnforcementActionType>(),
+            new ApiEnumConverter<string, UserProfiles::BetaUserProfileEnforcementActionNextStep>(),
+            new ApiEnumConverter<string, UserProfiles::BetaUserProfileEnforcementActionReason>(),
+            new ApiEnumConverter<string, UserProfiles::BetaUserProfileEnforcementStatus>(),
             new ApiEnumConverter<string, UserProfiles::AccountStatus>(),
             new ApiEnumConverter<string, UserProfiles::EntityType>(),
             new ApiEnumConverter<
@@ -795,18 +849,46 @@ public abstract record class ModelBase
                 string,
                 UserProfiles::BetaUserProfileExternalUserDetailsParamsEntityType
             >(),
-            new ApiEnumConverter<string, UserProfiles::Status>(),
+            new ApiEnumConverter<string, UserProfiles::BetaUserProfilePolicyAttestationType>(),
+            new ApiEnumConverter<
+                string,
+                UserProfiles::BetaUserProfilePolicyAttestationParamsType
+            >(),
+            new ApiEnumConverter<string, UserProfiles::BetaUserProfileProgramStatus>(),
             new ApiEnumConverter<string, UserProfiles::AccessType>(),
             new ApiEnumConverter<string, UserProfiles::UserProfileUpdateParamsAccessType>(),
             new ApiEnumConverter<string, UserProfiles::Order>(),
             new ApiEnumConverter<string, UserProfiles::OrderBy>(),
             new ApiEnumConverter<string, BetaUserProfileActionType>(),
+            new ApiEnumConverter<string, DataControls::BetaGoogleManagedCmekControlType>(),
+            new ApiEnumConverter<string, DataControls::BetaGoogleManagedCmekControlParamsType>(),
+            new ApiEnumConverter<string, DataControls::BetaGoogleManagedCmekRegionStatusType>(),
+            new ApiEnumConverter<string, DataControls::BetaGoogleManagedStorageControlType>(),
+            new ApiEnumConverter<string, DataControls::BetaGoogleManagedStorageControlParamsType>(),
+            new ApiEnumConverter<string, DataControls::Check>(),
+            new ApiEnumConverter<string, DataControls::Role>(),
+            new ApiEnumConverter<string, DataControls::BetaGoogleManagedStorageRegionStatusType>(),
             new ApiEnumConverter<string, Dreams::BetaDreamInputType>(),
             new ApiEnumConverter<string, Dreams::Speed>(),
             new ApiEnumConverter<string, Dreams::BetaDreamModelConfigParamSpeed>(),
             new ApiEnumConverter<string, Dreams::BetaDreamStatus>(),
             new ApiEnumConverter<string, Dreams::BetaDreamingErrorType>(),
             new ApiEnumConverter<string, Dreams::BetaOutputBehaviorType>(),
+            new ApiEnumConverter<string, BetaComplianceReviewOrder>(),
+            new ApiEnumConverter<string, Cases::Type>(),
+            new ApiEnumConverter<string, Cases::BetaComplianceReviewCaseOrderBy>(),
+            new ApiEnumConverter<string, Cases::BetaComplianceReviewCaseStatusType>(),
+            new ApiEnumConverter<string, Cases::BetaComplianceReviewCaseStatusFilter>(),
+            new ApiEnumConverter<string, Cases::BetaComplianceReviewDetermination>(),
+            new ApiEnumConverter<string, Cases::BetaComplianceReviewEnforcementActionType>(),
+            new ApiEnumConverter<string, Cases::BetaComplianceReviewPolicyCategory>(),
+            new ApiEnumConverter<string, Cases::BetaComplianceReviewViolatedPolicyCategory>(),
+            new ApiEnumConverter<string, Notices::Type>(),
+            new ApiEnumConverter<string, BetaComplianceReviewActorType>(),
+            new ApiEnumConverter<string, BetaComplianceReviewContentUnavailableReasonType>(),
+            new ApiEnumConverter<string, BetaComplianceReviewItemDetailsType>(),
+            new ApiEnumConverter<string, BetaComplianceReviewMessageContentType>(),
+            new ApiEnumConverter<string, BetaComplianceReviewReadReasonType>(),
             new ApiEnumConverter<string, BetaOrganizationRole>(),
             new ApiEnumConverter<string, OrganizationApiKeys::PrincipalType>(),
             new ApiEnumConverter<string, OrganizationApiKeys::ScopeType>(),
@@ -848,6 +930,32 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, ExternalStorage::Check>(),
             new ApiEnumConverter<string, ExternalStorage::Role>(),
             new ApiEnumConverter<string, ExternalStorage::ProviderConfigType>(),
+            new ApiEnumConverter<
+                string,
+                ProjectsDataControls::BetaGoogleManagedProjectCmekControlType
+            >(),
+            new ApiEnumConverter<
+                string,
+                ProjectsDataControls::BetaGoogleManagedProjectCmekControlParamsType
+            >(),
+            new ApiEnumConverter<
+                string,
+                ProjectsDataControls::BetaGoogleManagedProjectCmekRegionStatusType
+            >(),
+            new ApiEnumConverter<
+                string,
+                ProjectsDataControls::BetaGoogleManagedProjectStorageControlType
+            >(),
+            new ApiEnumConverter<
+                string,
+                ProjectsDataControls::BetaGoogleManagedProjectStorageControlParamsType
+            >(),
+            new ApiEnumConverter<string, ProjectsDataControls::Check>(),
+            new ApiEnumConverter<string, ProjectsDataControls::Role>(),
+            new ApiEnumConverter<
+                string,
+                ProjectsDataControls::BetaGoogleManagedProjectStorageRegionStatusType
+            >(),
             new ApiEnumConverter<string, Users::Role>(),
             new ApiEnumConverter<string, Workspaces::BetaAllowedInferenceGeo>(),
             new ApiEnumConverter<string, Workspaces::Type>(),
@@ -879,6 +987,8 @@ public abstract record class ModelBase
                 string,
                 ComplianceSettings::BetaComplianceSettingsStateParamType
             >(),
+            new ApiEnumConverter<string, BetaIPAllowlistAdminAccessType>(),
+            new ApiEnumConverter<string, BetaIPAllowlistEnforcementType>(),
             new ApiEnumConverter<string, Analytics::BetaAnalyticsActorTypeValue>(),
             new ApiEnumConverter<string, Analytics::BetaAnalyticsActorType>(),
             new ApiEnumConverter<string, Analytics::BetaAnalyticsArtifactGroupBy>(),
@@ -899,6 +1009,8 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Analytics::BetaAnalyticsProductFilter>(),
             new ApiEnumConverter<string, Analytics::BetaAnalyticsProjectGroupBy>(),
             new ApiEnumConverter<string, Analytics::BetaAnalyticsServiceTier>(),
+            new ApiEnumConverter<string, Analytics::BetaAnalyticsSessionProjectGroupBy>(),
+            new ApiEnumConverter<string, Analytics::BetaAnalyticsSessionProjectStatus>(),
             new ApiEnumConverter<string, Analytics::ShareStatus>(),
             new ApiEnumConverter<string, Analytics::BetaAnalyticsSkillGroupBy>(),
             new ApiEnumConverter<string, Analytics::BetaAnalyticsSpeed>(),
@@ -973,6 +1085,17 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, PluginMarketplaces::DefaultInstallationPreference>(),
             new ApiEnumConverter<string, PluginMarketplaces::OwnerType>(),
             new ApiEnumConverter<string, PluginMarketplaces::Source>(),
+            new ApiEnumConverter<string, Connectors::CreatedByType>(),
+            new ApiEnumConverter<string, Connectors::BetaConnectorInstallationSource>(),
+            new ApiEnumConverter<string, Connectors::UpdatedByType>(),
+            new ApiEnumConverter<string, Connectors::Setup>(),
+            new ApiEnumConverter<string, Connectors::MaxPermission>(),
+            new ApiEnumConverter<string, Connectors::InstallationSource>(),
+            new ApiEnumConverter<string, GrantedVia>(),
+            new ApiEnumConverter<string, Permission>(),
+            new ApiEnumConverter<string, BetaConnectorRequestResolvedByType>(),
+            new ApiEnumConverter<string, BetaConnectorRequestStatus>(),
+            new ApiEnumConverter<string, ActorType>(),
             new ApiEnumConverter<string, BetaTelemetryDestinationContentMode>(),
             new ApiEnumConverter<string, BetaTelemetryDestinationDisabledReasonType>(),
             new ApiEnumConverter<string, BetaTelemetryDestinationStateType>(),
@@ -998,6 +1121,154 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, BetaClaudeTagSettingSourceType>(),
             new ApiEnumConverter<string, BetaClaudeTagBundleTargetType>(),
             new ApiEnumConverter<string, BetaClaudeTagBundleTargetCreateType>(),
+            new ApiEnumConverter<string, BedrockAgents::BetaManagedAgentsBedrockAgentToolType>(),
+            new ApiEnumConverter<
+                string,
+                BedrockAgents::BetaManagedAgentsBedrockAgentToolParamsType
+            >(),
+            new ApiEnumConverter<
+                string,
+                BedrockAgents::BetaManagedAgentsBedrockExecutionIdentityType
+            >(),
+            new ApiEnumConverter<
+                string,
+                BedrockAgents::BetaManagedAgentsBedrockExecutionIdentityParamsType
+            >(),
+            new ApiEnumConverter<string, BedrockAgents::BetaManagedAgentsEffortLevel>(),
+            new ApiEnumConverter<string, BedrockAgents::BetaManagedAgentsBedrockMultiagentType>(),
+            new ApiEnumConverter<
+                string,
+                BedrockAgents::BetaManagedAgentsBedrockMultiagentParamsType
+            >(),
+            new ApiEnumConverter<
+                string,
+                BedrockAgents::BetaManagedAgentsBedrockMultiagentRosterEntryType
+            >(),
+            new ApiEnumConverter<string, BedrockAgents::BetaManagedAgentsCallerIdentityType>(),
+            new ApiEnumConverter<string, BedrockAgents::BetaManagedAgentsGatewayMcpServerType>(),
+            new ApiEnumConverter<
+                string,
+                BedrockAgents::BetaManagedAgentsGatewayMcpServerParamsType
+            >(),
+            new ApiEnumConverter<string, BedrockAgents::PermissionPolicyType>(),
+            new ApiEnumConverter<
+                string,
+                BedrockAgents::BetaManagedAgentsMemoryToolConfigParamsPermissionPolicyType
+            >(),
+            new ApiEnumConverter<string, BedrockAgents::BetaManagedAgentsMemoryToolName>(),
+            new ApiEnumConverter<string, BedrockAgents::BetaManagedAgentsSandboxSkillType>(),
+            new ApiEnumConverter<string, BedrockAgents::BetaManagedAgentsSandboxSkillParamsType>(),
+            new ApiEnumConverter<string, BedrockSessions::BetaManagedAgentsBedrockDeltaType>(),
+            new ApiEnumConverter<string, BedrockSessions::Access>(),
+            new ApiEnumConverter<string, BedrockSessions::BetaManagedAgentsBedrockSessionStatus>(),
+            new ApiEnumConverter<
+                string,
+                BedrockSessions::BetaManagedAgentsBedrockSessionInitialEventParamsType
+            >(),
+            new ApiEnumConverter<
+                string,
+                BedrockSessions::BetaManagedAgentsBedrockSessionListItemStatus
+            >(),
+            new ApiEnumConverter<
+                string,
+                BedrockSessions::BetaManagedAgentsBedrockSessionListItemResourceType
+            >(),
+            new ApiEnumConverter<
+                string,
+                BedrockSessions::BetaManagedAgentsBedrockSessionMultiagentType
+            >(),
+            new ApiEnumConverter<
+                string,
+                BedrockSessions::BetaManagedAgentsBedrockSessionResourceType
+            >(),
+            new ApiEnumConverter<
+                string,
+                BedrockSessions::BetaManagedAgentsBedrockSessionResourceParamsType
+            >(),
+            new ApiEnumConverter<
+                string,
+                BedrockSessions::BetaManagedAgentsBedrockSessionRosterEntryType
+            >(),
+            new ApiEnumConverter<string, BedrockSessions::MountAs>(),
+            new ApiEnumConverter<
+                string,
+                BedrockSessions::BetaManagedAgentsS3MountResourceParamsMountAs
+            >(),
+            new ApiEnumConverter<string, BedrockSessions::Order>(),
+            new ApiEnumConverter<string, BedrockSessions::Status>(),
+            new ApiEnumConverter<string, SessionsEvents::ContentType>(),
+            new ApiEnumConverter<
+                string,
+                SessionsEvents::BetaManagedAgentsBedrockAgentToolResultEventContentType
+            >(),
+            new ApiEnumConverter<
+                string,
+                SessionsEvents::BetaManagedAgentsBedrockDocumentSourceType
+            >(),
+            new ApiEnumConverter<string, SessionsEvents::BetaManagedAgentsBedrockEventParamsType>(),
+            new ApiEnumConverter<string, SessionsEvents::BetaManagedAgentsBedrockImageSourceType>(),
+            new ApiEnumConverter<string, SessionsEvents::BetaManagedAgentsBedrockInputEventType>(),
+            new ApiEnumConverter<
+                string,
+                SessionsEvents::BetaManagedAgentsBedrockMcpElicitationRequestType
+            >(),
+            new ApiEnumConverter<
+                string,
+                SessionsEvents::BetaManagedAgentsBedrockMcpElicitationResponseType
+            >(),
+            new ApiEnumConverter<string, SessionsEvents::ErrorType>(),
+            new ApiEnumConverter<
+                string,
+                SessionsEvents::BetaManagedAgentsBedrockSessionEventTypeValue
+            >(),
+            new ApiEnumConverter<
+                string,
+                SessionsEvents::BetaManagedAgentsBedrockSessionEventType
+            >(),
+            new ApiEnumConverter<
+                string,
+                SessionsEvents::BetaManagedAgentsBedrockUserContentBlockType
+            >(),
+            new ApiEnumConverter<
+                string,
+                SessionsEvents::BetaManagedAgentsBedrockUserCustomToolResultEventContentType
+            >(),
+            new ApiEnumConverter<string, SessionsEvents::RubricType>(),
+            new ApiEnumConverter<
+                string,
+                SessionsEvents::BetaManagedAgentsBedrockUserMessageEventContentType
+            >(),
+            new ApiEnumConverter<string, SessionsEvents::Result>(),
+            new ApiEnumConverter<string, SessionsEvents::RetryStatusType>(),
+            new ApiEnumConverter<
+                string,
+                SessionsEvents::BetaManagedAgentsS3AccessDeniedErrorObjectRetryStatusType
+            >(),
+            new ApiEnumConverter<
+                string,
+                SessionsEvents::BetaManagedAgentsS3CopyErrorObjectRetryStatusType
+            >(),
+            new ApiEnumConverter<
+                string,
+                SessionsEvents::BetaManagedAgentsS3MountErrorObjectRetryStatusType
+            >(),
+            new ApiEnumConverter<
+                string,
+                SessionsEvents::BetaManagedAgentsS3NotFoundErrorObjectRetryStatusType
+            >(),
+            new ApiEnumConverter<
+                string,
+                SessionsEvents::BetaManagedAgentsStreamBedrockSessionEventsType
+            >(),
+            new ApiEnumConverter<
+                string,
+                SessionsEvents::BetaManagedAgentsWorkingDirectoryErrorObjectRetryStatusType
+            >(),
+            new ApiEnumConverter<string, SessionsEvents::Order>(),
+            new ApiEnumConverter<string, BetaManagedAgentsBedrockSessionThreadAgentEntryType>(),
+            new ApiEnumConverter<string, BetaManagedAgentsStreamBedrockSessionThreadEventsType>(),
+            new ApiEnumConverter<string, BetaManagedAgentsMemoryStoreBackendType>(),
+            new ApiEnumConverter<string, BetaManagedAgentsBedrockMemoryActorType>(),
         },
     };
 
@@ -1019,4 +1290,19 @@ public abstract record class ModelBase
     /// </exception>
     /// </summary>
     public abstract void Validate();
+
+    /// <summary>
+    /// True only when writing the instance later gives the same JSON as writing it
+    /// now, because it holds nothing that a caller can dispose or change.
+    /// </summary>
+    internal virtual bool OwnsJson() => false;
+
+    internal static bool VariantOwnsJson(object? variant) =>
+        variant switch
+        {
+            string => true,
+            ModelBase model => model.OwnsJson(),
+            IReadOnlyList<object?> items => Enumerable.All(items, VariantOwnsJson),
+            _ => false,
+        };
 }

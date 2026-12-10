@@ -9,10 +9,16 @@ public class BetaAdvisorResultBlockTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new BetaAdvisorResultBlock { StopReason = "stop_reason", Text = "text" };
+        var model = new BetaAdvisorResultBlock
+        {
+            StopReason = "end_turn",
+            Text =
+                "Use a channel-based coordination pattern. Close the input channel first, then wait on a WaitGroup so that in-flight work drains before shutdown.",
+        };
 
-        string expectedStopReason = "stop_reason";
-        string expectedText = "text";
+        string expectedStopReason = "end_turn";
+        string expectedText =
+            "Use a channel-based coordination pattern. Close the input channel first, then wait on a WaitGroup so that in-flight work drains before shutdown.";
         JsonElement expectedType = JsonSerializer.SerializeToElement("advisor_result");
 
         Assert.Equal(expectedStopReason, model.StopReason);
@@ -23,7 +29,12 @@ public class BetaAdvisorResultBlockTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new BetaAdvisorResultBlock { StopReason = "stop_reason", Text = "text" };
+        var model = new BetaAdvisorResultBlock
+        {
+            StopReason = "end_turn",
+            Text =
+                "Use a channel-based coordination pattern. Close the input channel first, then wait on a WaitGroup so that in-flight work drains before shutdown.",
+        };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<BetaAdvisorResultBlock>(
@@ -37,7 +48,12 @@ public class BetaAdvisorResultBlockTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new BetaAdvisorResultBlock { StopReason = "stop_reason", Text = "text" };
+        var model = new BetaAdvisorResultBlock
+        {
+            StopReason = "end_turn",
+            Text =
+                "Use a channel-based coordination pattern. Close the input channel first, then wait on a WaitGroup so that in-flight work drains before shutdown.",
+        };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<BetaAdvisorResultBlock>(
@@ -46,8 +62,9 @@ public class BetaAdvisorResultBlockTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        string expectedStopReason = "stop_reason";
-        string expectedText = "text";
+        string expectedStopReason = "end_turn";
+        string expectedText =
+            "Use a channel-based coordination pattern. Close the input channel first, then wait on a WaitGroup so that in-flight work drains before shutdown.";
         JsonElement expectedType = JsonSerializer.SerializeToElement("advisor_result");
 
         Assert.Equal(expectedStopReason, deserialized.StopReason);
@@ -58,7 +75,12 @@ public class BetaAdvisorResultBlockTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new BetaAdvisorResultBlock { StopReason = "stop_reason", Text = "text" };
+        var model = new BetaAdvisorResultBlock
+        {
+            StopReason = "end_turn",
+            Text =
+                "Use a channel-based coordination pattern. Close the input channel first, then wait on a WaitGroup so that in-flight work drains before shutdown.",
+        };
 
         model.Validate();
     }
@@ -66,7 +88,12 @@ public class BetaAdvisorResultBlockTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new BetaAdvisorResultBlock { StopReason = "stop_reason", Text = "text" };
+        var model = new BetaAdvisorResultBlock
+        {
+            StopReason = "end_turn",
+            Text =
+                "Use a channel-based coordination pattern. Close the input channel first, then wait on a WaitGroup so that in-flight work drains before shutdown.",
+        };
 
         BetaAdvisorResultBlock copied = new(model);
 

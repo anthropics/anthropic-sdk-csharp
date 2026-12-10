@@ -17,7 +17,7 @@ public sealed class WebhookService : IWebhookService
         request.Headers.Add("anthropic-beta", "webhooks-2026-10-07");
     }
 
-    readonly Lazy<IWebhookServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<WebhookServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IWebhookServiceWithRawResponse WithRawResponse
@@ -46,10 +46,10 @@ public sealed class WebhookService : IWebhookService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Create(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.CreateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -58,10 +58,10 @@ public sealed class WebhookService : IWebhookService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -88,10 +88,10 @@ public sealed class WebhookService : IWebhookService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Update(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.UpdateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -118,10 +118,10 @@ public sealed class WebhookService : IWebhookService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -130,10 +130,10 @@ public sealed class WebhookService : IWebhookService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Delete(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.DeleteCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -160,10 +160,10 @@ public sealed class WebhookService : IWebhookService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.RegenerateSigningSecret(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RegenerateSigningSecretCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -207,6 +207,13 @@ public sealed class WebhookServiceWithRawResponse : IWebhookServiceWithRawRespon
         CancellationToken cancellationToken = default
     )
     {
+        return await this.CreateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<WebhookCreateParams, BetaNewOrganizationWebhookEndpoint> CreateCall(
+        WebhookCreateParams parameters
+    )
+    {
         HttpRequest<WebhookCreateParams> request = new()
         {
             Method = HttpMethod.Post,
@@ -214,10 +221,10 @@ public sealed class WebhookServiceWithRawResponse : IWebhookServiceWithRawRespon
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.organization.webhooks.create",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaNewOrganizationWebhookEndpoint = await response
                     .Deserialize<BetaNewOrganizationWebhookEndpoint>(token)
@@ -243,6 +250,13 @@ public sealed class WebhookServiceWithRawResponse : IWebhookServiceWithRawRespon
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<WebhookRetrieveParams, BetaOrganizationWebhookEndpoint> RetrieveCall(
+        WebhookRetrieveParams parameters
+    )
+    {
         if (parameters.WebhookEndpointID == null)
         {
             throw new AnthropicInvalidDataException(
@@ -261,10 +275,10 @@ public sealed class WebhookServiceWithRawResponse : IWebhookServiceWithRawRespon
                 new("anthropic.organization.webhook.id", parameters.WebhookEndpointID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaOrganizationWebhookEndpoint = await response
                     .Deserialize<BetaOrganizationWebhookEndpoint>(token)
@@ -302,6 +316,13 @@ public sealed class WebhookServiceWithRawResponse : IWebhookServiceWithRawRespon
         CancellationToken cancellationToken = default
     )
     {
+        return await this.UpdateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<WebhookUpdateParams, BetaOrganizationWebhookEndpoint> UpdateCall(
+        WebhookUpdateParams parameters
+    )
+    {
         if (parameters.WebhookEndpointID == null)
         {
             throw new AnthropicInvalidDataException(
@@ -320,10 +341,10 @@ public sealed class WebhookServiceWithRawResponse : IWebhookServiceWithRawRespon
                 new("anthropic.organization.webhook.id", parameters.WebhookEndpointID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaOrganizationWebhookEndpoint = await response
                     .Deserialize<BetaOrganizationWebhookEndpoint>(token)
@@ -361,6 +382,11 @@ public sealed class WebhookServiceWithRawResponse : IWebhookServiceWithRawRespon
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<WebhookListParams, WebhookListPage> ListCall(WebhookListParams? parameters)
+    {
         parameters ??= new();
 
         HttpRequest<WebhookListParams> request = new()
@@ -370,10 +396,10 @@ public sealed class WebhookServiceWithRawResponse : IWebhookServiceWithRawRespon
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.organization.webhooks.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<WebhookListPageResponse>(token)
@@ -382,7 +408,11 @@ public sealed class WebhookServiceWithRawResponse : IWebhookServiceWithRawRespon
                 {
                     page.Validate();
                 }
-                return new WebhookListPage(this, parameters, page);
+                return new WebhookListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }
@@ -391,6 +421,13 @@ public sealed class WebhookServiceWithRawResponse : IWebhookServiceWithRawRespon
     public async Task<HttpResponse<BetaDeletedOrganizationWebhookEndpoint>> Delete(
         WebhookDeleteParams parameters,
         CancellationToken cancellationToken = default
+    )
+    {
+        return await this.DeleteCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<WebhookDeleteParams, BetaDeletedOrganizationWebhookEndpoint> DeleteCall(
+        WebhookDeleteParams parameters
     )
     {
         if (parameters.WebhookEndpointID == null)
@@ -411,10 +448,10 @@ public sealed class WebhookServiceWithRawResponse : IWebhookServiceWithRawRespon
                 new("anthropic.organization.webhook.id", parameters.WebhookEndpointID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaDeletedOrganizationWebhookEndpoint = await response
                     .Deserialize<BetaDeletedOrganizationWebhookEndpoint>(token)
@@ -454,6 +491,16 @@ public sealed class WebhookServiceWithRawResponse : IWebhookServiceWithRawRespon
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RegenerateSigningSecretCall(parameters)
+            .Send(cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    internal HttpCall<
+        WebhookRegenerateSigningSecretParams,
+        BetaOrganizationWebhookEndpointSigningSecret
+    > RegenerateSigningSecretCall(WebhookRegenerateSigningSecretParams parameters)
+    {
         if (parameters.WebhookEndpointID == null)
         {
             throw new AnthropicInvalidDataException(
@@ -472,10 +519,10 @@ public sealed class WebhookServiceWithRawResponse : IWebhookServiceWithRawRespon
                 new("anthropic.organization.webhook.id", parameters.WebhookEndpointID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaOrganizationWebhookEndpointSigningSecret = await response
                     .Deserialize<BetaOrganizationWebhookEndpointSigningSecret>(token)

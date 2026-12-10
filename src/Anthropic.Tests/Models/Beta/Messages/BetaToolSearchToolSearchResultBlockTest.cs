@@ -10,9 +10,12 @@ public class BetaToolSearchToolSearchResultBlockTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new BetaToolSearchToolSearchResultBlock { ToolReferences = [new("tool_name")] };
+        var model = new BetaToolSearchToolSearchResultBlock
+        {
+            ToolReferences = [new("get_weather")],
+        };
 
-        List<BetaToolReferenceBlock> expectedToolReferences = [new("tool_name")];
+        List<BetaToolReferenceBlock> expectedToolReferences = [new("get_weather")];
         JsonElement expectedType = JsonSerializer.SerializeToElement(
             "tool_search_tool_search_result"
         );
@@ -28,7 +31,10 @@ public class BetaToolSearchToolSearchResultBlockTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new BetaToolSearchToolSearchResultBlock { ToolReferences = [new("tool_name")] };
+        var model = new BetaToolSearchToolSearchResultBlock
+        {
+            ToolReferences = [new("get_weather")],
+        };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<BetaToolSearchToolSearchResultBlock>(
@@ -42,7 +48,10 @@ public class BetaToolSearchToolSearchResultBlockTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new BetaToolSearchToolSearchResultBlock { ToolReferences = [new("tool_name")] };
+        var model = new BetaToolSearchToolSearchResultBlock
+        {
+            ToolReferences = [new("get_weather")],
+        };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<BetaToolSearchToolSearchResultBlock>(
@@ -51,7 +60,7 @@ public class BetaToolSearchToolSearchResultBlockTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        List<BetaToolReferenceBlock> expectedToolReferences = [new("tool_name")];
+        List<BetaToolReferenceBlock> expectedToolReferences = [new("get_weather")];
         JsonElement expectedType = JsonSerializer.SerializeToElement(
             "tool_search_tool_search_result"
         );
@@ -67,7 +76,10 @@ public class BetaToolSearchToolSearchResultBlockTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new BetaToolSearchToolSearchResultBlock { ToolReferences = [new("tool_name")] };
+        var model = new BetaToolSearchToolSearchResultBlock
+        {
+            ToolReferences = [new("get_weather")],
+        };
 
         model.Validate();
     }
@@ -75,7 +87,10 @@ public class BetaToolSearchToolSearchResultBlockTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new BetaToolSearchToolSearchResultBlock { ToolReferences = [new("tool_name")] };
+        var model = new BetaToolSearchToolSearchResultBlock
+        {
+            ToolReferences = [new("get_weather")],
+        };
 
         BetaToolSearchToolSearchResultBlock copied = new(model);
 

@@ -7,7 +7,7 @@ using Anthropic.Models.Messages;
 
 // - AnthropicBedrockApiTokenCredentials — bearer-token auth (sets Authorization: bearer <token>) plus Region.
 // - AnthropicBedrockPrivateKeyCredentials — access-key/secret-key auth (for AWS-signed requests) plus Region.
-// - AnthropicBedrockCredentialsHelper.FromEnv() — helper that returns either of the above by reading AWS env vars / default credential chain.
+// - AnthropicBedrockCredentialsHelper.FromEnv() — helper that reads AWS env vars or the default credential chain. Keys stored in env vars or a profile file, and keys from a provider class outside AWSSDK.Core or from a role assumed with one, are read once; credentials from any other source, such as SSO or a container or instance role, are renewed.
 //      The CredentialsHelper tries to get the region and token from two enviorment variables:
 //   - "AWS_BEARER_TOKEN_BEDROCK"
 //   - "AWS_REGION"

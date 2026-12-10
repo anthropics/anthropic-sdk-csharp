@@ -13,12 +13,38 @@ namespace Anthropic.Models.Beta.Environments.Work;
 /// <summary>
 /// A single page from the paginated endpoint that <see cref="IWorkService.List(WorkListParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class WorkListPage(
-    IWorkServiceWithRawResponse service,
-    WorkListParams parameters,
-    BetaSelfHostedWorkListResponse response
-) : IPage<BetaSelfHostedWork>
+public sealed class WorkListPage : IPage<BetaSelfHostedWork>
 {
+    readonly WorkListParams parameters;
+    readonly BetaSelfHostedWorkListResponse response;
+    readonly Func<WorkListParams, CancellationToken, Task<WorkListPage>> getPage;
+
+    public WorkListPage(
+        IWorkServiceWithRawResponse service,
+        WorkListParams parameters,
+        BetaSelfHostedWorkListResponse response
+    )
+        : this(
+            parameters,
+            response,
+            async (next, token) =>
+            {
+                using var nextResponse = await service.List(next, token).ConfigureAwait(false);
+                return await nextResponse.Deserialize(token).ConfigureAwait(false);
+            }
+        ) { }
+
+    internal WorkListPage(
+        WorkListParams parameters,
+        BetaSelfHostedWorkListResponse response,
+        Func<WorkListParams, CancellationToken, Task<WorkListPage>> getPage
+    )
+    {
+        this.parameters = parameters;
+        this.response = response;
+        this.getPage = getPage;
+    }
+
     /// <inheritdoc/>
     public IReadOnlyList<BetaSelfHostedWork> Items
     {
@@ -50,10 +76,8 @@ public sealed class WorkListPage(
     {
         var nextCursor =
             response.NextPage ?? throw new InvalidOperationException("Cannot request next page");
-        using var nextResponse = await service
-            .List(parameters with { Page = nextCursor }, cancellationToken)
+        return await getPage(parameters with { Page = nextCursor }, cancellationToken)
             .ConfigureAwait(false);
-        return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -63,9 +87,12 @@ public sealed class WorkListPage(
     }
 
     public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this.Items)),
-            ModelBase.ToStringSerializerOptions
+        FriendlyJsonPrinter.Redact(
+            JsonSerializer.Serialize(
+                FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this.Items)),
+                ModelBase.ToStringSerializerOptions
+            ),
+            "secret"
         );
 
     public override bool Equals(object? obj)

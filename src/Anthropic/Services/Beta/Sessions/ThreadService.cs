@@ -18,7 +18,7 @@ public sealed class ThreadService : IThreadService
         request.Headers.Add("anthropic-beta", "managed-agents-2026-04-01");
     }
 
-    readonly Lazy<IThreadServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<ThreadServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IThreadServiceWithRawResponse WithRawResponse
@@ -54,10 +54,10 @@ public sealed class ThreadService : IThreadService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -76,10 +76,10 @@ public sealed class ThreadService : IThreadService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -100,10 +100,10 @@ public sealed class ThreadService : IThreadService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Archive(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ArchiveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -147,6 +147,13 @@ public sealed class ThreadServiceWithRawResponse : IThreadServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ThreadRetrieveParams, BetaManagedAgentsSessionThread> RetrieveCall(
+        ThreadRetrieveParams parameters
+    )
+    {
         if (parameters.ThreadID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.ThreadID' cannot be null");
@@ -164,10 +171,10 @@ public sealed class ThreadServiceWithRawResponse : IThreadServiceWithRawResponse
                 new("anthropic.session.thread.id", parameters.ThreadID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsSessionThread = await response
                     .Deserialize<BetaManagedAgentsSessionThread>(token)
@@ -197,6 +204,11 @@ public sealed class ThreadServiceWithRawResponse : IThreadServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ThreadListParams, ThreadListPage> ListCall(ThreadListParams parameters)
+    {
         if (parameters.SessionID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.SessionID' cannot be null");
@@ -210,10 +222,10 @@ public sealed class ThreadServiceWithRawResponse : IThreadServiceWithRawResponse
             SpanName = "anthropic.sessions.threads.list",
             SpanResourceIds = [new("anthropic.session.id", parameters.SessionID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<ThreadListPageResponse>(token)
@@ -222,7 +234,11 @@ public sealed class ThreadServiceWithRawResponse : IThreadServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new ThreadListPage(this, parameters, page);
+                return new ThreadListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }
@@ -245,6 +261,13 @@ public sealed class ThreadServiceWithRawResponse : IThreadServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ArchiveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ThreadArchiveParams, BetaManagedAgentsSessionThread> ArchiveCall(
+        ThreadArchiveParams parameters
+    )
+    {
         if (parameters.ThreadID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.ThreadID' cannot be null");
@@ -262,10 +285,10 @@ public sealed class ThreadServiceWithRawResponse : IThreadServiceWithRawResponse
                 new("anthropic.session.thread.id", parameters.ThreadID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaManagedAgentsSessionThread = await response
                     .Deserialize<BetaManagedAgentsSessionThread>(token)

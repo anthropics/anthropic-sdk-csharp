@@ -82,6 +82,8 @@ public class BetaManagedAgentsStreamSessionThreadEventsTest : TestBase
                 },
                 Name = "name",
                 ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                EvaluatedPermission = BetaManagedAgentsAgentEvaluatedPermission.Allow,
+                Evaluation = new BetaManagedAgentsAgentToolEvaluationAlwaysAllow(),
                 SessionThreadID = "session_thread_id",
             };
         value.Validate();
@@ -820,6 +822,8 @@ public class BetaManagedAgentsStreamSessionThreadEventsTest : TestBase
                 },
                 Name = "name",
                 ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                EvaluatedPermission = BetaManagedAgentsAgentEvaluatedPermission.Allow,
+                Evaluation = new BetaManagedAgentsAgentToolEvaluationAlwaysAllow(),
                 SessionThreadID = "session_thread_id",
             };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -1786,6 +1790,8 @@ public class BetaManagedAgentsStreamSessionThreadEventsTest : TestBase
                 },
                 Name = "name",
                 ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                EvaluatedPermission = BetaManagedAgentsAgentEvaluatedPermission.Allow,
+                Evaluation = new BetaManagedAgentsAgentToolEvaluationAlwaysAllow(),
                 SessionThreadID = "session_thread_id",
             };
         Assert.Equal(
@@ -2554,7 +2560,7 @@ public class BetaManagedAgentsStreamSessionThreadEventsTest : TestBase
                 {
                   "id": "sevt_011CZkZGPp1iBcp4kaQSihUm",
                   "type": "user.message",
-                  "processed_at": "2026-03-15T10:00:00Z",
+                  "processed_at": "2026-03-15T10:00:00+00:00",
                   "session_thread_id": "session_thread_id",
                   "tool_use_id": "tool_use_id",
                   "is_error": true,
@@ -2590,7 +2596,7 @@ public class BetaManagedAgentsStreamSessionThreadEventsTest : TestBase
         string expectedID = "sevt_011CZkZGPp1iBcp4kaQSihUm";
         ApiEnum<string, BetaManagedAgentsStreamSessionThreadEventsType> expectedType =
             BetaManagedAgentsStreamSessionThreadEventsType.UserMessage;
-        DateTimeOffset expectedProcessedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z");
+        DateTimeOffset expectedProcessedAt = DateTimeOffset.Parse("2026-03-15T10:00:00+00:00");
         string expectedSessionThreadID = "session_thread_id";
         string expectedToolUseID = "tool_use_id";
         bool expectedIsError = true;

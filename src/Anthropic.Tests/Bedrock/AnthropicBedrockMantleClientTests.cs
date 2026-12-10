@@ -601,7 +601,7 @@ public class AnthropicBedrockMantleClientTests : IDisposable
         );
 
         Assert.Equal("msg_x", message.ID);
-        Assert.Equal("?tag%5b%5d=b&tag%5b%5d=a", gateway.VerifiedRequestUris.Single().Query);
+        Assert.Equal("?tag%5B%5D=b&tag%5B%5D=a", gateway.VerifiedRequestUris.Single().Query);
     }
 
     [Fact]
@@ -1063,6 +1063,41 @@ public class AnthropicBedrockMantleClientTests : IDisposable
         Assert.NotNull(modified.Messages);
         Assert.NotNull(raw.Messages);
         Assert.NotNull(modifiedRaw.Messages);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task Organization_ThrowsBeforeSending(bool sigV4)
+    {
+        var (client, wire) = CreateRecordedClient(sigV4);
+        var unrestrictedBeta = ((IAnthropicClient)client).Beta;
+
+        NotSupportedException[] refusals =
+        [
+            await Assert.ThrowsAsync<NotSupportedException>(() =>
+                client.Organization.Users.List(
+                    cancellationToken: TestContext.Current.CancellationToken
+                )
+            ),
+            await Assert.ThrowsAsync<NotSupportedException>(() =>
+                unrestrictedBeta.Organization.Providers.Google.Projects.DataControls.Retrieve(
+                    "123",
+                    cancellationToken: TestContext.Current.CancellationToken
+                )
+            ),
+        ];
+
+        Assert.All(
+            refusals,
+            refusal =>
+                Assert.Equal(
+                    "The Organization resource is not supported on Bedrock Mantle. "
+                        + "Only Messages and Beta.Messages are available.",
+                    refusal.Message
+                )
+        );
+        Assert.Empty(wire.Requests);
     }
 
     #endregion

@@ -13,12 +13,38 @@ namespace Anthropic.Models.Beta.Agents;
 /// <summary>
 /// A single page from the paginated endpoint that <see cref="IAgentService.List(AgentListParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class AgentListPage(
-    IAgentServiceWithRawResponse service,
-    AgentListParams parameters,
-    AgentListPageResponse response
-) : IPage<BetaManagedAgentsAgent>
+public sealed class AgentListPage : IPage<BetaManagedAgentsAgent>
 {
+    readonly AgentListParams parameters;
+    readonly AgentListPageResponse response;
+    readonly Func<AgentListParams, CancellationToken, Task<AgentListPage>> getPage;
+
+    public AgentListPage(
+        IAgentServiceWithRawResponse service,
+        AgentListParams parameters,
+        AgentListPageResponse response
+    )
+        : this(
+            parameters,
+            response,
+            async (next, token) =>
+            {
+                using var nextResponse = await service.List(next, token).ConfigureAwait(false);
+                return await nextResponse.Deserialize(token).ConfigureAwait(false);
+            }
+        ) { }
+
+    internal AgentListPage(
+        AgentListParams parameters,
+        AgentListPageResponse response,
+        Func<AgentListParams, CancellationToken, Task<AgentListPage>> getPage
+    )
+    {
+        this.parameters = parameters;
+        this.response = response;
+        this.getPage = getPage;
+    }
+
     /// <inheritdoc/>
     public IReadOnlyList<BetaManagedAgentsAgent> Items
     {
@@ -50,10 +76,8 @@ public sealed class AgentListPage(
     {
         var nextCursor =
             response.NextPage ?? throw new InvalidOperationException("Cannot request next page");
-        using var nextResponse = await service
-            .List(parameters with { Page = nextCursor }, cancellationToken)
+        return await getPage(parameters with { Page = nextCursor }, cancellationToken)
             .ConfigureAwait(false);
-        return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -63,9 +87,12 @@ public sealed class AgentListPage(
     }
 
     public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this.Items)),
-            ModelBase.ToStringSerializerOptions
+        FriendlyJsonPrinter.Redact(
+            JsonSerializer.Serialize(
+                FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this.Items)),
+                ModelBase.ToStringSerializerOptions
+            ),
+            "mcp_servers.url"
         );
 
     public override bool Equals(object? obj)

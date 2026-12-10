@@ -583,6 +583,73 @@ public class BetaToolRunnerThreadTest
         Assert.Equal(7, transport.JsonBodies[5]["messages"]!.AsArray().Count);
     }
 
+    /// <summary>What a caller does with each reply but the final one of a run.</summary>
+    static Action<BetaToolRunner, BetaMessage> AfterReplyNamed(string name)
+    {
+        var kept = new List<BetaMessageParam> { User("Weather?") };
+        void SetParams(BetaToolRunner runner, BetaMessage reply, long maxTokens)
+        {
+            kept.Add(Copy(reply));
+            kept.Add(Mine(Calls(reply)));
+            runner.SetParams(Params() with { Messages = [.. kept], MaxTokens = maxTokens });
+        }
+
+        return name switch
+        {
+            "params with another field after the replay" => (runner, reply) =>
+                SetParams(runner, reply, reply.ID == "msg_a" ? 1024 : 2048),
+            "params with other messages" => (runner, reply) => SetParams(runner, reply, 1024),
+            "pushed messages" => (runner, reply) =>
+                runner.PushMessages(Copy(reply), Mine(Calls(reply))),
+            "added tool" => (runner, reply) =>
+                runner.AddTools(Tool($"tool_after_{reply.ID}", new Counter())),
+            "nothing" => (_, _) => { },
+            _ => throw new ArgumentOutOfRangeException(nameof(name), name, null),
+        };
+    }
+
+    [Theory]
+    [InlineData("params with another field after the replay", false, true)]
+    [InlineData("params with another field after the replay", true, true)]
+    [InlineData("params with other messages", false, false)]
+    [InlineData("params with other messages", true, false)]
+    [InlineData("pushed messages", false, false)]
+    [InlineData("pushed messages", true, false)]
+    [InlineData("added tool", false, false)]
+    [InlineData("added tool", true, false)]
+    [InlineData("nothing", false, false)]
+    [InlineData("nothing", true, false)]
+    public async Task ThreadGoneAgainRightAfterAReplayStopsThreadingOnlyWithTheSameRequestFields(
+        string name,
+        bool streaming,
+        bool changesTheRequestFields
+    )
+    {
+        var transport = Replies(streaming, ToolUse("msg_a", "toolu_1"))
+            .EnqueueJson(404, ThreadError("thread_not_found"));
+        EnqueueReplies(transport, streaming, ToolUse("msg_b", "toolu_2"))
+            .EnqueueJson(404, ThreadError("thread_not_found"));
+        EnqueueReplies(transport, streaming, ToolUse("msg_c", "toolu_3"), Final("msg_d"));
+        var runner = Messages(transport).ToolRunner(Params(), [Tool("get_weather", new Counter())]);
+        var afterReply = AfterReplyNamed(name);
+
+        await RunReplies(runner, streaming, reply => afterReply(runner, reply));
+
+        Assert.Equal(6, transport.RequestCount);
+        AssertCreate(transport.JsonBodies[2]);
+        AssertContinue(transport.JsonBodies[3], "msg_b");
+        if (changesTheRequestFields)
+        {
+            AssertCreate(transport.JsonBodies[4]);
+            Assert.Equal(2048, transport.JsonBodies[4]["max_tokens"]!.GetValue<long>());
+            AssertContinue(transport.JsonBodies[5], "msg_c");
+            return;
+        }
+
+        Assert.False(transport.JsonBodies[4].ContainsKey("thread"));
+        Assert.False(transport.JsonBodies[5].ContainsKey("thread"));
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
@@ -1997,7 +2064,7 @@ public class BetaToolRunnerThreadTest
         Action<BetaToolRunner, BetaMessage> afterTurn,
         string[][] seen,
         string[] byDefault,
-        int runs = 1,
+        int runs = 0,
         IReadOnlyList<BetaMessageParam>? initial = null
     )
     {
@@ -2062,8 +2129,7 @@ public class BetaToolRunnerThreadTest
                 twoTurns,
                 (runner, reply) => runner.PushMessages(Copy(reply), Mine(Calls(reply))),
                 bothTurnsMine,
-                ["create", "continue", "continue"],
-                runs: 2
+                ["create", "continue", "continue"]
             ),
             "second turn only" => new(
                 twoTurns,
@@ -2080,7 +2146,7 @@ public class BetaToolRunnerThreadTest
                     ["user", "assistant", "toolu_2=mine"],
                 ],
                 ["create", "continue", "create"],
-                runs: 2
+                runs: 1
             ),
             "own result only" => new(
                 oneCall,
@@ -2098,8 +2164,7 @@ public class BetaToolRunnerThreadTest
                     ["user"],
                     ["user", "assistant", "toolu_1=mine"],
                 ],
-                ["create", "continue"],
-                runs: 2
+                ["create", "continue"]
             ),
             "user message only" => new(
                 oneCall,
@@ -2119,8 +2184,7 @@ public class BetaToolRunnerThreadTest
                     runner.SetParams(Params() with { Messages = [.. kept] });
                 },
                 bothTurnsMine,
-                ["create", "continue", "continue"],
-                runs: 2
+                ["create", "continue", "continue"]
             ),
             "appended to the params" => new(
                 oneCall,
@@ -2165,8 +2229,7 @@ public class BetaToolRunnerThreadTest
                     ["user"],
                     ["user", "assistant"],
                 ],
-                ["create", "continue"],
-                runs: 0
+                ["create", "continue"]
             ),
             _ => throw new ArgumentOutOfRangeException(nameof(name), name, null),
         };
@@ -2235,7 +2298,7 @@ public class BetaToolRunnerThreadTest
             ],
             run.Seen()
         );
-        Assert.Equal(1, run.Counter.Runs);
+        Assert.Equal(0, run.Counter.Runs);
         Assert.Equal(2048, run.Answered[1]["max_tokens"]!.GetValue<int>());
         Assert.Equal("""["END"]""", run.Answered[1]["stop_sequences"]!.ToJsonString());
     }
@@ -2277,7 +2340,7 @@ public class BetaToolRunnerThreadTest
         );
 
         Assert.Equal("Be thorough.", run.Answered[1]["system"]!.GetValue<string>());
-        Assert.Equal(1, run.Counter.Runs);
+        Assert.Equal(0, run.Counter.Runs);
     }
 
     [Theory]
@@ -2366,7 +2429,7 @@ public class BetaToolRunnerThreadTest
             run.Seen()
         );
         Assert.NotNull(run.Answered[1]["compaction"]);
-        Assert.Equal(1, run.Counter.Runs);
+        Assert.Equal(0, run.Counter.Runs);
     }
 
     [Theory]

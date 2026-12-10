@@ -13,12 +13,38 @@ namespace Anthropic.Models.Messages.Batches;
 /// <summary>
 /// A single page from the paginated endpoint that <see cref="IBatchService.List(BatchListParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class BatchListPage(
-    IBatchServiceWithRawResponse service,
-    BatchListParams parameters,
-    BatchListPageResponse response
-) : IPage<MessageBatch>
+public sealed class BatchListPage : IPage<MessageBatch>
 {
+    readonly BatchListParams parameters;
+    readonly BatchListPageResponse response;
+    readonly Func<BatchListParams, CancellationToken, Task<BatchListPage>> getPage;
+
+    public BatchListPage(
+        IBatchServiceWithRawResponse service,
+        BatchListParams parameters,
+        BatchListPageResponse response
+    )
+        : this(
+            parameters,
+            response,
+            async (next, token) =>
+            {
+                using var nextResponse = await service.List(next, token).ConfigureAwait(false);
+                return await nextResponse.Deserialize(token).ConfigureAwait(false);
+            }
+        ) { }
+
+    internal BatchListPage(
+        BatchListParams parameters,
+        BatchListPageResponse response,
+        Func<BatchListParams, CancellationToken, Task<BatchListPage>> getPage
+    )
+    {
+        this.parameters = parameters;
+        this.response = response;
+        this.getPage = getPage;
+    }
+
     /// <inheritdoc/>
     public IReadOnlyList<MessageBatch> Items
     {
@@ -30,10 +56,6 @@ public sealed class BatchListPage(
     {
         try
         {
-            if (this.Items.Count == 0)
-            {
-                return false;
-            }
             if (response.HasMore == false)
             {
                 return false;
@@ -63,17 +85,13 @@ public sealed class BatchListPage(
         {
             var previousCursor =
                 response.FirstID ?? throw new InvalidOperationException("Cannot request next page");
-            using var previousResponse = await service
-                .List(parameters with { BeforeID = previousCursor }, cancellationToken)
+            return await getPage(parameters with { BeforeID = previousCursor }, cancellationToken)
                 .ConfigureAwait(false);
-            return await previousResponse.Deserialize(cancellationToken).ConfigureAwait(false);
         }
         var nextCursor =
             response.LastID ?? throw new InvalidOperationException("Cannot request next page");
-        using var nextResponse = await service
-            .List(parameters with { AfterID = nextCursor }, cancellationToken)
+        return await getPage(parameters with { AfterID = nextCursor }, cancellationToken)
             .ConfigureAwait(false);
-        return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

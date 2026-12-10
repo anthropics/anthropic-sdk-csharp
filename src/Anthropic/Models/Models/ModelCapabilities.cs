@@ -14,6 +14,21 @@ namespace Anthropic.Models.Models;
 public sealed record class ModelCapabilities : JsonModel
 {
     /// <summary>
+    /// Whether the model accepts async tools: the `wait_20261101` tool, a `tool_result`
+    /// whose `status` is `running`, and later results for the same tool call. When
+    /// `supported` is false, a request that uses any of them gets a 400 from this model.
+    /// </summary>
+    public required CapabilitySupport AsyncTools
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<CapabilitySupport>("async_tools");
+        }
+        init { this._rawData.Set("async_tools", value); }
+    }
+
+    /// <summary>
     /// Whether the model supports the Batch API.
     /// </summary>
     public required CapabilitySupport Batch
@@ -152,6 +167,7 @@ public sealed record class ModelCapabilities : JsonModel
     /// <inheritdoc/>
     public override void Validate()
     {
+        this.AsyncTools.Validate();
         this.Batch.Validate();
         this.Citations.Validate();
         this.CodeExecution.Validate();

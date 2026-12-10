@@ -13,12 +13,38 @@ namespace Anthropic.Models.Beta.Organization.Webhooks;
 /// <summary>
 /// A single page from the paginated endpoint that <see cref="IWebhookService.List(WebhookListParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class WebhookListPage(
-    IWebhookServiceWithRawResponse service,
-    WebhookListParams parameters,
-    WebhookListPageResponse response
-) : IPage<BetaOrganizationWebhookEndpoint>
+public sealed class WebhookListPage : IPage<BetaOrganizationWebhookEndpoint>
 {
+    readonly WebhookListParams parameters;
+    readonly WebhookListPageResponse response;
+    readonly Func<WebhookListParams, CancellationToken, Task<WebhookListPage>> getPage;
+
+    public WebhookListPage(
+        IWebhookServiceWithRawResponse service,
+        WebhookListParams parameters,
+        WebhookListPageResponse response
+    )
+        : this(
+            parameters,
+            response,
+            async (next, token) =>
+            {
+                using var nextResponse = await service.List(next, token).ConfigureAwait(false);
+                return await nextResponse.Deserialize(token).ConfigureAwait(false);
+            }
+        ) { }
+
+    internal WebhookListPage(
+        WebhookListParams parameters,
+        WebhookListPageResponse response,
+        Func<WebhookListParams, CancellationToken, Task<WebhookListPage>> getPage
+    )
+    {
+        this.parameters = parameters;
+        this.response = response;
+        this.getPage = getPage;
+    }
+
     /// <inheritdoc/>
     public IReadOnlyList<BetaOrganizationWebhookEndpoint> Items
     {
@@ -30,10 +56,6 @@ public sealed class WebhookListPage(
     {
         try
         {
-            if (this.Items.Count == 0)
-            {
-                return false;
-            }
             if (response.HasMore == false)
             {
                 return false;
@@ -64,17 +86,13 @@ public sealed class WebhookListPage(
         {
             var previousCursor =
                 response.FirstID ?? throw new InvalidOperationException("Cannot request next page");
-            using var previousResponse = await service
-                .List(parameters with { BeforeID = previousCursor }, cancellationToken)
+            return await getPage(parameters with { BeforeID = previousCursor }, cancellationToken)
                 .ConfigureAwait(false);
-            return await previousResponse.Deserialize(cancellationToken).ConfigureAwait(false);
         }
         var nextCursor =
             response.LastID ?? throw new InvalidOperationException("Cannot request next page");
-        using var nextResponse = await service
-            .List(parameters with { AfterID = nextCursor }, cancellationToken)
+        return await getPage(parameters with { AfterID = nextCursor }, cancellationToken)
             .ConfigureAwait(false);
-        return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -84,9 +102,12 @@ public sealed class WebhookListPage(
     }
 
     public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this.Items)),
-            ModelBase.ToStringSerializerOptions
+        FriendlyJsonPrinter.Redact(
+            JsonSerializer.Serialize(
+                FriendlyJsonPrinter.PrintValue(JsonSerializer.SerializeToElement(this.Items)),
+                ModelBase.ToStringSerializerOptions
+            ),
+            "url"
         );
 
     public override bool Equals(object? obj)

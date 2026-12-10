@@ -13,12 +13,38 @@ namespace Anthropic.Models.Beta.Dreams;
 /// <summary>
 /// A single page from the paginated endpoint that <see cref="IDreamService.List(DreamListParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class DreamListPage(
-    IDreamServiceWithRawResponse service,
-    DreamListParams parameters,
-    DreamListPageResponse response
-) : IPage<BetaDream>
+public sealed class DreamListPage : IPage<BetaDream>
 {
+    readonly DreamListParams parameters;
+    readonly DreamListPageResponse response;
+    readonly Func<DreamListParams, CancellationToken, Task<DreamListPage>> getPage;
+
+    public DreamListPage(
+        IDreamServiceWithRawResponse service,
+        DreamListParams parameters,
+        DreamListPageResponse response
+    )
+        : this(
+            parameters,
+            response,
+            async (next, token) =>
+            {
+                using var nextResponse = await service.List(next, token).ConfigureAwait(false);
+                return await nextResponse.Deserialize(token).ConfigureAwait(false);
+            }
+        ) { }
+
+    internal DreamListPage(
+        DreamListParams parameters,
+        DreamListPageResponse response,
+        Func<DreamListParams, CancellationToken, Task<DreamListPage>> getPage
+    )
+    {
+        this.parameters = parameters;
+        this.response = response;
+        this.getPage = getPage;
+    }
+
     /// <inheritdoc/>
     public IReadOnlyList<BetaDream> Items
     {
@@ -49,10 +75,8 @@ public sealed class DreamListPage(
     {
         var nextCursor =
             response.NextPage ?? throw new InvalidOperationException("Cannot request next page");
-        using var nextResponse = await service
-            .List(parameters with { Page = nextCursor }, cancellationToken)
+        return await getPage(parameters with { Page = nextCursor }, cancellationToken)
             .ConfigureAwait(false);
-        return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

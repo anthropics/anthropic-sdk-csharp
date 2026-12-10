@@ -94,8 +94,13 @@ public enum AnthropicBeta
 
     [Obsolete("This value is no longer needed. Remove it from your requests.")]
     CEUserManagement2026_07_13 = 55,
+    AdminIPAllowlist2026_10_22 = 849924627,
     CEClaudeCodeManagedSettings2026_10_06 = 56,
+    CEConnectors2026_09_16 = 1826618460,
+    CEProjectTags2026_10_09 = 316274497,
     Efs2026_10_01 = 79987699,
+    GoogleManagedDataControls2026_09_01 = 106673710,
+    PlatformEfsAttestation2026_11_05 = 937348647,
     UserProfilesBilling2026_10_01 = 57,
 }
 
@@ -170,9 +175,15 @@ sealed class AnthropicBetaConverter : JsonConverter<AnthropicBeta>
             "skills-2025-10-02" => AnthropicBeta.Skills2025_10_02,
             "cache-diagnosis-2026-04-07" => AnthropicBeta.CacheDiagnosis2026_04_07,
             "ce-user-management-2026-07-13" => AnthropicBeta.CEUserManagement2026_07_13,
+            "admin-ip-allowlist-2026-10-22" => AnthropicBeta.AdminIPAllowlist2026_10_22,
             "ce-claude-code-managed-settings-2026-10-06" =>
                 AnthropicBeta.CEClaudeCodeManagedSettings2026_10_06,
+            "ce-connectors-2026-09-16" => AnthropicBeta.CEConnectors2026_09_16,
+            "ce-project-tags-2026-10-09" => AnthropicBeta.CEProjectTags2026_10_09,
             "efs-2026-10-01" => AnthropicBeta.Efs2026_10_01,
+            "google-managed-data-controls-2026-09-01" =>
+                AnthropicBeta.GoogleManagedDataControls2026_09_01,
+            "platform-efs-attestation-2026-11-05" => AnthropicBeta.PlatformEfsAttestation2026_11_05,
             "user-profiles-billing-2026-10-01" => AnthropicBeta.UserProfilesBilling2026_10_01,
             _ => (AnthropicBeta)(-1),
         };
@@ -252,9 +263,16 @@ sealed class AnthropicBetaConverter : JsonConverter<AnthropicBeta>
                 AnthropicBeta.Skills2025_10_02 => "skills-2025-10-02",
                 AnthropicBeta.CacheDiagnosis2026_04_07 => "cache-diagnosis-2026-04-07",
                 AnthropicBeta.CEUserManagement2026_07_13 => "ce-user-management-2026-07-13",
+                AnthropicBeta.AdminIPAllowlist2026_10_22 => "admin-ip-allowlist-2026-10-22",
                 AnthropicBeta.CEClaudeCodeManagedSettings2026_10_06 =>
                     "ce-claude-code-managed-settings-2026-10-06",
+                AnthropicBeta.CEConnectors2026_09_16 => "ce-connectors-2026-09-16",
+                AnthropicBeta.CEProjectTags2026_10_09 => "ce-project-tags-2026-10-09",
                 AnthropicBeta.Efs2026_10_01 => "efs-2026-10-01",
+                AnthropicBeta.GoogleManagedDataControls2026_09_01 =>
+                    "google-managed-data-controls-2026-09-01",
+                AnthropicBeta.PlatformEfsAttestation2026_11_05 =>
+                    "platform-efs-attestation-2026-11-05",
                 AnthropicBeta.UserProfilesBilling2026_10_01 => "user-profiles-billing-2026-10-01",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

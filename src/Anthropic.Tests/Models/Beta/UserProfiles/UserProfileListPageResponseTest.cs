@@ -18,16 +18,10 @@ public class UserProfileListPageResponseTest : TestBase
                 new()
                 {
                     ID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-                    CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
-                    Metadata = new Dictionary<string, string>(),
-                    Name = "Example User",
-                    TrustGrants = new Dictionary<string, BetaUserProfileTrustGrant>()
-                    {
-                        { "cyber", new(Status.Active) },
-                    },
-                    UpdatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
                     AccessType = BetaUserProfileAccessType.Application,
-                    ExternalID = "user_12345",
+                    CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
+                    EnforcementActions = [],
+                    EnforcementStatus = BetaUserProfileEnforcementStatus.Unrestricted,
                     ExternalUserDetails = new()
                     {
                         AccountStatus = AccountStatus.Active,
@@ -38,7 +32,20 @@ public class UserProfileListPageResponseTest : TestBase
                         OnboardedAt = DateTimeOffset.Parse("2024-11-02T08:15:00Z"),
                         ReferenceID = "user_12345",
                     },
-                    ExternalUserOnboardedAt = DateTimeOffset.Parse("2024-11-02T08:15:00Z"),
+                    Metadata = new Dictionary<string, string>(),
+                    Name = "Example User",
+                    PolicyAttestations = new Dictionary<string, BetaUserProfilePolicyAttestation>(),
+                    Programs = new()
+                    {
+                        Cyber = new()
+                        {
+                            Requirements = null,
+                            Status = BetaUserProfileProgramStatus.Active,
+                            Tiers = new Dictionary<string, BetaUserProfileCyberTier>(),
+                        },
+                        Efs = null,
+                    },
+                    UpdatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
                 },
             ],
             NextPage = "page_MjAyNS0wNS0xNFQwMDowMDowMFo=",
@@ -49,16 +56,10 @@ public class UserProfileListPageResponseTest : TestBase
             new()
             {
                 ID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-                CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
-                Metadata = new Dictionary<string, string>(),
-                Name = "Example User",
-                TrustGrants = new Dictionary<string, BetaUserProfileTrustGrant>()
-                {
-                    { "cyber", new(Status.Active) },
-                },
-                UpdatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
                 AccessType = BetaUserProfileAccessType.Application,
-                ExternalID = "user_12345",
+                CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
+                EnforcementActions = [],
+                EnforcementStatus = BetaUserProfileEnforcementStatus.Unrestricted,
                 ExternalUserDetails = new()
                 {
                     AccountStatus = AccountStatus.Active,
@@ -69,7 +70,20 @@ public class UserProfileListPageResponseTest : TestBase
                     OnboardedAt = DateTimeOffset.Parse("2024-11-02T08:15:00Z"),
                     ReferenceID = "user_12345",
                 },
-                ExternalUserOnboardedAt = DateTimeOffset.Parse("2024-11-02T08:15:00Z"),
+                Metadata = new Dictionary<string, string>(),
+                Name = "Example User",
+                PolicyAttestations = new Dictionary<string, BetaUserProfilePolicyAttestation>(),
+                Programs = new()
+                {
+                    Cyber = new()
+                    {
+                        Requirements = null,
+                        Status = BetaUserProfileProgramStatus.Active,
+                        Tiers = new Dictionary<string, BetaUserProfileCyberTier>(),
+                    },
+                    Efs = null,
+                },
+                UpdatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
             },
         ];
         string expectedNextPage = "page_MjAyNS0wNS0xNFQwMDowMDowMFo=";
@@ -92,16 +106,10 @@ public class UserProfileListPageResponseTest : TestBase
                 new()
                 {
                     ID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-                    CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
-                    Metadata = new Dictionary<string, string>(),
-                    Name = "Example User",
-                    TrustGrants = new Dictionary<string, BetaUserProfileTrustGrant>()
-                    {
-                        { "cyber", new(Status.Active) },
-                    },
-                    UpdatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
                     AccessType = BetaUserProfileAccessType.Application,
-                    ExternalID = "user_12345",
+                    CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
+                    EnforcementActions = [],
+                    EnforcementStatus = BetaUserProfileEnforcementStatus.Unrestricted,
                     ExternalUserDetails = new()
                     {
                         AccountStatus = AccountStatus.Active,
@@ -112,7 +120,20 @@ public class UserProfileListPageResponseTest : TestBase
                         OnboardedAt = DateTimeOffset.Parse("2024-11-02T08:15:00Z"),
                         ReferenceID = "user_12345",
                     },
-                    ExternalUserOnboardedAt = DateTimeOffset.Parse("2024-11-02T08:15:00Z"),
+                    Metadata = new Dictionary<string, string>(),
+                    Name = "Example User",
+                    PolicyAttestations = new Dictionary<string, BetaUserProfilePolicyAttestation>(),
+                    Programs = new()
+                    {
+                        Cyber = new()
+                        {
+                            Requirements = null,
+                            Status = BetaUserProfileProgramStatus.Active,
+                            Tiers = new Dictionary<string, BetaUserProfileCyberTier>(),
+                        },
+                        Efs = null,
+                    },
+                    UpdatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
                 },
             ],
             NextPage = "page_MjAyNS0wNS0xNFQwMDowMDowMFo=",
@@ -137,16 +158,10 @@ public class UserProfileListPageResponseTest : TestBase
                 new()
                 {
                     ID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-                    CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
-                    Metadata = new Dictionary<string, string>(),
-                    Name = "Example User",
-                    TrustGrants = new Dictionary<string, BetaUserProfileTrustGrant>()
-                    {
-                        { "cyber", new(Status.Active) },
-                    },
-                    UpdatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
                     AccessType = BetaUserProfileAccessType.Application,
-                    ExternalID = "user_12345",
+                    CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
+                    EnforcementActions = [],
+                    EnforcementStatus = BetaUserProfileEnforcementStatus.Unrestricted,
                     ExternalUserDetails = new()
                     {
                         AccountStatus = AccountStatus.Active,
@@ -157,7 +172,20 @@ public class UserProfileListPageResponseTest : TestBase
                         OnboardedAt = DateTimeOffset.Parse("2024-11-02T08:15:00Z"),
                         ReferenceID = "user_12345",
                     },
-                    ExternalUserOnboardedAt = DateTimeOffset.Parse("2024-11-02T08:15:00Z"),
+                    Metadata = new Dictionary<string, string>(),
+                    Name = "Example User",
+                    PolicyAttestations = new Dictionary<string, BetaUserProfilePolicyAttestation>(),
+                    Programs = new()
+                    {
+                        Cyber = new()
+                        {
+                            Requirements = null,
+                            Status = BetaUserProfileProgramStatus.Active,
+                            Tiers = new Dictionary<string, BetaUserProfileCyberTier>(),
+                        },
+                        Efs = null,
+                    },
+                    UpdatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
                 },
             ],
             NextPage = "page_MjAyNS0wNS0xNFQwMDowMDowMFo=",
@@ -175,16 +203,10 @@ public class UserProfileListPageResponseTest : TestBase
             new()
             {
                 ID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-                CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
-                Metadata = new Dictionary<string, string>(),
-                Name = "Example User",
-                TrustGrants = new Dictionary<string, BetaUserProfileTrustGrant>()
-                {
-                    { "cyber", new(Status.Active) },
-                },
-                UpdatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
                 AccessType = BetaUserProfileAccessType.Application,
-                ExternalID = "user_12345",
+                CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
+                EnforcementActions = [],
+                EnforcementStatus = BetaUserProfileEnforcementStatus.Unrestricted,
                 ExternalUserDetails = new()
                 {
                     AccountStatus = AccountStatus.Active,
@@ -195,7 +217,20 @@ public class UserProfileListPageResponseTest : TestBase
                     OnboardedAt = DateTimeOffset.Parse("2024-11-02T08:15:00Z"),
                     ReferenceID = "user_12345",
                 },
-                ExternalUserOnboardedAt = DateTimeOffset.Parse("2024-11-02T08:15:00Z"),
+                Metadata = new Dictionary<string, string>(),
+                Name = "Example User",
+                PolicyAttestations = new Dictionary<string, BetaUserProfilePolicyAttestation>(),
+                Programs = new()
+                {
+                    Cyber = new()
+                    {
+                        Requirements = null,
+                        Status = BetaUserProfileProgramStatus.Active,
+                        Tiers = new Dictionary<string, BetaUserProfileCyberTier>(),
+                    },
+                    Efs = null,
+                },
+                UpdatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
             },
         ];
         string expectedNextPage = "page_MjAyNS0wNS0xNFQwMDowMDowMFo=";
@@ -218,16 +253,10 @@ public class UserProfileListPageResponseTest : TestBase
                 new()
                 {
                     ID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-                    CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
-                    Metadata = new Dictionary<string, string>(),
-                    Name = "Example User",
-                    TrustGrants = new Dictionary<string, BetaUserProfileTrustGrant>()
-                    {
-                        { "cyber", new(Status.Active) },
-                    },
-                    UpdatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
                     AccessType = BetaUserProfileAccessType.Application,
-                    ExternalID = "user_12345",
+                    CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
+                    EnforcementActions = [],
+                    EnforcementStatus = BetaUserProfileEnforcementStatus.Unrestricted,
                     ExternalUserDetails = new()
                     {
                         AccountStatus = AccountStatus.Active,
@@ -238,7 +267,20 @@ public class UserProfileListPageResponseTest : TestBase
                         OnboardedAt = DateTimeOffset.Parse("2024-11-02T08:15:00Z"),
                         ReferenceID = "user_12345",
                     },
-                    ExternalUserOnboardedAt = DateTimeOffset.Parse("2024-11-02T08:15:00Z"),
+                    Metadata = new Dictionary<string, string>(),
+                    Name = "Example User",
+                    PolicyAttestations = new Dictionary<string, BetaUserProfilePolicyAttestation>(),
+                    Programs = new()
+                    {
+                        Cyber = new()
+                        {
+                            Requirements = null,
+                            Status = BetaUserProfileProgramStatus.Active,
+                            Tiers = new Dictionary<string, BetaUserProfileCyberTier>(),
+                        },
+                        Efs = null,
+                    },
+                    UpdatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
                 },
             ],
             NextPage = "page_MjAyNS0wNS0xNFQwMDowMDowMFo=",
@@ -257,16 +299,10 @@ public class UserProfileListPageResponseTest : TestBase
                 new()
                 {
                     ID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-                    CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
-                    Metadata = new Dictionary<string, string>(),
-                    Name = "Example User",
-                    TrustGrants = new Dictionary<string, BetaUserProfileTrustGrant>()
-                    {
-                        { "cyber", new(Status.Active) },
-                    },
-                    UpdatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
                     AccessType = BetaUserProfileAccessType.Application,
-                    ExternalID = "user_12345",
+                    CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
+                    EnforcementActions = [],
+                    EnforcementStatus = BetaUserProfileEnforcementStatus.Unrestricted,
                     ExternalUserDetails = new()
                     {
                         AccountStatus = AccountStatus.Active,
@@ -277,7 +313,20 @@ public class UserProfileListPageResponseTest : TestBase
                         OnboardedAt = DateTimeOffset.Parse("2024-11-02T08:15:00Z"),
                         ReferenceID = "user_12345",
                     },
-                    ExternalUserOnboardedAt = DateTimeOffset.Parse("2024-11-02T08:15:00Z"),
+                    Metadata = new Dictionary<string, string>(),
+                    Name = "Example User",
+                    PolicyAttestations = new Dictionary<string, BetaUserProfilePolicyAttestation>(),
+                    Programs = new()
+                    {
+                        Cyber = new()
+                        {
+                            Requirements = null,
+                            Status = BetaUserProfileProgramStatus.Active,
+                            Tiers = new Dictionary<string, BetaUserProfileCyberTier>(),
+                        },
+                        Efs = null,
+                    },
+                    UpdatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
                 },
             ],
             NextPage = "page_MjAyNS0wNS0xNFQwMDowMDowMFo=",

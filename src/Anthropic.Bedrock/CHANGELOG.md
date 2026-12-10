@@ -1,5 +1,54 @@
 # Changelog
 
+## [1.1.3](https://github.com/anthropics/anthropic-sdk-csharp/compare/Bedrock-v1.1.2...Bedrock-v1.1.3) (2026-12-10)
+
+### Bug Fixes
+
+* **bedrock:** read keys from a custom AWS credentials provider once in `FromEnv()`
+
+  As in 1.1.1, `AnthropicBedrockCredentialsHelper.FromEnv()` now reads the keys once when they come from an `AWSCredentials` class that is not part of `AWSSDK.Core`, or from a role that is assumed with such a class. This includes classes from other AWS packages. Requests are signed with the keys that this call read. Call `FromEnv()` again after they expire. Keys from SSO, a container or instance role, `credential_process` or a role in a profile are still renewed.
+
+* **deps:** require System.Text.Json 10.0.16
+
+  This version fixes CVE-2026-128145. An app that pins System.Text.Json, System.Text.Encodings.Web or System.IO.Pipelines below 10.0.16 gets build error NU1605 until it raises the pin. On .NET Framework, this also applies to Microsoft.Bcl.AsyncInterfaces.
+
+## [1.1.2](https://github.com/anthropics/anthropic-sdk-csharp/compare/Bedrock-v1.1.1...Bedrock-v1.1.2) (2026-12-09)
+
+### Bug Fixes
+
+* **bedrock:** renew temporary AWS credentials from `FromEnv()`
+
+  `AnthropicBedrockCredentialsHelper.FromEnv()` read the credentials once, so requests failed with a 403 error after temporary ones expired. Credentials from SSO, a container or instance role, `credential_process` or an assumed role (which needs the `AWSSDK.SecurityToken` package) are now renewed. If a renewal fails, the request throws `AnthropicException`, and the wait for a renewal counts toward the client's timeout. Keys stored in environment variables or in a profile file are still read once.
+
+  `FromEnv()` now returns an `AnthropicBedrockPrivateKeyCredentials` only for those stored keys. A cast to that type fails for other sources, including App.config on .NET Framework.
+
+
+### Performance Improvements
+
+* **bedrock:** allocate less memory for large image and PDF requests
+
+  Request bodies no longer escape `+`, `<`, `>`, `&`, `'`, backticks or most non-ASCII text as `\uXXXX`. The JSON means the same, but a custom `IAnthropicBedrockCredentials` now sees non-ASCII UTF-8 bytes. If it hashes the body as ASCII text, requests with such characters get a wrong signature.
+
+## [1.1.1](https://github.com/anthropics/anthropic-sdk-csharp/compare/Bedrock-v1.1.0...Bedrock-v1.1.1) (2026-12-07)
+
+### Bug Fixes
+
+* **deps:** require System.Text.Json 10.0.13
+
+  An app that pins System.Text.Json below 10.0.13 gets build error NU1605 until it raises the pin.
+
+## [1.1.0](https://github.com/anthropics/anthropic-sdk-csharp/compare/Bedrock-v1.0.7...Bedrock-v1.1.0) (2026-12-01)
+
+### Features
+
+* **api:** add support for Claude Managed Agents on Amazon Bedrock
+
+## [1.0.7](https://github.com/anthropics/anthropic-sdk-csharp/compare/Bedrock-v1.0.6...Bedrock-v1.0.7) (2026-11-30)
+
+### Bug Fixes
+
+* **bedrock:** refuse the Admin API with a clear error
+
 ## [1.0.6](https://github.com/anthropics/anthropic-sdk-csharp/compare/Bedrock-v1.0.5...Bedrock-v1.0.6) (2026-11-20)
 
 ### Bug Fixes

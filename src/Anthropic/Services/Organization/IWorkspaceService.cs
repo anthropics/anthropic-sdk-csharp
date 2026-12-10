@@ -71,10 +71,12 @@ public interface IWorkspaceService
     /// <summary>
     /// Update Workspace
     /// </summary>
+    /// <exception cref="AnthropicBaaConfirmationRequiredException"/>
     /// <exception cref="AnthropicExternalKeyValidationFailedException"/>
     /// <exception cref="AnthropicExternalKeyValidationTimedOutException"/>
     /// <exception cref="AnthropicKeyProfileMismatchException"/>
     /// <exception cref="AnthropicStorageProfileMismatchException"/>
+    /// <exception cref="AnthropicUserProfileClearedException"/>
     /// <exception cref="AnthropicUserProfileNotFoundException"/>
     /// <exception cref="AnthropicWorkspacePolicyViolationException"/>
     /// <exception cref="AnthropicSandboxEgressRestrictedException"/>

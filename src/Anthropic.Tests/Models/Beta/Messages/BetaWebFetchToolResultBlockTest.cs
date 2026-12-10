@@ -12,16 +12,36 @@ public class BetaWebFetchToolResultBlockTest : TestBase
     {
         var model = new BetaWebFetchToolResultBlock
         {
-            Content = new BetaWebFetchToolResultErrorBlock(
-                BetaWebFetchToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new BetaWebFetchBlock()
+            {
+                Content = new()
+                {
+                    Citations = new(true),
+                    Source = new BetaPlainTextSource(
+                        "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                    ),
+                    Title = "Claude Shannon - Wikipedia",
+                },
+                RetrievedAt = "2025-08-25T10:30:00Z",
+                Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+            },
             ToolUseID = "srvtoolu_c",
             Caller = new BetaDirectCaller(),
         };
 
-        BetaWebFetchToolResultBlockContent expectedContent = new BetaWebFetchToolResultErrorBlock(
-            BetaWebFetchToolResultErrorCode.InvalidToolInput
-        );
+        BetaWebFetchToolResultBlockContent expectedContent = new BetaWebFetchBlock()
+        {
+            Content = new()
+            {
+                Citations = new(true),
+                Source = new BetaPlainTextSource(
+                    "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                ),
+                Title = "Claude Shannon - Wikipedia",
+            },
+            RetrievedAt = "2025-08-25T10:30:00Z",
+            Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+        };
         string expectedToolUseID = "srvtoolu_c";
         JsonElement expectedType = JsonSerializer.SerializeToElement("web_fetch_tool_result");
         BetaWebFetchToolResultBlockCaller expectedCaller = new BetaDirectCaller();
@@ -37,9 +57,19 @@ public class BetaWebFetchToolResultBlockTest : TestBase
     {
         var model = new BetaWebFetchToolResultBlock
         {
-            Content = new BetaWebFetchToolResultErrorBlock(
-                BetaWebFetchToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new BetaWebFetchBlock()
+            {
+                Content = new()
+                {
+                    Citations = new(true),
+                    Source = new BetaPlainTextSource(
+                        "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                    ),
+                    Title = "Claude Shannon - Wikipedia",
+                },
+                RetrievedAt = "2025-08-25T10:30:00Z",
+                Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+            },
             ToolUseID = "srvtoolu_c",
             Caller = new BetaDirectCaller(),
         };
@@ -58,9 +88,19 @@ public class BetaWebFetchToolResultBlockTest : TestBase
     {
         var model = new BetaWebFetchToolResultBlock
         {
-            Content = new BetaWebFetchToolResultErrorBlock(
-                BetaWebFetchToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new BetaWebFetchBlock()
+            {
+                Content = new()
+                {
+                    Citations = new(true),
+                    Source = new BetaPlainTextSource(
+                        "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                    ),
+                    Title = "Claude Shannon - Wikipedia",
+                },
+                RetrievedAt = "2025-08-25T10:30:00Z",
+                Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+            },
             ToolUseID = "srvtoolu_c",
             Caller = new BetaDirectCaller(),
         };
@@ -72,9 +112,19 @@ public class BetaWebFetchToolResultBlockTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        BetaWebFetchToolResultBlockContent expectedContent = new BetaWebFetchToolResultErrorBlock(
-            BetaWebFetchToolResultErrorCode.InvalidToolInput
-        );
+        BetaWebFetchToolResultBlockContent expectedContent = new BetaWebFetchBlock()
+        {
+            Content = new()
+            {
+                Citations = new(true),
+                Source = new BetaPlainTextSource(
+                    "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                ),
+                Title = "Claude Shannon - Wikipedia",
+            },
+            RetrievedAt = "2025-08-25T10:30:00Z",
+            Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+        };
         string expectedToolUseID = "srvtoolu_c";
         JsonElement expectedType = JsonSerializer.SerializeToElement("web_fetch_tool_result");
         BetaWebFetchToolResultBlockCaller expectedCaller = new BetaDirectCaller();
@@ -90,9 +140,19 @@ public class BetaWebFetchToolResultBlockTest : TestBase
     {
         var model = new BetaWebFetchToolResultBlock
         {
-            Content = new BetaWebFetchToolResultErrorBlock(
-                BetaWebFetchToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new BetaWebFetchBlock()
+            {
+                Content = new()
+                {
+                    Citations = new(true),
+                    Source = new BetaPlainTextSource(
+                        "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                    ),
+                    Title = "Claude Shannon - Wikipedia",
+                },
+                RetrievedAt = "2025-08-25T10:30:00Z",
+                Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+            },
             ToolUseID = "srvtoolu_c",
             Caller = new BetaDirectCaller(),
         };
@@ -105,9 +165,19 @@ public class BetaWebFetchToolResultBlockTest : TestBase
     {
         var model = new BetaWebFetchToolResultBlock
         {
-            Content = new BetaWebFetchToolResultErrorBlock(
-                BetaWebFetchToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new BetaWebFetchBlock()
+            {
+                Content = new()
+                {
+                    Citations = new(true),
+                    Source = new BetaPlainTextSource(
+                        "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                    ),
+                    Title = "Claude Shannon - Wikipedia",
+                },
+                RetrievedAt = "2025-08-25T10:30:00Z",
+                Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+            },
             ToolUseID = "srvtoolu_c",
         };
 
@@ -120,9 +190,19 @@ public class BetaWebFetchToolResultBlockTest : TestBase
     {
         var model = new BetaWebFetchToolResultBlock
         {
-            Content = new BetaWebFetchToolResultErrorBlock(
-                BetaWebFetchToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new BetaWebFetchBlock()
+            {
+                Content = new()
+                {
+                    Citations = new(true),
+                    Source = new BetaPlainTextSource(
+                        "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                    ),
+                    Title = "Claude Shannon - Wikipedia",
+                },
+                RetrievedAt = "2025-08-25T10:30:00Z",
+                Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+            },
             ToolUseID = "srvtoolu_c",
         };
 
@@ -134,9 +214,19 @@ public class BetaWebFetchToolResultBlockTest : TestBase
     {
         var model = new BetaWebFetchToolResultBlock
         {
-            Content = new BetaWebFetchToolResultErrorBlock(
-                BetaWebFetchToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new BetaWebFetchBlock()
+            {
+                Content = new()
+                {
+                    Citations = new(true),
+                    Source = new BetaPlainTextSource(
+                        "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                    ),
+                    Title = "Claude Shannon - Wikipedia",
+                },
+                RetrievedAt = "2025-08-25T10:30:00Z",
+                Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+            },
             ToolUseID = "srvtoolu_c",
 
             // Null should be interpreted as omitted for these properties
@@ -152,9 +242,19 @@ public class BetaWebFetchToolResultBlockTest : TestBase
     {
         var model = new BetaWebFetchToolResultBlock
         {
-            Content = new BetaWebFetchToolResultErrorBlock(
-                BetaWebFetchToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new BetaWebFetchBlock()
+            {
+                Content = new()
+                {
+                    Citations = new(true),
+                    Source = new BetaPlainTextSource(
+                        "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                    ),
+                    Title = "Claude Shannon - Wikipedia",
+                },
+                RetrievedAt = "2025-08-25T10:30:00Z",
+                Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+            },
             ToolUseID = "srvtoolu_c",
             Caller = new BetaDirectCaller(),
         } with
@@ -172,9 +272,19 @@ public class BetaWebFetchToolResultBlockTest : TestBase
     {
         var model = new BetaWebFetchToolResultBlock
         {
-            Content = new BetaWebFetchToolResultErrorBlock(
-                BetaWebFetchToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new BetaWebFetchBlock()
+            {
+                Content = new()
+                {
+                    Citations = new(true),
+                    Source = new BetaPlainTextSource(
+                        "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                    ),
+                    Title = "Claude Shannon - Wikipedia",
+                },
+                RetrievedAt = "2025-08-25T10:30:00Z",
+                Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+            },
             ToolUseID = "srvtoolu_c",
 
             // Null should be interpreted as omitted for these properties
@@ -189,9 +299,19 @@ public class BetaWebFetchToolResultBlockTest : TestBase
     {
         var model = new BetaWebFetchToolResultBlock
         {
-            Content = new BetaWebFetchToolResultErrorBlock(
-                BetaWebFetchToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new BetaWebFetchBlock()
+            {
+                Content = new()
+                {
+                    Citations = new(true),
+                    Source = new BetaPlainTextSource(
+                        "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                    ),
+                    Title = "Claude Shannon - Wikipedia",
+                },
+                RetrievedAt = "2025-08-25T10:30:00Z",
+                Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
+            },
             ToolUseID = "srvtoolu_c",
             Caller = new BetaDirectCaller(),
         };
@@ -221,11 +341,13 @@ public class BetaWebFetchToolResultBlockContentTest : TestBase
             Content = new()
             {
                 Citations = new(true),
-                Source = new BetaBase64PdfSource("U3RhaW5sZXNzIHJvY2tz"),
-                Title = "title",
+                Source = new BetaPlainTextSource(
+                    "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                ),
+                Title = "Claude Shannon - Wikipedia",
             },
-            RetrievedAt = "retrieved_at",
-            Url = "url",
+            RetrievedAt = "2025-08-25T10:30:00Z",
+            Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
         };
         value.Validate();
     }
@@ -253,11 +375,13 @@ public class BetaWebFetchToolResultBlockContentTest : TestBase
             Content = new()
             {
                 Citations = new(true),
-                Source = new BetaBase64PdfSource("U3RhaW5sZXNzIHJvY2tz"),
-                Title = "title",
+                Source = new BetaPlainTextSource(
+                    "Claude Shannon was an American mathematician, electrical engineer, and cryptographer known as the father of information theory."
+                ),
+                Title = "Claude Shannon - Wikipedia",
             },
-            RetrievedAt = "retrieved_at",
-            Url = "url",
+            RetrievedAt = "2025-08-25T10:30:00Z",
+            Url = "https://en.wikipedia.org/wiki/Claude_Shannon",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<BetaWebFetchToolResultBlockContent>(

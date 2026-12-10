@@ -17,7 +17,7 @@ public sealed class PluginMarketplaceService : IPluginMarketplaceService
         request.Headers.Add("anthropic-beta", "ce-plugins-2026-09-01");
     }
 
-    readonly Lazy<IPluginMarketplaceServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<PluginMarketplaceServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IPluginMarketplaceServiceWithRawResponse WithRawResponse
@@ -48,10 +48,10 @@ public sealed class PluginMarketplaceService : IPluginMarketplaceService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -72,10 +72,10 @@ public sealed class PluginMarketplaceService : IPluginMarketplaceService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Update(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.UpdateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -94,10 +94,10 @@ public sealed class PluginMarketplaceService : IPluginMarketplaceService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -106,10 +106,10 @@ public sealed class PluginMarketplaceService : IPluginMarketplaceService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.ValidateArchive(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ValidateArchiveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -118,10 +118,10 @@ public sealed class PluginMarketplaceService : IPluginMarketplaceService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.ValidateRepository(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ValidateRepositoryCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 }
 
@@ -150,6 +150,13 @@ public sealed class PluginMarketplaceServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<PluginMarketplaceRetrieveParams, BetaPluginMarketplace> RetrieveCall(
+        PluginMarketplaceRetrieveParams parameters
+    )
+    {
         if (parameters.MarketplaceID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.MarketplaceID' cannot be null");
@@ -166,10 +173,10 @@ public sealed class PluginMarketplaceServiceWithRawResponse
                 new("anthropic.organization.plugin_marketplace.id", parameters.MarketplaceID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaPluginMarketplace = await response
                     .Deserialize<BetaPluginMarketplace>(token)
@@ -201,6 +208,13 @@ public sealed class PluginMarketplaceServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.UpdateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<PluginMarketplaceUpdateParams, BetaPluginMarketplace> UpdateCall(
+        PluginMarketplaceUpdateParams parameters
+    )
+    {
         if (parameters.MarketplaceID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.MarketplaceID' cannot be null");
@@ -217,10 +231,10 @@ public sealed class PluginMarketplaceServiceWithRawResponse
                 new("anthropic.organization.plugin_marketplace.id", parameters.MarketplaceID),
             ],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaPluginMarketplace = await response
                     .Deserialize<BetaPluginMarketplace>(token)
@@ -250,6 +264,13 @@ public sealed class PluginMarketplaceServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<PluginMarketplaceListParams, PluginMarketplaceListPage> ListCall(
+        PluginMarketplaceListParams? parameters
+    )
+    {
         parameters ??= new();
 
         HttpRequest<PluginMarketplaceListParams> request = new()
@@ -259,10 +280,10 @@ public sealed class PluginMarketplaceServiceWithRawResponse
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.organization.plugin_marketplaces.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<PluginMarketplaceListPageResponse>(token)
@@ -271,7 +292,11 @@ public sealed class PluginMarketplaceServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new PluginMarketplaceListPage(this, parameters, page);
+                return new PluginMarketplaceListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }
@@ -282,6 +307,16 @@ public sealed class PluginMarketplaceServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ValidateArchiveCall(parameters)
+            .Send(cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    internal HttpCall<
+        PluginMarketplaceValidateArchiveParams,
+        BetaPluginMarketplaceValidationReport
+    > ValidateArchiveCall(PluginMarketplaceValidateArchiveParams parameters)
+    {
         HttpRequest<PluginMarketplaceValidateArchiveParams> request = new()
         {
             Method = HttpMethod.Post,
@@ -289,10 +324,10 @@ public sealed class PluginMarketplaceServiceWithRawResponse
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.organization.plugin_marketplaces.validate_archive",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaPluginMarketplaceValidationReport = await response
                     .Deserialize<BetaPluginMarketplaceValidationReport>(token)
@@ -312,6 +347,16 @@ public sealed class PluginMarketplaceServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ValidateRepositoryCall(parameters)
+            .Send(cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    internal HttpCall<
+        PluginMarketplaceValidateRepositoryParams,
+        BetaPluginMarketplaceValidationReport
+    > ValidateRepositoryCall(PluginMarketplaceValidateRepositoryParams parameters)
+    {
         HttpRequest<PluginMarketplaceValidateRepositoryParams> request = new()
         {
             Method = HttpMethod.Post,
@@ -319,10 +364,10 @@ public sealed class PluginMarketplaceServiceWithRawResponse
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.organization.plugin_marketplaces.validate_repository",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaPluginMarketplaceValidationReport = await response
                     .Deserialize<BetaPluginMarketplaceValidationReport>(token)

@@ -53,6 +53,14 @@ internal sealed class MantleAwsAdaptationHandler : DelegatingHandler
             );
         }
 
+        if (path.Contains("/v1/organizations/"))
+        {
+            throw new NotSupportedException(
+                "The Organization resource is not supported on Bedrock Mantle. "
+                    + "Only Messages and Beta.Messages are available."
+            );
+        }
+
         await MoveUserProfileIDToBody(requestMessage, cancellationToken).ConfigureAwait(false);
 
         if (requestMessage.Content != null)
@@ -195,7 +203,7 @@ internal sealed class MantleAwsAdaptationHandler : DelegatingHandler
         {
             body["user_profile_id"] = string.Join(",", headerValues);
             requestMessage.Content = new StringContent(
-                body.ToJsonString(),
+                body.ToJsonString(ModelBase.SerializerOptions),
                 Encoding.UTF8,
                 "application/json"
             );

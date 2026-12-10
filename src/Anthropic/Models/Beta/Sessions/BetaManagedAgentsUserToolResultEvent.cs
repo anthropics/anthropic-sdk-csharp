@@ -40,7 +40,10 @@ public sealed record class BetaManagedAgentsUserToolResultEvent : JsonModel
     /// <summary>
     /// The id of the `agent.tool_use` event this result corresponds to, which can
     /// be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids)
-    /// `stop_reason.event_ids` field.
+    /// `stop_reason.event_ids` field. If the session has `async_tools` enabled, the
+    /// session may never enter the idle state, so watch for `agent.tool_use` events
+    /// and not session status. Run a call only if its `evaluated_permission` is
+    /// `allow`, or after a `user.tool_confirmation` allows it.
     /// </summary>
     public required string ToolUseID
     {
@@ -204,17 +207,11 @@ public record class Content : ModelBase
 {
     public object? Value { get; } = null;
 
-    JsonElement? _element = null;
+    LazyJsonElement _element;
 
     public JsonElement Json
     {
-        get
-        {
-            return this._element ??= JsonSerializer.SerializeToElement(
-                this.Value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return this._element.Get(this.Value); }
     }
 
     public ApiEnum<string, ContentType> Type
@@ -516,6 +513,11 @@ public record class Content : ModelBase
             ModelBase.ToStringSerializerOptions
         );
 
+    internal override bool OwnsJson() => this._element.OwnsJson(this.Value);
+
+    internal void WriteTo(Utf8JsonWriter writer, JsonSerializerOptions options) =>
+        this._element.WriteTo(this.Value, writer, options);
+
     int VariantIndex()
     {
         return this.Value switch
@@ -537,7 +539,7 @@ sealed class ContentConverter : JsonConverter<Content>
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {
@@ -643,7 +645,7 @@ sealed class ContentConverter : JsonConverter<Content>
 
     public override void Write(Utf8JsonWriter writer, Content value, JsonSerializerOptions options)
     {
-        JsonSerializer.Serialize(writer, value.Json, options);
+        value.WriteTo(writer, options);
     }
 }
 

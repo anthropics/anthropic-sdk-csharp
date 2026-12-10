@@ -52,7 +52,7 @@ public sealed record class BetaAnalyticsChatCoworkUnifiedChatMetrics : JsonModel
     /// <summary>
     /// Same measure as `chat_metrics.distinct_connectors_used_count`, for activity
     /// recorded while members had Chat and Cowork unified turned on. Approximate
-    /// (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where
+    /// (typical error &lt;2%) in date-range mode. Null on aggregated rows where
     /// a distinct count cannot be computed.
     /// </summary>
     public required long? DistinctConnectorsUsedCount
@@ -66,10 +66,11 @@ public sealed record class BetaAnalyticsChatCoworkUnifiedChatMetrics : JsonModel
     }
 
     /// <summary>
-    /// Same measure as `chat_metrics.distinct_conversation_count`, for activity
-    /// recorded while members had Chat and Cowork unified turned on. Approximate
-    /// (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where
-    /// a distinct count cannot be computed.
+    /// Number of distinct chat conversations the user participated in while they
+    /// had Chat and Cowork unified turned on. A chat can be left out on a day when
+    /// all its messages count in `sessions.message_count`. Approximate (typical
+    /// error &lt;2%) in date-range mode. Null on aggregated rows where a distinct
+    /// count cannot be computed.
     /// </summary>
     public required long? DistinctConversationCount
     {
@@ -82,10 +83,11 @@ public sealed record class BetaAnalyticsChatCoworkUnifiedChatMetrics : JsonModel
     }
 
     /// <summary>
-    /// Same measure as `chat_metrics.distinct_files_uploaded_count`, for activity
-    /// recorded while members had Chat and Cowork unified turned on. It counts uploaded
-    /// files as well as files Claude created and images returned by Claude's tools,
-    /// such as screenshots. Approximate (HLL, typical error &lt;2%) in date-range
+    /// Number of distinct files linked to the user while they had Chat and Cowork
+    /// unified turned on, such as files they upload and images Claude's tools return
+    /// while it works. Unlike `chat_metrics.distinct_files_uploaded_count`, it often
+    /// includes files Claude delivers to them in Chat. Long text pasted into Chat
+    /// usually counts as one file. Approximate (typical error &lt;2%) in date-range
     /// mode. Null on aggregated rows where a distinct count cannot be computed.
     /// </summary>
     public required long? DistinctFilesUploadedCount
@@ -118,7 +120,7 @@ public sealed record class BetaAnalyticsChatCoworkUnifiedChatMetrics : JsonModel
     /// <summary>
     /// Same measure as `chat_metrics.distinct_projects_used_count`, for activity
     /// recorded while members had Chat and Cowork unified turned on. Approximate
-    /// (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where
+    /// (typical error &lt;2%) in date-range mode. Null on aggregated rows where
     /// a distinct count cannot be computed.
     /// </summary>
     public required long? DistinctProjectsUsedCount
@@ -146,7 +148,7 @@ public sealed record class BetaAnalyticsChatCoworkUnifiedChatMetrics : JsonModel
 
     /// <summary>
     /// Same measure as `chat_metrics.distinct_skills_used_count`, for activity recorded
-    /// while members had Chat and Cowork unified turned on. Approximate (HLL, typical
+    /// while members had Chat and Cowork unified turned on. Approximate (typical
     /// error &lt;2%) in date-range mode. Null on aggregated rows where a distinct
     /// count cannot be computed.
     /// </summary>
@@ -161,8 +163,11 @@ public sealed record class BetaAnalyticsChatCoworkUnifiedChatMetrics : JsonModel
     }
 
     /// <summary>
-    /// Same measure as `chat_metrics.message_count`, for activity recorded while
-    /// members had Chat and Cowork unified turned on.
+    /// Number of chat messages sent while members had Chat and Cowork unified turned
+    /// on. A chat can start counting as a Cowork session, for example when Claude
+    /// runs code or edits a file in it. Later messages in that chat can then count
+    /// in `sessions.message_count` instead of here. So don't compare this count directly
+    /// with `chat_metrics.message_count`.
     /// </summary>
     public required long MessageCount
     {
@@ -189,8 +194,9 @@ public sealed record class BetaAnalyticsChatCoworkUnifiedChatMetrics : JsonModel
     }
 
     /// <summary>
-    /// Same measure as `chat_metrics.thinking_message_count`, for activity recorded
-    /// while members had Chat and Cowork unified turned on.
+    /// Number of chat messages that used extended thinking while members had Chat
+    /// and Cowork unified turned on. It leaves out messages that count in `sessions.message_count`,
+    /// and `sessions` has no thinking count.
     /// </summary>
     public required long ThinkingMessageCount
     {

@@ -144,6 +144,9 @@ public sealed record class BetaManagedAgentsSessionUpdatedEvent : JsonModel
         _ = this.Title;
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(json, "mcp_servers.url");
+
     public BetaManagedAgentsSessionUpdatedEvent()
     {
         this.Type = JsonSerializer.SerializeToElement("session.updated");

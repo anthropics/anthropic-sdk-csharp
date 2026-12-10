@@ -10,7 +10,7 @@ namespace Anthropic.Services.Organization.Analytics;
 /// <inheritdoc/>
 public sealed class SkillService : ISkillService
 {
-    readonly Lazy<ISkillServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<SkillServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public ISkillServiceWithRawResponse WithRawResponse
@@ -39,10 +39,10 @@ public sealed class SkillService : ISkillService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 }
 
@@ -68,6 +68,11 @@ public sealed class SkillServiceWithRawResponse : ISkillServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<SkillListParams, SkillListPage> ListCall(SkillListParams? parameters)
+    {
         parameters ??= new();
 
         HttpRequest<SkillListParams> request = new()
@@ -76,10 +81,10 @@ public sealed class SkillServiceWithRawResponse : ISkillServiceWithRawResponse
             Params = parameters,
             SpanName = "anthropic.organization.analytics.skills.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<SkillListPageResponse>(token)
@@ -88,7 +93,11 @@ public sealed class SkillServiceWithRawResponse : ISkillServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new SkillListPage(this, parameters, page);
+                return new SkillListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

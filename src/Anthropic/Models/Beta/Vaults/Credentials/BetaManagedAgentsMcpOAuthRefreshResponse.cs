@@ -94,6 +94,9 @@ public sealed record class BetaManagedAgentsMcpOAuthRefreshResponse : JsonModel
         _ = this.Scope;
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(json, "token_endpoint");
+
     public BetaManagedAgentsMcpOAuthRefreshResponse() { }
 
 #pragma warning disable CS8618
@@ -142,17 +145,11 @@ public record class BetaManagedAgentsMcpOAuthRefreshResponseTokenEndpointAuth : 
 {
     public object? Value { get; } = null;
 
-    JsonElement? _element = null;
+    LazyJsonElement _element;
 
     public JsonElement Json
     {
-        get
-        {
-            return this._element ??= JsonSerializer.SerializeToElement(
-                this.Value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return this._element.Get(this.Value); }
     }
 
     public ApiEnum<string, BetaManagedAgentsMcpOAuthRefreshResponseTokenEndpointAuthType> Type
@@ -427,6 +424,11 @@ public record class BetaManagedAgentsMcpOAuthRefreshResponseTokenEndpointAuth : 
             ModelBase.ToStringSerializerOptions
         );
 
+    internal override bool OwnsJson() => this._element.OwnsJson(this.Value);
+
+    internal void WriteTo(Utf8JsonWriter writer, JsonSerializerOptions options) =>
+        this._element.WriteTo(this.Value, writer, options);
+
     int VariantIndex()
     {
         return this.Value switch
@@ -448,7 +450,7 @@ sealed class BetaManagedAgentsMcpOAuthRefreshResponseTokenEndpointAuthConverter
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {
@@ -537,7 +539,7 @@ sealed class BetaManagedAgentsMcpOAuthRefreshResponseTokenEndpointAuthConverter
         JsonSerializerOptions options
     )
     {
-        JsonSerializer.Serialize(writer, value.Json, options);
+        value.WriteTo(writer, options);
     }
 }
 

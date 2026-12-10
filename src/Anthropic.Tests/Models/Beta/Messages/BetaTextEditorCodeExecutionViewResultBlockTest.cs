@@ -12,18 +12,18 @@ public class BetaTextEditorCodeExecutionViewResultBlockTest : TestBase
     {
         var model = new BetaTextEditorCodeExecutionViewResultBlock
         {
-            Content = "content",
+            Content = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}",
             FileType = FileType.Text,
-            NumLines = 0,
-            StartLine = 0,
-            TotalLines = 0,
+            NumLines = 4,
+            StartLine = 1,
+            TotalLines = 4,
         };
 
-        string expectedContent = "content";
+        string expectedContent = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}";
         ApiEnum<string, FileType> expectedFileType = FileType.Text;
-        long expectedNumLines = 0;
-        long expectedStartLine = 0;
-        long expectedTotalLines = 0;
+        long expectedNumLines = 4;
+        long expectedStartLine = 1;
+        long expectedTotalLines = 4;
         JsonElement expectedType = JsonSerializer.SerializeToElement(
             "text_editor_code_execution_view_result"
         );
@@ -41,11 +41,11 @@ public class BetaTextEditorCodeExecutionViewResultBlockTest : TestBase
     {
         var model = new BetaTextEditorCodeExecutionViewResultBlock
         {
-            Content = "content",
+            Content = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}",
             FileType = FileType.Text,
-            NumLines = 0,
-            StartLine = 0,
-            TotalLines = 0,
+            NumLines = 4,
+            StartLine = 1,
+            TotalLines = 4,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -62,11 +62,11 @@ public class BetaTextEditorCodeExecutionViewResultBlockTest : TestBase
     {
         var model = new BetaTextEditorCodeExecutionViewResultBlock
         {
-            Content = "content",
+            Content = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}",
             FileType = FileType.Text,
-            NumLines = 0,
-            StartLine = 0,
-            TotalLines = 0,
+            NumLines = 4,
+            StartLine = 1,
+            TotalLines = 4,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -76,11 +76,11 @@ public class BetaTextEditorCodeExecutionViewResultBlockTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        string expectedContent = "content";
+        string expectedContent = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}";
         ApiEnum<string, FileType> expectedFileType = FileType.Text;
-        long expectedNumLines = 0;
-        long expectedStartLine = 0;
-        long expectedTotalLines = 0;
+        long expectedNumLines = 4;
+        long expectedStartLine = 1;
+        long expectedTotalLines = 4;
         JsonElement expectedType = JsonSerializer.SerializeToElement(
             "text_editor_code_execution_view_result"
         );
@@ -98,11 +98,11 @@ public class BetaTextEditorCodeExecutionViewResultBlockTest : TestBase
     {
         var model = new BetaTextEditorCodeExecutionViewResultBlock
         {
-            Content = "content",
+            Content = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}",
             FileType = FileType.Text,
-            NumLines = 0,
-            StartLine = 0,
-            TotalLines = 0,
+            NumLines = 4,
+            StartLine = 1,
+            TotalLines = 4,
         };
 
         model.Validate();
@@ -113,11 +113,11 @@ public class BetaTextEditorCodeExecutionViewResultBlockTest : TestBase
     {
         var model = new BetaTextEditorCodeExecutionViewResultBlock
         {
-            Content = "content",
+            Content = "{\n  \"setting\": \"value\",\n  \"debug\": true\n}",
             FileType = FileType.Text,
-            NumLines = 0,
-            StartLine = 0,
-            TotalLines = 0,
+            NumLines = 4,
+            StartLine = 1,
+            TotalLines = 4,
         };
 
         BetaTextEditorCodeExecutionViewResultBlock copied = new(model);

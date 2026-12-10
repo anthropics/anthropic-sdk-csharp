@@ -11,7 +11,7 @@ namespace Anthropic.Services.Beta.Organization.Analytics;
 /// <inheritdoc/>
 public sealed class CostReportService : ICostReportService
 {
-    readonly Lazy<ICostReportServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<CostReportServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public ICostReportServiceWithRawResponse WithRawResponse
@@ -40,10 +40,10 @@ public sealed class CostReportService : ICostReportService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 }
 
@@ -71,6 +71,13 @@ public sealed class CostReportServiceWithRawResponse : ICostReportServiceWithRaw
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<CostReportListParams, CostReportListPage> ListCall(
+        CostReportListParams parameters
+    )
+    {
         HttpRequest<CostReportListParams> request = new()
         {
             Method = HttpMethod.Get,
@@ -78,10 +85,10 @@ public sealed class CostReportServiceWithRawResponse : ICostReportServiceWithRaw
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.organization.analytics.cost_report.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<CostReportListPageResponse>(token)
@@ -90,7 +97,11 @@ public sealed class CostReportServiceWithRawResponse : ICostReportServiceWithRaw
                 {
                     page.Validate();
                 }
-                return new CostReportListPage(this, parameters, page);
+                return new CostReportListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }

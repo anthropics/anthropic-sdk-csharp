@@ -229,7 +229,7 @@ public sealed class BetaRefusalFallbackHandler : DelegatingHandler
         // trim them before any request (initial, retry, or streaming hop) goes out.
         if (HistoryTrimmer.TrimFallbackTurns(body))
         {
-            bodyBytes = Encoding.UTF8.GetBytes(body.ToJsonString());
+            bodyBytes = Encoding.UTF8.GetBytes(body.ToJsonString(ModelBase.SerializerOptions));
         }
 
         var state = BetaFallbackState.Current;

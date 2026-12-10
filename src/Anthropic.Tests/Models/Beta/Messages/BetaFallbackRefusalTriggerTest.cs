@@ -96,6 +96,7 @@ public class BetaFallbackRefusalTriggerCategoryTest : TestBase
     [InlineData(BetaFallbackRefusalTriggerCategory.FrontierLlm)]
     [InlineData(BetaFallbackRefusalTriggerCategory.ReasoningExtraction)]
     [InlineData(BetaFallbackRefusalTriggerCategory.GeneralHarms)]
+    [InlineData(BetaFallbackRefusalTriggerCategory.Cryptanalysis)]
     public void Validation_Works(BetaFallbackRefusalTriggerCategory rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -121,6 +122,7 @@ public class BetaFallbackRefusalTriggerCategoryTest : TestBase
     [InlineData(BetaFallbackRefusalTriggerCategory.FrontierLlm, 2, "frontier_llm")]
     [InlineData(BetaFallbackRefusalTriggerCategory.ReasoningExtraction, 3, "reasoning_extraction")]
     [InlineData(BetaFallbackRefusalTriggerCategory.GeneralHarms, 4, "general_harms")]
+    [InlineData(BetaFallbackRefusalTriggerCategory.Cryptanalysis, 1701055960, "cryptanalysis")]
     public void EnumMemberSerializationRoundtrip_Works(
         BetaFallbackRefusalTriggerCategory rawValue,
         int number,

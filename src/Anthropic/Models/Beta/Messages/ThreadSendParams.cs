@@ -34,8 +34,9 @@ public record class ThreadSendParams : ParamsBase
     /// <summary>
     /// The maximum number of tokens to generate before stopping.
     ///
-    /// <para>Note that our models may stop _before_ reaching this maximum. This parameter
-    /// only specifies the absolute maximum number of tokens to generate.</para>
+    /// <para>Note that our models may stop _before_ reaching this maximum. The limit
+    /// applies to each call to the requested model. A request that uses server tools
+    /// can call the model more than once, so `usage.output_tokens` can exceed `max_tokens`.</para>
     ///
     /// <para>Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pre-warming-the-cache)
     /// without generating a response.</para>
@@ -324,8 +325,8 @@ public record class ThreadSendParams : ParamsBase
     /// <summary>
     /// The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
     ///
-    /// <para>Some models require the `fast-mode-2026-02-01` beta header for any `speed`
-    /// value. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode)
+    /// <para>Some models require the `fast-mode-2026-02-01` beta header when `speed`
+    /// is `"fast"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode)
     /// for which models.</para>
     /// </summary>
     public ApiEnum<string, global::Anthropic.Models.Beta.Messages.Speed>? Speed
@@ -652,20 +653,24 @@ public record class ThreadSendParams : ParamsBase
     }
 
     public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(
-                new Dictionary<string, JsonElement>()
-                {
-                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
-                    ),
-                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
-                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
-                    ),
-                    ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
-                }
+        FriendlyJsonPrinter.Redact(
+            JsonSerializer.Serialize(
+                FriendlyJsonPrinter.PrintValue(
+                    new Dictionary<string, JsonElement>()
+                    {
+                        ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
+                            JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
+                        ),
+                        ["QueryData"] = FriendlyJsonPrinter.PrintValue(
+                            JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
+                        ),
+                        ["BodyData"] = FriendlyJsonPrinter.PrintValue(this._rawBodyData.Freeze()),
+                    }
+                ),
+                ModelBase.ToStringSerializerOptions
             ),
-            ModelBase.ToStringSerializerOptions
+            "mcp_servers.url",
+            "mcp_servers.authorization_token"
         );
 
     public virtual bool Equals(ThreadSendParams? other)

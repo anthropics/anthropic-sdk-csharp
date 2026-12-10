@@ -26,7 +26,9 @@ public abstract record class JsonModel : ModelBase
         this._rawData = new(jsonModel._rawData);
     }
 
-    public sealed override string ToString() => this._rawData.ToString();
+    public sealed override string ToString() => this.Redact(this._rawData.ToString());
+
+    internal virtual string Redact(string json) => json;
 
     public virtual bool Equals(JsonModel? other)
     {
@@ -39,6 +41,8 @@ public abstract record class JsonModel : ModelBase
     }
 
     public override int GetHashCode() => this._rawData.GetHashCode();
+
+    internal override bool OwnsJson() => this._rawData.OwnsElements;
 }
 
 /// <summary>

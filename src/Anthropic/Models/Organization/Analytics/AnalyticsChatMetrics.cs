@@ -44,7 +44,7 @@ public sealed record class AnalyticsChatMetrics : JsonModel
     /// <summary>
     /// Distinct claude.ai connectors this user used. Excludes calls whose connector
     /// could not be identified and all calls from organizations with zero data retention.
-    /// Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated
+    /// Approximate (typical error &lt;2%) in date-range mode. Null on aggregated
     /// rows where a distinct count cannot be computed.
     /// </summary>
     public required long? DistinctConnectorsUsedCount
@@ -58,9 +58,9 @@ public sealed record class AnalyticsChatMetrics : JsonModel
     }
 
     /// <summary>
-    /// Number of distinct conversations the user participated in. Approximate (HLL,
-    /// typical error &lt;2%) in date-range mode. Null on aggregated rows where a
-    /// distinct count cannot be computed.
+    /// Number of distinct conversations the user participated in. Approximate (typical
+    /// error &lt;2%) in date-range mode. Null on aggregated rows where a distinct
+    /// count cannot be computed.
     /// </summary>
     public required long? DistinctConversationCount
     {
@@ -73,9 +73,12 @@ public sealed record class AnalyticsChatMetrics : JsonModel
     }
 
     /// <summary>
-    /// Number of distinct files uploaded. Approximate (HLL, typical error &lt;2%)
-    /// in date-range mode. Null on aggregated rows where a distinct count cannot
-    /// be computed.
+    /// Number of distinct files linked to the user. This includes files they upload
+    /// and images Claude's tools return while it works, but usually not files Claude
+    /// delivers to them in Chat. An image or PDF uploaded to a chat while code execution
+    /// and file creation is on often counts as two files. Long text pasted into
+    /// Chat usually counts as one file. Approximate (typical error &lt;2%) in date-range
+    /// mode. Null on aggregated rows where a distinct count cannot be computed.
     /// </summary>
     public required long? DistinctFilesUploadedCount
     {
@@ -103,9 +106,8 @@ public sealed record class AnalyticsChatMetrics : JsonModel
     }
 
     /// <summary>
-    /// Number of distinct projects used. Approximate (HLL, typical error &lt;2%)
-    /// in date-range mode. Null on aggregated rows where a distinct count cannot
-    /// be computed.
+    /// Number of distinct projects used. Approximate (typical error &lt;2%) in date-range
+    /// mode. Null on aggregated rows where a distinct count cannot be computed.
     /// </summary>
     public required long? DistinctProjectsUsedCount
     {
@@ -118,7 +120,7 @@ public sealed record class AnalyticsChatMetrics : JsonModel
     }
 
     /// <summary>
-    /// Number of distinct shared artifacts the user viewed. Approximate (HLL, typical
+    /// Number of distinct shared artifacts the user viewed. Approximate (typical
     /// error &lt;2%) in date-range mode. Null on aggregated rows where a distinct
     /// count cannot be computed.
     /// </summary>
@@ -133,8 +135,8 @@ public sealed record class AnalyticsChatMetrics : JsonModel
     }
 
     /// <summary>
-    /// Number of distinct skills used. Approximate (HLL, typical error &lt;2%) in
-    /// date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+    /// Number of distinct skills used. Approximate (typical error &lt;2%) in date-range
+    /// mode. Null on aggregated rows where a distinct count cannot be computed.
     /// </summary>
     public required long? DistinctSkillsUsedCount
     {

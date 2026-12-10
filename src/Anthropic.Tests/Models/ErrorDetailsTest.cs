@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
 using System.Text.Json;
 using Anthropic.Core;
 using Anthropic.Exceptions;
@@ -6,17 +9,24 @@ using Anthropic.Models.Beta;
 using Anthropic.Models.Beta.Environments;
 using Anthropic.Models.Beta.Environments.Work;
 using Anthropic.Models.Beta.Organization;
+using Anthropic.Models.Beta.Organization.Apps.ProjectTagKeys;
 using Anthropic.Models.Beta.Organization.ClaudeCode.ManagedSettings;
 using Anthropic.Models.Beta.Organization.ClaudeTag;
+using Anthropic.Models.Beta.Organization.ConnectorRequestBlocks;
+using Anthropic.Models.Beta.Organization.ConnectorRequests;
+using Anthropic.Models.Beta.Organization.Connectors;
+using Anthropic.Models.Beta.Organization.IPAllowlist;
 using Anthropic.Models.Beta.Organization.Plugins;
 using Anthropic.Models.Beta.Organization.RbacGroups;
 using Anthropic.Models.Beta.Organization.SpendLimits;
 using Anthropic.Models.Beta.Organization.Users;
 using Anthropic.Models.Beta.Organization.Workspaces;
+using Anthropic.Models.Beta.UserProfiles.EligibilityLists;
 using Anthropic.Models.Files;
 using Anthropic.Models.Messages;
 using Anthropic.Models.Organization;
 using Anthropic.Models.Organization.ApiKeys;
+using Anthropic.Models.Organization.ComplianceSettings;
 using Anthropic.Models.Organization.ExternalKeys;
 using Anthropic.Models.Organization.Invites;
 using Anthropic.Models.Organization.RbacGroups;
@@ -133,9 +143,37 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void InferenceGeoRequiredValidationWorks()
+    {
+        ErrorDetails value = new InferenceGeoRequiredErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void MediaDownloadFailedValidationWorks()
+    {
+        ErrorDetails value = new MediaDownloadFailedErrorDetails(["string"]);
+        value.Validate();
+    }
+
+    [Fact]
+    public void MediaProcessingFailedValidationWorks()
+    {
+        ErrorDetails value = new MediaProcessingFailedErrorDetails(["string"]);
+        value.Validate();
+    }
+
+    [Fact]
     public void OrganizationOnHoldValidationWorks()
     {
         ErrorDetails value = new OrganizationOnHoldErrorDetails() { AppealUrl = "appeal_url" };
+        value.Validate();
+    }
+
+    [Fact]
+    public void OrganizationUrlFetchDisabledValidationWorks()
+    {
+        ErrorDetails value = new OrganizationUrlFetchDisabledErrorDetails();
         value.Validate();
     }
 
@@ -150,6 +188,13 @@ public class ErrorDetailsTest : TestBase
     public void RequestBodyEncodingUnsupportedValidationWorks()
     {
         ErrorDetails value = new RequestBodyEncodingUnsupportedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void RequestJsonValuesLimitExceededValidationWorks()
+    {
+        ErrorDetails value = new RequestJsonValuesLimitExceededErrorDetails();
         value.Validate();
     }
 
@@ -220,6 +265,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void LinkedBillingRequiredValidationWorks()
+    {
+        ErrorDetails value = new LinkedBillingRequiredErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
     public void UserProfileBillingNotAuthorizedValidationWorks()
     {
         ErrorDetails value = new UserProfileBillingNotAuthorizedErrorDetails();
@@ -283,9 +335,23 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void StorageNotReadyValidationWorks()
+    {
+        ErrorDetails value = new StorageNotReadyErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
     public void CompactionUnavailableValidationWorks()
     {
         ErrorDetails value = new CompactionUnavailableErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void DocumentTextLimitExceededValidationWorks()
+    {
+        ErrorDetails value = new DocumentTextLimitExceededErrorDetails();
         value.Validate();
     }
 
@@ -335,6 +401,13 @@ public class ErrorDetailsTest : TestBase
     public void WorkspaceApiKeyLimitExceededValidationWorks()
     {
         ErrorDetails value = new WorkspaceApiKeyLimitExceededErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void ApiKeyRequesterUnconfirmedValidationWorks()
+    {
+        ErrorDetails value = new ApiKeyRequesterUnconfirmedErrorDetails();
         value.Validate();
     }
 
@@ -463,8 +536,15 @@ public class ErrorDetailsTest : TestBase
     public void WorkspaceCreatedIncompleteValidationWorks()
     {
         ErrorDetails value = new WorkspaceCreatedIncompleteErrorDetails(
-            "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+            "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
         );
+        value.Validate();
+    }
+
+    [Fact]
+    public void BaaConfirmationRequiredValidationWorks()
+    {
+        ErrorDetails value = new BaaConfirmationRequiredErrorDetails();
         value.Validate();
     }
 
@@ -472,6 +552,13 @@ public class ErrorDetailsTest : TestBase
     public void StorageProfileMismatchValidationWorks()
     {
         ErrorDetails value = new StorageProfileMismatchErrorDetails("field");
+        value.Validate();
+    }
+
+    [Fact]
+    public void UserProfileClearedValidationWorks()
+    {
+        ErrorDetails value = new UserProfileClearedErrorDetails();
         value.Validate();
     }
 
@@ -493,6 +580,13 @@ public class ErrorDetailsTest : TestBase
     public void WorkspaceMemberLimitExceededValidationWorks()
     {
         ErrorDetails value = new WorkspaceMemberLimitExceededErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void ComplianceApiInUseValidationWorks()
+    {
+        ErrorDetails value = new ComplianceApiInUseErrorDetails();
         value.Validate();
     }
 
@@ -568,6 +662,27 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaAuthorizationCheckUnavailableValidationWorks()
+    {
+        ErrorDetails value = new BetaAuthorizationCheckUnavailableErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaEligibilityListNotFoundValidationWorks()
+    {
+        ErrorDetails value = new BetaEligibilityListNotFoundErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaEligibilityListFileRetiredValidationWorks()
+    {
+        ErrorDetails value = new BetaEligibilityListFileRetiredErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
     public void BetaGrantRequiredValidationWorks()
     {
         ErrorDetails value = new ExternalStorage::BetaGrantRequiredErrorDetails();
@@ -599,13 +714,6 @@ public class ErrorDetailsTest : TestBase
     public void BetaStorageAlreadyRegisteredValidationWorks()
     {
         ErrorDetails value = new ExternalStorage::BetaStorageAlreadyRegisteredErrorDetails();
-        value.Validate();
-    }
-
-    [Fact]
-    public void BetaAuthorizationCheckUnavailableValidationWorks()
-    {
-        ErrorDetails value = new BetaAuthorizationCheckUnavailableErrorDetails();
         value.Validate();
     }
 
@@ -647,6 +755,62 @@ public class ErrorDetailsTest : TestBase
             ],
             Field = "inference_data_privacy.safeguards_storage",
         };
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaCmekNotApprovedValidationWorks()
+    {
+        ErrorDetails value = new BetaCmekNotApprovedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaExternalKeyNotFoundValidationWorks()
+    {
+        ErrorDetails value = new BetaExternalKeyNotFoundErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaExternalKeyProviderMismatchValidationWorks()
+    {
+        ErrorDetails value = new BetaExternalKeyProviderMismatchErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaGcpProjectNotVerifiedValidationWorks()
+    {
+        ErrorDetails value = new BetaGcpProjectNotVerifiedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaRegionNotSupportedValidationWorks()
+    {
+        ErrorDetails value = new BetaRegionNotSupportedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaStorageNotApprovedValidationWorks()
+    {
+        ErrorDetails value = new BetaStorageNotApprovedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaGcpProjectControlledByAnotherOrganizationValidationWorks()
+    {
+        ErrorDetails value = new BetaGcpProjectControlledByAnotherOrganizationErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaStorageInUseValidationWorks()
+    {
+        ErrorDetails value = new BetaStorageInUseErrorDetails();
         value.Validate();
     }
 
@@ -730,6 +894,15 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaStorageCapacityReachedValidationWorks()
+    {
+        ErrorDetails value = new ExternalStorage::BetaStorageCapacityReachedErrorDetails(
+            "inference_data_privacy.safeguards_storage"
+        );
+        value.Validate();
+    }
+
+    [Fact]
     public void BetaStorageNotAttachableValidationWorks()
     {
         ErrorDetails value = new ExternalStorage::BetaStorageNotAttachableErrorDetails(
@@ -774,6 +947,99 @@ public class ErrorDetailsTest : TestBase
         ErrorDetails value = new BetaWorkspaceChangedConcurrentlyErrorDetails(
             BetaWorkspaceChangedConcurrentlyField.InferenceDataPrivacyHumanReview
         );
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaIPNotInAllowedRangeValidationWorks()
+    {
+        ErrorDetails value = new BetaIPNotInAllowedRangeErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaIPAllowlistCannotRemoveLastRangeValidationWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistCannotRemoveLastRangeErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaIPAllowlistDuplicateRangeValidationWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistDuplicateRangeErrorDetails("ip_range");
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaIPAllowlistRangeTooBroadValidationWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistRangeTooBroadErrorDetails()
+        {
+            IPRange = "ip_range",
+            MinPrefixLength = 0,
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaIPAllowlistTooManyChangesValidationWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistTooManyChangesErrorDetails()
+        {
+            Added = 0,
+            MaxChanges = 0,
+            Removed = 0,
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaIPAllowlistTooManyRangesValidationWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistTooManyRangesErrorDetails(0);
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaIPAllowlistWouldLockOutValidationWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistWouldLockOutErrorDetails("current_ip");
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaIPAllowlistChangesDisabledValidationWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistChangesDisabledErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaIPAllowlistBusyValidationWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistBusyErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaIPAllowlistVersionMismatchValidationWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistVersionMismatchErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaReportPageTooLargeValidationWorks()
+    {
+        ErrorDetails value = new BetaReportPageTooLargeErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaTooManyReportGroupsValidationWorks()
+    {
+        ErrorDetails value = new BetaTooManyReportGroupsErrorDetails();
         value.Validate();
     }
 
@@ -827,6 +1093,132 @@ public class ErrorDetailsTest : TestBase
     public void BetaScanPendingValidationWorks()
     {
         ErrorDetails value = new BetaScanPendingErrorDetails("plugin_version_id");
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaTooManyConnectorsValidationWorks()
+    {
+        ErrorDetails value = new BetaTooManyConnectorsErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaTooManyConnectorRequestsValidationWorks()
+    {
+        ErrorDetails value = new BetaTooManyConnectorRequestsErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaConnectorPreviouslyRemovedValidationWorks()
+    {
+        ErrorDetails value = new BetaConnectorPreviouslyRemovedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaConnectorRequestDeniedValidationWorks()
+    {
+        ErrorDetails value = new BetaConnectorRequestDeniedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaConnectorRequiresSetupValidationWorks()
+    {
+        ErrorDetails value = new BetaConnectorRequiresSetupErrorDetails(Setup.OAuthClient);
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaConnectorUnavailableValidationWorks()
+    {
+        ErrorDetails value = new BetaConnectorUnavailableErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaLegalAttestationRequiredValidationWorks()
+    {
+        ErrorDetails value = new BetaLegalAttestationRequiredErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaBlockNotRemovedValidationWorks()
+    {
+        ErrorDetails value = new BetaBlockNotRemovedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaConnectorRequestApprovedValidationWorks()
+    {
+        ErrorDetails value = new BetaConnectorRequestApprovedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaBlockNotRecordedValidationWorks()
+    {
+        ErrorDetails value = new BetaBlockNotRecordedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaTagKeyNotListValidationWorks()
+    {
+        ErrorDetails value = new BetaTagKeyNotListErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaInvalidTagValueValidationWorks()
+    {
+        ErrorDetails value = new BetaInvalidTagValueErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaTagKeyArchivedValidationWorks()
+    {
+        ErrorDetails value = new BetaTagKeyArchivedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaTooManyListedTagValuesValidationWorks()
+    {
+        ErrorDetails value = new BetaTooManyListedTagValuesErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaTagValueArchivedValidationWorks()
+    {
+        ErrorDetails value = new BetaTagValueArchivedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaTagValueNotOnListValidationWorks()
+    {
+        ErrorDetails value = new BetaTagValueNotOnListErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaTooManyUnlistedTagValuesValidationWorks()
+    {
+        ErrorDetails value = new BetaTooManyUnlistedTagValuesErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaUnknownTagKeyValidationWorks()
+    {
+        ErrorDetails value = new BetaUnknownTagKeyErrorDetails();
         value.Validate();
     }
 
@@ -952,6 +1344,71 @@ public class ErrorDetailsTest : TestBase
     public void BetaBundleOnCallValidationWorks()
     {
         ErrorDetails value = new BetaBundleOnCallErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaCmekNotRuledOutValidationWorks()
+    {
+        ErrorDetails value = new BetaCmekNotRuledOutErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaCmekOperationUnsupportedValidationWorks()
+    {
+        ErrorDetails value = new BetaCmekOperationUnsupportedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaPluginLimitExceededValidationWorks()
+    {
+        ErrorDetails value = new BetaPluginLimitExceededErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaPluginNotAvailableValidationWorks()
+    {
+        ErrorDetails value = new BetaPluginNotAvailableErrorDetails(["string"]);
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaRemoteSessionsNotEnabledValidationWorks()
+    {
+        ErrorDetails value = new BetaRemoteSessionsNotEnabledErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaRepositoryLimitExceededValidationWorks()
+    {
+        ErrorDetails value = new BetaRepositoryLimitExceededErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaRepositoryNotAvailableValidationWorks()
+    {
+        ErrorDetails value = new BetaRepositoryNotAvailableErrorDetails(["string"]);
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaRepositoryReadOnlyValidationWorks()
+    {
+        ErrorDetails value = new BetaRepositoryReadOnlyErrorDetails(["string"]);
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaRepositoryRenamedValidationWorks()
+    {
+        ErrorDetails value = new BetaRepositoryRenamedErrorDetails(
+            new Dictionary<string, string>() { { "foo", "string" } }
+        );
         value.Validate();
     }
 
@@ -1142,9 +1599,61 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void InferenceGeoRequiredSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new InferenceGeoRequiredErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void MediaDownloadFailedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new MediaDownloadFailedErrorDetails(["string"]);
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void MediaProcessingFailedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new MediaProcessingFailedErrorDetails(["string"]);
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
     public void OrganizationOnHoldSerializationRoundtripWorks()
     {
         ErrorDetails value = new OrganizationOnHoldErrorDetails() { AppealUrl = "appeal_url" };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void OrganizationUrlFetchDisabledSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new OrganizationUrlFetchDisabledErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -1171,6 +1680,19 @@ public class ErrorDetailsTest : TestBase
     public void RequestBodyEncodingUnsupportedSerializationRoundtripWorks()
     {
         ErrorDetails value = new RequestBodyEncodingUnsupportedErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void RequestJsonValuesLimitExceededSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new RequestJsonValuesLimitExceededErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -1301,6 +1823,19 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void LinkedBillingRequiredSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new LinkedBillingRequiredErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
     public void UserProfileBillingNotAuthorizedSerializationRoundtripWorks()
     {
         ErrorDetails value = new UserProfileBillingNotAuthorizedErrorDetails();
@@ -1418,9 +1953,35 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void StorageNotReadySerializationRoundtripWorks()
+    {
+        ErrorDetails value = new StorageNotReadyErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
     public void CompactionUnavailableSerializationRoundtripWorks()
     {
         ErrorDetails value = new CompactionUnavailableErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void DocumentTextLimitExceededSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new DocumentTextLimitExceededErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -1512,6 +2073,19 @@ public class ErrorDetailsTest : TestBase
     public void WorkspaceApiKeyLimitExceededSerializationRoundtripWorks()
     {
         ErrorDetails value = new WorkspaceApiKeyLimitExceededErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void ApiKeyRequesterUnconfirmedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new ApiKeyRequesterUnconfirmedErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -1748,8 +2322,21 @@ public class ErrorDetailsTest : TestBase
     public void WorkspaceCreatedIncompleteSerializationRoundtripWorks()
     {
         ErrorDetails value = new WorkspaceCreatedIncompleteErrorDetails(
-            "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+            "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
         );
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BaaConfirmationRequiredSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BaaConfirmationRequiredErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -1763,6 +2350,19 @@ public class ErrorDetailsTest : TestBase
     public void StorageProfileMismatchSerializationRoundtripWorks()
     {
         ErrorDetails value = new StorageProfileMismatchErrorDetails("field");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void UserProfileClearedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new UserProfileClearedErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -1802,6 +2402,19 @@ public class ErrorDetailsTest : TestBase
     public void WorkspaceMemberLimitExceededSerializationRoundtripWorks()
     {
         ErrorDetails value = new WorkspaceMemberLimitExceededErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void ComplianceApiInUseSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new ComplianceApiInUseErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -1937,6 +2550,45 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaAuthorizationCheckUnavailableSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaAuthorizationCheckUnavailableErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaEligibilityListNotFoundSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaEligibilityListNotFoundErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaEligibilityListFileRetiredSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaEligibilityListFileRetiredErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
     public void BetaGrantRequiredSerializationRoundtripWorks()
     {
         ErrorDetails value = new ExternalStorage::BetaGrantRequiredErrorDetails();
@@ -2002,19 +2654,6 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
-    public void BetaAuthorizationCheckUnavailableSerializationRoundtripWorks()
-    {
-        ErrorDetails value = new BetaAuthorizationCheckUnavailableErrorDetails();
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
-            element,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
     public void BetaInvalidStorageArnSerializationRoundtripWorks()
     {
         ErrorDetails value = new ExternalStorage::BetaInvalidStorageArnErrorDetails();
@@ -2070,6 +2709,110 @@ public class ErrorDetailsTest : TestBase
             ],
             Field = "inference_data_privacy.safeguards_storage",
         };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaCmekNotApprovedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaCmekNotApprovedErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaExternalKeyNotFoundSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaExternalKeyNotFoundErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaExternalKeyProviderMismatchSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaExternalKeyProviderMismatchErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaGcpProjectNotVerifiedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaGcpProjectNotVerifiedErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaRegionNotSupportedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaRegionNotSupportedErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaStorageNotApprovedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaStorageNotApprovedErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaGcpProjectControlledByAnotherOrganizationSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaGcpProjectControlledByAnotherOrganizationErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaStorageInUseSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaStorageInUseErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -2225,6 +2968,21 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaStorageCapacityReachedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new ExternalStorage::BetaStorageCapacityReachedErrorDetails(
+            "inference_data_privacy.safeguards_storage"
+        );
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
     public void BetaStorageNotAttachableSerializationRoundtripWorks()
     {
         ErrorDetails value = new ExternalStorage::BetaStorageNotAttachableErrorDetails(
@@ -2299,6 +3057,171 @@ public class ErrorDetailsTest : TestBase
         ErrorDetails value = new BetaWorkspaceChangedConcurrentlyErrorDetails(
             BetaWorkspaceChangedConcurrentlyField.InferenceDataPrivacyHumanReview
         );
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaIPNotInAllowedRangeSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaIPNotInAllowedRangeErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaIPAllowlistCannotRemoveLastRangeSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistCannotRemoveLastRangeErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaIPAllowlistDuplicateRangeSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistDuplicateRangeErrorDetails("ip_range");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaIPAllowlistRangeTooBroadSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistRangeTooBroadErrorDetails()
+        {
+            IPRange = "ip_range",
+            MinPrefixLength = 0,
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaIPAllowlistTooManyChangesSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistTooManyChangesErrorDetails()
+        {
+            Added = 0,
+            MaxChanges = 0,
+            Removed = 0,
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaIPAllowlistTooManyRangesSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistTooManyRangesErrorDetails(0);
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaIPAllowlistWouldLockOutSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistWouldLockOutErrorDetails("current_ip");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaIPAllowlistChangesDisabledSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistChangesDisabledErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaIPAllowlistBusySerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistBusyErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaIPAllowlistVersionMismatchSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistVersionMismatchErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaReportPageTooLargeSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaReportPageTooLargeErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaTooManyReportGroupsSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaTooManyReportGroupsErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -2394,6 +3317,240 @@ public class ErrorDetailsTest : TestBase
     public void BetaScanPendingSerializationRoundtripWorks()
     {
         ErrorDetails value = new BetaScanPendingErrorDetails("plugin_version_id");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaTooManyConnectorsSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaTooManyConnectorsErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaTooManyConnectorRequestsSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaTooManyConnectorRequestsErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaConnectorPreviouslyRemovedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaConnectorPreviouslyRemovedErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaConnectorRequestDeniedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaConnectorRequestDeniedErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaConnectorRequiresSetupSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaConnectorRequiresSetupErrorDetails(Setup.OAuthClient);
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaConnectorUnavailableSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaConnectorUnavailableErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaLegalAttestationRequiredSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaLegalAttestationRequiredErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaBlockNotRemovedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaBlockNotRemovedErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaConnectorRequestApprovedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaConnectorRequestApprovedErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaBlockNotRecordedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaBlockNotRecordedErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaTagKeyNotListSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaTagKeyNotListErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaInvalidTagValueSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaInvalidTagValueErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaTagKeyArchivedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaTagKeyArchivedErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaTooManyListedTagValuesSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaTooManyListedTagValuesErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaTagValueArchivedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaTagValueArchivedErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaTagValueNotOnListSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaTagValueNotOnListErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaTooManyUnlistedTagValuesSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaTooManyUnlistedTagValuesErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaUnknownTagKeySerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaUnknownTagKeyErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -2631,6 +3788,178 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaCmekNotRuledOutSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaCmekNotRuledOutErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaCmekOperationUnsupportedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaCmekOperationUnsupportedErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaPluginLimitExceededSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaPluginLimitExceededErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaPluginNotAvailableSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaPluginNotAvailableErrorDetails(["string"]);
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaRemoteSessionsNotEnabledSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaRemoteSessionsNotEnabledErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaRepositoryLimitExceededSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaRepositoryLimitExceededErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaRepositoryNotAvailableSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaRepositoryNotAvailableErrorDetails(["string"]);
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaRepositoryReadOnlySerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaRepositoryReadOnlyErrorDetails(["string"]);
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaRepositoryRenamedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaRepositoryRenamedErrorDetails(
+            new Dictionary<string, string>() { { "foo", "string" } }
+        );
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+#if NET
+    [Fact]
+    public void OrganizationOnHoldSerializationWithoutCopyWorks()
+    {
+        string text = new('a', 1_000_000);
+        using var writer = new Utf8JsonWriter(Stream.Null);
+        // Grows the writer's buffer, so that its growth isn't counted below.
+        JsonSerializer.Serialize(
+            writer,
+            new ErrorDetails(
+                new OrganizationOnHoldErrorDetails() { AppealUrl = "appeal_url" } with
+                {
+                    AppealUrl = text,
+                }
+            ),
+            ModelBase.SerializerOptions
+        );
+        writer.Reset();
+        ErrorDetails value = new(
+            new OrganizationOnHoldErrorDetails() { AppealUrl = "appeal_url" } with
+            {
+                AppealUrl = text,
+            }
+        );
+        long allocatedBefore = GC.GetAllocatedBytesForCurrentThread();
+
+        JsonSerializer.Serialize(writer, value, ModelBase.SerializerOptions);
+
+        Assert.InRange(
+            GC.GetAllocatedBytesForCurrentThread() - allocatedBefore,
+            0,
+            text.Length - 1
+        );
+    }
+#endif
+
+    [Fact]
+    public void AvailableToolsLimitExceededSerializationAfterDocumentDisposalWorks()
+    {
+        var document = JsonDocument.Parse("true");
+        ErrorDetails value = new(
+            AvailableToolsLimitExceededErrorDetails.FromRawUnchecked(
+                new Dictionary<string, JsonElement> { { "property", document.RootElement } }
+            ) with
+            { }
+        );
+        string expected = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+
+        document.Dispose();
+
+        Assert.Equal(expected, JsonSerializer.Serialize(value, ModelBase.SerializerOptions));
+    }
+
+    [Fact]
     public void AvailableToolsLimitExceededErrorCodeWorks()
     {
         ErrorDetails value = new AvailableToolsLimitExceededErrorDetails();
@@ -2736,10 +4065,38 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void InferenceGeoRequiredErrorCodeWorks()
+    {
+        ErrorDetails value = new InferenceGeoRequiredErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.InferenceGeoRequired, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void MediaDownloadFailedErrorCodeWorks()
+    {
+        ErrorDetails value = new MediaDownloadFailedErrorDetails(["string"]);
+        Assert.Equal(ErrorDetailsErrorCode.MediaDownloadFailed, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void MediaProcessingFailedErrorCodeWorks()
+    {
+        ErrorDetails value = new MediaProcessingFailedErrorDetails(["string"]);
+        Assert.Equal(ErrorDetailsErrorCode.MediaProcessingFailed, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void OrganizationOnHoldErrorCodeWorks()
     {
         ErrorDetails value = new OrganizationOnHoldErrorDetails() { AppealUrl = "appeal_url" };
         Assert.Equal(ErrorDetailsErrorCode.OrganizationOnHold, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void OrganizationUrlFetchDisabledErrorCodeWorks()
+    {
+        ErrorDetails value = new OrganizationUrlFetchDisabledErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.OrganizationUrlFetchDisabled, value.ErrorCode.Value());
     }
 
     [Fact]
@@ -2754,6 +4111,13 @@ public class ErrorDetailsTest : TestBase
     {
         ErrorDetails value = new RequestBodyEncodingUnsupportedErrorDetails();
         Assert.Equal(ErrorDetailsErrorCode.RequestBodyEncodingUnsupported, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void RequestJsonValuesLimitExceededErrorCodeWorks()
+    {
+        ErrorDetails value = new RequestJsonValuesLimitExceededErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.RequestJsonValuesLimitExceeded, value.ErrorCode.Value());
     }
 
     [Fact]
@@ -2829,6 +4193,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void LinkedBillingRequiredErrorCodeWorks()
+    {
+        ErrorDetails value = new LinkedBillingRequiredErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.LinkedBillingRequired, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void UserProfileBillingNotAuthorizedErrorCodeWorks()
     {
         ErrorDetails value = new UserProfileBillingNotAuthorizedErrorDetails();
@@ -2898,10 +4269,24 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void StorageNotReadyErrorCodeWorks()
+    {
+        ErrorDetails value = new StorageNotReadyErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.StorageNotReady, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void CompactionUnavailableErrorCodeWorks()
     {
         ErrorDetails value = new CompactionUnavailableErrorDetails();
         Assert.Equal(ErrorDetailsErrorCode.CompactionUnavailable, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void DocumentTextLimitExceededErrorCodeWorks()
+    {
+        ErrorDetails value = new DocumentTextLimitExceededErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.DocumentTextLimitExceeded, value.ErrorCode.Value());
     }
 
     [Fact]
@@ -2951,6 +4336,13 @@ public class ErrorDetailsTest : TestBase
     {
         ErrorDetails value = new WorkspaceApiKeyLimitExceededErrorDetails();
         Assert.Equal(ErrorDetailsErrorCode.WorkspaceApiKeyLimitExceeded, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void ApiKeyRequesterUnconfirmedErrorCodeWorks()
+    {
+        ErrorDetails value = new ApiKeyRequesterUnconfirmedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.ApiKeyRequesterUnconfirmed, value.ErrorCode.Value());
     }
 
     [Fact]
@@ -3084,9 +4476,16 @@ public class ErrorDetailsTest : TestBase
     public void WorkspaceCreatedIncompleteErrorCodeWorks()
     {
         ErrorDetails value = new WorkspaceCreatedIncompleteErrorDetails(
-            "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+            "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
         );
         Assert.Equal(ErrorDetailsErrorCode.WorkspaceCreatedIncomplete, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BaaConfirmationRequiredErrorCodeWorks()
+    {
+        ErrorDetails value = new BaaConfirmationRequiredErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.BaaConfirmationRequired, value.ErrorCode.Value());
     }
 
     [Fact]
@@ -3094,6 +4493,13 @@ public class ErrorDetailsTest : TestBase
     {
         ErrorDetails value = new StorageProfileMismatchErrorDetails("field");
         Assert.Equal(ErrorDetailsErrorCode.StorageProfileMismatch, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void UserProfileClearedErrorCodeWorks()
+    {
+        ErrorDetails value = new UserProfileClearedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.UserProfileCleared, value.ErrorCode.Value());
     }
 
     [Fact]
@@ -3115,6 +4521,13 @@ public class ErrorDetailsTest : TestBase
     {
         ErrorDetails value = new WorkspaceMemberLimitExceededErrorDetails();
         Assert.Equal(ErrorDetailsErrorCode.WorkspaceMemberLimitExceeded, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void ComplianceApiInUseErrorCodeWorks()
+    {
+        ErrorDetails value = new ComplianceApiInUseErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.ComplianceApiInUse, value.ErrorCode.Value());
     }
 
     [Fact]
@@ -3189,6 +4602,27 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaAuthorizationCheckUnavailableErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaAuthorizationCheckUnavailableErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.AuthorizationCheckUnavailable, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaEligibilityListNotFoundErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaEligibilityListNotFoundErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.EligibilityListNotFound, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaEligibilityListFileRetiredErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaEligibilityListFileRetiredErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.EligibilityListFileRetired, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void BetaGrantRequiredErrorCodeWorks()
     {
         ErrorDetails value = new ExternalStorage::BetaGrantRequiredErrorDetails();
@@ -3221,13 +4655,6 @@ public class ErrorDetailsTest : TestBase
     {
         ErrorDetails value = new ExternalStorage::BetaStorageAlreadyRegisteredErrorDetails();
         Assert.Equal(ErrorDetailsErrorCode.StorageAlreadyRegistered, value.ErrorCode.Value());
-    }
-
-    [Fact]
-    public void BetaAuthorizationCheckUnavailableErrorCodeWorks()
-    {
-        ErrorDetails value = new BetaAuthorizationCheckUnavailableErrorDetails();
-        Assert.Equal(ErrorDetailsErrorCode.AuthorizationCheckUnavailable, value.ErrorCode.Value());
     }
 
     [Fact]
@@ -3272,6 +4699,65 @@ public class ErrorDetailsTest : TestBase
             Field = "inference_data_privacy.safeguards_storage",
         };
         Assert.Equal(ErrorDetailsErrorCode.StorageVerificationFailed, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaCmekNotApprovedErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaCmekNotApprovedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.CmekNotApproved, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaExternalKeyNotFoundErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaExternalKeyNotFoundErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.ExternalKeyNotFound, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaExternalKeyProviderMismatchErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaExternalKeyProviderMismatchErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.ExternalKeyProviderMismatch, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaGcpProjectNotVerifiedErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaGcpProjectNotVerifiedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.GcpProjectNotVerified, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaRegionNotSupportedErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaRegionNotSupportedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.RegionNotSupported, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaStorageNotApprovedErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaStorageNotApprovedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.StorageNotApproved, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaGcpProjectControlledByAnotherOrganizationErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaGcpProjectControlledByAnotherOrganizationErrorDetails();
+        Assert.Equal(
+            ErrorDetailsErrorCode.GcpProjectControlledByAnotherOrganization,
+            value.ErrorCode.Value()
+        );
+    }
+
+    [Fact]
+    public void BetaStorageInUseErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaStorageInUseErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.StorageInUse, value.ErrorCode.Value());
     }
 
     [Fact]
@@ -3357,6 +4843,15 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaStorageCapacityReachedErrorCodeWorks()
+    {
+        ErrorDetails value = new ExternalStorage::BetaStorageCapacityReachedErrorDetails(
+            "inference_data_privacy.safeguards_storage"
+        );
+        Assert.Equal(ErrorDetailsErrorCode.StorageCapacityReached, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void BetaStorageNotAttachableErrorCodeWorks()
     {
         ErrorDetails value = new ExternalStorage::BetaStorageNotAttachableErrorDetails(
@@ -3402,6 +4897,102 @@ public class ErrorDetailsTest : TestBase
             BetaWorkspaceChangedConcurrentlyField.InferenceDataPrivacyHumanReview
         );
         Assert.Equal(ErrorDetailsErrorCode.WorkspaceChangedConcurrently, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaIPNotInAllowedRangeErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaIPNotInAllowedRangeErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.IPNotInAllowedRange, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaIPAllowlistCannotRemoveLastRangeErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistCannotRemoveLastRangeErrorDetails();
+        Assert.Equal(
+            ErrorDetailsErrorCode.IPAllowlistCannotRemoveLastRange,
+            value.ErrorCode.Value()
+        );
+    }
+
+    [Fact]
+    public void BetaIPAllowlistDuplicateRangeErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistDuplicateRangeErrorDetails("ip_range");
+        Assert.Equal(ErrorDetailsErrorCode.IPAllowlistDuplicateRange, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaIPAllowlistRangeTooBroadErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistRangeTooBroadErrorDetails()
+        {
+            IPRange = "ip_range",
+            MinPrefixLength = 0,
+        };
+        Assert.Equal(ErrorDetailsErrorCode.IPAllowlistRangeTooBroad, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaIPAllowlistTooManyChangesErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistTooManyChangesErrorDetails()
+        {
+            Added = 0,
+            MaxChanges = 0,
+            Removed = 0,
+        };
+        Assert.Equal(ErrorDetailsErrorCode.IPAllowlistTooManyChanges, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaIPAllowlistTooManyRangesErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistTooManyRangesErrorDetails(0);
+        Assert.Equal(ErrorDetailsErrorCode.IPAllowlistTooManyRanges, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaIPAllowlistWouldLockOutErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistWouldLockOutErrorDetails("current_ip");
+        Assert.Equal(ErrorDetailsErrorCode.IPAllowlistWouldLockOut, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaIPAllowlistChangesDisabledErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistChangesDisabledErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.IPAllowlistChangesDisabled, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaIPAllowlistBusyErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistBusyErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.IPAllowlistBusy, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaIPAllowlistVersionMismatchErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaIPAllowlistVersionMismatchErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.IPAllowlistVersionMismatch, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaReportPageTooLargeErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaReportPageTooLargeErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.ReportPageTooLarge, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaTooManyReportGroupsErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaTooManyReportGroupsErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.TooManyReportGroups, value.ErrorCode.Value());
     }
 
     [Fact]
@@ -3458,6 +5049,132 @@ public class ErrorDetailsTest : TestBase
     {
         ErrorDetails value = new BetaScanPendingErrorDetails("plugin_version_id");
         Assert.Equal(ErrorDetailsErrorCode.ScanPending, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaTooManyConnectorsErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaTooManyConnectorsErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.TooManyConnectors, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaTooManyConnectorRequestsErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaTooManyConnectorRequestsErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.TooManyConnectorRequests, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaConnectorPreviouslyRemovedErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaConnectorPreviouslyRemovedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.ConnectorPreviouslyRemoved, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaConnectorRequestDeniedErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaConnectorRequestDeniedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.ConnectorRequestDenied, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaConnectorRequiresSetupErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaConnectorRequiresSetupErrorDetails(Setup.OAuthClient);
+        Assert.Equal(ErrorDetailsErrorCode.ConnectorRequiresSetup, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaConnectorUnavailableErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaConnectorUnavailableErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.ConnectorUnavailable, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaLegalAttestationRequiredErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaLegalAttestationRequiredErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.LegalAttestationRequired, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaBlockNotRemovedErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaBlockNotRemovedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.BlockNotRemoved, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaConnectorRequestApprovedErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaConnectorRequestApprovedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.ConnectorRequestApproved, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaBlockNotRecordedErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaBlockNotRecordedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.BlockNotRecorded, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaTagKeyNotListErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaTagKeyNotListErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.TagKeyNotList, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaInvalidTagValueErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaInvalidTagValueErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.InvalidTagValue, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaTagKeyArchivedErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaTagKeyArchivedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.TagKeyArchived, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaTooManyListedTagValuesErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaTooManyListedTagValuesErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.TooManyListedTagValues, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaTagValueArchivedErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaTagValueArchivedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.TagValueArchived, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaTagValueNotOnListErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaTagValueNotOnListErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.TagValueNotOnList, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaTooManyUnlistedTagValuesErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaTooManyUnlistedTagValuesErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.TooManyUnlistedTagValues, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaUnknownTagKeyErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaUnknownTagKeyErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.UnknownTagKey, value.ErrorCode.Value());
     }
 
     [Fact]
@@ -3604,6 +5321,71 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaCmekNotRuledOutErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaCmekNotRuledOutErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.CmekNotRuledOut, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaCmekOperationUnsupportedErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaCmekOperationUnsupportedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.CmekOperationUnsupported, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaPluginLimitExceededErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaPluginLimitExceededErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.PluginLimitExceeded, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaPluginNotAvailableErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaPluginNotAvailableErrorDetails(["string"]);
+        Assert.Equal(ErrorDetailsErrorCode.PluginNotAvailable, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaRemoteSessionsNotEnabledErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaRemoteSessionsNotEnabledErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.RemoteSessionsNotEnabled, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaRepositoryLimitExceededErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaRepositoryLimitExceededErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.RepositoryLimitExceeded, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaRepositoryNotAvailableErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaRepositoryNotAvailableErrorDetails(["string"]);
+        Assert.Equal(ErrorDetailsErrorCode.RepositoryNotAvailable, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaRepositoryReadOnlyErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaRepositoryReadOnlyErrorDetails(["string"]);
+        Assert.Equal(ErrorDetailsErrorCode.RepositoryReadOnly, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaRepositoryRenamedErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaRepositoryRenamedErrorDetails(
+            new Dictionary<string, string>() { { "foo", "string" } }
+        );
+        Assert.Equal(ErrorDetailsErrorCode.RepositoryRenamed, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void UnknownVariantCommonProperties_Works()
     {
         ErrorDetails value = new(
@@ -3611,9 +5393,16 @@ public class ErrorDetailsTest : TestBase
                 """
                 {
                   "error_code": "available_tools_limit_exceeded",
+                  "paths": [
+                    "string"
+                  ],
+                  "ip_range": "ip_range",
                   "plugin_id": "plugin_id",
                   "plugin_version_id": "plugin_version_id",
-                  "slack_channel_id": "slack_channel_id"
+                  "slack_channel_id": "slack_channel_id",
+                  "repositories": [
+                    "string"
+                  ]
                 }
                 """
             )
@@ -3622,26 +5411,48 @@ public class ErrorDetailsTest : TestBase
 
         ApiEnum<string, ErrorDetailsErrorCode> expectedErrorCode =
             ErrorDetailsErrorCode.AvailableToolsLimitExceeded;
+        List<string> expectedPaths = ["string"];
+        string expectedIPRange = "ip_range";
         string expectedPluginID = "plugin_id";
         string expectedPluginVersionID = "plugin_version_id";
         string expectedSlackChannelID = "slack_channel_id";
+        List<string> expectedRepositories = ["string"];
 
         Assert.Equal(expectedErrorCode, value.ErrorCode);
+        Assert.NotNull(value.Paths);
+        Assert.Equal(expectedPaths.Count, value.Paths.Count);
+        for (int i = 0; i < expectedPaths.Count; i++)
+        {
+            Assert.Equal(expectedPaths[i], value.Paths[i]);
+        }
+        Assert.Equal(expectedIPRange, value.IPRange);
         Assert.Equal(expectedPluginID, value.PluginID);
         Assert.Equal(expectedPluginVersionID, value.PluginVersionID);
         Assert.Equal(expectedSlackChannelID, value.SlackChannelID);
+        Assert.NotNull(value.Repositories);
+        Assert.Equal(expectedRepositories.Count, value.Repositories.Count);
+        for (int i = 0; i < expectedRepositories.Count; i++)
+        {
+            Assert.Equal(expectedRepositories[i], value.Repositories[i]);
+        }
 
         ErrorDetails emptyValue = new(JsonSerializer.Deserialize<JsonElement>("{}"));
 
         Assert.Throws<AnthropicInvalidDataException>(() => emptyValue.ErrorCode);
+        Assert.Null(emptyValue.Paths);
+        Assert.Null(emptyValue.IPRange);
         Assert.Null(emptyValue.PluginID);
         Assert.Null(emptyValue.PluginVersionID);
         Assert.Null(emptyValue.SlackChannelID);
+        Assert.Null(emptyValue.Repositories);
 
         ErrorDetails mismatchedValue = new(
             JsonSerializer.Deserialize<JsonElement>(
                 """
                 {
+                  "ip_range": [
+                    "invalid"
+                  ],
                   "plugin_id": [
                     "invalid"
                   ],
@@ -3656,6 +5467,7 @@ public class ErrorDetailsTest : TestBase
             )
         );
 
+        Assert.Null(mismatchedValue.IPRange);
         Assert.Null(mismatchedValue.PluginID);
         Assert.Null(mismatchedValue.PluginVersionID);
         Assert.Null(mismatchedValue.SlackChannelID);
@@ -3679,9 +5491,14 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.CompactionTooManyToolReferences)]
     [InlineData(ErrorDetailsErrorCode.CompactionToolChangesMismatch)]
     [InlineData(ErrorDetailsErrorCode.ImageDimensionsTooLarge)]
+    [InlineData(ErrorDetailsErrorCode.InferenceGeoRequired)]
+    [InlineData(ErrorDetailsErrorCode.MediaDownloadFailed)]
+    [InlineData(ErrorDetailsErrorCode.MediaProcessingFailed)]
     [InlineData(ErrorDetailsErrorCode.OrganizationOnHold)]
+    [InlineData(ErrorDetailsErrorCode.OrganizationUrlFetchDisabled)]
     [InlineData(ErrorDetailsErrorCode.RequestBodyEncodingInvalid)]
     [InlineData(ErrorDetailsErrorCode.RequestBodyEncodingUnsupported)]
+    [InlineData(ErrorDetailsErrorCode.RequestJsonValuesLimitExceeded)]
     [InlineData(ErrorDetailsErrorCode.ThreadAlreadyContinued)]
     [InlineData(ErrorDetailsErrorCode.ThreadContinueInFlight)]
     [InlineData(ErrorDetailsErrorCode.ThreadFingerprintMismatch)]
@@ -3691,6 +5508,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.UserProfileRequired)]
     [InlineData(ErrorDetailsErrorCode.LinkedOrganizationBillingUnavailable)]
     [InlineData(ErrorDetailsErrorCode.LinkedOrganizationSpendLimitReached)]
+    [InlineData(ErrorDetailsErrorCode.LinkedBillingRequired)]
     [InlineData(ErrorDetailsErrorCode.UserProfileBillingNotAuthorized)]
     [InlineData(ErrorDetailsErrorCode.UserProfileNotBillable)]
     [InlineData(ErrorDetailsErrorCode.ThreadNotFound)]
@@ -3700,7 +5518,9 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.EnforcedSpendLimitReached)]
     [InlineData(ErrorDetailsErrorCode.RampLimitExceeded)]
     [InlineData(ErrorDetailsErrorCode.CmekKeyUnreachable)]
+    [InlineData(ErrorDetailsErrorCode.StorageNotReady)]
     [InlineData(ErrorDetailsErrorCode.CompactionUnavailable)]
+    [InlineData(ErrorDetailsErrorCode.DocumentTextLimitExceeded)]
     [InlineData(ErrorDetailsErrorCode.WorkspaceHumanReviewDisabled)]
     [InlineData(ErrorDetailsErrorCode.StorageQuotaExceeded)]
     [InlineData(ErrorDetailsErrorCode.FileNotDownloadable)]
@@ -3708,6 +5528,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.CmekContextUnavailable)]
     [InlineData(ErrorDetailsErrorCode.OrgApiKeyLimitExceeded)]
     [InlineData(ErrorDetailsErrorCode.WorkspaceApiKeyLimitExceeded)]
+    [InlineData(ErrorDetailsErrorCode.ApiKeyRequesterUnconfirmed)]
     [InlineData(ErrorDetailsErrorCode.SandboxEgressRestricted)]
     [InlineData(ErrorDetailsErrorCode.UserProfileNotFound)]
     [InlineData(ErrorDetailsErrorCode.ExternalKeyInWorkspacePolicy)]
@@ -3726,10 +5547,13 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.WorkspacePolicyViolation)]
     [InlineData(ErrorDetailsErrorCode.ExternalKeyChanged)]
     [InlineData(ErrorDetailsErrorCode.WorkspaceCreatedIncomplete)]
+    [InlineData(ErrorDetailsErrorCode.BaaConfirmationRequired)]
     [InlineData(ErrorDetailsErrorCode.StorageProfileMismatch)]
+    [InlineData(ErrorDetailsErrorCode.UserProfileCleared)]
     [InlineData(ErrorDetailsErrorCode.ChangeOutcomeUnknown)]
     [InlineData(ErrorDetailsErrorCode.StorageAttachedDuringArchive)]
     [InlineData(ErrorDetailsErrorCode.WorkspaceMemberLimitExceeded)]
+    [InlineData(ErrorDetailsErrorCode.ComplianceApiInUse)]
     [InlineData(ErrorDetailsErrorCode.OrganizationTypeNotSupported)]
     [InlineData(ErrorDetailsErrorCode.ParentOrganizationRequired)]
     [InlineData(ErrorDetailsErrorCode.RbacRoleNotFound)]
@@ -3739,16 +5563,26 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.EnvironmentUpdateDisabled)]
     [InlineData(ErrorDetailsErrorCode.HeartbeatPreconditionFailed)]
     [InlineData(ErrorDetailsErrorCode.InvalidMetadata)]
+    [InlineData(ErrorDetailsErrorCode.AuthorizationCheckUnavailable)]
+    [InlineData(ErrorDetailsErrorCode.EligibilityListNotFound)]
+    [InlineData(ErrorDetailsErrorCode.EligibilityListFileRetired)]
     [InlineData(ErrorDetailsErrorCode.GrantRequired)]
     [InlineData(ErrorDetailsErrorCode.OrganizationNotEligible)]
     [InlineData(ErrorDetailsErrorCode.ProviderNotAllowed)]
     [InlineData(ErrorDetailsErrorCode.UnsupportedRegion)]
     [InlineData(ErrorDetailsErrorCode.StorageAlreadyRegistered)]
-    [InlineData(ErrorDetailsErrorCode.AuthorizationCheckUnavailable)]
     [InlineData(ErrorDetailsErrorCode.InvalidStorageArn)]
     [InlineData(ErrorDetailsErrorCode.ExternalStorageInUse)]
     [InlineData(ErrorDetailsErrorCode.ExternalStorageInWorkspacePolicy)]
     [InlineData(ErrorDetailsErrorCode.StorageVerificationFailed)]
+    [InlineData(ErrorDetailsErrorCode.CmekNotApproved)]
+    [InlineData(ErrorDetailsErrorCode.ExternalKeyNotFound)]
+    [InlineData(ErrorDetailsErrorCode.ExternalKeyProviderMismatch)]
+    [InlineData(ErrorDetailsErrorCode.GcpProjectNotVerified)]
+    [InlineData(ErrorDetailsErrorCode.RegionNotSupported)]
+    [InlineData(ErrorDetailsErrorCode.StorageNotApproved)]
+    [InlineData(ErrorDetailsErrorCode.GcpProjectControlledByAnotherOrganization)]
+    [InlineData(ErrorDetailsErrorCode.StorageInUse)]
     [InlineData(ErrorDetailsErrorCode.CannotSignOutPrimaryOwner)]
     [InlineData(ErrorDetailsErrorCode.CannotSignOutSelf)]
     [InlineData(ErrorDetailsErrorCode.OrganizationNotEnrolledInBeta)]
@@ -3760,12 +5594,25 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.ExternalStorageNotAvailable)]
     [InlineData(ErrorDetailsErrorCode.HumanReviewNotAvailable)]
     [InlineData(ErrorDetailsErrorCode.HumanReviewOnWithExternalStorage)]
+    [InlineData(ErrorDetailsErrorCode.StorageCapacityReached)]
     [InlineData(ErrorDetailsErrorCode.StorageNotAttachable)]
     [InlineData(ErrorDetailsErrorCode.TranscriptsStorageRequired)]
     [InlineData(ErrorDetailsErrorCode.StorageAttachLimitReached)]
     [InlineData(ErrorDetailsErrorCode.StorageProfileStillRequired)]
     [InlineData(ErrorDetailsErrorCode.StorageChangedConcurrently)]
     [InlineData(ErrorDetailsErrorCode.WorkspaceChangedConcurrently)]
+    [InlineData(ErrorDetailsErrorCode.IPNotInAllowedRange)]
+    [InlineData(ErrorDetailsErrorCode.IPAllowlistCannotRemoveLastRange)]
+    [InlineData(ErrorDetailsErrorCode.IPAllowlistDuplicateRange)]
+    [InlineData(ErrorDetailsErrorCode.IPAllowlistRangeTooBroad)]
+    [InlineData(ErrorDetailsErrorCode.IPAllowlistTooManyChanges)]
+    [InlineData(ErrorDetailsErrorCode.IPAllowlistTooManyRanges)]
+    [InlineData(ErrorDetailsErrorCode.IPAllowlistWouldLockOut)]
+    [InlineData(ErrorDetailsErrorCode.IPAllowlistChangesDisabled)]
+    [InlineData(ErrorDetailsErrorCode.IPAllowlistBusy)]
+    [InlineData(ErrorDetailsErrorCode.IPAllowlistVersionMismatch)]
+    [InlineData(ErrorDetailsErrorCode.ReportPageTooLarge)]
+    [InlineData(ErrorDetailsErrorCode.TooManyReportGroups)]
     [InlineData(ErrorDetailsErrorCode.SpendLimitsAdminApiWritesNotEnabled)]
     [InlineData(ErrorDetailsErrorCode.UnsupportedCharset)]
     [InlineData(ErrorDetailsErrorCode.PluginNameTaken)]
@@ -3773,6 +5620,24 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.RegistrationPending)]
     [InlineData(ErrorDetailsErrorCode.ScanFailed)]
     [InlineData(ErrorDetailsErrorCode.ScanPending)]
+    [InlineData(ErrorDetailsErrorCode.TooManyConnectors)]
+    [InlineData(ErrorDetailsErrorCode.TooManyConnectorRequests)]
+    [InlineData(ErrorDetailsErrorCode.ConnectorPreviouslyRemoved)]
+    [InlineData(ErrorDetailsErrorCode.ConnectorRequestDenied)]
+    [InlineData(ErrorDetailsErrorCode.ConnectorRequiresSetup)]
+    [InlineData(ErrorDetailsErrorCode.ConnectorUnavailable)]
+    [InlineData(ErrorDetailsErrorCode.LegalAttestationRequired)]
+    [InlineData(ErrorDetailsErrorCode.BlockNotRemoved)]
+    [InlineData(ErrorDetailsErrorCode.ConnectorRequestApproved)]
+    [InlineData(ErrorDetailsErrorCode.BlockNotRecorded)]
+    [InlineData(ErrorDetailsErrorCode.TagKeyNotList)]
+    [InlineData(ErrorDetailsErrorCode.InvalidTagValue)]
+    [InlineData(ErrorDetailsErrorCode.TagKeyArchived)]
+    [InlineData(ErrorDetailsErrorCode.TooManyListedTagValues)]
+    [InlineData(ErrorDetailsErrorCode.TagValueArchived)]
+    [InlineData(ErrorDetailsErrorCode.TagValueNotOnList)]
+    [InlineData(ErrorDetailsErrorCode.TooManyUnlistedTagValues)]
+    [InlineData(ErrorDetailsErrorCode.UnknownTagKey)]
     [InlineData(ErrorDetailsErrorCode.RequestBodyTimeout)]
     [InlineData(ErrorDetailsErrorCode.SettingsDocumentLimitExceeded)]
     [InlineData(ErrorDetailsErrorCode.SettingsHistoryLimitExceeded)]
@@ -3790,6 +5655,15 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.SlackChannelSetUpSettingsConflict)]
     [InlineData(ErrorDetailsErrorCode.BundleAttachmentNotSupported)]
     [InlineData(ErrorDetailsErrorCode.BundleOnCall)]
+    [InlineData(ErrorDetailsErrorCode.CmekNotRuledOut)]
+    [InlineData(ErrorDetailsErrorCode.CmekOperationUnsupported)]
+    [InlineData(ErrorDetailsErrorCode.PluginLimitExceeded)]
+    [InlineData(ErrorDetailsErrorCode.PluginNotAvailable)]
+    [InlineData(ErrorDetailsErrorCode.RemoteSessionsNotEnabled)]
+    [InlineData(ErrorDetailsErrorCode.RepositoryLimitExceeded)]
+    [InlineData(ErrorDetailsErrorCode.RepositoryNotAvailable)]
+    [InlineData(ErrorDetailsErrorCode.RepositoryReadOnly)]
+    [InlineData(ErrorDetailsErrorCode.RepositoryRenamed)]
     public void Validation_Works(ErrorDetailsErrorCode rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -3852,7 +5726,15 @@ public class ErrorDetailsErrorCodeTest : TestBase
         643211828,
         "image_dimensions_too_large"
     )]
+    [InlineData(ErrorDetailsErrorCode.InferenceGeoRequired, 1184471430, "inference_geo_required")]
+    [InlineData(ErrorDetailsErrorCode.MediaDownloadFailed, 1803038722, "media_download_failed")]
+    [InlineData(ErrorDetailsErrorCode.MediaProcessingFailed, 600678351, "media_processing_failed")]
     [InlineData(ErrorDetailsErrorCode.OrganizationOnHold, 13, "organization_on_hold")]
+    [InlineData(
+        ErrorDetailsErrorCode.OrganizationUrlFetchDisabled,
+        1454133132,
+        "organization_url_fetch_disabled"
+    )]
     [InlineData(
         ErrorDetailsErrorCode.RequestBodyEncodingInvalid,
         14,
@@ -3862,6 +5744,11 @@ public class ErrorDetailsErrorCodeTest : TestBase
         ErrorDetailsErrorCode.RequestBodyEncodingUnsupported,
         15,
         "request_body_encoding_unsupported"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.RequestJsonValuesLimitExceeded,
+        1705579921,
+        "request_json_values_limit_exceeded"
     )]
     [InlineData(ErrorDetailsErrorCode.ThreadAlreadyContinued, 16, "thread_already_continued")]
     [InlineData(ErrorDetailsErrorCode.ThreadContinueInFlight, 17, "thread_continue_in_flight")]
@@ -3880,6 +5767,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
         24,
         "linked_organization_spend_limit_reached"
     )]
+    [InlineData(ErrorDetailsErrorCode.LinkedBillingRequired, 1904427794, "linked_billing_required")]
     [InlineData(
         ErrorDetailsErrorCode.UserProfileBillingNotAuthorized,
         25,
@@ -3909,7 +5797,13 @@ public class ErrorDetailsErrorCodeTest : TestBase
     )]
     [InlineData(ErrorDetailsErrorCode.RampLimitExceeded, 32, "ramp_limit_exceeded")]
     [InlineData(ErrorDetailsErrorCode.CmekKeyUnreachable, 33, "cmek_key_unreachable")]
+    [InlineData(ErrorDetailsErrorCode.StorageNotReady, 534107173, "storage_not_ready")]
     [InlineData(ErrorDetailsErrorCode.CompactionUnavailable, 34, "compaction_unavailable")]
+    [InlineData(
+        ErrorDetailsErrorCode.DocumentTextLimitExceeded,
+        252495999,
+        "document_text_limit_exceeded"
+    )]
     [InlineData(
         ErrorDetailsErrorCode.WorkspaceHumanReviewDisabled,
         668512369,
@@ -3924,6 +5818,11 @@ public class ErrorDetailsErrorCodeTest : TestBase
         ErrorDetailsErrorCode.WorkspaceApiKeyLimitExceeded,
         40,
         "workspace_api_key_limit_exceeded"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.ApiKeyRequesterUnconfirmed,
+        922615582,
+        "api_key_requester_unconfirmed"
     )]
     [InlineData(ErrorDetailsErrorCode.SandboxEgressRestricted, 41, "sandbox_egress_restricted")]
     [InlineData(ErrorDetailsErrorCode.UserProfileNotFound, 42, "user_profile_not_found")]
@@ -3976,10 +5875,16 @@ public class ErrorDetailsErrorCodeTest : TestBase
         "workspace_created_incomplete"
     )]
     [InlineData(
+        ErrorDetailsErrorCode.BaaConfirmationRequired,
+        1927025541,
+        "baa_confirmation_required"
+    )]
+    [InlineData(
         ErrorDetailsErrorCode.StorageProfileMismatch,
         679510682,
         "storage_profile_mismatch"
     )]
+    [InlineData(ErrorDetailsErrorCode.UserProfileCleared, 1274031717, "user_profile_cleared")]
     [InlineData(ErrorDetailsErrorCode.ChangeOutcomeUnknown, 538157612, "change_outcome_unknown")]
     [InlineData(
         ErrorDetailsErrorCode.StorageAttachedDuringArchive,
@@ -3991,6 +5896,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
         58,
         "workspace_member_limit_exceeded"
     )]
+    [InlineData(ErrorDetailsErrorCode.ComplianceApiInUse, 319972089, "compliance_api_in_use")]
     [InlineData(
         ErrorDetailsErrorCode.OrganizationTypeNotSupported,
         59,
@@ -4012,6 +5918,21 @@ public class ErrorDetailsErrorCodeTest : TestBase
         "heartbeat_precondition_failed"
     )]
     [InlineData(ErrorDetailsErrorCode.InvalidMetadata, 67, "invalid_metadata")]
+    [InlineData(
+        ErrorDetailsErrorCode.AuthorizationCheckUnavailable,
+        479660100,
+        "authorization_check_unavailable"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.EligibilityListNotFound,
+        805478569,
+        "eligibility_list_not_found"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.EligibilityListFileRetired,
+        1167985769,
+        "eligibility_list_file_retired"
+    )]
     [InlineData(ErrorDetailsErrorCode.GrantRequired, 1832381458, "grant_required")]
     [InlineData(
         ErrorDetailsErrorCode.OrganizationNotEligible,
@@ -4025,11 +5946,6 @@ public class ErrorDetailsErrorCodeTest : TestBase
         1005495766,
         "storage_already_registered"
     )]
-    [InlineData(
-        ErrorDetailsErrorCode.AuthorizationCheckUnavailable,
-        479660100,
-        "authorization_check_unavailable"
-    )]
     [InlineData(ErrorDetailsErrorCode.InvalidStorageArn, 2026729190, "invalid_storage_arn")]
     [InlineData(ErrorDetailsErrorCode.ExternalStorageInUse, 1557296840, "external_storage_in_use")]
     [InlineData(
@@ -4042,6 +5958,22 @@ public class ErrorDetailsErrorCodeTest : TestBase
         2088159786,
         "storage_verification_failed"
     )]
+    [InlineData(ErrorDetailsErrorCode.CmekNotApproved, 1038548484, "cmek_not_approved")]
+    [InlineData(ErrorDetailsErrorCode.ExternalKeyNotFound, 1658390889, "external_key_not_found")]
+    [InlineData(
+        ErrorDetailsErrorCode.ExternalKeyProviderMismatch,
+        1506305217,
+        "external_key_provider_mismatch"
+    )]
+    [InlineData(ErrorDetailsErrorCode.GcpProjectNotVerified, 320507479, "gcp_project_not_verified")]
+    [InlineData(ErrorDetailsErrorCode.RegionNotSupported, 796967125, "region_not_supported")]
+    [InlineData(ErrorDetailsErrorCode.StorageNotApproved, 954219448, "storage_not_approved")]
+    [InlineData(
+        ErrorDetailsErrorCode.GcpProjectControlledByAnotherOrganization,
+        397868983,
+        "gcp_project_controlled_by_another_organization"
+    )]
+    [InlineData(ErrorDetailsErrorCode.StorageInUse, 1815481125, "storage_in_use")]
     [InlineData(
         ErrorDetailsErrorCode.CannotSignOutPrimaryOwner,
         68,
@@ -4085,6 +6017,11 @@ public class ErrorDetailsErrorCodeTest : TestBase
         1172875179,
         "human_review_on_with_external_storage"
     )]
+    [InlineData(
+        ErrorDetailsErrorCode.StorageCapacityReached,
+        2081805101,
+        "storage_capacity_reached"
+    )]
     [InlineData(ErrorDetailsErrorCode.StorageNotAttachable, 681479952, "storage_not_attachable")]
     [InlineData(
         ErrorDetailsErrorCode.TranscriptsStorageRequired,
@@ -4111,6 +6048,50 @@ public class ErrorDetailsErrorCodeTest : TestBase
         1043618038,
         "workspace_changed_concurrently"
     )]
+    [InlineData(ErrorDetailsErrorCode.IPNotInAllowedRange, 587095783, "ip_not_in_allowed_range")]
+    [InlineData(
+        ErrorDetailsErrorCode.IPAllowlistCannotRemoveLastRange,
+        209349061,
+        "ip_allowlist_cannot_remove_last_range"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.IPAllowlistDuplicateRange,
+        1433083178,
+        "ip_allowlist_duplicate_range"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.IPAllowlistRangeTooBroad,
+        2003919063,
+        "ip_allowlist_range_too_broad"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.IPAllowlistTooManyChanges,
+        8708497,
+        "ip_allowlist_too_many_changes"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.IPAllowlistTooManyRanges,
+        670695816,
+        "ip_allowlist_too_many_ranges"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.IPAllowlistWouldLockOut,
+        1935194151,
+        "ip_allowlist_would_lock_out"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.IPAllowlistChangesDisabled,
+        683837239,
+        "ip_allowlist_changes_disabled"
+    )]
+    [InlineData(ErrorDetailsErrorCode.IPAllowlistBusy, 470067474, "ip_allowlist_busy")]
+    [InlineData(
+        ErrorDetailsErrorCode.IPAllowlistVersionMismatch,
+        1294497933,
+        "ip_allowlist_version_mismatch"
+    )]
+    [InlineData(ErrorDetailsErrorCode.ReportPageTooLarge, 1839073878, "report_page_too_large")]
+    [InlineData(ErrorDetailsErrorCode.TooManyReportGroups, 742100333, "too_many_report_groups")]
     [InlineData(
         ErrorDetailsErrorCode.SpendLimitsAdminApiWritesNotEnabled,
         75,
@@ -4122,6 +6103,56 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.RegistrationPending, 79, "registration_pending")]
     [InlineData(ErrorDetailsErrorCode.ScanFailed, 80, "scan_failed")]
     [InlineData(ErrorDetailsErrorCode.ScanPending, 81, "scan_pending")]
+    [InlineData(ErrorDetailsErrorCode.TooManyConnectors, 503410607, "too_many_connectors")]
+    [InlineData(
+        ErrorDetailsErrorCode.TooManyConnectorRequests,
+        1355190543,
+        "too_many_connector_requests"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.ConnectorPreviouslyRemoved,
+        356295432,
+        "connector_previously_removed"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.ConnectorRequestDenied,
+        1469493993,
+        "connector_request_denied"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.ConnectorRequiresSetup,
+        1668827077,
+        "connector_requires_setup"
+    )]
+    [InlineData(ErrorDetailsErrorCode.ConnectorUnavailable, 1736607202, "connector_unavailable")]
+    [InlineData(
+        ErrorDetailsErrorCode.LegalAttestationRequired,
+        2071474109,
+        "legal_attestation_required"
+    )]
+    [InlineData(ErrorDetailsErrorCode.BlockNotRemoved, 1562048944, "block_not_removed")]
+    [InlineData(
+        ErrorDetailsErrorCode.ConnectorRequestApproved,
+        1768217817,
+        "connector_request_approved"
+    )]
+    [InlineData(ErrorDetailsErrorCode.BlockNotRecorded, 1404885692, "block_not_recorded")]
+    [InlineData(ErrorDetailsErrorCode.TagKeyNotList, 69894102, "tag_key_not_list")]
+    [InlineData(ErrorDetailsErrorCode.InvalidTagValue, 620051946, "invalid_tag_value")]
+    [InlineData(ErrorDetailsErrorCode.TagKeyArchived, 199075331, "tag_key_archived")]
+    [InlineData(
+        ErrorDetailsErrorCode.TooManyListedTagValues,
+        596264464,
+        "too_many_listed_tag_values"
+    )]
+    [InlineData(ErrorDetailsErrorCode.TagValueArchived, 1546351146, "tag_value_archived")]
+    [InlineData(ErrorDetailsErrorCode.TagValueNotOnList, 1459489503, "tag_value_not_on_list")]
+    [InlineData(
+        ErrorDetailsErrorCode.TooManyUnlistedTagValues,
+        733669282,
+        "too_many_unlisted_tag_values"
+    )]
+    [InlineData(ErrorDetailsErrorCode.UnknownTagKey, 1412909597, "unknown_tag_key")]
     [InlineData(ErrorDetailsErrorCode.RequestBodyTimeout, 82, "request_body_timeout")]
     [InlineData(
         ErrorDetailsErrorCode.SettingsDocumentLimitExceeded,
@@ -4183,6 +6214,31 @@ public class ErrorDetailsErrorCodeTest : TestBase
         "bundle_attachment_not_supported"
     )]
     [InlineData(ErrorDetailsErrorCode.BundleOnCall, 98, "bundle_on_call")]
+    [InlineData(ErrorDetailsErrorCode.CmekNotRuledOut, 2079387732, "cmek_not_ruled_out")]
+    [InlineData(
+        ErrorDetailsErrorCode.CmekOperationUnsupported,
+        621016883,
+        "cmek_operation_unsupported"
+    )]
+    [InlineData(ErrorDetailsErrorCode.PluginLimitExceeded, 1734397026, "plugin_limit_exceeded")]
+    [InlineData(ErrorDetailsErrorCode.PluginNotAvailable, 544599364, "plugin_not_available")]
+    [InlineData(
+        ErrorDetailsErrorCode.RemoteSessionsNotEnabled,
+        1707623115,
+        "remote_sessions_not_enabled"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.RepositoryLimitExceeded,
+        1155042771,
+        "repository_limit_exceeded"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.RepositoryNotAvailable,
+        406078499,
+        "repository_not_available"
+    )]
+    [InlineData(ErrorDetailsErrorCode.RepositoryReadOnly, 12211854, "repository_read_only")]
+    [InlineData(ErrorDetailsErrorCode.RepositoryRenamed, 455353979, "repository_renamed")]
     public void EnumMemberSerializationRoundtrip_Works(
         ErrorDetailsErrorCode rawValue,
         int number,

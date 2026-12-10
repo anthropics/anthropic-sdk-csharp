@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using Amazon.Runtime;
 using Anthropic.Core.Telemetry;
 
 namespace Anthropic.Bedrock;
@@ -34,13 +35,27 @@ public sealed class AnthropicBedrockPrivateKeyCredentials : IAnthropicBedrockCre
     /// </summary>
     internal string? SessionToken { get; init; }
 
+    internal static AnthropicBedrockPrivateKeyCredentials FromKeys(
+        ImmutableCredentials keys,
+        string region
+    ) =>
+        new()
+        {
+            ApiAccessKey = keys.AccessKey,
+            ApiSecret = keys.SecretKey,
+            SessionToken = keys.UseToken ? keys.Token : null,
+            Region = region,
+        };
+
     /// <inheritdoc />
     public async Task Apply(HttpRequestMessage requestMessage)
     {
         var now = DateTime.UtcNow;
         var amzDate = AWSSigner.ToAmzDate(now);
         requestMessage.Headers.TryAddWithoutValidation("x-amz-date", amzDate);
-        var content = await requestMessage.Content!.ReadAsStringAsync().ConfigureAwait(false);
+        var content = requestMessage.Content is null
+            ? ""
+            : await requestMessage.Content.ReadAsStringAsync().ConfigureAwait(false);
         var payloadHash = AWSSigner.CalculateHash(content);
         requestMessage.Headers.TryAddWithoutValidation("x-amz-content-sha256", payloadHash);
         if (SessionToken != null)

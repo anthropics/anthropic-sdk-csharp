@@ -10,8 +10,7 @@ namespace Anthropic.Models.Beta.Organization.RbacGroups.Members;
 
 /// <summary>
 /// Add a User to an RBAC Group. Membership of groups provisioned by an identity
-/// provider (source type `"scim"`) cannot be modified via the API while an organization
-/// in the tenant uses SCIM provisioning.
+/// provider (source type `"scim"`) cannot be modified via the API.
 ///
 /// <para>The RBAC Groups API is available to Claude Enterprise organizations only.</para>
 ///

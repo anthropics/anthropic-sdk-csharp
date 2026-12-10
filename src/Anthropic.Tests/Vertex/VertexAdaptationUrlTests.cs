@@ -246,4 +246,40 @@ public class VertexAdaptationUrlTests
         Assert.Contains(expectedName, exception.Message);
         Assert.Empty(sent);
     }
+
+    private static AnthropicVertexClient ClientThatMustNotSend() =>
+        new(new FakeVertexCredentials())
+        {
+            HttpClient = new HttpClient(new Mock<HttpMessageHandler>(MockBehavior.Strict).Object),
+        };
+
+    [Fact]
+    public async Task AdaptRequest_OrganizationGet_Throws()
+    {
+        var client = ClientThatMustNotSend();
+
+        var exception = await Assert.ThrowsAsync<NotSupportedException>(() =>
+            client.Beta.Organization.Providers.Google.Projects.DataControls.Retrieve(
+                "123",
+                cancellationToken: TestContext.Current.CancellationToken
+            )
+        );
+
+        Assert.Equal("The Organization resource is not supported on Vertex.", exception.Message);
+    }
+
+    [Fact]
+    public async Task AdaptRequest_OrganizationPost_Throws()
+    {
+        var client = ClientThatMustNotSend();
+
+        var exception = await Assert.ThrowsAsync<NotSupportedException>(() =>
+            client.Beta.Organization.Providers.Google.Projects.DataControls.Update(
+                "123",
+                cancellationToken: TestContext.Current.CancellationToken
+            )
+        );
+
+        Assert.Equal("The Organization resource is not supported on Vertex.", exception.Message);
+    }
 }

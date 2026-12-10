@@ -124,7 +124,10 @@ sealed class FakeTransport : HttpMessageHandler
 #endif
             );
             RawBodies.Add(body);
-            if (JsonNode.Parse(body) is JsonObject jsonBody)
+            if (
+                JsonNode.Parse(body, documentOptions: new() { MaxDepth = 128 })
+                is JsonObject jsonBody
+            )
             {
                 JsonBodies.Add(jsonBody);
             }

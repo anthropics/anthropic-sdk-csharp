@@ -76,6 +76,9 @@ public sealed record class BetaManagedAgentsMcpOAuthRefreshUpdateParams : JsonMo
         this.TokenEndpointAuth?.Validate();
     }
 
+    internal override string Redact(string json) =>
+        FriendlyJsonPrinter.Redact(json, "refresh_token", "token_endpoint_auth.client_secret");
+
     public BetaManagedAgentsMcpOAuthRefreshUpdateParams() { }
 
 #pragma warning disable CS8618
@@ -124,17 +127,11 @@ public record class BetaManagedAgentsMcpOAuthRefreshUpdateParamsTokenEndpointAut
 {
     public object? Value { get; } = null;
 
-    JsonElement? _element = null;
+    LazyJsonElement _element;
 
     public JsonElement Json
     {
-        get
-        {
-            return this._element ??= JsonSerializer.SerializeToElement(
-                this.Value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return this._element.Get(this.Value); }
     }
 
     public ApiEnum<string, BetaManagedAgentsMcpOAuthRefreshUpdateParamsTokenEndpointAuthType> Type
@@ -373,10 +370,18 @@ public record class BetaManagedAgentsMcpOAuthRefreshUpdateParamsTokenEndpointAut
     }
 
     public override string ToString() =>
-        JsonSerializer.Serialize(
-            FriendlyJsonPrinter.PrintValue(this.Json),
-            ModelBase.ToStringSerializerOptions
+        FriendlyJsonPrinter.Redact(
+            JsonSerializer.Serialize(
+                FriendlyJsonPrinter.PrintValue(this.Json),
+                ModelBase.ToStringSerializerOptions
+            ),
+            "client_secret"
         );
+
+    internal override bool OwnsJson() => this._element.OwnsJson(this.Value);
+
+    internal void WriteTo(Utf8JsonWriter writer, JsonSerializerOptions options) =>
+        this._element.WriteTo(this.Value, writer, options);
 
     int VariantIndex()
     {
@@ -398,7 +403,7 @@ sealed class BetaManagedAgentsMcpOAuthRefreshUpdateParamsTokenEndpointAuthConver
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {
@@ -466,7 +471,7 @@ sealed class BetaManagedAgentsMcpOAuthRefreshUpdateParamsTokenEndpointAuthConver
         JsonSerializerOptions options
     )
     {
-        JsonSerializer.Serialize(writer, value.Json, options);
+        value.WriteTo(writer, options);
     }
 }
 

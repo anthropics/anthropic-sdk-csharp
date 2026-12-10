@@ -14,7 +14,7 @@ namespace Anthropic.Services.Messages;
 /// <inheritdoc/>
 public sealed class BatchService : IBatchService
 {
-    readonly Lazy<IBatchServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<BatchServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IBatchServiceWithRawResponse WithRawResponse
@@ -43,10 +43,10 @@ public sealed class BatchService : IBatchService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Create(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.CreateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -55,10 +55,10 @@ public sealed class BatchService : IBatchService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Retrieve(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.RetrieveCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -85,10 +85,10 @@ public sealed class BatchService : IBatchService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.List(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.ListCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -97,10 +97,10 @@ public sealed class BatchService : IBatchService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Delete(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.DeleteCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -121,10 +121,10 @@ public sealed class BatchService : IBatchService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Cancel(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.CancelCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -200,6 +200,11 @@ public sealed class BatchServiceWithRawResponse : IBatchServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.CreateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<BatchCreateParams, MessageBatch> CreateCall(BatchCreateParams parameters)
+    {
         HttpRequest<BatchCreateParams> request = new()
         {
             Method = HttpMethod.Post,
@@ -209,10 +214,10 @@ public sealed class BatchServiceWithRawResponse : IBatchServiceWithRawResponse
                 ? ApiCallSpans.BatchesCreateAttributes(parameters.RawBodyData)
                 : null,
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var messageBatch = await response
                     .Deserialize<MessageBatch>(token)
@@ -238,6 +243,13 @@ public sealed class BatchServiceWithRawResponse : IBatchServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.RetrieveCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<BatchRetrieveParams, MessageBatch> RetrieveCall(
+        BatchRetrieveParams parameters
+    )
+    {
         if (parameters.MessageBatchID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.MessageBatchID' cannot be null");
@@ -250,10 +262,10 @@ public sealed class BatchServiceWithRawResponse : IBatchServiceWithRawResponse
             SpanName = "anthropic.messages.batches.retrieve",
             SpanResourceIds = [new("anthropic.message.batch.id", parameters.MessageBatchID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var messageBatch = await response
                     .Deserialize<MessageBatch>(token)
@@ -291,6 +303,11 @@ public sealed class BatchServiceWithRawResponse : IBatchServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.ListCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<BatchListParams, BatchListPage> ListCall(BatchListParams? parameters)
+    {
         parameters ??= new();
 
         HttpRequest<BatchListParams> request = new()
@@ -299,10 +316,10 @@ public sealed class BatchServiceWithRawResponse : IBatchServiceWithRawResponse
             Params = parameters,
             SpanName = "anthropic.messages.batches.list",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var page = await response
                     .Deserialize<BatchListPageResponse>(token)
@@ -311,7 +328,11 @@ public sealed class BatchServiceWithRawResponse : IBatchServiceWithRawResponse
                 {
                     page.Validate();
                 }
-                return new BatchListPage(this, parameters, page);
+                return new BatchListPage(
+                    parameters,
+                    page,
+                    (next, token) => this.ListCall(next).Read(token)
+                );
             }
         );
     }
@@ -320,6 +341,13 @@ public sealed class BatchServiceWithRawResponse : IBatchServiceWithRawResponse
     public async Task<HttpResponse<DeletedMessageBatch>> Delete(
         BatchDeleteParams parameters,
         CancellationToken cancellationToken = default
+    )
+    {
+        return await this.DeleteCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<BatchDeleteParams, DeletedMessageBatch> DeleteCall(
+        BatchDeleteParams parameters
     )
     {
         if (parameters.MessageBatchID == null)
@@ -334,10 +362,10 @@ public sealed class BatchServiceWithRawResponse : IBatchServiceWithRawResponse
             SpanName = "anthropic.messages.batches.delete",
             SpanResourceIds = [new("anthropic.message.batch.id", parameters.MessageBatchID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var deletedMessageBatch = await response
                     .Deserialize<DeletedMessageBatch>(token)
@@ -369,6 +397,11 @@ public sealed class BatchServiceWithRawResponse : IBatchServiceWithRawResponse
         CancellationToken cancellationToken = default
     )
     {
+        return await this.CancelCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<BatchCancelParams, MessageBatch> CancelCall(BatchCancelParams parameters)
+    {
         if (parameters.MessageBatchID == null)
         {
             throw new AnthropicInvalidDataException("'parameters.MessageBatchID' cannot be null");
@@ -381,10 +414,10 @@ public sealed class BatchServiceWithRawResponse : IBatchServiceWithRawResponse
             SpanName = "anthropic.messages.batches.cancel",
             SpanResourceIds = [new("anthropic.message.batch.id", parameters.MessageBatchID)],
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var messageBatch = await response
                     .Deserialize<MessageBatch>(token)
@@ -437,6 +470,7 @@ public sealed class BatchServiceWithRawResponse : IBatchServiceWithRawResponse
             await foreach (
                 var messageBatchIndividualResponse in Jsonl.Enumerate<MessageBatchIndividualResponse>(
                     response.RawMessage,
+                    this._client.StreamIdleTimeout,
                     token
                 )
             )

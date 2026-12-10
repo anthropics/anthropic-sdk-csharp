@@ -29,7 +29,7 @@ public sealed record class BetaPluginMarketplaceValidationPluginWarning : JsonMo
     }
 
     /// <summary>
-    /// What would be left out, and why.
+    /// What the warning is about, such as what would be left out and why.
     /// </summary>
     public required string Message
     {

@@ -11,15 +11,23 @@ public class CodeExecutionToolResultBlockTest : TestBase
     {
         var model = new CodeExecutionToolResultBlock
         {
-            Content = new CodeExecutionToolResultError(
-                CodeExecutionToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new CodeExecutionResultBlock()
+            {
+                Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+                ReturnCode = 0,
+                Stderr = "",
+                Stdout = "Mean: 5.5\nStandard deviation: 2.87\nSaved histogram.png\n",
+            },
             ToolUseID = "srvtoolu_c",
         };
 
-        CodeExecutionToolResultBlockContent expectedContent = new CodeExecutionToolResultError(
-            CodeExecutionToolResultErrorCode.InvalidToolInput
-        );
+        CodeExecutionToolResultBlockContent expectedContent = new CodeExecutionResultBlock()
+        {
+            Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+            ReturnCode = 0,
+            Stderr = "",
+            Stdout = "Mean: 5.5\nStandard deviation: 2.87\nSaved histogram.png\n",
+        };
         string expectedToolUseID = "srvtoolu_c";
         JsonElement expectedType = JsonSerializer.SerializeToElement("code_execution_tool_result");
 
@@ -33,9 +41,13 @@ public class CodeExecutionToolResultBlockTest : TestBase
     {
         var model = new CodeExecutionToolResultBlock
         {
-            Content = new CodeExecutionToolResultError(
-                CodeExecutionToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new CodeExecutionResultBlock()
+            {
+                Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+                ReturnCode = 0,
+                Stderr = "",
+                Stdout = "Mean: 5.5\nStandard deviation: 2.87\nSaved histogram.png\n",
+            },
             ToolUseID = "srvtoolu_c",
         };
 
@@ -53,9 +65,13 @@ public class CodeExecutionToolResultBlockTest : TestBase
     {
         var model = new CodeExecutionToolResultBlock
         {
-            Content = new CodeExecutionToolResultError(
-                CodeExecutionToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new CodeExecutionResultBlock()
+            {
+                Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+                ReturnCode = 0,
+                Stderr = "",
+                Stdout = "Mean: 5.5\nStandard deviation: 2.87\nSaved histogram.png\n",
+            },
             ToolUseID = "srvtoolu_c",
         };
 
@@ -66,9 +82,13 @@ public class CodeExecutionToolResultBlockTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        CodeExecutionToolResultBlockContent expectedContent = new CodeExecutionToolResultError(
-            CodeExecutionToolResultErrorCode.InvalidToolInput
-        );
+        CodeExecutionToolResultBlockContent expectedContent = new CodeExecutionResultBlock()
+        {
+            Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+            ReturnCode = 0,
+            Stderr = "",
+            Stdout = "Mean: 5.5\nStandard deviation: 2.87\nSaved histogram.png\n",
+        };
         string expectedToolUseID = "srvtoolu_c";
         JsonElement expectedType = JsonSerializer.SerializeToElement("code_execution_tool_result");
 
@@ -82,9 +102,13 @@ public class CodeExecutionToolResultBlockTest : TestBase
     {
         var model = new CodeExecutionToolResultBlock
         {
-            Content = new CodeExecutionToolResultError(
-                CodeExecutionToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new CodeExecutionResultBlock()
+            {
+                Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+                ReturnCode = 0,
+                Stderr = "",
+                Stdout = "Mean: 5.5\nStandard deviation: 2.87\nSaved histogram.png\n",
+            },
             ToolUseID = "srvtoolu_c",
         };
 
@@ -96,9 +120,13 @@ public class CodeExecutionToolResultBlockTest : TestBase
     {
         var model = new CodeExecutionToolResultBlock
         {
-            Content = new CodeExecutionToolResultError(
-                CodeExecutionToolResultErrorCode.InvalidToolInput
-            ),
+            Content = new CodeExecutionResultBlock()
+            {
+                Content = [new("file_011CNha8iCJcU1wXNR6q4V8w")],
+                ReturnCode = 0,
+                Stderr = "",
+                Stdout = "Mean: 5.5\nStandard deviation: 2.87\nSaved histogram.png\n",
+            },
             ToolUseID = "srvtoolu_c",
         };
 

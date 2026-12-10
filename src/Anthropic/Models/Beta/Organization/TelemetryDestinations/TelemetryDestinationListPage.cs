@@ -13,12 +13,46 @@ namespace Anthropic.Models.Beta.Organization.TelemetryDestinations;
 /// <summary>
 /// A single page from the paginated endpoint that <see cref="ITelemetryDestinationService.List(TelemetryDestinationListParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class TelemetryDestinationListPage(
-    ITelemetryDestinationServiceWithRawResponse service,
-    TelemetryDestinationListParams parameters,
-    TelemetryDestinationListPageResponse response
-) : IPage<BetaTelemetryDestination>
+public sealed class TelemetryDestinationListPage : IPage<BetaTelemetryDestination>
 {
+    readonly TelemetryDestinationListParams parameters;
+    readonly TelemetryDestinationListPageResponse response;
+    readonly Func<
+        TelemetryDestinationListParams,
+        CancellationToken,
+        Task<TelemetryDestinationListPage>
+    > getPage;
+
+    public TelemetryDestinationListPage(
+        ITelemetryDestinationServiceWithRawResponse service,
+        TelemetryDestinationListParams parameters,
+        TelemetryDestinationListPageResponse response
+    )
+        : this(
+            parameters,
+            response,
+            async (next, token) =>
+            {
+                using var nextResponse = await service.List(next, token).ConfigureAwait(false);
+                return await nextResponse.Deserialize(token).ConfigureAwait(false);
+            }
+        ) { }
+
+    internal TelemetryDestinationListPage(
+        TelemetryDestinationListParams parameters,
+        TelemetryDestinationListPageResponse response,
+        Func<
+            TelemetryDestinationListParams,
+            CancellationToken,
+            Task<TelemetryDestinationListPage>
+        > getPage
+    )
+    {
+        this.parameters = parameters;
+        this.response = response;
+        this.getPage = getPage;
+    }
+
     /// <inheritdoc/>
     public IReadOnlyList<BetaTelemetryDestination> Items
     {
@@ -52,10 +86,8 @@ public sealed class TelemetryDestinationListPage(
     {
         var nextCursor =
             response.NextPage ?? throw new InvalidOperationException("Cannot request next page");
-        using var nextResponse = await service
-            .List(parameters with { Page = nextCursor }, cancellationToken)
+        return await getPage(parameters with { Page = nextCursor }, cancellationToken)
             .ConfigureAwait(false);
-        return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

@@ -17,7 +17,7 @@ namespace Anthropic.Services.Beta;
 /// <inheritdoc/>
 public sealed class MessageService : IMessageService
 {
-    readonly Lazy<IMessageServiceWithRawResponse> _withRawResponse;
+    readonly Lazy<MessageServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
     public IMessageServiceWithRawResponse WithRawResponse
@@ -63,10 +63,10 @@ public sealed class MessageService : IMessageService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.Create(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.CreateCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -90,10 +90,10 @@ public sealed class MessageService : IMessageService
         CancellationToken cancellationToken = default
     )
     {
-        using var response = await this
-            .WithRawResponse.CountTokens(parameters, cancellationToken)
+        return await this
+            ._withRawResponse.Value.CountTokensCall(parameters)
+            .Read(cancellationToken)
             .ConfigureAwait(false);
-        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 }
 
@@ -127,6 +127,11 @@ public sealed class MessageServiceWithRawResponse : IMessageServiceWithRawRespon
         CancellationToken cancellationToken = default
     )
     {
+        return await this.CreateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<MessageCreateParams, BetaMessage> CreateCall(MessageCreateParams parameters)
+    {
         MessageServiceHelpers.WarnIfDeprecatedThinkingConfig(parameters);
 
         // The options are made before the span starts, so that a request that they refuse, such
@@ -154,10 +159,10 @@ public sealed class MessageServiceWithRawResponse : IMessageServiceWithRawRespon
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             Span = span,
         };
-        var response = await client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            client,
+            request,
+            async (response, token) =>
             {
                 var betaMessage = await response
                     .Deserialize<BetaMessage>(token)
@@ -232,6 +237,7 @@ public sealed class MessageServiceWithRawResponse : IMessageServiceWithRawRespon
             await foreach (
                 var betaMessage in Sse.Enumerate<BetaRawMessageStreamEvent>(
                     response.RawMessage,
+                    this._client.StreamIdleTimeout,
                     token
                 )
             )
@@ -272,6 +278,13 @@ public sealed class MessageServiceWithRawResponse : IMessageServiceWithRawRespon
         CancellationToken cancellationToken = default
     )
     {
+        return await this.CountTokensCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<MessageCountTokensParams, BetaMessageTokensCount> CountTokensCall(
+        MessageCountTokensParams parameters
+    )
+    {
         MessageServiceHelpers.WarnIfDeprecatedThinkingConfig(parameters);
 
         HttpRequest<MessageCountTokensParams> request = new()
@@ -281,10 +294,10 @@ public sealed class MessageServiceWithRawResponse : IMessageServiceWithRawRespon
             Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
             SpanName = "anthropic.messages.count_tokens",
         };
-        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
         return new(
-            response,
-            async (token) =>
+            this._client,
+            request,
+            async (response, token) =>
             {
                 var betaMessageTokensCount = await response
                     .Deserialize<BetaMessageTokensCount>(token)

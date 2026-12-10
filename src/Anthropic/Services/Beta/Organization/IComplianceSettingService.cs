@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Anthropic.Core;
 using Anthropic.Models;
 using Anthropic.Models.Beta.Organization.ComplianceSettings;
+using ComplianceSettings = Anthropic.Models.Organization.ComplianceSettings;
 
 namespace Anthropic.Services.Beta.Organization;
 
@@ -51,13 +52,13 @@ public interface IComplianceSettingService
     /// enabled.</para>
     ///
     /// <para>A request that sets `state` to its current value succeeds and leaves the
-    /// resource unchanged. A `disabled` request stays in effect until a later `enabled`
-    /// request or the organization's next provisioning action that enables Access
-    /// Transparency: enabling Access Transparency also enables the Compliance API,
-    /// which serves its activity events, so such provisioning (including re-runs)
-    /// re-enables the Compliance API even after a `disabled` request. Automated
-    /// provisioning never disables compliance settings.</para>
+    /// resource unchanged. Automated provisioning never disables compliance settings.</para>
+    ///
+    /// <para>A `disabled` request that would turn the Compliance API off can be refused
+    /// with a 400 error (`error_code` `compliance_api_in_use`) if the organization has
+    /// a feature that requires it. The error message says which feature.</para>
     /// </summary>
+    /// <exception cref="ComplianceSettings::AnthropicComplianceApiInUseException"/>
     /// <exception cref="AnthropicSandboxEgressRestrictedException"/>
     Task<BetaComplianceSettings> Update(
         ComplianceSettingUpdateParams parameters,

@@ -128,17 +128,11 @@ public record class Error : ModelBase
 {
     public object? Value { get; } = null;
 
-    JsonElement? _element = null;
+    LazyJsonElement _element;
 
     public JsonElement Json
     {
-        get
-        {
-            return this._element ??= JsonSerializer.SerializeToElement(
-                this.Value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return this._element.Get(this.Value); }
     }
 
     public string Message
@@ -162,6 +156,11 @@ public record class Error : ModelBase
                 BetaManagedAgentsRepositoryNotFoundError x => x.Message,
                 BetaManagedAgentsRepositoryCheckoutError x => x.Message,
                 BetaManagedAgentsRepositoryCloneError x => x.Message,
+                BetaManagedAgentsMediaDownloadFailedError x => x.Message,
+                BetaManagedAgentsMediaProcessingFailedError x => x.Message,
+                BetaManagedAgentsImageDimensionsTooLargeError x => x.Message,
+                BetaManagedAgentsFileNotFoundError x => x.Message,
+                BetaManagedAgentsMediaRejectedError x => x.Message,
                 _ => WrappedJsonSerializer.GetNotNullClassProperty<string>(this.Json, "message"),
             };
         }
@@ -192,6 +191,13 @@ public record class Error : ModelBase
                 BetaManagedAgentsRepositoryNotFoundError _ => ErrorType.RepositoryNotFoundError,
                 BetaManagedAgentsRepositoryCheckoutError _ => ErrorType.RepositoryCheckoutError,
                 BetaManagedAgentsRepositoryCloneError _ => ErrorType.RepositoryCloneError,
+                BetaManagedAgentsMediaDownloadFailedError _ => ErrorType.MediaDownloadFailedError,
+                BetaManagedAgentsMediaProcessingFailedError _ =>
+                    ErrorType.MediaProcessingFailedError,
+                BetaManagedAgentsImageDimensionsTooLargeError _ =>
+                    ErrorType.ImageDimensionsTooLargeError,
+                BetaManagedAgentsFileNotFoundError _ => ErrorType.FileNotFoundError,
+                BetaManagedAgentsMediaRejectedError _ => ErrorType.MediaRejectedError,
                 _ => WrappedJsonSerializer.GetNotNullClassProperty<ApiEnum<string, ErrorType>>(
                     this.Json,
                     "type"
@@ -221,6 +227,11 @@ public record class Error : ModelBase
                 BetaManagedAgentsRepositoryNotFoundError _ => null,
                 BetaManagedAgentsRepositoryCheckoutError _ => null,
                 BetaManagedAgentsRepositoryCloneError _ => null,
+                BetaManagedAgentsMediaDownloadFailedError _ => null,
+                BetaManagedAgentsMediaProcessingFailedError _ => null,
+                BetaManagedAgentsImageDimensionsTooLargeError _ => null,
+                BetaManagedAgentsFileNotFoundError _ => null,
+                BetaManagedAgentsMediaRejectedError _ => null,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<string>(
                     this.Json,
                     "mcp_server_name"
@@ -250,10 +261,80 @@ public record class Error : ModelBase
                 BetaManagedAgentsRepositoryNotFoundError x => x.RepositoryUrl,
                 BetaManagedAgentsRepositoryCheckoutError x => x.RepositoryUrl,
                 BetaManagedAgentsRepositoryCloneError x => x.RepositoryUrl,
+                BetaManagedAgentsMediaDownloadFailedError _ => null,
+                BetaManagedAgentsMediaProcessingFailedError _ => null,
+                BetaManagedAgentsImageDimensionsTooLargeError _ => null,
+                BetaManagedAgentsFileNotFoundError _ => null,
+                BetaManagedAgentsMediaRejectedError _ => null,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<string>(
                     this.Json,
                     "repository_url"
                 ),
+            };
+        }
+    }
+
+    public int? ContentIndex
+    {
+        get
+        {
+            return this.Value switch
+            {
+                BetaManagedAgentsUnknownError _ => null,
+                BetaManagedAgentsModelOverloadedError _ => null,
+                BetaManagedAgentsModelRateLimitedError _ => null,
+                BetaManagedAgentsModelRequestFailedError _ => null,
+                BetaManagedAgentsMcpConnectionFailedError _ => null,
+                BetaManagedAgentsMcpAuthenticationFailedError _ => null,
+                BetaManagedAgentsBillingError _ => null,
+                BetaManagedAgentsCredentialHostUnreachableError _ => null,
+                BetaManagedAgentsToolUseLimitReachedError _ => null,
+                BetaManagedAgentsCompactionLimitReachedError _ => null,
+                BetaManagedAgentsRepositoryAuthenticationError _ => null,
+                BetaManagedAgentsRepositoryForbiddenError _ => null,
+                BetaManagedAgentsRepositoryNotFoundError _ => null,
+                BetaManagedAgentsRepositoryCheckoutError _ => null,
+                BetaManagedAgentsRepositoryCloneError _ => null,
+                BetaManagedAgentsMediaDownloadFailedError x => x.ContentIndex,
+                BetaManagedAgentsMediaProcessingFailedError x => x.ContentIndex,
+                BetaManagedAgentsImageDimensionsTooLargeError x => x.ContentIndex,
+                BetaManagedAgentsFileNotFoundError x => x.ContentIndex,
+                BetaManagedAgentsMediaRejectedError x => x.ContentIndex,
+                _ => WrappedJsonSerializer.GetNullableStructProperty<int>(
+                    this.Json,
+                    "content_index"
+                ),
+            };
+        }
+    }
+
+    public string? EventID
+    {
+        get
+        {
+            return this.Value switch
+            {
+                BetaManagedAgentsUnknownError _ => null,
+                BetaManagedAgentsModelOverloadedError _ => null,
+                BetaManagedAgentsModelRateLimitedError _ => null,
+                BetaManagedAgentsModelRequestFailedError _ => null,
+                BetaManagedAgentsMcpConnectionFailedError _ => null,
+                BetaManagedAgentsMcpAuthenticationFailedError _ => null,
+                BetaManagedAgentsBillingError _ => null,
+                BetaManagedAgentsCredentialHostUnreachableError _ => null,
+                BetaManagedAgentsToolUseLimitReachedError _ => null,
+                BetaManagedAgentsCompactionLimitReachedError _ => null,
+                BetaManagedAgentsRepositoryAuthenticationError _ => null,
+                BetaManagedAgentsRepositoryForbiddenError _ => null,
+                BetaManagedAgentsRepositoryNotFoundError _ => null,
+                BetaManagedAgentsRepositoryCheckoutError _ => null,
+                BetaManagedAgentsRepositoryCloneError _ => null,
+                BetaManagedAgentsMediaDownloadFailedError x => x.EventID,
+                BetaManagedAgentsMediaProcessingFailedError x => x.EventID,
+                BetaManagedAgentsImageDimensionsTooLargeError x => x.EventID,
+                BetaManagedAgentsFileNotFoundError x => x.EventID,
+                BetaManagedAgentsMediaRejectedError x => x.EventID,
+                _ => WrappedJsonSerializer.GetNullableClassProperty<string>(this.Json, "event_id"),
             };
         }
     }
@@ -343,6 +424,36 @@ public record class Error : ModelBase
     }
 
     public Error(BetaManagedAgentsRepositoryCloneError value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public Error(BetaManagedAgentsMediaDownloadFailedError value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public Error(BetaManagedAgentsMediaProcessingFailedError value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public Error(BetaManagedAgentsImageDimensionsTooLargeError value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public Error(BetaManagedAgentsFileNotFoundError value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public Error(BetaManagedAgentsMediaRejectedError value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -699,6 +810,121 @@ public record class Error : ModelBase
     }
 
     /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaManagedAgentsMediaDownloadFailedError"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaManagedAgentsMediaDownloadFailed(out var value)) {
+    ///     // `value` is of type `BetaManagedAgentsMediaDownloadFailedError`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaManagedAgentsMediaDownloadFailed(
+        [NotNullWhen(true)] out BetaManagedAgentsMediaDownloadFailedError? value
+    )
+    {
+        value = this.Value as BetaManagedAgentsMediaDownloadFailedError;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaManagedAgentsMediaProcessingFailedError"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaManagedAgentsMediaProcessingFailed(out var value)) {
+    ///     // `value` is of type `BetaManagedAgentsMediaProcessingFailedError`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaManagedAgentsMediaProcessingFailed(
+        [NotNullWhen(true)] out BetaManagedAgentsMediaProcessingFailedError? value
+    )
+    {
+        value = this.Value as BetaManagedAgentsMediaProcessingFailedError;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaManagedAgentsImageDimensionsTooLargeError"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaManagedAgentsImageDimensionsTooLarge(out var value)) {
+    ///     // `value` is of type `BetaManagedAgentsImageDimensionsTooLargeError`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaManagedAgentsImageDimensionsTooLarge(
+        [NotNullWhen(true)] out BetaManagedAgentsImageDimensionsTooLargeError? value
+    )
+    {
+        value = this.Value as BetaManagedAgentsImageDimensionsTooLargeError;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaManagedAgentsFileNotFoundError"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaManagedAgentsFileNotFound(out var value)) {
+    ///     // `value` is of type `BetaManagedAgentsFileNotFoundError`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaManagedAgentsFileNotFound(
+        [NotNullWhen(true)] out BetaManagedAgentsFileNotFoundError? value
+    )
+    {
+        value = this.Value as BetaManagedAgentsFileNotFoundError;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaManagedAgentsMediaRejectedError"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaManagedAgentsMediaRejected(out var value)) {
+    ///     // `value` is of type `BetaManagedAgentsMediaRejectedError`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaManagedAgentsMediaRejected(
+        [NotNullWhen(true)] out BetaManagedAgentsMediaRejectedError? value
+    )
+    {
+        value = this.Value as BetaManagedAgentsMediaRejectedError;
+        return value != null;
+    }
+
+    /// <summary>
     /// Calls the function parameter corresponding to the variant the instance was constructed with.
     ///
     /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
@@ -726,7 +952,12 @@ public record class Error : ModelBase
     ///     (BetaManagedAgentsRepositoryForbiddenError value) =&gt; {...},
     ///     (BetaManagedAgentsRepositoryNotFoundError value) =&gt; {...},
     ///     (BetaManagedAgentsRepositoryCheckoutError value) =&gt; {...},
-    ///     (BetaManagedAgentsRepositoryCloneError value) =&gt; {...}
+    ///     (BetaManagedAgentsRepositoryCloneError value) =&gt; {...},
+    ///     (BetaManagedAgentsMediaDownloadFailedError value) =&gt; {...},
+    ///     (BetaManagedAgentsMediaProcessingFailedError value) =&gt; {...},
+    ///     (BetaManagedAgentsImageDimensionsTooLargeError value) =&gt; {...},
+    ///     (BetaManagedAgentsFileNotFoundError value) =&gt; {...},
+    ///     (BetaManagedAgentsMediaRejectedError value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -746,7 +977,12 @@ public record class Error : ModelBase
         Action<BetaManagedAgentsRepositoryForbiddenError> betaManagedAgentsRepositoryForbidden,
         Action<BetaManagedAgentsRepositoryNotFoundError> betaManagedAgentsRepositoryNotFound,
         Action<BetaManagedAgentsRepositoryCheckoutError> betaManagedAgentsRepositoryCheckout,
-        Action<BetaManagedAgentsRepositoryCloneError> betaManagedAgentsRepositoryClone
+        Action<BetaManagedAgentsRepositoryCloneError> betaManagedAgentsRepositoryClone,
+        Action<BetaManagedAgentsMediaDownloadFailedError> betaManagedAgentsMediaDownloadFailed,
+        Action<BetaManagedAgentsMediaProcessingFailedError> betaManagedAgentsMediaProcessingFailed,
+        Action<BetaManagedAgentsImageDimensionsTooLargeError> betaManagedAgentsImageDimensionsTooLarge,
+        Action<BetaManagedAgentsFileNotFoundError> betaManagedAgentsFileNotFound,
+        Action<BetaManagedAgentsMediaRejectedError> betaManagedAgentsMediaRejected
     )
     {
         switch (this.Value)
@@ -796,6 +1032,21 @@ public record class Error : ModelBase
             case BetaManagedAgentsRepositoryCloneError value:
                 betaManagedAgentsRepositoryClone(value);
                 break;
+            case BetaManagedAgentsMediaDownloadFailedError value:
+                betaManagedAgentsMediaDownloadFailed(value);
+                break;
+            case BetaManagedAgentsMediaProcessingFailedError value:
+                betaManagedAgentsMediaProcessingFailed(value);
+                break;
+            case BetaManagedAgentsImageDimensionsTooLargeError value:
+                betaManagedAgentsImageDimensionsTooLarge(value);
+                break;
+            case BetaManagedAgentsFileNotFoundError value:
+                betaManagedAgentsFileNotFound(value);
+                break;
+            case BetaManagedAgentsMediaRejectedError value:
+                betaManagedAgentsMediaRejected(value);
+                break;
             default:
                 throw new AnthropicInvalidDataException("Data did not match any variant of Error");
         }
@@ -830,7 +1081,12 @@ public record class Error : ModelBase
     ///     (BetaManagedAgentsRepositoryForbiddenError value) =&gt; {...},
     ///     (BetaManagedAgentsRepositoryNotFoundError value) =&gt; {...},
     ///     (BetaManagedAgentsRepositoryCheckoutError value) =&gt; {...},
-    ///     (BetaManagedAgentsRepositoryCloneError value) =&gt; {...}
+    ///     (BetaManagedAgentsRepositoryCloneError value) =&gt; {...},
+    ///     (BetaManagedAgentsMediaDownloadFailedError value) =&gt; {...},
+    ///     (BetaManagedAgentsMediaProcessingFailedError value) =&gt; {...},
+    ///     (BetaManagedAgentsImageDimensionsTooLargeError value) =&gt; {...},
+    ///     (BetaManagedAgentsFileNotFoundError value) =&gt; {...},
+    ///     (BetaManagedAgentsMediaRejectedError value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -862,7 +1118,15 @@ public record class Error : ModelBase
         Func<BetaManagedAgentsRepositoryForbiddenError, T> betaManagedAgentsRepositoryForbidden,
         Func<BetaManagedAgentsRepositoryNotFoundError, T> betaManagedAgentsRepositoryNotFound,
         Func<BetaManagedAgentsRepositoryCheckoutError, T> betaManagedAgentsRepositoryCheckout,
-        Func<BetaManagedAgentsRepositoryCloneError, T> betaManagedAgentsRepositoryClone
+        Func<BetaManagedAgentsRepositoryCloneError, T> betaManagedAgentsRepositoryClone,
+        Func<BetaManagedAgentsMediaDownloadFailedError, T> betaManagedAgentsMediaDownloadFailed,
+        Func<BetaManagedAgentsMediaProcessingFailedError, T> betaManagedAgentsMediaProcessingFailed,
+        Func<
+            BetaManagedAgentsImageDimensionsTooLargeError,
+            T
+        > betaManagedAgentsImageDimensionsTooLarge,
+        Func<BetaManagedAgentsFileNotFoundError, T> betaManagedAgentsFileNotFound,
+        Func<BetaManagedAgentsMediaRejectedError, T> betaManagedAgentsMediaRejected
     )
     {
         return this.Value switch
@@ -900,6 +1164,15 @@ public record class Error : ModelBase
                 value
             ),
             BetaManagedAgentsRepositoryCloneError value => betaManagedAgentsRepositoryClone(value),
+            BetaManagedAgentsMediaDownloadFailedError value => betaManagedAgentsMediaDownloadFailed(
+                value
+            ),
+            BetaManagedAgentsMediaProcessingFailedError value =>
+                betaManagedAgentsMediaProcessingFailed(value),
+            BetaManagedAgentsImageDimensionsTooLargeError value =>
+                betaManagedAgentsImageDimensionsTooLarge(value),
+            BetaManagedAgentsFileNotFoundError value => betaManagedAgentsFileNotFound(value),
+            BetaManagedAgentsMediaRejectedError value => betaManagedAgentsMediaRejected(value),
             _ => throw new AnthropicInvalidDataException("Data did not match any variant of Error"),
         };
     }
@@ -947,6 +1220,19 @@ public record class Error : ModelBase
     public static implicit operator Error(BetaManagedAgentsRepositoryCloneError value) =>
         new(value);
 
+    public static implicit operator Error(BetaManagedAgentsMediaDownloadFailedError value) =>
+        new(value);
+
+    public static implicit operator Error(BetaManagedAgentsMediaProcessingFailedError value) =>
+        new(value);
+
+    public static implicit operator Error(BetaManagedAgentsImageDimensionsTooLargeError value) =>
+        new(value);
+
+    public static implicit operator Error(BetaManagedAgentsFileNotFoundError value) => new(value);
+
+    public static implicit operator Error(BetaManagedAgentsMediaRejectedError value) => new(value);
+
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
     /// (based on its own <c>Validate</c> method).
@@ -985,7 +1271,15 @@ public record class Error : ModelBase
                 betaManagedAgentsRepositoryForbidden.Validate(),
             (betaManagedAgentsRepositoryNotFound) => betaManagedAgentsRepositoryNotFound.Validate(),
             (betaManagedAgentsRepositoryCheckout) => betaManagedAgentsRepositoryCheckout.Validate(),
-            (betaManagedAgentsRepositoryClone) => betaManagedAgentsRepositoryClone.Validate()
+            (betaManagedAgentsRepositoryClone) => betaManagedAgentsRepositoryClone.Validate(),
+            (betaManagedAgentsMediaDownloadFailed) =>
+                betaManagedAgentsMediaDownloadFailed.Validate(),
+            (betaManagedAgentsMediaProcessingFailed) =>
+                betaManagedAgentsMediaProcessingFailed.Validate(),
+            (betaManagedAgentsImageDimensionsTooLarge) =>
+                betaManagedAgentsImageDimensionsTooLarge.Validate(),
+            (betaManagedAgentsFileNotFound) => betaManagedAgentsFileNotFound.Validate(),
+            (betaManagedAgentsMediaRejected) => betaManagedAgentsMediaRejected.Validate()
         );
     }
 
@@ -1004,6 +1298,11 @@ public record class Error : ModelBase
             FriendlyJsonPrinter.PrintValue(this.Json),
             ModelBase.ToStringSerializerOptions
         );
+
+    internal override bool OwnsJson() => this._element.OwnsJson(this.Value);
+
+    internal void WriteTo(Utf8JsonWriter writer, JsonSerializerOptions options) =>
+        this._element.WriteTo(this.Value, writer, options);
 
     int VariantIndex()
     {
@@ -1024,6 +1323,11 @@ public record class Error : ModelBase
             BetaManagedAgentsRepositoryNotFoundError _ => 12,
             BetaManagedAgentsRepositoryCheckoutError _ => 13,
             BetaManagedAgentsRepositoryCloneError _ => 14,
+            BetaManagedAgentsMediaDownloadFailedError _ => 15,
+            BetaManagedAgentsMediaProcessingFailedError _ => 16,
+            BetaManagedAgentsImageDimensionsTooLargeError _ => 17,
+            BetaManagedAgentsFileNotFoundError _ => 18,
+            BetaManagedAgentsMediaRejectedError _ => 19,
             _ => -1,
         };
     }
@@ -1037,7 +1341,7 @@ sealed class ErrorConverter : JsonConverter<Error>
         JsonSerializerOptions options
     )
     {
-        var element = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
+        var element = JsonElement.ParseValue(ref reader);
         string? type;
         try
         {
@@ -1363,6 +1667,111 @@ sealed class ErrorConverter : JsonConverter<Error>
 
                 return new(element);
             }
+            case "media_download_failed_error":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaManagedAgentsMediaDownloadFailedError>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "media_processing_failed_error":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaManagedAgentsMediaProcessingFailedError>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "image_dimensions_too_large_error":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaManagedAgentsImageDimensionsTooLargeError>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "file_not_found_error":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaManagedAgentsFileNotFoundError>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "media_rejected_error":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaManagedAgentsMediaRejectedError>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
             default:
             {
                 return new Error(element);
@@ -1372,7 +1781,7 @@ sealed class ErrorConverter : JsonConverter<Error>
 
     public override void Write(Utf8JsonWriter writer, Error value, JsonSerializerOptions options)
     {
-        JsonSerializer.Serialize(writer, value.Json, options);
+        value.WriteTo(writer, options);
     }
 }
 
@@ -1394,6 +1803,11 @@ public enum ErrorType
     RepositoryNotFoundError = 12,
     RepositoryCheckoutError = 13,
     RepositoryCloneError = 14,
+    MediaDownloadFailedError = 889799414,
+    MediaProcessingFailedError = 1448039711,
+    ImageDimensionsTooLargeError = 698863716,
+    FileNotFoundError = 65662917,
+    MediaRejectedError = 1615579847,
 }
 
 sealed class ErrorTypeConverter : JsonConverter<ErrorType>
@@ -1421,6 +1835,11 @@ sealed class ErrorTypeConverter : JsonConverter<ErrorType>
             "repository_not_found_error" => ErrorType.RepositoryNotFoundError,
             "repository_checkout_error" => ErrorType.RepositoryCheckoutError,
             "repository_clone_error" => ErrorType.RepositoryCloneError,
+            "media_download_failed_error" => ErrorType.MediaDownloadFailedError,
+            "media_processing_failed_error" => ErrorType.MediaProcessingFailedError,
+            "image_dimensions_too_large_error" => ErrorType.ImageDimensionsTooLargeError,
+            "file_not_found_error" => ErrorType.FileNotFoundError,
+            "media_rejected_error" => ErrorType.MediaRejectedError,
             _ => (ErrorType)(-1),
         };
     }
@@ -1450,6 +1869,11 @@ sealed class ErrorTypeConverter : JsonConverter<ErrorType>
                 ErrorType.RepositoryNotFoundError => "repository_not_found_error",
                 ErrorType.RepositoryCheckoutError => "repository_checkout_error",
                 ErrorType.RepositoryCloneError => "repository_clone_error",
+                ErrorType.MediaDownloadFailedError => "media_download_failed_error",
+                ErrorType.MediaProcessingFailedError => "media_processing_failed_error",
+                ErrorType.ImageDimensionsTooLargeError => "image_dimensions_too_large_error",
+                ErrorType.FileNotFoundError => "file_not_found_error",
+                ErrorType.MediaRejectedError => "media_rejected_error",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

@@ -2,10 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Net;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Anthropic;
 using Anthropic.Core;
+using Anthropic.Exceptions;
 using Anthropic.Models.Beta.Messages;
 using Anthropic.Services;
 
@@ -22,6 +24,11 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
         int? defaultMaxOutputTokens = null,
         AnthropicThinkingMode thinkingMode = AnthropicThinkingMode.Adaptive
     ) => client.Beta.AsIChatClient(modelId, defaultMaxOutputTokens, thinkingMode);
+
+    protected override AITool CreateRawTool(string json) =>
+        JsonSerializer.Deserialize<BetaToolUnion>(json)!.AsAITool();
+
+    protected override System.Type ContentBlockUnion => typeof(BetaContentBlock);
 
     [Fact]
     public void AsIChatClient_ReturnsValidChatClient()
@@ -131,9 +138,13 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
                     }]
                 }],
                 "mcp_servers": [{
-                    "name": "mcp",
+                    "name": "my-mcp-server",
                     "type": "url",
                     "url": "https://mcp.example.com/server"
+                }],
+                "tools": [{
+                    "type": "mcp_toolset",
+                    "mcp_server_name": "my-mcp-server"
                 }]
             }
             """,
@@ -196,12 +207,18 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
                     ]
                 }],
                 "mcp_servers": [{
-                    "name": "mcp",
+                    "name": "my-mcp-server",
                     "type": "url",
-                    "url": "https://mcp.example.com/server",
-                    "tool_configuration": {
-                        "enabled": true,
-                        "allowed_tools": ["tool1", "tool2", "tool3"]
+                    "url": "https://mcp.example.com/server"
+                }],
+                "tools": [{
+                    "type": "mcp_toolset",
+                    "mcp_server_name": "my-mcp-server",
+                    "default_config": { "enabled": false },
+                    "configs": {
+                        "tool1": { "enabled": true },
+                        "tool2": { "enabled": true },
+                        "tool3": { "enabled": true }
                     }
                 }]
             }
@@ -265,17 +282,28 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
                 }],
                 "mcp_servers": [
                     {
-                        "name": "mcp",
+                        "name": "server1",
                         "type": "url",
                         "url": "https://server1.example.com/"
                     },
                     {
-                        "name": "mcp",
+                        "name": "server2",
                         "type": "url",
-                        "url": "https://server2.example.com/",
-                        "tool_configuration": {
-                            "enabled": true,
-                            "allowed_tools": ["tool_a", "tool_b"]
+                        "url": "https://server2.example.com/"
+                    }
+                ],
+                "tools": [
+                    {
+                        "type": "mcp_toolset",
+                        "mcp_server_name": "server1"
+                    },
+                    {
+                        "type": "mcp_toolset",
+                        "mcp_server_name": "server2",
+                        "default_config": { "enabled": false },
+                        "configs": {
+                            "tool_a": { "enabled": true },
+                            "tool_b": { "enabled": true }
                         }
                     }
                 ]
@@ -320,6 +348,464 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
             TestContext.Current.CancellationToken
         );
         Assert.NotNull(response);
+    }
+
+    [Fact]
+    public Task GetResponseAsync_WithHostedMcpServerToolAndEmptyAllowedTools_EnablesNoTools() =>
+        AssertMcpRequestAsync(
+            new()
+            {
+                Tools =
+                [
+                    new HostedMcpServerTool("srv", new Uri("https://mcp.example.com/server"))
+                    {
+                        AllowedTools = [],
+                    },
+                ],
+            },
+            expectedTools: """
+            [{
+                "type": "mcp_toolset",
+                "mcp_server_name": "srv",
+                "default_config": { "enabled": false },
+                "configs": {}
+            }]
+            """
+        );
+
+    [Fact]
+    public Task GetResponseAsync_WithHostedMcpServerToolAndRepeatedAllowedTools_EnablesEachOnce() =>
+        AssertMcpRequestAsync(
+            new()
+            {
+                Tools =
+                [
+                    new HostedMcpServerTool("srv", new Uri("https://mcp.example.com/server"))
+                    {
+                        AllowedTools = ["search", "search"],
+                    },
+                ],
+            },
+            expectedTools: """
+            [{
+                "type": "mcp_toolset",
+                "mcp_server_name": "srv",
+                "default_config": { "enabled": false },
+                "configs": { "search": { "enabled": true } }
+            }]
+            """
+        );
+
+    [Theory]
+    [InlineData("before", false)]
+    [InlineData("after", false)]
+    [InlineData("factory", false)]
+    [InlineData("before", true)]
+    [InlineData("after", true)]
+    [InlineData("factory", true)]
+    public Task GetResponseAsync_WithHostedMcpServerToolAndOwnToolset_SendsOnlyTheOwnToolset(
+        string ownToolsetPlace,
+        bool asRawJson
+    )
+    {
+        BetaToolUnion ownToolset = new BetaMcpToolset("srv")
+        {
+            DefaultConfig = new() { Enabled = false },
+            Configs = new Dictionary<string, BetaMcpToolConfig>
+            {
+                ["search"] = new() { Enabled = true, DeferLoading = true },
+            },
+        };
+        if (asRawJson)
+        {
+            ownToolset = new(ownToolset.Json);
+        }
+        AITool hostedTool = new HostedMcpServerTool(
+            "srv",
+            new Uri("https://mcp.example.com/server")
+        );
+
+        return AssertMcpRequestAsync(
+            ownToolsetPlace switch
+            {
+                "before" => new() { Tools = [ownToolset.AsAITool(), hostedTool] },
+                "after" => new() { Tools = [hostedTool, ownToolset.AsAITool()] },
+                _ => new()
+                {
+                    RawRepresentationFactory = _ => new MessageCreateParams()
+                    {
+                        MaxTokens = 1024,
+                        Model = "claude-haiku-4-5",
+                        Messages = [],
+                        Tools = [ownToolset],
+                    },
+                    Tools = [hostedTool],
+                },
+            },
+            expectedTools: """
+            [{
+                "type": "mcp_toolset",
+                "mcp_server_name": "srv",
+                "default_config": { "enabled": false },
+                "configs": { "search": { "enabled": true, "defer_loading": true } }
+            }]
+            """
+        );
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public Task GetResponseAsync_WithHostedMcpServerToolAndOwnToolsetNamingTheTool_NamesTheServerAfterTheTool(
+        bool asRawJson
+    )
+    {
+        HostedMcpServerTool hostedTool = new("srv", new Uri("https://mcp.example.com/server"));
+        BetaToolUnion ownToolset = new BetaMcpToolset(hostedTool.Name);
+        if (asRawJson)
+        {
+            ownToolset = new(ownToolset.Json);
+        }
+
+        return AssertMcpRequestAsync(
+            new() { Tools = [hostedTool, ownToolset.AsAITool()] },
+            expectedTools: """[{ "type": "mcp_toolset", "mcp_server_name": "mcp" }]""",
+            expectedServers: """
+            [{ "name": "mcp", "type": "url", "url": "https://mcp.example.com/server" }]
+            """
+        );
+    }
+
+    [Theory]
+    [InlineData("other", "hosted tool")]
+    [InlineData("mcp", "hosted tool")]
+    [InlineData("mcp", "factory")]
+    public Task GetResponseAsync_WithHostedMcpServerToolAndOwnToolsetForAnotherServer_SendsAToolsetForEach(
+        string otherServer,
+        string otherServerPlace
+    )
+    {
+        BetaToolUnion ownToolset = new BetaMcpToolset(otherServer)
+        {
+            DefaultConfig = new() { DeferLoading = true },
+        };
+        AITool hostedTool = new HostedMcpServerTool(
+            "srv",
+            new Uri("https://mcp.example.com/server")
+        );
+
+        return AssertMcpRequestAsync(
+            otherServerPlace switch
+            {
+                "hosted tool" => new()
+                {
+                    Tools =
+                    [
+                        ownToolset.AsAITool(),
+                        hostedTool,
+                        new HostedMcpServerTool(otherServer, new Uri("https://other.example.com")),
+                    ],
+                },
+                _ => new()
+                {
+                    RawRepresentationFactory = _ => new MessageCreateParams()
+                    {
+                        MaxTokens = 1024,
+                        Model = "claude-haiku-4-5",
+                        Messages = [],
+                        McpServers =
+                        [
+                            new() { Name = otherServer, Url = "https://other.example.com" },
+                        ],
+                        Tools = [ownToolset],
+                    },
+                    Tools = [hostedTool],
+                },
+            },
+            expectedTools: $$"""
+            [
+                {
+                    "type": "mcp_toolset",
+                    "mcp_server_name": "{{otherServer}}",
+                    "default_config": { "defer_loading": true }
+                },
+                { "type": "mcp_toolset", "mcp_server_name": "srv" }
+            ]
+            """,
+            expectedServers: otherServerPlace switch
+            {
+                "hosted tool" => $$"""
+                [
+                    { "name": "srv", "type": "url", "url": "https://mcp.example.com/server" },
+                    { "name": "{{otherServer}}", "type": "url", "url": "https://other.example.com/" }
+                ]
+                """,
+                _ => $$"""
+                [
+                    { "name": "{{otherServer}}", "type": "url", "url": "https://other.example.com" },
+                    { "name": "srv", "type": "url", "url": "https://mcp.example.com/server" }
+                ]
+                """,
+            }
+        );
+    }
+
+    // The API refuses two toolsets for one server. That tells the caller about the conflict, where
+    // leaving one out would turn on tools that AllowedTools doesn't list.
+    [Theory]
+    [InlineData("srv", false)]
+    [InlineData("srv", true)]
+    [InlineData("mcp", false)]
+    public Task GetResponseAsync_WithHostedMcpServerToolAllowedToolsAndOwnToolset_SendsBoth(
+        string ownToolsetServer,
+        bool asRawJson
+    )
+    {
+        BetaToolUnion ownToolset = new BetaMcpToolset(ownToolsetServer)
+        {
+            DefaultConfig = new() { DeferLoading = true },
+        };
+        if (asRawJson)
+        {
+            ownToolset = new(ownToolset.Json);
+        }
+
+        return Assert.ThrowsAsync<AnthropicBadRequestException>(() =>
+            AssertMcpRequestAsync(
+                new()
+                {
+                    Tools =
+                    [
+                        ownToolset.AsAITool(),
+                        new HostedMcpServerTool("srv", new Uri("https://mcp.example.com/server"))
+                        {
+                            AllowedTools = ["search"],
+                        },
+                    ],
+                },
+                expectedTools: $$"""
+                [
+                    {
+                        "type": "mcp_toolset",
+                        "mcp_server_name": "{{ownToolsetServer}}",
+                        "default_config": { "defer_loading": true }
+                    },
+                    {
+                        "type": "mcp_toolset",
+                        "mcp_server_name": "{{ownToolsetServer}}",
+                        "default_config": { "enabled": false },
+                        "configs": { "search": { "enabled": true } }
+                    }
+                ]
+                """,
+                expectedServers: $$"""
+                [{
+                    "name": "{{ownToolsetServer}}",
+                    "type": "url",
+                    "url": "https://mcp.example.com/server"
+                }]
+                """,
+                refusal: "tools: Each MCP server can only be configured once. "
+                    + $"Duplicate server(s): {ownToolsetServer}"
+            )
+        );
+    }
+
+    [Fact]
+    public Task GetResponseAsync_WithHostedMcpServerToolAndOwnToolsetsNamingTheServerAndTheTool_NamesTheServerAfterServerName()
+    {
+        BetaToolUnion serverToolset = new BetaMcpToolset("srv");
+        BetaToolUnion toolToolset = new BetaMcpToolset("mcp");
+
+        return Assert.ThrowsAsync<AnthropicBadRequestException>(() =>
+            AssertMcpRequestAsync(
+                new()
+                {
+                    Tools =
+                    [
+                        new HostedMcpServerTool("srv", new Uri("https://mcp.example.com/server")),
+                        serverToolset.AsAITool(),
+                        toolToolset.AsAITool(),
+                    ],
+                },
+                expectedTools: """
+                [
+                    { "type": "mcp_toolset", "mcp_server_name": "srv" },
+                    { "type": "mcp_toolset", "mcp_server_name": "mcp" }
+                ]
+                """,
+                refusal: "`mcp_toolset` references server 'mcp' which is not defined in `mcp_servers`."
+            )
+        );
+    }
+
+    [Theory]
+    [InlineData("Authorization", "Bearer my-token")]
+    [InlineData("authorization", "bearer my-token")]
+    public Task GetResponseAsync_WithHostedMcpServerToolAndBearerToken_SendsAuthorizationToken(
+        string headerName,
+        string headerValue
+    ) =>
+        AssertMcpRequestAsync(
+            new()
+            {
+                Tools =
+                [
+                    new HostedMcpServerTool("srv", new Uri("https://mcp.example.com/server"))
+                    {
+                        Headers = new Dictionary<string, string> { [headerName] = headerValue },
+                    },
+                ],
+            },
+            expectedTools: """[{ "type": "mcp_toolset", "mcp_server_name": "srv" }]""",
+            expectedServers: """
+            [{
+                "name": "srv",
+                "type": "url",
+                "url": "https://mcp.example.com/server",
+                "authorization_token": "my-token"
+            }]
+            """
+        );
+
+    [Theory]
+    [InlineData("X-Api-Key", "my-secret")]
+    [InlineData("Authorization", "Basic my-secret")]
+    [InlineData("Authorization", "my-secret")]
+    [InlineData("Authorization", "Bearer")]
+    public async Task GetResponseAsync_WithHostedMcpServerToolAndUnsupportedHeader_Throws(
+        string headerName,
+        string headerValue
+    )
+    {
+        AnthropicException exception = await Assert.ThrowsAsync<AnthropicException>(() =>
+            AssertMcpRequestAsync(
+                new()
+                {
+                    Tools =
+                    [
+                        new HostedMcpServerTool("srv", new Uri("https://mcp.example.com/server"))
+                        {
+                            Headers = new Dictionary<string, string> { [headerName] = headerValue },
+                        },
+                    ],
+                },
+                expectedTools: "[]"
+            )
+        );
+
+        Assert.Contains(headerName, exception.Message);
+        Assert.DoesNotContain("my-secret", exception.Message);
+    }
+
+    [Theory]
+    [InlineData(null, null)]
+    [InlineData("search", null)]
+    [InlineData(null, "search")]
+    public Task GetResponseAsync_WithHostedMcpServerToolRequiringApproval_Throws(
+        string? alwaysRequireTool,
+        string? neverRequireTool
+    )
+    {
+        HostedMcpServerToolApprovalMode approvalMode = (alwaysRequireTool, neverRequireTool)
+            is
+            (null, null)
+            ? HostedMcpServerToolApprovalMode.AlwaysRequire
+            : HostedMcpServerToolApprovalMode.RequireSpecific(
+                alwaysRequireTool is null ? null : [alwaysRequireTool],
+                neverRequireTool is null ? null : [neverRequireTool]
+            );
+        BetaToolUnion ownToolset = new BetaMcpToolset("srv");
+
+        return Assert.ThrowsAsync<AnthropicException>(() =>
+            AssertMcpRequestAsync(
+                new()
+                {
+                    Tools =
+                    [
+                        ownToolset.AsAITool(),
+                        new HostedMcpServerTool("srv", new Uri("https://mcp.example.com/server"))
+                        {
+                            ApprovalMode = approvalMode,
+                        },
+                    ],
+                },
+                expectedTools: "[]"
+            )
+        );
+    }
+
+    [Fact]
+    public Task GetResponseAsync_WithHostedMcpServerToolNeverRequiringApproval_SendsRequest() =>
+        AssertMcpRequestAsync(
+            new()
+            {
+                Tools =
+                [
+                    new HostedMcpServerTool("srv", new Uri("https://mcp.example.com/server"))
+                    {
+                        ApprovalMode = HostedMcpServerToolApprovalMode.NeverRequire,
+                    },
+                ],
+            },
+            expectedTools: """[{ "type": "mcp_toolset", "mcp_server_name": "srv" }]"""
+        );
+
+    private async Task AssertMcpRequestAsync(
+        ChatOptions options,
+        string expectedTools,
+        string expectedServers =
+            """[{ "name": "srv", "type": "url", "url": "https://mcp.example.com/server" }]""",
+        string? refusal = null
+    )
+    {
+        VerbatimHttpHandler handler = new(
+            expectedRequest: $$"""
+            {
+                "max_tokens": 1024,
+                "model": "claude-haiku-4-5",
+                "messages": [{
+                    "role": "user",
+                    "content": [{
+                        "type": "text",
+                        "text": "Use the MCP server"
+                    }]
+                }],
+                "mcp_servers": {{expectedServers}},
+                "tools": {{expectedTools}}
+            }
+            """,
+            actualResponse: refusal is null
+                ? """
+                {
+                    "id": "msg_mcp_04",
+                    "type": "message",
+                    "role": "assistant",
+                    "model": "claude-haiku-4-5",
+                    "content": [{
+                        "type": "text",
+                        "text": "Done."
+                    }],
+                    "stop_reason": "end_turn",
+                    "usage": {
+                        "input_tokens": 20,
+                        "output_tokens": 5
+                    }
+                }
+                """
+                : $$"""
+                {
+                    "type": "error",
+                    "error": { "type": "invalid_request_error", "message": "{{refusal}}" }
+                }
+                """
+        )
+        {
+            StatusCode = refusal is null ? HttpStatusCode.OK : HttpStatusCode.BadRequest,
+        };
+
+        await CreateChatClient(handler, "claude-haiku-4-5")
+            .GetResponseAsync("Use the MCP server", options, TestContext.Current.CancellationToken);
     }
 
     [Fact]
@@ -755,8 +1241,18 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
         Assert.NotNull(response);
     }
 
-    [Fact]
-    public async Task GetResponseAsync_McpToolResultBlock_WithError()
+    [Theory]
+    [InlineData("\"Connection timeout\"", "Connection timeout")]
+    [InlineData("""[{ "type": "text", "text": "Connection timeout" }]""", "Connection timeout")]
+    [InlineData(
+        """[{ "type": "text", "text": "Connection timeout" }, { "type": "text", "text": "Gave up" }]""",
+        "Connection timeout\nGave up"
+    )]
+    [InlineData("[]", "")]
+    public async Task GetResponseAsync_McpToolResultBlock_WithError(
+        string content,
+        string expectedMessage
+    )
     {
         VerbatimHttpHandler handler = new(
             expectedRequest: """
@@ -772,7 +1268,7 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
                 }]
             }
             """,
-            actualResponse: """
+            actualResponse: $$"""
             {
                 "id": "msg_mcp_error_01",
                 "type": "message",
@@ -782,7 +1278,7 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
                     "type": "mcp_tool_result",
                     "tool_use_id": "mcp_call_error_1",
                     "is_error": true,
-                    "content": "Connection timeout"
+                    "content": {{content}}
                 }],
                 "stop_reason": "end_turn",
                 "usage": {
@@ -809,7 +1305,7 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
         Assert.Single(mcpResult.Outputs);
 
         ErrorContent errorContent = Assert.IsType<ErrorContent>(mcpResult.Outputs[0]);
-        Assert.Equal("Connection timeout", errorContent.Message);
+        Assert.Equal(expectedMessage, errorContent.Message);
     }
 
     [Fact]
@@ -1694,12 +2190,18 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
                         "text": "Use both tools"
                     }]
                 }],
-                "tools": [{
-                    "type": "code_execution_20250825",
-                    "name": "code_execution"
-                }],
+                "tools": [
+                    {
+                        "type": "code_execution_20250825",
+                        "name": "code_execution"
+                    },
+                    {
+                        "type": "mcp_toolset",
+                        "mcp_server_name": "my-mcp-server"
+                    }
+                ],
                 "mcp_servers": [{
-                    "name": "mcp",
+                    "name": "my-mcp-server",
                     "type": "url",
                     "url": "https://mcp.example.com/server"
                 }]
@@ -1767,12 +2269,18 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
                         "text": "Test"
                     }]
                 }],
-                "tools": [{
-                    "type": "code_execution_20250825",
-                    "name": "code_execution"
-                }],
+                "tools": [
+                    {
+                        "type": "code_execution_20250825",
+                        "name": "code_execution"
+                    },
+                    {
+                        "type": "mcp_toolset",
+                        "mcp_server_name": "my-mcp-server"
+                    }
+                ],
                 "mcp_servers": [{
-                    "name": "mcp",
+                    "name": "my-mcp-server",
                     "type": "url",
                     "url": "https://mcp.example.com/server"
                 }]
@@ -1893,6 +2401,230 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
         Assert.NotNull(capturedUserAgentValues);
         Assert.Contains(capturedUserAgentValues, v => v.Contains("MEAI"));
         Assert.Contains(capturedUserAgentValues, v => v.Contains("AnthropicClient"));
+    }
+
+    [Theory]
+    [InlineData(false, null, "mcp-client-2025-11-20")]
+    [InlineData(true, null, "mcp-client-2025-11-20")]
+    [InlineData(false, "mcp-client-2025-04-04", "mcp-client-2025-04-04")]
+    public async Task GetResponseAsync_SendsMcpCallsAndResultsBack(
+        bool streaming,
+        string? callerBeta,
+        string expectedBeta
+    )
+    {
+        VerbatimHttpHandler firstHandler = new(
+            expectedRequest: "",
+            actualResponse: streaming
+                ? """
+                event: message_start
+                data: {"type":"message_start","message":{"id":"msg_01","type":"message","role":"assistant","model":"claude-haiku-4-5","content":[],"stop_reason":null,"stop_sequence":null,"usage":{"input_tokens":10,"output_tokens":0}}}
+
+                event: content_block_start
+                data: {"type":"content_block_start","index":0,"content_block":{"type":"mcp_tool_use","id":"mcptoolu_01","name":"lookup","server_name":"crm","input":{}}}
+
+                event: content_block_delta
+                data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"{\"name\":\"Acme\"}"}}
+
+                event: content_block_stop
+                data: {"type":"content_block_stop","index":0}
+
+                event: content_block_start
+                data: {"type":"content_block_start","index":1,"content_block":{"type":"mcp_tool_result","tool_use_id":"mcptoolu_01","is_error":false,"content":[{"type":"text","text":"Gold plan"}]}}
+
+                event: content_block_stop
+                data: {"type":"content_block_stop","index":1}
+
+                event: message_delta
+                data: {"type":"message_delta","delta":{"stop_reason":"end_turn","stop_sequence":null},"usage":{"output_tokens":5}}
+
+                event: message_stop
+                data: {"type":"message_stop"}
+
+                """
+                : """
+                {
+                    "id": "msg_01",
+                    "type": "message",
+                    "role": "assistant",
+                    "model": "claude-haiku-4-5",
+                    "content": [
+                        {
+                            "type": "mcp_tool_use",
+                            "id": "mcptoolu_01",
+                            "name": "lookup",
+                            "server_name": "crm",
+                            "input": { "name": "Acme" }
+                        },
+                        {
+                            "type": "mcp_tool_result",
+                            "tool_use_id": "mcptoolu_01",
+                            "is_error": false,
+                            "content": [{ "type": "text", "text": "Gold plan" }]
+                        }
+                    ],
+                    "stop_reason": "end_turn",
+                    "usage": { "input_tokens": 10, "output_tokens": 5 }
+                }
+                """
+        );
+        IChatClient firstClient = CreateChatClient(firstHandler, "claude-haiku-4-5");
+        ChatResponse first = streaming
+            ? await firstClient
+                .GetStreamingResponseAsync(
+                    "Look up Acme",
+                    new(),
+                    TestContext.Current.CancellationToken
+                )
+                .ToChatResponseAsync(TestContext.Current.CancellationToken)
+            : await firstClient.GetResponseAsync(
+                "Look up Acme",
+                new(),
+                TestContext.Current.CancellationToken
+            );
+        McpServerToolCallContent call = Assert.Single(
+            first.Messages[0].Contents.OfType<McpServerToolCallContent>()
+        );
+        Assert.Equal("Acme", call.Arguments?["name"]?.ToString());
+
+        List<string> betas = [];
+        VerbatimHttpHandler secondHandler = new(
+            expectedRequest: """
+            {
+                "model": "claude-haiku-4-5",
+                "messages": [
+                    { "role": "user", "content": [{ "type": "text", "text": "Look up Acme" }] },
+                    {
+                        "role": "assistant",
+                        "content": [
+                            {
+                                "type": "mcp_tool_use",
+                                "id": "mcptoolu_01",
+                                "name": "lookup",
+                                "server_name": "crm",
+                                "input": { "name": "Acme" }
+                            },
+                            {
+                                "type": "mcp_tool_result",
+                                "tool_use_id": "mcptoolu_01",
+                                "is_error": false,
+                                "content": [{ "type": "text", "text": "Gold plan" }]
+                            }
+                        ]
+                    },
+                    { "role": "user", "content": [{ "type": "text", "text": "Thanks" }] }
+                ],
+                "max_tokens": 1024
+            }
+            """,
+            actualResponse: """
+            {
+                "id": "msg_02",
+                "type": "message",
+                "role": "assistant",
+                "model": "claude-haiku-4-5",
+                "content": [{ "type": "text", "text": "Done." }],
+                "stop_reason": "end_turn",
+                "usage": { "input_tokens": 10, "output_tokens": 5 }
+            }
+            """
+        )
+        {
+            OnRequestHeaders = headers => betas.AddRange(headers.GetValues("anthropic-beta")),
+        };
+        ChatOptions options = new();
+        if (callerBeta is not null)
+        {
+            options.RawRepresentationFactory = _ => new MessageCreateParams
+            {
+                MaxTokens = 1024,
+                Messages = [],
+                Model = "claude-haiku-4-5",
+                Betas = [callerBeta],
+            };
+        }
+        await CreateChatClient(secondHandler, "claude-haiku-4-5")
+            .GetResponseAsync(
+                [
+                    new(ChatRole.User, "Look up Acme"),
+                    .. first.Messages,
+                    new(ChatRole.User, "Thanks"),
+                ],
+                options,
+                TestContext.Current.CancellationToken
+            );
+        Assert.Equal(expectedBeta, Assert.Single(betas));
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_AddsNoMcpBetaWhenTheCallerSetsMcpServers()
+    {
+        const string call = """
+            { "type": "mcp_tool_use", "id": "mcptoolu_01", "name": "lookup", "server_name": "crm", "input": {} }
+            """;
+        const string result = """
+            { "type": "mcp_tool_result", "tool_use_id": "mcptoolu_01", "is_error": false, "content": [] }
+            """;
+        bool? hasBetaHeader = null;
+        VerbatimHttpHandler handler = new(
+            expectedRequest: $$"""
+            {
+                "model": "claude-haiku-4-5",
+                "messages": [
+                    { "role": "user", "content": [{ "type": "text", "text": "Look up Acme" }] },
+                    { "role": "assistant", "content": [{{call}}, {{result}}] },
+                    { "role": "user", "content": [{ "type": "text", "text": "Thanks" }] }
+                ],
+                "max_tokens": 1024,
+                "mcp_servers": [{ "name": "crm", "type": "url", "url": "https://mcp.example.com" }]
+            }
+            """,
+            actualResponse: """
+            {
+                "id": "msg_02",
+                "type": "message",
+                "role": "assistant",
+                "model": "claude-haiku-4-5",
+                "content": [{ "type": "text", "text": "Done." }],
+                "stop_reason": "end_turn",
+                "usage": { "input_tokens": 10, "output_tokens": 5 }
+            }
+            """
+        )
+        {
+            OnRequestHeaders = headers => hasBetaHeader = headers.Contains("anthropic-beta"),
+        };
+        ChatOptions options = new()
+        {
+            RawRepresentationFactory = _ => new MessageCreateParams
+            {
+                MaxTokens = 1024,
+                Messages = [],
+                Model = "claude-haiku-4-5",
+                McpServers = [new() { Name = "crm", Url = "https://mcp.example.com" }],
+            },
+        };
+        ToolCallContent callContent = new("mcptoolu_01")
+        {
+            AdditionalProperties = new() { ["anthropic:server_tool_block"] = call },
+        };
+        ToolResultContent resultContent = new("mcptoolu_01")
+        {
+            AdditionalProperties = new() { ["anthropic:server_tool_block"] = result },
+        };
+
+        await CreateChatClient(handler, "claude-haiku-4-5")
+            .GetResponseAsync(
+                [
+                    new(ChatRole.User, "Look up Acme"),
+                    new(ChatRole.Assistant, [callContent, resultContent]),
+                    new(ChatRole.User, "Thanks"),
+                ],
+                options,
+                TestContext.Current.CancellationToken
+            );
+
+        Assert.False(hasBetaHeader);
     }
 
     [Fact]

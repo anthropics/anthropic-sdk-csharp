@@ -17,6 +17,7 @@ public class WorkspaceListParamsTest : TestBase
             IncludeArchived = true,
             IncludeDefault = true,
             Limit = 1,
+            UserProfileIds = ["string"],
         };
 
         string expectedAfterID = "after_id";
@@ -25,6 +26,7 @@ public class WorkspaceListParamsTest : TestBase
         bool expectedIncludeArchived = true;
         bool expectedIncludeDefault = true;
         long expectedLimit = 1;
+        List<string> expectedUserProfileIds = ["string"];
 
         Assert.Equal(expectedAfterID, parameters.AfterID);
         Assert.Equal(expectedBeforeID, parameters.BeforeID);
@@ -37,6 +39,12 @@ public class WorkspaceListParamsTest : TestBase
         Assert.Equal(expectedIncludeArchived, parameters.IncludeArchived);
         Assert.Equal(expectedIncludeDefault, parameters.IncludeDefault);
         Assert.Equal(expectedLimit, parameters.Limit);
+        Assert.NotNull(parameters.UserProfileIds);
+        Assert.Equal(expectedUserProfileIds.Count, parameters.UserProfileIds.Count);
+        for (int i = 0; i < expectedUserProfileIds.Count; i++)
+        {
+            Assert.Equal(expectedUserProfileIds[i], parameters.UserProfileIds[i]);
+        }
     }
 
     [Fact]
@@ -56,6 +64,8 @@ public class WorkspaceListParamsTest : TestBase
         Assert.False(parameters.RawQueryData.ContainsKey("include_default"));
         Assert.Null(parameters.Limit);
         Assert.False(parameters.RawQueryData.ContainsKey("limit"));
+        Assert.Null(parameters.UserProfileIds);
+        Assert.False(parameters.RawQueryData.ContainsKey("user_profile_ids"));
     }
 
     [Fact]
@@ -70,6 +80,7 @@ public class WorkspaceListParamsTest : TestBase
             IncludeArchived = null,
             IncludeDefault = null,
             Limit = null,
+            UserProfileIds = null,
         };
 
         Assert.Null(parameters.AfterID);
@@ -84,6 +95,8 @@ public class WorkspaceListParamsTest : TestBase
         Assert.False(parameters.RawQueryData.ContainsKey("include_default"));
         Assert.Null(parameters.Limit);
         Assert.False(parameters.RawQueryData.ContainsKey("limit"));
+        Assert.Null(parameters.UserProfileIds);
+        Assert.False(parameters.RawQueryData.ContainsKey("user_profile_ids"));
     }
 
     [Fact]
@@ -97,6 +110,7 @@ public class WorkspaceListParamsTest : TestBase
             IncludeArchived = true,
             IncludeDefault = true,
             Limit = 1,
+            UserProfileIds = ["string"],
         } with
         {
             // Null should be interpreted as omitted for these properties
@@ -106,6 +120,7 @@ public class WorkspaceListParamsTest : TestBase
             IncludeArchived = null,
             IncludeDefault = null,
             Limit = null,
+            UserProfileIds = null,
         };
 
         Assert.Null(parameters.AfterID);
@@ -120,6 +135,8 @@ public class WorkspaceListParamsTest : TestBase
         Assert.False(parameters.RawQueryData.ContainsKey("include_default"));
         Assert.Null(parameters.Limit);
         Assert.False(parameters.RawQueryData.ContainsKey("limit"));
+        Assert.Null(parameters.UserProfileIds);
+        Assert.False(parameters.RawQueryData.ContainsKey("user_profile_ids"));
     }
 
     [Fact]
@@ -133,6 +150,7 @@ public class WorkspaceListParamsTest : TestBase
             IncludeArchived = true,
             IncludeDefault = true,
             Limit = 1,
+            UserProfileIds = ["string"],
         };
 
         var url = parameters.Url(new() { ApiKey = "my-anthropic-api-key" });
@@ -140,7 +158,7 @@ public class WorkspaceListParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.anthropic.com/v1/organizations/workspaces?after_id=after_id&before_id=before_id&ids%5b%5d=string&include_archived=true&include_default=true&limit=1"
+                    "https://api.anthropic.com/v1/organizations/workspaces?after_id=after_id&before_id=before_id&ids%5B%5D=string&include_archived=true&include_default=true&limit=1&user_profile_ids%5B%5D=string"
                 ),
                 url
             )
@@ -158,6 +176,7 @@ public class WorkspaceListParamsTest : TestBase
             IncludeArchived = true,
             IncludeDefault = true,
             Limit = 1,
+            UserProfileIds = ["string"],
         };
 
         WorkspaceListParams copied = new(parameters);

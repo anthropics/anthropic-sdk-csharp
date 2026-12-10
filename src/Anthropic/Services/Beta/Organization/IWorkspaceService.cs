@@ -5,11 +5,11 @@ using Anthropic.Core;
 using Anthropic.Models;
 using Anthropic.Models.Beta.Organization;
 using Anthropic.Models.Beta.Organization.ExternalStorage;
-using Anthropic.Models.Beta.Organization.Workspaces;
 using Anthropic.Models.Organization;
 using Anthropic.Models.Organization.ExternalKeys;
+using Anthropic.Models.Organization.Workspaces;
 using Anthropic.Models.UserProfiles;
-using OrganizationWorkspaces = Anthropic.Models.Organization.Workspaces;
+using OrganizationWorkspaces = Anthropic.Models.Beta.Organization.Workspaces;
 using Workspaces = Anthropic.Services.Beta.Organization.Workspaces;
 
 namespace Anthropic.Services.Beta.Organization;
@@ -44,42 +44,44 @@ public interface IWorkspaceService
     /// Create Workspace
     /// </summary>
     /// <exception cref="AnthropicBetaApprovalRequiredException"/>
+    /// <exception cref="AnthropicBaaConfirmationRequiredException"/>
     /// <exception cref="AnthropicExternalKeyValidationFailedException"/>
     /// <exception cref="AnthropicExternalKeyValidationTimedOutException"/>
     /// <exception cref="AnthropicBetaExternalStorageNotAvailableException"/>
     /// <exception cref="AnthropicBetaGrantRequiredException"/>
     /// <exception cref="AnthropicBetaHumanReviewNotAvailableException"/>
-    /// <exception cref="AnthropicBetaHumanReviewOnWithExternalStorageException"/>
+    /// <exception cref="OrganizationWorkspaces::AnthropicBetaHumanReviewOnWithExternalStorageException"/>
     /// <exception cref="AnthropicBetaInvalidStorageArnException"/>
-    /// <exception cref="OrganizationWorkspaces::AnthropicKeyProfileMismatchException"/>
+    /// <exception cref="AnthropicKeyProfileMismatchException"/>
     /// <exception cref="AnthropicBetaOrganizationNotEligibleException"/>
+    /// <exception cref="AnthropicBetaStorageCapacityReachedException"/>
     /// <exception cref="AnthropicBetaStorageNotAttachableException"/>
-    /// <exception cref="OrganizationWorkspaces::AnthropicStorageProfileMismatchException"/>
+    /// <exception cref="AnthropicStorageProfileMismatchException"/>
     /// <exception cref="AnthropicBetaStorageVerificationFailedException"/>
-    /// <exception cref="AnthropicBetaTranscriptsStorageRequiredException"/>
+    /// <exception cref="OrganizationWorkspaces::AnthropicBetaTranscriptsStorageRequiredException"/>
     /// <exception cref="AnthropicUserProfileNotFoundException"/>
-    /// <exception cref="OrganizationWorkspaces::AnthropicWorkspacePolicyViolationException"/>
+    /// <exception cref="AnthropicWorkspacePolicyViolationException"/>
     /// <exception cref="AnthropicSandboxEgressRestrictedException"/>
     /// <exception cref="AnthropicExternalKeyChangedException"/>
     /// <exception cref="AnthropicBetaAuthorizationCheckUnavailableException"/>
-    /// <exception cref="OrganizationWorkspaces::AnthropicWorkspaceCreatedIncompleteException"/>
-    Task<BetaWorkspace> Create(
-        WorkspaceCreateParams parameters,
+    /// <exception cref="AnthropicWorkspaceCreatedIncompleteException"/>
+    Task<OrganizationWorkspaces::BetaWorkspace> Create(
+        OrganizationWorkspaces::WorkspaceCreateParams parameters,
         CancellationToken cancellationToken = default
     );
 
     /// <summary>
     /// Get Workspace
     /// </summary>
-    Task<BetaWorkspace> Retrieve(
-        WorkspaceRetrieveParams parameters,
+    Task<OrganizationWorkspaces::BetaWorkspace> Retrieve(
+        OrganizationWorkspaces::WorkspaceRetrieveParams parameters,
         CancellationToken cancellationToken = default
     );
 
-    /// <inheritdoc cref="Retrieve(WorkspaceRetrieveParams, CancellationToken)"/>
-    Task<BetaWorkspace> Retrieve(
+    /// <inheritdoc cref="Retrieve(OrganizationWorkspaces::WorkspaceRetrieveParams, CancellationToken)"/>
+    Task<OrganizationWorkspaces::BetaWorkspace> Retrieve(
         string workspaceID,
-        WorkspaceRetrieveParams? parameters = null,
+        OrganizationWorkspaces::WorkspaceRetrieveParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 
@@ -87,46 +89,49 @@ public interface IWorkspaceService
     /// Update Workspace
     /// </summary>
     /// <exception cref="AnthropicBetaApprovalRequiredException"/>
+    /// <exception cref="AnthropicBaaConfirmationRequiredException"/>
     /// <exception cref="AnthropicExternalKeyValidationFailedException"/>
     /// <exception cref="AnthropicExternalKeyValidationTimedOutException"/>
     /// <exception cref="AnthropicBetaExternalStorageNotAvailableException"/>
     /// <exception cref="AnthropicBetaGrantRequiredException"/>
     /// <exception cref="AnthropicBetaHumanReviewNotAvailableException"/>
-    /// <exception cref="AnthropicBetaHumanReviewOnWithExternalStorageException"/>
+    /// <exception cref="OrganizationWorkspaces::AnthropicBetaHumanReviewOnWithExternalStorageException"/>
     /// <exception cref="AnthropicBetaInvalidStorageArnException"/>
-    /// <exception cref="OrganizationWorkspaces::AnthropicKeyProfileMismatchException"/>
+    /// <exception cref="AnthropicKeyProfileMismatchException"/>
     /// <exception cref="AnthropicBetaOrganizationNotEligibleException"/>
     /// <exception cref="AnthropicBetaStorageAttachLimitReachedException"/>
+    /// <exception cref="AnthropicBetaStorageCapacityReachedException"/>
     /// <exception cref="AnthropicBetaStorageNotAttachableException"/>
-    /// <exception cref="OrganizationWorkspaces::AnthropicStorageProfileMismatchException"/>
+    /// <exception cref="AnthropicStorageProfileMismatchException"/>
     /// <exception cref="AnthropicBetaStorageProfileStillRequiredException"/>
     /// <exception cref="AnthropicBetaStorageVerificationFailedException"/>
-    /// <exception cref="AnthropicBetaTranscriptsStorageRequiredException"/>
+    /// <exception cref="OrganizationWorkspaces::AnthropicBetaTranscriptsStorageRequiredException"/>
+    /// <exception cref="AnthropicUserProfileClearedException"/>
     /// <exception cref="AnthropicUserProfileNotFoundException"/>
-    /// <exception cref="OrganizationWorkspaces::AnthropicWorkspacePolicyViolationException"/>
+    /// <exception cref="AnthropicWorkspacePolicyViolationException"/>
     /// <exception cref="AnthropicSandboxEgressRestrictedException"/>
     /// <exception cref="AnthropicExternalKeyChangedException"/>
     /// <exception cref="AnthropicBetaStorageChangedConcurrentlyException"/>
-    /// <exception cref="AnthropicBetaWorkspaceChangedConcurrentlyException"/>
+    /// <exception cref="OrganizationWorkspaces::AnthropicBetaWorkspaceChangedConcurrentlyException"/>
     /// <exception cref="AnthropicBetaAuthorizationCheckUnavailableException"/>
     /// <exception cref="AnthropicChangeOutcomeUnknownException"/>
-    Task<BetaWorkspace> Update(
-        WorkspaceUpdateParams parameters,
+    Task<OrganizationWorkspaces::BetaWorkspace> Update(
+        OrganizationWorkspaces::WorkspaceUpdateParams parameters,
         CancellationToken cancellationToken = default
     );
 
-    /// <inheritdoc cref="Update(WorkspaceUpdateParams, CancellationToken)"/>
-    Task<BetaWorkspace> Update(
+    /// <inheritdoc cref="Update(OrganizationWorkspaces::WorkspaceUpdateParams, CancellationToken)"/>
+    Task<OrganizationWorkspaces::BetaWorkspace> Update(
         string workspaceID,
-        WorkspaceUpdateParams? parameters = null,
+        OrganizationWorkspaces::WorkspaceUpdateParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 
     /// <summary>
     /// List Workspaces
     /// </summary>
-    Task<WorkspaceListPage> List(
-        WorkspaceListParams? parameters = null,
+    Task<OrganizationWorkspaces::WorkspaceListPage> List(
+        OrganizationWorkspaces::WorkspaceListParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 
@@ -134,16 +139,16 @@ public interface IWorkspaceService
     /// Archive Workspace
     /// </summary>
     /// <exception cref="AnthropicSandboxEgressRestrictedException"/>
-    /// <exception cref="OrganizationWorkspaces::AnthropicStorageAttachedDuringArchiveException"/>
-    Task<BetaWorkspace> Archive(
-        WorkspaceArchiveParams parameters,
+    /// <exception cref="AnthropicStorageAttachedDuringArchiveException"/>
+    Task<OrganizationWorkspaces::BetaWorkspace> Archive(
+        OrganizationWorkspaces::WorkspaceArchiveParams parameters,
         CancellationToken cancellationToken = default
     );
 
-    /// <inheritdoc cref="Archive(WorkspaceArchiveParams, CancellationToken)"/>
-    Task<BetaWorkspace> Archive(
+    /// <inheritdoc cref="Archive(OrganizationWorkspaces::WorkspaceArchiveParams, CancellationToken)"/>
+    Task<OrganizationWorkspaces::BetaWorkspace> Archive(
         string workspaceID,
-        WorkspaceArchiveParams? parameters = null,
+        OrganizationWorkspaces::WorkspaceArchiveParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 }
@@ -169,67 +174,67 @@ public interface IWorkspaceServiceWithRawResponse
 
     /// <summary>
     /// Returns a raw HTTP response for <c>post /v1/organizations/workspaces</c>, but is otherwise the
-    /// same as <see cref="IWorkspaceService.Create(WorkspaceCreateParams, CancellationToken)"/>.
+    /// same as <see cref="IWorkspaceService.Create(OrganizationWorkspaces::WorkspaceCreateParams, CancellationToken)"/>.
     /// </summary>
-    Task<HttpResponse<BetaWorkspace>> Create(
-        WorkspaceCreateParams parameters,
+    Task<HttpResponse<OrganizationWorkspaces::BetaWorkspace>> Create(
+        OrganizationWorkspaces::WorkspaceCreateParams parameters,
         CancellationToken cancellationToken = default
     );
 
     /// <summary>
     /// Returns a raw HTTP response for <c>get /v1/organizations/workspaces/{workspace_id}</c>, but is otherwise the
-    /// same as <see cref="IWorkspaceService.Retrieve(WorkspaceRetrieveParams, CancellationToken)"/>.
+    /// same as <see cref="IWorkspaceService.Retrieve(OrganizationWorkspaces::WorkspaceRetrieveParams, CancellationToken)"/>.
     /// </summary>
-    Task<HttpResponse<BetaWorkspace>> Retrieve(
-        WorkspaceRetrieveParams parameters,
+    Task<HttpResponse<OrganizationWorkspaces::BetaWorkspace>> Retrieve(
+        OrganizationWorkspaces::WorkspaceRetrieveParams parameters,
         CancellationToken cancellationToken = default
     );
 
-    /// <inheritdoc cref="Retrieve(WorkspaceRetrieveParams, CancellationToken)"/>
-    Task<HttpResponse<BetaWorkspace>> Retrieve(
+    /// <inheritdoc cref="Retrieve(OrganizationWorkspaces::WorkspaceRetrieveParams, CancellationToken)"/>
+    Task<HttpResponse<OrganizationWorkspaces::BetaWorkspace>> Retrieve(
         string workspaceID,
-        WorkspaceRetrieveParams? parameters = null,
+        OrganizationWorkspaces::WorkspaceRetrieveParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 
     /// <summary>
     /// Returns a raw HTTP response for <c>post /v1/organizations/workspaces/{workspace_id}</c>, but is otherwise the
-    /// same as <see cref="IWorkspaceService.Update(WorkspaceUpdateParams, CancellationToken)"/>.
+    /// same as <see cref="IWorkspaceService.Update(OrganizationWorkspaces::WorkspaceUpdateParams, CancellationToken)"/>.
     /// </summary>
-    Task<HttpResponse<BetaWorkspace>> Update(
-        WorkspaceUpdateParams parameters,
+    Task<HttpResponse<OrganizationWorkspaces::BetaWorkspace>> Update(
+        OrganizationWorkspaces::WorkspaceUpdateParams parameters,
         CancellationToken cancellationToken = default
     );
 
-    /// <inheritdoc cref="Update(WorkspaceUpdateParams, CancellationToken)"/>
-    Task<HttpResponse<BetaWorkspace>> Update(
+    /// <inheritdoc cref="Update(OrganizationWorkspaces::WorkspaceUpdateParams, CancellationToken)"/>
+    Task<HttpResponse<OrganizationWorkspaces::BetaWorkspace>> Update(
         string workspaceID,
-        WorkspaceUpdateParams? parameters = null,
+        OrganizationWorkspaces::WorkspaceUpdateParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 
     /// <summary>
     /// Returns a raw HTTP response for <c>get /v1/organizations/workspaces</c>, but is otherwise the
-    /// same as <see cref="IWorkspaceService.List(WorkspaceListParams?, CancellationToken)"/>.
+    /// same as <see cref="IWorkspaceService.List(OrganizationWorkspaces::WorkspaceListParams?, CancellationToken)"/>.
     /// </summary>
-    Task<HttpResponse<WorkspaceListPage>> List(
-        WorkspaceListParams? parameters = null,
+    Task<HttpResponse<OrganizationWorkspaces::WorkspaceListPage>> List(
+        OrganizationWorkspaces::WorkspaceListParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 
     /// <summary>
     /// Returns a raw HTTP response for <c>post /v1/organizations/workspaces/{workspace_id}/archive</c>, but is otherwise the
-    /// same as <see cref="IWorkspaceService.Archive(WorkspaceArchiveParams, CancellationToken)"/>.
+    /// same as <see cref="IWorkspaceService.Archive(OrganizationWorkspaces::WorkspaceArchiveParams, CancellationToken)"/>.
     /// </summary>
-    Task<HttpResponse<BetaWorkspace>> Archive(
-        WorkspaceArchiveParams parameters,
+    Task<HttpResponse<OrganizationWorkspaces::BetaWorkspace>> Archive(
+        OrganizationWorkspaces::WorkspaceArchiveParams parameters,
         CancellationToken cancellationToken = default
     );
 
-    /// <inheritdoc cref="Archive(WorkspaceArchiveParams, CancellationToken)"/>
-    Task<HttpResponse<BetaWorkspace>> Archive(
+    /// <inheritdoc cref="Archive(OrganizationWorkspaces::WorkspaceArchiveParams, CancellationToken)"/>
+    Task<HttpResponse<OrganizationWorkspaces::BetaWorkspace>> Archive(
         string workspaceID,
-        WorkspaceArchiveParams? parameters = null,
+        OrganizationWorkspaces::WorkspaceArchiveParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 }

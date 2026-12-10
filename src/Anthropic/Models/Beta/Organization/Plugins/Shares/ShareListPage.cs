@@ -13,12 +13,38 @@ namespace Anthropic.Models.Beta.Organization.Plugins.Shares;
 /// <summary>
 /// A single page from the paginated endpoint that <see cref="IShareService.List(ShareListParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class ShareListPage(
-    IShareServiceWithRawResponse service,
-    ShareListParams parameters,
-    ShareListPageResponse response
-) : IPage<BetaPluginShare>
+public sealed class ShareListPage : IPage<BetaPluginShare>
 {
+    readonly ShareListParams parameters;
+    readonly ShareListPageResponse response;
+    readonly Func<ShareListParams, CancellationToken, Task<ShareListPage>> getPage;
+
+    public ShareListPage(
+        IShareServiceWithRawResponse service,
+        ShareListParams parameters,
+        ShareListPageResponse response
+    )
+        : this(
+            parameters,
+            response,
+            async (next, token) =>
+            {
+                using var nextResponse = await service.List(next, token).ConfigureAwait(false);
+                return await nextResponse.Deserialize(token).ConfigureAwait(false);
+            }
+        ) { }
+
+    internal ShareListPage(
+        ShareListParams parameters,
+        ShareListPageResponse response,
+        Func<ShareListParams, CancellationToken, Task<ShareListPage>> getPage
+    )
+    {
+        this.parameters = parameters;
+        this.response = response;
+        this.getPage = getPage;
+    }
+
     /// <inheritdoc/>
     public IReadOnlyList<BetaPluginShare> Items
     {
@@ -50,10 +76,8 @@ public sealed class ShareListPage(
     {
         var nextCursor =
             response.NextPage ?? throw new InvalidOperationException("Cannot request next page");
-        using var nextResponse = await service
-            .List(parameters with { Page = nextCursor }, cancellationToken)
+        return await getPage(parameters with { Page = nextCursor }, cancellationToken)
             .ConfigureAwait(false);
-        return await nextResponse.Deserialize(cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

@@ -18,9 +18,9 @@ namespace Anthropic.Models.Beta.Organization.ClaudeCode.ManagedSettings.RbacGrou
 public sealed record class BetaClaudeCodeRbacGroupDefaultManagedSettings : JsonModel
 {
     /// <summary>
-    /// The default settings document, or `null` if none are set or the stored document
-    /// is damaged and can no longer be read. To tell these apart, `updated_at` is
-    /// `null` only when none are set. Replacing a damaged document fixes this.
+    /// The default settings document, or `null` if none are set or the document can
+    /// no longer be read. To tell these apart, `updated_at` is `null` only when none
+    /// are set. An unreadable document stays `null` until it is replaced.
     /// </summary>
     public required IReadOnlyDictionary<string, JsonElement>? Settings
     {
