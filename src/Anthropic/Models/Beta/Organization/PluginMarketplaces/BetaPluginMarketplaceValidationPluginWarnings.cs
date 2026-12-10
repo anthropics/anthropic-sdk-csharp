@@ -30,7 +30,7 @@ public sealed record class BetaPluginMarketplaceValidationPluginWarnings : JsonM
     }
 
     /// <summary>
-    /// The parts of the plugin a synchronization would leave out.
+    /// The plugin's warnings.
     /// </summary>
     public required IReadOnlyList<BetaPluginMarketplaceValidationPluginWarning> Warnings
     {
