@@ -519,6 +519,7 @@ public static class AnthropicBetaClientExtensions
                             case BetaMcpToolResultBlock:
                             case BetaToolSearchToolResultBlock:
                             case BetaContainerUploadBlock:
+                            case BetaFallbackBlock:
                                 contents.Add(
                                     keeper.Keep(
                                         ContentBlockValueToAIContent(
@@ -1584,9 +1585,7 @@ public static class AnthropicBetaClientExtensions
                         };
 
                         // Ensure code execution tool is present
-                        bool hasCodeExecutionTool =
-                            createdTools?.Any(t => t.Value is BetaCodeExecutionTool20250825)
-                            == true;
+                        bool hasCodeExecutionTool = createdTools?.Any(IsCodeExecution) == true;
                         if (!hasCodeExecutionTool)
                         {
                             (betaHeaders ??= []).Add("code-execution-2025-08-25");
@@ -1750,6 +1749,13 @@ public static class AnthropicBetaClientExtensions
             // Merge the MEAI user-agent header with existing headers
             return AddMeaiHeaders(createParams);
         }
+
+        private static bool IsCodeExecution(BetaToolUnion tool) =>
+            tool.Value
+                is BetaCodeExecutionTool20250522
+                    or BetaCodeExecutionTool20250825
+                    or BetaCodeExecutionTool20260120
+                    or BetaCodeExecutionTool20260521;
 
         /// <summary>
         /// The adaptive thinking configuration for <paramref name="output"/>. Models that take adaptive
