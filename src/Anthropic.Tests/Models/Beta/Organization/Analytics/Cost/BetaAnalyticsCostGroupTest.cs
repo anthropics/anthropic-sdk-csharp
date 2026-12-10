@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Text.Json;
 using Anthropic.Core;
 using Anthropic.Models.Beta.Organization.Analytics;
@@ -22,6 +23,7 @@ public class BetaAnalyticsCostGroupTest : TestBase
             ActorType = BetaAnalyticsActorType.UserActor,
             AgentID = "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
             ApiKeyID = "apikey_01BcDeFgHjKmNpQrStUvWxYz",
+            ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
             ClaudeTagCategory = BetaAnalyticsClaudeTagCategory.Dm,
             ClaudeTagUserID = "U0123ABCDEF",
             ContextWindow = BetaAnalyticsContextWindow.From0To200k,
@@ -37,10 +39,16 @@ public class BetaAnalyticsCostGroupTest : TestBase
             SessionID = "sesn_0187kPDyNCwibNNvfaPEApCJ",
             SlackChannelID = "C0123ABCDEF",
             Speed = BetaAnalyticsSpeed.Fast,
+            Tags = new Dictionary<string, IReadOnlyDictionary<string, string?>>()
+            {
+                {
+                    "foo",
+                    new Dictionary<string, string?>() { { "foo", "string" } }
+                },
+            },
             TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
             UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
             WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
-            ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
         };
 
         BetaAnalyticsActor expectedActor = new BetaAnalyticsReportUserActor()
@@ -54,6 +62,7 @@ public class BetaAnalyticsCostGroupTest : TestBase
             BetaAnalyticsActorType.UserActor;
         string expectedAgentID = "agent_01VHd3EAGJ6PLkP9LM7DDu3f";
         string expectedApiKeyID = "apikey_01BcDeFgHjKmNpQrStUvWxYz";
+        string expectedClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH";
         ApiEnum<string, BetaAnalyticsClaudeTagCategory> expectedClaudeTagCategory =
             BetaAnalyticsClaudeTagCategory.Dm;
         string expectedClaudeTagUserID = "U0123ABCDEF";
@@ -74,16 +83,23 @@ public class BetaAnalyticsCostGroupTest : TestBase
         string expectedSessionID = "sesn_0187kPDyNCwibNNvfaPEApCJ";
         string expectedSlackChannelID = "C0123ABCDEF";
         ApiEnum<string, BetaAnalyticsSpeed> expectedSpeed = BetaAnalyticsSpeed.Fast;
+        Dictionary<string, Dictionary<string, string?>> expectedTags = new()
+        {
+            {
+                "foo",
+                new Dictionary<string, string?>() { { "foo", "string" } }
+            },
+        };
         ApiEnum<string, BetaAnalyticsTokenType> expectedTokenType =
             BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens;
         string expectedUserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi";
         string expectedWorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx";
-        string expectedClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH";
 
         Assert.Equal(expectedActor, model.Actor);
         Assert.Equal(expectedActorType, model.ActorType);
         Assert.Equal(expectedAgentID, model.AgentID);
         Assert.Equal(expectedApiKeyID, model.ApiKeyID);
+        Assert.Equal(expectedClaudeProjectID, model.ClaudeProjectID);
         Assert.Equal(expectedClaudeTagCategory, model.ClaudeTagCategory);
         Assert.Equal(expectedClaudeTagUserID, model.ClaudeTagUserID);
         Assert.Equal(expectedContextWindow, model.ContextWindow);
@@ -99,10 +115,23 @@ public class BetaAnalyticsCostGroupTest : TestBase
         Assert.Equal(expectedSessionID, model.SessionID);
         Assert.Equal(expectedSlackChannelID, model.SlackChannelID);
         Assert.Equal(expectedSpeed, model.Speed);
+        Assert.NotNull(model.Tags);
+        Assert.Equal(expectedTags.Count, model.Tags.Count);
+        foreach (var item in expectedTags)
+        {
+            Assert.True(model.Tags.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(value.Count, model.Tags[item.Key].Count);
+            foreach (var item1 in value)
+            {
+                Assert.True(model.Tags[item.Key].TryGetValue(item1.Key, out var value1));
+
+                Assert.Equal(value1, model.Tags[item.Key][item1.Key]);
+            }
+        }
         Assert.Equal(expectedTokenType, model.TokenType);
         Assert.Equal(expectedUserProfileID, model.UserProfileID);
         Assert.Equal(expectedWorkspaceID, model.WorkspaceID);
-        Assert.Equal(expectedClaudeProjectID, model.ClaudeProjectID);
     }
 
     [Fact]
@@ -120,6 +149,7 @@ public class BetaAnalyticsCostGroupTest : TestBase
             ActorType = BetaAnalyticsActorType.UserActor,
             AgentID = "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
             ApiKeyID = "apikey_01BcDeFgHjKmNpQrStUvWxYz",
+            ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
             ClaudeTagCategory = BetaAnalyticsClaudeTagCategory.Dm,
             ClaudeTagUserID = "U0123ABCDEF",
             ContextWindow = BetaAnalyticsContextWindow.From0To200k,
@@ -135,10 +165,16 @@ public class BetaAnalyticsCostGroupTest : TestBase
             SessionID = "sesn_0187kPDyNCwibNNvfaPEApCJ",
             SlackChannelID = "C0123ABCDEF",
             Speed = BetaAnalyticsSpeed.Fast,
+            Tags = new Dictionary<string, IReadOnlyDictionary<string, string?>>()
+            {
+                {
+                    "foo",
+                    new Dictionary<string, string?>() { { "foo", "string" } }
+                },
+            },
             TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
             UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
             WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
-            ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -165,6 +201,7 @@ public class BetaAnalyticsCostGroupTest : TestBase
             ActorType = BetaAnalyticsActorType.UserActor,
             AgentID = "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
             ApiKeyID = "apikey_01BcDeFgHjKmNpQrStUvWxYz",
+            ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
             ClaudeTagCategory = BetaAnalyticsClaudeTagCategory.Dm,
             ClaudeTagUserID = "U0123ABCDEF",
             ContextWindow = BetaAnalyticsContextWindow.From0To200k,
@@ -180,10 +217,16 @@ public class BetaAnalyticsCostGroupTest : TestBase
             SessionID = "sesn_0187kPDyNCwibNNvfaPEApCJ",
             SlackChannelID = "C0123ABCDEF",
             Speed = BetaAnalyticsSpeed.Fast,
+            Tags = new Dictionary<string, IReadOnlyDictionary<string, string?>>()
+            {
+                {
+                    "foo",
+                    new Dictionary<string, string?>() { { "foo", "string" } }
+                },
+            },
             TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
             UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
             WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
-            ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -204,6 +247,7 @@ public class BetaAnalyticsCostGroupTest : TestBase
             BetaAnalyticsActorType.UserActor;
         string expectedAgentID = "agent_01VHd3EAGJ6PLkP9LM7DDu3f";
         string expectedApiKeyID = "apikey_01BcDeFgHjKmNpQrStUvWxYz";
+        string expectedClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH";
         ApiEnum<string, BetaAnalyticsClaudeTagCategory> expectedClaudeTagCategory =
             BetaAnalyticsClaudeTagCategory.Dm;
         string expectedClaudeTagUserID = "U0123ABCDEF";
@@ -224,16 +268,23 @@ public class BetaAnalyticsCostGroupTest : TestBase
         string expectedSessionID = "sesn_0187kPDyNCwibNNvfaPEApCJ";
         string expectedSlackChannelID = "C0123ABCDEF";
         ApiEnum<string, BetaAnalyticsSpeed> expectedSpeed = BetaAnalyticsSpeed.Fast;
+        Dictionary<string, Dictionary<string, string?>> expectedTags = new()
+        {
+            {
+                "foo",
+                new Dictionary<string, string?>() { { "foo", "string" } }
+            },
+        };
         ApiEnum<string, BetaAnalyticsTokenType> expectedTokenType =
             BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens;
         string expectedUserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi";
         string expectedWorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx";
-        string expectedClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH";
 
         Assert.Equal(expectedActor, deserialized.Actor);
         Assert.Equal(expectedActorType, deserialized.ActorType);
         Assert.Equal(expectedAgentID, deserialized.AgentID);
         Assert.Equal(expectedApiKeyID, deserialized.ApiKeyID);
+        Assert.Equal(expectedClaudeProjectID, deserialized.ClaudeProjectID);
         Assert.Equal(expectedClaudeTagCategory, deserialized.ClaudeTagCategory);
         Assert.Equal(expectedClaudeTagUserID, deserialized.ClaudeTagUserID);
         Assert.Equal(expectedContextWindow, deserialized.ContextWindow);
@@ -249,10 +300,23 @@ public class BetaAnalyticsCostGroupTest : TestBase
         Assert.Equal(expectedSessionID, deserialized.SessionID);
         Assert.Equal(expectedSlackChannelID, deserialized.SlackChannelID);
         Assert.Equal(expectedSpeed, deserialized.Speed);
+        Assert.NotNull(deserialized.Tags);
+        Assert.Equal(expectedTags.Count, deserialized.Tags.Count);
+        foreach (var item in expectedTags)
+        {
+            Assert.True(deserialized.Tags.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(value.Count, deserialized.Tags[item.Key].Count);
+            foreach (var item1 in value)
+            {
+                Assert.True(deserialized.Tags[item.Key].TryGetValue(item1.Key, out var value1));
+
+                Assert.Equal(value1, deserialized.Tags[item.Key][item1.Key]);
+            }
+        }
         Assert.Equal(expectedTokenType, deserialized.TokenType);
         Assert.Equal(expectedUserProfileID, deserialized.UserProfileID);
         Assert.Equal(expectedWorkspaceID, deserialized.WorkspaceID);
-        Assert.Equal(expectedClaudeProjectID, deserialized.ClaudeProjectID);
     }
 
     [Fact]
@@ -270,45 +334,7 @@ public class BetaAnalyticsCostGroupTest : TestBase
             ActorType = BetaAnalyticsActorType.UserActor,
             AgentID = "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
             ApiKeyID = "apikey_01BcDeFgHjKmNpQrStUvWxYz",
-            ClaudeTagCategory = BetaAnalyticsClaudeTagCategory.Dm,
-            ClaudeTagUserID = "U0123ABCDEF",
-            ContextWindow = BetaAnalyticsContextWindow.From0To200k,
-            CostType = BetaAnalyticsGroupedCostType.Tokens,
-            DeploymentID = "depl_01JFC6ihzZHtAuyHsaENdJhY",
-            EnvironmentID = "env_017oTjuGedHtjhJauVC5xGJD",
-            InferenceGeo = BetaAnalyticsUsageCostInferenceGeo.Global,
-            Model = "claude-opus-5-5",
-            OrganizationID = "12345678-1234-5678-1234-567812345678",
-            Product = "chat",
-            RbacGroupID = "rbac_group_012rppKaSVsmTo6NqRDXQXNF",
-            ServiceTier = BetaAnalyticsServiceTier.Standard,
-            SessionID = "sesn_0187kPDyNCwibNNvfaPEApCJ",
-            SlackChannelID = "C0123ABCDEF",
-            Speed = BetaAnalyticsSpeed.Fast,
-            TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
-            UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
-            WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
             ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
-        };
-
-        model.Validate();
-    }
-
-    [Fact]
-    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
-    {
-        var model = new BetaAnalyticsCostGroup
-        {
-            Actor = new BetaAnalyticsReportUserActor()
-            {
-                Deleted = false,
-                EmailAddress = "user@example.com",
-                Name = "Jane Doe",
-                UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
-            },
-            ActorType = BetaAnalyticsActorType.UserActor,
-            AgentID = "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
-            ApiKeyID = "apikey_01BcDeFgHjKmNpQrStUvWxYz",
             ClaudeTagCategory = BetaAnalyticsClaudeTagCategory.Dm,
             ClaudeTagUserID = "U0123ABCDEF",
             ContextWindow = BetaAnalyticsContextWindow.From0To200k,
@@ -324,129 +350,16 @@ public class BetaAnalyticsCostGroupTest : TestBase
             SessionID = "sesn_0187kPDyNCwibNNvfaPEApCJ",
             SlackChannelID = "C0123ABCDEF",
             Speed = BetaAnalyticsSpeed.Fast,
-            TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
-            UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
-            WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
-        };
-
-        Assert.Null(model.ClaudeProjectID);
-        Assert.False(model.RawData.ContainsKey("claude_project_id"));
-    }
-
-    [Fact]
-    public void OptionalNullablePropertiesUnsetValidation_Works()
-    {
-        var model = new BetaAnalyticsCostGroup
-        {
-            Actor = new BetaAnalyticsReportUserActor()
+            Tags = new Dictionary<string, IReadOnlyDictionary<string, string?>>()
             {
-                Deleted = false,
-                EmailAddress = "user@example.com",
-                Name = "Jane Doe",
-                UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
+                {
+                    "foo",
+                    new Dictionary<string, string?>() { { "foo", "string" } }
+                },
             },
-            ActorType = BetaAnalyticsActorType.UserActor,
-            AgentID = "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
-            ApiKeyID = "apikey_01BcDeFgHjKmNpQrStUvWxYz",
-            ClaudeTagCategory = BetaAnalyticsClaudeTagCategory.Dm,
-            ClaudeTagUserID = "U0123ABCDEF",
-            ContextWindow = BetaAnalyticsContextWindow.From0To200k,
-            CostType = BetaAnalyticsGroupedCostType.Tokens,
-            DeploymentID = "depl_01JFC6ihzZHtAuyHsaENdJhY",
-            EnvironmentID = "env_017oTjuGedHtjhJauVC5xGJD",
-            InferenceGeo = BetaAnalyticsUsageCostInferenceGeo.Global,
-            Model = "claude-opus-5-5",
-            OrganizationID = "12345678-1234-5678-1234-567812345678",
-            Product = "chat",
-            RbacGroupID = "rbac_group_012rppKaSVsmTo6NqRDXQXNF",
-            ServiceTier = BetaAnalyticsServiceTier.Standard,
-            SessionID = "sesn_0187kPDyNCwibNNvfaPEApCJ",
-            SlackChannelID = "C0123ABCDEF",
-            Speed = BetaAnalyticsSpeed.Fast,
             TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
             UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
             WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
-        };
-
-        model.Validate();
-    }
-
-    [Fact]
-    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
-    {
-        var model = new BetaAnalyticsCostGroup
-        {
-            Actor = new BetaAnalyticsReportUserActor()
-            {
-                Deleted = false,
-                EmailAddress = "user@example.com",
-                Name = "Jane Doe",
-                UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
-            },
-            ActorType = BetaAnalyticsActorType.UserActor,
-            AgentID = "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
-            ApiKeyID = "apikey_01BcDeFgHjKmNpQrStUvWxYz",
-            ClaudeTagCategory = BetaAnalyticsClaudeTagCategory.Dm,
-            ClaudeTagUserID = "U0123ABCDEF",
-            ContextWindow = BetaAnalyticsContextWindow.From0To200k,
-            CostType = BetaAnalyticsGroupedCostType.Tokens,
-            DeploymentID = "depl_01JFC6ihzZHtAuyHsaENdJhY",
-            EnvironmentID = "env_017oTjuGedHtjhJauVC5xGJD",
-            InferenceGeo = BetaAnalyticsUsageCostInferenceGeo.Global,
-            Model = "claude-opus-5-5",
-            OrganizationID = "12345678-1234-5678-1234-567812345678",
-            Product = "chat",
-            RbacGroupID = "rbac_group_012rppKaSVsmTo6NqRDXQXNF",
-            ServiceTier = BetaAnalyticsServiceTier.Standard,
-            SessionID = "sesn_0187kPDyNCwibNNvfaPEApCJ",
-            SlackChannelID = "C0123ABCDEF",
-            Speed = BetaAnalyticsSpeed.Fast,
-            TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
-            UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
-            WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
-
-            ClaudeProjectID = null,
-        };
-
-        Assert.Null(model.ClaudeProjectID);
-        Assert.True(model.RawData.ContainsKey("claude_project_id"));
-    }
-
-    [Fact]
-    public void OptionalNullablePropertiesSetToNullValidation_Works()
-    {
-        var model = new BetaAnalyticsCostGroup
-        {
-            Actor = new BetaAnalyticsReportUserActor()
-            {
-                Deleted = false,
-                EmailAddress = "user@example.com",
-                Name = "Jane Doe",
-                UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
-            },
-            ActorType = BetaAnalyticsActorType.UserActor,
-            AgentID = "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
-            ApiKeyID = "apikey_01BcDeFgHjKmNpQrStUvWxYz",
-            ClaudeTagCategory = BetaAnalyticsClaudeTagCategory.Dm,
-            ClaudeTagUserID = "U0123ABCDEF",
-            ContextWindow = BetaAnalyticsContextWindow.From0To200k,
-            CostType = BetaAnalyticsGroupedCostType.Tokens,
-            DeploymentID = "depl_01JFC6ihzZHtAuyHsaENdJhY",
-            EnvironmentID = "env_017oTjuGedHtjhJauVC5xGJD",
-            InferenceGeo = BetaAnalyticsUsageCostInferenceGeo.Global,
-            Model = "claude-opus-5-5",
-            OrganizationID = "12345678-1234-5678-1234-567812345678",
-            Product = "chat",
-            RbacGroupID = "rbac_group_012rppKaSVsmTo6NqRDXQXNF",
-            ServiceTier = BetaAnalyticsServiceTier.Standard,
-            SessionID = "sesn_0187kPDyNCwibNNvfaPEApCJ",
-            SlackChannelID = "C0123ABCDEF",
-            Speed = BetaAnalyticsSpeed.Fast,
-            TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
-            UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
-            WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
-
-            ClaudeProjectID = null,
         };
 
         model.Validate();
@@ -467,6 +380,7 @@ public class BetaAnalyticsCostGroupTest : TestBase
             ActorType = BetaAnalyticsActorType.UserActor,
             AgentID = "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
             ApiKeyID = "apikey_01BcDeFgHjKmNpQrStUvWxYz",
+            ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
             ClaudeTagCategory = BetaAnalyticsClaudeTagCategory.Dm,
             ClaudeTagUserID = "U0123ABCDEF",
             ContextWindow = BetaAnalyticsContextWindow.From0To200k,
@@ -482,10 +396,16 @@ public class BetaAnalyticsCostGroupTest : TestBase
             SessionID = "sesn_0187kPDyNCwibNNvfaPEApCJ",
             SlackChannelID = "C0123ABCDEF",
             Speed = BetaAnalyticsSpeed.Fast,
+            Tags = new Dictionary<string, IReadOnlyDictionary<string, string?>>()
+            {
+                {
+                    "foo",
+                    new Dictionary<string, string?>() { { "foo", "string" } }
+                },
+            },
             TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
             UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
             WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
-            ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
         };
 
         BetaAnalyticsCostGroup copied = new(model);

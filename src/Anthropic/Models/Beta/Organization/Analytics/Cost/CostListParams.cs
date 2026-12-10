@@ -5,6 +5,7 @@ using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Anthropic.Core;
 using Anthropic.Services.Beta.Organization.Analytics;
 
@@ -136,8 +137,8 @@ public record class CostListParams : ParamsBase
 
     /// <summary>
     /// Filter to usage in specific claude.ai Projects, by Project ID (for example
-    /// `claude_proj_...`), matched exactly. Usage outside a Project never matches.
-    /// Use `group_by[]=claude_project_id` to break out per-Project values.
+    /// `claude_proj_...` or `chan_...`), matched exactly. Usage outside a Project
+    /// never matches. Use `group_by[]=claude_project_id` to break out per-Project values.
     /// </summary>
     public IReadOnlyList<string>? ClaudeProjectIds
     {
@@ -251,7 +252,9 @@ public record class CostListParams : ParamsBase
     /// <summary>
     /// End of range, exclusive. Required when `time_bucket_width` is set. Without
     /// `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31
-    /// days. The range may span at most 31 days.
+    /// days. The range may span at most 31 days. With `claude_project_id` or a Project
+    /// tag in `group_by[]`, the limit can be lower and `ending_at` can be required:
+    /// see the `claude_project_id` row field.
     /// </summary>
     public DateTimeOffset? EndingAt
     {
@@ -318,7 +321,13 @@ public record class CostListParams : ParamsBase
     /// time); `token_type` returns one row per token type, each with `cost_type:
     /// "tokens"`; combining both returns the per-token-type rows plus the web-search,
     /// code-execution and session-usage rows. When omitted, a single row aggregates
-    /// the whole range.
+    /// the whole range. Also takes up to 5 claude.ai Project tags, as `tags.claude_project[&lt;key&gt;]`,
+    /// such as `tags.claude_project[cost_code]`; these don't count toward the 5
+    /// dimensions. With `time_bucket_width` "1h" or "1m" it takes only 1 tag. Grouping
+    /// by a tag has the date-range limits given on the `claude_project_id` row field,
+    /// and cannot be combined with `group_by[]=rbac_group_id` or the `rbac_group_ids[]`
+    /// filter. For a parent organization's API key, or where the organization can't
+    /// use Project tags, a request that groups by one gets a 400.
     /// </summary>
     public IReadOnlyList<ApiEnum<string, BetaAnalyticsCostGroupBy>>? GroupBy
     {
@@ -621,12 +630,41 @@ public record class CostListParams : ParamsBase
     }
 
     /// <summary>
+    /// Filters by the tags of the claude.ai Project the usage ran in, such as `tags[claude_project][cost_code][]=CC4410`.
+    /// Values for one key combine with OR, and different keys combine with AND.
+    /// An empty value matches usage with no value for that key. A request may hold
+    /// at most 20 values across all keys. A filter's keys and values are part of
+    /// the URL, so they can appear in request logs. For a parent organization's API
+    /// key, or where the organization can't use Project tags, a request with this
+    /// filter gets a 400.
+    /// </summary>
+    public Tags? Tags
+    {
+        get
+        {
+            this._rawQueryData.Freeze();
+            return this._rawQueryData.GetNullableClass<Tags>("tags");
+        }
+        init
+        {
+            if (value == null)
+            {
+                this._rawQueryData.Remove("tags");
+                return;
+            }
+
+            this._rawQueryData.Set("tags", value);
+        }
+    }
+
+    /// <summary>
     /// Time-bucket granularity. When set, rows are returned per time bucket (one
     /// per bucket and dimension combination with usage) and each row's `starting_at`
     /// and `ending_at` are that bucket's bounds; the time bucket counts toward `limit`.
     /// `ending_at` is required when `time_bucket_width` is set, and with `time_bucket_width="1m"`
-    /// the range may span at most 24 hours. When omitted, each row aggregates the
-    /// requested range with `starting_at` and `ending_at` each rounded down to the hour.
+    /// the range may span at most 24 hours, or 6 hours when `group_by[]` has `claude_project_id`
+    /// or a Project tag. When omitted, each row aggregates the requested range with
+    /// `starting_at` and `ending_at` each rounded down to the hour.
     /// </summary>
     public ApiEnum<string, BetaAnalyticsTimeBucketWidth>? TimeBucketWidth
     {
@@ -816,6 +854,7 @@ public record class CostListParams : ParamsBase
             "slack_channel_ids",
             "speeds",
             "starting_at",
+            "tags",
             "time_bucket_width",
             "user_profile_ids",
             "workspace_ids",
@@ -835,4 +874,96 @@ public record class CostListParams : ParamsBase
     {
         return 0;
     }
+}
+
+/// <summary>
+/// Filters by the tags of the claude.ai Project the usage ran in, such as `tags[claude_project][cost_code][]=CC4410`.
+/// Values for one key combine with OR, and different keys combine with AND. An empty
+/// value matches usage with no value for that key. A request may hold at most 20
+/// values across all keys. A filter's keys and values are part of the URL, so they
+/// can appear in request logs. For a parent organization's API key, or where the
+/// organization can't use Project tags, a request with this filter gets a 400.
+/// </summary>
+[JsonConverter(typeof(JsonModelConverter<Tags, TagsFromRaw>))]
+public sealed record class Tags : JsonModel
+{
+    public IReadOnlyDictionary<string, IReadOnlyList<string>>? ClaudeProject
+    {
+        get
+        {
+            this._rawData.Freeze();
+            var value = this._rawData.GetNullableClass<
+                FrozenDictionary<string, ImmutableArray<string>>
+            >("claude_project");
+            if (value == null)
+            {
+                return null;
+            }
+
+            return FrozenDictionary.ToFrozenDictionary(
+                value,
+                entry => entry.Key,
+                (entry) => (IReadOnlyList<string>)entry.Value
+            );
+        }
+        init
+        {
+            if (value == null)
+            {
+                this._rawData.Remove("claude_project");
+                return;
+            }
+
+            this._rawData.Set<FrozenDictionary<string, ImmutableArray<string>>?>(
+                "claude_project",
+                value == null
+                    ? null
+                    : FrozenDictionary.ToFrozenDictionary(
+                        value,
+                        entry => entry.Key,
+                        (entry) => ImmutableArray.ToImmutableArray(entry.Value)
+                    )
+            );
+        }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.ClaudeProject;
+    }
+
+    public Tags() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public Tags(Tags tags)
+        : base(tags) { }
+#pragma warning restore CS8618
+
+    public Tags(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    Tags(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="TagsFromRaw.FromRawUnchecked"/>
+    public static Tags FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class TagsFromRaw : IFromRawJson<Tags>
+{
+    /// <inheritdoc/>
+    public Tags FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        Tags.FromRawUnchecked(rawData);
 }

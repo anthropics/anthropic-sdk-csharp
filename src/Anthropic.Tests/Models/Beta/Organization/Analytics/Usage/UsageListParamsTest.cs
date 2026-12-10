@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using Anthropic.Core;
 using Anthropic.Models.Beta;
 using Anthropic.Models.Beta.Organization.Analytics;
@@ -42,6 +43,13 @@ public class UsageListParamsTest : TestBase
             SessionIds = ["sesn_0187kPDyNCwibNNvfaPEApCJ"],
             SlackChannelIds = ["C0123ABCDEF"],
             Speeds = [BetaAnalyticsSpeed.Fast],
+            Tags = new()
+            {
+                ClaudeProject = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo", ["string"] },
+                },
+            },
             TimeBucketWidth = BetaAnalyticsTimeBucketWidth.Day,
             UserProfileIds = ["uprof_01M33NeYUQK2WV9PpYcsPHLi"],
             WorkspaceIds = ["wrkspc_01AbCdEfGhJkLmNpQrStUvWx"],
@@ -98,6 +106,13 @@ public class UsageListParamsTest : TestBase
         List<string> expectedSessionIds = ["sesn_0187kPDyNCwibNNvfaPEApCJ"];
         List<string> expectedSlackChannelIds = ["C0123ABCDEF"];
         List<ApiEnum<string, BetaAnalyticsSpeed>> expectedSpeeds = [BetaAnalyticsSpeed.Fast];
+        Tags expectedTags = new()
+        {
+            ClaudeProject = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo", ["string"] },
+            },
+        };
         ApiEnum<string, BetaAnalyticsTimeBucketWidth> expectedTimeBucketWidth =
             BetaAnalyticsTimeBucketWidth.Day;
         List<string> expectedUserProfileIds = ["uprof_01M33NeYUQK2WV9PpYcsPHLi"];
@@ -231,6 +246,7 @@ public class UsageListParamsTest : TestBase
         {
             Assert.Equal(expectedSpeeds[i], parameters.Speeds[i]);
         }
+        Assert.Equal(expectedTags, parameters.Tags);
         Assert.Equal(expectedTimeBucketWidth, parameters.TimeBucketWidth);
         Assert.NotNull(parameters.UserProfileIds);
         Assert.Equal(expectedUserProfileIds.Count, parameters.UserProfileIds.Count);
@@ -293,6 +309,8 @@ public class UsageListParamsTest : TestBase
         Assert.False(parameters.RawQueryData.ContainsKey("order"));
         Assert.Null(parameters.OrderBy);
         Assert.False(parameters.RawQueryData.ContainsKey("order_by"));
+        Assert.Null(parameters.Tags);
+        Assert.False(parameters.RawQueryData.ContainsKey("tags"));
         Assert.Null(parameters.Betas);
         Assert.False(parameters.RawHeaderData.ContainsKey("anthropic-beta"));
     }
@@ -334,6 +352,7 @@ public class UsageListParamsTest : TestBase
             Limit = null,
             Order = null,
             OrderBy = null,
+            Tags = null,
             Betas = null,
         };
 
@@ -345,6 +364,8 @@ public class UsageListParamsTest : TestBase
         Assert.False(parameters.RawQueryData.ContainsKey("order"));
         Assert.Null(parameters.OrderBy);
         Assert.False(parameters.RawQueryData.ContainsKey("order_by"));
+        Assert.Null(parameters.Tags);
+        Assert.False(parameters.RawQueryData.ContainsKey("tags"));
         Assert.Null(parameters.Betas);
         Assert.False(parameters.RawHeaderData.ContainsKey("anthropic-beta"));
     }
@@ -381,6 +402,13 @@ public class UsageListParamsTest : TestBase
             SessionIds = ["sesn_0187kPDyNCwibNNvfaPEApCJ"],
             SlackChannelIds = ["C0123ABCDEF"],
             Speeds = [BetaAnalyticsSpeed.Fast],
+            Tags = new()
+            {
+                ClaudeProject = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo", ["string"] },
+                },
+            },
             TimeBucketWidth = BetaAnalyticsTimeBucketWidth.Day,
             UserProfileIds = ["uprof_01M33NeYUQK2WV9PpYcsPHLi"],
             WorkspaceIds = ["wrkspc_01AbCdEfGhJkLmNpQrStUvWx"],
@@ -392,6 +420,7 @@ public class UsageListParamsTest : TestBase
             Limit = null,
             Order = null,
             OrderBy = null,
+            Tags = null,
             Betas = null,
         };
 
@@ -403,6 +432,8 @@ public class UsageListParamsTest : TestBase
         Assert.False(parameters.RawQueryData.ContainsKey("order"));
         Assert.Null(parameters.OrderBy);
         Assert.False(parameters.RawQueryData.ContainsKey("order_by"));
+        Assert.Null(parameters.Tags);
+        Assert.False(parameters.RawQueryData.ContainsKey("tags"));
         Assert.Null(parameters.Betas);
         Assert.False(parameters.RawHeaderData.ContainsKey("anthropic-beta"));
     }
@@ -417,6 +448,13 @@ public class UsageListParamsTest : TestBase
             Limit = 1,
             Order = BetaAnalyticsUsageCostSortOrder.Asc,
             OrderBy = BetaAnalyticsUsageOrderBy.OutputTokens,
+            Tags = new()
+            {
+                ClaudeProject = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo", ["string"] },
+                },
+            },
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
         };
 
@@ -482,6 +520,13 @@ public class UsageListParamsTest : TestBase
             Limit = 1,
             Order = BetaAnalyticsUsageCostSortOrder.Asc,
             OrderBy = BetaAnalyticsUsageOrderBy.OutputTokens,
+            Tags = new()
+            {
+                ClaudeProject = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo", ["string"] },
+                },
+            },
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
 
             ActorIds = null,
@@ -595,6 +640,13 @@ public class UsageListParamsTest : TestBase
             SessionIds = ["sesn_0187kPDyNCwibNNvfaPEApCJ"],
             SlackChannelIds = ["C0123ABCDEF"],
             Speeds = [BetaAnalyticsSpeed.Fast],
+            Tags = new()
+            {
+                ClaudeProject = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo", ["string"] },
+                },
+            },
             TimeBucketWidth = BetaAnalyticsTimeBucketWidth.Day,
             UserProfileIds = ["uprof_01M33NeYUQK2WV9PpYcsPHLi"],
             WorkspaceIds = ["wrkspc_01AbCdEfGhJkLmNpQrStUvWx"],
@@ -605,7 +657,7 @@ public class UsageListParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.anthropic.com/v1/organizations/analytics/usage?starting_at=2026-09-01T00%3A00%3A00%2B00%3A00&actor_ids%5B%5D=user_01WxYzAbCdEfGhJkMnPqRsTu&actor_types%5B%5D=service_account_actor&agent_ids%5B%5D=agent_01VHd3EAGJ6PLkP9LM7DDu3f&api_key_ids%5B%5D=apikey_01BcDeFgHjKmNpQrStUvWxYz&claude_project_ids%5B%5D=claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH&claude_tag_categories%5B%5D=engaged&claude_tag_user_ids%5B%5D=U0123ABCDEF&context_windows%5B%5D=0-200k&deployment_ids%5B%5D=depl_01JFC6ihzZHtAuyHsaENdJhY&ending_at=2026-10-01T00%3A00%3A00%2B00%3A00&environment_ids%5B%5D=env_017oTjuGedHtjhJauVC5xGJD&exclude_deleted_users=true&group_by%5B%5D=actor&inference_geos%5B%5D=global&limit=1&models%5B%5D=string&order=asc&order_by=output_tokens&organization_ids%5B%5D=12345678-1234-5678-1234-567812345678&page=page&products%5B%5D=chat&rbac_group_ids%5B%5D=rbac_group_012rppKaSVsmTo6NqRDXQXNF&service_tiers%5B%5D=batch&session_ids%5B%5D=sesn_0187kPDyNCwibNNvfaPEApCJ&slack_channel_ids%5B%5D=C0123ABCDEF&speeds%5B%5D=fast&time_bucket_width=1d&user_profile_ids%5B%5D=uprof_01M33NeYUQK2WV9PpYcsPHLi&workspace_ids%5B%5D=wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
+                    "https://api.anthropic.com/v1/organizations/analytics/usage?starting_at=2026-09-01T00%3A00%3A00%2B00%3A00&actor_ids%5B%5D=user_01WxYzAbCdEfGhJkMnPqRsTu&actor_types%5B%5D=service_account_actor&agent_ids%5B%5D=agent_01VHd3EAGJ6PLkP9LM7DDu3f&api_key_ids%5B%5D=apikey_01BcDeFgHjKmNpQrStUvWxYz&claude_project_ids%5B%5D=claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH&claude_tag_categories%5B%5D=engaged&claude_tag_user_ids%5B%5D=U0123ABCDEF&context_windows%5B%5D=0-200k&deployment_ids%5B%5D=depl_01JFC6ihzZHtAuyHsaENdJhY&ending_at=2026-10-01T00%3A00%3A00%2B00%3A00&environment_ids%5B%5D=env_017oTjuGedHtjhJauVC5xGJD&exclude_deleted_users=true&group_by%5B%5D=actor&inference_geos%5B%5D=global&limit=1&models%5B%5D=string&order=asc&order_by=output_tokens&organization_ids%5B%5D=12345678-1234-5678-1234-567812345678&page=page&products%5B%5D=chat&rbac_group_ids%5B%5D=rbac_group_012rppKaSVsmTo6NqRDXQXNF&service_tiers%5B%5D=batch&session_ids%5B%5D=sesn_0187kPDyNCwibNNvfaPEApCJ&slack_channel_ids%5B%5D=C0123ABCDEF&speeds%5B%5D=fast&tags%5Bclaude_project%5D%5Bfoo%5D%5B%5D=string&time_bucket_width=1d&user_profile_ids%5B%5D=uprof_01M33NeYUQK2WV9PpYcsPHLi&workspace_ids%5B%5D=wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
                 ),
                 url
             )
@@ -662,6 +714,13 @@ public class UsageListParamsTest : TestBase
             SessionIds = ["sesn_0187kPDyNCwibNNvfaPEApCJ"],
             SlackChannelIds = ["C0123ABCDEF"],
             Speeds = [BetaAnalyticsSpeed.Fast],
+            Tags = new()
+            {
+                ClaudeProject = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo", ["string"] },
+                },
+            },
             TimeBucketWidth = BetaAnalyticsTimeBucketWidth.Day,
             UserProfileIds = ["uprof_01M33NeYUQK2WV9PpYcsPHLi"],
             WorkspaceIds = ["wrkspc_01AbCdEfGhJkLmNpQrStUvWx"],
@@ -671,5 +730,174 @@ public class UsageListParamsTest : TestBase
         UsageListParams copied = new(parameters);
 
         Assert.Equal(parameters, copied);
+    }
+}
+
+public class TagsTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new Tags
+        {
+            ClaudeProject = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo", ["string"] },
+            },
+        };
+
+        Dictionary<string, List<string>> expectedClaudeProject = new() { { "foo", ["string"] } };
+
+        Assert.NotNull(model.ClaudeProject);
+        Assert.Equal(expectedClaudeProject.Count, model.ClaudeProject.Count);
+        foreach (var item in expectedClaudeProject)
+        {
+            Assert.True(model.ClaudeProject.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(value.Count, model.ClaudeProject[item.Key].Count);
+            for (int i = 0; i < value.Count; i++)
+            {
+                Assert.Equal(value[i], model.ClaudeProject[item.Key][i]);
+            }
+        }
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new Tags
+        {
+            ClaudeProject = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo", ["string"] },
+            },
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Tags>(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new Tags
+        {
+            ClaudeProject = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo", ["string"] },
+            },
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Tags>(element, ModelBase.SerializerOptions);
+        Assert.NotNull(deserialized);
+
+        Dictionary<string, List<string>> expectedClaudeProject = new() { { "foo", ["string"] } };
+
+        Assert.NotNull(deserialized.ClaudeProject);
+        Assert.Equal(expectedClaudeProject.Count, deserialized.ClaudeProject.Count);
+        foreach (var item in expectedClaudeProject)
+        {
+            Assert.True(deserialized.ClaudeProject.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(value.Count, deserialized.ClaudeProject[item.Key].Count);
+            for (int i = 0; i < value.Count; i++)
+            {
+                Assert.Equal(value[i], deserialized.ClaudeProject[item.Key][i]);
+            }
+        }
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new Tags
+        {
+            ClaudeProject = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo", ["string"] },
+            },
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new Tags { };
+
+        Assert.Null(model.ClaudeProject);
+        Assert.False(model.RawData.ContainsKey("claude_project"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new Tags { };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
+    {
+        var model = new Tags
+        {
+            // Null should be interpreted as omitted for these properties
+            ClaudeProject = null,
+        };
+
+        Assert.Null(model.ClaudeProject);
+        Assert.False(model.RawData.ContainsKey("claude_project"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullInWithAreUnset_Works()
+    {
+        var model = new Tags
+        {
+            ClaudeProject = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo", ["string"] },
+            },
+        } with
+        {
+            // Null should be interpreted as omitted for these properties
+            ClaudeProject = null,
+        };
+
+        Assert.Null(model.ClaudeProject);
+        Assert.False(model.RawData.ContainsKey("claude_project"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new Tags
+        {
+            // Null should be interpreted as omitted for these properties
+            ClaudeProject = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new Tags
+        {
+            ClaudeProject = new Dictionary<string, IReadOnlyList<string>>()
+            {
+                { "foo", ["string"] },
+            },
+        };
+
+        Tags copied = new(model);
+
+        Assert.Equal(model, copied);
     }
 }

@@ -78,6 +78,33 @@ public sealed record class BetaAnalyticsUsageGroup : JsonModel
     }
 
     /// <summary>
+    /// claude.ai Project the usage ran in, as its Project ID (for example `claude_proj_...`
+    /// or `chan_...`), never the Project name. Claude Enterprise organizations only:
+    /// where the organization can't use this dimension, a request that groups or
+    /// filters by it gets a 400. Null unless `claude_project_id` is in `group_by[]`;
+    /// also null for usage outside a Project, for products that do not record a Project,
+    /// for most usage from before Project IDs were captured, and for some usage that
+    /// had no Project assigned when it ran. Grouping by it cannot be combined with
+    /// `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter. Grouped only
+    /// by it, by Project tags, or by both (on `/cost`, `cost_type` and `token_type`
+    /// don't count as other dimensions), the date range may span at most 3 days
+    /// with `time_bucket_width` "1h" and at most 6 hours with "1m"; a parent organization's
+    /// API key can group by it only with daily buckets or none, and can't group
+    /// by a Project tag. Grouping by it or a Project tag with any other dimension
+    /// needs daily buckets or none, an `ending_at`, and a date range of at most 3
+    /// days; a parent organization's API key can't group that way.
+    /// </summary>
+    public required string? ClaudeProjectID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("claude_project_id");
+        }
+        init { this._rawData.Set("claude_project_id", value); }
+    }
+
+    /// <summary>
     /// Claude Tag (Claude in Slack) spend category: `engaged` (a person addressed
     /// Claude in a channel or thread), `proactive` (Claude responded without being
     /// addressed), `scheduled` (a scheduled routine ran), `monitoring` (Claude watching
@@ -313,6 +340,46 @@ public sealed record class BetaAnalyticsUsageGroup : JsonModel
     }
 
     /// <summary>
+    /// The row's value for each tag in `group_by[]`, under its namespace, as in `{"claude_project":
+    /// {"cost_code": "CC4410"}}`. A value is null for usage with no value for that
+    /// key. Project tag keys match ignoring case, so a row's key can differ in case
+    /// from the key you sent. Null unless a tag is in `group_by[]`.
+    /// </summary>
+    public required IReadOnlyDictionary<string, IReadOnlyDictionary<string, string?>>? Tags
+    {
+        get
+        {
+            this._rawData.Freeze();
+            var value = this._rawData.GetNullableClass<
+                FrozenDictionary<string, FrozenDictionary<string, string?>>
+            >("tags");
+            if (value == null)
+            {
+                return null;
+            }
+
+            return FrozenDictionary.ToFrozenDictionary(
+                value,
+                entry => entry.Key,
+                (entry) => (IReadOnlyDictionary<string, string?>)entry.Value
+            );
+        }
+        init
+        {
+            this._rawData.Set<FrozenDictionary<string, FrozenDictionary<string, string?>>?>(
+                "tags",
+                value == null
+                    ? null
+                    : FrozenDictionary.ToFrozenDictionary(
+                        value,
+                        entry => entry.Key,
+                        (entry) => FrozenDictionary.ToFrozenDictionary(entry.Value)
+                    )
+            );
+        }
+    }
+
+    /// <summary>
     /// User profile the usage was attributed to, as a tagged `uprof_` ID. Populated
     /// only when `user_profile_id` is in `group_by[]`; null for usage that named
     /// no profile.
@@ -343,31 +410,6 @@ public sealed record class BetaAnalyticsUsageGroup : JsonModel
         init { this._rawData.Set("workspace_id", value); }
     }
 
-    /// <summary>
-    /// claude.ai Project the usage ran in, as its Project ID (for example `claude_proj_...`),
-    /// never the Project name. Claude Enterprise organizations only: where the organization
-    /// can't use this dimension, rows leave the field out, and a request that groups
-    /// or filters by it gets a 400. Null unless `claude_project_id` is in `group_by[]`;
-    /// also null for usage outside a Project, for products that do not record a Project,
-    /// and for usage from before Project IDs were captured. Grouping by it cannot
-    /// be combined with `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter.
-    /// Grouped by it alone (on `/cost`, `cost_type` and `token_type` don't count
-    /// as other dimensions), the date range may span at most 3 days with `time_bucket_width`
-    /// "1h" and at most 6 hours with "1m"; a parent organization's API key can group
-    /// by it only with daily buckets or none. Grouping by it with any other dimension
-    /// needs daily buckets or none, an `ending_at`, and a date range of at most
-    /// 3 days; a parent organization's API key can't group that way.
-    /// </summary>
-    public string? ClaudeProjectID
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableClass<string>("claude_project_id");
-        }
-        init { this._rawData.Set("claude_project_id", value); }
-    }
-
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -375,6 +417,7 @@ public sealed record class BetaAnalyticsUsageGroup : JsonModel
         this.ActorType?.Validate();
         _ = this.AgentID;
         _ = this.ApiKeyID;
+        _ = this.ClaudeProjectID;
         this.ClaudeTagCategory?.Validate();
         _ = this.ClaudeTagUserID;
         this.ContextWindow?.Validate();
@@ -389,9 +432,9 @@ public sealed record class BetaAnalyticsUsageGroup : JsonModel
         _ = this.SessionID;
         _ = this.SlackChannelID;
         this.Speed?.Validate();
+        _ = this.Tags;
         _ = this.UserProfileID;
         _ = this.WorkspaceID;
-        _ = this.ClaudeProjectID;
     }
 
     public BetaAnalyticsUsageGroup() { }
