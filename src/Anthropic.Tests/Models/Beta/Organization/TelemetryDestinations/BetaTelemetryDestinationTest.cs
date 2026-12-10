@@ -20,6 +20,12 @@ public class BetaTelemetryDestinationTest : TestBase
                 LastError = "last_error",
                 LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                Traces = new()
+                {
+                    LastError = "last_error",
+                    LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                },
             },
             DisplayName = "display_name",
             EndpointUrl = "endpoint_url",
@@ -43,6 +49,12 @@ public class BetaTelemetryDestinationTest : TestBase
             LastError = "last_error",
             LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Traces = new()
+            {
+                LastError = "last_error",
+                LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            },
         };
         string expectedDisplayName = "display_name";
         string expectedEndpointUrl = "endpoint_url";
@@ -89,6 +101,12 @@ public class BetaTelemetryDestinationTest : TestBase
                 LastError = "last_error",
                 LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                Traces = new()
+                {
+                    LastError = "last_error",
+                    LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                },
             },
             DisplayName = "display_name",
             EndpointUrl = "endpoint_url",
@@ -126,6 +144,12 @@ public class BetaTelemetryDestinationTest : TestBase
                 LastError = "last_error",
                 LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                Traces = new()
+                {
+                    LastError = "last_error",
+                    LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                },
             },
             DisplayName = "display_name",
             EndpointUrl = "endpoint_url",
@@ -156,6 +180,12 @@ public class BetaTelemetryDestinationTest : TestBase
             LastError = "last_error",
             LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Traces = new()
+            {
+                LastError = "last_error",
+                LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            },
         };
         string expectedDisplayName = "display_name";
         string expectedEndpointUrl = "endpoint_url";
@@ -202,6 +232,12 @@ public class BetaTelemetryDestinationTest : TestBase
                 LastError = "last_error",
                 LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                Traces = new()
+                {
+                    LastError = "last_error",
+                    LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                },
             },
             DisplayName = "display_name",
             EndpointUrl = "endpoint_url",
@@ -233,6 +269,12 @@ public class BetaTelemetryDestinationTest : TestBase
                 LastError = "last_error",
                 LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                Traces = new()
+                {
+                    LastError = "last_error",
+                    LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                },
             },
             DisplayName = "display_name",
             EndpointUrl = "endpoint_url",
