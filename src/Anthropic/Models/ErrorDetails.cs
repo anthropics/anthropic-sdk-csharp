@@ -194,6 +194,8 @@ public record class ErrorDetails : ModelBase
                 ParentOrganizationRequiredErrorDetails _ =>
                     ErrorDetailsErrorCode.ParentOrganizationRequired,
                 RbacRoleNotFoundErrorDetails _ => ErrorDetailsErrorCode.RbacRoleNotFound,
+                BetaMcpServerNameInvalidErrorDetails _ =>
+                    ErrorDetailsErrorCode.McpServerNameInvalid,
                 Environments::BetaEnvironmentCreateDisabledErrorDetails _ =>
                     ErrorDetailsErrorCode.EnvironmentCreateDisabled,
                 Environments::BetaEnvironmentArchivedErrorDetails _ =>
@@ -462,6 +464,7 @@ public record class ErrorDetails : ModelBase
                 OrganizationTypeNotSupportedErrorDetails _ => null,
                 ParentOrganizationRequiredErrorDetails _ => null,
                 RbacRoleNotFoundErrorDetails _ => null,
+                BetaMcpServerNameInvalidErrorDetails _ => null,
                 Environments::BetaEnvironmentCreateDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentArchivedErrorDetails _ => null,
                 Environments::BetaInvalidConfigTypeChangeErrorDetails _ => null,
@@ -663,6 +666,7 @@ public record class ErrorDetails : ModelBase
                 OrganizationTypeNotSupportedErrorDetails _ => null,
                 ParentOrganizationRequiredErrorDetails _ => null,
                 RbacRoleNotFoundErrorDetails _ => null,
+                BetaMcpServerNameInvalidErrorDetails _ => null,
                 Environments::BetaEnvironmentCreateDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentArchivedErrorDetails _ => null,
                 Environments::BetaInvalidConfigTypeChangeErrorDetails _ => null,
@@ -861,6 +865,7 @@ public record class ErrorDetails : ModelBase
                 OrganizationTypeNotSupportedErrorDetails _ => null,
                 ParentOrganizationRequiredErrorDetails _ => null,
                 RbacRoleNotFoundErrorDetails _ => null,
+                BetaMcpServerNameInvalidErrorDetails _ => null,
                 Environments::BetaEnvironmentCreateDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentArchivedErrorDetails _ => null,
                 Environments::BetaInvalidConfigTypeChangeErrorDetails _ => null,
@@ -1059,6 +1064,7 @@ public record class ErrorDetails : ModelBase
                 OrganizationTypeNotSupportedErrorDetails _ => null,
                 ParentOrganizationRequiredErrorDetails _ => null,
                 RbacRoleNotFoundErrorDetails _ => null,
+                BetaMcpServerNameInvalidErrorDetails _ => null,
                 Environments::BetaEnvironmentCreateDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentArchivedErrorDetails _ => null,
                 Environments::BetaInvalidConfigTypeChangeErrorDetails _ => null,
@@ -1260,6 +1266,7 @@ public record class ErrorDetails : ModelBase
                 OrganizationTypeNotSupportedErrorDetails _ => null,
                 ParentOrganizationRequiredErrorDetails _ => null,
                 RbacRoleNotFoundErrorDetails _ => null,
+                BetaMcpServerNameInvalidErrorDetails _ => null,
                 Environments::BetaEnvironmentCreateDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentArchivedErrorDetails _ => null,
                 Environments::BetaInvalidConfigTypeChangeErrorDetails _ => null,
@@ -1461,6 +1468,7 @@ public record class ErrorDetails : ModelBase
                 OrganizationTypeNotSupportedErrorDetails _ => null,
                 ParentOrganizationRequiredErrorDetails _ => null,
                 RbacRoleNotFoundErrorDetails _ => null,
+                BetaMcpServerNameInvalidErrorDetails _ => null,
                 Environments::BetaEnvironmentCreateDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentArchivedErrorDetails _ => null,
                 Environments::BetaInvalidConfigTypeChangeErrorDetails _ => null,
@@ -2147,6 +2155,12 @@ public record class ErrorDetails : ModelBase
     }
 
     public ErrorDetails(RbacRoleNotFoundErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaMcpServerNameInvalidErrorDetails value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -4763,6 +4777,29 @@ public record class ErrorDetails : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaMcpServerNameInvalidErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaMcpServerNameInvalid(out var value)) {
+    ///     // `value` is of type `BetaMcpServerNameInvalidErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaMcpServerNameInvalid(
+        [NotNullWhen(true)] out BetaMcpServerNameInvalidErrorDetails? value
+    )
+    {
+        value = this.Value as BetaMcpServerNameInvalidErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
     /// type <see cref="Environments::BetaEnvironmentCreateDisabledErrorDetails"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
@@ -7312,6 +7349,7 @@ public record class ErrorDetails : ModelBase
     ///     (OrganizationTypeNotSupportedErrorDetails value) =&gt; {...},
     ///     (ParentOrganizationRequiredErrorDetails value) =&gt; {...},
     ///     (RbacRoleNotFoundErrorDetails value) =&gt; {...},
+    ///     (BetaMcpServerNameInvalidErrorDetails value) =&gt; {...},
     ///     (Environments::BetaEnvironmentCreateDisabledErrorDetails value) =&gt; {...},
     ///     (Environments::BetaEnvironmentArchivedErrorDetails value) =&gt; {...},
     ///     (Environments::BetaInvalidConfigTypeChangeErrorDetails value) =&gt; {...},
@@ -7504,6 +7542,7 @@ public record class ErrorDetails : ModelBase
         Action<OrganizationTypeNotSupportedErrorDetails> organizationTypeNotSupported,
         Action<ParentOrganizationRequiredErrorDetails> parentOrganizationRequired,
         Action<RbacRoleNotFoundErrorDetails> rbacRoleNotFound,
+        Action<BetaMcpServerNameInvalidErrorDetails> betaMcpServerNameInvalid,
         Action<Environments::BetaEnvironmentCreateDisabledErrorDetails> betaEnvironmentCreateDisabled,
         Action<Environments::BetaEnvironmentArchivedErrorDetails> betaEnvironmentArchived,
         Action<Environments::BetaInvalidConfigTypeChangeErrorDetails> betaInvalidConfigTypeChange,
@@ -7854,6 +7893,9 @@ public record class ErrorDetails : ModelBase
                 break;
             case RbacRoleNotFoundErrorDetails value:
                 rbacRoleNotFound(value);
+                break;
+            case BetaMcpServerNameInvalidErrorDetails value:
+                betaMcpServerNameInvalid(value);
                 break;
             case Environments::BetaEnvironmentCreateDisabledErrorDetails value:
                 betaEnvironmentCreateDisabled(value);
@@ -8278,6 +8320,7 @@ public record class ErrorDetails : ModelBase
     ///     (OrganizationTypeNotSupportedErrorDetails value) =&gt; {...},
     ///     (ParentOrganizationRequiredErrorDetails value) =&gt; {...},
     ///     (RbacRoleNotFoundErrorDetails value) =&gt; {...},
+    ///     (BetaMcpServerNameInvalidErrorDetails value) =&gt; {...},
     ///     (Environments::BetaEnvironmentCreateDisabledErrorDetails value) =&gt; {...},
     ///     (Environments::BetaEnvironmentArchivedErrorDetails value) =&gt; {...},
     ///     (Environments::BetaInvalidConfigTypeChangeErrorDetails value) =&gt; {...},
@@ -8482,6 +8525,7 @@ public record class ErrorDetails : ModelBase
         Func<OrganizationTypeNotSupportedErrorDetails, T> organizationTypeNotSupported,
         Func<ParentOrganizationRequiredErrorDetails, T> parentOrganizationRequired,
         Func<RbacRoleNotFoundErrorDetails, T> rbacRoleNotFound,
+        Func<BetaMcpServerNameInvalidErrorDetails, T> betaMcpServerNameInvalid,
         Func<
             Environments::BetaEnvironmentCreateDisabledErrorDetails,
             T
@@ -8747,6 +8791,7 @@ public record class ErrorDetails : ModelBase
             OrganizationTypeNotSupportedErrorDetails value => organizationTypeNotSupported(value),
             ParentOrganizationRequiredErrorDetails value => parentOrganizationRequired(value),
             RbacRoleNotFoundErrorDetails value => rbacRoleNotFound(value),
+            BetaMcpServerNameInvalidErrorDetails value => betaMcpServerNameInvalid(value),
             Environments::BetaEnvironmentCreateDisabledErrorDetails value =>
                 betaEnvironmentCreateDisabled(value),
             Environments::BetaEnvironmentArchivedErrorDetails value => betaEnvironmentArchived(
@@ -9175,6 +9220,9 @@ public record class ErrorDetails : ModelBase
         new(value);
 
     public static implicit operator ErrorDetails(RbacRoleNotFoundErrorDetails value) => new(value);
+
+    public static implicit operator ErrorDetails(BetaMcpServerNameInvalidErrorDetails value) =>
+        new(value);
 
     public static implicit operator ErrorDetails(
         Environments::BetaEnvironmentCreateDisabledErrorDetails value
@@ -9631,6 +9679,7 @@ public record class ErrorDetails : ModelBase
             (organizationTypeNotSupported) => organizationTypeNotSupported.Validate(),
             (parentOrganizationRequired) => parentOrganizationRequired.Validate(),
             (rbacRoleNotFound) => rbacRoleNotFound.Validate(),
+            (betaMcpServerNameInvalid) => betaMcpServerNameInvalid.Validate(),
             (betaEnvironmentCreateDisabled) => betaEnvironmentCreateDisabled.Validate(),
             (betaEnvironmentArchived) => betaEnvironmentArchived.Validate(),
             (betaInvalidConfigTypeChange) => betaInvalidConfigTypeChange.Validate(),
@@ -9857,113 +9906,114 @@ public record class ErrorDetails : ModelBase
             OrganizationTypeNotSupportedErrorDetails _ => 77,
             ParentOrganizationRequiredErrorDetails _ => 78,
             RbacRoleNotFoundErrorDetails _ => 79,
-            Environments::BetaEnvironmentCreateDisabledErrorDetails _ => 80,
-            Environments::BetaEnvironmentArchivedErrorDetails _ => 81,
-            Environments::BetaInvalidConfigTypeChangeErrorDetails _ => 82,
-            Environments::BetaEnvironmentUpdateDisabledErrorDetails _ => 83,
-            BetaHeartbeatPreconditionFailedErrorDetails _ => 84,
-            Environments::BetaInvalidMetadataErrorDetails _ => 85,
-            BetaAuthorizationCheckUnavailableErrorDetails _ => 86,
-            BetaEligibilityListNotFoundErrorDetails _ => 87,
-            BetaEligibilityListFileRetiredErrorDetails _ => 88,
-            BetaGrantRequiredErrorDetails _ => 89,
-            BetaOrganizationNotEligibleErrorDetails _ => 90,
-            BetaProviderNotAllowedErrorDetails _ => 91,
-            BetaUnsupportedRegionErrorDetails _ => 92,
-            BetaStorageAlreadyRegisteredErrorDetails _ => 93,
-            BetaInvalidStorageArnErrorDetails _ => 94,
-            BetaExternalStorageInUseErrorDetails _ => 95,
-            BetaExternalStorageInWorkspacePolicyErrorDetails _ => 96,
-            BetaStorageVerificationFailedErrorDetails _ => 97,
-            BetaCmekNotApprovedErrorDetails _ => 98,
-            BetaExternalKeyNotFoundErrorDetails _ => 99,
-            BetaExternalKeyProviderMismatchErrorDetails _ => 100,
-            BetaGcpProjectNotVerifiedErrorDetails _ => 101,
-            BetaRegionNotSupportedErrorDetails _ => 102,
-            BetaStorageNotApprovedErrorDetails _ => 103,
-            BetaGcpProjectControlledByAnotherOrganizationErrorDetails _ => 104,
-            BetaStorageInUseErrorDetails _ => 105,
-            BetaCannotSignOutPrimaryOwnerErrorDetails _ => 106,
-            BetaCannotSignOutSelfErrorDetails _ => 107,
-            BetaOrganizationNotEnrolledInBetaErrorDetails _ => 108,
-            BetaCannotSignOutManagedMemberErrorDetails _ => 109,
-            BetaCannotSignOutMembershipAdminErrorDetails _ => 110,
-            BetaCannotSignOutOwnerErrorDetails _ => 111,
-            BetaCannotSignOutPrivilegedMemberErrorDetails _ => 112,
-            BetaApprovalRequiredErrorDetails _ => 113,
-            BetaExternalStorageNotAvailableErrorDetails _ => 114,
-            BetaHumanReviewNotAvailableErrorDetails _ => 115,
-            Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => 116,
-            BetaStorageCapacityReachedErrorDetails _ => 117,
-            BetaStorageNotAttachableErrorDetails _ => 118,
-            Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => 119,
-            BetaStorageAttachLimitReachedErrorDetails _ => 120,
-            BetaStorageProfileStillRequiredErrorDetails _ => 121,
-            BetaStorageChangedConcurrentlyErrorDetails _ => 122,
-            Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => 123,
-            BetaIPNotInAllowedRangeErrorDetails _ => 124,
-            BetaIPAllowlistCannotRemoveLastRangeErrorDetails _ => 125,
-            BetaIPAllowlistDuplicateRangeErrorDetails _ => 126,
-            BetaIPAllowlistRangeTooBroadErrorDetails _ => 127,
-            BetaIPAllowlistTooManyChangesErrorDetails _ => 128,
-            BetaIPAllowlistTooManyRangesErrorDetails _ => 129,
-            BetaIPAllowlistWouldLockOutErrorDetails _ => 130,
-            BetaIPAllowlistChangesDisabledErrorDetails _ => 131,
-            BetaIPAllowlistBusyErrorDetails _ => 132,
-            BetaIPAllowlistVersionMismatchErrorDetails _ => 133,
-            BetaReportPageTooLargeErrorDetails _ => 134,
-            BetaTooManyReportGroupsErrorDetails _ => 135,
-            BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => 136,
-            BetaUnsupportedCharsetErrorDetails _ => 137,
-            Plugins::BetaPluginNameTakenErrorDetails _ => 138,
-            Plugins::BetaSkillNameTakenErrorDetails _ => 139,
-            Plugins::BetaRegistrationPendingErrorDetails _ => 140,
-            Plugins::BetaScanFailedErrorDetails _ => 141,
-            Plugins::BetaScanPendingErrorDetails _ => 142,
-            BetaTooManyConnectorsErrorDetails _ => 143,
-            BetaTooManyConnectorRequestsErrorDetails _ => 144,
-            BetaConnectorPreviouslyRemovedErrorDetails _ => 145,
-            BetaConnectorRequestDeniedErrorDetails _ => 146,
-            BetaConnectorRequiresSetupErrorDetails _ => 147,
-            BetaConnectorUnavailableErrorDetails _ => 148,
-            BetaLegalAttestationRequiredErrorDetails _ => 149,
-            BetaBlockNotRemovedErrorDetails _ => 150,
-            BetaConnectorRequestApprovedErrorDetails _ => 151,
-            BetaBlockNotRecordedErrorDetails _ => 152,
-            BetaTagKeyNotListErrorDetails _ => 153,
-            BetaInvalidTagValueErrorDetails _ => 154,
-            BetaTagKeyArchivedErrorDetails _ => 155,
-            BetaTooManyListedTagValuesErrorDetails _ => 156,
-            BetaTagValueArchivedErrorDetails _ => 157,
-            BetaTagValueNotOnListErrorDetails _ => 158,
-            BetaTooManyUnlistedTagValuesErrorDetails _ => 159,
-            BetaUnknownTagKeyErrorDetails _ => 160,
-            BetaRequestBodyTimeoutErrorDetails _ => 161,
-            BetaSettingsDocumentLimitExceededErrorDetails _ => 162,
-            BetaSettingsHistoryLimitExceededErrorDetails _ => 163,
-            BetaCmekFeatureUnsupportedErrorDetails _ => 164,
-            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 165,
-            BetaRbacGroupOrderLimitExceededErrorDetails _ => 166,
-            BetaRbacGroupNotFoundErrorDetails _ => 167,
-            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 168,
-            BetaApiKeyScopeMissingErrorDetails _ => 169,
-            BetaClaudeTagWritesNotEnabledErrorDetails _ => 170,
-            BetaComplianceConfigurationRestrictedErrorDetails _ => 171,
-            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 172,
-            Environments::BetaEnvironmentNotFoundErrorDetails _ => 173,
-            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 174,
-            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 175,
-            BetaBundleAttachmentNotSupportedErrorDetails _ => 176,
-            BetaBundleOnCallErrorDetails _ => 177,
-            BetaCmekNotRuledOutErrorDetails _ => 178,
-            BetaCmekOperationUnsupportedErrorDetails _ => 179,
-            BetaPluginLimitExceededErrorDetails _ => 180,
-            BetaPluginNotAvailableErrorDetails _ => 181,
-            BetaRemoteSessionsNotEnabledErrorDetails _ => 182,
-            BetaRepositoryLimitExceededErrorDetails _ => 183,
-            BetaRepositoryNotAvailableErrorDetails _ => 184,
-            BetaRepositoryReadOnlyErrorDetails _ => 185,
-            BetaRepositoryRenamedErrorDetails _ => 186,
+            BetaMcpServerNameInvalidErrorDetails _ => 80,
+            Environments::BetaEnvironmentCreateDisabledErrorDetails _ => 81,
+            Environments::BetaEnvironmentArchivedErrorDetails _ => 82,
+            Environments::BetaInvalidConfigTypeChangeErrorDetails _ => 83,
+            Environments::BetaEnvironmentUpdateDisabledErrorDetails _ => 84,
+            BetaHeartbeatPreconditionFailedErrorDetails _ => 85,
+            Environments::BetaInvalidMetadataErrorDetails _ => 86,
+            BetaAuthorizationCheckUnavailableErrorDetails _ => 87,
+            BetaEligibilityListNotFoundErrorDetails _ => 88,
+            BetaEligibilityListFileRetiredErrorDetails _ => 89,
+            BetaGrantRequiredErrorDetails _ => 90,
+            BetaOrganizationNotEligibleErrorDetails _ => 91,
+            BetaProviderNotAllowedErrorDetails _ => 92,
+            BetaUnsupportedRegionErrorDetails _ => 93,
+            BetaStorageAlreadyRegisteredErrorDetails _ => 94,
+            BetaInvalidStorageArnErrorDetails _ => 95,
+            BetaExternalStorageInUseErrorDetails _ => 96,
+            BetaExternalStorageInWorkspacePolicyErrorDetails _ => 97,
+            BetaStorageVerificationFailedErrorDetails _ => 98,
+            BetaCmekNotApprovedErrorDetails _ => 99,
+            BetaExternalKeyNotFoundErrorDetails _ => 100,
+            BetaExternalKeyProviderMismatchErrorDetails _ => 101,
+            BetaGcpProjectNotVerifiedErrorDetails _ => 102,
+            BetaRegionNotSupportedErrorDetails _ => 103,
+            BetaStorageNotApprovedErrorDetails _ => 104,
+            BetaGcpProjectControlledByAnotherOrganizationErrorDetails _ => 105,
+            BetaStorageInUseErrorDetails _ => 106,
+            BetaCannotSignOutPrimaryOwnerErrorDetails _ => 107,
+            BetaCannotSignOutSelfErrorDetails _ => 108,
+            BetaOrganizationNotEnrolledInBetaErrorDetails _ => 109,
+            BetaCannotSignOutManagedMemberErrorDetails _ => 110,
+            BetaCannotSignOutMembershipAdminErrorDetails _ => 111,
+            BetaCannotSignOutOwnerErrorDetails _ => 112,
+            BetaCannotSignOutPrivilegedMemberErrorDetails _ => 113,
+            BetaApprovalRequiredErrorDetails _ => 114,
+            BetaExternalStorageNotAvailableErrorDetails _ => 115,
+            BetaHumanReviewNotAvailableErrorDetails _ => 116,
+            Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => 117,
+            BetaStorageCapacityReachedErrorDetails _ => 118,
+            BetaStorageNotAttachableErrorDetails _ => 119,
+            Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => 120,
+            BetaStorageAttachLimitReachedErrorDetails _ => 121,
+            BetaStorageProfileStillRequiredErrorDetails _ => 122,
+            BetaStorageChangedConcurrentlyErrorDetails _ => 123,
+            Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => 124,
+            BetaIPNotInAllowedRangeErrorDetails _ => 125,
+            BetaIPAllowlistCannotRemoveLastRangeErrorDetails _ => 126,
+            BetaIPAllowlistDuplicateRangeErrorDetails _ => 127,
+            BetaIPAllowlistRangeTooBroadErrorDetails _ => 128,
+            BetaIPAllowlistTooManyChangesErrorDetails _ => 129,
+            BetaIPAllowlistTooManyRangesErrorDetails _ => 130,
+            BetaIPAllowlistWouldLockOutErrorDetails _ => 131,
+            BetaIPAllowlistChangesDisabledErrorDetails _ => 132,
+            BetaIPAllowlistBusyErrorDetails _ => 133,
+            BetaIPAllowlistVersionMismatchErrorDetails _ => 134,
+            BetaReportPageTooLargeErrorDetails _ => 135,
+            BetaTooManyReportGroupsErrorDetails _ => 136,
+            BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => 137,
+            BetaUnsupportedCharsetErrorDetails _ => 138,
+            Plugins::BetaPluginNameTakenErrorDetails _ => 139,
+            Plugins::BetaSkillNameTakenErrorDetails _ => 140,
+            Plugins::BetaRegistrationPendingErrorDetails _ => 141,
+            Plugins::BetaScanFailedErrorDetails _ => 142,
+            Plugins::BetaScanPendingErrorDetails _ => 143,
+            BetaTooManyConnectorsErrorDetails _ => 144,
+            BetaTooManyConnectorRequestsErrorDetails _ => 145,
+            BetaConnectorPreviouslyRemovedErrorDetails _ => 146,
+            BetaConnectorRequestDeniedErrorDetails _ => 147,
+            BetaConnectorRequiresSetupErrorDetails _ => 148,
+            BetaConnectorUnavailableErrorDetails _ => 149,
+            BetaLegalAttestationRequiredErrorDetails _ => 150,
+            BetaBlockNotRemovedErrorDetails _ => 151,
+            BetaConnectorRequestApprovedErrorDetails _ => 152,
+            BetaBlockNotRecordedErrorDetails _ => 153,
+            BetaTagKeyNotListErrorDetails _ => 154,
+            BetaInvalidTagValueErrorDetails _ => 155,
+            BetaTagKeyArchivedErrorDetails _ => 156,
+            BetaTooManyListedTagValuesErrorDetails _ => 157,
+            BetaTagValueArchivedErrorDetails _ => 158,
+            BetaTagValueNotOnListErrorDetails _ => 159,
+            BetaTooManyUnlistedTagValuesErrorDetails _ => 160,
+            BetaUnknownTagKeyErrorDetails _ => 161,
+            BetaRequestBodyTimeoutErrorDetails _ => 162,
+            BetaSettingsDocumentLimitExceededErrorDetails _ => 163,
+            BetaSettingsHistoryLimitExceededErrorDetails _ => 164,
+            BetaCmekFeatureUnsupportedErrorDetails _ => 165,
+            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 166,
+            BetaRbacGroupOrderLimitExceededErrorDetails _ => 167,
+            BetaRbacGroupNotFoundErrorDetails _ => 168,
+            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 169,
+            BetaApiKeyScopeMissingErrorDetails _ => 170,
+            BetaClaudeTagWritesNotEnabledErrorDetails _ => 171,
+            BetaComplianceConfigurationRestrictedErrorDetails _ => 172,
+            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 173,
+            Environments::BetaEnvironmentNotFoundErrorDetails _ => 174,
+            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 175,
+            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 176,
+            BetaBundleAttachmentNotSupportedErrorDetails _ => 177,
+            BetaBundleOnCallErrorDetails _ => 178,
+            BetaCmekNotRuledOutErrorDetails _ => 179,
+            BetaCmekOperationUnsupportedErrorDetails _ => 180,
+            BetaPluginLimitExceededErrorDetails _ => 181,
+            BetaPluginNotAvailableErrorDetails _ => 182,
+            BetaRemoteSessionsNotEnabledErrorDetails _ => 183,
+            BetaRepositoryLimitExceededErrorDetails _ => 184,
+            BetaRepositoryNotAvailableErrorDetails _ => 185,
+            BetaRepositoryReadOnlyErrorDetails _ => 186,
+            BetaRepositoryRenamedErrorDetails _ => 187,
             _ => -1,
         };
     }
@@ -11641,6 +11691,27 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
                         element,
                         options
                     );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "mcp_server_name_invalid":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaMcpServerNameInvalidErrorDetails>(
+                            element,
+                            options
+                        );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -13986,6 +14057,7 @@ public enum ErrorDetailsErrorCode
     OrganizationTypeNotSupported = 59,
     ParentOrganizationRequired = 60,
     RbacRoleNotFound = 61,
+    McpServerNameInvalid = 1186859428,
     EnvironmentCreateDisabled = 62,
     EnvironmentArchived = 63,
     InvalidConfigTypeChange = 64,
@@ -14200,6 +14272,7 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
             "organization_type_not_supported" => ErrorDetailsErrorCode.OrganizationTypeNotSupported,
             "parent_organization_required" => ErrorDetailsErrorCode.ParentOrganizationRequired,
             "rbac_role_not_found" => ErrorDetailsErrorCode.RbacRoleNotFound,
+            "mcp_server_name_invalid" => ErrorDetailsErrorCode.McpServerNameInvalid,
             "environment_create_disabled" => ErrorDetailsErrorCode.EnvironmentCreateDisabled,
             "environment_archived" => ErrorDetailsErrorCode.EnvironmentArchived,
             "invalid_config_type_change" => ErrorDetailsErrorCode.InvalidConfigTypeChange,
@@ -14441,6 +14514,7 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                     "organization_type_not_supported",
                 ErrorDetailsErrorCode.ParentOrganizationRequired => "parent_organization_required",
                 ErrorDetailsErrorCode.RbacRoleNotFound => "rbac_role_not_found",
+                ErrorDetailsErrorCode.McpServerNameInvalid => "mcp_server_name_invalid",
                 ErrorDetailsErrorCode.EnvironmentCreateDisabled => "environment_create_disabled",
                 ErrorDetailsErrorCode.EnvironmentArchived => "environment_archived",
                 ErrorDetailsErrorCode.InvalidConfigTypeChange => "invalid_config_type_change",

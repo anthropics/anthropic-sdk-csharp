@@ -481,6 +481,7 @@ src/Anthropic.Tests/Models/Beta/BetaGcpProjectControlledByAnotherOrganizationErr
 src/Anthropic.Tests/Models/Beta/BetaGcpProjectNotVerifiedErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/BetaInvalidRequestErrorTest.cs
 src/Anthropic.Tests/Models/Beta/BetaIPNotInAllowedRangeErrorDetailsTest.cs
+src/Anthropic.Tests/Models/Beta/BetaMcpServerNameInvalidErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/BetaNotFoundErrorTest.cs
 src/Anthropic.Tests/Models/Beta/BetaOrganizationNotEnrolledInBetaErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/BetaOverloadedErrorTest.cs

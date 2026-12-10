@@ -615,6 +615,15 @@ public class AnthropicExceptionFactory
                 WorkspaceID = response?.WorkspaceID,
                 RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
+        [(400, "mcp_server_name_invalid")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaMcpServerNameInvalidException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
         [(400, "media_download_failed")] = (statusCode, responseBody, response) =>
             new AnthropicMediaDownloadFailedException()
             {

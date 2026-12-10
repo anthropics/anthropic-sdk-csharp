@@ -612,6 +612,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaMcpServerNameInvalidValidationWorks()
+    {
+        ErrorDetails value = new BetaMcpServerNameInvalidErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
     public void BetaEnvironmentCreateDisabledValidationWorks()
     {
         ErrorDetails value = new BetaEnvironmentCreateDisabledErrorDetails();
@@ -2454,6 +2461,19 @@ public class ErrorDetailsTest : TestBase
     public void RbacRoleNotFoundSerializationRoundtripWorks()
     {
         ErrorDetails value = new RbacRoleNotFoundErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaMcpServerNameInvalidSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaMcpServerNameInvalidErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -4552,6 +4572,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaMcpServerNameInvalidErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaMcpServerNameInvalidErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.McpServerNameInvalid, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void BetaEnvironmentCreateDisabledErrorCodeWorks()
     {
         ErrorDetails value = new BetaEnvironmentCreateDisabledErrorDetails();
@@ -5557,6 +5584,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.OrganizationTypeNotSupported)]
     [InlineData(ErrorDetailsErrorCode.ParentOrganizationRequired)]
     [InlineData(ErrorDetailsErrorCode.RbacRoleNotFound)]
+    [InlineData(ErrorDetailsErrorCode.McpServerNameInvalid)]
     [InlineData(ErrorDetailsErrorCode.EnvironmentCreateDisabled)]
     [InlineData(ErrorDetailsErrorCode.EnvironmentArchived)]
     [InlineData(ErrorDetailsErrorCode.InvalidConfigTypeChange)]
@@ -5908,6 +5936,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
         "parent_organization_required"
     )]
     [InlineData(ErrorDetailsErrorCode.RbacRoleNotFound, 61, "rbac_role_not_found")]
+    [InlineData(ErrorDetailsErrorCode.McpServerNameInvalid, 1186859428, "mcp_server_name_invalid")]
     [InlineData(ErrorDetailsErrorCode.EnvironmentCreateDisabled, 62, "environment_create_disabled")]
     [InlineData(ErrorDetailsErrorCode.EnvironmentArchived, 63, "environment_archived")]
     [InlineData(ErrorDetailsErrorCode.InvalidConfigTypeChange, 64, "invalid_config_type_change")]
