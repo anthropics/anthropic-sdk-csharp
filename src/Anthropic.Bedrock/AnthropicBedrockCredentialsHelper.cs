@@ -18,6 +18,8 @@ namespace Anthropic.Bedrock;
 ///   - <c>AWS_REGION</c>: used as the Bedrock region. If not set, this method consults <c>FallbackRegionFactory</c>.
 /// - If no bearer token is found, the method queries <c>DefaultAWSCredentialsIdentityResolver</c> for credentials.
 ///   - Keys stored in environment variables or in a profile file are read once and used to create <c>AnthropicBedrockPrivateKeyCredentials</c>.
+///   - Keys from an <c>AWSCredentials</c> class that is not part of <c>AWSSDK.Core</c>, such as one that the application defines, are read once too.
+///     So are keys of a role that is assumed with such a class. Call this method again after they expire.
 ///   - For any other source, such as SSO or a container or instance role, each request is signed with the keys that the AWS SDK has then.
 ///     Getting new keys can delay a request, and that time counts toward the client's <c>Timeout</c>.
 ///     If the AWS SDK cannot get them, the request throws <c>AnthropicException</c>.
@@ -78,7 +80,19 @@ public static class AnthropicBedrockCredentialsHelper
                 is EnvironmentVariablesAWSCredentials
                     or BasicAWSCredentials
                     or SessionAWSCredentials
+            || !IsAwsSdkProvider(defaultIdentity)
             ? AnthropicBedrockPrivateKeyCredentials.FromKeys(defaultCreds, region)
             : new AnthropicBedrockProviderCredentials(defaultIdentity, region);
     }
+
+    /// <summary>
+    /// Whether the class of the provider, and of the source of an assumed role, is part of
+    /// AWSSDK.Core. Another class may return keys of another identity on a later call.
+    /// </summary>
+    internal static bool IsAwsSdkProvider(AWSCredentials provider) =>
+        provider.GetType().Assembly == typeof(AWSCredentials).Assembly
+        && (
+            provider is not AssumeRoleAWSCredentials role
+            || IsAwsSdkProvider(role.SourceCredentials)
+        );
 }
