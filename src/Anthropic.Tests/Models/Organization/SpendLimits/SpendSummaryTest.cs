@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json;
 using Anthropic.Core;
 using Anthropic.Exceptions;
@@ -20,6 +21,12 @@ public class SpendSummaryTest : TestBase
                 UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
             },
             Amount = "50000",
+            AutoRaise = new()
+            {
+                ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                RevertsTo = new SpendLimitAutoRaiseRevertsToAmount("50000"),
+                SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+            },
             Currency = "USD",
             Period = SpendLimitPeriod.Daily,
             PeriodToDateSpend = "12050.5",
@@ -36,6 +43,12 @@ public class SpendSummaryTest : TestBase
             UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
         };
         string expectedAmount = "50000";
+        SpendLimitAutoRaise expectedAutoRaise = new()
+        {
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            RevertsTo = new SpendLimitAutoRaiseRevertsToAmount("50000"),
+            SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+        };
         string expectedCurrency = "USD";
         ApiEnum<string, SpendLimitPeriod> expectedPeriod = SpendLimitPeriod.Daily;
         string expectedPeriodToDateSpend = "12050.5";
@@ -45,6 +58,7 @@ public class SpendSummaryTest : TestBase
 
         Assert.Equal(expectedActor, model.Actor);
         Assert.Equal(expectedAmount, model.Amount);
+        Assert.Equal(expectedAutoRaise, model.AutoRaise);
         Assert.Equal(expectedCurrency, model.Currency);
         Assert.Equal(expectedPeriod, model.Period);
         Assert.Equal(expectedPeriodToDateSpend, model.PeriodToDateSpend);
@@ -66,6 +80,12 @@ public class SpendSummaryTest : TestBase
                 UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
             },
             Amount = "50000",
+            AutoRaise = new()
+            {
+                ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                RevertsTo = new SpendLimitAutoRaiseRevertsToAmount("50000"),
+                SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+            },
             Currency = "USD",
             Period = SpendLimitPeriod.Daily,
             PeriodToDateSpend = "12050.5",
@@ -96,6 +116,12 @@ public class SpendSummaryTest : TestBase
                 UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
             },
             Amount = "50000",
+            AutoRaise = new()
+            {
+                ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                RevertsTo = new SpendLimitAutoRaiseRevertsToAmount("50000"),
+                SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+            },
             Currency = "USD",
             Period = SpendLimitPeriod.Daily,
             PeriodToDateSpend = "12050.5",
@@ -119,6 +145,12 @@ public class SpendSummaryTest : TestBase
             UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
         };
         string expectedAmount = "50000";
+        SpendLimitAutoRaise expectedAutoRaise = new()
+        {
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            RevertsTo = new SpendLimitAutoRaiseRevertsToAmount("50000"),
+            SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+        };
         string expectedCurrency = "USD";
         ApiEnum<string, SpendLimitPeriod> expectedPeriod = SpendLimitPeriod.Daily;
         string expectedPeriodToDateSpend = "12050.5";
@@ -128,6 +160,7 @@ public class SpendSummaryTest : TestBase
 
         Assert.Equal(expectedActor, deserialized.Actor);
         Assert.Equal(expectedAmount, deserialized.Amount);
+        Assert.Equal(expectedAutoRaise, deserialized.AutoRaise);
         Assert.Equal(expectedCurrency, deserialized.Currency);
         Assert.Equal(expectedPeriod, deserialized.Period);
         Assert.Equal(expectedPeriodToDateSpend, deserialized.PeriodToDateSpend);
@@ -149,6 +182,12 @@ public class SpendSummaryTest : TestBase
                 UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
             },
             Amount = "50000",
+            AutoRaise = new()
+            {
+                ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                RevertsTo = new SpendLimitAutoRaiseRevertsToAmount("50000"),
+                SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+            },
             Currency = "USD",
             Period = SpendLimitPeriod.Daily,
             PeriodToDateSpend = "12050.5",
@@ -173,6 +212,12 @@ public class SpendSummaryTest : TestBase
                 UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
             },
             Amount = "50000",
+            AutoRaise = new()
+            {
+                ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                RevertsTo = new SpendLimitAutoRaiseRevertsToAmount("50000"),
+                SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+            },
             Currency = "USD",
             Period = SpendLimitPeriod.Daily,
             PeriodToDateSpend = "12050.5",

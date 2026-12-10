@@ -44,6 +44,27 @@ public sealed record class BetaSpendLimit : JsonModel
     }
 
     /// <summary>
+    /// Read-only. The automatic raise on this limit, or `null` if it has none. Only
+    /// a Claude Enterprise member's per-user limit can have one. The raise is set
+    /// when the member's spend-limit increase request is approved automatically,
+    /// and Anthropic reverts the limit some time after the raise's `expires_at`.
+    /// Setting the limit to a different amount before the revert, through this API
+    /// or in claude.ai, ends the raise for good: this field becomes `null` and the
+    /// limit is not reverted, even if a later write sets the raised amount again.
+    /// Setting the same amount leaves the raise in place, and the limit still reverts.
+    /// A later period's automatic approval can start a new raise on the same limit.
+    /// </summary>
+    public required BetaSpendLimitAutoRaise? AutoRaise
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<BetaSpendLimitAutoRaise>("auto_raise");
+        }
+        init { this._rawData.Set("auto_raise", value); }
+    }
+
+    /// <summary>
     /// RFC 3339 datetime at which the spend limit was created.
     /// </summary>
     public required DateTimeOffset CreatedAt
@@ -142,6 +163,7 @@ public sealed record class BetaSpendLimit : JsonModel
     {
         _ = this.ID;
         _ = this.Amount;
+        this.AutoRaise?.Validate();
         _ = this.CreatedAt;
         _ = this.Currency;
         _ = this.IsEnabled;

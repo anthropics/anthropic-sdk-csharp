@@ -430,6 +430,10 @@ src/Anthropic.Tests/Models/Organization/Analytics/Plugins/PluginListPageResponse
 src/Anthropic.Tests/Models/Organization/Analytics/Skills/SkillListPageResponseTest.cs
 src/Anthropic.Tests/Models/Organization/Analytics/Artifacts/ArtifactListPageResponseTest.cs
 src/Anthropic.Tests/Models/Organization/SpendLimits/SpendLimitTest.cs
+src/Anthropic.Tests/Models/Organization/SpendLimits/SpendLimitAutoRaiseTest.cs
+src/Anthropic.Tests/Models/Organization/SpendLimits/SpendLimitAutoRaiseRevertsToTest.cs
+src/Anthropic.Tests/Models/Organization/SpendLimits/SpendLimitAutoRaiseRevertsToAmountTest.cs
+src/Anthropic.Tests/Models/Organization/SpendLimits/SpendLimitAutoRaiseRevertsToInheritedTest.cs
 src/Anthropic.Tests/Models/Organization/SpendLimits/SpendLimitOrganizationScopeTest.cs
 src/Anthropic.Tests/Models/Organization/SpendLimits/SpendLimitOrganizationServiceScopeTest.cs
 src/Anthropic.Tests/Models/Organization/SpendLimits/SpendLimitRbacGroupScopeTest.cs
@@ -443,6 +447,9 @@ src/Anthropic.Tests/Models/Organization/SpendLimits/SpendSummaryTest.cs
 src/Anthropic.Tests/Models/Organization/SpendLimits/Effective/EffectiveListPageResponseTest.cs
 src/Anthropic.Tests/Models/Organization/SpendLimits/IncreaseRequests/SpendLimitIncreaseRequestTest.cs
 src/Anthropic.Tests/Models/Organization/SpendLimits/IncreaseRequests/SpendLimitIncreaseRequestActorTest.cs
+src/Anthropic.Tests/Models/Organization/SpendLimits/IncreaseRequests/SpendLimitIncreaseRequestAutoApprovalResolutionTest.cs
+src/Anthropic.Tests/Models/Organization/SpendLimits/IncreaseRequests/SpendLimitIncreaseRequestDecisionResolutionTest.cs
+src/Anthropic.Tests/Models/Organization/SpendLimits/IncreaseRequests/SpendLimitIncreaseRequestResolutionTest.cs
 src/Anthropic.Tests/Models/Organization/SpendLimits/IncreaseRequests/SpendLimitIncreaseRequestResolvedByTest.cs
 src/Anthropic.Tests/Models/Organization/SpendLimits/IncreaseRequests/IncreaseRequestListPageResponseTest.cs
 src/Anthropic.Tests/Models/Organization/SpendLimits/IncreaseRequests/IncreaseRequestApproveResponseTest.cs
@@ -1419,6 +1426,10 @@ src/Anthropic.Tests/Models/Beta/Organization/Analytics/UserUsageReport/UserUsage
 src/Anthropic.Tests/Models/Beta/Organization/Analytics/CostReport/CostReportListPageResponseTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/Analytics/UserCostReport/UserCostReportListPageResponseTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/SpendLimits/BetaSpendLimitTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/SpendLimits/BetaSpendLimitAutoRaiseTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/SpendLimits/BetaSpendLimitAutoRaiseRevertsToTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/SpendLimits/BetaSpendLimitAutoRaiseRevertsToAmountTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/SpendLimits/BetaSpendLimitAutoRaiseRevertsToInheritedTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/SpendLimits/BetaSpendLimitOrganizationServiceScopeTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/SpendLimits/BetaSpendLimitRbacGroupScopeTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/SpendLimits/BetaSpendLimitScopedApiKeyActorTest.cs
@@ -1432,6 +1443,9 @@ src/Anthropic.Tests/Models/Beta/Organization/SpendLimits/SpendLimitDeleteRespons
 src/Anthropic.Tests/Models/Beta/Organization/SpendLimits/Effective/EffectiveListPageResponseTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/SpendLimits/IncreaseRequests/BetaSpendLimitIncreaseRequestTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/SpendLimits/IncreaseRequests/BetaSpendLimitIncreaseRequestActorTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/SpendLimits/IncreaseRequests/BetaSpendLimitIncreaseRequestAutoApprovalResolutionTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/SpendLimits/IncreaseRequests/BetaSpendLimitIncreaseRequestDecisionResolutionTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/SpendLimits/IncreaseRequests/BetaSpendLimitIncreaseRequestResolutionTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/SpendLimits/IncreaseRequests/BetaSpendLimitIncreaseRequestResolvedByTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/SpendLimits/IncreaseRequests/IncreaseRequestListPageResponseTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/SpendLimits/IncreaseRequests/IncreaseRequestApproveResponseTest.cs

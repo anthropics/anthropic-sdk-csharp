@@ -15,6 +15,12 @@ public class SpendLimitTest : TestBase
         {
             ID = "id",
             Amount = "50000",
+            AutoRaise = new()
+            {
+                ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                RevertsTo = new SpendLimitAutoRaiseRevertsToAmount("50000"),
+                SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+            },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = "USD",
             IsEnabled = true,
@@ -25,6 +31,12 @@ public class SpendLimitTest : TestBase
 
         string expectedID = "id";
         string expectedAmount = "50000";
+        SpendLimitAutoRaise expectedAutoRaise = new()
+        {
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            RevertsTo = new SpendLimitAutoRaiseRevertsToAmount("50000"),
+            SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+        };
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedCurrency = "USD";
         bool expectedIsEnabled = true;
@@ -35,6 +47,7 @@ public class SpendLimitTest : TestBase
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedAmount, model.Amount);
+        Assert.Equal(expectedAutoRaise, model.AutoRaise);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedCurrency, model.Currency);
         Assert.Equal(expectedIsEnabled, model.IsEnabled);
@@ -51,6 +64,12 @@ public class SpendLimitTest : TestBase
         {
             ID = "id",
             Amount = "50000",
+            AutoRaise = new()
+            {
+                ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                RevertsTo = new SpendLimitAutoRaiseRevertsToAmount("50000"),
+                SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+            },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = "USD",
             IsEnabled = true,
@@ -75,6 +94,12 @@ public class SpendLimitTest : TestBase
         {
             ID = "id",
             Amount = "50000",
+            AutoRaise = new()
+            {
+                ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                RevertsTo = new SpendLimitAutoRaiseRevertsToAmount("50000"),
+                SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+            },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = "USD",
             IsEnabled = true,
@@ -92,6 +117,12 @@ public class SpendLimitTest : TestBase
 
         string expectedID = "id";
         string expectedAmount = "50000";
+        SpendLimitAutoRaise expectedAutoRaise = new()
+        {
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            RevertsTo = new SpendLimitAutoRaiseRevertsToAmount("50000"),
+            SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+        };
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedCurrency = "USD";
         bool expectedIsEnabled = true;
@@ -102,6 +133,7 @@ public class SpendLimitTest : TestBase
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedAmount, deserialized.Amount);
+        Assert.Equal(expectedAutoRaise, deserialized.AutoRaise);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedCurrency, deserialized.Currency);
         Assert.Equal(expectedIsEnabled, deserialized.IsEnabled);
@@ -118,6 +150,12 @@ public class SpendLimitTest : TestBase
         {
             ID = "id",
             Amount = "50000",
+            AutoRaise = new()
+            {
+                ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                RevertsTo = new SpendLimitAutoRaiseRevertsToAmount("50000"),
+                SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+            },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = "USD",
             IsEnabled = true,
@@ -136,6 +174,12 @@ public class SpendLimitTest : TestBase
         {
             ID = "id",
             Amount = "50000",
+            AutoRaise = new()
+            {
+                ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                RevertsTo = new SpendLimitAutoRaiseRevertsToAmount("50000"),
+                SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+            },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = "USD",
             IsEnabled = true,

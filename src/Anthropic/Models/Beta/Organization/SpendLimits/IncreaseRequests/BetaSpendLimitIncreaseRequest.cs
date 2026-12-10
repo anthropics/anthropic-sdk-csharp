@@ -57,6 +57,21 @@ public sealed record class BetaSpendLimitIncreaseRequest : JsonModel
         init { this._rawData.Set("period", value); }
     }
 
+    /// <summary>
+    /// How the request was resolved, or `null` while it is pending.
+    /// </summary>
+    public required BetaSpendLimitIncreaseRequestResolution? Resolution
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<BetaSpendLimitIncreaseRequestResolution>(
+                "resolution"
+            );
+        }
+        init { this._rawData.Set("resolution", value); }
+    }
+
     public required DateTimeOffset? ResolvedAt
     {
         get
@@ -124,6 +139,7 @@ public sealed record class BetaSpendLimitIncreaseRequest : JsonModel
         this.Actor.Validate();
         _ = this.CreatedAt;
         this.Period.Validate();
+        this.Resolution?.Validate();
         _ = this.ResolvedAt;
         this.ResolvedBy?.Validate();
         this.SpendSummary?.Validate();
