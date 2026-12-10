@@ -18,6 +18,7 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
                 OrganizationID = "org_011CZkZZAe0sMna4vkBdtrfx",
+                SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
                 WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
             },
         };
@@ -28,6 +29,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
             OrganizationID = "org_011CZkZZAe0sMna4vkBdtrfx",
+            SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
             WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
         };
         JsonElement expectedType = JsonSerializer.SerializeToElement("event");
@@ -49,6 +51,7 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
                 OrganizationID = "org_011CZkZZAe0sMna4vkBdtrfx",
+                SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
                 WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
             },
         };
@@ -73,6 +76,7 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
                 OrganizationID = "org_011CZkZZAe0sMna4vkBdtrfx",
+                SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
                 WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
             },
         };
@@ -90,6 +94,7 @@ public class UnwrapWebhookEventTest : TestBase
         {
             ID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
             OrganizationID = "org_011CZkZZAe0sMna4vkBdtrfx",
+            SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
             WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
         };
         JsonElement expectedType = JsonSerializer.SerializeToElement("event");
@@ -111,6 +116,7 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
                 OrganizationID = "org_011CZkZZAe0sMna4vkBdtrfx",
+                SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
                 WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
             },
         };
@@ -129,6 +135,7 @@ public class UnwrapWebhookEventTest : TestBase
             {
                 ID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
                 OrganizationID = "org_011CZkZZAe0sMna4vkBdtrfx",
+                SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
                 WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
             },
         };

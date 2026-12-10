@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -17,8 +18,11 @@ namespace Anthropic.Models.Beta.Webhooks;
 public sealed record class BetaWebhookVaultCredentialArchivedEventData : JsonModel
 {
     /// <summary>
-    /// ID of the vault credential that triggered the event.
+    /// ID of the resource named by the prefix of `type`.
     /// </summary>
+    [Obsolete(
+        "Use the field named for the event's resource instead, such as `session_id` on a session event."
+    )]
     public required string ID
     {
         get
@@ -47,6 +51,19 @@ public sealed record class BetaWebhookVaultCredentialArchivedEventData : JsonMod
             return this._rawData.GetNotNullStruct<JsonElement>("type");
         }
         init { this._rawData.Set("type", value); }
+    }
+
+    /// <summary>
+    /// ID of the vault credential that triggered the event.
+    /// </summary>
+    public required string VaultCredentialID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("vault_credential_id");
+        }
+        init { this._rawData.Set("vault_credential_id", value); }
     }
 
     /// <summary>
@@ -86,10 +103,12 @@ public sealed record class BetaWebhookVaultCredentialArchivedEventData : JsonMod
         {
             throw new AnthropicInvalidDataException("Invalid value given for constant");
         }
+        _ = this.VaultCredentialID;
         _ = this.VaultID;
         _ = this.WorkspaceID;
     }
 
+    [Obsolete("Required properties are deprecated: id")]
     public BetaWebhookVaultCredentialArchivedEventData()
     {
         this.Type = JsonSerializer.SerializeToElement("vault_credential.archived");
@@ -97,12 +116,14 @@ public sealed record class BetaWebhookVaultCredentialArchivedEventData : JsonMod
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
+    [Obsolete("Required properties are deprecated: id")]
     public BetaWebhookVaultCredentialArchivedEventData(
         BetaWebhookVaultCredentialArchivedEventData betaWebhookVaultCredentialArchivedEventData
     )
         : base(betaWebhookVaultCredentialArchivedEventData) { }
 #pragma warning restore CS8618
 
+    [Obsolete("Required properties are deprecated: id")]
     public BetaWebhookVaultCredentialArchivedEventData(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
@@ -113,6 +134,7 @@ public sealed record class BetaWebhookVaultCredentialArchivedEventData : JsonMod
     }
 
 #pragma warning disable CS8618
+    [Obsolete("Required properties are deprecated: id")]
     [SetsRequiredMembers]
     BetaWebhookVaultCredentialArchivedEventData(FrozenDictionary<string, JsonElement> rawData)
     {

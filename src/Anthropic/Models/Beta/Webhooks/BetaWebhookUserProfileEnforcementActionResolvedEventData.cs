@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -17,8 +18,11 @@ namespace Anthropic.Models.Beta.Webhooks;
 public sealed record class BetaWebhookUserProfileEnforcementActionResolvedEventData : JsonModel
 {
     /// <summary>
-    /// ID of the user profile the enforcement action is on.
+    /// ID of the resource named by the prefix of `type`.
     /// </summary>
+    [Obsolete(
+        "Use the field named for the event's resource instead, such as `session_id` on a session event."
+    )]
     public required string ID
     {
         get
@@ -62,6 +66,19 @@ public sealed record class BetaWebhookUserProfileEnforcementActionResolvedEventD
         init { this._rawData.Set("type", value); }
     }
 
+    /// <summary>
+    /// ID of the user profile the enforcement action is on.
+    /// </summary>
+    public required string UserProfileID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("user_profile_id");
+        }
+        init { this._rawData.Set("user_profile_id", value); }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -77,8 +94,10 @@ public sealed record class BetaWebhookUserProfileEnforcementActionResolvedEventD
         {
             throw new AnthropicInvalidDataException("Invalid value given for constant");
         }
+        _ = this.UserProfileID;
     }
 
+    [Obsolete("Required properties are deprecated: id")]
     public BetaWebhookUserProfileEnforcementActionResolvedEventData()
     {
         this.Type = JsonSerializer.SerializeToElement("user_profile.enforcement_action_resolved");
@@ -86,12 +105,14 @@ public sealed record class BetaWebhookUserProfileEnforcementActionResolvedEventD
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
+    [Obsolete("Required properties are deprecated: id")]
     public BetaWebhookUserProfileEnforcementActionResolvedEventData(
         BetaWebhookUserProfileEnforcementActionResolvedEventData betaWebhookUserProfileEnforcementActionResolvedEventData
     )
         : base(betaWebhookUserProfileEnforcementActionResolvedEventData) { }
 #pragma warning restore CS8618
 
+    [Obsolete("Required properties are deprecated: id")]
     public BetaWebhookUserProfileEnforcementActionResolvedEventData(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
@@ -102,6 +123,7 @@ public sealed record class BetaWebhookUserProfileEnforcementActionResolvedEventD
     }
 
 #pragma warning disable CS8618
+    [Obsolete("Required properties are deprecated: id")]
     [SetsRequiredMembers]
     BetaWebhookUserProfileEnforcementActionResolvedEventData(
         FrozenDictionary<string, JsonElement> rawData

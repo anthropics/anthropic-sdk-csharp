@@ -13,11 +13,13 @@ public class BetaWebhookSessionOutcomeEvaluationEndedEventDataTest : TestBase
         {
             ID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
             OrganizationID = "org_011CZkZZAe0sMna4vkBdtrfx",
+            SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
             WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
         };
 
         string expectedID = "sesn_011CZkZAtmR3yMPDzynEDxu7";
         string expectedOrganizationID = "org_011CZkZZAe0sMna4vkBdtrfx";
+        string expectedSessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7";
         JsonElement expectedType = JsonSerializer.SerializeToElement(
             "session.outcome_evaluation_ended"
         );
@@ -25,6 +27,7 @@ public class BetaWebhookSessionOutcomeEvaluationEndedEventDataTest : TestBase
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedOrganizationID, model.OrganizationID);
+        Assert.Equal(expectedSessionID, model.SessionID);
         Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
         Assert.Equal(expectedWorkspaceID, model.WorkspaceID);
     }
@@ -36,6 +39,7 @@ public class BetaWebhookSessionOutcomeEvaluationEndedEventDataTest : TestBase
         {
             ID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
             OrganizationID = "org_011CZkZZAe0sMna4vkBdtrfx",
+            SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
             WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
         };
 
@@ -56,6 +60,7 @@ public class BetaWebhookSessionOutcomeEvaluationEndedEventDataTest : TestBase
         {
             ID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
             OrganizationID = "org_011CZkZZAe0sMna4vkBdtrfx",
+            SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
             WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
         };
 
@@ -69,6 +74,7 @@ public class BetaWebhookSessionOutcomeEvaluationEndedEventDataTest : TestBase
 
         string expectedID = "sesn_011CZkZAtmR3yMPDzynEDxu7";
         string expectedOrganizationID = "org_011CZkZZAe0sMna4vkBdtrfx";
+        string expectedSessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7";
         JsonElement expectedType = JsonSerializer.SerializeToElement(
             "session.outcome_evaluation_ended"
         );
@@ -76,6 +82,7 @@ public class BetaWebhookSessionOutcomeEvaluationEndedEventDataTest : TestBase
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedOrganizationID, deserialized.OrganizationID);
+        Assert.Equal(expectedSessionID, deserialized.SessionID);
         Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));
         Assert.Equal(expectedWorkspaceID, deserialized.WorkspaceID);
     }
@@ -87,6 +94,7 @@ public class BetaWebhookSessionOutcomeEvaluationEndedEventDataTest : TestBase
         {
             ID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
             OrganizationID = "org_011CZkZZAe0sMna4vkBdtrfx",
+            SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
             WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
         };
 
@@ -100,6 +108,7 @@ public class BetaWebhookSessionOutcomeEvaluationEndedEventDataTest : TestBase
         {
             ID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
             OrganizationID = "org_011CZkZZAe0sMna4vkBdtrfx",
+            SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
             WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
         };
 
