@@ -27,10 +27,8 @@ namespace Anthropic.Models.Beta.Organization.TelemetryDestinations;
 public sealed record class BetaTelemetryDestinationDeliveryHealth : JsonModel
 {
     /// <summary>
-    /// Deprecated: read `delivery_health.traces.last_error` instead.
-    ///
-    /// <para>A message that describes the most recent failed delivery to the destination,
-    /// or `null` if no delivery has failed yet.</para>
+    /// A message that describes the most recent failed delivery to the destination,
+    /// or `null` if no delivery has failed yet.
     ///
     /// <para>Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection
     /// failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status
@@ -45,6 +43,7 @@ public sealed record class BetaTelemetryDestinationDeliveryHealth : JsonModel
     /// <para>See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-errors)
     /// to learn the likely cause of each error.</para>
     /// </summary>
+    [Obsolete("Read `delivery_health.traces.last_error` instead.")]
     public required string? LastError
     {
         get
@@ -56,11 +55,10 @@ public sealed record class BetaTelemetryDestinationDeliveryHealth : JsonModel
     }
 
     /// <summary>
-    /// Deprecated: read `delivery_health.traces.last_error_at` instead.
-    ///
-    /// <para>Time of the failure that `last_error` describes. Changes together with
-    /// `last_error`. Null until a delivery first fails.</para>
+    /// Time of the failure that `last_error` describes. Changes together with `last_error`.
+    /// Null until a delivery first fails.
     /// </summary>
+    [Obsolete("Read `delivery_health.traces.last_error_at` instead.")]
     public required DateTimeOffset? LastErrorAt
     {
         get
@@ -72,11 +70,10 @@ public sealed record class BetaTelemetryDestinationDeliveryHealth : JsonModel
     }
 
     /// <summary>
-    /// Deprecated: read `delivery_health.traces.last_success_at` instead.
-    ///
-    /// <para>Time of the most recent successful delivery to the destination, or `null`
-    /// if no delivery has succeeded yet.</para>
+    /// Time of the most recent successful delivery to the destination, or `null`
+    /// if no delivery has succeeded yet.
     /// </summary>
+    [Obsolete("Read `delivery_health.traces.last_success_at` instead.")]
     public required DateTimeOffset? LastSuccessAt
     {
         get
@@ -111,22 +108,26 @@ public sealed record class BetaTelemetryDestinationDeliveryHealth : JsonModel
         this.Traces.Validate();
     }
 
+    [Obsolete("Required properties are deprecated: last_error, last_error_at, last_success_at")]
     public BetaTelemetryDestinationDeliveryHealth() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
+    [Obsolete("Required properties are deprecated: last_error, last_error_at, last_success_at")]
     public BetaTelemetryDestinationDeliveryHealth(
         BetaTelemetryDestinationDeliveryHealth betaTelemetryDestinationDeliveryHealth
     )
         : base(betaTelemetryDestinationDeliveryHealth) { }
 #pragma warning restore CS8618
 
+    [Obsolete("Required properties are deprecated: last_error, last_error_at, last_success_at")]
     public BetaTelemetryDestinationDeliveryHealth(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
+    [Obsolete("Required properties are deprecated: last_error, last_error_at, last_success_at")]
     [SetsRequiredMembers]
     BetaTelemetryDestinationDeliveryHealth(FrozenDictionary<string, JsonElement> rawData)
     {
