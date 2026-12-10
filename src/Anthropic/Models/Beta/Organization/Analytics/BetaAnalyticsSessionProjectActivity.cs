@@ -94,10 +94,10 @@ public sealed record class BetaAnalyticsSessionProjectActivity : JsonModel
     /// <summary>
     /// Number of distinct users with activity in the project on the requested day,
     /// or, in date-range mode, over the requested window — recomputed as an exact
-    /// distinct count over the window's per-member daily rows, never a sum of per-day
-    /// values. A user has activity if they sent a message, or if a session or routine
-    /// they started made a request to Claude. A failed or cancelled request counts
-    /// only if its list price is above zero.
+    /// distinct count over the window, never a sum of per-day values. A user has
+    /// activity if they sent a message, or if a session or routine they started
+    /// made a request to Claude. A failed or cancelled request counts only if its
+    /// list price is above zero.
     /// </summary>
     public required long DistinctUserCount
     {

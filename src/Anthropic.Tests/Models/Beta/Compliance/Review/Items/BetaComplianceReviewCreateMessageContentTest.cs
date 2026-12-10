@@ -92,15 +92,7 @@ public class BetaComplianceReviewCreateMessageContentTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
-                InputTransformations =
-                [
-                    new Messages::BetaThinkingDroppedInputTransformation()
-                    {
-                        Path = "path",
-                        Reason =
-                            Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                    },
-                ],
+                InputTransformations = [],
             },
         };
 
@@ -173,15 +165,7 @@ public class BetaComplianceReviewCreateMessageContentTest : TestBase
                 ServiceTier = Messages::BetaUsageServiceTier.Standard,
                 Speed = Messages::BetaUsageSpeed.Standard,
             },
-            InputTransformations =
-            [
-                new Messages::BetaThinkingDroppedInputTransformation()
-                {
-                    Path = "path",
-                    Reason =
-                        Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                },
-            ],
+            InputTransformations = [],
         };
         JsonElement expectedType = JsonSerializer.SerializeToElement("create_message");
 
@@ -278,15 +262,7 @@ public class BetaComplianceReviewCreateMessageContentTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
-                InputTransformations =
-                [
-                    new Messages::BetaThinkingDroppedInputTransformation()
-                    {
-                        Path = "path",
-                        Reason =
-                            Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                    },
-                ],
+                InputTransformations = [],
             },
         };
 
@@ -381,15 +357,7 @@ public class BetaComplianceReviewCreateMessageContentTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
-                InputTransformations =
-                [
-                    new Messages::BetaThinkingDroppedInputTransformation()
-                    {
-                        Path = "path",
-                        Reason =
-                            Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                    },
-                ],
+                InputTransformations = [],
             },
         };
 
@@ -469,15 +437,7 @@ public class BetaComplianceReviewCreateMessageContentTest : TestBase
                 ServiceTier = Messages::BetaUsageServiceTier.Standard,
                 Speed = Messages::BetaUsageSpeed.Standard,
             },
-            InputTransformations =
-            [
-                new Messages::BetaThinkingDroppedInputTransformation()
-                {
-                    Path = "path",
-                    Reason =
-                        Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                },
-            ],
+            InputTransformations = [],
         };
         JsonElement expectedType = JsonSerializer.SerializeToElement("create_message");
 
@@ -574,15 +534,7 @@ public class BetaComplianceReviewCreateMessageContentTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
-                InputTransformations =
-                [
-                    new Messages::BetaThinkingDroppedInputTransformation()
-                    {
-                        Path = "path",
-                        Reason =
-                            Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                    },
-                ],
+                InputTransformations = [],
             },
         };
 
@@ -671,15 +623,7 @@ public class BetaComplianceReviewCreateMessageContentTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
-                InputTransformations =
-                [
-                    new Messages::BetaThinkingDroppedInputTransformation()
-                    {
-                        Path = "path",
-                        Reason =
-                            Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                    },
-                ],
+                InputTransformations = [],
             },
         };
 

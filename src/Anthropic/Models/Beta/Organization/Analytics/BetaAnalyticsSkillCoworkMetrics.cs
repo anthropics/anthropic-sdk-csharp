@@ -24,9 +24,9 @@ public sealed record class BetaAnalyticsSkillCoworkMetrics : JsonModel
     /// the skill's slash command) invokes it, reading its instructions into context
     /// as part of that activation. Skills that are merely installed or listed as
     /// available, or whose content reaches the context without an activation (preloaded,
-    /// hook-injected, or read as a plain file), are not counted. Approximate (HLL,
-    /// typical error &lt;2%) in date-range mode. Null on aggregated rows where a
-    /// distinct count cannot be computed.
+    /// hook-injected, or read as a plain file), are not counted. Approximate (typical
+    /// error &lt;2%) in date-range mode. Null on aggregated rows where a distinct
+    /// count cannot be computed.
     /// </summary>
     public required long? DistinctSessionSkillUsedCount
     {

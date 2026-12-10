@@ -75,7 +75,7 @@ jobs:
           version=10.0.401
           archive="dotnet-sdk-$version-linux-x64.tar.gz"
           cd "$RUNNER_TEMP"
-          curl -fsS --retry 3 -O "https://builds.dotnet.microsoft.com/dotnet/Sdk/$version/$archive"
+          curl -fsS --retry 3 --retry-all-errors -O "https://builds.dotnet.microsoft.com/dotnet/Sdk/$version/$archive"
           echo "51c8b999af9e8dd9998c9edc5944e19a90788862068acd38694e098889054ce8c23d4f0c5cccfa16bf187d044562359e5ee69a9f8ad0bbe913ba90311fbce25b  $archive" | sha512sum --check
           mkdir dotnet
           tar -xzf "$archive" -C dotnet
@@ -83,9 +83,17 @@ jobs:
           echo "DOTNET_ROOT=$PWD/dotnet" >>"$GITHUB_ENV"
 
       - name: Build and pack
-        run: dotnet pack
-          --configuration Release
-          --output "${{github.workspace}}/artifacts/packages"
+        run: |
+          dotnet restore --locked-mode
+          # The lock files don't cover the parts of .NET that a restore fetches
+          (cd ~/.nuget/packages && sha256sum --check) <<'HASHES'
+          a02862c2af079dbd11f85c7ad4f94ed55305530e0cf0671de279f1a1294f20c6  microsoft.netcore.app.ref/8.0.31/microsoft.netcore.app.ref.8.0.31.nupkg
+          e8543abbb80271fd0869b9a7659da3514d93a583501f370fb6a4f505aa1a3242  microsoft.netcore.app.ref/9.0.20/microsoft.netcore.app.ref.9.0.20.nupkg
+          bcc9cd7d7944919ab97e9cacf33e529c29fdabf0585cbc3e097704746783ea18  microsoft.aspnetcore.app.ref/8.0.31/microsoft.aspnetcore.app.ref.8.0.31.nupkg
+          64c6870b4305b3662f5bf7c71acc6e5d99d2ef8adc4bd189d4b19a32eb1c74ca  microsoft.aspnetcore.app.ref/9.0.20/microsoft.aspnetcore.app.ref.9.0.20.nupkg
+          3061fc6678cce1f645a7ade66cb3699288c8d93ed3be9bcd82fa633867eb4c81  microsoft.netcore.app.host.linux-x64/8.0.31/microsoft.netcore.app.host.linux-x64.8.0.31.nupkg
+          HASHES
+          dotnet pack --no-restore --configuration Release --output artifacts/packages
 
       - name: Save the packages for the publish job
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -118,7 +126,7 @@ jobs:
           version=10.0.401
           archive="dotnet-sdk-$version-linux-x64.tar.gz"
           cd "$RUNNER_TEMP"
-          curl -fsS --retry 3 -O "https://builds.dotnet.microsoft.com/dotnet/Sdk/$version/$archive"
+          curl -fsS --retry 3 --retry-all-errors -O "https://builds.dotnet.microsoft.com/dotnet/Sdk/$version/$archive"
           echo "51c8b999af9e8dd9998c9edc5944e19a90788862068acd38694e098889054ce8c23d4f0c5cccfa16bf187d044562359e5ee69a9f8ad0bbe913ba90311fbce25b  $archive" | sha512sum --check
           mkdir dotnet
           tar -xzf "$archive" -C dotnet

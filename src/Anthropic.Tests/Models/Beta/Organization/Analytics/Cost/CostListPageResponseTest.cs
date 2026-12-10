@@ -38,6 +38,7 @@ public class CostListPageResponseTest : TestBase
                         ActorType = BetaAnalyticsActorType.UserActor,
                         AgentID = "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
                         ApiKeyID = "apikey_01BcDeFgHjKmNpQrStUvWxYz",
+                        ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
                         ClaudeTagCategory = BetaAnalyticsClaudeTagCategory.Dm,
                         ClaudeTagUserID = "U0123ABCDEF",
                         ContextWindow = BetaAnalyticsContextWindow.From0To200k,
@@ -53,6 +54,13 @@ public class CostListPageResponseTest : TestBase
                         SessionID = "sesn_0187kPDyNCwibNNvfaPEApCJ",
                         SlackChannelID = "C0123ABCDEF",
                         Speed = BetaAnalyticsSpeed.Fast,
+                        Tags = new Dictionary<string, IReadOnlyDictionary<string, string?>>()
+                        {
+                            {
+                                "foo",
+                                new Dictionary<string, string?>() { { "foo", "string" } }
+                            },
+                        },
                         TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
                         UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
                         WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
@@ -89,6 +97,7 @@ public class CostListPageResponseTest : TestBase
                     ActorType = BetaAnalyticsActorType.UserActor,
                     AgentID = "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
                     ApiKeyID = "apikey_01BcDeFgHjKmNpQrStUvWxYz",
+                    ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
                     ClaudeTagCategory = BetaAnalyticsClaudeTagCategory.Dm,
                     ClaudeTagUserID = "U0123ABCDEF",
                     ContextWindow = BetaAnalyticsContextWindow.From0To200k,
@@ -104,6 +113,13 @@ public class CostListPageResponseTest : TestBase
                     SessionID = "sesn_0187kPDyNCwibNNvfaPEApCJ",
                     SlackChannelID = "C0123ABCDEF",
                     Speed = BetaAnalyticsSpeed.Fast,
+                    Tags = new Dictionary<string, IReadOnlyDictionary<string, string?>>()
+                    {
+                        {
+                            "foo",
+                            new Dictionary<string, string?>() { { "foo", "string" } }
+                        },
+                    },
                     TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
                     UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
                     WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
@@ -154,6 +170,7 @@ public class CostListPageResponseTest : TestBase
                         ActorType = BetaAnalyticsActorType.UserActor,
                         AgentID = "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
                         ApiKeyID = "apikey_01BcDeFgHjKmNpQrStUvWxYz",
+                        ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
                         ClaudeTagCategory = BetaAnalyticsClaudeTagCategory.Dm,
                         ClaudeTagUserID = "U0123ABCDEF",
                         ContextWindow = BetaAnalyticsContextWindow.From0To200k,
@@ -169,6 +186,13 @@ public class CostListPageResponseTest : TestBase
                         SessionID = "sesn_0187kPDyNCwibNNvfaPEApCJ",
                         SlackChannelID = "C0123ABCDEF",
                         Speed = BetaAnalyticsSpeed.Fast,
+                        Tags = new Dictionary<string, IReadOnlyDictionary<string, string?>>()
+                        {
+                            {
+                                "foo",
+                                new Dictionary<string, string?>() { { "foo", "string" } }
+                            },
+                        },
                         TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
                         UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
                         WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
@@ -219,6 +243,7 @@ public class CostListPageResponseTest : TestBase
                         ActorType = BetaAnalyticsActorType.UserActor,
                         AgentID = "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
                         ApiKeyID = "apikey_01BcDeFgHjKmNpQrStUvWxYz",
+                        ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
                         ClaudeTagCategory = BetaAnalyticsClaudeTagCategory.Dm,
                         ClaudeTagUserID = "U0123ABCDEF",
                         ContextWindow = BetaAnalyticsContextWindow.From0To200k,
@@ -234,6 +259,13 @@ public class CostListPageResponseTest : TestBase
                         SessionID = "sesn_0187kPDyNCwibNNvfaPEApCJ",
                         SlackChannelID = "C0123ABCDEF",
                         Speed = BetaAnalyticsSpeed.Fast,
+                        Tags = new Dictionary<string, IReadOnlyDictionary<string, string?>>()
+                        {
+                            {
+                                "foo",
+                                new Dictionary<string, string?>() { { "foo", "string" } }
+                            },
+                        },
                         TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
                         UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
                         WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
@@ -277,6 +309,7 @@ public class CostListPageResponseTest : TestBase
                     ActorType = BetaAnalyticsActorType.UserActor,
                     AgentID = "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
                     ApiKeyID = "apikey_01BcDeFgHjKmNpQrStUvWxYz",
+                    ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
                     ClaudeTagCategory = BetaAnalyticsClaudeTagCategory.Dm,
                     ClaudeTagUserID = "U0123ABCDEF",
                     ContextWindow = BetaAnalyticsContextWindow.From0To200k,
@@ -292,6 +325,13 @@ public class CostListPageResponseTest : TestBase
                     SessionID = "sesn_0187kPDyNCwibNNvfaPEApCJ",
                     SlackChannelID = "C0123ABCDEF",
                     Speed = BetaAnalyticsSpeed.Fast,
+                    Tags = new Dictionary<string, IReadOnlyDictionary<string, string?>>()
+                    {
+                        {
+                            "foo",
+                            new Dictionary<string, string?>() { { "foo", "string" } }
+                        },
+                    },
                     TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
                     UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
                     WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
@@ -342,6 +382,7 @@ public class CostListPageResponseTest : TestBase
                         ActorType = BetaAnalyticsActorType.UserActor,
                         AgentID = "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
                         ApiKeyID = "apikey_01BcDeFgHjKmNpQrStUvWxYz",
+                        ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
                         ClaudeTagCategory = BetaAnalyticsClaudeTagCategory.Dm,
                         ClaudeTagUserID = "U0123ABCDEF",
                         ContextWindow = BetaAnalyticsContextWindow.From0To200k,
@@ -357,6 +398,13 @@ public class CostListPageResponseTest : TestBase
                         SessionID = "sesn_0187kPDyNCwibNNvfaPEApCJ",
                         SlackChannelID = "C0123ABCDEF",
                         Speed = BetaAnalyticsSpeed.Fast,
+                        Tags = new Dictionary<string, IReadOnlyDictionary<string, string?>>()
+                        {
+                            {
+                                "foo",
+                                new Dictionary<string, string?>() { { "foo", "string" } }
+                            },
+                        },
                         TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
                         UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
                         WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
@@ -401,6 +449,7 @@ public class CostListPageResponseTest : TestBase
                         ActorType = BetaAnalyticsActorType.UserActor,
                         AgentID = "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
                         ApiKeyID = "apikey_01BcDeFgHjKmNpQrStUvWxYz",
+                        ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
                         ClaudeTagCategory = BetaAnalyticsClaudeTagCategory.Dm,
                         ClaudeTagUserID = "U0123ABCDEF",
                         ContextWindow = BetaAnalyticsContextWindow.From0To200k,
@@ -416,6 +465,13 @@ public class CostListPageResponseTest : TestBase
                         SessionID = "sesn_0187kPDyNCwibNNvfaPEApCJ",
                         SlackChannelID = "C0123ABCDEF",
                         Speed = BetaAnalyticsSpeed.Fast,
+                        Tags = new Dictionary<string, IReadOnlyDictionary<string, string?>>()
+                        {
+                            {
+                                "foo",
+                                new Dictionary<string, string?>() { { "foo", "string" } }
+                            },
+                        },
                         TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
                         UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
                         WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",

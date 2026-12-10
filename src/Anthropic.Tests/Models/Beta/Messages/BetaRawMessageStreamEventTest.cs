@@ -86,15 +86,7 @@ public class BetaRawMessageStreamEventTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
-                InputTransformations =
-                [
-                    new Messages::BetaThinkingDroppedInputTransformation()
-                    {
-                        Path = "path",
-                        Reason =
-                            Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                    },
-                ],
+                InputTransformations = [],
             }
         );
         value.Validate();
@@ -309,15 +301,7 @@ public class BetaRawMessageStreamEventTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
-                InputTransformations =
-                [
-                    new Messages::BetaThinkingDroppedInputTransformation()
-                    {
-                        Path = "path",
-                        Reason =
-                            Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                    },
-                ],
+                InputTransformations = [],
             }
         );
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -568,15 +552,7 @@ public class BetaRawMessageStreamEventTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
-                InputTransformations =
-                [
-                    new Messages::BetaThinkingDroppedInputTransformation()
-                    {
-                        Path = "path",
-                        Reason =
-                            Messages::BetaThinkingDroppedInputTransformationReason.ModelBindingMismatch,
-                    },
-                ],
+                InputTransformations = [],
             }
         );
         Assert.Equal(Messages::BetaRawMessageStreamEventType.MessageStart, value.Type.Value());

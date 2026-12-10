@@ -21,7 +21,7 @@ public sealed record class BetaAnalyticsConnectorOfficeProductMetrics : JsonMode
 {
     /// <summary>
     /// Number of distinct Office Agent sessions in which the connector was used.
-    /// Approximate (HLL, typical error &lt;2%) in date-range mode. Null on aggregated
+    /// Approximate (typical error &lt;2%) in date-range mode. Null on aggregated
     /// rows where a distinct count cannot be computed.
     /// </summary>
     public required long? DistinctSessionConnectorUsedCount

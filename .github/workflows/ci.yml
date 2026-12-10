@@ -49,7 +49,7 @@ jobs:
           version=10.0.401
           archive="dotnet-sdk-$version-linux-x64.tar.gz"
           cd "$RUNNER_TEMP"
-          curl -fsS --retry 3 -O "https://builds.dotnet.microsoft.com/dotnet/Sdk/$version/$archive"
+          curl -fsS --retry 3 --retry-all-errors -O "https://builds.dotnet.microsoft.com/dotnet/Sdk/$version/$archive"
           echo "51c8b999af9e8dd9998c9edc5944e19a90788862068acd38694e098889054ce8c23d4f0c5cccfa16bf187d044562359e5ee69a9f8ad0bbe913ba90311fbce25b  $archive" | sha512sum --check
           mkdir dotnet
           tar -xzf "$archive" -C dotnet
@@ -123,6 +123,12 @@ jobs:
           if [ -n "$FORK_SHA" ] && [ "$FORK_SHA" != "$(git rev-parse HEAD)" ]; then
             echo "Comparing against $FORK_SHA instead, where this branch left synced/published"
             BASE_SHA=$FORK_SHA
+          fi
+          # A breaking-change-baseline-<name> tag acknowledges breaks that are not on synced/published.
+          ACK_SHA=$(git for-each-ref --merged HEAD --no-merged 'origin/synced/published' --sort=-committerdate --count=1 --format='%(objectname)' 'refs/tags/breaking-change-baseline-*' 2>/dev/null || echo "")
+          if [ -n "$ACK_SHA" ]; then
+            echo "Comparing against $ACK_SHA instead, whose breaking changes were acknowledged"
+            BASE_SHA=$ACK_SHA
           fi
           echo "BASE_SHA=$BASE_SHA" >> "$GITHUB_ENV"
 

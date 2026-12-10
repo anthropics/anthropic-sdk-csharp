@@ -79,7 +79,7 @@ public sealed record class AnalyticsChatCoworkUnifiedSessionsMetrics : JsonModel
     /// <summary>
     /// Same measure as `cowork_metrics.distinct_connectors_used_count`, for activity
     /// recorded while members had Chat and Cowork unified turned on. Approximate
-    /// (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where
+    /// (typical error &lt;2%) in date-range mode. Null on aggregated rows where
     /// a distinct count cannot be computed.
     /// </summary>
     public required long? DistinctConnectorsUsedCount
@@ -95,7 +95,7 @@ public sealed record class AnalyticsChatCoworkUnifiedSessionsMetrics : JsonModel
     /// <summary>
     /// Same measure as `cowork_metrics.distinct_plugins_used_count`, for activity
     /// recorded while members had Chat and Cowork unified turned on. Approximate
-    /// (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where
+    /// (typical error &lt;2%) in date-range mode. Null on aggregated rows where
     /// a distinct count cannot be computed.
     /// </summary>
     public required long? DistinctPluginsUsedCount
@@ -110,7 +110,7 @@ public sealed record class AnalyticsChatCoworkUnifiedSessionsMetrics : JsonModel
 
     /// <summary>
     /// Same measure as `cowork_metrics.distinct_session_count`, for activity recorded
-    /// while members had Chat and Cowork unified turned on. Approximate (HLL, typical
+    /// while members had Chat and Cowork unified turned on. Approximate (typical
     /// error &lt;2%) in date-range mode. Null on aggregated rows where a distinct
     /// count cannot be computed.
     /// </summary>
@@ -127,7 +127,7 @@ public sealed record class AnalyticsChatCoworkUnifiedSessionsMetrics : JsonModel
     /// <summary>
     /// Same measure as `cowork_metrics.distinct_skills_used_count`, for activity
     /// recorded while members had Chat and Cowork unified turned on. Approximate
-    /// (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where
+    /// (typical error &lt;2%) in date-range mode. Null on aggregated rows where
     /// a distinct count cannot be computed.
     /// </summary>
     public required long? DistinctSkillsUsedCount
@@ -229,7 +229,7 @@ public sealed record class AnalyticsChatCoworkUnifiedSessionsMetrics : JsonModel
     /// <summary>
     /// Same measure as `cowork_metrics.sessions_with_file_edits_count`, for activity
     /// recorded while members had Chat and Cowork unified turned on. Approximate
-    /// (HLL, typical error &lt;2%) in date-range mode. Null on aggregated rows where
+    /// (typical error &lt;2%) in date-range mode. Null on aggregated rows where
     /// a distinct count cannot be computed.
     /// </summary>
     public required long? SessionsWithFileEditsCount

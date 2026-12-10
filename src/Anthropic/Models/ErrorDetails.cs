@@ -8,6 +8,7 @@ using Anthropic.Exceptions;
 using Anthropic.Models.Beta;
 using Anthropic.Models.Beta.Environments.Work;
 using Anthropic.Models.Beta.Organization;
+using Anthropic.Models.Beta.Organization.Apps.ProjectTagKeys;
 using Anthropic.Models.Beta.Organization.ClaudeCode.ManagedSettings;
 using Anthropic.Models.Beta.Organization.ClaudeTag;
 using Anthropic.Models.Beta.Organization.ConnectorRequestBlocks;
@@ -315,6 +316,16 @@ public record class ErrorDetails : ModelBase
                 BetaConnectorRequestApprovedErrorDetails _ =>
                     ErrorDetailsErrorCode.ConnectorRequestApproved,
                 BetaBlockNotRecordedErrorDetails _ => ErrorDetailsErrorCode.BlockNotRecorded,
+                BetaTagKeyNotListErrorDetails _ => ErrorDetailsErrorCode.TagKeyNotList,
+                BetaInvalidTagValueErrorDetails _ => ErrorDetailsErrorCode.InvalidTagValue,
+                BetaTagKeyArchivedErrorDetails _ => ErrorDetailsErrorCode.TagKeyArchived,
+                BetaTooManyListedTagValuesErrorDetails _ =>
+                    ErrorDetailsErrorCode.TooManyListedTagValues,
+                BetaTagValueArchivedErrorDetails _ => ErrorDetailsErrorCode.TagValueArchived,
+                BetaTagValueNotOnListErrorDetails _ => ErrorDetailsErrorCode.TagValueNotOnList,
+                BetaTooManyUnlistedTagValuesErrorDetails _ =>
+                    ErrorDetailsErrorCode.TooManyUnlistedTagValues,
+                BetaUnknownTagKeyErrorDetails _ => ErrorDetailsErrorCode.UnknownTagKey,
                 BetaRequestBodyTimeoutErrorDetails _ => ErrorDetailsErrorCode.RequestBodyTimeout,
                 BetaSettingsDocumentLimitExceededErrorDetails _ =>
                     ErrorDetailsErrorCode.SettingsDocumentLimitExceeded,
@@ -524,6 +535,14 @@ public record class ErrorDetails : ModelBase
                 BetaBlockNotRemovedErrorDetails _ => null,
                 BetaConnectorRequestApprovedErrorDetails _ => null,
                 BetaBlockNotRecordedErrorDetails _ => null,
+                BetaTagKeyNotListErrorDetails _ => null,
+                BetaInvalidTagValueErrorDetails _ => null,
+                BetaTagKeyArchivedErrorDetails _ => null,
+                BetaTooManyListedTagValuesErrorDetails _ => null,
+                BetaTagValueArchivedErrorDetails _ => null,
+                BetaTagValueNotOnListErrorDetails _ => null,
+                BetaTooManyUnlistedTagValuesErrorDetails _ => null,
+                BetaUnknownTagKeyErrorDetails _ => null,
                 BetaRequestBodyTimeoutErrorDetails _ => null,
                 BetaSettingsDocumentLimitExceededErrorDetails _ => null,
                 BetaSettingsHistoryLimitExceededErrorDetails _ => null,
@@ -717,6 +736,14 @@ public record class ErrorDetails : ModelBase
                 BetaBlockNotRemovedErrorDetails _ => null,
                 BetaConnectorRequestApprovedErrorDetails _ => null,
                 BetaBlockNotRecordedErrorDetails _ => null,
+                BetaTagKeyNotListErrorDetails _ => null,
+                BetaInvalidTagValueErrorDetails _ => null,
+                BetaTagKeyArchivedErrorDetails _ => null,
+                BetaTooManyListedTagValuesErrorDetails _ => null,
+                BetaTagValueArchivedErrorDetails _ => null,
+                BetaTagValueNotOnListErrorDetails _ => null,
+                BetaTooManyUnlistedTagValuesErrorDetails _ => null,
+                BetaUnknownTagKeyErrorDetails _ => null,
                 BetaRequestBodyTimeoutErrorDetails _ => null,
                 BetaSettingsDocumentLimitExceededErrorDetails _ => null,
                 BetaSettingsHistoryLimitExceededErrorDetails _ => null,
@@ -907,6 +934,14 @@ public record class ErrorDetails : ModelBase
                 BetaBlockNotRemovedErrorDetails _ => null,
                 BetaConnectorRequestApprovedErrorDetails _ => null,
                 BetaBlockNotRecordedErrorDetails _ => null,
+                BetaTagKeyNotListErrorDetails _ => null,
+                BetaInvalidTagValueErrorDetails _ => null,
+                BetaTagKeyArchivedErrorDetails _ => null,
+                BetaTooManyListedTagValuesErrorDetails _ => null,
+                BetaTagValueArchivedErrorDetails _ => null,
+                BetaTagValueNotOnListErrorDetails _ => null,
+                BetaTooManyUnlistedTagValuesErrorDetails _ => null,
+                BetaUnknownTagKeyErrorDetails _ => null,
                 BetaRequestBodyTimeoutErrorDetails _ => null,
                 BetaSettingsDocumentLimitExceededErrorDetails _ => null,
                 BetaSettingsHistoryLimitExceededErrorDetails _ => null,
@@ -1097,6 +1132,14 @@ public record class ErrorDetails : ModelBase
                 BetaBlockNotRemovedErrorDetails _ => null,
                 BetaConnectorRequestApprovedErrorDetails _ => null,
                 BetaBlockNotRecordedErrorDetails _ => null,
+                BetaTagKeyNotListErrorDetails _ => null,
+                BetaInvalidTagValueErrorDetails _ => null,
+                BetaTagKeyArchivedErrorDetails _ => null,
+                BetaTooManyListedTagValuesErrorDetails _ => null,
+                BetaTagValueArchivedErrorDetails _ => null,
+                BetaTagValueNotOnListErrorDetails _ => null,
+                BetaTooManyUnlistedTagValuesErrorDetails _ => null,
+                BetaUnknownTagKeyErrorDetails _ => null,
                 BetaRequestBodyTimeoutErrorDetails _ => null,
                 BetaSettingsDocumentLimitExceededErrorDetails _ => null,
                 BetaSettingsHistoryLimitExceededErrorDetails _ => null,
@@ -1290,6 +1333,14 @@ public record class ErrorDetails : ModelBase
                 BetaBlockNotRemovedErrorDetails _ => null,
                 BetaConnectorRequestApprovedErrorDetails _ => null,
                 BetaBlockNotRecordedErrorDetails _ => null,
+                BetaTagKeyNotListErrorDetails _ => null,
+                BetaInvalidTagValueErrorDetails _ => null,
+                BetaTagKeyArchivedErrorDetails _ => null,
+                BetaTooManyListedTagValuesErrorDetails _ => null,
+                BetaTagValueArchivedErrorDetails _ => null,
+                BetaTagValueNotOnListErrorDetails _ => null,
+                BetaTooManyUnlistedTagValuesErrorDetails _ => null,
+                BetaUnknownTagKeyErrorDetails _ => null,
                 BetaRequestBodyTimeoutErrorDetails _ => null,
                 BetaSettingsDocumentLimitExceededErrorDetails _ => null,
                 BetaSettingsHistoryLimitExceededErrorDetails _ => null,
@@ -1483,6 +1534,14 @@ public record class ErrorDetails : ModelBase
                 BetaBlockNotRemovedErrorDetails _ => null,
                 BetaConnectorRequestApprovedErrorDetails _ => null,
                 BetaBlockNotRecordedErrorDetails _ => null,
+                BetaTagKeyNotListErrorDetails _ => null,
+                BetaInvalidTagValueErrorDetails _ => null,
+                BetaTagKeyArchivedErrorDetails _ => null,
+                BetaTooManyListedTagValuesErrorDetails _ => null,
+                BetaTagValueArchivedErrorDetails _ => null,
+                BetaTagValueNotOnListErrorDetails _ => null,
+                BetaTooManyUnlistedTagValuesErrorDetails _ => null,
+                BetaUnknownTagKeyErrorDetails _ => null,
                 BetaRequestBodyTimeoutErrorDetails _ => null,
                 BetaSettingsDocumentLimitExceededErrorDetails _ => null,
                 BetaSettingsHistoryLimitExceededErrorDetails _ => null,
@@ -2622,6 +2681,54 @@ public record class ErrorDetails : ModelBase
     }
 
     public ErrorDetails(BetaBlockNotRecordedErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaTagKeyNotListErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaInvalidTagValueErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaTagKeyArchivedErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaTooManyListedTagValuesErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaTagValueArchivedErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaTagValueNotOnListErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaTooManyUnlistedTagValuesErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaUnknownTagKeyErrorDetails value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -6333,6 +6440,190 @@ public record class ErrorDetails : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaTagKeyNotListErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaTagKeyNotList(out var value)) {
+    ///     // `value` is of type `BetaTagKeyNotListErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaTagKeyNotList(
+        [NotNullWhen(true)] out BetaTagKeyNotListErrorDetails? value
+    )
+    {
+        value = this.Value as BetaTagKeyNotListErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaInvalidTagValueErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaInvalidTagValue(out var value)) {
+    ///     // `value` is of type `BetaInvalidTagValueErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaInvalidTagValue(
+        [NotNullWhen(true)] out BetaInvalidTagValueErrorDetails? value
+    )
+    {
+        value = this.Value as BetaInvalidTagValueErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaTagKeyArchivedErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaTagKeyArchived(out var value)) {
+    ///     // `value` is of type `BetaTagKeyArchivedErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaTagKeyArchived(
+        [NotNullWhen(true)] out BetaTagKeyArchivedErrorDetails? value
+    )
+    {
+        value = this.Value as BetaTagKeyArchivedErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaTooManyListedTagValuesErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaTooManyListedTagValues(out var value)) {
+    ///     // `value` is of type `BetaTooManyListedTagValuesErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaTooManyListedTagValues(
+        [NotNullWhen(true)] out BetaTooManyListedTagValuesErrorDetails? value
+    )
+    {
+        value = this.Value as BetaTooManyListedTagValuesErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaTagValueArchivedErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaTagValueArchived(out var value)) {
+    ///     // `value` is of type `BetaTagValueArchivedErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaTagValueArchived(
+        [NotNullWhen(true)] out BetaTagValueArchivedErrorDetails? value
+    )
+    {
+        value = this.Value as BetaTagValueArchivedErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaTagValueNotOnListErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaTagValueNotOnList(out var value)) {
+    ///     // `value` is of type `BetaTagValueNotOnListErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaTagValueNotOnList(
+        [NotNullWhen(true)] out BetaTagValueNotOnListErrorDetails? value
+    )
+    {
+        value = this.Value as BetaTagValueNotOnListErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaTooManyUnlistedTagValuesErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaTooManyUnlistedTagValues(out var value)) {
+    ///     // `value` is of type `BetaTooManyUnlistedTagValuesErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaTooManyUnlistedTagValues(
+        [NotNullWhen(true)] out BetaTooManyUnlistedTagValuesErrorDetails? value
+    )
+    {
+        value = this.Value as BetaTooManyUnlistedTagValuesErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaUnknownTagKeyErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaUnknownTagKey(out var value)) {
+    ///     // `value` is of type `BetaUnknownTagKeyErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaUnknownTagKey(
+        [NotNullWhen(true)] out BetaUnknownTagKeyErrorDetails? value
+    )
+    {
+        value = this.Value as BetaUnknownTagKeyErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
     /// type <see cref="BetaRequestBodyTimeoutErrorDetails"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
@@ -7094,6 +7385,14 @@ public record class ErrorDetails : ModelBase
     ///     (BetaBlockNotRemovedErrorDetails value) =&gt; {...},
     ///     (BetaConnectorRequestApprovedErrorDetails value) =&gt; {...},
     ///     (BetaBlockNotRecordedErrorDetails value) =&gt; {...},
+    ///     (BetaTagKeyNotListErrorDetails value) =&gt; {...},
+    ///     (BetaInvalidTagValueErrorDetails value) =&gt; {...},
+    ///     (BetaTagKeyArchivedErrorDetails value) =&gt; {...},
+    ///     (BetaTooManyListedTagValuesErrorDetails value) =&gt; {...},
+    ///     (BetaTagValueArchivedErrorDetails value) =&gt; {...},
+    ///     (BetaTagValueNotOnListErrorDetails value) =&gt; {...},
+    ///     (BetaTooManyUnlistedTagValuesErrorDetails value) =&gt; {...},
+    ///     (BetaUnknownTagKeyErrorDetails value) =&gt; {...},
     ///     (BetaRequestBodyTimeoutErrorDetails value) =&gt; {...},
     ///     (BetaSettingsDocumentLimitExceededErrorDetails value) =&gt; {...},
     ///     (BetaSettingsHistoryLimitExceededErrorDetails value) =&gt; {...},
@@ -7278,6 +7577,14 @@ public record class ErrorDetails : ModelBase
         Action<BetaBlockNotRemovedErrorDetails> betaBlockNotRemoved,
         Action<BetaConnectorRequestApprovedErrorDetails> betaConnectorRequestApproved,
         Action<BetaBlockNotRecordedErrorDetails> betaBlockNotRecorded,
+        Action<BetaTagKeyNotListErrorDetails> betaTagKeyNotList,
+        Action<BetaInvalidTagValueErrorDetails> betaInvalidTagValue,
+        Action<BetaTagKeyArchivedErrorDetails> betaTagKeyArchived,
+        Action<BetaTooManyListedTagValuesErrorDetails> betaTooManyListedTagValues,
+        Action<BetaTagValueArchivedErrorDetails> betaTagValueArchived,
+        Action<BetaTagValueNotOnListErrorDetails> betaTagValueNotOnList,
+        Action<BetaTooManyUnlistedTagValuesErrorDetails> betaTooManyUnlistedTagValues,
+        Action<BetaUnknownTagKeyErrorDetails> betaUnknownTagKey,
         Action<BetaRequestBodyTimeoutErrorDetails> betaRequestBodyTimeout,
         Action<BetaSettingsDocumentLimitExceededErrorDetails> betaSettingsDocumentLimitExceeded,
         Action<BetaSettingsHistoryLimitExceededErrorDetails> betaSettingsHistoryLimitExceeded,
@@ -7767,6 +8074,30 @@ public record class ErrorDetails : ModelBase
             case BetaBlockNotRecordedErrorDetails value:
                 betaBlockNotRecorded(value);
                 break;
+            case BetaTagKeyNotListErrorDetails value:
+                betaTagKeyNotList(value);
+                break;
+            case BetaInvalidTagValueErrorDetails value:
+                betaInvalidTagValue(value);
+                break;
+            case BetaTagKeyArchivedErrorDetails value:
+                betaTagKeyArchived(value);
+                break;
+            case BetaTooManyListedTagValuesErrorDetails value:
+                betaTooManyListedTagValues(value);
+                break;
+            case BetaTagValueArchivedErrorDetails value:
+                betaTagValueArchived(value);
+                break;
+            case BetaTagValueNotOnListErrorDetails value:
+                betaTagValueNotOnList(value);
+                break;
+            case BetaTooManyUnlistedTagValuesErrorDetails value:
+                betaTooManyUnlistedTagValues(value);
+                break;
+            case BetaUnknownTagKeyErrorDetails value:
+                betaUnknownTagKey(value);
+                break;
             case BetaRequestBodyTimeoutErrorDetails value:
                 betaRequestBodyTimeout(value);
                 break;
@@ -8020,6 +8351,14 @@ public record class ErrorDetails : ModelBase
     ///     (BetaBlockNotRemovedErrorDetails value) =&gt; {...},
     ///     (BetaConnectorRequestApprovedErrorDetails value) =&gt; {...},
     ///     (BetaBlockNotRecordedErrorDetails value) =&gt; {...},
+    ///     (BetaTagKeyNotListErrorDetails value) =&gt; {...},
+    ///     (BetaInvalidTagValueErrorDetails value) =&gt; {...},
+    ///     (BetaTagKeyArchivedErrorDetails value) =&gt; {...},
+    ///     (BetaTooManyListedTagValuesErrorDetails value) =&gt; {...},
+    ///     (BetaTagValueArchivedErrorDetails value) =&gt; {...},
+    ///     (BetaTagValueNotOnListErrorDetails value) =&gt; {...},
+    ///     (BetaTooManyUnlistedTagValuesErrorDetails value) =&gt; {...},
+    ///     (BetaUnknownTagKeyErrorDetails value) =&gt; {...},
     ///     (BetaRequestBodyTimeoutErrorDetails value) =&gt; {...},
     ///     (BetaSettingsDocumentLimitExceededErrorDetails value) =&gt; {...},
     ///     (BetaSettingsHistoryLimitExceededErrorDetails value) =&gt; {...},
@@ -8243,6 +8582,14 @@ public record class ErrorDetails : ModelBase
         Func<BetaBlockNotRemovedErrorDetails, T> betaBlockNotRemoved,
         Func<BetaConnectorRequestApprovedErrorDetails, T> betaConnectorRequestApproved,
         Func<BetaBlockNotRecordedErrorDetails, T> betaBlockNotRecorded,
+        Func<BetaTagKeyNotListErrorDetails, T> betaTagKeyNotList,
+        Func<BetaInvalidTagValueErrorDetails, T> betaInvalidTagValue,
+        Func<BetaTagKeyArchivedErrorDetails, T> betaTagKeyArchived,
+        Func<BetaTooManyListedTagValuesErrorDetails, T> betaTooManyListedTagValues,
+        Func<BetaTagValueArchivedErrorDetails, T> betaTagValueArchived,
+        Func<BetaTagValueNotOnListErrorDetails, T> betaTagValueNotOnList,
+        Func<BetaTooManyUnlistedTagValuesErrorDetails, T> betaTooManyUnlistedTagValues,
+        Func<BetaUnknownTagKeyErrorDetails, T> betaUnknownTagKey,
         Func<BetaRequestBodyTimeoutErrorDetails, T> betaRequestBodyTimeout,
         Func<BetaSettingsDocumentLimitExceededErrorDetails, T> betaSettingsDocumentLimitExceeded,
         Func<BetaSettingsHistoryLimitExceededErrorDetails, T> betaSettingsHistoryLimitExceeded,
@@ -8510,6 +8857,14 @@ public record class ErrorDetails : ModelBase
             BetaBlockNotRemovedErrorDetails value => betaBlockNotRemoved(value),
             BetaConnectorRequestApprovedErrorDetails value => betaConnectorRequestApproved(value),
             BetaBlockNotRecordedErrorDetails value => betaBlockNotRecorded(value),
+            BetaTagKeyNotListErrorDetails value => betaTagKeyNotList(value),
+            BetaInvalidTagValueErrorDetails value => betaInvalidTagValue(value),
+            BetaTagKeyArchivedErrorDetails value => betaTagKeyArchived(value),
+            BetaTooManyListedTagValuesErrorDetails value => betaTooManyListedTagValues(value),
+            BetaTagValueArchivedErrorDetails value => betaTagValueArchived(value),
+            BetaTagValueNotOnListErrorDetails value => betaTagValueNotOnList(value),
+            BetaTooManyUnlistedTagValuesErrorDetails value => betaTooManyUnlistedTagValues(value),
+            BetaUnknownTagKeyErrorDetails value => betaUnknownTagKey(value),
             BetaRequestBodyTimeoutErrorDetails value => betaRequestBodyTimeout(value),
             BetaSettingsDocumentLimitExceededErrorDetails value =>
                 betaSettingsDocumentLimitExceeded(value),
@@ -9065,6 +9420,28 @@ public record class ErrorDetails : ModelBase
     public static implicit operator ErrorDetails(BetaBlockNotRecordedErrorDetails value) =>
         new(value);
 
+    public static implicit operator ErrorDetails(BetaTagKeyNotListErrorDetails value) => new(value);
+
+    public static implicit operator ErrorDetails(BetaInvalidTagValueErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(BetaTagKeyArchivedErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(BetaTooManyListedTagValuesErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(BetaTagValueArchivedErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(BetaTagValueNotOnListErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(BetaTooManyUnlistedTagValuesErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(BetaUnknownTagKeyErrorDetails value) => new(value);
+
     public static implicit operator ErrorDetails(BetaRequestBodyTimeoutErrorDetails value) =>
         new(value);
 
@@ -9332,6 +9709,14 @@ public record class ErrorDetails : ModelBase
             (betaBlockNotRemoved) => betaBlockNotRemoved.Validate(),
             (betaConnectorRequestApproved) => betaConnectorRequestApproved.Validate(),
             (betaBlockNotRecorded) => betaBlockNotRecorded.Validate(),
+            (betaTagKeyNotList) => betaTagKeyNotList.Validate(),
+            (betaInvalidTagValue) => betaInvalidTagValue.Validate(),
+            (betaTagKeyArchived) => betaTagKeyArchived.Validate(),
+            (betaTooManyListedTagValues) => betaTooManyListedTagValues.Validate(),
+            (betaTagValueArchived) => betaTagValueArchived.Validate(),
+            (betaTagValueNotOnList) => betaTagValueNotOnList.Validate(),
+            (betaTooManyUnlistedTagValues) => betaTooManyUnlistedTagValues.Validate(),
+            (betaUnknownTagKey) => betaUnknownTagKey.Validate(),
             (betaRequestBodyTimeout) => betaRequestBodyTimeout.Validate(),
             (betaSettingsDocumentLimitExceeded) => betaSettingsDocumentLimitExceeded.Validate(),
             (betaSettingsHistoryLimitExceeded) => betaSettingsHistoryLimitExceeded.Validate(),
@@ -9545,32 +9930,40 @@ public record class ErrorDetails : ModelBase
             BetaBlockNotRemovedErrorDetails _ => 150,
             BetaConnectorRequestApprovedErrorDetails _ => 151,
             BetaBlockNotRecordedErrorDetails _ => 152,
-            BetaRequestBodyTimeoutErrorDetails _ => 153,
-            BetaSettingsDocumentLimitExceededErrorDetails _ => 154,
-            BetaSettingsHistoryLimitExceededErrorDetails _ => 155,
-            BetaCmekFeatureUnsupportedErrorDetails _ => 156,
-            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 157,
-            BetaRbacGroupOrderLimitExceededErrorDetails _ => 158,
-            BetaRbacGroupNotFoundErrorDetails _ => 159,
-            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 160,
-            BetaApiKeyScopeMissingErrorDetails _ => 161,
-            BetaClaudeTagWritesNotEnabledErrorDetails _ => 162,
-            BetaComplianceConfigurationRestrictedErrorDetails _ => 163,
-            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 164,
-            Environments::BetaEnvironmentNotFoundErrorDetails _ => 165,
-            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 166,
-            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 167,
-            BetaBundleAttachmentNotSupportedErrorDetails _ => 168,
-            BetaBundleOnCallErrorDetails _ => 169,
-            BetaCmekNotRuledOutErrorDetails _ => 170,
-            BetaCmekOperationUnsupportedErrorDetails _ => 171,
-            BetaPluginLimitExceededErrorDetails _ => 172,
-            BetaPluginNotAvailableErrorDetails _ => 173,
-            BetaRemoteSessionsNotEnabledErrorDetails _ => 174,
-            BetaRepositoryLimitExceededErrorDetails _ => 175,
-            BetaRepositoryNotAvailableErrorDetails _ => 176,
-            BetaRepositoryReadOnlyErrorDetails _ => 177,
-            BetaRepositoryRenamedErrorDetails _ => 178,
+            BetaTagKeyNotListErrorDetails _ => 153,
+            BetaInvalidTagValueErrorDetails _ => 154,
+            BetaTagKeyArchivedErrorDetails _ => 155,
+            BetaTooManyListedTagValuesErrorDetails _ => 156,
+            BetaTagValueArchivedErrorDetails _ => 157,
+            BetaTagValueNotOnListErrorDetails _ => 158,
+            BetaTooManyUnlistedTagValuesErrorDetails _ => 159,
+            BetaUnknownTagKeyErrorDetails _ => 160,
+            BetaRequestBodyTimeoutErrorDetails _ => 161,
+            BetaSettingsDocumentLimitExceededErrorDetails _ => 162,
+            BetaSettingsHistoryLimitExceededErrorDetails _ => 163,
+            BetaCmekFeatureUnsupportedErrorDetails _ => 164,
+            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 165,
+            BetaRbacGroupOrderLimitExceededErrorDetails _ => 166,
+            BetaRbacGroupNotFoundErrorDetails _ => 167,
+            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 168,
+            BetaApiKeyScopeMissingErrorDetails _ => 169,
+            BetaClaudeTagWritesNotEnabledErrorDetails _ => 170,
+            BetaComplianceConfigurationRestrictedErrorDetails _ => 171,
+            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 172,
+            Environments::BetaEnvironmentNotFoundErrorDetails _ => 173,
+            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 174,
+            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 175,
+            BetaBundleAttachmentNotSupportedErrorDetails _ => 176,
+            BetaBundleOnCallErrorDetails _ => 177,
+            BetaCmekNotRuledOutErrorDetails _ => 178,
+            BetaCmekOperationUnsupportedErrorDetails _ => 179,
+            BetaPluginLimitExceededErrorDetails _ => 180,
+            BetaPluginNotAvailableErrorDetails _ => 181,
+            BetaRemoteSessionsNotEnabledErrorDetails _ => 182,
+            BetaRepositoryLimitExceededErrorDetails _ => 183,
+            BetaRepositoryNotAvailableErrorDetails _ => 184,
+            BetaRepositoryReadOnlyErrorDetails _ => 185,
+            BetaRepositoryRenamedErrorDetails _ => 186,
             _ => -1,
         };
     }
@@ -12786,6 +13179,169 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
 
                 return new(element);
             }
+            case "tag_key_not_list":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<BetaTagKeyNotListErrorDetails>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "invalid_tag_value":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<BetaInvalidTagValueErrorDetails>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "tag_key_archived":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<BetaTagKeyArchivedErrorDetails>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "too_many_listed_tag_values":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaTooManyListedTagValuesErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "tag_value_archived":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<BetaTagValueArchivedErrorDetails>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "tag_value_not_on_list":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaTagValueNotOnListErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "too_many_unlisted_tag_values":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaTooManyUnlistedTagValuesErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "unknown_tag_key":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<BetaUnknownTagKeyErrorDetails>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
             case "request_body_timeout":
             {
                 try
@@ -13503,6 +14059,14 @@ public enum ErrorDetailsErrorCode
     BlockNotRemoved = 1562048944,
     ConnectorRequestApproved = 1768217817,
     BlockNotRecorded = 1404885692,
+    TagKeyNotList = 69894102,
+    InvalidTagValue = 620051946,
+    TagKeyArchived = 199075331,
+    TooManyListedTagValues = 596264464,
+    TagValueArchived = 1546351146,
+    TagValueNotOnList = 1459489503,
+    TooManyUnlistedTagValues = 733669282,
+    UnknownTagKey = 1412909597,
     RequestBodyTimeout = 82,
     SettingsDocumentLimitExceeded = 83,
     SettingsHistoryLimitExceeded = 84,
@@ -13718,6 +14282,14 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
             "block_not_removed" => ErrorDetailsErrorCode.BlockNotRemoved,
             "connector_request_approved" => ErrorDetailsErrorCode.ConnectorRequestApproved,
             "block_not_recorded" => ErrorDetailsErrorCode.BlockNotRecorded,
+            "tag_key_not_list" => ErrorDetailsErrorCode.TagKeyNotList,
+            "invalid_tag_value" => ErrorDetailsErrorCode.InvalidTagValue,
+            "tag_key_archived" => ErrorDetailsErrorCode.TagKeyArchived,
+            "too_many_listed_tag_values" => ErrorDetailsErrorCode.TooManyListedTagValues,
+            "tag_value_archived" => ErrorDetailsErrorCode.TagValueArchived,
+            "tag_value_not_on_list" => ErrorDetailsErrorCode.TagValueNotOnList,
+            "too_many_unlisted_tag_values" => ErrorDetailsErrorCode.TooManyUnlistedTagValues,
+            "unknown_tag_key" => ErrorDetailsErrorCode.UnknownTagKey,
             "request_body_timeout" => ErrorDetailsErrorCode.RequestBodyTimeout,
             "settings_document_limit_exceeded" =>
                 ErrorDetailsErrorCode.SettingsDocumentLimitExceeded,
@@ -13957,6 +14529,14 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                 ErrorDetailsErrorCode.BlockNotRemoved => "block_not_removed",
                 ErrorDetailsErrorCode.ConnectorRequestApproved => "connector_request_approved",
                 ErrorDetailsErrorCode.BlockNotRecorded => "block_not_recorded",
+                ErrorDetailsErrorCode.TagKeyNotList => "tag_key_not_list",
+                ErrorDetailsErrorCode.InvalidTagValue => "invalid_tag_value",
+                ErrorDetailsErrorCode.TagKeyArchived => "tag_key_archived",
+                ErrorDetailsErrorCode.TooManyListedTagValues => "too_many_listed_tag_values",
+                ErrorDetailsErrorCode.TagValueArchived => "tag_value_archived",
+                ErrorDetailsErrorCode.TagValueNotOnList => "tag_value_not_on_list",
+                ErrorDetailsErrorCode.TooManyUnlistedTagValues => "too_many_unlisted_tag_values",
+                ErrorDetailsErrorCode.UnknownTagKey => "unknown_tag_key",
                 ErrorDetailsErrorCode.RequestBodyTimeout => "request_body_timeout",
                 ErrorDetailsErrorCode.SettingsDocumentLimitExceeded =>
                     "settings_document_limit_exceeded",
