@@ -135,6 +135,29 @@ public record class CostListParams : ParamsBase
     }
 
     /// <summary>
+    /// Filter to usage in specific claude.ai Projects, by Project ID (for example
+    /// `claude_proj_...`), matched exactly. Usage outside a Project never matches.
+    /// Use `group_by[]=claude_project_id` to break out per-Project values.
+    /// </summary>
+    public IReadOnlyList<string>? ClaudeProjectIds
+    {
+        get
+        {
+            this._rawQueryData.Freeze();
+            return this._rawQueryData.GetNullableStruct<ImmutableArray<string>>(
+                "claude_project_ids"
+            );
+        }
+        init
+        {
+            this._rawQueryData.Set<ImmutableArray<string>?>(
+                "claude_project_ids",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
     /// Filter to Claude Tag (Claude in Slack) usage in specific spend categories.
     /// Usage with no category never matches. Use `group_by[]=claude_tag_category`
     /// to break out per-category values.
@@ -770,6 +793,7 @@ public record class CostListParams : ParamsBase
             "actor_types",
             "agent_ids",
             "api_key_ids",
+            "claude_project_ids",
             "claude_tag_categories",
             "claude_tag_user_ids",
             "context_windows",

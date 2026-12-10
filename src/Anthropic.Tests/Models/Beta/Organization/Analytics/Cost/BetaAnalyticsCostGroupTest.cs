@@ -40,6 +40,7 @@ public class BetaAnalyticsCostGroupTest : TestBase
             TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
             UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
             WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
+            ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
         };
 
         BetaAnalyticsActor expectedActor = new BetaAnalyticsReportUserActor()
@@ -77,6 +78,7 @@ public class BetaAnalyticsCostGroupTest : TestBase
             BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens;
         string expectedUserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi";
         string expectedWorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx";
+        string expectedClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH";
 
         Assert.Equal(expectedActor, model.Actor);
         Assert.Equal(expectedActorType, model.ActorType);
@@ -100,6 +102,7 @@ public class BetaAnalyticsCostGroupTest : TestBase
         Assert.Equal(expectedTokenType, model.TokenType);
         Assert.Equal(expectedUserProfileID, model.UserProfileID);
         Assert.Equal(expectedWorkspaceID, model.WorkspaceID);
+        Assert.Equal(expectedClaudeProjectID, model.ClaudeProjectID);
     }
 
     [Fact]
@@ -135,6 +138,7 @@ public class BetaAnalyticsCostGroupTest : TestBase
             TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
             UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
             WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
+            ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -179,6 +183,7 @@ public class BetaAnalyticsCostGroupTest : TestBase
             TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
             UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
             WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
+            ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -223,6 +228,7 @@ public class BetaAnalyticsCostGroupTest : TestBase
             BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens;
         string expectedUserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi";
         string expectedWorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx";
+        string expectedClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH";
 
         Assert.Equal(expectedActor, deserialized.Actor);
         Assert.Equal(expectedActorType, deserialized.ActorType);
@@ -246,6 +252,7 @@ public class BetaAnalyticsCostGroupTest : TestBase
         Assert.Equal(expectedTokenType, deserialized.TokenType);
         Assert.Equal(expectedUserProfileID, deserialized.UserProfileID);
         Assert.Equal(expectedWorkspaceID, deserialized.WorkspaceID);
+        Assert.Equal(expectedClaudeProjectID, deserialized.ClaudeProjectID);
     }
 
     [Fact]
@@ -281,6 +288,165 @@ public class BetaAnalyticsCostGroupTest : TestBase
             TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
             UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
             WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
+            ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new BetaAnalyticsCostGroup
+        {
+            Actor = new BetaAnalyticsReportUserActor()
+            {
+                Deleted = false,
+                EmailAddress = "user@example.com",
+                Name = "Jane Doe",
+                UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
+            },
+            ActorType = BetaAnalyticsActorType.UserActor,
+            AgentID = "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
+            ApiKeyID = "apikey_01BcDeFgHjKmNpQrStUvWxYz",
+            ClaudeTagCategory = BetaAnalyticsClaudeTagCategory.Dm,
+            ClaudeTagUserID = "U0123ABCDEF",
+            ContextWindow = BetaAnalyticsContextWindow.From0To200k,
+            CostType = BetaAnalyticsGroupedCostType.Tokens,
+            DeploymentID = "depl_01JFC6ihzZHtAuyHsaENdJhY",
+            EnvironmentID = "env_017oTjuGedHtjhJauVC5xGJD",
+            InferenceGeo = BetaAnalyticsUsageCostInferenceGeo.Global,
+            Model = "claude-opus-5-5",
+            OrganizationID = "12345678-1234-5678-1234-567812345678",
+            Product = "chat",
+            RbacGroupID = "rbac_group_012rppKaSVsmTo6NqRDXQXNF",
+            ServiceTier = BetaAnalyticsServiceTier.Standard,
+            SessionID = "sesn_0187kPDyNCwibNNvfaPEApCJ",
+            SlackChannelID = "C0123ABCDEF",
+            Speed = BetaAnalyticsSpeed.Fast,
+            TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
+            UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
+            WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
+        };
+
+        Assert.Null(model.ClaudeProjectID);
+        Assert.False(model.RawData.ContainsKey("claude_project_id"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new BetaAnalyticsCostGroup
+        {
+            Actor = new BetaAnalyticsReportUserActor()
+            {
+                Deleted = false,
+                EmailAddress = "user@example.com",
+                Name = "Jane Doe",
+                UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
+            },
+            ActorType = BetaAnalyticsActorType.UserActor,
+            AgentID = "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
+            ApiKeyID = "apikey_01BcDeFgHjKmNpQrStUvWxYz",
+            ClaudeTagCategory = BetaAnalyticsClaudeTagCategory.Dm,
+            ClaudeTagUserID = "U0123ABCDEF",
+            ContextWindow = BetaAnalyticsContextWindow.From0To200k,
+            CostType = BetaAnalyticsGroupedCostType.Tokens,
+            DeploymentID = "depl_01JFC6ihzZHtAuyHsaENdJhY",
+            EnvironmentID = "env_017oTjuGedHtjhJauVC5xGJD",
+            InferenceGeo = BetaAnalyticsUsageCostInferenceGeo.Global,
+            Model = "claude-opus-5-5",
+            OrganizationID = "12345678-1234-5678-1234-567812345678",
+            Product = "chat",
+            RbacGroupID = "rbac_group_012rppKaSVsmTo6NqRDXQXNF",
+            ServiceTier = BetaAnalyticsServiceTier.Standard,
+            SessionID = "sesn_0187kPDyNCwibNNvfaPEApCJ",
+            SlackChannelID = "C0123ABCDEF",
+            Speed = BetaAnalyticsSpeed.Fast,
+            TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
+            UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
+            WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new BetaAnalyticsCostGroup
+        {
+            Actor = new BetaAnalyticsReportUserActor()
+            {
+                Deleted = false,
+                EmailAddress = "user@example.com",
+                Name = "Jane Doe",
+                UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
+            },
+            ActorType = BetaAnalyticsActorType.UserActor,
+            AgentID = "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
+            ApiKeyID = "apikey_01BcDeFgHjKmNpQrStUvWxYz",
+            ClaudeTagCategory = BetaAnalyticsClaudeTagCategory.Dm,
+            ClaudeTagUserID = "U0123ABCDEF",
+            ContextWindow = BetaAnalyticsContextWindow.From0To200k,
+            CostType = BetaAnalyticsGroupedCostType.Tokens,
+            DeploymentID = "depl_01JFC6ihzZHtAuyHsaENdJhY",
+            EnvironmentID = "env_017oTjuGedHtjhJauVC5xGJD",
+            InferenceGeo = BetaAnalyticsUsageCostInferenceGeo.Global,
+            Model = "claude-opus-5-5",
+            OrganizationID = "12345678-1234-5678-1234-567812345678",
+            Product = "chat",
+            RbacGroupID = "rbac_group_012rppKaSVsmTo6NqRDXQXNF",
+            ServiceTier = BetaAnalyticsServiceTier.Standard,
+            SessionID = "sesn_0187kPDyNCwibNNvfaPEApCJ",
+            SlackChannelID = "C0123ABCDEF",
+            Speed = BetaAnalyticsSpeed.Fast,
+            TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
+            UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
+            WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
+
+            ClaudeProjectID = null,
+        };
+
+        Assert.Null(model.ClaudeProjectID);
+        Assert.True(model.RawData.ContainsKey("claude_project_id"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new BetaAnalyticsCostGroup
+        {
+            Actor = new BetaAnalyticsReportUserActor()
+            {
+                Deleted = false,
+                EmailAddress = "user@example.com",
+                Name = "Jane Doe",
+                UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
+            },
+            ActorType = BetaAnalyticsActorType.UserActor,
+            AgentID = "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
+            ApiKeyID = "apikey_01BcDeFgHjKmNpQrStUvWxYz",
+            ClaudeTagCategory = BetaAnalyticsClaudeTagCategory.Dm,
+            ClaudeTagUserID = "U0123ABCDEF",
+            ContextWindow = BetaAnalyticsContextWindow.From0To200k,
+            CostType = BetaAnalyticsGroupedCostType.Tokens,
+            DeploymentID = "depl_01JFC6ihzZHtAuyHsaENdJhY",
+            EnvironmentID = "env_017oTjuGedHtjhJauVC5xGJD",
+            InferenceGeo = BetaAnalyticsUsageCostInferenceGeo.Global,
+            Model = "claude-opus-5-5",
+            OrganizationID = "12345678-1234-5678-1234-567812345678",
+            Product = "chat",
+            RbacGroupID = "rbac_group_012rppKaSVsmTo6NqRDXQXNF",
+            ServiceTier = BetaAnalyticsServiceTier.Standard,
+            SessionID = "sesn_0187kPDyNCwibNNvfaPEApCJ",
+            SlackChannelID = "C0123ABCDEF",
+            Speed = BetaAnalyticsSpeed.Fast,
+            TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
+            UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
+            WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
+
+            ClaudeProjectID = null,
         };
 
         model.Validate();
@@ -319,6 +485,7 @@ public class BetaAnalyticsCostGroupTest : TestBase
             TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
             UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
             WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
+            ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
         };
 
         BetaAnalyticsCostGroup copied = new(model);

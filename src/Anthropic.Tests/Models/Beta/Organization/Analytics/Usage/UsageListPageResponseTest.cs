@@ -47,6 +47,7 @@ public class UsageListPageResponseTest : TestBase
                         Speed = BetaAnalyticsSpeed.Fast,
                         UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
                         WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
+                        ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
                     },
                     StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z"),
                     Usage = new()
@@ -103,6 +104,7 @@ public class UsageListPageResponseTest : TestBase
                     Speed = BetaAnalyticsSpeed.Fast,
                     UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
                     WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
+                    ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
                 },
                 StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z"),
                 Usage = new()
@@ -173,6 +175,7 @@ public class UsageListPageResponseTest : TestBase
                         Speed = BetaAnalyticsSpeed.Fast,
                         UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
                         WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
+                        ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
                     },
                     StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z"),
                     Usage = new()
@@ -243,6 +246,7 @@ public class UsageListPageResponseTest : TestBase
                         Speed = BetaAnalyticsSpeed.Fast,
                         UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
                         WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
+                        ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
                     },
                     StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z"),
                     Usage = new()
@@ -306,6 +310,7 @@ public class UsageListPageResponseTest : TestBase
                     Speed = BetaAnalyticsSpeed.Fast,
                     UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
                     WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
+                    ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
                 },
                 StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z"),
                 Usage = new()
@@ -376,6 +381,7 @@ public class UsageListPageResponseTest : TestBase
                         Speed = BetaAnalyticsSpeed.Fast,
                         UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
                         WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
+                        ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
                     },
                     StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z"),
                     Usage = new()
@@ -440,6 +446,7 @@ public class UsageListPageResponseTest : TestBase
                         Speed = BetaAnalyticsSpeed.Fast,
                         UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
                         WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
+                        ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
                     },
                     StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z"),
                     Usage = new()

@@ -20,6 +20,7 @@ public class CostListParamsTest : TestBase
             ActorTypes = [BetaAnalyticsActorType.ServiceAccountActor],
             AgentIds = ["agent_01VHd3EAGJ6PLkP9LM7DDu3f"],
             ApiKeyIds = ["apikey_01BcDeFgHjKmNpQrStUvWxYz"],
+            ClaudeProjectIds = ["claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH"],
             ClaudeTagCategories = [BetaAnalyticsClaudeTagCategory.Engaged],
             ClaudeTagUserIds = ["U0123ABCDEF"],
             ContextWindows = [BetaAnalyticsContextWindow.From0To200k],
@@ -55,6 +56,7 @@ public class CostListParamsTest : TestBase
         ];
         List<string> expectedAgentIds = ["agent_01VHd3EAGJ6PLkP9LM7DDu3f"];
         List<string> expectedApiKeyIds = ["apikey_01BcDeFgHjKmNpQrStUvWxYz"];
+        List<string> expectedClaudeProjectIds = ["claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH"];
         List<ApiEnum<string, BetaAnalyticsClaudeTagCategory>> expectedClaudeTagCategories =
         [
             BetaAnalyticsClaudeTagCategory.Engaged,
@@ -125,6 +127,12 @@ public class CostListParamsTest : TestBase
         for (int i = 0; i < expectedApiKeyIds.Count; i++)
         {
             Assert.Equal(expectedApiKeyIds[i], parameters.ApiKeyIds[i]);
+        }
+        Assert.NotNull(parameters.ClaudeProjectIds);
+        Assert.Equal(expectedClaudeProjectIds.Count, parameters.ClaudeProjectIds.Count);
+        for (int i = 0; i < expectedClaudeProjectIds.Count; i++)
+        {
+            Assert.Equal(expectedClaudeProjectIds[i], parameters.ClaudeProjectIds[i]);
         }
         Assert.NotNull(parameters.ClaudeTagCategories);
         Assert.Equal(expectedClaudeTagCategories.Count, parameters.ClaudeTagCategories.Count);
@@ -253,6 +261,7 @@ public class CostListParamsTest : TestBase
             ActorTypes = [BetaAnalyticsActorType.ServiceAccountActor],
             AgentIds = ["agent_01VHd3EAGJ6PLkP9LM7DDu3f"],
             ApiKeyIds = ["apikey_01BcDeFgHjKmNpQrStUvWxYz"],
+            ClaudeProjectIds = ["claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH"],
             ClaudeTagCategories = [BetaAnalyticsClaudeTagCategory.Engaged],
             ClaudeTagUserIds = ["U0123ABCDEF"],
             ContextWindows = [BetaAnalyticsContextWindow.From0To200k],
@@ -297,6 +306,7 @@ public class CostListParamsTest : TestBase
             ActorTypes = [BetaAnalyticsActorType.ServiceAccountActor],
             AgentIds = ["agent_01VHd3EAGJ6PLkP9LM7DDu3f"],
             ApiKeyIds = ["apikey_01BcDeFgHjKmNpQrStUvWxYz"],
+            ClaudeProjectIds = ["claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH"],
             ClaudeTagCategories = [BetaAnalyticsClaudeTagCategory.Engaged],
             ClaudeTagUserIds = ["U0123ABCDEF"],
             ContextWindows = [BetaAnalyticsContextWindow.From0To200k],
@@ -348,6 +358,7 @@ public class CostListParamsTest : TestBase
             ActorTypes = [BetaAnalyticsActorType.ServiceAccountActor],
             AgentIds = ["agent_01VHd3EAGJ6PLkP9LM7DDu3f"],
             ApiKeyIds = ["apikey_01BcDeFgHjKmNpQrStUvWxYz"],
+            ClaudeProjectIds = ["claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH"],
             ClaudeTagCategories = [BetaAnalyticsClaudeTagCategory.Engaged],
             ClaudeTagUserIds = ["U0123ABCDEF"],
             ContextWindows = [BetaAnalyticsContextWindow.From0To200k],
@@ -416,6 +427,8 @@ public class CostListParamsTest : TestBase
         Assert.False(parameters.RawQueryData.ContainsKey("agent_ids"));
         Assert.Null(parameters.ApiKeyIds);
         Assert.False(parameters.RawQueryData.ContainsKey("api_key_ids"));
+        Assert.Null(parameters.ClaudeProjectIds);
+        Assert.False(parameters.RawQueryData.ContainsKey("claude_project_ids"));
         Assert.Null(parameters.ClaudeTagCategories);
         Assert.False(parameters.RawQueryData.ContainsKey("claude_tag_categories"));
         Assert.Null(parameters.ClaudeTagUserIds);
@@ -474,6 +487,7 @@ public class CostListParamsTest : TestBase
             ActorTypes = null,
             AgentIds = null,
             ApiKeyIds = null,
+            ClaudeProjectIds = null,
             ClaudeTagCategories = null,
             ClaudeTagUserIds = null,
             ContextWindows = null,
@@ -504,6 +518,8 @@ public class CostListParamsTest : TestBase
         Assert.True(parameters.RawQueryData.ContainsKey("agent_ids"));
         Assert.Null(parameters.ApiKeyIds);
         Assert.True(parameters.RawQueryData.ContainsKey("api_key_ids"));
+        Assert.Null(parameters.ClaudeProjectIds);
+        Assert.True(parameters.RawQueryData.ContainsKey("claude_project_ids"));
         Assert.Null(parameters.ClaudeTagCategories);
         Assert.True(parameters.RawQueryData.ContainsKey("claude_tag_categories"));
         Assert.Null(parameters.ClaudeTagUserIds);
@@ -556,6 +572,7 @@ public class CostListParamsTest : TestBase
             ActorTypes = [BetaAnalyticsActorType.ServiceAccountActor],
             AgentIds = ["agent_01VHd3EAGJ6PLkP9LM7DDu3f"],
             ApiKeyIds = ["apikey_01BcDeFgHjKmNpQrStUvWxYz"],
+            ClaudeProjectIds = ["claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH"],
             ClaudeTagCategories = [BetaAnalyticsClaudeTagCategory.Engaged],
             ClaudeTagUserIds = ["U0123ABCDEF"],
             ContextWindows = [BetaAnalyticsContextWindow.From0To200k],
@@ -587,7 +604,7 @@ public class CostListParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.anthropic.com/v1/organizations/analytics/cost?starting_at=2026-09-01T00%3A00%3A00%2B00%3A00&actor_ids%5B%5D=user_01WxYzAbCdEfGhJkMnPqRsTu&actor_types%5B%5D=service_account_actor&agent_ids%5B%5D=agent_01VHd3EAGJ6PLkP9LM7DDu3f&api_key_ids%5B%5D=apikey_01BcDeFgHjKmNpQrStUvWxYz&claude_tag_categories%5B%5D=engaged&claude_tag_user_ids%5B%5D=U0123ABCDEF&context_windows%5B%5D=0-200k&deployment_ids%5B%5D=depl_01JFC6ihzZHtAuyHsaENdJhY&ending_at=2026-10-01T00%3A00%3A00%2B00%3A00&environment_ids%5B%5D=env_017oTjuGedHtjhJauVC5xGJD&exclude_deleted_users=true&group_by%5B%5D=actor&inference_geos%5B%5D=global&limit=1&models%5B%5D=string&order=asc&order_by=amount&organization_ids%5B%5D=12345678-1234-5678-1234-567812345678&page=page&products%5B%5D=chat&rbac_group_ids%5B%5D=rbac_group_012rppKaSVsmTo6NqRDXQXNF&service_tiers%5B%5D=batch&session_ids%5B%5D=sesn_0187kPDyNCwibNNvfaPEApCJ&slack_channel_ids%5B%5D=C0123ABCDEF&speeds%5B%5D=fast&time_bucket_width=1d&user_profile_ids%5B%5D=uprof_01M33NeYUQK2WV9PpYcsPHLi&workspace_ids%5B%5D=wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
+                    "https://api.anthropic.com/v1/organizations/analytics/cost?starting_at=2026-09-01T00%3A00%3A00%2B00%3A00&actor_ids%5B%5D=user_01WxYzAbCdEfGhJkMnPqRsTu&actor_types%5B%5D=service_account_actor&agent_ids%5B%5D=agent_01VHd3EAGJ6PLkP9LM7DDu3f&api_key_ids%5B%5D=apikey_01BcDeFgHjKmNpQrStUvWxYz&claude_project_ids%5B%5D=claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH&claude_tag_categories%5B%5D=engaged&claude_tag_user_ids%5B%5D=U0123ABCDEF&context_windows%5B%5D=0-200k&deployment_ids%5B%5D=depl_01JFC6ihzZHtAuyHsaENdJhY&ending_at=2026-10-01T00%3A00%3A00%2B00%3A00&environment_ids%5B%5D=env_017oTjuGedHtjhJauVC5xGJD&exclude_deleted_users=true&group_by%5B%5D=actor&inference_geos%5B%5D=global&limit=1&models%5B%5D=string&order=asc&order_by=amount&organization_ids%5B%5D=12345678-1234-5678-1234-567812345678&page=page&products%5B%5D=chat&rbac_group_ids%5B%5D=rbac_group_012rppKaSVsmTo6NqRDXQXNF&service_tiers%5B%5D=batch&session_ids%5B%5D=sesn_0187kPDyNCwibNNvfaPEApCJ&slack_channel_ids%5B%5D=C0123ABCDEF&speeds%5B%5D=fast&time_bucket_width=1d&user_profile_ids%5B%5D=uprof_01M33NeYUQK2WV9PpYcsPHLi&workspace_ids%5B%5D=wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
                 ),
                 url
             )
@@ -622,6 +639,7 @@ public class CostListParamsTest : TestBase
             ActorTypes = [BetaAnalyticsActorType.ServiceAccountActor],
             AgentIds = ["agent_01VHd3EAGJ6PLkP9LM7DDu3f"],
             ApiKeyIds = ["apikey_01BcDeFgHjKmNpQrStUvWxYz"],
+            ClaudeProjectIds = ["claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH"],
             ClaudeTagCategories = [BetaAnalyticsClaudeTagCategory.Engaged],
             ClaudeTagUserIds = ["U0123ABCDEF"],
             ContextWindows = [BetaAnalyticsContextWindow.From0To200k],

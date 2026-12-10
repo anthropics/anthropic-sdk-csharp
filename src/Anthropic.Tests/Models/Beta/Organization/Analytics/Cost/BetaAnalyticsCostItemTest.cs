@@ -51,6 +51,7 @@ public class BetaAnalyticsCostItemTest : TestBase
                 TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
                 UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
                 WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
+                ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
             },
             StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z"),
         };
@@ -93,6 +94,7 @@ public class BetaAnalyticsCostItemTest : TestBase
             TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
             UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
             WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
+            ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
         };
         DateTimeOffset expectedStartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z");
 
@@ -145,6 +147,7 @@ public class BetaAnalyticsCostItemTest : TestBase
                 TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
                 UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
                 WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
+                ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
             },
             StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z"),
         };
@@ -201,6 +204,7 @@ public class BetaAnalyticsCostItemTest : TestBase
                 TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
                 UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
                 WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
+                ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
             },
             StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z"),
         };
@@ -250,6 +254,7 @@ public class BetaAnalyticsCostItemTest : TestBase
             TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
             UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
             WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
+            ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
         };
         DateTimeOffset expectedStartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z");
 
@@ -302,6 +307,7 @@ public class BetaAnalyticsCostItemTest : TestBase
                 TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
                 UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
                 WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
+                ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
             },
             StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z"),
         };
@@ -352,6 +358,7 @@ public class BetaAnalyticsCostItemTest : TestBase
                 TokenType = BetaAnalyticsTokenType.CacheCreationEphemeral1hInputTokens,
                 UserProfileID = "uprof_01M33NeYUQK2WV9PpYcsPHLi",
                 WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
+                ClaudeProjectID = "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
             },
             StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z"),
         };
