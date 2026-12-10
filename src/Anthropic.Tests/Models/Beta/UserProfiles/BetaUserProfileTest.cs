@@ -103,7 +103,7 @@ public class BetaUserProfileTest : TestBase
         {
             Assert.True(model.Metadata.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, model.Metadata[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedName, model.Name);
         Assert.Equal(expectedPolicyAttestations.Count, model.PolicyAttestations.Count);
@@ -111,7 +111,7 @@ public class BetaUserProfileTest : TestBase
         {
             Assert.True(model.PolicyAttestations.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, model.PolicyAttestations[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedPrograms, model.Programs);
         Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
@@ -269,7 +269,7 @@ public class BetaUserProfileTest : TestBase
         {
             Assert.True(deserialized.Metadata.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, deserialized.Metadata[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedName, deserialized.Name);
         Assert.Equal(expectedPolicyAttestations.Count, deserialized.PolicyAttestations.Count);
@@ -277,7 +277,7 @@ public class BetaUserProfileTest : TestBase
         {
             Assert.True(deserialized.PolicyAttestations.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, deserialized.PolicyAttestations[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedPrograms, deserialized.Programs);
         Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));

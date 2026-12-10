@@ -174,7 +174,7 @@ public class BetaComplianceReviewCreateMessageContentTest : TestBase
         {
             Assert.True(model.Request.TryGetValue(item.Key, out var value));
 
-            Assert.True(JsonElement.DeepEquals(value, model.Request[item.Key]));
+            Assert.True(JsonElement.DeepEquals(item.Value, value));
         }
         Assert.Equal(expectedResponse, model.Response);
         Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
@@ -446,7 +446,7 @@ public class BetaComplianceReviewCreateMessageContentTest : TestBase
         {
             Assert.True(deserialized.Request.TryGetValue(item.Key, out var value));
 
-            Assert.True(JsonElement.DeepEquals(value, deserialized.Request[item.Key]));
+            Assert.True(JsonElement.DeepEquals(item.Value, value));
         }
         Assert.Equal(expectedResponse, deserialized.Response);
         Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));

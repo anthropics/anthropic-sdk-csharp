@@ -241,7 +241,7 @@ public class BetaManagedAgentsSessionTest : TestBase
         {
             Assert.True(model.Metadata.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, model.Metadata[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedOutcomeEvaluations.Count, model.OutcomeEvaluations.Count);
         for (int i = 0; i < expectedOutcomeEvaluations.Count; i++)
@@ -621,7 +621,7 @@ public class BetaManagedAgentsSessionTest : TestBase
         {
             Assert.True(deserialized.Metadata.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, deserialized.Metadata[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedOutcomeEvaluations.Count, deserialized.OutcomeEvaluations.Count);
         for (int i = 0; i < expectedOutcomeEvaluations.Count; i++)

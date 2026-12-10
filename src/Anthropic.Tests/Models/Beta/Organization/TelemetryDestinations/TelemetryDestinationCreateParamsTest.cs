@@ -51,7 +51,7 @@ public class TelemetryDestinationCreateParamsTest : TestBase
         {
             Assert.True(parameters.Headers.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, parameters.Headers[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedTraces, parameters.Traces);
         Assert.NotNull(parameters.Betas);

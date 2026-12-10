@@ -29,10 +29,7 @@ AnthropicClient client = new();
 MessageCreateParams parameters = new()
 {
     MaxTokens = 1024,
-    Messages =
-    [
-        new UserMessageParam("Hello, Claude")
-    ],
+    Messages = [new UserMessageParam("Hello, Claude")],
     Model = Model.ClaudeOpus5_5,
 };
 

@@ -507,14 +507,12 @@ public sealed record class Params : JsonModel
     /// <summary>
     /// Container identifier for reuse across requests.
     /// </summary>
-    public global::Anthropic.Models.Beta.Messages.Batches.Container? Container
+    public Container? Container
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<global::Anthropic.Models.Beta.Messages.Batches.Container>(
-                "container"
-            );
+            return this._rawData.GetNullableClass<Container>("container");
         }
         init { this._rawData.Set("container", value); }
     }
@@ -713,14 +711,12 @@ public sealed record class Params : JsonModel
     /// See [service-tiers](https://platform.claude.com/docs/en/api/service-tiers)
     /// for details.</para>
     /// </summary>
-    public ApiEnum<string, global::Anthropic.Models.Beta.Messages.Batches.ServiceTier>? ServiceTier
+    public ApiEnum<string, ServiceTier>? ServiceTier
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<
-                ApiEnum<string, global::Anthropic.Models.Beta.Messages.Batches.ServiceTier>
-            >("service_tier");
+            return this._rawData.GetNullableClass<ApiEnum<string, ServiceTier>>("service_tier");
         }
         init
         {
@@ -741,14 +737,12 @@ public sealed record class Params : JsonModel
     /// is `"fast"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode)
     /// for which models.</para>
     /// </summary>
-    public ApiEnum<string, global::Anthropic.Models.Beta.Messages.Batches.Speed>? Speed
+    public ApiEnum<string, Speed>? Speed
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<
-                ApiEnum<string, global::Anthropic.Models.Beta.Messages.Batches.Speed>
-            >("speed");
+            return this._rawData.GetNullableClass<ApiEnum<string, Speed>>("speed");
         }
         init { this._rawData.Set("speed", value); }
     }
@@ -1206,13 +1200,9 @@ public record class Container : ModelBase
         };
     }
 
-    public static implicit operator global::Anthropic.Models.Beta.Messages.Batches.Container(
-        BetaContainerParams value
-    ) => new(value);
+    public static implicit operator Container(BetaContainerParams value) => new(value);
 
-    public static implicit operator global::Anthropic.Models.Beta.Messages.Batches.Container(
-        string value
-    ) => new(value);
+    public static implicit operator Container(string value) => new(value);
 
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
@@ -1233,7 +1223,7 @@ public record class Container : ModelBase
         this.Switch((betaContainerParams) => betaContainerParams.Validate(), (_) => { });
     }
 
-    public virtual bool Equals(global::Anthropic.Models.Beta.Messages.Batches.Container? other) =>
+    public virtual bool Equals(Container? other) =>
         other != null
         && this.VariantIndex() == other.VariantIndex()
         && JsonElement.DeepEquals(this.Json, other.Json);
@@ -1265,10 +1255,9 @@ public record class Container : ModelBase
     }
 }
 
-sealed class ContainerConverter
-    : JsonConverter<global::Anthropic.Models.Beta.Messages.Batches.Container?>
+sealed class ContainerConverter : JsonConverter<Container?>
 {
-    public override global::Anthropic.Models.Beta.Messages.Batches.Container? Read(
+    public override Container? Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -1307,7 +1296,7 @@ sealed class ContainerConverter
 
     public override void Write(
         Utf8JsonWriter writer,
-        global::Anthropic.Models.Beta.Messages.Batches.Container? value,
+        Container? value,
         JsonSerializerOptions options
     )
     {
@@ -1616,17 +1605,16 @@ sealed class FallbackCreditTokenConverter : JsonConverter<FallbackCreditToken?>
 /// <para>Anthropic offers different levels of service for your API requests. See
 /// [service-tiers](https://platform.claude.com/docs/en/api/service-tiers) for details.</para>
 /// </summary>
-[JsonConverter(typeof(global::Anthropic.Models.Beta.Messages.Batches.ServiceTierConverter))]
+[JsonConverter(typeof(ServiceTierConverter))]
 public enum ServiceTier
 {
     Auto = 0,
     StandardOnly = 1,
 }
 
-sealed class ServiceTierConverter
-    : JsonConverter<global::Anthropic.Models.Beta.Messages.Batches.ServiceTier>
+sealed class ServiceTierConverter : JsonConverter<ServiceTier>
 {
-    public override global::Anthropic.Models.Beta.Messages.Batches.ServiceTier Read(
+    public override ServiceTier Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -1634,21 +1622,15 @@ sealed class ServiceTierConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "auto" => global::Anthropic.Models.Beta.Messages.Batches.ServiceTier.Auto,
-            "standard_only" => global::Anthropic
-                .Models
-                .Beta
-                .Messages
-                .Batches
-                .ServiceTier
-                .StandardOnly,
-            _ => (global::Anthropic.Models.Beta.Messages.Batches.ServiceTier)(-1),
+            "auto" => ServiceTier.Auto,
+            "standard_only" => ServiceTier.StandardOnly,
+            _ => (ServiceTier)(-1),
         };
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        global::Anthropic.Models.Beta.Messages.Batches.ServiceTier value,
+        ServiceTier value,
         JsonSerializerOptions options
     )
     {
@@ -1656,9 +1638,8 @@ sealed class ServiceTierConverter
             writer,
             value switch
             {
-                global::Anthropic.Models.Beta.Messages.Batches.ServiceTier.Auto => "auto",
-                global::Anthropic.Models.Beta.Messages.Batches.ServiceTier.StandardOnly =>
-                    "standard_only",
+                ServiceTier.Auto => "auto",
+                ServiceTier.StandardOnly => "standard_only",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
@@ -1675,16 +1656,16 @@ sealed class ServiceTierConverter
 /// is `"fast"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode)
 /// for which models.</para>
 /// </summary>
-[JsonConverter(typeof(global::Anthropic.Models.Beta.Messages.Batches.SpeedConverter))]
+[JsonConverter(typeof(SpeedConverter))]
 public enum Speed
 {
     Standard = 0,
     Fast = 1,
 }
 
-sealed class SpeedConverter : JsonConverter<global::Anthropic.Models.Beta.Messages.Batches.Speed>
+sealed class SpeedConverter : JsonConverter<Speed>
 {
-    public override global::Anthropic.Models.Beta.Messages.Batches.Speed Read(
+    public override Speed Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -1692,24 +1673,20 @@ sealed class SpeedConverter : JsonConverter<global::Anthropic.Models.Beta.Messag
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "standard" => global::Anthropic.Models.Beta.Messages.Batches.Speed.Standard,
-            "fast" => global::Anthropic.Models.Beta.Messages.Batches.Speed.Fast,
-            _ => (global::Anthropic.Models.Beta.Messages.Batches.Speed)(-1),
+            "standard" => Speed.Standard,
+            "fast" => Speed.Fast,
+            _ => (Speed)(-1),
         };
     }
 
-    public override void Write(
-        Utf8JsonWriter writer,
-        global::Anthropic.Models.Beta.Messages.Batches.Speed value,
-        JsonSerializerOptions options
-    )
+    public override void Write(Utf8JsonWriter writer, Speed value, JsonSerializerOptions options)
     {
         JsonSerializer.Serialize(
             writer,
             value switch
             {
-                global::Anthropic.Models.Beta.Messages.Batches.Speed.Standard => "standard",
-                global::Anthropic.Models.Beta.Messages.Batches.Speed.Fast => "fast",
+                Speed.Standard => "standard",
+                Speed.Fast => "fast",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

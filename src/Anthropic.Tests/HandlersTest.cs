@@ -5,7 +5,6 @@ using System.Net.Http;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using Anthropic;
 using Anthropic.Core;
 using Anthropic.Models.Beta.Messages;
 using Moq;

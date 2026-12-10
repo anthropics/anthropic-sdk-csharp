@@ -121,12 +121,12 @@ public class BetaAnalyticsCostGroupTest : TestBase
         {
             Assert.True(model.Tags.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value.Count, model.Tags[item.Key].Count);
-            foreach (var item1 in value)
+            Assert.Equal(item.Value.Count, value.Count);
+            foreach (var item1 in item.Value)
             {
-                Assert.True(model.Tags[item.Key].TryGetValue(item1.Key, out var value1));
+                Assert.True(value.TryGetValue(item1.Key, out var value1));
 
-                Assert.Equal(value1, model.Tags[item.Key][item1.Key]);
+                Assert.Equal(item1.Value, value1);
             }
         }
         Assert.Equal(expectedTokenType, model.TokenType);
@@ -306,12 +306,12 @@ public class BetaAnalyticsCostGroupTest : TestBase
         {
             Assert.True(deserialized.Tags.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value.Count, deserialized.Tags[item.Key].Count);
-            foreach (var item1 in value)
+            Assert.Equal(item.Value.Count, value.Count);
+            foreach (var item1 in item.Value)
             {
-                Assert.True(deserialized.Tags[item.Key].TryGetValue(item1.Key, out var value1));
+                Assert.True(value.TryGetValue(item1.Key, out var value1));
 
-                Assert.Equal(value1, deserialized.Tags[item.Key][item1.Key]);
+                Assert.Equal(item1.Value, value1);
             }
         }
         Assert.Equal(expectedTokenType, deserialized.TokenType);

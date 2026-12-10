@@ -109,7 +109,7 @@ public class BetaManagedAgentsDeploymentTest : TestBase
         {
             Assert.True(model.Metadata.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, model.Metadata[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedName, model.Name);
         Assert.Null(model.PausedReason);
@@ -282,7 +282,7 @@ public class BetaManagedAgentsDeploymentTest : TestBase
         {
             Assert.True(deserialized.Metadata.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, deserialized.Metadata[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedName, deserialized.Name);
         Assert.Null(deserialized.PausedReason);

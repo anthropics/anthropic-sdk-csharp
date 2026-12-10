@@ -30,7 +30,7 @@ public class BetaFederationRuleMatchTest : TestBase
         {
             Assert.True(model.Claims.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, model.Claims[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedCondition, model.Condition);
         Assert.Equal(expectedSubjectPrefix, model.SubjectPrefix);
@@ -86,7 +86,7 @@ public class BetaFederationRuleMatchTest : TestBase
         {
             Assert.True(deserialized.Claims.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, deserialized.Claims[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedCondition, deserialized.Condition);
         Assert.Equal(expectedSubjectPrefix, deserialized.SubjectPrefix);

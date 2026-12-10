@@ -98,7 +98,7 @@ public class DeploymentUpdateParamsTest : TestBase
         {
             Assert.True(parameters.Metadata.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, parameters.Metadata[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedName, parameters.Name);
         Assert.NotNull(parameters.Resources);

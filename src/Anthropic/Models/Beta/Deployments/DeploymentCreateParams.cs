@@ -8,8 +8,8 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Anthropic.Core;
 using Anthropic.Exceptions;
+using Anthropic.Models.Beta.Sessions;
 using Anthropic.Services.Beta;
-using Sessions = Anthropic.Models.Beta.Sessions;
 
 namespace Anthropic.Models.Beta.Deployments;
 
@@ -97,12 +97,12 @@ public record class DeploymentCreateParams : ParamsBase
     /// the request gets a 400 if a model that the agent can use does not support
     /// async tools. Defaults to `{"type": "disabled"}`.
     /// </summary>
-    public Sessions::BetaManagedAgentsSessionAsyncToolsParams? AsyncTools
+    public BetaManagedAgentsSessionAsyncToolsParams? AsyncTools
     {
         get
         {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<Sessions::BetaManagedAgentsSessionAsyncToolsParams>(
+            return this._rawBodyData.GetNullableClass<BetaManagedAgentsSessionAsyncToolsParams>(
                 "async_tools"
             );
         }
@@ -125,14 +125,12 @@ public record class DeploymentCreateParams : ParamsBase
     /// multiagent roster is re-validated in full when each fire copies the cap,
     /// which fails closed the same way.
     /// </summary>
-    public Sessions::BetaManagedAgentsBudgetLimit? Budget
+    public BetaManagedAgentsBudgetLimit? Budget
     {
         get
         {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<Sessions::BetaManagedAgentsBudgetLimit>(
-                "budget"
-            );
+            return this._rawBodyData.GetNullableClass<BetaManagedAgentsBudgetLimit>("budget");
         }
         init { this._rawBodyData.Set("budget", value); }
     }
@@ -432,7 +430,7 @@ public record class Agent : ModelBase
         this._element = element;
     }
 
-    public Agent(Sessions::BetaManagedAgentsAgentParams value, JsonElement? element = null)
+    public Agent(BetaManagedAgentsAgentParams value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -466,24 +464,24 @@ public record class Agent : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="Sessions::BetaManagedAgentsAgentParams"/>.
+    /// type <see cref="BetaManagedAgentsAgentParams"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaManagedAgentsAgentParams(out var value)) {
-    ///     // `value` is of type `Sessions::BetaManagedAgentsAgentParams`
+    ///     // `value` is of type `BetaManagedAgentsAgentParams`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaManagedAgentsAgentParams(
-        [NotNullWhen(true)] out Sessions::BetaManagedAgentsAgentParams? value
+        [NotNullWhen(true)] out BetaManagedAgentsAgentParams? value
     )
     {
-        value = this.Value as Sessions::BetaManagedAgentsAgentParams;
+        value = this.Value as BetaManagedAgentsAgentParams;
         return value != null;
     }
 
@@ -502,14 +500,14 @@ public record class Agent : ModelBase
     /// <code>
     /// instance.Switch(
     ///     (string value) =&gt; {...},
-    ///     (Sessions::BetaManagedAgentsAgentParams value) =&gt; {...}
+    ///     (BetaManagedAgentsAgentParams value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
     public void Switch(
         Action<string> @string,
-        Action<Sessions::BetaManagedAgentsAgentParams> betaManagedAgentsAgentParams
+        Action<BetaManagedAgentsAgentParams> betaManagedAgentsAgentParams
     )
     {
         switch (this.Value)
@@ -517,7 +515,7 @@ public record class Agent : ModelBase
             case string value:
                 @string(value);
                 break;
-            case Sessions::BetaManagedAgentsAgentParams value:
+            case BetaManagedAgentsAgentParams value:
                 betaManagedAgentsAgentParams(value);
                 break;
             default:
@@ -541,28 +539,27 @@ public record class Agent : ModelBase
     /// <code>
     /// var result = instance.Match(
     ///     (string value) =&gt; {...},
-    ///     (Sessions::BetaManagedAgentsAgentParams value) =&gt; {...}
+    ///     (BetaManagedAgentsAgentParams value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
     public T Match<T>(
         Func<string, T> @string,
-        Func<Sessions::BetaManagedAgentsAgentParams, T> betaManagedAgentsAgentParams
+        Func<BetaManagedAgentsAgentParams, T> betaManagedAgentsAgentParams
     )
     {
         return this.Value switch
         {
             string value => @string(value),
-            Sessions::BetaManagedAgentsAgentParams value => betaManagedAgentsAgentParams(value),
+            BetaManagedAgentsAgentParams value => betaManagedAgentsAgentParams(value),
             _ => throw new AnthropicInvalidDataException("Data did not match any variant of Agent"),
         };
     }
 
     public static implicit operator Agent(string value) => new(value);
 
-    public static implicit operator Agent(Sessions::BetaManagedAgentsAgentParams value) =>
-        new(value);
+    public static implicit operator Agent(BetaManagedAgentsAgentParams value) => new(value);
 
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
@@ -612,7 +609,7 @@ public record class Agent : ModelBase
         return this.Value switch
         {
             string _ => 0,
-            Sessions::BetaManagedAgentsAgentParams _ => 1,
+            BetaManagedAgentsAgentParams _ => 1,
             _ => -1,
         };
     }
@@ -643,11 +640,10 @@ sealed class AgentConverter : JsonConverter<Agent>
             {
                 try
                 {
-                    var deserialized =
-                        JsonSerializer.Deserialize<Sessions::BetaManagedAgentsAgentParams>(
-                            element,
-                            options
-                        );
+                    var deserialized = JsonSerializer.Deserialize<BetaManagedAgentsAgentParams>(
+                        element,
+                        options
+                    );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -707,10 +703,9 @@ public record class Resource : ModelBase
         {
             return this.Value switch
             {
-                Sessions::BetaManagedAgentsGitHubRepositoryResourceParams _ =>
-                    ResourceType.GitHubRepository,
-                Sessions::BetaManagedAgentsFileResourceParams _ => ResourceType.File,
-                Sessions::BetaManagedAgentsMemoryStoreResourceParam _ => ResourceType.MemoryStore,
+                BetaManagedAgentsGitHubRepositoryResourceParams _ => ResourceType.GitHubRepository,
+                BetaManagedAgentsFileResourceParams _ => ResourceType.File,
+                BetaManagedAgentsMemoryStoreResourceParam _ => ResourceType.MemoryStore,
                 _ => WrappedJsonSerializer.GetNotNullClassProperty<ApiEnum<string, ResourceType>>(
                     this.Json,
                     "type"
@@ -725,9 +720,9 @@ public record class Resource : ModelBase
         {
             return this.Value switch
             {
-                Sessions::BetaManagedAgentsGitHubRepositoryResourceParams x => x.MountPath,
-                Sessions::BetaManagedAgentsFileResourceParams x => x.MountPath,
-                Sessions::BetaManagedAgentsMemoryStoreResourceParam _ => null,
+                BetaManagedAgentsGitHubRepositoryResourceParams x => x.MountPath,
+                BetaManagedAgentsFileResourceParams x => x.MountPath,
+                BetaManagedAgentsMemoryStoreResourceParam _ => null,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<string>(
                     this.Json,
                     "mount_path"
@@ -737,7 +732,7 @@ public record class Resource : ModelBase
     }
 
     public Resource(
-        Sessions::BetaManagedAgentsGitHubRepositoryResourceParams value,
+        BetaManagedAgentsGitHubRepositoryResourceParams value,
         JsonElement? element = null
     )
     {
@@ -745,19 +740,13 @@ public record class Resource : ModelBase
         this._element = element;
     }
 
-    public Resource(
-        Sessions::BetaManagedAgentsFileResourceParams value,
-        JsonElement? element = null
-    )
+    public Resource(BetaManagedAgentsFileResourceParams value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Resource(
-        Sessions::BetaManagedAgentsMemoryStoreResourceParam value,
-        JsonElement? element = null
-    )
+    public Resource(BetaManagedAgentsMemoryStoreResourceParam value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -770,70 +759,70 @@ public record class Resource : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="Sessions::BetaManagedAgentsGitHubRepositoryResourceParams"/>.
+    /// type <see cref="BetaManagedAgentsGitHubRepositoryResourceParams"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaManagedAgentsGitHubRepositoryResourceParams(out var value)) {
-    ///     // `value` is of type `Sessions::BetaManagedAgentsGitHubRepositoryResourceParams`
+    ///     // `value` is of type `BetaManagedAgentsGitHubRepositoryResourceParams`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaManagedAgentsGitHubRepositoryResourceParams(
-        [NotNullWhen(true)] out Sessions::BetaManagedAgentsGitHubRepositoryResourceParams? value
+        [NotNullWhen(true)] out BetaManagedAgentsGitHubRepositoryResourceParams? value
     )
     {
-        value = this.Value as Sessions::BetaManagedAgentsGitHubRepositoryResourceParams;
+        value = this.Value as BetaManagedAgentsGitHubRepositoryResourceParams;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="Sessions::BetaManagedAgentsFileResourceParams"/>.
+    /// type <see cref="BetaManagedAgentsFileResourceParams"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaManagedAgentsFileResourceParams(out var value)) {
-    ///     // `value` is of type `Sessions::BetaManagedAgentsFileResourceParams`
+    ///     // `value` is of type `BetaManagedAgentsFileResourceParams`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaManagedAgentsFileResourceParams(
-        [NotNullWhen(true)] out Sessions::BetaManagedAgentsFileResourceParams? value
+        [NotNullWhen(true)] out BetaManagedAgentsFileResourceParams? value
     )
     {
-        value = this.Value as Sessions::BetaManagedAgentsFileResourceParams;
+        value = this.Value as BetaManagedAgentsFileResourceParams;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="Sessions::BetaManagedAgentsMemoryStoreResourceParam"/>.
+    /// type <see cref="BetaManagedAgentsMemoryStoreResourceParam"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaManagedAgentsMemoryStoreResourceParam(out var value)) {
-    ///     // `value` is of type `Sessions::BetaManagedAgentsMemoryStoreResourceParam`
+    ///     // `value` is of type `BetaManagedAgentsMemoryStoreResourceParam`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaManagedAgentsMemoryStoreResourceParam(
-        [NotNullWhen(true)] out Sessions::BetaManagedAgentsMemoryStoreResourceParam? value
+        [NotNullWhen(true)] out BetaManagedAgentsMemoryStoreResourceParam? value
     )
     {
-        value = this.Value as Sessions::BetaManagedAgentsMemoryStoreResourceParam;
+        value = this.Value as BetaManagedAgentsMemoryStoreResourceParam;
         return value != null;
     }
 
@@ -851,28 +840,28 @@ public record class Resource : ModelBase
     /// <example>
     /// <code>
     /// instance.Switch(
-    ///     (Sessions::BetaManagedAgentsGitHubRepositoryResourceParams value) =&gt; {...},
-    ///     (Sessions::BetaManagedAgentsFileResourceParams value) =&gt; {...},
-    ///     (Sessions::BetaManagedAgentsMemoryStoreResourceParam value) =&gt; {...}
+    ///     (BetaManagedAgentsGitHubRepositoryResourceParams value) =&gt; {...},
+    ///     (BetaManagedAgentsFileResourceParams value) =&gt; {...},
+    ///     (BetaManagedAgentsMemoryStoreResourceParam value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
     public void Switch(
-        Action<Sessions::BetaManagedAgentsGitHubRepositoryResourceParams> betaManagedAgentsGitHubRepositoryResourceParams,
-        Action<Sessions::BetaManagedAgentsFileResourceParams> betaManagedAgentsFileResourceParams,
-        Action<Sessions::BetaManagedAgentsMemoryStoreResourceParam> betaManagedAgentsMemoryStoreResourceParam
+        Action<BetaManagedAgentsGitHubRepositoryResourceParams> betaManagedAgentsGitHubRepositoryResourceParams,
+        Action<BetaManagedAgentsFileResourceParams> betaManagedAgentsFileResourceParams,
+        Action<BetaManagedAgentsMemoryStoreResourceParam> betaManagedAgentsMemoryStoreResourceParam
     )
     {
         switch (this.Value)
         {
-            case Sessions::BetaManagedAgentsGitHubRepositoryResourceParams value:
+            case BetaManagedAgentsGitHubRepositoryResourceParams value:
                 betaManagedAgentsGitHubRepositoryResourceParams(value);
                 break;
-            case Sessions::BetaManagedAgentsFileResourceParams value:
+            case BetaManagedAgentsFileResourceParams value:
                 betaManagedAgentsFileResourceParams(value);
                 break;
-            case Sessions::BetaManagedAgentsMemoryStoreResourceParam value:
+            case BetaManagedAgentsMemoryStoreResourceParam value:
                 betaManagedAgentsMemoryStoreResourceParam(value);
                 break;
             default:
@@ -897,32 +886,28 @@ public record class Resource : ModelBase
     /// <example>
     /// <code>
     /// var result = instance.Match(
-    ///     (Sessions::BetaManagedAgentsGitHubRepositoryResourceParams value) =&gt; {...},
-    ///     (Sessions::BetaManagedAgentsFileResourceParams value) =&gt; {...},
-    ///     (Sessions::BetaManagedAgentsMemoryStoreResourceParam value) =&gt; {...}
+    ///     (BetaManagedAgentsGitHubRepositoryResourceParams value) =&gt; {...},
+    ///     (BetaManagedAgentsFileResourceParams value) =&gt; {...},
+    ///     (BetaManagedAgentsMemoryStoreResourceParam value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
     public T Match<T>(
         Func<
-            Sessions::BetaManagedAgentsGitHubRepositoryResourceParams,
+            BetaManagedAgentsGitHubRepositoryResourceParams,
             T
         > betaManagedAgentsGitHubRepositoryResourceParams,
-        Func<Sessions::BetaManagedAgentsFileResourceParams, T> betaManagedAgentsFileResourceParams,
-        Func<
-            Sessions::BetaManagedAgentsMemoryStoreResourceParam,
-            T
-        > betaManagedAgentsMemoryStoreResourceParam
+        Func<BetaManagedAgentsFileResourceParams, T> betaManagedAgentsFileResourceParams,
+        Func<BetaManagedAgentsMemoryStoreResourceParam, T> betaManagedAgentsMemoryStoreResourceParam
     )
     {
         return this.Value switch
         {
-            Sessions::BetaManagedAgentsGitHubRepositoryResourceParams value =>
+            BetaManagedAgentsGitHubRepositoryResourceParams value =>
                 betaManagedAgentsGitHubRepositoryResourceParams(value),
-            Sessions::BetaManagedAgentsFileResourceParams value =>
-                betaManagedAgentsFileResourceParams(value),
-            Sessions::BetaManagedAgentsMemoryStoreResourceParam value =>
+            BetaManagedAgentsFileResourceParams value => betaManagedAgentsFileResourceParams(value),
+            BetaManagedAgentsMemoryStoreResourceParam value =>
                 betaManagedAgentsMemoryStoreResourceParam(value),
             _ => throw new AnthropicInvalidDataException(
                 "Data did not match any variant of Resource"
@@ -931,15 +916,14 @@ public record class Resource : ModelBase
     }
 
     public static implicit operator Resource(
-        Sessions::BetaManagedAgentsGitHubRepositoryResourceParams value
+        BetaManagedAgentsGitHubRepositoryResourceParams value
     ) => new(value);
 
-    public static implicit operator Resource(Sessions::BetaManagedAgentsFileResourceParams value) =>
+    public static implicit operator Resource(BetaManagedAgentsFileResourceParams value) =>
         new(value);
 
-    public static implicit operator Resource(
-        Sessions::BetaManagedAgentsMemoryStoreResourceParam value
-    ) => new(value);
+    public static implicit operator Resource(BetaManagedAgentsMemoryStoreResourceParam value) =>
+        new(value);
 
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
@@ -994,9 +978,9 @@ public record class Resource : ModelBase
     {
         return this.Value switch
         {
-            Sessions::BetaManagedAgentsGitHubRepositoryResourceParams _ => 0,
-            Sessions::BetaManagedAgentsFileResourceParams _ => 1,
-            Sessions::BetaManagedAgentsMemoryStoreResourceParam _ => 2,
+            BetaManagedAgentsGitHubRepositoryResourceParams _ => 0,
+            BetaManagedAgentsFileResourceParams _ => 1,
+            BetaManagedAgentsMemoryStoreResourceParam _ => 2,
             _ => -1,
         };
     }
@@ -1028,7 +1012,7 @@ sealed class ResourceConverter : JsonConverter<Resource>
                 try
                 {
                     var deserialized =
-                        JsonSerializer.Deserialize<Sessions::BetaManagedAgentsGitHubRepositoryResourceParams>(
+                        JsonSerializer.Deserialize<BetaManagedAgentsGitHubRepositoryResourceParams>(
                             element,
                             options
                         );
@@ -1049,7 +1033,7 @@ sealed class ResourceConverter : JsonConverter<Resource>
                 try
                 {
                     var deserialized =
-                        JsonSerializer.Deserialize<Sessions::BetaManagedAgentsFileResourceParams>(
+                        JsonSerializer.Deserialize<BetaManagedAgentsFileResourceParams>(
                             element,
                             options
                         );
@@ -1070,7 +1054,7 @@ sealed class ResourceConverter : JsonConverter<Resource>
                 try
                 {
                     var deserialized =
-                        JsonSerializer.Deserialize<Sessions::BetaManagedAgentsMemoryStoreResourceParam>(
+                        JsonSerializer.Deserialize<BetaManagedAgentsMemoryStoreResourceParam>(
                             element,
                             options
                         );

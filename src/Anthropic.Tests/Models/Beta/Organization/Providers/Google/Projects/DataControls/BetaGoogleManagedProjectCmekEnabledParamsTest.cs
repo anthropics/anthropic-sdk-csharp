@@ -31,7 +31,7 @@ public class BetaGoogleManagedProjectCmekEnabledParamsTest : TestBase
         {
             Assert.True(model.ExternalKeyIds.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, model.ExternalKeyIds[item.Key]);
+            Assert.Equal(item.Value, value);
         }
     }
 
@@ -86,7 +86,7 @@ public class BetaGoogleManagedProjectCmekEnabledParamsTest : TestBase
         {
             Assert.True(deserialized.ExternalKeyIds.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, deserialized.ExternalKeyIds[item.Key]);
+            Assert.Equal(item.Value, value);
         }
     }
 

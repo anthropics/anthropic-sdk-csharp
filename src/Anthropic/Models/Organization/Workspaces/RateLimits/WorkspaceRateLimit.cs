@@ -7,7 +7,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Anthropic.Core;
 using Anthropic.Exceptions;
-using RateLimits = Anthropic.Models.Organization.RateLimits;
+using Anthropic.Models.Organization.RateLimits;
 
 namespace Anthropic.Models.Organization.Workspaces.RateLimits;
 
@@ -196,12 +196,12 @@ public record class Group : ModelBase
         {
             return this.Value switch
             {
-                RateLimits::OrganizationRateLimitModelGroup x => x.ID,
-                RateLimits::OrganizationRateLimitBatchGroup x => x.ID,
-                RateLimits::OrganizationRateLimitTokenCountGroup x => x.ID,
-                RateLimits::OrganizationRateLimitFilesGroup x => x.ID,
-                RateLimits::OrganizationRateLimitSkillsGroup x => x.ID,
-                RateLimits::OrganizationRateLimitWebSearchGroup x => x.ID,
+                OrganizationRateLimitModelGroup x => x.ID,
+                OrganizationRateLimitBatchGroup x => x.ID,
+                OrganizationRateLimitTokenCountGroup x => x.ID,
+                OrganizationRateLimitFilesGroup x => x.ID,
+                OrganizationRateLimitSkillsGroup x => x.ID,
+                OrganizationRateLimitWebSearchGroup x => x.ID,
                 _ => WrappedJsonSerializer.GetNotNullClassProperty<string>(this.Json, "id"),
             };
         }
@@ -213,12 +213,12 @@ public record class Group : ModelBase
         {
             return this.Value switch
             {
-                RateLimits::OrganizationRateLimitModelGroup _ => GroupTypeValue.ModelGroup,
-                RateLimits::OrganizationRateLimitBatchGroup _ => GroupTypeValue.Batch,
-                RateLimits::OrganizationRateLimitTokenCountGroup _ => GroupTypeValue.TokenCount,
-                RateLimits::OrganizationRateLimitFilesGroup _ => GroupTypeValue.Files,
-                RateLimits::OrganizationRateLimitSkillsGroup _ => GroupTypeValue.Skills,
-                RateLimits::OrganizationRateLimitWebSearchGroup _ => GroupTypeValue.WebSearch,
+                OrganizationRateLimitModelGroup _ => GroupTypeValue.ModelGroup,
+                OrganizationRateLimitBatchGroup _ => GroupTypeValue.Batch,
+                OrganizationRateLimitTokenCountGroup _ => GroupTypeValue.TokenCount,
+                OrganizationRateLimitFilesGroup _ => GroupTypeValue.Files,
+                OrganizationRateLimitSkillsGroup _ => GroupTypeValue.Skills,
+                OrganizationRateLimitWebSearchGroup _ => GroupTypeValue.WebSearch,
                 _ => WrappedJsonSerializer.GetNotNullClassProperty<ApiEnum<string, GroupTypeValue>>(
                     this.Json,
                     "type"
@@ -227,40 +227,37 @@ public record class Group : ModelBase
         }
     }
 
-    public Group(RateLimits::OrganizationRateLimitModelGroup value, JsonElement? element = null)
+    public Group(OrganizationRateLimitModelGroup value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Group(RateLimits::OrganizationRateLimitBatchGroup value, JsonElement? element = null)
+    public Group(OrganizationRateLimitBatchGroup value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Group(
-        RateLimits::OrganizationRateLimitTokenCountGroup value,
-        JsonElement? element = null
-    )
+    public Group(OrganizationRateLimitTokenCountGroup value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Group(RateLimits::OrganizationRateLimitFilesGroup value, JsonElement? element = null)
+    public Group(OrganizationRateLimitFilesGroup value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Group(RateLimits::OrganizationRateLimitSkillsGroup value, JsonElement? element = null)
+    public Group(OrganizationRateLimitSkillsGroup value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Group(RateLimits::OrganizationRateLimitWebSearchGroup value, JsonElement? element = null)
+    public Group(OrganizationRateLimitWebSearchGroup value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -273,139 +270,139 @@ public record class Group : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="RateLimits::OrganizationRateLimitModelGroup"/>.
+    /// type <see cref="OrganizationRateLimitModelGroup"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickOrganizationRateLimitModel(out var value)) {
-    ///     // `value` is of type `RateLimits::OrganizationRateLimitModelGroup`
+    ///     // `value` is of type `OrganizationRateLimitModelGroup`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickOrganizationRateLimitModel(
-        [NotNullWhen(true)] out RateLimits::OrganizationRateLimitModelGroup? value
+        [NotNullWhen(true)] out OrganizationRateLimitModelGroup? value
     )
     {
-        value = this.Value as RateLimits::OrganizationRateLimitModelGroup;
+        value = this.Value as OrganizationRateLimitModelGroup;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="RateLimits::OrganizationRateLimitBatchGroup"/>.
+    /// type <see cref="OrganizationRateLimitBatchGroup"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickOrganizationRateLimitBatch(out var value)) {
-    ///     // `value` is of type `RateLimits::OrganizationRateLimitBatchGroup`
+    ///     // `value` is of type `OrganizationRateLimitBatchGroup`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickOrganizationRateLimitBatch(
-        [NotNullWhen(true)] out RateLimits::OrganizationRateLimitBatchGroup? value
+        [NotNullWhen(true)] out OrganizationRateLimitBatchGroup? value
     )
     {
-        value = this.Value as RateLimits::OrganizationRateLimitBatchGroup;
+        value = this.Value as OrganizationRateLimitBatchGroup;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="RateLimits::OrganizationRateLimitTokenCountGroup"/>.
+    /// type <see cref="OrganizationRateLimitTokenCountGroup"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickOrganizationRateLimitTokenCount(out var value)) {
-    ///     // `value` is of type `RateLimits::OrganizationRateLimitTokenCountGroup`
+    ///     // `value` is of type `OrganizationRateLimitTokenCountGroup`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickOrganizationRateLimitTokenCount(
-        [NotNullWhen(true)] out RateLimits::OrganizationRateLimitTokenCountGroup? value
+        [NotNullWhen(true)] out OrganizationRateLimitTokenCountGroup? value
     )
     {
-        value = this.Value as RateLimits::OrganizationRateLimitTokenCountGroup;
+        value = this.Value as OrganizationRateLimitTokenCountGroup;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="RateLimits::OrganizationRateLimitFilesGroup"/>.
+    /// type <see cref="OrganizationRateLimitFilesGroup"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickOrganizationRateLimitFiles(out var value)) {
-    ///     // `value` is of type `RateLimits::OrganizationRateLimitFilesGroup`
+    ///     // `value` is of type `OrganizationRateLimitFilesGroup`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickOrganizationRateLimitFiles(
-        [NotNullWhen(true)] out RateLimits::OrganizationRateLimitFilesGroup? value
+        [NotNullWhen(true)] out OrganizationRateLimitFilesGroup? value
     )
     {
-        value = this.Value as RateLimits::OrganizationRateLimitFilesGroup;
+        value = this.Value as OrganizationRateLimitFilesGroup;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="RateLimits::OrganizationRateLimitSkillsGroup"/>.
+    /// type <see cref="OrganizationRateLimitSkillsGroup"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickOrganizationRateLimitSkills(out var value)) {
-    ///     // `value` is of type `RateLimits::OrganizationRateLimitSkillsGroup`
+    ///     // `value` is of type `OrganizationRateLimitSkillsGroup`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickOrganizationRateLimitSkills(
-        [NotNullWhen(true)] out RateLimits::OrganizationRateLimitSkillsGroup? value
+        [NotNullWhen(true)] out OrganizationRateLimitSkillsGroup? value
     )
     {
-        value = this.Value as RateLimits::OrganizationRateLimitSkillsGroup;
+        value = this.Value as OrganizationRateLimitSkillsGroup;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="RateLimits::OrganizationRateLimitWebSearchGroup"/>.
+    /// type <see cref="OrganizationRateLimitWebSearchGroup"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickOrganizationRateLimitWebSearch(out var value)) {
-    ///     // `value` is of type `RateLimits::OrganizationRateLimitWebSearchGroup`
+    ///     // `value` is of type `OrganizationRateLimitWebSearchGroup`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickOrganizationRateLimitWebSearch(
-        [NotNullWhen(true)] out RateLimits::OrganizationRateLimitWebSearchGroup? value
+        [NotNullWhen(true)] out OrganizationRateLimitWebSearchGroup? value
     )
     {
-        value = this.Value as RateLimits::OrganizationRateLimitWebSearchGroup;
+        value = this.Value as OrganizationRateLimitWebSearchGroup;
         return value != null;
     }
 
@@ -423,43 +420,43 @@ public record class Group : ModelBase
     /// <example>
     /// <code>
     /// instance.Switch(
-    ///     (RateLimits::OrganizationRateLimitModelGroup value) =&gt; {...},
-    ///     (RateLimits::OrganizationRateLimitBatchGroup value) =&gt; {...},
-    ///     (RateLimits::OrganizationRateLimitTokenCountGroup value) =&gt; {...},
-    ///     (RateLimits::OrganizationRateLimitFilesGroup value) =&gt; {...},
-    ///     (RateLimits::OrganizationRateLimitSkillsGroup value) =&gt; {...},
-    ///     (RateLimits::OrganizationRateLimitWebSearchGroup value) =&gt; {...}
+    ///     (OrganizationRateLimitModelGroup value) =&gt; {...},
+    ///     (OrganizationRateLimitBatchGroup value) =&gt; {...},
+    ///     (OrganizationRateLimitTokenCountGroup value) =&gt; {...},
+    ///     (OrganizationRateLimitFilesGroup value) =&gt; {...},
+    ///     (OrganizationRateLimitSkillsGroup value) =&gt; {...},
+    ///     (OrganizationRateLimitWebSearchGroup value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
     public void Switch(
-        Action<RateLimits::OrganizationRateLimitModelGroup> organizationRateLimitModel,
-        Action<RateLimits::OrganizationRateLimitBatchGroup> organizationRateLimitBatch,
-        Action<RateLimits::OrganizationRateLimitTokenCountGroup> organizationRateLimitTokenCount,
-        Action<RateLimits::OrganizationRateLimitFilesGroup> organizationRateLimitFiles,
-        Action<RateLimits::OrganizationRateLimitSkillsGroup> organizationRateLimitSkills,
-        Action<RateLimits::OrganizationRateLimitWebSearchGroup> organizationRateLimitWebSearch
+        Action<OrganizationRateLimitModelGroup> organizationRateLimitModel,
+        Action<OrganizationRateLimitBatchGroup> organizationRateLimitBatch,
+        Action<OrganizationRateLimitTokenCountGroup> organizationRateLimitTokenCount,
+        Action<OrganizationRateLimitFilesGroup> organizationRateLimitFiles,
+        Action<OrganizationRateLimitSkillsGroup> organizationRateLimitSkills,
+        Action<OrganizationRateLimitWebSearchGroup> organizationRateLimitWebSearch
     )
     {
         switch (this.Value)
         {
-            case RateLimits::OrganizationRateLimitModelGroup value:
+            case OrganizationRateLimitModelGroup value:
                 organizationRateLimitModel(value);
                 break;
-            case RateLimits::OrganizationRateLimitBatchGroup value:
+            case OrganizationRateLimitBatchGroup value:
                 organizationRateLimitBatch(value);
                 break;
-            case RateLimits::OrganizationRateLimitTokenCountGroup value:
+            case OrganizationRateLimitTokenCountGroup value:
                 organizationRateLimitTokenCount(value);
                 break;
-            case RateLimits::OrganizationRateLimitFilesGroup value:
+            case OrganizationRateLimitFilesGroup value:
                 organizationRateLimitFiles(value);
                 break;
-            case RateLimits::OrganizationRateLimitSkillsGroup value:
+            case OrganizationRateLimitSkillsGroup value:
                 organizationRateLimitSkills(value);
                 break;
-            case RateLimits::OrganizationRateLimitWebSearchGroup value:
+            case OrganizationRateLimitWebSearchGroup value:
                 organizationRateLimitWebSearch(value);
                 break;
             default:
@@ -482,59 +479,48 @@ public record class Group : ModelBase
     /// <example>
     /// <code>
     /// var result = instance.Match(
-    ///     (RateLimits::OrganizationRateLimitModelGroup value) =&gt; {...},
-    ///     (RateLimits::OrganizationRateLimitBatchGroup value) =&gt; {...},
-    ///     (RateLimits::OrganizationRateLimitTokenCountGroup value) =&gt; {...},
-    ///     (RateLimits::OrganizationRateLimitFilesGroup value) =&gt; {...},
-    ///     (RateLimits::OrganizationRateLimitSkillsGroup value) =&gt; {...},
-    ///     (RateLimits::OrganizationRateLimitWebSearchGroup value) =&gt; {...}
+    ///     (OrganizationRateLimitModelGroup value) =&gt; {...},
+    ///     (OrganizationRateLimitBatchGroup value) =&gt; {...},
+    ///     (OrganizationRateLimitTokenCountGroup value) =&gt; {...},
+    ///     (OrganizationRateLimitFilesGroup value) =&gt; {...},
+    ///     (OrganizationRateLimitSkillsGroup value) =&gt; {...},
+    ///     (OrganizationRateLimitWebSearchGroup value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
     public T Match<T>(
-        Func<RateLimits::OrganizationRateLimitModelGroup, T> organizationRateLimitModel,
-        Func<RateLimits::OrganizationRateLimitBatchGroup, T> organizationRateLimitBatch,
-        Func<RateLimits::OrganizationRateLimitTokenCountGroup, T> organizationRateLimitTokenCount,
-        Func<RateLimits::OrganizationRateLimitFilesGroup, T> organizationRateLimitFiles,
-        Func<RateLimits::OrganizationRateLimitSkillsGroup, T> organizationRateLimitSkills,
-        Func<RateLimits::OrganizationRateLimitWebSearchGroup, T> organizationRateLimitWebSearch
+        Func<OrganizationRateLimitModelGroup, T> organizationRateLimitModel,
+        Func<OrganizationRateLimitBatchGroup, T> organizationRateLimitBatch,
+        Func<OrganizationRateLimitTokenCountGroup, T> organizationRateLimitTokenCount,
+        Func<OrganizationRateLimitFilesGroup, T> organizationRateLimitFiles,
+        Func<OrganizationRateLimitSkillsGroup, T> organizationRateLimitSkills,
+        Func<OrganizationRateLimitWebSearchGroup, T> organizationRateLimitWebSearch
     )
     {
         return this.Value switch
         {
-            RateLimits::OrganizationRateLimitModelGroup value => organizationRateLimitModel(value),
-            RateLimits::OrganizationRateLimitBatchGroup value => organizationRateLimitBatch(value),
-            RateLimits::OrganizationRateLimitTokenCountGroup value =>
-                organizationRateLimitTokenCount(value),
-            RateLimits::OrganizationRateLimitFilesGroup value => organizationRateLimitFiles(value),
-            RateLimits::OrganizationRateLimitSkillsGroup value => organizationRateLimitSkills(
-                value
-            ),
-            RateLimits::OrganizationRateLimitWebSearchGroup value => organizationRateLimitWebSearch(
-                value
-            ),
+            OrganizationRateLimitModelGroup value => organizationRateLimitModel(value),
+            OrganizationRateLimitBatchGroup value => organizationRateLimitBatch(value),
+            OrganizationRateLimitTokenCountGroup value => organizationRateLimitTokenCount(value),
+            OrganizationRateLimitFilesGroup value => organizationRateLimitFiles(value),
+            OrganizationRateLimitSkillsGroup value => organizationRateLimitSkills(value),
+            OrganizationRateLimitWebSearchGroup value => organizationRateLimitWebSearch(value),
             _ => throw new AnthropicInvalidDataException("Data did not match any variant of Group"),
         };
     }
 
-    public static implicit operator Group(RateLimits::OrganizationRateLimitModelGroup value) =>
-        new(value);
+    public static implicit operator Group(OrganizationRateLimitModelGroup value) => new(value);
 
-    public static implicit operator Group(RateLimits::OrganizationRateLimitBatchGroup value) =>
-        new(value);
+    public static implicit operator Group(OrganizationRateLimitBatchGroup value) => new(value);
 
-    public static implicit operator Group(RateLimits::OrganizationRateLimitTokenCountGroup value) =>
-        new(value);
+    public static implicit operator Group(OrganizationRateLimitTokenCountGroup value) => new(value);
 
-    public static implicit operator Group(RateLimits::OrganizationRateLimitFilesGroup value) =>
-        new(value);
+    public static implicit operator Group(OrganizationRateLimitFilesGroup value) => new(value);
 
-    public static implicit operator Group(RateLimits::OrganizationRateLimitSkillsGroup value) =>
-        new(value);
+    public static implicit operator Group(OrganizationRateLimitSkillsGroup value) => new(value);
 
-    public static implicit operator Group(RateLimits::OrganizationRateLimitWebSearchGroup value) =>
-        new(value);
+    public static implicit operator Group(OrganizationRateLimitWebSearchGroup value) => new(value);
 
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
@@ -587,12 +573,12 @@ public record class Group : ModelBase
     {
         return this.Value switch
         {
-            RateLimits::OrganizationRateLimitModelGroup _ => 0,
-            RateLimits::OrganizationRateLimitBatchGroup _ => 1,
-            RateLimits::OrganizationRateLimitTokenCountGroup _ => 2,
-            RateLimits::OrganizationRateLimitFilesGroup _ => 3,
-            RateLimits::OrganizationRateLimitSkillsGroup _ => 4,
-            RateLimits::OrganizationRateLimitWebSearchGroup _ => 5,
+            OrganizationRateLimitModelGroup _ => 0,
+            OrganizationRateLimitBatchGroup _ => 1,
+            OrganizationRateLimitTokenCountGroup _ => 2,
+            OrganizationRateLimitFilesGroup _ => 3,
+            OrganizationRateLimitSkillsGroup _ => 4,
+            OrganizationRateLimitWebSearchGroup _ => 5,
             _ => -1,
         };
     }
@@ -623,11 +609,10 @@ sealed class GroupConverter : JsonConverter<Group>
             {
                 try
                 {
-                    var deserialized =
-                        JsonSerializer.Deserialize<RateLimits::OrganizationRateLimitModelGroup>(
-                            element,
-                            options
-                        );
+                    var deserialized = JsonSerializer.Deserialize<OrganizationRateLimitModelGroup>(
+                        element,
+                        options
+                    );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -644,11 +629,10 @@ sealed class GroupConverter : JsonConverter<Group>
             {
                 try
                 {
-                    var deserialized =
-                        JsonSerializer.Deserialize<RateLimits::OrganizationRateLimitBatchGroup>(
-                            element,
-                            options
-                        );
+                    var deserialized = JsonSerializer.Deserialize<OrganizationRateLimitBatchGroup>(
+                        element,
+                        options
+                    );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -666,7 +650,7 @@ sealed class GroupConverter : JsonConverter<Group>
                 try
                 {
                     var deserialized =
-                        JsonSerializer.Deserialize<RateLimits::OrganizationRateLimitTokenCountGroup>(
+                        JsonSerializer.Deserialize<OrganizationRateLimitTokenCountGroup>(
                             element,
                             options
                         );
@@ -686,11 +670,10 @@ sealed class GroupConverter : JsonConverter<Group>
             {
                 try
                 {
-                    var deserialized =
-                        JsonSerializer.Deserialize<RateLimits::OrganizationRateLimitFilesGroup>(
-                            element,
-                            options
-                        );
+                    var deserialized = JsonSerializer.Deserialize<OrganizationRateLimitFilesGroup>(
+                        element,
+                        options
+                    );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -707,11 +690,10 @@ sealed class GroupConverter : JsonConverter<Group>
             {
                 try
                 {
-                    var deserialized =
-                        JsonSerializer.Deserialize<RateLimits::OrganizationRateLimitSkillsGroup>(
-                            element,
-                            options
-                        );
+                    var deserialized = JsonSerializer.Deserialize<OrganizationRateLimitSkillsGroup>(
+                        element,
+                        options
+                    );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -729,7 +711,7 @@ sealed class GroupConverter : JsonConverter<Group>
                 try
                 {
                     var deserialized =
-                        JsonSerializer.Deserialize<RateLimits::OrganizationRateLimitWebSearchGroup>(
+                        JsonSerializer.Deserialize<OrganizationRateLimitWebSearchGroup>(
                             element,
                             options
                         );

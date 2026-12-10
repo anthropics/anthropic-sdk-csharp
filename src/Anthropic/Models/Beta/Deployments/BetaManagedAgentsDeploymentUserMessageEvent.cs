@@ -7,7 +7,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Anthropic.Core;
 using Anthropic.Exceptions;
-using Events = Anthropic.Models.Beta.Sessions.Events;
+using Anthropic.Models.Beta.Sessions.Events;
 
 namespace Anthropic.Models.Beta.Deployments;
 
@@ -140,10 +140,10 @@ public record class Content : ModelBase
         {
             return this.Value switch
             {
-                Events::BetaManagedAgentsTextBlock _ => ContentType.Text,
-                Events::BetaManagedAgentsImageBlock _ => ContentType.Image,
-                Events::BetaManagedAgentsDocumentBlock _ => ContentType.Document,
-                Events::BetaManagedAgentsRedactedBlock _ => ContentType.Redacted,
+                BetaManagedAgentsTextBlock _ => ContentType.Text,
+                BetaManagedAgentsImageBlock _ => ContentType.Image,
+                BetaManagedAgentsDocumentBlock _ => ContentType.Document,
+                BetaManagedAgentsRedactedBlock _ => ContentType.Redacted,
                 _ => WrappedJsonSerializer.GetNotNullClassProperty<ApiEnum<string, ContentType>>(
                     this.Json,
                     "type"
@@ -152,25 +152,25 @@ public record class Content : ModelBase
         }
     }
 
-    public Content(Events::BetaManagedAgentsTextBlock value, JsonElement? element = null)
+    public Content(BetaManagedAgentsTextBlock value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Content(Events::BetaManagedAgentsImageBlock value, JsonElement? element = null)
+    public Content(BetaManagedAgentsImageBlock value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Content(Events::BetaManagedAgentsDocumentBlock value, JsonElement? element = null)
+    public Content(BetaManagedAgentsDocumentBlock value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Content(Events::BetaManagedAgentsRedactedBlock value, JsonElement? element = null)
+    public Content(BetaManagedAgentsRedactedBlock value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -183,93 +183,93 @@ public record class Content : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="Events::BetaManagedAgentsTextBlock"/>.
+    /// type <see cref="BetaManagedAgentsTextBlock"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaManagedAgentsTextBlock(out var value)) {
-    ///     // `value` is of type `Events::BetaManagedAgentsTextBlock`
+    ///     // `value` is of type `BetaManagedAgentsTextBlock`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaManagedAgentsTextBlock(
-        [NotNullWhen(true)] out Events::BetaManagedAgentsTextBlock? value
+        [NotNullWhen(true)] out BetaManagedAgentsTextBlock? value
     )
     {
-        value = this.Value as Events::BetaManagedAgentsTextBlock;
+        value = this.Value as BetaManagedAgentsTextBlock;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="Events::BetaManagedAgentsImageBlock"/>.
+    /// type <see cref="BetaManagedAgentsImageBlock"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaManagedAgentsImageBlock(out var value)) {
-    ///     // `value` is of type `Events::BetaManagedAgentsImageBlock`
+    ///     // `value` is of type `BetaManagedAgentsImageBlock`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaManagedAgentsImageBlock(
-        [NotNullWhen(true)] out Events::BetaManagedAgentsImageBlock? value
+        [NotNullWhen(true)] out BetaManagedAgentsImageBlock? value
     )
     {
-        value = this.Value as Events::BetaManagedAgentsImageBlock;
+        value = this.Value as BetaManagedAgentsImageBlock;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="Events::BetaManagedAgentsDocumentBlock"/>.
+    /// type <see cref="BetaManagedAgentsDocumentBlock"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaManagedAgentsDocumentBlock(out var value)) {
-    ///     // `value` is of type `Events::BetaManagedAgentsDocumentBlock`
+    ///     // `value` is of type `BetaManagedAgentsDocumentBlock`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaManagedAgentsDocumentBlock(
-        [NotNullWhen(true)] out Events::BetaManagedAgentsDocumentBlock? value
+        [NotNullWhen(true)] out BetaManagedAgentsDocumentBlock? value
     )
     {
-        value = this.Value as Events::BetaManagedAgentsDocumentBlock;
+        value = this.Value as BetaManagedAgentsDocumentBlock;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="Events::BetaManagedAgentsRedactedBlock"/>.
+    /// type <see cref="BetaManagedAgentsRedactedBlock"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaManagedAgentsRedactedBlock(out var value)) {
-    ///     // `value` is of type `Events::BetaManagedAgentsRedactedBlock`
+    ///     // `value` is of type `BetaManagedAgentsRedactedBlock`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaManagedAgentsRedactedBlock(
-        [NotNullWhen(true)] out Events::BetaManagedAgentsRedactedBlock? value
+        [NotNullWhen(true)] out BetaManagedAgentsRedactedBlock? value
     )
     {
-        value = this.Value as Events::BetaManagedAgentsRedactedBlock;
+        value = this.Value as BetaManagedAgentsRedactedBlock;
         return value != null;
     }
 
@@ -287,33 +287,33 @@ public record class Content : ModelBase
     /// <example>
     /// <code>
     /// instance.Switch(
-    ///     (Events::BetaManagedAgentsTextBlock value) =&gt; {...},
-    ///     (Events::BetaManagedAgentsImageBlock value) =&gt; {...},
-    ///     (Events::BetaManagedAgentsDocumentBlock value) =&gt; {...},
-    ///     (Events::BetaManagedAgentsRedactedBlock value) =&gt; {...}
+    ///     (BetaManagedAgentsTextBlock value) =&gt; {...},
+    ///     (BetaManagedAgentsImageBlock value) =&gt; {...},
+    ///     (BetaManagedAgentsDocumentBlock value) =&gt; {...},
+    ///     (BetaManagedAgentsRedactedBlock value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
     public void Switch(
-        Action<Events::BetaManagedAgentsTextBlock> betaManagedAgentsTextBlock,
-        Action<Events::BetaManagedAgentsImageBlock> betaManagedAgentsImageBlock,
-        Action<Events::BetaManagedAgentsDocumentBlock> betaManagedAgentsDocumentBlock,
-        Action<Events::BetaManagedAgentsRedactedBlock> betaManagedAgentsRedactedBlock
+        Action<BetaManagedAgentsTextBlock> betaManagedAgentsTextBlock,
+        Action<BetaManagedAgentsImageBlock> betaManagedAgentsImageBlock,
+        Action<BetaManagedAgentsDocumentBlock> betaManagedAgentsDocumentBlock,
+        Action<BetaManagedAgentsRedactedBlock> betaManagedAgentsRedactedBlock
     )
     {
         switch (this.Value)
         {
-            case Events::BetaManagedAgentsTextBlock value:
+            case BetaManagedAgentsTextBlock value:
                 betaManagedAgentsTextBlock(value);
                 break;
-            case Events::BetaManagedAgentsImageBlock value:
+            case BetaManagedAgentsImageBlock value:
                 betaManagedAgentsImageBlock(value);
                 break;
-            case Events::BetaManagedAgentsDocumentBlock value:
+            case BetaManagedAgentsDocumentBlock value:
                 betaManagedAgentsDocumentBlock(value);
                 break;
-            case Events::BetaManagedAgentsRedactedBlock value:
+            case BetaManagedAgentsRedactedBlock value:
                 betaManagedAgentsRedactedBlock(value);
                 break;
             default:
@@ -338,43 +338,40 @@ public record class Content : ModelBase
     /// <example>
     /// <code>
     /// var result = instance.Match(
-    ///     (Events::BetaManagedAgentsTextBlock value) =&gt; {...},
-    ///     (Events::BetaManagedAgentsImageBlock value) =&gt; {...},
-    ///     (Events::BetaManagedAgentsDocumentBlock value) =&gt; {...},
-    ///     (Events::BetaManagedAgentsRedactedBlock value) =&gt; {...}
+    ///     (BetaManagedAgentsTextBlock value) =&gt; {...},
+    ///     (BetaManagedAgentsImageBlock value) =&gt; {...},
+    ///     (BetaManagedAgentsDocumentBlock value) =&gt; {...},
+    ///     (BetaManagedAgentsRedactedBlock value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
     public T Match<T>(
-        Func<Events::BetaManagedAgentsTextBlock, T> betaManagedAgentsTextBlock,
-        Func<Events::BetaManagedAgentsImageBlock, T> betaManagedAgentsImageBlock,
-        Func<Events::BetaManagedAgentsDocumentBlock, T> betaManagedAgentsDocumentBlock,
-        Func<Events::BetaManagedAgentsRedactedBlock, T> betaManagedAgentsRedactedBlock
+        Func<BetaManagedAgentsTextBlock, T> betaManagedAgentsTextBlock,
+        Func<BetaManagedAgentsImageBlock, T> betaManagedAgentsImageBlock,
+        Func<BetaManagedAgentsDocumentBlock, T> betaManagedAgentsDocumentBlock,
+        Func<BetaManagedAgentsRedactedBlock, T> betaManagedAgentsRedactedBlock
     )
     {
         return this.Value switch
         {
-            Events::BetaManagedAgentsTextBlock value => betaManagedAgentsTextBlock(value),
-            Events::BetaManagedAgentsImageBlock value => betaManagedAgentsImageBlock(value),
-            Events::BetaManagedAgentsDocumentBlock value => betaManagedAgentsDocumentBlock(value),
-            Events::BetaManagedAgentsRedactedBlock value => betaManagedAgentsRedactedBlock(value),
+            BetaManagedAgentsTextBlock value => betaManagedAgentsTextBlock(value),
+            BetaManagedAgentsImageBlock value => betaManagedAgentsImageBlock(value),
+            BetaManagedAgentsDocumentBlock value => betaManagedAgentsDocumentBlock(value),
+            BetaManagedAgentsRedactedBlock value => betaManagedAgentsRedactedBlock(value),
             _ => throw new AnthropicInvalidDataException(
                 "Data did not match any variant of Content"
             ),
         };
     }
 
-    public static implicit operator Content(Events::BetaManagedAgentsTextBlock value) => new(value);
+    public static implicit operator Content(BetaManagedAgentsTextBlock value) => new(value);
 
-    public static implicit operator Content(Events::BetaManagedAgentsImageBlock value) =>
-        new(value);
+    public static implicit operator Content(BetaManagedAgentsImageBlock value) => new(value);
 
-    public static implicit operator Content(Events::BetaManagedAgentsDocumentBlock value) =>
-        new(value);
+    public static implicit operator Content(BetaManagedAgentsDocumentBlock value) => new(value);
 
-    public static implicit operator Content(Events::BetaManagedAgentsRedactedBlock value) =>
-        new(value);
+    public static implicit operator Content(BetaManagedAgentsRedactedBlock value) => new(value);
 
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
@@ -425,10 +422,10 @@ public record class Content : ModelBase
     {
         return this.Value switch
         {
-            Events::BetaManagedAgentsTextBlock _ => 0,
-            Events::BetaManagedAgentsImageBlock _ => 1,
-            Events::BetaManagedAgentsDocumentBlock _ => 2,
-            Events::BetaManagedAgentsRedactedBlock _ => 3,
+            BetaManagedAgentsTextBlock _ => 0,
+            BetaManagedAgentsImageBlock _ => 1,
+            BetaManagedAgentsDocumentBlock _ => 2,
+            BetaManagedAgentsRedactedBlock _ => 3,
             _ => -1,
         };
     }
@@ -459,11 +456,10 @@ sealed class ContentConverter : JsonConverter<Content>
             {
                 try
                 {
-                    var deserialized =
-                        JsonSerializer.Deserialize<Events::BetaManagedAgentsTextBlock>(
-                            element,
-                            options
-                        );
+                    var deserialized = JsonSerializer.Deserialize<BetaManagedAgentsTextBlock>(
+                        element,
+                        options
+                    );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -480,11 +476,10 @@ sealed class ContentConverter : JsonConverter<Content>
             {
                 try
                 {
-                    var deserialized =
-                        JsonSerializer.Deserialize<Events::BetaManagedAgentsImageBlock>(
-                            element,
-                            options
-                        );
+                    var deserialized = JsonSerializer.Deserialize<BetaManagedAgentsImageBlock>(
+                        element,
+                        options
+                    );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -501,11 +496,10 @@ sealed class ContentConverter : JsonConverter<Content>
             {
                 try
                 {
-                    var deserialized =
-                        JsonSerializer.Deserialize<Events::BetaManagedAgentsDocumentBlock>(
-                            element,
-                            options
-                        );
+                    var deserialized = JsonSerializer.Deserialize<BetaManagedAgentsDocumentBlock>(
+                        element,
+                        options
+                    );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -522,11 +516,10 @@ sealed class ContentConverter : JsonConverter<Content>
             {
                 try
                 {
-                    var deserialized =
-                        JsonSerializer.Deserialize<Events::BetaManagedAgentsRedactedBlock>(
-                            element,
-                            options
-                        );
+                    var deserialized = JsonSerializer.Deserialize<BetaManagedAgentsRedactedBlock>(
+                        element,
+                        options
+                    );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);

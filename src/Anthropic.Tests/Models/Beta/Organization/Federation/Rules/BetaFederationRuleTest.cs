@@ -85,7 +85,7 @@ public class BetaFederationRuleTest : TestBase
         {
             Assert.True(model.Attributes.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, model.Attributes[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedCreatedByActorID, model.CreatedByActorID);
@@ -237,7 +237,7 @@ public class BetaFederationRuleTest : TestBase
         {
             Assert.True(deserialized.Attributes.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, deserialized.Attributes[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedCreatedByActorID, deserialized.CreatedByActorID);

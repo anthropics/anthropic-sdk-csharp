@@ -38,7 +38,7 @@ public class ServerToolUseBlockTest : TestBase
         {
             Assert.True(model.Input.TryGetValue(item.Key, out var value));
 
-            Assert.True(JsonElement.DeepEquals(value, model.Input[item.Key]));
+            Assert.True(JsonElement.DeepEquals(item.Value, value));
         }
         Assert.Equal(expectedName, model.Name);
         Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
@@ -104,7 +104,7 @@ public class ServerToolUseBlockTest : TestBase
         {
             Assert.True(deserialized.Input.TryGetValue(item.Key, out var value));
 
-            Assert.True(JsonElement.DeepEquals(value, deserialized.Input[item.Key]));
+            Assert.True(JsonElement.DeepEquals(item.Value, value));
         }
         Assert.Equal(expectedName, deserialized.Name);
         Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));

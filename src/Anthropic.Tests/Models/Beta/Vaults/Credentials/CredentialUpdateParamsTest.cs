@@ -69,7 +69,7 @@ public class CredentialUpdateParamsTest : TestBase
         {
             Assert.True(parameters.Metadata.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, parameters.Metadata[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.NotNull(parameters.Betas);
         Assert.Equal(expectedBetas.Count, parameters.Betas.Count);

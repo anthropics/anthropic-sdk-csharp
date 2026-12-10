@@ -38,7 +38,7 @@ public class BetaMcpToolUseBlockParamTest : TestBase
         {
             Assert.True(model.Input.TryGetValue(item.Key, out var value));
 
-            Assert.True(JsonElement.DeepEquals(value, model.Input[item.Key]));
+            Assert.True(JsonElement.DeepEquals(item.Value, value));
         }
         Assert.Equal(expectedName, model.Name);
         Assert.Equal(expectedServerName, model.ServerName);
@@ -108,7 +108,7 @@ public class BetaMcpToolUseBlockParamTest : TestBase
         {
             Assert.True(deserialized.Input.TryGetValue(item.Key, out var value));
 
-            Assert.True(JsonElement.DeepEquals(value, deserialized.Input[item.Key]));
+            Assert.True(JsonElement.DeepEquals(item.Value, value));
         }
         Assert.Equal(expectedName, deserialized.Name);
         Assert.Equal(expectedServerName, deserialized.ServerName);

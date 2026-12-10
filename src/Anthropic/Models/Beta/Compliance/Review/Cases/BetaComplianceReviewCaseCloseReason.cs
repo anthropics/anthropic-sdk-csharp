@@ -26,14 +26,12 @@ public sealed record class BetaComplianceReviewCaseCloseReason : JsonModel
     /// that Anthropic ended the case before that time was over. New values can appear,
     /// so accept a value that you don't know.
     /// </summary>
-    public required ApiEnum<string, global::Anthropic.Models.Beta.Compliance.Review.Cases.Type> Type
+    public required ApiEnum<string, Type> Type
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<
-                ApiEnum<string, global::Anthropic.Models.Beta.Compliance.Review.Cases.Type>
-            >("type");
+            return this._rawData.GetNotNullClass<ApiEnum<string, Type>>("type");
         }
         init { this._rawData.Set("type", value); }
     }
@@ -76,9 +74,7 @@ public sealed record class BetaComplianceReviewCaseCloseReason : JsonModel
     }
 
     [SetsRequiredMembers]
-    public BetaComplianceReviewCaseCloseReason(
-        ApiEnum<string, global::Anthropic.Models.Beta.Compliance.Review.Cases.Type> type
-    )
+    public BetaComplianceReviewCaseCloseReason(ApiEnum<string, Type> type)
         : this()
     {
         this.Type = type;
@@ -107,10 +103,9 @@ public enum Type
     EndedByAnthropic = 1208623564,
 }
 
-sealed class TypeConverter
-    : JsonConverter<global::Anthropic.Models.Beta.Compliance.Review.Cases.Type>
+sealed class TypeConverter : JsonConverter<Type>
 {
-    public override global::Anthropic.Models.Beta.Compliance.Review.Cases.Type Read(
+    public override Type Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -135,15 +130,11 @@ sealed class TypeConverter
                 .Cases
                 .Type
                 .EndedByAnthropic,
-            _ => (global::Anthropic.Models.Beta.Compliance.Review.Cases.Type)(-1),
+            _ => (Type)(-1),
         };
     }
 
-    public override void Write(
-        Utf8JsonWriter writer,
-        global::Anthropic.Models.Beta.Compliance.Review.Cases.Type value,
-        JsonSerializerOptions options
-    )
+    public override void Write(Utf8JsonWriter writer, Type value, JsonSerializerOptions options)
     {
         JsonSerializer.Serialize(
             writer,

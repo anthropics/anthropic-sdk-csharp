@@ -6,15 +6,15 @@ using System.Threading;
 using System.Threading.Tasks;
 using Anthropic.Core;
 using Anthropic.Exceptions;
+using Anthropic.Models.Beta.Sessions.Events;
 using Anthropic.Services.Beta.Sessions.Threads;
-using Events = Anthropic.Models.Beta.Sessions.Events;
 
 namespace Anthropic.Models.Beta.Sessions.Threads.Events;
 
 /// <summary>
 /// A single page from the paginated endpoint that <see cref="IEventService.List(EventListParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class EventListPage : IPage<Events::BetaManagedAgentsSessionEvent>
+public sealed class EventListPage : IPage<BetaManagedAgentsSessionEvent>
 {
     readonly EventListParams parameters;
     readonly EventListPageResponse response;
@@ -47,7 +47,7 @@ public sealed class EventListPage : IPage<Events::BetaManagedAgentsSessionEvent>
     }
 
     /// <inheritdoc/>
-    public IReadOnlyList<Events::BetaManagedAgentsSessionEvent> Items
+    public IReadOnlyList<BetaManagedAgentsSessionEvent> Items
     {
         get { return response.Data ?? []; }
     }
@@ -68,10 +68,9 @@ public sealed class EventListPage : IPage<Events::BetaManagedAgentsSessionEvent>
     }
 
     /// <inheritdoc/>
-    async Task<
-        IPage<Events::BetaManagedAgentsSessionEvent>
-    > IPage<Events::BetaManagedAgentsSessionEvent>.Next(CancellationToken cancellationToken) =>
-        await this.Next(cancellationToken).ConfigureAwait(false);
+    async Task<IPage<BetaManagedAgentsSessionEvent>> IPage<BetaManagedAgentsSessionEvent>.Next(
+        CancellationToken cancellationToken
+    ) => await this.Next(cancellationToken).ConfigureAwait(false);
 
     /// <inheritdoc cref="IPage{T}.Next"/>
     public async Task<EventListPage> Next(CancellationToken cancellationToken = default)

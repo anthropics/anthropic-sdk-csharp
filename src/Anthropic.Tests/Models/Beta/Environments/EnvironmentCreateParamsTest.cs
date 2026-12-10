@@ -78,7 +78,7 @@ public class EnvironmentCreateParamsTest : TestBase
         {
             Assert.True(parameters.Metadata.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, parameters.Metadata[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedScope, parameters.Scope);
         Assert.NotNull(parameters.Betas);

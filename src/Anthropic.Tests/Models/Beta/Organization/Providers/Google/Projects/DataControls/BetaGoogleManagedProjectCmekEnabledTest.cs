@@ -62,7 +62,7 @@ public class BetaGoogleManagedProjectCmekEnabledTest : TestBase
         {
             Assert.True(model.ExternalKeyIds.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, model.ExternalKeyIds[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedRetiredKeys.Count, model.RetiredKeys.Count);
         for (int i = 0; i < expectedRetiredKeys.Count; i++)
@@ -74,7 +74,7 @@ public class BetaGoogleManagedProjectCmekEnabledTest : TestBase
         {
             Assert.True(model.Status.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, model.Status[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
     }
@@ -176,7 +176,7 @@ public class BetaGoogleManagedProjectCmekEnabledTest : TestBase
         {
             Assert.True(deserialized.ExternalKeyIds.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, deserialized.ExternalKeyIds[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedRetiredKeys.Count, deserialized.RetiredKeys.Count);
         for (int i = 0; i < expectedRetiredKeys.Count; i++)
@@ -188,7 +188,7 @@ public class BetaGoogleManagedProjectCmekEnabledTest : TestBase
         {
             Assert.True(deserialized.Status.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, deserialized.Status[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));
     }

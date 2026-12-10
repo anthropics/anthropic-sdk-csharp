@@ -50,7 +50,7 @@ public record struct ClientOptions
         }
     }
 
-    IReadOnlyList<DelegatingHandler> _handlers = [];
+    IReadOnlyList<DelegatingHandler> _handlers = new List<DelegatingHandler>();
 
     /// <summary>
     /// The handlers to attach to <see cref="HttpClient"/> when the first request is sent.

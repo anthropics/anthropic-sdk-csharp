@@ -22,7 +22,7 @@ public class BetaSelfHostedWorkUpdateRequestTest : TestBase
         {
             Assert.True(model.Metadata.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, model.Metadata[item.Key]);
+            Assert.Equal(item.Value, value);
         }
     }
 
@@ -65,7 +65,7 @@ public class BetaSelfHostedWorkUpdateRequestTest : TestBase
         {
             Assert.True(deserialized.Metadata.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, deserialized.Metadata[item.Key]);
+            Assert.Equal(item.Value, value);
         }
     }
 

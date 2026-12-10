@@ -5,7 +5,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Anthropic.Core;
-using Events = Anthropic.Models.Beta.Bedrock.Sessions.Events;
+using Anthropic.Models.Beta.Bedrock.Sessions.Events;
 
 namespace Anthropic.Models.Beta.Bedrock.Sessions.Threads.Events;
 
@@ -20,18 +20,18 @@ public sealed record class BedrockEventListPageResponse : JsonModel
     /// <summary>
     /// Events for the thread, ordered by `processed_at`.
     /// </summary>
-    public required IReadOnlyList<Events::BetaManagedAgentsBedrockSessionEvent> Data
+    public required IReadOnlyList<BetaManagedAgentsBedrockSessionEvent> Data
     {
         get
         {
             this._rawData.Freeze();
             return this._rawData.GetNotNullStruct<
-                ImmutableArray<Events::BetaManagedAgentsBedrockSessionEvent>
+                ImmutableArray<BetaManagedAgentsBedrockSessionEvent>
             >("data");
         }
         init
         {
-            this._rawData.Set<ImmutableArray<Events::BetaManagedAgentsBedrockSessionEvent>>(
+            this._rawData.Set<ImmutableArray<BetaManagedAgentsBedrockSessionEvent>>(
                 "data",
                 ImmutableArray.ToImmutableArray(value)
             );
@@ -100,9 +100,7 @@ public sealed record class BedrockEventListPageResponse : JsonModel
     }
 
     [SetsRequiredMembers]
-    public BedrockEventListPageResponse(
-        IReadOnlyList<Events::BetaManagedAgentsBedrockSessionEvent> data
-    )
+    public BedrockEventListPageResponse(IReadOnlyList<BetaManagedAgentsBedrockSessionEvent> data)
         : this()
     {
         this.Data = data;

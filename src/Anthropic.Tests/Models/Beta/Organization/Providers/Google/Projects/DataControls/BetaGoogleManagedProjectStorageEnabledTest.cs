@@ -96,7 +96,7 @@ public class BetaGoogleManagedProjectStorageEnabledTest : TestBase
         {
             Assert.True(model.Buckets.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, model.Buckets[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedRetiredBuckets.Count, model.RetiredBuckets.Count);
         for (int i = 0; i < expectedRetiredBuckets.Count; i++)
@@ -108,7 +108,7 @@ public class BetaGoogleManagedProjectStorageEnabledTest : TestBase
         {
             Assert.True(model.Status.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, model.Status[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
     }
@@ -261,7 +261,7 @@ public class BetaGoogleManagedProjectStorageEnabledTest : TestBase
         {
             Assert.True(deserialized.Buckets.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, deserialized.Buckets[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedRetiredBuckets.Count, deserialized.RetiredBuckets.Count);
         for (int i = 0; i < expectedRetiredBuckets.Count; i++)
@@ -273,7 +273,7 @@ public class BetaGoogleManagedProjectStorageEnabledTest : TestBase
         {
             Assert.True(deserialized.Status.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, deserialized.Status[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));
     }

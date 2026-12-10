@@ -30,14 +30,12 @@ public sealed record class DeletedFile : JsonModel
     ///
     /// <para>For file deletion, this is always `"file_deleted"`.</para>
     /// </summary>
-    public ApiEnum<string, global::Anthropic.Models.Files.Type>? Type
+    public ApiEnum<string, Type>? Type
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<
-                ApiEnum<string, global::Anthropic.Models.Files.Type>
-            >("type");
+            return this._rawData.GetNullableClass<ApiEnum<string, Type>>("type");
         }
         init
         {
@@ -111,9 +109,9 @@ public enum Type
     FileDeleted = 0,
 }
 
-sealed class TypeConverter : JsonConverter<global::Anthropic.Models.Files.Type>
+sealed class TypeConverter : JsonConverter<Type>
 {
-    public override global::Anthropic.Models.Files.Type Read(
+    public override Type Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -122,15 +120,11 @@ sealed class TypeConverter : JsonConverter<global::Anthropic.Models.Files.Type>
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
             "file_deleted" => global::Anthropic.Models.Files.Type.FileDeleted,
-            _ => (global::Anthropic.Models.Files.Type)(-1),
+            _ => (Type)(-1),
         };
     }
 
-    public override void Write(
-        Utf8JsonWriter writer,
-        global::Anthropic.Models.Files.Type value,
-        JsonSerializerOptions options
-    )
+    public override void Write(Utf8JsonWriter writer, Type value, JsonSerializerOptions options)
     {
         JsonSerializer.Serialize(
             writer,

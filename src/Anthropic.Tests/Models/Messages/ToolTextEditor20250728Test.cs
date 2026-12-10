@@ -64,7 +64,7 @@ public class ToolTextEditor20250728Test : TestBase
             {
                 Assert.True(model.InputExamples[i].TryGetValue(item.Key, out var value));
 
-                Assert.True(JsonElement.DeepEquals(value, model.InputExamples[i][item.Key]));
+                Assert.True(JsonElement.DeepEquals(item.Value, value));
             }
         }
         Assert.Equal(expectedMaxCharacters, model.MaxCharacters);
@@ -162,7 +162,7 @@ public class ToolTextEditor20250728Test : TestBase
             {
                 Assert.True(deserialized.InputExamples[i].TryGetValue(item.Key, out var value));
 
-                Assert.True(JsonElement.DeepEquals(value, deserialized.InputExamples[i][item.Key]));
+                Assert.True(JsonElement.DeepEquals(item.Value, value));
             }
         }
         Assert.Equal(expectedMaxCharacters, deserialized.MaxCharacters);

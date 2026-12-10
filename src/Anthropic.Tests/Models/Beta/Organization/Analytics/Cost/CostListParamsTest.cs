@@ -753,10 +753,10 @@ public class TagsTest : TestBase
         {
             Assert.True(model.ClaudeProject.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value.Count, model.ClaudeProject[item.Key].Count);
-            for (int i = 0; i < value.Count; i++)
+            Assert.Equal(item.Value.Count, value.Count);
+            for (int i = 0; i < item.Value.Count; i++)
             {
-                Assert.Equal(value[i], model.ClaudeProject[item.Key][i]);
+                Assert.Equal(item.Value[i], value[i]);
             }
         }
     }
@@ -801,10 +801,10 @@ public class TagsTest : TestBase
         {
             Assert.True(deserialized.ClaudeProject.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value.Count, deserialized.ClaudeProject[item.Key].Count);
-            for (int i = 0; i < value.Count; i++)
+            Assert.Equal(item.Value.Count, value.Count);
+            for (int i = 0; i < item.Value.Count; i++)
             {
-                Assert.Equal(value[i], deserialized.ClaudeProject[item.Key][i]);
+                Assert.Equal(item.Value[i], value[i]);
             }
         }
     }

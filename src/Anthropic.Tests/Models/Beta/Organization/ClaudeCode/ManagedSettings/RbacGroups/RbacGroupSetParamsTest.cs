@@ -36,7 +36,7 @@ public class RbacGroupSetParamsTest : TestBase
         {
             Assert.True(parameters.Settings.TryGetValue(item.Key, out var value));
 
-            Assert.True(JsonElement.DeepEquals(value, parameters.Settings[item.Key]));
+            Assert.True(JsonElement.DeepEquals(item.Value, value));
         }
         Assert.NotNull(parameters.Betas);
         Assert.Equal(expectedBetas.Count, parameters.Betas.Count);
