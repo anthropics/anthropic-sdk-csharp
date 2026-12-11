@@ -19,6 +19,7 @@ public class ProjectTagKeyListPageResponseTest : TestBase
                 {
                     ID = "id",
                     AllowAnyValue = true,
+                    AllowOnChatsAndSessions = true,
                     ArchivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Key = "key",
@@ -33,6 +34,7 @@ public class ProjectTagKeyListPageResponseTest : TestBase
             {
                 ID = "id",
                 AllowAnyValue = true,
+                AllowOnChatsAndSessions = true,
                 ArchivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Key = "key",
@@ -59,6 +61,7 @@ public class ProjectTagKeyListPageResponseTest : TestBase
                 {
                     ID = "id",
                     AllowAnyValue = true,
+                    AllowOnChatsAndSessions = true,
                     ArchivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Key = "key",
@@ -87,6 +90,7 @@ public class ProjectTagKeyListPageResponseTest : TestBase
                 {
                     ID = "id",
                     AllowAnyValue = true,
+                    AllowOnChatsAndSessions = true,
                     ArchivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Key = "key",
@@ -108,6 +112,7 @@ public class ProjectTagKeyListPageResponseTest : TestBase
             {
                 ID = "id",
                 AllowAnyValue = true,
+                AllowOnChatsAndSessions = true,
                 ArchivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Key = "key",
@@ -134,6 +139,7 @@ public class ProjectTagKeyListPageResponseTest : TestBase
                 {
                     ID = "id",
                     AllowAnyValue = true,
+                    AllowOnChatsAndSessions = true,
                     ArchivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Key = "key",
@@ -156,6 +162,7 @@ public class ProjectTagKeyListPageResponseTest : TestBase
                 {
                     ID = "id",
                     AllowAnyValue = true,
+                    AllowOnChatsAndSessions = true,
                     ArchivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Key = "key",
