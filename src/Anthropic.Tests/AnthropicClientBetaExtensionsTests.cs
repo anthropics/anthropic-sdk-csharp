@@ -3586,7 +3586,7 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
         using IHostedFileClient fileClient = CreateAnthropicClient(handler)
             .Beta.AsIHostedFileClient();
 
-        List<HostedFileContent> files = new();
+        List<HostedFileContent> files = [];
         await foreach (
             HostedFileContent file in fileClient.ListFilesAsync(
                 cancellationToken: TestContext.Current.CancellationToken

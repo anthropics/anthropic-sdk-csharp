@@ -8,7 +8,7 @@ namespace Anthropic.Tests.Credentials;
 [Collection("EnvVarMutating")]
 public class ConfigPathsTests : IDisposable
 {
-    private readonly Dictionary<string, string?> _originalEnvVars = new();
+    private readonly Dictionary<string, string?> _originalEnvVars = [];
 
     private void SetEnv(string name, string? value)
     {

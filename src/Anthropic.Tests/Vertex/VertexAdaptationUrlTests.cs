@@ -90,7 +90,7 @@ public class VertexAdaptationUrlTests
         {
             BaseUrl = "http://127.0.0.1:8080",
             HttpClient = new HttpClient(handlerMock.Object),
-            Handlers = new List<DelegatingHandler>(),
+            Handlers = [],
         };
 
         var response = await client.WithRawResponse.Execute(

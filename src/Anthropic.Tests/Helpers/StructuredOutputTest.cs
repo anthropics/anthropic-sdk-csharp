@@ -111,13 +111,13 @@ public class ModelWithArrayOfObjects : StructuredOutputModel
     public string Name { get; set; } = "";
 
     [SchemaProperty("List of skills", MinItems = 1)]
-    public List<SkillItem> Skills { get; set; } = new();
+    public List<SkillItem> Skills { get; set; } = [];
 }
 
 public class ModelWithArrayMinItemsUnsupported : StructuredOutputModel
 {
     [SchemaProperty("Items with high minItems", MinItems = 5)]
-    public List<SkillItem> Items { get; set; } = new();
+    public List<SkillItem> Items { get; set; } = [];
 }
 
 [SchemaClass("A model with a custom description")]

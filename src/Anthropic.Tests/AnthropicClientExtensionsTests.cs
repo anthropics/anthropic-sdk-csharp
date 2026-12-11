@@ -1957,7 +1957,7 @@ public class AnthropicClientExtensionsTests : AnthropicClientExtensionsTestsBase
 
         using IHostedFileClient fileClient = CreateAnthropicClient(handler).AsIHostedFileClient();
 
-        List<HostedFileContent> files = new();
+        List<HostedFileContent> files = [];
         await foreach (
             HostedFileContent file in fileClient.ListFilesAsync(
                 cancellationToken: TestContext.Current.CancellationToken

@@ -161,8 +161,8 @@ public class HandlersTest : TestBase
         AnthropicClient client = new()
         {
             ApiKey = "my-anthropic-api-key",
-            Handlers = new List<DelegatingHandler>
-            {
+            Handlers =
+            [
                 Handler.Create(
                     (request, next, cancellationToken) =>
                     {
@@ -179,7 +179,7 @@ public class HandlersTest : TestBase
                         );
                     }
                 ),
-            },
+            ],
         };
 
         MessageCreateParams parameters = new()
