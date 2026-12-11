@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Text.Json;
 using Anthropic.Core;
 using Anthropic.Exceptions;
@@ -16,7 +17,9 @@ public class ApiKeyListParamsTest : TestBase
             AfterID = "after_id",
             BeforeID = "before_id",
             CreatedByUserID = "created_by_user_id",
+            KeyTypes = [ApiKeyType.User],
             Limit = 1,
+            PrincipalIds = ["string"],
             Status = ApiKeyListParamsStatus.Active,
             WorkspaceID = "workspace_id",
         };
@@ -24,14 +27,28 @@ public class ApiKeyListParamsTest : TestBase
         string expectedAfterID = "after_id";
         string expectedBeforeID = "before_id";
         string expectedCreatedByUserID = "created_by_user_id";
+        List<ApiEnum<string, ApiKeyType>> expectedKeyTypes = [ApiKeyType.User];
         long expectedLimit = 1;
+        List<string> expectedPrincipalIds = ["string"];
         ApiEnum<string, ApiKeyListParamsStatus> expectedStatus = ApiKeyListParamsStatus.Active;
         string expectedWorkspaceID = "workspace_id";
 
         Assert.Equal(expectedAfterID, parameters.AfterID);
         Assert.Equal(expectedBeforeID, parameters.BeforeID);
         Assert.Equal(expectedCreatedByUserID, parameters.CreatedByUserID);
+        Assert.NotNull(parameters.KeyTypes);
+        Assert.Equal(expectedKeyTypes.Count, parameters.KeyTypes.Count);
+        for (int i = 0; i < expectedKeyTypes.Count; i++)
+        {
+            Assert.Equal(expectedKeyTypes[i], parameters.KeyTypes[i]);
+        }
         Assert.Equal(expectedLimit, parameters.Limit);
+        Assert.NotNull(parameters.PrincipalIds);
+        Assert.Equal(expectedPrincipalIds.Count, parameters.PrincipalIds.Count);
+        for (int i = 0; i < expectedPrincipalIds.Count; i++)
+        {
+            Assert.Equal(expectedPrincipalIds[i], parameters.PrincipalIds[i]);
+        }
         Assert.Equal(expectedStatus, parameters.Status);
         Assert.Equal(expectedWorkspaceID, parameters.WorkspaceID);
     }
@@ -50,8 +67,12 @@ public class ApiKeyListParamsTest : TestBase
         Assert.False(parameters.RawQueryData.ContainsKey("after_id"));
         Assert.Null(parameters.BeforeID);
         Assert.False(parameters.RawQueryData.ContainsKey("before_id"));
+        Assert.Null(parameters.KeyTypes);
+        Assert.False(parameters.RawQueryData.ContainsKey("key_types"));
         Assert.Null(parameters.Limit);
         Assert.False(parameters.RawQueryData.ContainsKey("limit"));
+        Assert.Null(parameters.PrincipalIds);
+        Assert.False(parameters.RawQueryData.ContainsKey("principal_ids"));
     }
 
     [Fact]
@@ -66,15 +87,21 @@ public class ApiKeyListParamsTest : TestBase
             // Null should be interpreted as omitted for these properties
             AfterID = null,
             BeforeID = null,
+            KeyTypes = null,
             Limit = null,
+            PrincipalIds = null,
         };
 
         Assert.Null(parameters.AfterID);
         Assert.False(parameters.RawQueryData.ContainsKey("after_id"));
         Assert.Null(parameters.BeforeID);
         Assert.False(parameters.RawQueryData.ContainsKey("before_id"));
+        Assert.Null(parameters.KeyTypes);
+        Assert.False(parameters.RawQueryData.ContainsKey("key_types"));
         Assert.Null(parameters.Limit);
         Assert.False(parameters.RawQueryData.ContainsKey("limit"));
+        Assert.Null(parameters.PrincipalIds);
+        Assert.False(parameters.RawQueryData.ContainsKey("principal_ids"));
     }
 
     [Fact]
@@ -85,7 +112,9 @@ public class ApiKeyListParamsTest : TestBase
             AfterID = "after_id",
             BeforeID = "before_id",
             CreatedByUserID = "created_by_user_id",
+            KeyTypes = [ApiKeyType.User],
             Limit = 1,
+            PrincipalIds = ["string"],
             Status = ApiKeyListParamsStatus.Active,
             WorkspaceID = "workspace_id",
         } with
@@ -93,15 +122,21 @@ public class ApiKeyListParamsTest : TestBase
             // Null should be interpreted as omitted for these properties
             AfterID = null,
             BeforeID = null,
+            KeyTypes = null,
             Limit = null,
+            PrincipalIds = null,
         };
 
         Assert.Null(parameters.AfterID);
         Assert.False(parameters.RawQueryData.ContainsKey("after_id"));
         Assert.Null(parameters.BeforeID);
         Assert.False(parameters.RawQueryData.ContainsKey("before_id"));
+        Assert.Null(parameters.KeyTypes);
+        Assert.False(parameters.RawQueryData.ContainsKey("key_types"));
         Assert.Null(parameters.Limit);
         Assert.False(parameters.RawQueryData.ContainsKey("limit"));
+        Assert.Null(parameters.PrincipalIds);
+        Assert.False(parameters.RawQueryData.ContainsKey("principal_ids"));
     }
 
     [Fact]
@@ -111,7 +146,9 @@ public class ApiKeyListParamsTest : TestBase
         {
             AfterID = "after_id",
             BeforeID = "before_id",
+            KeyTypes = [ApiKeyType.User],
             Limit = 1,
+            PrincipalIds = ["string"],
         };
 
         Assert.Null(parameters.CreatedByUserID);
@@ -129,7 +166,9 @@ public class ApiKeyListParamsTest : TestBase
         {
             AfterID = "after_id",
             BeforeID = "before_id",
+            KeyTypes = [ApiKeyType.User],
             Limit = 1,
+            PrincipalIds = ["string"],
 
             CreatedByUserID = null,
             Status = null,
@@ -152,7 +191,9 @@ public class ApiKeyListParamsTest : TestBase
             AfterID = "after_id",
             BeforeID = "before_id",
             CreatedByUserID = "created_by_user_id",
+            KeyTypes = [ApiKeyType.User],
             Limit = 1,
+            PrincipalIds = ["string"],
             Status = ApiKeyListParamsStatus.Active,
             WorkspaceID = "workspace_id",
         };
@@ -162,7 +203,7 @@ public class ApiKeyListParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.anthropic.com/v1/organizations/api_keys?after_id=after_id&before_id=before_id&created_by_user_id=created_by_user_id&limit=1&status=active&workspace_id=workspace_id"
+                    "https://api.anthropic.com/v1/organizations/api_keys?after_id=after_id&before_id=before_id&created_by_user_id=created_by_user_id&key_types%5B%5D=user&limit=1&principal_ids%5B%5D=string&status=active&workspace_id=workspace_id"
                 ),
                 url
             )
@@ -177,7 +218,9 @@ public class ApiKeyListParamsTest : TestBase
             AfterID = "after_id",
             BeforeID = "before_id",
             CreatedByUserID = "created_by_user_id",
+            KeyTypes = [ApiKeyType.User],
             Limit = 1,
+            PrincipalIds = ["string"],
             Status = ApiKeyListParamsStatus.Active,
             WorkspaceID = "workspace_id",
         };
