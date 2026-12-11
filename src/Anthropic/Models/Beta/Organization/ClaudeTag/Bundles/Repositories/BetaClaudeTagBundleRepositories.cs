@@ -10,7 +10,7 @@ using Anthropic.Exceptions;
 namespace Anthropic.Models.Beta.Organization.ClaudeTag.Bundles.Repositories;
 
 /// <summary>
-/// The GitHub repositories a Bundle grants Claude read and write access to.
+/// The GitHub repositories a Bundle grants Claude write access or read-only access to.
 /// </summary>
 [JsonConverter(
     typeof(JsonModelConverter<
@@ -34,10 +34,30 @@ public sealed record class BetaClaudeTagBundleRepositories : JsonModel
     }
 
     /// <summary>
-    /// Entries of the form `owner/repo`, or `owner/*` for every repository Claude's
-    /// GitHub App reaches in that GitHub organization, with `host/` in front on a
-    /// GitHub Enterprise host. Each is spelled as GitHub spells it now, and the list
-    /// is sorted by code point after lowercasing.
+    /// The repositories with read-only access, spelled and sorted like `repositories`.
+    /// A repository with write access is only in `repositories`.
+    /// </summary>
+    public required IReadOnlyList<string> ReadOnlyRepositories
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<ImmutableArray<string>>("read_only_repositories");
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<string>>(
+                "read_only_repositories",
+                ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
+    /// The repositories with write access. Entries of the form `owner/repo`, or `owner/*`
+    /// for every repository Claude's GitHub App reaches in that GitHub organization,
+    /// with `host/` in front on a GitHub Enterprise host. Each is spelled as GitHub
+    /// spells it now, and the list is sorted by code point after lowercasing.
     /// </summary>
     public required IReadOnlyList<string> Repositories
     {
@@ -69,6 +89,7 @@ public sealed record class BetaClaudeTagBundleRepositories : JsonModel
     public override void Validate()
     {
         _ = this.BundleID;
+        _ = this.ReadOnlyRepositories;
         _ = this.Repositories;
         if (
             !JsonElement.DeepEquals(

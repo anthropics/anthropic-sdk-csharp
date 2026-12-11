@@ -371,6 +371,7 @@ public record class ErrorDetails : ModelBase
                     ErrorDetailsErrorCode.RepositoryNotAvailable,
                 BetaRepositoryReadOnlyErrorDetails _ => ErrorDetailsErrorCode.RepositoryReadOnly,
                 BetaRepositoryRenamedErrorDetails _ => ErrorDetailsErrorCode.RepositoryRenamed,
+                BetaRepositoryWritableErrorDetails _ => ErrorDetailsErrorCode.RepositoryWritable,
                 _ => WrappedJsonSerializer.GetNotNullClassProperty<
                     ApiEnum<string, ErrorDetailsErrorCode>
                 >(this.Json, "error_code"),
@@ -572,6 +573,7 @@ public record class ErrorDetails : ModelBase
                 BetaRepositoryNotAvailableErrorDetails _ => null,
                 BetaRepositoryReadOnlyErrorDetails _ => null,
                 BetaRepositoryRenamedErrorDetails _ => null,
+                BetaRepositoryWritableErrorDetails _ => null,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<IReadOnlyList<string>>(
                     this.Json,
                     "paths"
@@ -774,6 +776,7 @@ public record class ErrorDetails : ModelBase
                 BetaRepositoryNotAvailableErrorDetails _ => null,
                 BetaRepositoryReadOnlyErrorDetails _ => null,
                 BetaRepositoryRenamedErrorDetails _ => null,
+                BetaRepositoryWritableErrorDetails _ => null,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<string>(this.Json, "ip_range"),
             };
         }
@@ -973,6 +976,7 @@ public record class ErrorDetails : ModelBase
                 BetaRepositoryNotAvailableErrorDetails _ => null,
                 BetaRepositoryReadOnlyErrorDetails _ => null,
                 BetaRepositoryRenamedErrorDetails _ => null,
+                BetaRepositoryWritableErrorDetails _ => null,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<string>(this.Json, "plugin_id"),
             };
         }
@@ -1172,6 +1176,7 @@ public record class ErrorDetails : ModelBase
                 BetaRepositoryNotAvailableErrorDetails _ => null,
                 BetaRepositoryReadOnlyErrorDetails _ => null,
                 BetaRepositoryRenamedErrorDetails _ => null,
+                BetaRepositoryWritableErrorDetails _ => null,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<string>(
                     this.Json,
                     "plugin_version_id"
@@ -1374,6 +1379,7 @@ public record class ErrorDetails : ModelBase
                 BetaRepositoryNotAvailableErrorDetails _ => null,
                 BetaRepositoryReadOnlyErrorDetails _ => null,
                 BetaRepositoryRenamedErrorDetails _ => null,
+                BetaRepositoryWritableErrorDetails _ => null,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<string>(
                     this.Json,
                     "slack_channel_id"
@@ -1576,6 +1582,7 @@ public record class ErrorDetails : ModelBase
                 BetaRepositoryNotAvailableErrorDetails x => x.Repositories,
                 BetaRepositoryReadOnlyErrorDetails x => x.Repositories,
                 BetaRepositoryRenamedErrorDetails _ => null,
+                BetaRepositoryWritableErrorDetails x => x.Repositories,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<IReadOnlyList<string>>(
                     this.Json,
                     "repositories"
@@ -2935,6 +2942,12 @@ public record class ErrorDetails : ModelBase
     }
 
     public ErrorDetails(BetaRepositoryRenamedErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaRepositoryWritableErrorDetails value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -7256,6 +7269,29 @@ public record class ErrorDetails : ModelBase
     }
 
     /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaRepositoryWritableErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaRepositoryWritable(out var value)) {
+    ///     // `value` is of type `BetaRepositoryWritableErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaRepositoryWritable(
+        [NotNullWhen(true)] out BetaRepositoryWritableErrorDetails? value
+    )
+    {
+        value = this.Value as BetaRepositoryWritableErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
     /// Calls the function parameter corresponding to the variant the instance was constructed with.
     ///
     /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
@@ -7456,7 +7492,8 @@ public record class ErrorDetails : ModelBase
     ///     (BetaRepositoryLimitExceededErrorDetails value) =&gt; {...},
     ///     (BetaRepositoryNotAvailableErrorDetails value) =&gt; {...},
     ///     (BetaRepositoryReadOnlyErrorDetails value) =&gt; {...},
-    ///     (BetaRepositoryRenamedErrorDetails value) =&gt; {...}
+    ///     (BetaRepositoryRenamedErrorDetails value) =&gt; {...},
+    ///     (BetaRepositoryWritableErrorDetails value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -7649,7 +7686,8 @@ public record class ErrorDetails : ModelBase
         Action<BetaRepositoryLimitExceededErrorDetails> betaRepositoryLimitExceeded,
         Action<BetaRepositoryNotAvailableErrorDetails> betaRepositoryNotAvailable,
         Action<BetaRepositoryReadOnlyErrorDetails> betaRepositoryReadOnly,
-        Action<BetaRepositoryRenamedErrorDetails> betaRepositoryRenamed
+        Action<BetaRepositoryRenamedErrorDetails> betaRepositoryRenamed,
+        Action<BetaRepositoryWritableErrorDetails> betaRepositoryWritable
     )
     {
         switch (this.Value)
@@ -8218,6 +8256,9 @@ public record class ErrorDetails : ModelBase
             case BetaRepositoryRenamedErrorDetails value:
                 betaRepositoryRenamed(value);
                 break;
+            case BetaRepositoryWritableErrorDetails value:
+                betaRepositoryWritable(value);
+                break;
             default:
                 throw new AnthropicInvalidDataException(
                     "Data did not match any variant of ErrorDetails"
@@ -8427,7 +8468,8 @@ public record class ErrorDetails : ModelBase
     ///     (BetaRepositoryLimitExceededErrorDetails value) =&gt; {...},
     ///     (BetaRepositoryNotAvailableErrorDetails value) =&gt; {...},
     ///     (BetaRepositoryReadOnlyErrorDetails value) =&gt; {...},
-    ///     (BetaRepositoryRenamedErrorDetails value) =&gt; {...}
+    ///     (BetaRepositoryRenamedErrorDetails value) =&gt; {...},
+    ///     (BetaRepositoryWritableErrorDetails value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -8677,7 +8719,8 @@ public record class ErrorDetails : ModelBase
         Func<BetaRepositoryLimitExceededErrorDetails, T> betaRepositoryLimitExceeded,
         Func<BetaRepositoryNotAvailableErrorDetails, T> betaRepositoryNotAvailable,
         Func<BetaRepositoryReadOnlyErrorDetails, T> betaRepositoryReadOnly,
-        Func<BetaRepositoryRenamedErrorDetails, T> betaRepositoryRenamed
+        Func<BetaRepositoryRenamedErrorDetails, T> betaRepositoryRenamed,
+        Func<BetaRepositoryWritableErrorDetails, T> betaRepositoryWritable
     )
     {
         return this.Value switch
@@ -8951,6 +8994,7 @@ public record class ErrorDetails : ModelBase
             BetaRepositoryNotAvailableErrorDetails value => betaRepositoryNotAvailable(value),
             BetaRepositoryReadOnlyErrorDetails value => betaRepositoryReadOnly(value),
             BetaRepositoryRenamedErrorDetails value => betaRepositoryRenamed(value),
+            BetaRepositoryWritableErrorDetails value => betaRepositoryWritable(value),
             _ => throw new AnthropicInvalidDataException(
                 "Data did not match any variant of ErrorDetails"
             ),
@@ -9578,6 +9622,9 @@ public record class ErrorDetails : ModelBase
     public static implicit operator ErrorDetails(BetaRepositoryRenamedErrorDetails value) =>
         new(value);
 
+    public static implicit operator ErrorDetails(BetaRepositoryWritableErrorDetails value) =>
+        new(value);
+
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
     /// (based on its own <c>Validate</c> method).
@@ -9797,7 +9844,8 @@ public record class ErrorDetails : ModelBase
             (betaRepositoryLimitExceeded) => betaRepositoryLimitExceeded.Validate(),
             (betaRepositoryNotAvailable) => betaRepositoryNotAvailable.Validate(),
             (betaRepositoryReadOnly) => betaRepositoryReadOnly.Validate(),
-            (betaRepositoryRenamed) => betaRepositoryRenamed.Validate()
+            (betaRepositoryRenamed) => betaRepositoryRenamed.Validate(),
+            (betaRepositoryWritable) => betaRepositoryWritable.Validate()
         );
     }
 
@@ -10014,6 +10062,7 @@ public record class ErrorDetails : ModelBase
             BetaRepositoryNotAvailableErrorDetails _ => 185,
             BetaRepositoryReadOnlyErrorDetails _ => 186,
             BetaRepositoryRenamedErrorDetails _ => 187,
+            BetaRepositoryWritableErrorDetails _ => 188,
             _ => -1,
         };
     }
@@ -13957,6 +14006,27 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
 
                 return new(element);
             }
+            case "repository_writable":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaRepositoryWritableErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
             default:
             {
                 return new ErrorDetails(element);
@@ -14165,6 +14235,7 @@ public enum ErrorDetailsErrorCode
     RepositoryNotAvailable = 406078499,
     RepositoryReadOnly = 12211854,
     RepositoryRenamed = 455353979,
+    RepositoryWritable = 1564829779,
 }
 
 sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCode>
@@ -14396,6 +14467,7 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
             "repository_not_available" => ErrorDetailsErrorCode.RepositoryNotAvailable,
             "repository_read_only" => ErrorDetailsErrorCode.RepositoryReadOnly,
             "repository_renamed" => ErrorDetailsErrorCode.RepositoryRenamed,
+            "repository_writable" => ErrorDetailsErrorCode.RepositoryWritable,
             _ => (ErrorDetailsErrorCode)(-1),
         };
     }
@@ -14647,6 +14719,7 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                 ErrorDetailsErrorCode.RepositoryNotAvailable => "repository_not_available",
                 ErrorDetailsErrorCode.RepositoryReadOnly => "repository_read_only",
                 ErrorDetailsErrorCode.RepositoryRenamed => "repository_renamed",
+                ErrorDetailsErrorCode.RepositoryWritable => "repository_writable",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

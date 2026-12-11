@@ -13,14 +13,21 @@ public class BetaClaudeTagBundleRepositoriesTest : TestBase
         var model = new BetaClaudeTagBundleRepositories
         {
             BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq",
+            ReadOnlyRepositories = ["acme/docs"],
             Repositories = ["acme/api", "acme-labs/*"],
         };
 
         string expectedBundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq";
+        List<string> expectedReadOnlyRepositories = ["acme/docs"];
         List<string> expectedRepositories = ["acme/api", "acme-labs/*"];
         JsonElement expectedType = JsonSerializer.SerializeToElement("bundle_repositories");
 
         Assert.Equal(expectedBundleID, model.BundleID);
+        Assert.Equal(expectedReadOnlyRepositories.Count, model.ReadOnlyRepositories.Count);
+        for (int i = 0; i < expectedReadOnlyRepositories.Count; i++)
+        {
+            Assert.Equal(expectedReadOnlyRepositories[i], model.ReadOnlyRepositories[i]);
+        }
         Assert.Equal(expectedRepositories.Count, model.Repositories.Count);
         for (int i = 0; i < expectedRepositories.Count; i++)
         {
@@ -35,6 +42,7 @@ public class BetaClaudeTagBundleRepositoriesTest : TestBase
         var model = new BetaClaudeTagBundleRepositories
         {
             BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq",
+            ReadOnlyRepositories = ["acme/docs"],
             Repositories = ["acme/api", "acme-labs/*"],
         };
 
@@ -53,6 +61,7 @@ public class BetaClaudeTagBundleRepositoriesTest : TestBase
         var model = new BetaClaudeTagBundleRepositories
         {
             BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq",
+            ReadOnlyRepositories = ["acme/docs"],
             Repositories = ["acme/api", "acme-labs/*"],
         };
 
@@ -64,10 +73,16 @@ public class BetaClaudeTagBundleRepositoriesTest : TestBase
         Assert.NotNull(deserialized);
 
         string expectedBundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq";
+        List<string> expectedReadOnlyRepositories = ["acme/docs"];
         List<string> expectedRepositories = ["acme/api", "acme-labs/*"];
         JsonElement expectedType = JsonSerializer.SerializeToElement("bundle_repositories");
 
         Assert.Equal(expectedBundleID, deserialized.BundleID);
+        Assert.Equal(expectedReadOnlyRepositories.Count, deserialized.ReadOnlyRepositories.Count);
+        for (int i = 0; i < expectedReadOnlyRepositories.Count; i++)
+        {
+            Assert.Equal(expectedReadOnlyRepositories[i], deserialized.ReadOnlyRepositories[i]);
+        }
         Assert.Equal(expectedRepositories.Count, deserialized.Repositories.Count);
         for (int i = 0; i < expectedRepositories.Count; i++)
         {
@@ -82,6 +97,7 @@ public class BetaClaudeTagBundleRepositoriesTest : TestBase
         var model = new BetaClaudeTagBundleRepositories
         {
             BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq",
+            ReadOnlyRepositories = ["acme/docs"],
             Repositories = ["acme/api", "acme-labs/*"],
         };
 
@@ -94,6 +110,7 @@ public class BetaClaudeTagBundleRepositoriesTest : TestBase
         var model = new BetaClaudeTagBundleRepositories
         {
             BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq",
+            ReadOnlyRepositories = ["acme/docs"],
             Repositories = ["acme/api", "acme-labs/*"],
         };
 

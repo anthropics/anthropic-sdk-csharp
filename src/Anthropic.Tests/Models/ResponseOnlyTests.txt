@@ -1607,6 +1607,7 @@ src/Anthropic.Tests/Models/Beta/Organization/ClaudeTag/BetaRepositoryLimitExceed
 src/Anthropic.Tests/Models/Beta/Organization/ClaudeTag/BetaRepositoryNotAvailableErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ClaudeTag/BetaRepositoryReadOnlyErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ClaudeTag/BetaRepositoryRenamedErrorDetailsTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/ClaudeTag/BetaRepositoryWritableErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ClaudeTag/BetaSlackChannelSetUpEnvironmentNotFoundErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ClaudeTag/BetaSlackChannelSetUpSettingsConflictErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ClaudeTag/BetaSlackChannelSetUpSettingsRefusedErrorDetailsTest.cs

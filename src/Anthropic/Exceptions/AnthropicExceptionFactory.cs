@@ -822,6 +822,15 @@ public class AnthropicExceptionFactory
                 WorkspaceID = response?.WorkspaceID,
                 RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
+        [(400, "repository_writable")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaRepositoryWritableException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
         [(400, "request_body_encoding_invalid")] = (statusCode, responseBody, response) =>
             new AnthropicRequestBodyEncodingInvalidException()
             {

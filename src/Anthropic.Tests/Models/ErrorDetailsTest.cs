@@ -1420,6 +1420,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaRepositoryWritableValidationWorks()
+    {
+        ErrorDetails value = new BetaRepositoryWritableErrorDetails(["string"]);
+        value.Validate();
+    }
+
+    [Fact]
     public void AvailableToolsLimitExceededSerializationRoundtripWorks()
     {
         ErrorDetails value = new AvailableToolsLimitExceededErrorDetails();
@@ -3926,6 +3933,19 @@ public class ErrorDetailsTest : TestBase
         Assert.Equal(value, deserialized);
     }
 
+    [Fact]
+    public void BetaRepositoryWritableSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaRepositoryWritableErrorDetails(["string"]);
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
 #if NET
     [Fact]
     public void OrganizationOnHoldSerializationWithoutCopyWorks()
@@ -5413,6 +5433,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaRepositoryWritableErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaRepositoryWritableErrorDetails(["string"]);
+        Assert.Equal(ErrorDetailsErrorCode.RepositoryWritable, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void UnknownVariantCommonProperties_Works()
     {
         ErrorDetails value = new(
@@ -5692,6 +5719,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.RepositoryNotAvailable)]
     [InlineData(ErrorDetailsErrorCode.RepositoryReadOnly)]
     [InlineData(ErrorDetailsErrorCode.RepositoryRenamed)]
+    [InlineData(ErrorDetailsErrorCode.RepositoryWritable)]
     public void Validation_Works(ErrorDetailsErrorCode rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -6268,6 +6296,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
     )]
     [InlineData(ErrorDetailsErrorCode.RepositoryReadOnly, 12211854, "repository_read_only")]
     [InlineData(ErrorDetailsErrorCode.RepositoryRenamed, 455353979, "repository_renamed")]
+    [InlineData(ErrorDetailsErrorCode.RepositoryWritable, 1564829779, "repository_writable")]
     public void EnumMemberSerializationRoundtrip_Works(
         ErrorDetailsErrorCode rawValue,
         int number,
