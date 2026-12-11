@@ -306,6 +306,7 @@ src/Anthropic.Tests/Models/Organization/ApiKeys/ApiKeyOrganizationScopeTest.cs
 src/Anthropic.Tests/Models/Organization/ApiKeys/ApiKeyServiceAccountActorTest.cs
 src/Anthropic.Tests/Models/Organization/ApiKeys/ApiKeyUserActorTest.cs
 src/Anthropic.Tests/Models/Organization/ApiKeys/ApiKeyWorkspaceScopeTest.cs
+src/Anthropic.Tests/Models/Organization/ApiKeys/DeletedApiKeyTest.cs
 src/Anthropic.Tests/Models/Organization/ApiKeys/OrgApiKeyLimitExceededErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Organization/ApiKeys/WorkspaceApiKeyLimitExceededErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Organization/ApiKeys/ApiKeyListPageResponseTest.cs
@@ -1205,6 +1206,7 @@ src/Anthropic.Tests/Models/Beta/Organization/ApiKeys/BetaApiKeyOrganizationScope
 src/Anthropic.Tests/Models/Beta/Organization/ApiKeys/BetaApiKeyServiceAccountActorTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ApiKeys/BetaApiKeyUserActorTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ApiKeys/BetaApiKeyWorkspaceScopeTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/ApiKeys/BetaDeletedApiKeyTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ApiKeys/ApiKeyListPageResponseTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ExternalKeys/BetaAzureExternalKeyConfigTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/ExternalKeys/BetaExternalKeyTest.cs
