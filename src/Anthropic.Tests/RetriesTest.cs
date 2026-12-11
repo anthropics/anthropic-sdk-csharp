@@ -1161,6 +1161,37 @@ public class RetriesTest : TestBase
 #endif
     }
 
+    internal sealed class StalledContent : HttpContent
+    {
+        protected override Task SerializeToStreamAsync(Stream stream, TransportContext? context) =>
+            Stall(default);
+
+#if NET
+        protected override Task SerializeToStreamAsync(
+            Stream stream,
+            TransportContext? context,
+            CancellationToken cancellationToken
+        ) => Stall(cancellationToken);
+#endif
+
+        protected override bool TryComputeLength(out long length)
+        {
+            length = 0;
+            return false;
+        }
+    }
+
+    static async Task<int> Stall(CancellationToken cancellationToken)
+    {
+#if !NET
+        // Ignore the token, as a read from a connection does on .NET Framework.
+        cancellationToken = default;
+#endif
+
+        await Task.Delay(TimeSpan.FromSeconds(30), cancellationToken);
+        throw new InvalidOperationException("The read didn't time out");
+    }
+
     internal sealed class StubHandler : HttpMessageHandler
     {
         readonly Func<HttpResponseMessage>[] _responses;
@@ -1398,6 +1429,80 @@ public class RetriesTest : TestBase
         );
 
         Assert.Equal(1, handler.RequestCount);
+    }
+
+    [Fact]
+    public async Task ParsedCall_RetriesBodyThatTimesOut()
+    {
+        var handler = new StubHandler(
+            () =>
+                new HttpResponseMessage()
+                {
+                    StatusCode = HttpStatusCode.OK,
+                    Content = new StreamContent(new StubStream(Stall)),
+                },
+            () =>
+                new HttpResponseMessage()
+                {
+                    StatusCode = HttpStatusCode.OK,
+                    Content = new StreamContent(new StubStream(Stall)),
+                }
+        );
+        AnthropicClient client = new()
+        {
+            HttpClient = new HttpClient(handler),
+            MaxRetries = 1,
+            Timeout = TimeSpan.FromMilliseconds(200),
+            ApiKey = "my-anthropic-api-key",
+        };
+
+        var e = await Assert.ThrowsAsync<TaskCanceledException>(() =>
+            client.Messages.Create(
+                new()
+                {
+                    MaxTokens = 1024,
+                    Messages = [new UserMessageParam("Hello, Claude")],
+                    Model = Model.ClaudeOpus5_5,
+                },
+                TestContext.Current.CancellationToken
+            )
+        );
+
+        Assert.IsType<TimeoutException>(e.InnerException);
+        Assert.Equal(2, handler.RequestCount);
+    }
+
+    [Fact]
+    public async Task RawCall_ThrowsForStatusWhenErrorBodyTimesOut()
+    {
+        var handler = new StubHandler(() =>
+            new HttpResponseMessage()
+            {
+                StatusCode = HttpStatusCode.BadRequest,
+                Content = new StalledContent(),
+            }
+        );
+        AnthropicClient client = new()
+        {
+            HttpClient = new HttpClient(handler),
+            MaxRetries = 1,
+            Timeout = TimeSpan.FromMilliseconds(200),
+            ApiKey = "my-anthropic-api-key",
+        };
+
+        var e = await Assert.ThrowsAnyAsync<AnthropicApiException>(() =>
+            client.WithRawResponse.Messages.Create(
+                new()
+                {
+                    MaxTokens = 1024,
+                    Messages = [new UserMessageParam("Hello, Claude")],
+                    Model = Model.ClaudeOpus5_5,
+                },
+                TestContext.Current.CancellationToken
+            )
+        );
+
+        Assert.Equal(HttpStatusCode.BadRequest, e.StatusCode);
     }
 
     [Fact]
