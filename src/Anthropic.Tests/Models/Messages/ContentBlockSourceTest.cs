@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 using Anthropic.Core;
@@ -167,8 +166,7 @@ public class ContentBlockSourceContentTest : TestBase
         JsonSerializer.Serialize(
             writer,
             new ContentBlockSourceContent(
-                new List<MessageContentBlockSourceContent>
-                {
+                [
                     new MessageContentBlockSourceContent(
                         new TextBlockParam()
                         {
@@ -190,14 +188,13 @@ public class ContentBlockSourceContentTest : TestBase
                             Text = text,
                         }
                     ),
-                }
+                ]
             ),
             ModelBase.SerializerOptions
         );
         writer.Reset();
         ContentBlockSourceContent value = new(
-            new List<MessageContentBlockSourceContent>
-            {
+            [
                 new MessageContentBlockSourceContent(
                     new TextBlockParam()
                     {
@@ -219,7 +216,7 @@ public class ContentBlockSourceContentTest : TestBase
                         Text = text,
                     }
                 ),
-            }
+            ]
         );
         long allocatedBefore = GC.GetAllocatedBytesForCurrentThread();
 
@@ -238,10 +235,7 @@ public class ContentBlockSourceContentTest : TestBase
     {
         var document = JsonDocument.Parse("true");
         ContentBlockSourceContent value = new(
-            new List<MessageContentBlockSourceContent>
-            {
-                new MessageContentBlockSourceContent(document.RootElement),
-            }
+            [new MessageContentBlockSourceContent(document.RootElement)]
         );
         string expected = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
 

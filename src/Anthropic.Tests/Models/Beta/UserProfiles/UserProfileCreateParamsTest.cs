@@ -48,7 +48,7 @@ public class UserProfileCreateParamsTest : TestBase
             OnboardedAt = DateTimeOffset.Parse("2024-11-02T08:15:00Z"),
             ReferenceID = "user_12345",
         };
-        Dictionary<string, string> expectedMetadata = new();
+        Dictionary<string, string> expectedMetadata = [];
         string expectedName = "Example User";
         Dictionary<string, BetaUserProfilePolicyAttestationParams?> expectedPolicyAttestations =
             new()

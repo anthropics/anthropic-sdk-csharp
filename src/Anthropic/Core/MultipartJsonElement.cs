@@ -92,14 +92,14 @@ public readonly struct MultipartJsonElement
                     return false;
                 }
             case JsonValueKind.Object:
-                Dictionary<string, JsonElement> propertiesA = new();
+                Dictionary<string, JsonElement> propertiesA = [];
 
                 foreach (var item1 in jsonA.EnumerateObject())
                 {
                     propertiesA[item1.Name] = item1.Value;
                 }
 
-                Dictionary<string, JsonElement> propertiesB = new();
+                Dictionary<string, JsonElement> propertiesB = [];
 
                 foreach (var item1 in jsonB.EnumerateObject())
                 {
@@ -178,7 +178,7 @@ public static class MultipartJsonSerializer
 
     static readonly ThreadLocal<
         Dictionary<JsonSerializerOptions, JsonSerializerOptions>
-    > MultipartSerializerOptionsCache = new(() => new());
+    > MultipartSerializerOptionsCache = new(() => []);
 
     static readonly JsonSerializerOptions DefaultMultipartSerializerOptions =
         MultipartSerializerOptions(new());
@@ -209,7 +209,7 @@ public static class MultipartJsonSerializer
         var previousBinaryContents = CurrentBinaryContents.Value;
         try
         {
-            CurrentBinaryContents.Value = new();
+            CurrentBinaryContents.Value = [];
             var element = JsonSerializer.SerializeToElement(
                 value,
                 MultipartSerializerOptions(options)
@@ -252,7 +252,7 @@ public static class MultipartJsonSerializer
         JsonSerializerOptions? options = null
     )
     {
-        MultipartFormDataContent formDataContent = new();
+        var formDataContent = new MultipartFormDataContent();
 
 #if NET
         // Add(content, name, fileName) writes a non-ASCII file name as an RFC 2047 encoded-word plus

@@ -69,7 +69,7 @@ public class BetaManagedAgentsDeploymentTest : TestBase
                 [new BetaManagedAgentsTextBlock("Compile yesterday's orders into report.md.")]
             ),
         ];
-        Dictionary<string, string> expectedMetadata = new();
+        Dictionary<string, string> expectedMetadata = [];
         string expectedName = "Daily order report";
         List<BetaManagedAgentsSessionResourceConfig> expectedResources = [];
         BetaManagedAgentsSchedule expectedSchedule = new()
@@ -242,7 +242,7 @@ public class BetaManagedAgentsDeploymentTest : TestBase
                 [new BetaManagedAgentsTextBlock("Compile yesterday's orders into report.md.")]
             ),
         ];
-        Dictionary<string, string> expectedMetadata = new();
+        Dictionary<string, string> expectedMetadata = [];
         string expectedName = "Daily order report";
         List<BetaManagedAgentsSessionResourceConfig> expectedResources = [];
         BetaManagedAgentsSchedule expectedSchedule = new()

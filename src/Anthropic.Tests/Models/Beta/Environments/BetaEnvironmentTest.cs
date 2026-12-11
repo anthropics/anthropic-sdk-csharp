@@ -64,7 +64,7 @@ public class BetaEnvironmentTest : TestBase
         };
         string expectedCreatedAt = "2026-03-15T10:00:00Z";
         string expectedDescription = "Python environment with data-analysis packages.";
-        Dictionary<string, string> expectedMetadata = new();
+        Dictionary<string, string> expectedMetadata = [];
         string expectedName = "python-data-analysis";
         JsonElement expectedType = JsonSerializer.SerializeToElement("environment");
         string expectedUpdatedAt = "2026-03-15T10:00:00Z";
@@ -194,7 +194,7 @@ public class BetaEnvironmentTest : TestBase
         };
         string expectedCreatedAt = "2026-03-15T10:00:00Z";
         string expectedDescription = "Python environment with data-analysis packages.";
-        Dictionary<string, string> expectedMetadata = new();
+        Dictionary<string, string> expectedMetadata = [];
         string expectedName = "python-data-analysis";
         JsonElement expectedType = JsonSerializer.SerializeToElement("environment");
         string expectedUpdatedAt = "2026-03-15T10:00:00Z";

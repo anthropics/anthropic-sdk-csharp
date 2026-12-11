@@ -26,7 +26,7 @@ public sealed class TracingTest : IDisposable
     readonly DistributedContextPropagator _previousPropagator =
         DistributedContextPropagator.Current;
     readonly CountingPropagator _propagator = new();
-    readonly List<Activity> _spans = new();
+    readonly List<Activity> _spans = [];
     readonly ActivityListener _listener;
 
     public TracingTest()
@@ -327,7 +327,7 @@ public sealed class TracingTest : IDisposable
             _firstStatus = firstStatus;
         }
 
-        public List<HttpRequestHeaders> Requests { get; } = new();
+        public List<HttpRequestHeaders> Requests { get; } = [];
 
         protected override Task<HttpResponseMessage> SendAsync(
             HttpRequestMessage request,

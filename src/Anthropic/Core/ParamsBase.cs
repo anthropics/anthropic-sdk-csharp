@@ -205,7 +205,7 @@ public abstract record class ParamsBase
 
     internal string QueryString(ClientOptions options)
     {
-        NameValueCollection collection = new();
+        var collection = new NameValueCollection();
         foreach (var item in this.RawQueryData)
         {
             ParamsBase.AddQueryElementToCollection(collection, item.Key, item.Value);

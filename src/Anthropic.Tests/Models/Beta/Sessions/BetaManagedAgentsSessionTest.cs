@@ -173,7 +173,7 @@ public class BetaManagedAgentsSessionTest : TestBase
             new BetaManagedAgentsSessionAsyncToolsDisabled();
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z");
         string expectedEnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW";
-        Dictionary<string, string> expectedMetadata = new();
+        Dictionary<string, string> expectedMetadata = [];
         List<BetaManagedAgentsOutcomeEvaluationResource> expectedOutcomeEvaluations =
         [
             new()
@@ -553,7 +553,7 @@ public class BetaManagedAgentsSessionTest : TestBase
             new BetaManagedAgentsSessionAsyncToolsDisabled();
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z");
         string expectedEnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW";
-        Dictionary<string, string> expectedMetadata = new();
+        Dictionary<string, string> expectedMetadata = [];
         List<BetaManagedAgentsOutcomeEvaluationResource> expectedOutcomeEvaluations =
         [
             new()

@@ -136,7 +136,7 @@ public class PluginMarketplaceValidateArchiveParamsTest : TestBase
     [Fact]
     public void IsBodyRepeatableFromStream_Works()
     {
-        BinaryContent archive = new BinaryContent
+        BinaryContent archive = new()
         {
             Stream = new MemoryStream(Encoding.UTF8.GetBytes("Example data")),
         };

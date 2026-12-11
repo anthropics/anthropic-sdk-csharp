@@ -163,8 +163,7 @@ public class SystemMessageParamContentTest : TestBase
         JsonSerializer.Serialize(
             writer,
             new SystemMessageParamContent(
-                new List<TextBlockParam>
-                {
+                [
                     new TextBlockParam()
                     {
                         Text = "x",
@@ -184,14 +183,13 @@ public class SystemMessageParamContentTest : TestBase
                     {
                         Text = text,
                     },
-                }
+                ]
             ),
             ModelBase.SerializerOptions
         );
         writer.Reset();
         SystemMessageParamContent value = new(
-            new List<TextBlockParam>
-            {
+            [
                 new TextBlockParam()
                 {
                     Text = "x",
@@ -211,7 +209,7 @@ public class SystemMessageParamContentTest : TestBase
                 {
                     Text = text,
                 },
-            }
+            ]
         );
         long allocatedBefore = GC.GetAllocatedBytesForCurrentThread();
 
@@ -230,13 +228,12 @@ public class SystemMessageParamContentTest : TestBase
     {
         var document = JsonDocument.Parse("true");
         SystemMessageParamContent value = new(
-            new List<TextBlockParam>
-            {
+            [
                 TextBlockParam.FromRawUnchecked(
                     new Dictionary<string, JsonElement> { { "property", document.RootElement } }
                 ) with
                 { },
-            }
+            ]
         );
         string expected = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
 

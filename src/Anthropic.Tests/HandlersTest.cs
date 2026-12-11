@@ -90,7 +90,7 @@ public class HandlersTest : TestBase
         );
 
         Assert.Equal(HttpStatusCode.OK, resp.StatusCode);
-        Assert.Equal(new List<string> { "outer", "inner" }, calls);
+        Assert.Equal(["outer", "inner"], calls);
 
         handlerMock
             .Protected()
@@ -123,23 +123,17 @@ public class HandlersTest : TestBase
 
         var httpClient = new HttpClient(handlerMock.Object);
         var calls = new List<string>();
-
-        AnthropicClient client = new()
-        {
-            HttpClient = httpClient,
-            Handlers = new List<DelegatingHandler>
+        var handler = Handler.Create(
+            async (request, next, cancellationToken) =>
             {
-                Handler.Create(
-                    async (request, next, cancellationToken) =>
-                    {
-                        calls.Add("before");
-                        var response = await next(request, cancellationToken);
-                        calls.Add("after");
-                        return response;
-                    }
-                ),
-            },
-        };
+                calls.Add("before");
+                var response = await next(request, cancellationToken);
+                calls.Add("after");
+                return response;
+            }
+        );
+
+        AnthropicClient client = new() { HttpClient = httpClient, Handlers = [handler] };
 
         var resp = await client.WithRawResponse.Execute(
             new HttpRequest<BlankParams> { Method = HttpMethod.Get, Params = new() },
@@ -147,7 +141,7 @@ public class HandlersTest : TestBase
         );
 
         Assert.Equal(HttpStatusCode.OK, resp.StatusCode);
-        Assert.Equal(new List<string> { "before", "after" }, calls);
+        Assert.Equal(["before", "after"], calls);
     }
 
     [Fact]
@@ -201,14 +195,9 @@ public class HandlersTest : TestBase
     [Fact]
     public void AttachedHandler_Throws()
     {
-        var handler = new RecordingHandler(new List<string>(), "outer")
-        {
-            InnerHandler = new HttpClientHandler(),
-        };
+        var handler = new RecordingHandler([], "outer") { InnerHandler = new HttpClientHandler() };
 
-        Assert.Throws<ArgumentException>(() =>
-            new AnthropicClient() { Handlers = new List<DelegatingHandler> { handler } }
-        );
+        Assert.Throws<ArgumentException>(() => new AnthropicClient() { Handlers = [handler] });
     }
 
 #if !NET

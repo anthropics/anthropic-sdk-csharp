@@ -339,13 +339,9 @@ public class ClearToolInputsTest : TestBase
         string text = new('a', 1_000_000);
         using var writer = new Utf8JsonWriter(Stream.Null);
         // Grows the writer's buffer, so that its growth isn't counted below.
-        JsonSerializer.Serialize(
-            writer,
-            new ClearToolInputs(new List<string> { text }),
-            ModelBase.SerializerOptions
-        );
+        JsonSerializer.Serialize(writer, new ClearToolInputs([text]), ModelBase.SerializerOptions);
         writer.Reset();
-        ClearToolInputs value = new(new List<string> { text });
+        ClearToolInputs value = new([text]);
         long allocatedBefore = GC.GetAllocatedBytesForCurrentThread();
 
         JsonSerializer.Serialize(writer, value, ModelBase.SerializerOptions);

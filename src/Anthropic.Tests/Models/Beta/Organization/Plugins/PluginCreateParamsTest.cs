@@ -158,7 +158,7 @@ public class PluginCreateParamsTest : TestBase
     [Fact]
     public void IsBodyRepeatableFromStream_Works()
     {
-        BinaryContent files = new BinaryContent
+        BinaryContent files = new()
         {
             Stream = new MemoryStream(Encoding.UTF8.GetBytes("Example data")),
         };

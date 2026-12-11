@@ -40,7 +40,7 @@ public class BetaManagedAgentsBedrockMemoryStoreTest : TestBase
             RoleID = "AROAEXAMPLEID",
         };
         string expectedDescription = "Per-user preferences and project context.";
-        Dictionary<string, string> expectedMetadata = new();
+        Dictionary<string, string> expectedMetadata = [];
         string expectedName = "User Preferences";
         JsonElement expectedType = JsonSerializer.SerializeToElement("memory_store");
         DateTimeOffset expectedUpdatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z");
@@ -132,7 +132,7 @@ public class BetaManagedAgentsBedrockMemoryStoreTest : TestBase
             RoleID = "AROAEXAMPLEID",
         };
         string expectedDescription = "Per-user preferences and project context.";
-        Dictionary<string, string> expectedMetadata = new();
+        Dictionary<string, string> expectedMetadata = [];
         string expectedName = "User Preferences";
         JsonElement expectedType = JsonSerializer.SerializeToElement("memory_store");
         DateTimeOffset expectedUpdatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z");
