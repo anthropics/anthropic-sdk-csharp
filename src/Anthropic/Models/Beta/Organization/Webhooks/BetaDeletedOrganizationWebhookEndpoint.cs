@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -22,6 +23,7 @@ public sealed record class BetaDeletedOrganizationWebhookEndpoint : JsonModel
     /// <summary>
     /// ID of the deleted webhook endpoint.
     /// </summary>
+    [Obsolete("Use `webhook_endpoint_id` instead; `id` always has the same value.")]
     public required string ID
     {
         get
@@ -45,6 +47,19 @@ public sealed record class BetaDeletedOrganizationWebhookEndpoint : JsonModel
         init { this._rawData.Set("type", value); }
     }
 
+    /// <summary>
+    /// ID of the deleted webhook endpoint.
+    /// </summary>
+    public required string WebhookEndpointID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("webhook_endpoint_id");
+        }
+        init { this._rawData.Set("webhook_endpoint_id", value); }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -58,8 +73,10 @@ public sealed record class BetaDeletedOrganizationWebhookEndpoint : JsonModel
         {
             throw new AnthropicInvalidDataException("Invalid value given for constant");
         }
+        _ = this.WebhookEndpointID;
     }
 
+    [Obsolete("Required properties are deprecated: id")]
     public BetaDeletedOrganizationWebhookEndpoint()
     {
         this.Type = JsonSerializer.SerializeToElement("webhook_endpoint_deleted");
@@ -67,12 +84,14 @@ public sealed record class BetaDeletedOrganizationWebhookEndpoint : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
+    [Obsolete("Required properties are deprecated: id")]
     public BetaDeletedOrganizationWebhookEndpoint(
         BetaDeletedOrganizationWebhookEndpoint betaDeletedOrganizationWebhookEndpoint
     )
         : base(betaDeletedOrganizationWebhookEndpoint) { }
 #pragma warning restore CS8618
 
+    [Obsolete("Required properties are deprecated: id")]
     public BetaDeletedOrganizationWebhookEndpoint(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
@@ -81,6 +100,7 @@ public sealed record class BetaDeletedOrganizationWebhookEndpoint : JsonModel
     }
 
 #pragma warning disable CS8618
+    [Obsolete("Required properties are deprecated: id")]
     [SetsRequiredMembers]
     BetaDeletedOrganizationWebhookEndpoint(FrozenDictionary<string, JsonElement> rawData)
     {
@@ -94,13 +114,6 @@ public sealed record class BetaDeletedOrganizationWebhookEndpoint : JsonModel
     )
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
-
-    [SetsRequiredMembers]
-    public BetaDeletedOrganizationWebhookEndpoint(string id)
-        : this()
-    {
-        this.ID = id;
     }
 }
 

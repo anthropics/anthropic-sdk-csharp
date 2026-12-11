@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -13,6 +14,7 @@ namespace Anthropic.Models.Beta.Organization.SpendLimits;
 )]
 public sealed record class SpendLimitDeleteResponse : JsonModel
 {
+    [Obsolete("Use `spend_limit_id` instead; `id` always has the same value.")]
     public required string ID
     {
         get
@@ -21,6 +23,19 @@ public sealed record class SpendLimitDeleteResponse : JsonModel
             return this._rawData.GetNotNullClass<string>("id");
         }
         init { this._rawData.Set("id", value); }
+    }
+
+    /// <summary>
+    /// ID of the deleted spend limit.
+    /// </summary>
+    public required string SpendLimitID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("spend_limit_id");
+        }
+        init { this._rawData.Set("spend_limit_id", value); }
     }
 
     public JsonElement Type
@@ -37,6 +52,7 @@ public sealed record class SpendLimitDeleteResponse : JsonModel
     public override void Validate()
     {
         _ = this.ID;
+        _ = this.SpendLimitID;
         if (
             !JsonElement.DeepEquals(
                 this.Type,
@@ -48,6 +64,7 @@ public sealed record class SpendLimitDeleteResponse : JsonModel
         }
     }
 
+    [Obsolete("Required properties are deprecated: id")]
     public SpendLimitDeleteResponse()
     {
         this.Type = JsonSerializer.SerializeToElement("spend_limit_deleted");
@@ -55,10 +72,12 @@ public sealed record class SpendLimitDeleteResponse : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
+    [Obsolete("Required properties are deprecated: id")]
     public SpendLimitDeleteResponse(SpendLimitDeleteResponse spendLimitDeleteResponse)
         : base(spendLimitDeleteResponse) { }
 #pragma warning restore CS8618
 
+    [Obsolete("Required properties are deprecated: id")]
     public SpendLimitDeleteResponse(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
@@ -67,6 +86,7 @@ public sealed record class SpendLimitDeleteResponse : JsonModel
     }
 
 #pragma warning disable CS8618
+    [Obsolete("Required properties are deprecated: id")]
     [SetsRequiredMembers]
     SpendLimitDeleteResponse(FrozenDictionary<string, JsonElement> rawData)
     {
@@ -80,13 +100,6 @@ public sealed record class SpendLimitDeleteResponse : JsonModel
     )
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
-
-    [SetsRequiredMembers]
-    public SpendLimitDeleteResponse(string id)
-        : this()
-    {
-        this.ID = id;
     }
 }
 

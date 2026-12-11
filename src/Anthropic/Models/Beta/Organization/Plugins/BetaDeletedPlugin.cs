@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -14,6 +15,7 @@ public sealed record class BetaDeletedPlugin : JsonModel
     /// <summary>
     /// The deleted Plugin's ID.
     /// </summary>
+    [Obsolete("Use `plugin_id` instead; `id` always has the same value.")]
     public required string ID
     {
         get
@@ -22,6 +24,19 @@ public sealed record class BetaDeletedPlugin : JsonModel
             return this._rawData.GetNotNullClass<string>("id");
         }
         init { this._rawData.Set("id", value); }
+    }
+
+    /// <summary>
+    /// The deleted Plugin's ID.
+    /// </summary>
+    public required string PluginID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("plugin_id");
+        }
+        init { this._rawData.Set("plugin_id", value); }
     }
 
     /// <summary>
@@ -41,12 +56,14 @@ public sealed record class BetaDeletedPlugin : JsonModel
     public override void Validate()
     {
         _ = this.ID;
+        _ = this.PluginID;
         if (!JsonElement.DeepEquals(this.Type, JsonSerializer.SerializeToElement("plugin_deleted")))
         {
             throw new AnthropicInvalidDataException("Invalid value given for constant");
         }
     }
 
+    [Obsolete("Required properties are deprecated: id")]
     public BetaDeletedPlugin()
     {
         this.Type = JsonSerializer.SerializeToElement("plugin_deleted");
@@ -54,10 +71,12 @@ public sealed record class BetaDeletedPlugin : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
+    [Obsolete("Required properties are deprecated: id")]
     public BetaDeletedPlugin(BetaDeletedPlugin betaDeletedPlugin)
         : base(betaDeletedPlugin) { }
 #pragma warning restore CS8618
 
+    [Obsolete("Required properties are deprecated: id")]
     public BetaDeletedPlugin(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
@@ -66,6 +85,7 @@ public sealed record class BetaDeletedPlugin : JsonModel
     }
 
 #pragma warning disable CS8618
+    [Obsolete("Required properties are deprecated: id")]
     [SetsRequiredMembers]
     BetaDeletedPlugin(FrozenDictionary<string, JsonElement> rawData)
     {
@@ -79,13 +99,6 @@ public sealed record class BetaDeletedPlugin : JsonModel
     )
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
-
-    [SetsRequiredMembers]
-    public BetaDeletedPlugin(string id)
-        : this()
-    {
-        this.ID = id;
     }
 }
 

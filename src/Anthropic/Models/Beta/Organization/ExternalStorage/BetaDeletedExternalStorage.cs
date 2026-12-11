@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -19,6 +20,7 @@ public sealed record class BetaDeletedExternalStorage : JsonModel
     /// as its ID instead: `arn:&lt;partition&gt;:s3:::&lt;bucket_name&gt;`, where
     /// `&lt;partition&gt;` is the partition of the bucket's region.
     /// </summary>
+    [Obsolete("Use `external_storage_id` instead; `id` always has the same value.")]
     public required string ID
     {
         get
@@ -27,6 +29,22 @@ public sealed record class BetaDeletedExternalStorage : JsonModel
             return this._rawData.GetNotNullClass<string>("id");
         }
         init { this._rawData.Set("id", value); }
+    }
+
+    /// <summary>
+    /// The External Storage ID, which starts with `estrg_`. Through Claude Platform
+    /// on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN
+    /// as its ID instead: `arn:&lt;partition&gt;:s3:::&lt;bucket_name&gt;`, where
+    /// `&lt;partition&gt;` is the partition of the bucket's region.
+    /// </summary>
+    public required string ExternalStorageID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("external_storage_id");
+        }
+        init { this._rawData.Set("external_storage_id", value); }
     }
 
     public JsonElement Type
@@ -43,6 +61,7 @@ public sealed record class BetaDeletedExternalStorage : JsonModel
     public override void Validate()
     {
         _ = this.ID;
+        _ = this.ExternalStorageID;
         if (
             !JsonElement.DeepEquals(
                 this.Type,
@@ -54,6 +73,7 @@ public sealed record class BetaDeletedExternalStorage : JsonModel
         }
     }
 
+    [Obsolete("Required properties are deprecated: id")]
     public BetaDeletedExternalStorage()
     {
         this.Type = JsonSerializer.SerializeToElement("external_storage_deleted");
@@ -61,10 +81,12 @@ public sealed record class BetaDeletedExternalStorage : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
+    [Obsolete("Required properties are deprecated: id")]
     public BetaDeletedExternalStorage(BetaDeletedExternalStorage betaDeletedExternalStorage)
         : base(betaDeletedExternalStorage) { }
 #pragma warning restore CS8618
 
+    [Obsolete("Required properties are deprecated: id")]
     public BetaDeletedExternalStorage(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
@@ -73,6 +95,7 @@ public sealed record class BetaDeletedExternalStorage : JsonModel
     }
 
 #pragma warning disable CS8618
+    [Obsolete("Required properties are deprecated: id")]
     [SetsRequiredMembers]
     BetaDeletedExternalStorage(FrozenDictionary<string, JsonElement> rawData)
     {
@@ -86,13 +109,6 @@ public sealed record class BetaDeletedExternalStorage : JsonModel
     )
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
-
-    [SetsRequiredMembers]
-    public BetaDeletedExternalStorage(string id)
-        : this()
-    {
-        this.ID = id;
     }
 }
 

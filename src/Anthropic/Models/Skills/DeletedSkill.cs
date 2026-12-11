@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -16,6 +17,7 @@ public sealed record class DeletedSkill : JsonModel
     ///
     /// <para>The format and length of IDs may change over time.</para>
     /// </summary>
+    [Obsolete("Use `skill_id` instead; `id` always has the same value.")]
     public required string ID
     {
         get
@@ -24,6 +26,19 @@ public sealed record class DeletedSkill : JsonModel
             return this._rawData.GetNotNullClass<string>("id");
         }
         init { this._rawData.Set("id", value); }
+    }
+
+    /// <summary>
+    /// ID of the deleted Skill.
+    /// </summary>
+    public required string SkillID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("skill_id");
+        }
+        init { this._rawData.Set("skill_id", value); }
     }
 
     /// <summary>
@@ -45,12 +60,14 @@ public sealed record class DeletedSkill : JsonModel
     public override void Validate()
     {
         _ = this.ID;
+        _ = this.SkillID;
         if (!JsonElement.DeepEquals(this.Type, JsonSerializer.SerializeToElement("skill_deleted")))
         {
             throw new AnthropicInvalidDataException("Invalid value given for constant");
         }
     }
 
+    [Obsolete("Required properties are deprecated: id")]
     public DeletedSkill()
     {
         this.Type = JsonSerializer.SerializeToElement("skill_deleted");
@@ -58,10 +75,12 @@ public sealed record class DeletedSkill : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
+    [Obsolete("Required properties are deprecated: id")]
     public DeletedSkill(DeletedSkill deletedSkill)
         : base(deletedSkill) { }
 #pragma warning restore CS8618
 
+    [Obsolete("Required properties are deprecated: id")]
     public DeletedSkill(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
@@ -70,6 +89,7 @@ public sealed record class DeletedSkill : JsonModel
     }
 
 #pragma warning disable CS8618
+    [Obsolete("Required properties are deprecated: id")]
     [SetsRequiredMembers]
     DeletedSkill(FrozenDictionary<string, JsonElement> rawData)
     {
@@ -81,13 +101,6 @@ public sealed record class DeletedSkill : JsonModel
     public static DeletedSkill FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
-
-    [SetsRequiredMembers]
-    public DeletedSkill(string id)
-        : this()
-    {
-        this.ID = id;
     }
 }
 
