@@ -400,10 +400,16 @@ internal static class ServerToolHistory
             && content.RawRepresentation is { } responseObject
             && s_waitingCalls.TryGetValue(responseObject, out json);
 
+        return ParseKeptText(json ?? value);
+    }
+
+    /// <summary>The JSON in a value that was kept as text, or null if there is no valid JSON.</summary>
+    internal static JsonElement? ParseKeptText(object? value)
+    {
         try
         {
             // Text comes back as a JsonElement when a history is loaded from JSON.
-            json ??= value is JsonElement { ValueKind: JsonValueKind.String } element
+            string? json = value is JsonElement { ValueKind: JsonValueKind.String } element
                 ? element.GetString()
                 : value as string;
             return json is null

@@ -28,6 +28,9 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
     protected override AITool CreateRawTool(string json) =>
         JsonSerializer.Deserialize<BetaToolUnion>(json)!.AsAITool();
 
+    protected override object CreateRawBlock(string json) =>
+        JsonSerializer.Deserialize<BetaContentBlockParam>(json)!;
+
     protected override System.Type ContentBlockUnion => typeof(BetaContentBlock);
 
     [Fact]
@@ -2631,7 +2634,7 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
         const string result = """
             { "type": "mcp_tool_result", "tool_use_id": "mcptoolu_01", "is_error": false, "content": [] }
             """;
-        bool? hasBetaHeader = null;
+        List<string> betas = [];
         VerbatimHttpHandler handler = new(
             expectedRequest: $$"""
             {
@@ -2658,7 +2661,7 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
             """
         )
         {
-            OnRequestHeaders = headers => hasBetaHeader = headers.Contains("anthropic-beta"),
+            OnRequestHeaders = headers => betas.AddRange(headers.GetValues("anthropic-beta")),
         };
         ChatOptions options = new()
         {
@@ -2678,8 +2681,17 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
         {
             AdditionalProperties = new() { ["anthropic:server_tool_block"] = result },
         };
+        AnthropicClient client = new()
+        {
+            HttpClient = new(handler),
+            ApiKey = "test-key",
+            ExtraHeaders = new Dictionary<string, string>
+            {
+                ["anthropic-beta"] = "mcp-client-2025-04-04",
+            },
+        };
 
-        await CreateChatClient(handler, "claude-haiku-4-5")
+        await CreateChatClient(client, "claude-haiku-4-5")
             .GetResponseAsync(
                 [
                     new(ChatRole.User, "Look up Acme"),
@@ -2690,7 +2702,7 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
                 TestContext.Current.CancellationToken
             );
 
-        Assert.False(hasBetaHeader);
+        Assert.Equal("mcp-client-2025-04-04", Assert.Single(betas));
     }
 
     [Fact]

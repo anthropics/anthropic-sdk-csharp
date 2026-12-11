@@ -389,6 +389,7 @@ public static class AnthropicBetaClientExtensions
             long? startThinkingTokens = null;
             BetaServerToolUsage? startServerToolUse = null;
             ChatFinishReason? finishReason = null;
+            bool afterTextBlock = false;
             Dictionary<long, StreamingFunctionData>? streamingFunctions = null;
 
             await foreach (
@@ -456,6 +457,17 @@ public static class AnthropicBetaClientExtensions
 
                     case BetaRawContentBlockStartEvent contentBlockStart:
                         keeper.Start(contentBlockStart.ContentBlock.Json);
+
+                        bool isTextBlock = contentBlockStart.ContentBlock.Value is BetaTextBlock;
+                        if (isTextBlock && afterTextBlock)
+                        {
+                            // Keeps ToChatResponse from joining the two blocks. The API can refuse
+                            // a later thinking block if the text blocks before it change.
+                            contents.Add(new AIContent());
+                        }
+
+                        afterTextBlock = isTextBlock;
+
                         switch (contentBlockStart.ContentBlock.Value)
                         {
                             case BetaTextBlock text:
@@ -584,7 +596,7 @@ public static class AnthropicBetaClientExtensions
                                         {
                                             RawRepresentation = citationsDelta,
                                             Annotations = [streamAnnotation],
-                                        }
+                                        }.KeepCitations([citationsDelta.Citation.Json])
                                     );
                                 }
                                 break;
@@ -741,7 +753,15 @@ public static class AnthropicBetaClientExtensions
 
                 List<BetaContentBlockParam> contents = [];
 
-                foreach (AIContent content in message.Contents)
+                IList<AIContent> messageContents =
+                    message.Role == ChatRole.Assistant
+                        ? [.. TextBlockHistory.JoinCitedText(message.Contents)]
+                        : message.Contents;
+                AIContent? lastText = messageContents.LastOrDefault(c =>
+                    c is TextContent t && !string.IsNullOrWhiteSpace(t.Text)
+                );
+
+                foreach (AIContent content in messageContents)
                 {
                     switch (content)
                     {
@@ -771,15 +791,34 @@ public static class AnthropicBetaClientExtensions
                             string text = tc.Text;
                             if (message.Role == ChatRole.Assistant)
                             {
-                                text = text.TrimEnd();
+                                // The API refuses a final assistant message that ends in whitespace,
+                                // so each message's last text is trimmed. An earlier text's trailing
+                                // space can separate two words.
+                                if (ReferenceEquals(tc, lastText))
+                                {
+                                    text = text.TrimEnd();
+                                }
+
                                 if (!string.IsNullOrWhiteSpace(text))
                                 {
-                                    contents.Add(
-                                        WithCacheControlFrom(
-                                            new BetaTextBlockParam() { Text = text },
-                                            tc
-                                        )
-                                    );
+                                    BetaTextBlockParam textBlock = new() { Text = text };
+                                    if (tc.GetCitations() is { Count: > 0 } citations)
+                                    {
+                                        textBlock = textBlock with
+                                        {
+                                            Citations =
+                                            [
+                                                .. citations.Select(c =>
+                                                    JsonSerializer.Deserialize<BetaTextCitationParam>(
+                                                        c,
+                                                        ModelBase.SerializerOptions
+                                                    )!
+                                                ),
+                                            ],
+                                        };
+                                    }
+
+                                    contents.Add(WithCacheControlFrom(textBlock, tc));
                                 }
                             }
                             else if (!string.IsNullOrWhiteSpace(text))
@@ -1948,6 +1987,7 @@ public static class AnthropicBetaClientExtensions
                     [
                         .. text.Citations.Select(ToAIAnnotation).OfType<AIAnnotation>(),
                     ];
+                    tc.KeepCitations(text.Citations.Select(c => c.Json));
                 }
 
                 return tc;
