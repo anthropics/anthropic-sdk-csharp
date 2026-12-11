@@ -70,12 +70,17 @@ public class TelemetryDestinationCreateParamsTest : TestBase
             EndpointUrl = "https://gateway.example.com",
             Workspaces = new BetaTelemetryDestinationWorkspacesAllParams(),
             DisplayName = "display_name",
+            Traces = new()
+            {
+                ContentMode = BetaTelemetryDestinationContentMode.MetadataOnly,
+                Enabled = true,
+                EndpointUrl = "endpoint_url",
+                MaxContentBytes = 0,
+            },
         };
 
         Assert.Null(parameters.Headers);
         Assert.False(parameters.RawBodyData.ContainsKey("headers"));
-        Assert.Null(parameters.Traces);
-        Assert.False(parameters.RawBodyData.ContainsKey("traces"));
         Assert.Null(parameters.Betas);
         Assert.False(parameters.RawHeaderData.ContainsKey("anthropic-beta"));
     }
@@ -88,17 +93,21 @@ public class TelemetryDestinationCreateParamsTest : TestBase
             EndpointUrl = "https://gateway.example.com",
             Workspaces = new BetaTelemetryDestinationWorkspacesAllParams(),
             DisplayName = "display_name",
+            Traces = new()
+            {
+                ContentMode = BetaTelemetryDestinationContentMode.MetadataOnly,
+                Enabled = true,
+                EndpointUrl = "endpoint_url",
+                MaxContentBytes = 0,
+            },
 
             // Null should be interpreted as omitted for these properties
             Headers = null,
-            Traces = null,
             Betas = null,
         };
 
         Assert.Null(parameters.Headers);
         Assert.False(parameters.RawBodyData.ContainsKey("headers"));
-        Assert.Null(parameters.Traces);
-        Assert.False(parameters.RawBodyData.ContainsKey("traces"));
         Assert.Null(parameters.Betas);
         Assert.False(parameters.RawHeaderData.ContainsKey("anthropic-beta"));
     }
@@ -124,14 +133,11 @@ public class TelemetryDestinationCreateParamsTest : TestBase
         {
             // Null should be interpreted as omitted for these properties
             Headers = null,
-            Traces = null,
             Betas = null,
         };
 
         Assert.Null(parameters.Headers);
         Assert.False(parameters.RawBodyData.ContainsKey("headers"));
-        Assert.Null(parameters.Traces);
-        Assert.False(parameters.RawBodyData.ContainsKey("traces"));
         Assert.Null(parameters.Betas);
         Assert.False(parameters.RawHeaderData.ContainsKey("anthropic-beta"));
     }
@@ -144,18 +150,13 @@ public class TelemetryDestinationCreateParamsTest : TestBase
             EndpointUrl = "https://gateway.example.com",
             Workspaces = new BetaTelemetryDestinationWorkspacesAllParams(),
             Headers = new Dictionary<string, string>() { { "foo", "string" } },
-            Traces = new()
-            {
-                ContentMode = BetaTelemetryDestinationContentMode.MetadataOnly,
-                Enabled = true,
-                EndpointUrl = "endpoint_url",
-                MaxContentBytes = 0,
-            },
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
         };
 
         Assert.Null(parameters.DisplayName);
         Assert.False(parameters.RawBodyData.ContainsKey("display_name"));
+        Assert.Null(parameters.Traces);
+        Assert.False(parameters.RawBodyData.ContainsKey("traces"));
     }
 
     [Fact]
@@ -166,20 +167,16 @@ public class TelemetryDestinationCreateParamsTest : TestBase
             EndpointUrl = "https://gateway.example.com",
             Workspaces = new BetaTelemetryDestinationWorkspacesAllParams(),
             Headers = new Dictionary<string, string>() { { "foo", "string" } },
-            Traces = new()
-            {
-                ContentMode = BetaTelemetryDestinationContentMode.MetadataOnly,
-                Enabled = true,
-                EndpointUrl = "endpoint_url",
-                MaxContentBytes = 0,
-            },
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
 
             DisplayName = null,
+            Traces = null,
         };
 
         Assert.Null(parameters.DisplayName);
         Assert.True(parameters.RawBodyData.ContainsKey("display_name"));
+        Assert.Null(parameters.Traces);
+        Assert.True(parameters.RawBodyData.ContainsKey("traces"));
     }
 
     [Fact]
