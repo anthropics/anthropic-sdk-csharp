@@ -3,6 +3,10 @@
 {
     "name": "C# (.NET)",
     "image": "mcr.microsoft.com/devcontainers/dotnet:1-9.0-noble",
+    "containerEnv": {
+        "NODE_OPTIONS": "--import=data:text/javascript,import%20tls%20from'node:tls';tls.DEFAULT_CIPHERS+=':!kDHE'"
+    },
+    "onCreateCommand": "tr -d '\\r' < .devcontainer/tls.sh | bash || true",
     "postAttachCommand": "cat .vscode/extensions.json | jq -r .recommendations[] | xargs -n 1 code --install-extension",
     "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
     "features": {
