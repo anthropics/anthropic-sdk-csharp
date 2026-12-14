@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -14,6 +15,7 @@ public sealed record class DeletedMessageBatch : JsonModel
     /// <summary>
     /// ID of the Message Batch.
     /// </summary>
+    [Obsolete("Use `message_batch_id` instead; `id` always has the same value.")]
     public required string ID
     {
         get
@@ -22,6 +24,19 @@ public sealed record class DeletedMessageBatch : JsonModel
             return this._rawData.GetNotNullClass<string>("id");
         }
         init { this._rawData.Set("id", value); }
+    }
+
+    /// <summary>
+    /// ID of the Message Batch.
+    /// </summary>
+    public required string MessageBatchID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("message_batch_id");
+        }
+        init { this._rawData.Set("message_batch_id", value); }
     }
 
     /// <summary>
@@ -43,6 +58,7 @@ public sealed record class DeletedMessageBatch : JsonModel
     public override void Validate()
     {
         _ = this.ID;
+        _ = this.MessageBatchID;
         if (
             !JsonElement.DeepEquals(
                 this.Type,
@@ -54,6 +70,7 @@ public sealed record class DeletedMessageBatch : JsonModel
         }
     }
 
+    [Obsolete("Required properties are deprecated: id")]
     public DeletedMessageBatch()
     {
         this.Type = JsonSerializer.SerializeToElement("message_batch_deleted");
@@ -61,10 +78,12 @@ public sealed record class DeletedMessageBatch : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
+    [Obsolete("Required properties are deprecated: id")]
     public DeletedMessageBatch(DeletedMessageBatch deletedMessageBatch)
         : base(deletedMessageBatch) { }
 #pragma warning restore CS8618
 
+    [Obsolete("Required properties are deprecated: id")]
     public DeletedMessageBatch(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
@@ -73,6 +92,7 @@ public sealed record class DeletedMessageBatch : JsonModel
     }
 
 #pragma warning disable CS8618
+    [Obsolete("Required properties are deprecated: id")]
     [SetsRequiredMembers]
     DeletedMessageBatch(FrozenDictionary<string, JsonElement> rawData)
     {
@@ -86,13 +106,6 @@ public sealed record class DeletedMessageBatch : JsonModel
     )
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
-
-    [SetsRequiredMembers]
-    public DeletedMessageBatch(string id)
-        : this()
-    {
-        this.ID = id;
     }
 }
 

@@ -64,7 +64,7 @@ public class BetaEnvironmentTest : TestBase
         };
         string expectedCreatedAt = "2026-03-15T10:00:00Z";
         string expectedDescription = "Python environment with data-analysis packages.";
-        Dictionary<string, string> expectedMetadata = new();
+        Dictionary<string, string> expectedMetadata = [];
         string expectedName = "python-data-analysis";
         JsonElement expectedType = JsonSerializer.SerializeToElement("environment");
         string expectedUpdatedAt = "2026-03-15T10:00:00Z";
@@ -80,7 +80,7 @@ public class BetaEnvironmentTest : TestBase
         {
             Assert.True(model.Metadata.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, model.Metadata[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedName, model.Name);
         Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
@@ -194,7 +194,7 @@ public class BetaEnvironmentTest : TestBase
         };
         string expectedCreatedAt = "2026-03-15T10:00:00Z";
         string expectedDescription = "Python environment with data-analysis packages.";
-        Dictionary<string, string> expectedMetadata = new();
+        Dictionary<string, string> expectedMetadata = [];
         string expectedName = "python-data-analysis";
         JsonElement expectedType = JsonSerializer.SerializeToElement("environment");
         string expectedUpdatedAt = "2026-03-15T10:00:00Z";
@@ -210,7 +210,7 @@ public class BetaEnvironmentTest : TestBase
         {
             Assert.True(deserialized.Metadata.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, deserialized.Metadata[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedName, deserialized.Name);
         Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));

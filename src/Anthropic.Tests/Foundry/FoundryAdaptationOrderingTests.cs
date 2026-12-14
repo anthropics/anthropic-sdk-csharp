@@ -77,8 +77,8 @@ public class FoundryAdaptationOrderingTests
         var client = new AnthropicFoundryClient(new FakeFoundryCredentials())
         {
             HttpClient = new HttpClient(handlerMock.Object),
-            Handlers = new List<DelegatingHandler>
-            {
+            Handlers =
+            [
                 Handler.Create(
                     (request, next, cancellationToken) =>
                     {
@@ -86,7 +86,7 @@ public class FoundryAdaptationOrderingTests
                         return next(request, cancellationToken);
                     }
                 ),
-            },
+            ],
         };
 
         var response = await client.WithRawResponse.Execute(

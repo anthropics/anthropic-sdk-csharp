@@ -13,6 +13,7 @@ public class BetaWebhookUserProfileProgramStatusUpdatedEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            UserProfileID = "user_profile_id",
         };
 
         string expectedID = "id";
@@ -20,10 +21,12 @@ public class BetaWebhookUserProfileProgramStatusUpdatedEventDataTest : TestBase
         JsonElement expectedType = JsonSerializer.SerializeToElement(
             "user_profile.program_status_updated"
         );
+        string expectedUserProfileID = "user_profile_id";
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedOrganizationID, model.OrganizationID);
         Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
+        Assert.Equal(expectedUserProfileID, model.UserProfileID);
     }
 
     [Fact]
@@ -33,6 +36,7 @@ public class BetaWebhookUserProfileProgramStatusUpdatedEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            UserProfileID = "user_profile_id",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -52,6 +56,7 @@ public class BetaWebhookUserProfileProgramStatusUpdatedEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            UserProfileID = "user_profile_id",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -67,10 +72,12 @@ public class BetaWebhookUserProfileProgramStatusUpdatedEventDataTest : TestBase
         JsonElement expectedType = JsonSerializer.SerializeToElement(
             "user_profile.program_status_updated"
         );
+        string expectedUserProfileID = "user_profile_id";
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedOrganizationID, deserialized.OrganizationID);
         Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));
+        Assert.Equal(expectedUserProfileID, deserialized.UserProfileID);
     }
 
     [Fact]
@@ -80,6 +87,7 @@ public class BetaWebhookUserProfileProgramStatusUpdatedEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            UserProfileID = "user_profile_id",
         };
 
         model.Validate();
@@ -92,6 +100,7 @@ public class BetaWebhookUserProfileProgramStatusUpdatedEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            UserProfileID = "user_profile_id",
         };
 
         BetaWebhookUserProfileProgramStatusUpdatedEventData copied = new(model);

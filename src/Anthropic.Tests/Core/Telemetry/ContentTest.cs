@@ -477,9 +477,11 @@ public class ContentTest
             ["name"] = "get_weather",
             ["arguments"] = new JsonObject { ["city"] = "Paris" },
         };
-        var output = new JsonArray(call);
-        output.Add(new JsonObject { ["type"] = "text", ["content"] = new string('a', 100) });
-        output.Add(new JsonObject { ["type"] = "text", ["content"] = new string('b', 100) });
+        var output = new JsonArray(
+            call,
+            new JsonObject { ["type"] = "text", ["content"] = new string('a', 100) },
+            new JsonObject { ["type"] = "text", ["content"] = new string('b', 100) }
+        );
         var whole = Size(Record(system: null, Parse("[]"), output));
         var text = new JsonObject { ["type"] = "text", ["content"] = new string('a', 100) }
             .ToJsonString()

@@ -43,7 +43,7 @@ public class BetaUserProfileCyberProgramTest : TestBase
         {
             Assert.True(model.Tiers.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, model.Tiers[item.Key]);
+            Assert.Equal(item.Value, value);
         }
     }
 
@@ -114,7 +114,7 @@ public class BetaUserProfileCyberProgramTest : TestBase
         {
             Assert.True(deserialized.Tiers.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, deserialized.Tiers[item.Key]);
+            Assert.Equal(item.Value, value);
         }
     }
 

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -19,6 +20,7 @@ public sealed record class BetaEnvironmentDeleteResponse : JsonModel
     /// <summary>
     /// Environment identifier
     /// </summary>
+    [Obsolete("Use `environment_id` instead; `id` always has the same value.")]
     public required string ID
     {
         get
@@ -27,6 +29,19 @@ public sealed record class BetaEnvironmentDeleteResponse : JsonModel
             return this._rawData.GetNotNullClass<string>("id");
         }
         init { this._rawData.Set("id", value); }
+    }
+
+    /// <summary>
+    /// Environment identifier
+    /// </summary>
+    public required string EnvironmentID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("environment_id");
+        }
+        init { this._rawData.Set("environment_id", value); }
     }
 
     /// <summary>
@@ -46,6 +61,7 @@ public sealed record class BetaEnvironmentDeleteResponse : JsonModel
     public override void Validate()
     {
         _ = this.ID;
+        _ = this.EnvironmentID;
         if (
             !JsonElement.DeepEquals(
                 this.Type,
@@ -57,6 +73,7 @@ public sealed record class BetaEnvironmentDeleteResponse : JsonModel
         }
     }
 
+    [Obsolete("Required properties are deprecated: id")]
     public BetaEnvironmentDeleteResponse()
     {
         this.Type = JsonSerializer.SerializeToElement("environment_deleted");
@@ -64,12 +81,14 @@ public sealed record class BetaEnvironmentDeleteResponse : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
+    [Obsolete("Required properties are deprecated: id")]
     public BetaEnvironmentDeleteResponse(
         BetaEnvironmentDeleteResponse betaEnvironmentDeleteResponse
     )
         : base(betaEnvironmentDeleteResponse) { }
 #pragma warning restore CS8618
 
+    [Obsolete("Required properties are deprecated: id")]
     public BetaEnvironmentDeleteResponse(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
@@ -78,6 +97,7 @@ public sealed record class BetaEnvironmentDeleteResponse : JsonModel
     }
 
 #pragma warning disable CS8618
+    [Obsolete("Required properties are deprecated: id")]
     [SetsRequiredMembers]
     BetaEnvironmentDeleteResponse(FrozenDictionary<string, JsonElement> rawData)
     {
@@ -91,13 +111,6 @@ public sealed record class BetaEnvironmentDeleteResponse : JsonModel
     )
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
-
-    [SetsRequiredMembers]
-    public BetaEnvironmentDeleteResponse(string id)
-        : this()
-    {
-        this.ID = id;
     }
 }
 

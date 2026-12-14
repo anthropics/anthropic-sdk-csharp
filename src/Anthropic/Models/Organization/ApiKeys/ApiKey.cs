@@ -67,6 +67,25 @@ public sealed record class ApiKey : JsonModel
     }
 
     /// <summary>
+    /// Type of the API key.
+    ///
+    /// <para>- `"user"` or `"service_account"`: acts as the user or service account
+    /// in `principal`. - `"legacy_workspace"`: has a Workspace and no `principal`.
+    /// - `"legacy_admin"`: an Admin API key, which has no Workspace and no `principal`.</para>
+    ///
+    /// <para>No type will ever need more data, because `principal` and `scope` hold it.</para>
+    /// </summary>
+    public required ApiEnum<string, ApiKeyType> KeyType
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<ApiEnum<string, ApiKeyType>>("key_type");
+        }
+        init { this._rawData.Set("key_type", value); }
+    }
+
+    /// <summary>
     /// Name of the API key.
     /// </summary>
     public required string Name
@@ -110,7 +129,7 @@ public sealed record class ApiKey : JsonModel
     /// Where the API key belongs: its Workspace (`{"type": "workspace", "workspace_id":
     /// "wrkspc_..."}`, with the Workspace's real ID even when it is the organization's
     /// default Workspace), or the organization (`{"type": "organization"}`) for
-    /// a principal-bound API key that has no Workspace.
+    /// an Admin API key or a principal-bound API key that has no Workspace.
     /// </summary>
     public required Scope Scope
     {
@@ -157,6 +176,7 @@ public sealed record class ApiKey : JsonModel
         _ = this.CreatedAt;
         this.CreatedBy?.Validate();
         _ = this.ExpiresAt;
+        this.KeyType.Validate();
         _ = this.Name;
         _ = this.PartialKeyHint;
         this.Principal?.Validate();
@@ -566,8 +586,8 @@ sealed class PrincipalTypeConverter : JsonConverter<PrincipalType>
 /// <summary>
 /// Where the API key belongs: its Workspace (`{"type": "workspace", "workspace_id":
 /// "wrkspc_..."}`, with the Workspace's real ID even when it is the organization's
-/// default Workspace), or the organization (`{"type": "organization"}`) for a principal-bound
-/// API key that has no Workspace.
+/// default Workspace), or the organization (`{"type": "organization"}`) for an Admin
+/// API key or a principal-bound API key that has no Workspace.
 /// </summary>
 [JsonConverter(typeof(ScopeConverter))]
 public record class Scope : ModelBase

@@ -45,6 +45,10 @@ public class CostListParamsTest : TestBase
             Speeds = [BetaAnalyticsSpeed.Fast],
             Tags = new()
             {
+                ClaudeApps = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo", ["string"] },
+                },
                 ClaudeProject = new Dictionary<string, IReadOnlyList<string>>()
                 {
                     { "foo", ["string"] },
@@ -107,6 +111,7 @@ public class CostListParamsTest : TestBase
         List<ApiEnum<string, BetaAnalyticsSpeed>> expectedSpeeds = [BetaAnalyticsSpeed.Fast];
         Tags expectedTags = new()
         {
+            ClaudeApps = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
             ClaudeProject = new Dictionary<string, IReadOnlyList<string>>()
             {
                 { "foo", ["string"] },
@@ -403,6 +408,10 @@ public class CostListParamsTest : TestBase
             Speeds = [BetaAnalyticsSpeed.Fast],
             Tags = new()
             {
+                ClaudeApps = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo", ["string"] },
+                },
                 ClaudeProject = new Dictionary<string, IReadOnlyList<string>>()
                 {
                     { "foo", ["string"] },
@@ -449,6 +458,10 @@ public class CostListParamsTest : TestBase
             OrderBy = BetaAnalyticsCostOrderBy.Amount,
             Tags = new()
             {
+                ClaudeApps = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo", ["string"] },
+                },
                 ClaudeProject = new Dictionary<string, IReadOnlyList<string>>()
                 {
                     { "foo", ["string"] },
@@ -521,6 +534,10 @@ public class CostListParamsTest : TestBase
             OrderBy = BetaAnalyticsCostOrderBy.Amount,
             Tags = new()
             {
+                ClaudeApps = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo", ["string"] },
+                },
                 ClaudeProject = new Dictionary<string, IReadOnlyList<string>>()
                 {
                     { "foo", ["string"] },
@@ -641,6 +658,10 @@ public class CostListParamsTest : TestBase
             Speeds = [BetaAnalyticsSpeed.Fast],
             Tags = new()
             {
+                ClaudeApps = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo", ["string"] },
+                },
                 ClaudeProject = new Dictionary<string, IReadOnlyList<string>>()
                 {
                     { "foo", ["string"] },
@@ -656,7 +677,7 @@ public class CostListParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://api.anthropic.com/v1/organizations/analytics/cost?starting_at=2026-09-01T00%3A00%3A00%2B00%3A00&actor_ids%5B%5D=user_01WxYzAbCdEfGhJkMnPqRsTu&actor_types%5B%5D=service_account_actor&agent_ids%5B%5D=agent_01VHd3EAGJ6PLkP9LM7DDu3f&api_key_ids%5B%5D=apikey_01BcDeFgHjKmNpQrStUvWxYz&claude_project_ids%5B%5D=claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH&claude_tag_categories%5B%5D=engaged&claude_tag_user_ids%5B%5D=U0123ABCDEF&context_windows%5B%5D=0-200k&deployment_ids%5B%5D=depl_01JFC6ihzZHtAuyHsaENdJhY&ending_at=2026-10-01T00%3A00%3A00%2B00%3A00&environment_ids%5B%5D=env_017oTjuGedHtjhJauVC5xGJD&exclude_deleted_users=true&group_by%5B%5D=actor&inference_geos%5B%5D=global&limit=1&models%5B%5D=string&order=asc&order_by=amount&organization_ids%5B%5D=12345678-1234-5678-1234-567812345678&page=page&products%5B%5D=chat&rbac_group_ids%5B%5D=rbac_group_012rppKaSVsmTo6NqRDXQXNF&service_tiers%5B%5D=batch&session_ids%5B%5D=sesn_0187kPDyNCwibNNvfaPEApCJ&slack_channel_ids%5B%5D=C0123ABCDEF&speeds%5B%5D=fast&tags%5Bclaude_project%5D%5Bfoo%5D%5B%5D=string&time_bucket_width=1d&user_profile_ids%5B%5D=uprof_01M33NeYUQK2WV9PpYcsPHLi&workspace_ids%5B%5D=wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
+                    "https://api.anthropic.com/v1/organizations/analytics/cost?starting_at=2026-09-01T00%3A00%3A00%2B00%3A00&actor_ids%5B%5D=user_01WxYzAbCdEfGhJkMnPqRsTu&actor_types%5B%5D=service_account_actor&agent_ids%5B%5D=agent_01VHd3EAGJ6PLkP9LM7DDu3f&api_key_ids%5B%5D=apikey_01BcDeFgHjKmNpQrStUvWxYz&claude_project_ids%5B%5D=claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH&claude_tag_categories%5B%5D=engaged&claude_tag_user_ids%5B%5D=U0123ABCDEF&context_windows%5B%5D=0-200k&deployment_ids%5B%5D=depl_01JFC6ihzZHtAuyHsaENdJhY&ending_at=2026-10-01T00%3A00%3A00%2B00%3A00&environment_ids%5B%5D=env_017oTjuGedHtjhJauVC5xGJD&exclude_deleted_users=true&group_by%5B%5D=actor&inference_geos%5B%5D=global&limit=1&models%5B%5D=string&order=asc&order_by=amount&organization_ids%5B%5D=12345678-1234-5678-1234-567812345678&page=page&products%5B%5D=chat&rbac_group_ids%5B%5D=rbac_group_012rppKaSVsmTo6NqRDXQXNF&service_tiers%5B%5D=batch&session_ids%5B%5D=sesn_0187kPDyNCwibNNvfaPEApCJ&slack_channel_ids%5B%5D=C0123ABCDEF&speeds%5B%5D=fast&tags%5Bclaude_apps%5D%5Bfoo%5D%5B%5D=string&tags%5Bclaude_project%5D%5Bfoo%5D%5B%5D=string&time_bucket_width=1d&user_profile_ids%5B%5D=uprof_01M33NeYUQK2WV9PpYcsPHLi&workspace_ids%5B%5D=wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
                 ),
                 url
             )
@@ -715,6 +736,10 @@ public class CostListParamsTest : TestBase
             Speeds = [BetaAnalyticsSpeed.Fast],
             Tags = new()
             {
+                ClaudeApps = new Dictionary<string, IReadOnlyList<string>>()
+                {
+                    { "foo", ["string"] },
+                },
                 ClaudeProject = new Dictionary<string, IReadOnlyList<string>>()
                 {
                     { "foo", ["string"] },
@@ -739,24 +764,38 @@ public class TagsTest : TestBase
     {
         var model = new Tags
         {
+            ClaudeApps = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
             ClaudeProject = new Dictionary<string, IReadOnlyList<string>>()
             {
                 { "foo", ["string"] },
             },
         };
 
+        Dictionary<string, List<string>> expectedClaudeApps = new() { { "foo", ["string"] } };
         Dictionary<string, List<string>> expectedClaudeProject = new() { { "foo", ["string"] } };
 
+        Assert.NotNull(model.ClaudeApps);
+        Assert.Equal(expectedClaudeApps.Count, model.ClaudeApps.Count);
+        foreach (var item in expectedClaudeApps)
+        {
+            Assert.True(model.ClaudeApps.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(item.Value.Count, value.Count);
+            for (int i = 0; i < item.Value.Count; i++)
+            {
+                Assert.Equal(item.Value[i], value[i]);
+            }
+        }
         Assert.NotNull(model.ClaudeProject);
         Assert.Equal(expectedClaudeProject.Count, model.ClaudeProject.Count);
         foreach (var item in expectedClaudeProject)
         {
             Assert.True(model.ClaudeProject.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value.Count, model.ClaudeProject[item.Key].Count);
-            for (int i = 0; i < value.Count; i++)
+            Assert.Equal(item.Value.Count, value.Count);
+            for (int i = 0; i < item.Value.Count; i++)
             {
-                Assert.Equal(value[i], model.ClaudeProject[item.Key][i]);
+                Assert.Equal(item.Value[i], value[i]);
             }
         }
     }
@@ -766,6 +805,7 @@ public class TagsTest : TestBase
     {
         var model = new Tags
         {
+            ClaudeApps = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
             ClaudeProject = new Dictionary<string, IReadOnlyList<string>>()
             {
                 { "foo", ["string"] },
@@ -783,6 +823,7 @@ public class TagsTest : TestBase
     {
         var model = new Tags
         {
+            ClaudeApps = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
             ClaudeProject = new Dictionary<string, IReadOnlyList<string>>()
             {
                 { "foo", ["string"] },
@@ -793,18 +834,31 @@ public class TagsTest : TestBase
         var deserialized = JsonSerializer.Deserialize<Tags>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
+        Dictionary<string, List<string>> expectedClaudeApps = new() { { "foo", ["string"] } };
         Dictionary<string, List<string>> expectedClaudeProject = new() { { "foo", ["string"] } };
 
+        Assert.NotNull(deserialized.ClaudeApps);
+        Assert.Equal(expectedClaudeApps.Count, deserialized.ClaudeApps.Count);
+        foreach (var item in expectedClaudeApps)
+        {
+            Assert.True(deserialized.ClaudeApps.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(item.Value.Count, value.Count);
+            for (int i = 0; i < item.Value.Count; i++)
+            {
+                Assert.Equal(item.Value[i], value[i]);
+            }
+        }
         Assert.NotNull(deserialized.ClaudeProject);
         Assert.Equal(expectedClaudeProject.Count, deserialized.ClaudeProject.Count);
         foreach (var item in expectedClaudeProject)
         {
             Assert.True(deserialized.ClaudeProject.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value.Count, deserialized.ClaudeProject[item.Key].Count);
-            for (int i = 0; i < value.Count; i++)
+            Assert.Equal(item.Value.Count, value.Count);
+            for (int i = 0; i < item.Value.Count; i++)
             {
-                Assert.Equal(value[i], deserialized.ClaudeProject[item.Key][i]);
+                Assert.Equal(item.Value[i], value[i]);
             }
         }
     }
@@ -814,6 +868,7 @@ public class TagsTest : TestBase
     {
         var model = new Tags
         {
+            ClaudeApps = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
             ClaudeProject = new Dictionary<string, IReadOnlyList<string>>()
             {
                 { "foo", ["string"] },
@@ -828,6 +883,8 @@ public class TagsTest : TestBase
     {
         var model = new Tags { };
 
+        Assert.Null(model.ClaudeApps);
+        Assert.False(model.RawData.ContainsKey("claude_apps"));
         Assert.Null(model.ClaudeProject);
         Assert.False(model.RawData.ContainsKey("claude_project"));
     }
@@ -846,9 +903,12 @@ public class TagsTest : TestBase
         var model = new Tags
         {
             // Null should be interpreted as omitted for these properties
+            ClaudeApps = null,
             ClaudeProject = null,
         };
 
+        Assert.Null(model.ClaudeApps);
+        Assert.False(model.RawData.ContainsKey("claude_apps"));
         Assert.Null(model.ClaudeProject);
         Assert.False(model.RawData.ContainsKey("claude_project"));
     }
@@ -858,6 +918,7 @@ public class TagsTest : TestBase
     {
         var model = new Tags
         {
+            ClaudeApps = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
             ClaudeProject = new Dictionary<string, IReadOnlyList<string>>()
             {
                 { "foo", ["string"] },
@@ -865,9 +926,12 @@ public class TagsTest : TestBase
         } with
         {
             // Null should be interpreted as omitted for these properties
+            ClaudeApps = null,
             ClaudeProject = null,
         };
 
+        Assert.Null(model.ClaudeApps);
+        Assert.False(model.RawData.ContainsKey("claude_apps"));
         Assert.Null(model.ClaudeProject);
         Assert.False(model.RawData.ContainsKey("claude_project"));
     }
@@ -878,6 +942,7 @@ public class TagsTest : TestBase
         var model = new Tags
         {
             // Null should be interpreted as omitted for these properties
+            ClaudeApps = null,
             ClaudeProject = null,
         };
 
@@ -889,6 +954,7 @@ public class TagsTest : TestBase
     {
         var model = new Tags
         {
+            ClaudeApps = new Dictionary<string, IReadOnlyList<string>>() { { "foo", ["string"] } },
             ClaudeProject = new Dictionary<string, IReadOnlyList<string>>()
             {
                 { "foo", ["string"] },

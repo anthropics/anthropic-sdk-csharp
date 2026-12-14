@@ -15,13 +15,13 @@ namespace Anthropic.Tests.Credentials;
 [Collection("EnvVarMutating")]
 public class AnthropicCredentialsResolveTests : IDisposable
 {
-    private readonly Dictionary<string, string?> _originalEnvVars = new();
+    private readonly Dictionary<string, string?> _originalEnvVars = [];
     private readonly string _tempConfigDir;
 
     private class FakeHandler : HttpMessageHandler
     {
         private readonly Func<HttpRequestMessage, Task<HttpResponseMessage>> _handler;
-        public List<HttpRequestMessage> Requests { get; } = new();
+        public List<HttpRequestMessage> Requests { get; } = [];
 
         public FakeHandler(Func<HttpRequestMessage, Task<HttpResponseMessage>> handler)
         {

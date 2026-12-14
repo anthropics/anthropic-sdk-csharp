@@ -1,9 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
-using System.Text.Json;
 using Anthropic.Core;
-using Anthropic.Exceptions;
 using Anthropic.Models.Beta;
 using Anthropic.Models.Beta.Organization.Plugins;
 
@@ -23,7 +21,7 @@ public class PluginListParamsTest : TestBase
             Limit = 1,
             MarketplaceID = "marketplace_id",
             OrganizationID = "organization_id",
-            OwnerType = OwnerType.Organization,
+            OwnerType = BetaPluginOwnerType.Organization,
             OwnerUserID = "owner_user_id",
             Page = "page",
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
@@ -36,7 +34,7 @@ public class PluginListParamsTest : TestBase
         long expectedLimit = 1;
         string expectedMarketplaceID = "marketplace_id";
         string expectedOrganizationID = "organization_id";
-        ApiEnum<string, OwnerType> expectedOwnerType = OwnerType.Organization;
+        ApiEnum<string, BetaPluginOwnerType> expectedOwnerType = BetaPluginOwnerType.Organization;
         string expectedOwnerUserID = "owner_user_id";
         string expectedPage = "page";
         List<ApiEnum<string, AnthropicBeta>> expectedBetas = [AnthropicBeta.ComputerUse2024_10_22];
@@ -70,7 +68,7 @@ public class PluginListParamsTest : TestBase
             CreatedAtLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             MarketplaceID = "marketplace_id",
             OrganizationID = "organization_id",
-            OwnerType = OwnerType.Organization,
+            OwnerType = BetaPluginOwnerType.Organization,
             OwnerUserID = "owner_user_id",
             Page = "page",
         };
@@ -92,7 +90,7 @@ public class PluginListParamsTest : TestBase
             CreatedAtLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             MarketplaceID = "marketplace_id",
             OrganizationID = "organization_id",
-            OwnerType = OwnerType.Organization,
+            OwnerType = BetaPluginOwnerType.Organization,
             OwnerUserID = "owner_user_id",
             Page = "page",
 
@@ -119,7 +117,7 @@ public class PluginListParamsTest : TestBase
             Limit = 1,
             MarketplaceID = "marketplace_id",
             OrganizationID = "organization_id",
-            OwnerType = OwnerType.Organization,
+            OwnerType = BetaPluginOwnerType.Organization,
             OwnerUserID = "owner_user_id",
             Page = "page",
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
@@ -216,7 +214,7 @@ public class PluginListParamsTest : TestBase
             Limit = 1,
             MarketplaceID = "marketplace_id",
             OrganizationID = "organization_id",
-            OwnerType = OwnerType.Organization,
+            OwnerType = BetaPluginOwnerType.Organization,
             OwnerUserID = "owner_user_id",
             Page = "page",
         };
@@ -242,7 +240,7 @@ public class PluginListParamsTest : TestBase
         parameters.AddHeadersToRequest(requestMessage, new() { ApiKey = "my-anthropic-api-key" });
 
         Assert.Equal(
-            ["computer-use-2024-10-22,ce-plugins-2026-09-01"],
+            ["computer-use-2024-10-22"],
             requestMessage.Headers.GetValues("anthropic-beta")
         );
     }
@@ -259,7 +257,7 @@ public class PluginListParamsTest : TestBase
             Limit = 1,
             MarketplaceID = "marketplace_id",
             OrganizationID = "organization_id",
-            OwnerType = OwnerType.Organization,
+            OwnerType = BetaPluginOwnerType.Organization,
             OwnerUserID = "owner_user_id",
             Page = "page",
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
@@ -268,71 +266,5 @@ public class PluginListParamsTest : TestBase
         PluginListParams copied = new(parameters);
 
         Assert.Equal(parameters, copied);
-    }
-}
-
-public class OwnerTypeTest : TestBase
-{
-    [Theory]
-    [InlineData(OwnerType.Organization)]
-    [InlineData(OwnerType.User)]
-    public void Validation_Works(OwnerType rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, OwnerType> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, OwnerType>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
-
-        Assert.NotNull(value);
-        Assert.Throws<AnthropicInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory]
-    [InlineData(OwnerType.Organization, 0, "organization")]
-    [InlineData(OwnerType.User, 1, "user")]
-    public void EnumMemberSerializationRoundtrip_Works(
-        OwnerType rawValue,
-        int number,
-        string apiValue
-    )
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, OwnerType> value = rawValue;
-        string apiJson = JsonSerializer.Serialize(apiValue, ModelBase.SerializerOptions);
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, OwnerType>>(
-            apiJson,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(number, (int)rawValue);
-        Assert.Equal(apiJson, json);
-        Assert.NotNull(deserialized);
-        Assert.Equal(rawValue, deserialized.Value());
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, OwnerType>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, OwnerType>>(
-            json,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(value, deserialized);
     }
 }

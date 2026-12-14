@@ -48,7 +48,7 @@ public class UserProfileCreateParamsTest : TestBase
             OnboardedAt = DateTimeOffset.Parse("2024-11-02T08:15:00Z"),
             ReferenceID = "user_12345",
         };
-        Dictionary<string, string> expectedMetadata = new();
+        Dictionary<string, string> expectedMetadata = [];
         string expectedName = "Example User";
         Dictionary<string, BetaUserProfilePolicyAttestationParams?> expectedPolicyAttestations =
             new()
@@ -66,7 +66,7 @@ public class UserProfileCreateParamsTest : TestBase
         {
             Assert.True(parameters.Metadata.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, parameters.Metadata[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedName, parameters.Name);
         Assert.NotNull(parameters.PolicyAttestations);
@@ -75,7 +75,7 @@ public class UserProfileCreateParamsTest : TestBase
         {
             Assert.True(parameters.PolicyAttestations.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, parameters.PolicyAttestations[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.NotNull(parameters.Betas);
         Assert.Equal(expectedBetas.Count, parameters.Betas.Count);

@@ -3,6 +3,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Anthropic.Core;
 using Anthropic.Models;
+using Anthropic.Models.Files;
 using Anthropic.Models.Skills;
 using Anthropic.Services.Skills;
 
@@ -37,6 +38,7 @@ public interface ISkillService
     /// <exception cref="AnthropicCmekKeyDisabledException"/>
     /// <exception cref="AnthropicCmekKeyNetworkBlockedException"/>
     /// <exception cref="AnthropicOrganizationOnHoldException"/>
+    /// <exception cref="AnthropicStorageQuotaExceededException"/>
     /// <exception cref="AnthropicCmekContextUnavailableException"/>
     Task<Skill> Create(SkillCreateParams parameters, CancellationToken cancellationToken = default);
 

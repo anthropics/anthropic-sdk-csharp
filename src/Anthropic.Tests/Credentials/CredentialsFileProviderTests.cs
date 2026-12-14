@@ -687,7 +687,7 @@ public class CredentialsFileProviderTests : IDisposable
     private class FakeHandler : HttpMessageHandler
     {
         private readonly Func<HttpRequestMessage, Task<HttpResponseMessage>> _handler;
-        public List<HttpRequestMessage> Requests { get; } = new();
+        public List<HttpRequestMessage> Requests { get; } = [];
 
         public FakeHandler(Func<HttpRequestMessage, Task<HttpResponseMessage>> handler)
         {

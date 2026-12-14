@@ -73,7 +73,7 @@ public class BetaMcpToolsetTest : TestBase
         {
             Assert.True(model.Configs.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, model.Configs[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedDefaultConfig, model.DefaultConfig);
         Assert.NotNull(model.Tools);
@@ -195,7 +195,7 @@ public class BetaMcpToolsetTest : TestBase
         {
             Assert.True(deserialized.Configs.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, deserialized.Configs[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedDefaultConfig, deserialized.DefaultConfig);
         Assert.NotNull(deserialized.Tools);

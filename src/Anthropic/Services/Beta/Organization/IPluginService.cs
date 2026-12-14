@@ -3,9 +3,9 @@ using System.Threading;
 using System.Threading.Tasks;
 using Anthropic.Core;
 using Anthropic.Models;
-using Anthropic.Models.Beta;
-using Anthropic.Models.Beta.Organization.Plugins;
+using Anthropic.Models.Organization.Plugins;
 using Anthropic.Services.Beta.Organization.Plugins;
+using Plugins = Anthropic.Models.Beta.Organization.Plugins;
 
 namespace Anthropic.Services.Beta.Organization;
 
@@ -66,21 +66,21 @@ public interface IPluginService
     ///
     /// <para>**Accepted credentials:** an Admin API key with the `write:plugins` scope.</para>
     ///
-    /// <para>Every request must include the beta header `anthropic-beta:
-    /// ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the
-    /// endpoint did not exist. The Plugins API is in beta and is available to Claude
-    /// Enterprise organizations only. It is not available to Claude Platform (Claude
-    /// Console) organizations, or to organizations with HIPAA readiness enabled.</para>
+    /// <para>The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not
+    /// required. A request without it must send `anthropic-version`. The Plugins API is
+    /// available to Claude Enterprise organizations only. It is not available to Claude
+    /// Platform (Claude Console) organizations, or to organizations with HIPAA
+    /// readiness enabled.</para>
     /// </summary>
     /// <exception cref="AnthropicCmekKeyDisabledException"/>
     /// <exception cref="AnthropicCmekKeyNetworkBlockedException"/>
-    /// <exception cref="AnthropicBetaUnsupportedCharsetException"/>
+    /// <exception cref="AnthropicUnsupportedCharsetException"/>
     /// <exception cref="AnthropicSandboxEgressRestrictedException"/>
-    /// <exception cref="AnthropicBetaPluginNameTakenException"/>
-    /// <exception cref="AnthropicBetaSkillNameTakenException"/>
-    /// <exception cref="AnthropicBetaRegistrationPendingException"/>
-    Task<BetaPlugin> Create(
-        PluginCreateParams parameters,
+    /// <exception cref="AnthropicPluginNameTakenException"/>
+    /// <exception cref="AnthropicSkillNameTakenException"/>
+    /// <exception cref="AnthropicRegistrationPendingException"/>
+    Task<Plugins::BetaPlugin> Create(
+        Plugins::PluginCreateParams parameters,
         CancellationToken cancellationToken = default
     );
 
@@ -91,21 +91,21 @@ public interface IPluginService
     /// `read:org_audit` scope, or a Compliance Access Key with the
     /// `read:compliance_org_data` scope.</para>
     ///
-    /// <para>Every request must include the beta header `anthropic-beta:
-    /// ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the
-    /// endpoint did not exist. The Plugins API is in beta and is available to Claude
-    /// Enterprise organizations only. It is not available to Claude Platform (Claude
-    /// Console) organizations, or to organizations with HIPAA readiness enabled.</para>
+    /// <para>The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not
+    /// required. A request without it must send `anthropic-version`. The Plugins API is
+    /// available to Claude Enterprise organizations only. It is not available to Claude
+    /// Platform (Claude Console) organizations, or to organizations with HIPAA
+    /// readiness enabled.</para>
     /// </summary>
-    Task<BetaPlugin> Retrieve(
-        PluginRetrieveParams parameters,
+    Task<Plugins::BetaPlugin> Retrieve(
+        Plugins::PluginRetrieveParams parameters,
         CancellationToken cancellationToken = default
     );
 
-    /// <inheritdoc cref="Retrieve(PluginRetrieveParams, CancellationToken)"/>
-    Task<BetaPlugin> Retrieve(
+    /// <inheritdoc cref="Retrieve(Plugins::PluginRetrieveParams, CancellationToken)"/>
+    Task<Plugins::BetaPlugin> Retrieve(
         string pluginID,
-        PluginRetrieveParams? parameters = null,
+        Plugins::PluginRetrieveParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 
@@ -142,27 +142,27 @@ public interface IPluginService
     ///
     /// <para>**Accepted credentials:** an Admin API key with the `write:plugins` scope.</para>
     ///
-    /// <para>Every request must include the beta header `anthropic-beta:
-    /// ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the
-    /// endpoint did not exist. The Plugins API is in beta and is available to Claude
-    /// Enterprise organizations only. It is not available to Claude Platform (Claude
-    /// Console) organizations, or to organizations with HIPAA readiness enabled.</para>
+    /// <para>The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not
+    /// required. A request without it must send `anthropic-version`. The Plugins API is
+    /// available to Claude Enterprise organizations only. It is not available to Claude
+    /// Platform (Claude Console) organizations, or to organizations with HIPAA
+    /// readiness enabled.</para>
     /// </summary>
     /// <exception cref="AnthropicCmekKeyDisabledException"/>
     /// <exception cref="AnthropicCmekKeyNetworkBlockedException"/>
-    /// <exception cref="AnthropicBetaScanFailedException"/>
+    /// <exception cref="AnthropicScanFailedException"/>
     /// <exception cref="AnthropicSandboxEgressRestrictedException"/>
-    /// <exception cref="AnthropicBetaScanPendingException"/>
-    /// <exception cref="AnthropicBetaSkillNameTakenException"/>
-    Task<BetaPlugin> Update(
-        PluginUpdateParams parameters,
+    /// <exception cref="AnthropicScanPendingException"/>
+    /// <exception cref="AnthropicSkillNameTakenException"/>
+    Task<Plugins::BetaPlugin> Update(
+        Plugins::PluginUpdateParams parameters,
         CancellationToken cancellationToken = default
     );
 
-    /// <inheritdoc cref="Update(PluginUpdateParams, CancellationToken)"/>
-    Task<BetaPlugin> Update(
+    /// <inheritdoc cref="Update(Plugins::PluginUpdateParams, CancellationToken)"/>
+    Task<Plugins::BetaPlugin> Update(
         string pluginID,
-        PluginUpdateParams parameters,
+        Plugins::PluginUpdateParams parameters,
         CancellationToken cancellationToken = default
     );
 
@@ -180,14 +180,14 @@ public interface IPluginService
     /// `read:org_audit` scope, or a Compliance Access Key with the
     /// `read:compliance_org_data` scope.</para>
     ///
-    /// <para>Every request must include the beta header `anthropic-beta:
-    /// ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the
-    /// endpoint did not exist. The Plugins API is in beta and is available to Claude
-    /// Enterprise organizations only. It is not available to Claude Platform (Claude
-    /// Console) organizations, or to organizations with HIPAA readiness enabled.</para>
+    /// <para>The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not
+    /// required. A request without it must send `anthropic-version`. The Plugins API is
+    /// available to Claude Enterprise organizations only. It is not available to Claude
+    /// Platform (Claude Console) organizations, or to organizations with HIPAA
+    /// readiness enabled.</para>
     /// </summary>
-    Task<PluginListPage> List(
-        PluginListParams? parameters = null,
+    Task<Plugins::PluginListPage> List(
+        Plugins::PluginListParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 
@@ -209,23 +209,23 @@ public interface IPluginService
     ///
     /// <para>**Accepted credentials:** an Admin API key with the `write:plugins` scope.</para>
     ///
-    /// <para>Every request must include the beta header `anthropic-beta:
-    /// ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the
-    /// endpoint did not exist. The Plugins API is in beta and is available to Claude
-    /// Enterprise organizations only. It is not available to Claude Platform (Claude
-    /// Console) organizations, or to organizations with HIPAA readiness enabled.</para>
+    /// <para>The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not
+    /// required. A request without it must send `anthropic-version`. The Plugins API is
+    /// available to Claude Enterprise organizations only. It is not available to Claude
+    /// Platform (Claude Console) organizations, or to organizations with HIPAA
+    /// readiness enabled.</para>
     /// </summary>
     /// <exception cref="AnthropicCmekKeyDisabledException"/>
     /// <exception cref="AnthropicSandboxEgressRestrictedException"/>
-    Task<BetaDeletedPlugin> Delete(
-        PluginDeleteParams parameters,
+    Task<Plugins::BetaDeletedPlugin> Delete(
+        Plugins::PluginDeleteParams parameters,
         CancellationToken cancellationToken = default
     );
 
-    /// <inheritdoc cref="Delete(PluginDeleteParams, CancellationToken)"/>
-    Task<BetaDeletedPlugin> Delete(
+    /// <inheritdoc cref="Delete(Plugins::PluginDeleteParams, CancellationToken)"/>
+    Task<Plugins::BetaDeletedPlugin> Delete(
         string pluginID,
-        PluginDeleteParams? parameters = null,
+        Plugins::PluginDeleteParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 }
@@ -251,67 +251,67 @@ public interface IPluginServiceWithRawResponse
 
     /// <summary>
     /// Returns a raw HTTP response for <c>post /v1/organizations/plugins</c>, but is otherwise the
-    /// same as <see cref="IPluginService.Create(PluginCreateParams, CancellationToken)"/>.
+    /// same as <see cref="IPluginService.Create(Plugins::PluginCreateParams, CancellationToken)"/>.
     /// </summary>
-    Task<HttpResponse<BetaPlugin>> Create(
-        PluginCreateParams parameters,
+    Task<HttpResponse<Plugins::BetaPlugin>> Create(
+        Plugins::PluginCreateParams parameters,
         CancellationToken cancellationToken = default
     );
 
     /// <summary>
     /// Returns a raw HTTP response for <c>get /v1/organizations/plugins/{plugin_id}</c>, but is otherwise the
-    /// same as <see cref="IPluginService.Retrieve(PluginRetrieveParams, CancellationToken)"/>.
+    /// same as <see cref="IPluginService.Retrieve(Plugins::PluginRetrieveParams, CancellationToken)"/>.
     /// </summary>
-    Task<HttpResponse<BetaPlugin>> Retrieve(
-        PluginRetrieveParams parameters,
+    Task<HttpResponse<Plugins::BetaPlugin>> Retrieve(
+        Plugins::PluginRetrieveParams parameters,
         CancellationToken cancellationToken = default
     );
 
-    /// <inheritdoc cref="Retrieve(PluginRetrieveParams, CancellationToken)"/>
-    Task<HttpResponse<BetaPlugin>> Retrieve(
+    /// <inheritdoc cref="Retrieve(Plugins::PluginRetrieveParams, CancellationToken)"/>
+    Task<HttpResponse<Plugins::BetaPlugin>> Retrieve(
         string pluginID,
-        PluginRetrieveParams? parameters = null,
+        Plugins::PluginRetrieveParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 
     /// <summary>
     /// Returns a raw HTTP response for <c>post /v1/organizations/plugins/{plugin_id}</c>, but is otherwise the
-    /// same as <see cref="IPluginService.Update(PluginUpdateParams, CancellationToken)"/>.
+    /// same as <see cref="IPluginService.Update(Plugins::PluginUpdateParams, CancellationToken)"/>.
     /// </summary>
-    Task<HttpResponse<BetaPlugin>> Update(
-        PluginUpdateParams parameters,
+    Task<HttpResponse<Plugins::BetaPlugin>> Update(
+        Plugins::PluginUpdateParams parameters,
         CancellationToken cancellationToken = default
     );
 
-    /// <inheritdoc cref="Update(PluginUpdateParams, CancellationToken)"/>
-    Task<HttpResponse<BetaPlugin>> Update(
+    /// <inheritdoc cref="Update(Plugins::PluginUpdateParams, CancellationToken)"/>
+    Task<HttpResponse<Plugins::BetaPlugin>> Update(
         string pluginID,
-        PluginUpdateParams parameters,
+        Plugins::PluginUpdateParams parameters,
         CancellationToken cancellationToken = default
     );
 
     /// <summary>
     /// Returns a raw HTTP response for <c>get /v1/organizations/plugins</c>, but is otherwise the
-    /// same as <see cref="IPluginService.List(PluginListParams?, CancellationToken)"/>.
+    /// same as <see cref="IPluginService.List(Plugins::PluginListParams?, CancellationToken)"/>.
     /// </summary>
-    Task<HttpResponse<PluginListPage>> List(
-        PluginListParams? parameters = null,
+    Task<HttpResponse<Plugins::PluginListPage>> List(
+        Plugins::PluginListParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 
     /// <summary>
     /// Returns a raw HTTP response for <c>delete /v1/organizations/plugins/{plugin_id}</c>, but is otherwise the
-    /// same as <see cref="IPluginService.Delete(PluginDeleteParams, CancellationToken)"/>.
+    /// same as <see cref="IPluginService.Delete(Plugins::PluginDeleteParams, CancellationToken)"/>.
     /// </summary>
-    Task<HttpResponse<BetaDeletedPlugin>> Delete(
-        PluginDeleteParams parameters,
+    Task<HttpResponse<Plugins::BetaDeletedPlugin>> Delete(
+        Plugins::PluginDeleteParams parameters,
         CancellationToken cancellationToken = default
     );
 
-    /// <inheritdoc cref="Delete(PluginDeleteParams, CancellationToken)"/>
-    Task<HttpResponse<BetaDeletedPlugin>> Delete(
+    /// <inheritdoc cref="Delete(Plugins::PluginDeleteParams, CancellationToken)"/>
+    Task<HttpResponse<Plugins::BetaDeletedPlugin>> Delete(
         string pluginID,
-        PluginDeleteParams? parameters = null,
+        Plugins::PluginDeleteParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 }

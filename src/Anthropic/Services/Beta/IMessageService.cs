@@ -4,6 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Anthropic.Core;
 using Anthropic.Models;
+using Anthropic.Models.Beta;
 using Anthropic.Models.Messages;
 using Anthropic.Models.Skills;
 using Anthropic.Models.UserProfiles;
@@ -59,6 +60,7 @@ public interface IMessageService
     /// <exception cref="AnthropicCompactionToolChangesMismatchException"/>
     /// <exception cref="AnthropicImageDimensionsTooLargeException"/>
     /// <exception cref="AnthropicInferenceGeoRequiredException"/>
+    /// <exception cref="AnthropicBetaMcpServerNameInvalidException"/>
     /// <exception cref="AnthropicMediaDownloadFailedException"/>
     /// <exception cref="AnthropicMediaProcessingFailedException"/>
     /// <exception cref="AnthropicOrganizationOnHoldException"/>
@@ -117,6 +119,7 @@ public interface IMessageService
     /// <exception cref="AnthropicCompactionToolChangesMismatchException"/>
     /// <exception cref="AnthropicImageDimensionsTooLargeException"/>
     /// <exception cref="AnthropicInferenceGeoRequiredException"/>
+    /// <exception cref="AnthropicBetaMcpServerNameInvalidException"/>
     /// <exception cref="AnthropicMediaDownloadFailedException"/>
     /// <exception cref="AnthropicMediaProcessingFailedException"/>
     /// <exception cref="AnthropicOrganizationOnHoldException"/>
@@ -168,6 +171,7 @@ public interface IMessageService
     /// <exception cref="AnthropicCompactionSignatureInvalidException"/>
     /// <exception cref="AnthropicCompactionToolChangesMismatchException"/>
     /// <exception cref="AnthropicDocumentTextLimitExceededException"/>
+    /// <exception cref="AnthropicBetaMcpServerNameInvalidException"/>
     /// <exception cref="AnthropicMediaProcessingFailedException"/>
     /// <exception cref="AnthropicOrganizationOnHoldException"/>
     /// <exception cref="AnthropicOrganizationUrlFetchDisabledException"/>

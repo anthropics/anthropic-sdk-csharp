@@ -69,6 +69,24 @@ public interface IApiKeyService
         ApiKeyListParams? parameters = null,
         CancellationToken cancellationToken = default
     );
+
+    /// <summary>
+    /// Only an Admin API key can be deleted. Archive any other API key instead.
+    ///
+    /// <para>Requires an API key that acts as a user or service account.</para>
+    /// </summary>
+    /// <exception cref="AnthropicSandboxEgressRestrictedException"/>
+    Task<DeletedApiKey> Delete(
+        ApiKeyDeleteParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="Delete(ApiKeyDeleteParams, CancellationToken)"/>
+    Task<DeletedApiKey> Delete(
+        string apiKeyID,
+        ApiKeyDeleteParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
 }
 
 /// <summary>
@@ -122,6 +140,22 @@ public interface IApiKeyServiceWithRawResponse
     /// </summary>
     Task<HttpResponse<ApiKeyListPage>> List(
         ApiKeyListParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>delete /v1/organizations/api_keys/{api_key_id}</c>, but is otherwise the
+    /// same as <see cref="IApiKeyService.Delete(ApiKeyDeleteParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<DeletedApiKey>> Delete(
+        ApiKeyDeleteParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="Delete(ApiKeyDeleteParams, CancellationToken)"/>
+    Task<HttpResponse<DeletedApiKey>> Delete(
+        string apiKeyID,
+        ApiKeyDeleteParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 }

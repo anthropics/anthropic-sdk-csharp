@@ -28,6 +28,42 @@ public interface IInstallationSettingService
     IInstallationSettingService WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     /// <summary>
+    /// Set or change an organization-owned Plugin's installation setting for the whole
+    /// organization or for one RBAC Group.
+    ///
+    /// <para>Writing the value a target already holds of its own changes nothing.</para>
+    ///
+    /// <para>A member-owned Plugin has shares instead of installation settings, so this
+    /// path returns 404 for one.</para>
+    ///
+    /// <para>Send a Plugin's installation-setting writes one at a time. If several
+    /// writes for the same Plugin arrive at the same time, the server handles them one
+    /// after another and can answer some of them with `503` instead of applying them.
+    /// That `503` carries `x-should-retry: true`, and the write is safe to repeat: wait
+    /// a second or two, then send it again.</para>
+    ///
+    /// <para>**Accepted credentials:** an Admin API key with the `write:plugins` scope.</para>
+    ///
+    /// <para>The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not
+    /// required. A request without it must send `anthropic-version`. The Plugins API is
+    /// available to Claude Enterprise organizations only. It is not available to Claude
+    /// Platform (Claude Console) organizations, or to organizations with HIPAA
+    /// readiness enabled.</para>
+    /// </summary>
+    /// <exception cref="AnthropicSandboxEgressRestrictedException"/>
+    Task<BetaPluginInstallationSetting> Update(
+        InstallationSettingUpdateParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="Update(InstallationSettingUpdateParams, CancellationToken)"/>
+    Task<BetaPluginInstallationSetting> Update(
+        string target,
+        InstallationSettingUpdateParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// List an organization-owned Plugin's installation settings, which say which
     /// members it is for, most recently created first.
     ///
@@ -40,11 +76,11 @@ public interface IInstallationSettingService
     /// `read:org_audit` scope, or a Compliance Access Key with the
     /// `read:compliance_org_data` scope.</para>
     ///
-    /// <para>Every request must include the beta header `anthropic-beta:
-    /// ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the
-    /// endpoint did not exist. The Plugins API is in beta and is available to Claude
-    /// Enterprise organizations only. It is not available to Claude Platform (Claude
-    /// Console) organizations, or to organizations with HIPAA readiness enabled.</para>
+    /// <para>The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not
+    /// required. A request without it must send `anthropic-version`. The Plugins API is
+    /// available to Claude Enterprise organizations only. It is not available to Claude
+    /// Platform (Claude Console) organizations, or to organizations with HIPAA
+    /// readiness enabled.</para>
     /// </summary>
     Task<InstallationSettingListPage> List(
         InstallationSettingListParams parameters,
@@ -80,11 +116,11 @@ public interface IInstallationSettingService
     ///
     /// <para>**Accepted credentials:** an Admin API key with the `write:plugins` scope.</para>
     ///
-    /// <para>Every request must include the beta header `anthropic-beta:
-    /// ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the
-    /// endpoint did not exist. The Plugins API is in beta and is available to Claude
-    /// Enterprise organizations only. It is not available to Claude Platform (Claude
-    /// Console) organizations, or to organizations with HIPAA readiness enabled.</para>
+    /// <para>The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not
+    /// required. A request without it must send `anthropic-version`. The Plugins API is
+    /// available to Claude Enterprise organizations only. It is not available to Claude
+    /// Platform (Claude Console) organizations, or to organizations with HIPAA
+    /// readiness enabled.</para>
     /// </summary>
     /// <exception cref="AnthropicSandboxEgressRestrictedException"/>
     Task<BetaDeletedPluginInstallationSetting> Remove(
@@ -96,42 +132,6 @@ public interface IInstallationSettingService
     Task<BetaDeletedPluginInstallationSetting> Remove(
         string target,
         InstallationSettingRemoveParams parameters,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>
-    /// Set or change an organization-owned Plugin's installation setting for the whole
-    /// organization or for one RBAC Group.
-    ///
-    /// <para>Writing the value a target already holds of its own changes nothing.</para>
-    ///
-    /// <para>A member-owned Plugin has shares instead of installation settings, so this
-    /// path returns 404 for one.</para>
-    ///
-    /// <para>Send a Plugin's installation-setting writes one at a time. If several
-    /// writes for the same Plugin arrive at the same time, the server handles them one
-    /// after another and can answer some of them with `503` instead of applying them.
-    /// That `503` carries `x-should-retry: true`, and the write is safe to repeat: wait
-    /// a second or two, then send it again.</para>
-    ///
-    /// <para>**Accepted credentials:** an Admin API key with the `write:plugins` scope.</para>
-    ///
-    /// <para>Every request must include the beta header `anthropic-beta:
-    /// ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the
-    /// endpoint did not exist. The Plugins API is in beta and is available to Claude
-    /// Enterprise organizations only. It is not available to Claude Platform (Claude
-    /// Console) organizations, or to organizations with HIPAA readiness enabled.</para>
-    /// </summary>
-    /// <exception cref="AnthropicSandboxEgressRestrictedException"/>
-    Task<BetaPluginInstallationSetting> Set(
-        InstallationSettingSetParams parameters,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <inheritdoc cref="Set(InstallationSettingSetParams, CancellationToken)"/>
-    Task<BetaPluginInstallationSetting> Set(
-        string target,
-        InstallationSettingSetParams parameters,
         CancellationToken cancellationToken = default
     );
 }
@@ -149,6 +149,22 @@ public interface IInstallationSettingServiceWithRawResponse
     /// </summary>
     IInstallationSettingServiceWithRawResponse WithOptions(
         Func<ClientOptions, ClientOptions> modifier
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>post /v1/organizations/plugins/{plugin_id}/installation_settings/{target}</c>, but is otherwise the
+    /// same as <see cref="IInstallationSettingService.Update(InstallationSettingUpdateParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<BetaPluginInstallationSetting>> Update(
+        InstallationSettingUpdateParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="Update(InstallationSettingUpdateParams, CancellationToken)"/>
+    Task<HttpResponse<BetaPluginInstallationSetting>> Update(
+        string target,
+        InstallationSettingUpdateParams parameters,
+        CancellationToken cancellationToken = default
     );
 
     /// <summary>
@@ -180,22 +196,6 @@ public interface IInstallationSettingServiceWithRawResponse
     Task<HttpResponse<BetaDeletedPluginInstallationSetting>> Remove(
         string target,
         InstallationSettingRemoveParams parameters,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>
-    /// Returns a raw HTTP response for <c>post /v1/organizations/plugins/{plugin_id}/installation_settings/{target}</c>, but is otherwise the
-    /// same as <see cref="IInstallationSettingService.Set(InstallationSettingSetParams, CancellationToken)"/>.
-    /// </summary>
-    Task<HttpResponse<BetaPluginInstallationSetting>> Set(
-        InstallationSettingSetParams parameters,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <inheritdoc cref="Set(InstallationSettingSetParams, CancellationToken)"/>
-    Task<HttpResponse<BetaPluginInstallationSetting>> Set(
-        string target,
-        InstallationSettingSetParams parameters,
         CancellationToken cancellationToken = default
     );
 }

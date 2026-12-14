@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -14,6 +15,7 @@ public sealed record class UserRemoveResponse : JsonModel
     /// <summary>
     /// ID of the User.
     /// </summary>
+    [Obsolete("Use `user_id` instead; `id` always has the same value.")]
     public required string ID
     {
         get
@@ -39,6 +41,19 @@ public sealed record class UserRemoveResponse : JsonModel
         init { this._rawData.Set("type", value); }
     }
 
+    /// <summary>
+    /// ID of the User.
+    /// </summary>
+    public required string UserID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("user_id");
+        }
+        init { this._rawData.Set("user_id", value); }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -47,8 +62,10 @@ public sealed record class UserRemoveResponse : JsonModel
         {
             throw new AnthropicInvalidDataException("Invalid value given for constant");
         }
+        _ = this.UserID;
     }
 
+    [Obsolete("Required properties are deprecated: id")]
     public UserRemoveResponse()
     {
         this.Type = JsonSerializer.SerializeToElement("user_deleted");
@@ -56,10 +73,12 @@ public sealed record class UserRemoveResponse : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
+    [Obsolete("Required properties are deprecated: id")]
     public UserRemoveResponse(UserRemoveResponse userRemoveResponse)
         : base(userRemoveResponse) { }
 #pragma warning restore CS8618
 
+    [Obsolete("Required properties are deprecated: id")]
     public UserRemoveResponse(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
@@ -68,6 +87,7 @@ public sealed record class UserRemoveResponse : JsonModel
     }
 
 #pragma warning disable CS8618
+    [Obsolete("Required properties are deprecated: id")]
     [SetsRequiredMembers]
     UserRemoveResponse(FrozenDictionary<string, JsonElement> rawData)
     {
@@ -81,13 +101,6 @@ public sealed record class UserRemoveResponse : JsonModel
     )
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
-
-    [SetsRequiredMembers]
-    public UserRemoveResponse(string id)
-        : this()
-    {
-        this.ID = id;
     }
 }
 

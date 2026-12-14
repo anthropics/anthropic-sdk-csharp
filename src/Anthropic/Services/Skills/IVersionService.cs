@@ -3,6 +3,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Anthropic.Core;
 using Anthropic.Models;
+using Anthropic.Models.Files;
 using Anthropic.Models.Skills.Versions;
 
 namespace Anthropic.Services.Skills;
@@ -34,6 +35,7 @@ public interface IVersionService
     /// <exception cref="AnthropicCmekKeyDisabledException"/>
     /// <exception cref="AnthropicCmekKeyNetworkBlockedException"/>
     /// <exception cref="AnthropicOrganizationOnHoldException"/>
+    /// <exception cref="AnthropicStorageQuotaExceededException"/>
     /// <exception cref="AnthropicCmekContextUnavailableException"/>
     Task<SkillVersion> Create(
         VersionCreateParams parameters,

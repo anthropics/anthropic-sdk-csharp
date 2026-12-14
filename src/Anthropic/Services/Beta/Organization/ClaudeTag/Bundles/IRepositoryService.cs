@@ -29,10 +29,9 @@ public interface IRepositoryService
     IRepositoryService WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     /// <summary>
-    /// Get the GitHub repositories a Bundle grants Claude read and write access to, by
-    /// their current names. Read-only access, access to a personal account's
-    /// repositories, and access that Claude's GitHub App cannot use now are not
-    /// returned.
+    /// Get the GitHub repositories a Bundle grants Claude write access or read-only
+    /// access to, by their current names. Access to a personal account's repositories
+    /// and access that Claude's GitHub App cannot use now are not returned.
     /// </summary>
     /// <exception cref="AnthropicBetaApiKeyScopeMissingException"/>
     /// <exception cref="AnthropicBetaClaudeTagWritesNotEnabledException"/>
@@ -51,13 +50,14 @@ public interface IRepositoryService
     );
 
     /// <summary>
-    /// Replace the GitHub repositories a Bundle grants Claude read and write access to.
-    /// `repositories` left out changes nothing, and null or an empty list clears them.
-    /// An entry the Bundle does not hold must be available to the organization. Access
-    /// that a read does not return is left as it is, except that adding `owner/*`
-    /// removes access to a repository that Claude's GitHub App no longer reaches in
-    /// that GitHub organization. The later of two updates wins. Some Bundles are
-    /// managed in claude.ai, and an update of one returns 400.
+    /// Replace the GitHub repositories a Bundle grants Claude write access or read-only
+    /// access to. A list left out is unchanged, and null or an empty list clears it. To
+    /// move a repository from one list to the other, send both lists. An entry the list
+    /// does not hold must be available to the organization. Access that a read does not
+    /// return is left as it is, except that adding `owner/*` removes access to a
+    /// repository that Claude's GitHub App no longer reaches in that GitHub
+    /// organization. The later of two updates wins. Some Bundles are managed in
+    /// claude.ai, and an update of one returns 400.
     /// </summary>
     /// <exception cref="AnthropicBetaBundleAttachmentNotSupportedException"/>
     /// <exception cref="AnthropicBetaBundleOnCallException"/>
@@ -67,6 +67,7 @@ public interface IRepositoryService
     /// <exception cref="AnthropicBetaRepositoryNotAvailableException"/>
     /// <exception cref="AnthropicBetaRepositoryReadOnlyException"/>
     /// <exception cref="AnthropicBetaRepositoryRenamedException"/>
+    /// <exception cref="AnthropicBetaRepositoryWritableException"/>
     /// <exception cref="AnthropicBetaApiKeyScopeMissingException"/>
     /// <exception cref="AnthropicBetaClaudeTagWritesNotEnabledException"/>
     /// <exception cref="AnthropicBetaComplianceConfigurationRestrictedException"/>

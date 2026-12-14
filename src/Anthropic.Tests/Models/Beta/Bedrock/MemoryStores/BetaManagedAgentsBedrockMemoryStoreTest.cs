@@ -40,7 +40,7 @@ public class BetaManagedAgentsBedrockMemoryStoreTest : TestBase
             RoleID = "AROAEXAMPLEID",
         };
         string expectedDescription = "Per-user preferences and project context.";
-        Dictionary<string, string> expectedMetadata = new();
+        Dictionary<string, string> expectedMetadata = [];
         string expectedName = "User Preferences";
         JsonElement expectedType = JsonSerializer.SerializeToElement("memory_store");
         DateTimeOffset expectedUpdatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z");
@@ -56,7 +56,7 @@ public class BetaManagedAgentsBedrockMemoryStoreTest : TestBase
         {
             Assert.True(model.Metadata.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, model.Metadata[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedName, model.Name);
         Assert.Null(model.ResourceArn);
@@ -132,7 +132,7 @@ public class BetaManagedAgentsBedrockMemoryStoreTest : TestBase
             RoleID = "AROAEXAMPLEID",
         };
         string expectedDescription = "Per-user preferences and project context.";
-        Dictionary<string, string> expectedMetadata = new();
+        Dictionary<string, string> expectedMetadata = [];
         string expectedName = "User Preferences";
         JsonElement expectedType = JsonSerializer.SerializeToElement("memory_store");
         DateTimeOffset expectedUpdatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z");
@@ -148,7 +148,7 @@ public class BetaManagedAgentsBedrockMemoryStoreTest : TestBase
         {
             Assert.True(deserialized.Metadata.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, deserialized.Metadata[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedName, deserialized.Name);
         Assert.Null(deserialized.ResourceArn);

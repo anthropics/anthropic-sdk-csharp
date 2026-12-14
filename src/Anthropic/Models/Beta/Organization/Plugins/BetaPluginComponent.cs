@@ -43,14 +43,12 @@ public sealed record class BetaPluginComponent : JsonModel
     /// <summary>
     /// The kind of component.
     /// </summary>
-    public required ApiEnum<string, global::Anthropic.Models.Beta.Organization.Plugins.Type> Type
+    public required ApiEnum<string, Type> Type
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<
-                ApiEnum<string, global::Anthropic.Models.Beta.Organization.Plugins.Type>
-            >("type");
+            return this._rawData.GetNotNullClass<ApiEnum<string, Type>>("type");
         }
         init { this._rawData.Set("type", value); }
     }
@@ -114,9 +112,9 @@ public enum Type
     Skill = 5,
 }
 
-sealed class TypeConverter : JsonConverter<global::Anthropic.Models.Beta.Organization.Plugins.Type>
+sealed class TypeConverter : JsonConverter<Type>
 {
-    public override global::Anthropic.Models.Beta.Organization.Plugins.Type Read(
+    public override Type Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -130,15 +128,11 @@ sealed class TypeConverter : JsonConverter<global::Anthropic.Models.Beta.Organiz
             "hook" => global::Anthropic.Models.Beta.Organization.Plugins.Type.Hook,
             "mcp_server" => global::Anthropic.Models.Beta.Organization.Plugins.Type.McpServer,
             "skill" => global::Anthropic.Models.Beta.Organization.Plugins.Type.Skill,
-            _ => (global::Anthropic.Models.Beta.Organization.Plugins.Type)(-1),
+            _ => (Type)(-1),
         };
     }
 
-    public override void Write(
-        Utf8JsonWriter writer,
-        global::Anthropic.Models.Beta.Organization.Plugins.Type value,
-        JsonSerializerOptions options
-    )
+    public override void Write(Utf8JsonWriter writer, Type value, JsonSerializerOptions options)
     {
         JsonSerializer.Serialize(
             writer,

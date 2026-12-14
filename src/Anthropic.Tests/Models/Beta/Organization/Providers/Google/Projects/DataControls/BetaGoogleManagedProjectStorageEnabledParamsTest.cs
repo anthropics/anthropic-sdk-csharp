@@ -37,7 +37,7 @@ public class BetaGoogleManagedProjectStorageEnabledParamsTest : TestBase
         {
             Assert.True(model.Buckets.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, model.Buckets[item.Key]);
+            Assert.Equal(item.Value, value);
         }
     }
 
@@ -101,7 +101,7 @@ public class BetaGoogleManagedProjectStorageEnabledParamsTest : TestBase
         {
             Assert.True(deserialized.Buckets.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, deserialized.Buckets[item.Key]);
+            Assert.Equal(item.Value, value);
         }
     }
 

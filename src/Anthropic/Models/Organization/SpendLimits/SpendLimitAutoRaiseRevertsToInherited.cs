@@ -1,0 +1,89 @@
+using System.Collections.Frozen;
+using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using Anthropic.Core;
+using Anthropic.Exceptions;
+
+namespace Anthropic.Models.Organization.SpendLimits;
+
+/// <summary>
+/// The member had no per-user limit for this period before the raise. The revert
+/// removes this limit, and any inherited limit applies again.
+/// </summary>
+[JsonConverter(
+    typeof(JsonModelConverter<
+        SpendLimitAutoRaiseRevertsToInherited,
+        SpendLimitAutoRaiseRevertsToInheritedFromRaw
+    >)
+)]
+public sealed record class SpendLimitAutoRaiseRevertsToInherited : JsonModel
+{
+    /// <summary>
+    /// Always `inherited` for this variant.
+    /// </summary>
+    public JsonElement Type
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<JsonElement>("type");
+        }
+        init { this._rawData.Set("type", value); }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        if (!JsonElement.DeepEquals(this.Type, JsonSerializer.SerializeToElement("inherited")))
+        {
+            throw new AnthropicInvalidDataException("Invalid value given for constant");
+        }
+    }
+
+    public SpendLimitAutoRaiseRevertsToInherited()
+    {
+        this.Type = JsonSerializer.SerializeToElement("inherited");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public SpendLimitAutoRaiseRevertsToInherited(
+        SpendLimitAutoRaiseRevertsToInherited spendLimitAutoRaiseRevertsToInherited
+    )
+        : base(spendLimitAutoRaiseRevertsToInherited) { }
+#pragma warning restore CS8618
+
+    public SpendLimitAutoRaiseRevertsToInherited(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+
+        this.Type = JsonSerializer.SerializeToElement("inherited");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    SpendLimitAutoRaiseRevertsToInherited(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="SpendLimitAutoRaiseRevertsToInheritedFromRaw.FromRawUnchecked"/>
+    public static SpendLimitAutoRaiseRevertsToInherited FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class SpendLimitAutoRaiseRevertsToInheritedFromRaw
+    : IFromRawJson<SpendLimitAutoRaiseRevertsToInherited>
+{
+    /// <inheritdoc/>
+    public SpendLimitAutoRaiseRevertsToInherited FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => SpendLimitAutoRaiseRevertsToInherited.FromRawUnchecked(rawData);
+}

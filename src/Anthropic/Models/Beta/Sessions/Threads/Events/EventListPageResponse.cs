@@ -5,7 +5,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Anthropic.Core;
-using Events = Anthropic.Models.Beta.Sessions.Events;
+using Anthropic.Models.Beta.Sessions.Events;
 
 namespace Anthropic.Models.Beta.Sessions.Threads.Events;
 
@@ -18,14 +18,14 @@ public sealed record class EventListPageResponse : JsonModel
     /// <summary>
     /// Events for the thread, ordered by `processed_at`.
     /// </summary>
-    public IReadOnlyList<Events::BetaManagedAgentsSessionEvent>? Data
+    public IReadOnlyList<BetaManagedAgentsSessionEvent>? Data
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<
-                ImmutableArray<Events::BetaManagedAgentsSessionEvent>
-            >("data");
+            return this._rawData.GetNullableStruct<ImmutableArray<BetaManagedAgentsSessionEvent>>(
+                "data"
+            );
         }
         init
         {
@@ -35,7 +35,7 @@ public sealed record class EventListPageResponse : JsonModel
                 return;
             }
 
-            this._rawData.Set<ImmutableArray<Events::BetaManagedAgentsSessionEvent>?>(
+            this._rawData.Set<ImmutableArray<BetaManagedAgentsSessionEvent>?>(
                 "data",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
             );

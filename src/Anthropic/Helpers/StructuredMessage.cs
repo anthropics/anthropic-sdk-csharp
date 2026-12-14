@@ -30,11 +30,17 @@ public sealed class StructuredMessage<T>
     /// <inheritdoc cref="Message.Container"/>
     public Container? Container => Message.Container;
 
+    /// <inheritdoc cref="Message.Diagnostics"/>
+    public Diagnostics? Diagnostics => Message.Diagnostics;
+
     /// <inheritdoc cref="Message.Model"/>
     public ApiEnum<string, Model> Model => Message.Model;
 
     /// <inheritdoc cref="Message.Role"/>
     public JsonElement Role => Message.Role;
+
+    /// <inheritdoc cref="Message.StopDetails"/>
+    public RefusalStopDetails? StopDetails => Message.StopDetails;
 
     /// <inheritdoc cref="Message.StopReason"/>
     public ApiEnum<string, StopReason>? StopReason => Message.StopReason;

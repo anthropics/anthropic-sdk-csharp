@@ -14,6 +14,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         value.Validate();
@@ -26,6 +27,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         value.Validate();
@@ -38,6 +40,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         value.Validate();
@@ -50,6 +53,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         value.Validate();
@@ -62,6 +66,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         value.Validate();
@@ -74,6 +79,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         value.Validate();
@@ -86,6 +92,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         value.Validate();
@@ -98,6 +105,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         value.Validate();
@@ -110,6 +118,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         value.Validate();
@@ -122,6 +131,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
             OrganizationID = "org_011CZkZZAe0sMna4vkBdtrfx",
+            SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
             WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
         };
         value.Validate();
@@ -134,6 +144,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         value.Validate();
@@ -146,6 +157,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             SessionThreadID = "session_thread_id",
             WorkspaceID = "workspace_id",
         };
@@ -159,6 +171,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             SessionThreadID = "session_thread_id",
             WorkspaceID = "workspace_id",
         };
@@ -172,6 +185,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             SessionThreadID = "session_thread_id",
             WorkspaceID = "workspace_id",
         };
@@ -185,6 +199,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
             OrganizationID = "org_011CZkZZAe0sMna4vkBdtrfx",
+            SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
             WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
         };
         value.Validate();
@@ -197,6 +212,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            VaultID = "vault_id",
             WorkspaceID = "workspace_id",
         };
         value.Validate();
@@ -209,6 +225,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            VaultID = "vault_id",
             WorkspaceID = "workspace_id",
         };
         value.Validate();
@@ -221,6 +238,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            VaultID = "vault_id",
             WorkspaceID = "workspace_id",
         };
         value.Validate();
@@ -233,6 +251,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            VaultCredentialID = "vault_credential_id",
             VaultID = "vault_id",
             WorkspaceID = "workspace_id",
         };
@@ -246,6 +265,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            VaultCredentialID = "vault_credential_id",
             VaultID = "vault_id",
             WorkspaceID = "workspace_id",
         };
@@ -259,6 +279,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            VaultCredentialID = "vault_credential_id",
             VaultID = "vault_id",
             WorkspaceID = "workspace_id",
         };
@@ -272,6 +293,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            VaultCredentialID = "vault_credential_id",
             VaultID = "vault_id",
             WorkspaceID = "workspace_id",
         };
@@ -285,6 +307,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         value.Validate();
@@ -296,6 +319,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookAgentCreatedEventData()
         {
             ID = "id",
+            AgentID = "agent_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -308,6 +332,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookAgentArchivedEventData()
         {
             ID = "id",
+            AgentID = "agent_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -320,6 +345,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookAgentDeletedEventData()
         {
             ID = "id",
+            AgentID = "agent_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -332,6 +358,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookDeploymentPausedEventData()
         {
             ID = "id",
+            DeploymentID = "deployment_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -344,6 +371,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookDeploymentRunFailedEventData()
         {
             ID = "id",
+            DeploymentRunID = "deployment_run_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -356,6 +384,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookDeploymentCreatedEventData()
         {
             ID = "id",
+            DeploymentID = "deployment_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -368,6 +397,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookDeploymentUpdatedEventData()
         {
             ID = "id",
+            DeploymentID = "deployment_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -380,6 +410,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookDeploymentUnpausedEventData()
         {
             ID = "id",
+            DeploymentID = "deployment_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -392,6 +423,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookAgentUpdatedEventData()
         {
             ID = "id",
+            AgentID = "agent_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -404,6 +436,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookDeploymentArchivedEventData()
         {
             ID = "id",
+            DeploymentID = "deployment_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -416,6 +449,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookDeploymentRunStartedEventData()
         {
             ID = "id",
+            DeploymentRunID = "deployment_run_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -428,6 +462,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookDeploymentDeletedEventData()
         {
             ID = "id",
+            DeploymentID = "deployment_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -440,6 +475,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookDeploymentRunSucceededEventData()
         {
             ID = "id",
+            DeploymentRunID = "deployment_run_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -452,6 +488,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookEnvironmentCreatedEventData()
         {
             ID = "id",
+            EnvironmentID = "environment_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -464,6 +501,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookEnvironmentUpdatedEventData()
         {
             ID = "id",
+            EnvironmentID = "environment_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -476,6 +514,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookEnvironmentArchivedEventData()
         {
             ID = "id",
+            EnvironmentID = "environment_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -488,6 +527,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookEnvironmentDeletedEventData()
         {
             ID = "id",
+            EnvironmentID = "environment_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -500,6 +540,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookMemoryStoreCreatedEventData()
         {
             ID = "id",
+            MemoryStoreID = "memory_store_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -512,6 +553,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookMemoryStoreArchivedEventData()
         {
             ID = "id",
+            MemoryStoreID = "memory_store_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -524,6 +566,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookMemoryStoreDeletedEventData()
         {
             ID = "id",
+            MemoryStoreID = "memory_store_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -537,6 +580,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         value.Validate();
@@ -550,6 +594,7 @@ public class BetaWebhookEventDataTest : TestBase
             ID = "id",
             EnforcementActionID = "enforcement_action_id",
             OrganizationID = "organization_id",
+            UserProfileID = "user_profile_id",
         };
         value.Validate();
     }
@@ -562,6 +607,7 @@ public class BetaWebhookEventDataTest : TestBase
             ID = "id",
             EnforcementActionID = "enforcement_action_id",
             OrganizationID = "organization_id",
+            UserProfileID = "user_profile_id",
         };
         value.Validate();
     }
@@ -573,6 +619,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            UserProfileID = "user_profile_id",
         };
         value.Validate();
     }
@@ -583,6 +630,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookExternalKeyFailedEventData()
         {
             ID = "id",
+            ExternalKeyID = "external_key_id",
             OrganizationID = "organization_id",
         };
         value.Validate();
@@ -594,6 +642,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookExternalKeyRecoveredEventData()
         {
             ID = "id",
+            ExternalKeyID = "external_key_id",
             OrganizationID = "organization_id",
         };
         value.Validate();
@@ -605,6 +654,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookExternalStorageFailedEventData()
         {
             ID = "id",
+            ExternalStorageID = "external_storage_id",
             OrganizationID = "organization_id",
         };
         value.Validate();
@@ -616,6 +666,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookExternalStorageRecoveredEventData()
         {
             ID = "id",
+            ExternalStorageID = "external_storage_id",
             OrganizationID = "organization_id",
         };
         value.Validate();
@@ -628,6 +679,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -646,6 +698,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -664,6 +717,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -682,6 +736,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -700,6 +755,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -718,6 +774,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -736,6 +793,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -754,6 +812,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -772,6 +831,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -790,6 +850,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
             OrganizationID = "org_011CZkZZAe0sMna4vkBdtrfx",
+            SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
             WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -808,6 +869,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -826,6 +888,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             SessionThreadID = "session_thread_id",
             WorkspaceID = "workspace_id",
         };
@@ -845,6 +908,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             SessionThreadID = "session_thread_id",
             WorkspaceID = "workspace_id",
         };
@@ -864,6 +928,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             SessionThreadID = "session_thread_id",
             WorkspaceID = "workspace_id",
         };
@@ -883,6 +948,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
             OrganizationID = "org_011CZkZZAe0sMna4vkBdtrfx",
+            SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
             WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -901,6 +967,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            VaultID = "vault_id",
             WorkspaceID = "workspace_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -919,6 +986,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            VaultID = "vault_id",
             WorkspaceID = "workspace_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -937,6 +1005,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            VaultID = "vault_id",
             WorkspaceID = "workspace_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -955,6 +1024,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            VaultCredentialID = "vault_credential_id",
             VaultID = "vault_id",
             WorkspaceID = "workspace_id",
         };
@@ -974,6 +1044,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            VaultCredentialID = "vault_credential_id",
             VaultID = "vault_id",
             WorkspaceID = "workspace_id",
         };
@@ -993,6 +1064,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            VaultCredentialID = "vault_credential_id",
             VaultID = "vault_id",
             WorkspaceID = "workspace_id",
         };
@@ -1012,6 +1084,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            VaultCredentialID = "vault_credential_id",
             VaultID = "vault_id",
             WorkspaceID = "workspace_id",
         };
@@ -1031,6 +1104,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -1048,6 +1122,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookAgentCreatedEventData()
         {
             ID = "id",
+            AgentID = "agent_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1066,6 +1141,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookAgentArchivedEventData()
         {
             ID = "id",
+            AgentID = "agent_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1084,6 +1160,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookAgentDeletedEventData()
         {
             ID = "id",
+            AgentID = "agent_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1102,6 +1179,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookDeploymentPausedEventData()
         {
             ID = "id",
+            DeploymentID = "deployment_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1120,6 +1198,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookDeploymentRunFailedEventData()
         {
             ID = "id",
+            DeploymentRunID = "deployment_run_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1138,6 +1217,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookDeploymentCreatedEventData()
         {
             ID = "id",
+            DeploymentID = "deployment_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1156,6 +1236,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookDeploymentUpdatedEventData()
         {
             ID = "id",
+            DeploymentID = "deployment_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1174,6 +1255,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookDeploymentUnpausedEventData()
         {
             ID = "id",
+            DeploymentID = "deployment_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1192,6 +1274,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookAgentUpdatedEventData()
         {
             ID = "id",
+            AgentID = "agent_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1210,6 +1293,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookDeploymentArchivedEventData()
         {
             ID = "id",
+            DeploymentID = "deployment_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1228,6 +1312,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookDeploymentRunStartedEventData()
         {
             ID = "id",
+            DeploymentRunID = "deployment_run_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1246,6 +1331,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookDeploymentDeletedEventData()
         {
             ID = "id",
+            DeploymentID = "deployment_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1264,6 +1350,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookDeploymentRunSucceededEventData()
         {
             ID = "id",
+            DeploymentRunID = "deployment_run_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1282,6 +1369,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookEnvironmentCreatedEventData()
         {
             ID = "id",
+            EnvironmentID = "environment_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1300,6 +1388,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookEnvironmentUpdatedEventData()
         {
             ID = "id",
+            EnvironmentID = "environment_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1318,6 +1407,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookEnvironmentArchivedEventData()
         {
             ID = "id",
+            EnvironmentID = "environment_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1336,6 +1426,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookEnvironmentDeletedEventData()
         {
             ID = "id",
+            EnvironmentID = "environment_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1354,6 +1445,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookMemoryStoreCreatedEventData()
         {
             ID = "id",
+            MemoryStoreID = "memory_store_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1372,6 +1464,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookMemoryStoreArchivedEventData()
         {
             ID = "id",
+            MemoryStoreID = "memory_store_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1390,6 +1483,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookMemoryStoreDeletedEventData()
         {
             ID = "id",
+            MemoryStoreID = "memory_store_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1409,6 +1503,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -1428,6 +1523,7 @@ public class BetaWebhookEventDataTest : TestBase
             ID = "id",
             EnforcementActionID = "enforcement_action_id",
             OrganizationID = "organization_id",
+            UserProfileID = "user_profile_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<BetaWebhookEventData>(
@@ -1446,6 +1542,7 @@ public class BetaWebhookEventDataTest : TestBase
             ID = "id",
             EnforcementActionID = "enforcement_action_id",
             OrganizationID = "organization_id",
+            UserProfileID = "user_profile_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<BetaWebhookEventData>(
@@ -1463,6 +1560,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            UserProfileID = "user_profile_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<BetaWebhookEventData>(
@@ -1479,6 +1577,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookExternalKeyFailedEventData()
         {
             ID = "id",
+            ExternalKeyID = "external_key_id",
             OrganizationID = "organization_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -1496,6 +1595,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookExternalKeyRecoveredEventData()
         {
             ID = "id",
+            ExternalKeyID = "external_key_id",
             OrganizationID = "organization_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -1513,6 +1613,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookExternalStorageFailedEventData()
         {
             ID = "id",
+            ExternalStorageID = "external_storage_id",
             OrganizationID = "organization_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -1530,6 +1631,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookExternalStorageRecoveredEventData()
         {
             ID = "id",
+            ExternalStorageID = "external_storage_id",
             OrganizationID = "organization_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -1548,6 +1650,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         Assert.Equal(BetaWebhookEventDataType.SessionCreated, value.Type.Value());
@@ -1560,6 +1663,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         Assert.Equal(BetaWebhookEventDataType.SessionPending, value.Type.Value());
@@ -1572,6 +1676,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         Assert.Equal(BetaWebhookEventDataType.SessionRunning, value.Type.Value());
@@ -1584,6 +1689,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         Assert.Equal(BetaWebhookEventDataType.SessionIdled, value.Type.Value());
@@ -1596,6 +1702,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         Assert.Equal(BetaWebhookEventDataType.SessionRequiresAction, value.Type.Value());
@@ -1608,6 +1715,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         Assert.Equal(BetaWebhookEventDataType.SessionArchived, value.Type.Value());
@@ -1620,6 +1728,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         Assert.Equal(BetaWebhookEventDataType.SessionDeleted, value.Type.Value());
@@ -1632,6 +1741,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         Assert.Equal(BetaWebhookEventDataType.SessionStatusRescheduled, value.Type.Value());
@@ -1644,6 +1754,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         Assert.Equal(BetaWebhookEventDataType.SessionStatusRunStarted, value.Type.Value());
@@ -1656,6 +1767,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
             OrganizationID = "org_011CZkZZAe0sMna4vkBdtrfx",
+            SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
             WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
         };
         Assert.Equal(BetaWebhookEventDataType.SessionStatusIdled, value.Type.Value());
@@ -1668,6 +1780,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         Assert.Equal(BetaWebhookEventDataType.SessionStatusTerminated, value.Type.Value());
@@ -1680,6 +1793,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             SessionThreadID = "session_thread_id",
             WorkspaceID = "workspace_id",
         };
@@ -1693,6 +1807,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             SessionThreadID = "session_thread_id",
             WorkspaceID = "workspace_id",
         };
@@ -1706,6 +1821,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             SessionThreadID = "session_thread_id",
             WorkspaceID = "workspace_id",
         };
@@ -1719,6 +1835,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
             OrganizationID = "org_011CZkZZAe0sMna4vkBdtrfx",
+            SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
             WorkspaceID = "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
         };
         Assert.Equal(BetaWebhookEventDataType.SessionOutcomeEvaluationEnded, value.Type.Value());
@@ -1731,6 +1848,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            VaultID = "vault_id",
             WorkspaceID = "workspace_id",
         };
         Assert.Equal(BetaWebhookEventDataType.VaultCreated, value.Type.Value());
@@ -1743,6 +1861,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            VaultID = "vault_id",
             WorkspaceID = "workspace_id",
         };
         Assert.Equal(BetaWebhookEventDataType.VaultArchived, value.Type.Value());
@@ -1755,6 +1874,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            VaultID = "vault_id",
             WorkspaceID = "workspace_id",
         };
         Assert.Equal(BetaWebhookEventDataType.VaultDeleted, value.Type.Value());
@@ -1767,6 +1887,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            VaultCredentialID = "vault_credential_id",
             VaultID = "vault_id",
             WorkspaceID = "workspace_id",
         };
@@ -1780,6 +1901,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            VaultCredentialID = "vault_credential_id",
             VaultID = "vault_id",
             WorkspaceID = "workspace_id",
         };
@@ -1793,6 +1915,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            VaultCredentialID = "vault_credential_id",
             VaultID = "vault_id",
             WorkspaceID = "workspace_id",
         };
@@ -1806,6 +1929,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            VaultCredentialID = "vault_credential_id",
             VaultID = "vault_id",
             WorkspaceID = "workspace_id",
         };
@@ -1819,6 +1943,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         Assert.Equal(BetaWebhookEventDataType.SessionUpdated, value.Type.Value());
@@ -1830,6 +1955,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookAgentCreatedEventData()
         {
             ID = "id",
+            AgentID = "agent_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1842,6 +1968,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookAgentArchivedEventData()
         {
             ID = "id",
+            AgentID = "agent_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1854,6 +1981,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookAgentDeletedEventData()
         {
             ID = "id",
+            AgentID = "agent_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1866,6 +1994,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookDeploymentPausedEventData()
         {
             ID = "id",
+            DeploymentID = "deployment_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1878,6 +2007,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookDeploymentRunFailedEventData()
         {
             ID = "id",
+            DeploymentRunID = "deployment_run_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1890,6 +2020,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookDeploymentCreatedEventData()
         {
             ID = "id",
+            DeploymentID = "deployment_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1902,6 +2033,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookDeploymentUpdatedEventData()
         {
             ID = "id",
+            DeploymentID = "deployment_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1914,6 +2046,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookDeploymentUnpausedEventData()
         {
             ID = "id",
+            DeploymentID = "deployment_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1926,6 +2059,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookAgentUpdatedEventData()
         {
             ID = "id",
+            AgentID = "agent_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1938,6 +2072,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookDeploymentArchivedEventData()
         {
             ID = "id",
+            DeploymentID = "deployment_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1950,6 +2085,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookDeploymentRunStartedEventData()
         {
             ID = "id",
+            DeploymentRunID = "deployment_run_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1962,6 +2098,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookDeploymentDeletedEventData()
         {
             ID = "id",
+            DeploymentID = "deployment_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1974,6 +2111,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookDeploymentRunSucceededEventData()
         {
             ID = "id",
+            DeploymentRunID = "deployment_run_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1986,6 +2124,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookEnvironmentCreatedEventData()
         {
             ID = "id",
+            EnvironmentID = "environment_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -1998,6 +2137,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookEnvironmentUpdatedEventData()
         {
             ID = "id",
+            EnvironmentID = "environment_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -2010,6 +2150,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookEnvironmentArchivedEventData()
         {
             ID = "id",
+            EnvironmentID = "environment_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -2022,6 +2163,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookEnvironmentDeletedEventData()
         {
             ID = "id",
+            EnvironmentID = "environment_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -2034,6 +2176,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookMemoryStoreCreatedEventData()
         {
             ID = "id",
+            MemoryStoreID = "memory_store_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -2046,6 +2189,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookMemoryStoreArchivedEventData()
         {
             ID = "id",
+            MemoryStoreID = "memory_store_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -2058,6 +2202,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookMemoryStoreDeletedEventData()
         {
             ID = "id",
+            MemoryStoreID = "memory_store_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -2071,6 +2216,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            SessionID = "session_id",
             WorkspaceID = "workspace_id",
         };
         Assert.Equal(BetaWebhookEventDataType.SessionBudgetReached, value.Type.Value());
@@ -2084,6 +2230,7 @@ public class BetaWebhookEventDataTest : TestBase
             ID = "id",
             EnforcementActionID = "enforcement_action_id",
             OrganizationID = "organization_id",
+            UserProfileID = "user_profile_id",
         };
         Assert.Equal(
             BetaWebhookEventDataType.UserProfileEnforcementActionOpened,
@@ -2099,6 +2246,7 @@ public class BetaWebhookEventDataTest : TestBase
             ID = "id",
             EnforcementActionID = "enforcement_action_id",
             OrganizationID = "organization_id",
+            UserProfileID = "user_profile_id",
         };
         Assert.Equal(
             BetaWebhookEventDataType.UserProfileEnforcementActionResolved,
@@ -2113,6 +2261,7 @@ public class BetaWebhookEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            UserProfileID = "user_profile_id",
         };
         Assert.Equal(BetaWebhookEventDataType.UserProfileProgramStatusUpdated, value.Type.Value());
     }
@@ -2123,6 +2272,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookExternalKeyFailedEventData()
         {
             ID = "id",
+            ExternalKeyID = "external_key_id",
             OrganizationID = "organization_id",
         };
         Assert.Equal(BetaWebhookEventDataType.ExternalKeyFailed, value.Type.Value());
@@ -2134,6 +2284,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookExternalKeyRecoveredEventData()
         {
             ID = "id",
+            ExternalKeyID = "external_key_id",
             OrganizationID = "organization_id",
         };
         Assert.Equal(BetaWebhookEventDataType.ExternalKeyRecovered, value.Type.Value());
@@ -2145,6 +2296,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookExternalStorageFailedEventData()
         {
             ID = "id",
+            ExternalStorageID = "external_storage_id",
             OrganizationID = "organization_id",
         };
         Assert.Equal(BetaWebhookEventDataType.ExternalStorageFailed, value.Type.Value());
@@ -2156,6 +2308,7 @@ public class BetaWebhookEventDataTest : TestBase
         BetaWebhookEventData value = new BetaWebhookExternalStorageRecoveredEventData()
         {
             ID = "id",
+            ExternalStorageID = "external_storage_id",
             OrganizationID = "organization_id",
         };
         Assert.Equal(BetaWebhookEventDataType.ExternalStorageRecovered, value.Type.Value());
@@ -2170,11 +2323,21 @@ public class BetaWebhookEventDataTest : TestBase
                 {
                   "id": "id",
                   "organization_id": "organization_id",
+                  "session_id": "session_id",
                   "type": "session.created",
                   "workspace_id": "workspace_id",
                   "session_thread_id": "session_thread_id",
                   "vault_id": "vault_id",
-                  "enforcement_action_id": "enforcement_action_id"
+                  "vault_credential_id": "vault_credential_id",
+                  "agent_id": "agent_id",
+                  "deployment_id": "deployment_id",
+                  "deployment_run_id": "deployment_run_id",
+                  "environment_id": "environment_id",
+                  "memory_store_id": "memory_store_id",
+                  "enforcement_action_id": "enforcement_action_id",
+                  "user_profile_id": "user_profile_id",
+                  "external_key_id": "external_key_id",
+                  "external_storage_id": "external_storage_id"
                 }
                 """
             )
@@ -2183,30 +2346,60 @@ public class BetaWebhookEventDataTest : TestBase
 
         string expectedID = "id";
         string expectedOrganizationID = "organization_id";
+        string expectedSessionID = "session_id";
         ApiEnum<string, BetaWebhookEventDataType> expectedType =
             BetaWebhookEventDataType.SessionCreated;
         string expectedWorkspaceID = "workspace_id";
         string expectedSessionThreadID = "session_thread_id";
         string expectedVaultID = "vault_id";
+        string expectedVaultCredentialID = "vault_credential_id";
+        string expectedAgentID = "agent_id";
+        string expectedDeploymentID = "deployment_id";
+        string expectedDeploymentRunID = "deployment_run_id";
+        string expectedEnvironmentID = "environment_id";
+        string expectedMemoryStoreID = "memory_store_id";
         string expectedEnforcementActionID = "enforcement_action_id";
+        string expectedUserProfileID = "user_profile_id";
+        string expectedExternalKeyID = "external_key_id";
+        string expectedExternalStorageID = "external_storage_id";
 
         Assert.Equal(expectedID, value.ID);
         Assert.Equal(expectedOrganizationID, value.OrganizationID);
+        Assert.Equal(expectedSessionID, value.SessionID);
         Assert.Equal(expectedType, value.Type);
         Assert.Equal(expectedWorkspaceID, value.WorkspaceID);
         Assert.Equal(expectedSessionThreadID, value.SessionThreadID);
         Assert.Equal(expectedVaultID, value.VaultID);
+        Assert.Equal(expectedVaultCredentialID, value.VaultCredentialID);
+        Assert.Equal(expectedAgentID, value.AgentID);
+        Assert.Equal(expectedDeploymentID, value.DeploymentID);
+        Assert.Equal(expectedDeploymentRunID, value.DeploymentRunID);
+        Assert.Equal(expectedEnvironmentID, value.EnvironmentID);
+        Assert.Equal(expectedMemoryStoreID, value.MemoryStoreID);
         Assert.Equal(expectedEnforcementActionID, value.EnforcementActionID);
+        Assert.Equal(expectedUserProfileID, value.UserProfileID);
+        Assert.Equal(expectedExternalKeyID, value.ExternalKeyID);
+        Assert.Equal(expectedExternalStorageID, value.ExternalStorageID);
 
         BetaWebhookEventData emptyValue = new(JsonSerializer.Deserialize<JsonElement>("{}"));
 
         Assert.Throws<AnthropicInvalidDataException>(() => emptyValue.ID);
         Assert.Throws<AnthropicInvalidDataException>(() => emptyValue.OrganizationID);
+        Assert.Null(emptyValue.SessionID);
         Assert.Throws<AnthropicInvalidDataException>(() => emptyValue.Type);
         Assert.Null(emptyValue.WorkspaceID);
         Assert.Null(emptyValue.SessionThreadID);
         Assert.Null(emptyValue.VaultID);
+        Assert.Null(emptyValue.VaultCredentialID);
+        Assert.Null(emptyValue.AgentID);
+        Assert.Null(emptyValue.DeploymentID);
+        Assert.Null(emptyValue.DeploymentRunID);
+        Assert.Null(emptyValue.EnvironmentID);
+        Assert.Null(emptyValue.MemoryStoreID);
         Assert.Null(emptyValue.EnforcementActionID);
+        Assert.Null(emptyValue.UserProfileID);
+        Assert.Null(emptyValue.ExternalKeyID);
+        Assert.Null(emptyValue.ExternalStorageID);
 
         BetaWebhookEventData mismatchedValue = new(
             JsonSerializer.Deserialize<JsonElement>(
@@ -2218,6 +2411,9 @@ public class BetaWebhookEventDataTest : TestBase
                   "organization_id": [
                     "invalid"
                   ],
+                  "session_id": [
+                    "invalid"
+                  ],
                   "workspace_id": [
                     "invalid"
                   ],
@@ -2227,7 +2423,34 @@ public class BetaWebhookEventDataTest : TestBase
                   "vault_id": [
                     "invalid"
                   ],
+                  "vault_credential_id": [
+                    "invalid"
+                  ],
+                  "agent_id": [
+                    "invalid"
+                  ],
+                  "deployment_id": [
+                    "invalid"
+                  ],
+                  "deployment_run_id": [
+                    "invalid"
+                  ],
+                  "environment_id": [
+                    "invalid"
+                  ],
+                  "memory_store_id": [
+                    "invalid"
+                  ],
                   "enforcement_action_id": [
+                    "invalid"
+                  ],
+                  "user_profile_id": [
+                    "invalid"
+                  ],
+                  "external_key_id": [
+                    "invalid"
+                  ],
+                  "external_storage_id": [
                     "invalid"
                   ]
                 }
@@ -2237,10 +2460,20 @@ public class BetaWebhookEventDataTest : TestBase
 
         Assert.Throws<AnthropicInvalidDataException>(() => mismatchedValue.ID);
         Assert.Throws<AnthropicInvalidDataException>(() => mismatchedValue.OrganizationID);
+        Assert.Null(mismatchedValue.SessionID);
         Assert.Null(mismatchedValue.WorkspaceID);
         Assert.Null(mismatchedValue.SessionThreadID);
         Assert.Null(mismatchedValue.VaultID);
+        Assert.Null(mismatchedValue.VaultCredentialID);
+        Assert.Null(mismatchedValue.AgentID);
+        Assert.Null(mismatchedValue.DeploymentID);
+        Assert.Null(mismatchedValue.DeploymentRunID);
+        Assert.Null(mismatchedValue.EnvironmentID);
+        Assert.Null(mismatchedValue.MemoryStoreID);
         Assert.Null(mismatchedValue.EnforcementActionID);
+        Assert.Null(mismatchedValue.UserProfileID);
+        Assert.Null(mismatchedValue.ExternalKeyID);
+        Assert.Null(mismatchedValue.ExternalStorageID);
     }
 }
 

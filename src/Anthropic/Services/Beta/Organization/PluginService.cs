@@ -13,11 +13,6 @@ namespace Anthropic.Services.Beta.Organization;
 /// <inheritdoc/>
 public sealed class PluginService : IPluginService
 {
-    internal static void AddDefaultHeaders(HttpRequestMessage request)
-    {
-        request.Headers.Add("anthropic-beta", "ce-plugins-2026-09-01");
-    }
-
     readonly Lazy<PluginServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>

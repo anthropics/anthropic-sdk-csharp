@@ -10,7 +10,12 @@ namespace Anthropic.Models.Beta.Organization.Analytics;
 /// product in Slack. `chat_cowork_unified` is Chat and Cowork unified, Cowork's
 /// features inside claude.ai chat: chat and Cowork usage by a member who has it
 /// turned on is reported under this value instead of `chat` or `cowork`. It is accepted
-/// as a filter only where Chat and Cowork unified is available.
+/// as a filter only where Chat and Cowork unified is available. `claude_meetings`
+/// is work that Claude Meetings runs for the organization rather than for a user
+/// account. Some of that work is reported under `claude_code` instead, including
+/// work from before the organization's reports began to show `claude_meetings`.
+/// Other Claude Meetings usage, such as Claude using a member's connectors in a meeting,
+/// is reported as a member's own usage and not under `claude_meetings`.
 /// </summary>
 [JsonConverter(typeof(BetaAnalyticsProductFilterConverter))]
 public enum BetaAnalyticsProductFilter
@@ -21,6 +26,7 @@ public enum BetaAnalyticsProductFilter
     ClaudeCode = 3,
     ClaudeDesign = 4,
     ClaudeInChrome = 5,
+    ClaudeMeetings = 141621654,
     Cowork = 6,
     OfficeAgent = 7,
 }
@@ -41,6 +47,7 @@ sealed class BetaAnalyticsProductFilterConverter : JsonConverter<BetaAnalyticsPr
             "claude_code" => BetaAnalyticsProductFilter.ClaudeCode,
             "claude_design" => BetaAnalyticsProductFilter.ClaudeDesign,
             "claude_in_chrome" => BetaAnalyticsProductFilter.ClaudeInChrome,
+            "claude_meetings" => BetaAnalyticsProductFilter.ClaudeMeetings,
             "cowork" => BetaAnalyticsProductFilter.Cowork,
             "office_agent" => BetaAnalyticsProductFilter.OfficeAgent,
             _ => (BetaAnalyticsProductFilter)(-1),
@@ -63,6 +70,7 @@ sealed class BetaAnalyticsProductFilterConverter : JsonConverter<BetaAnalyticsPr
                 BetaAnalyticsProductFilter.ClaudeCode => "claude_code",
                 BetaAnalyticsProductFilter.ClaudeDesign => "claude_design",
                 BetaAnalyticsProductFilter.ClaudeInChrome => "claude_in_chrome",
+                BetaAnalyticsProductFilter.ClaudeMeetings => "claude_meetings",
                 BetaAnalyticsProductFilter.Cowork => "cowork",
                 BetaAnalyticsProductFilter.OfficeAgent => "office_agent",
                 _ => throw new AnthropicInvalidDataException(

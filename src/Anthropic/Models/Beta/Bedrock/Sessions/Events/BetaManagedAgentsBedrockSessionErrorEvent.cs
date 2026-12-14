@@ -6,7 +6,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Anthropic.Core;
 using Anthropic.Exceptions;
-using Events = Anthropic.Models.Beta.Sessions.Events;
+using Anthropic.Models.Beta.Sessions.Events;
 
 namespace Anthropic.Models.Beta.Bedrock.Sessions.Events;
 
@@ -145,14 +145,14 @@ public record class Error : ModelBase
         {
             return this.Value switch
             {
-                Events::BetaManagedAgentsUnknownError x => x.Message,
-                Events::BetaManagedAgentsModelOverloadedError x => x.Message,
-                Events::BetaManagedAgentsModelRateLimitedError x => x.Message,
-                Events::BetaManagedAgentsModelRequestFailedError x => x.Message,
-                Events::BetaManagedAgentsMcpConnectionFailedError x => x.Message,
-                Events::BetaManagedAgentsMcpAuthenticationFailedError x => x.Message,
-                Events::BetaManagedAgentsToolUseLimitReachedError x => x.Message,
-                Events::BetaManagedAgentsCompactionLimitReachedError x => x.Message,
+                BetaManagedAgentsUnknownError x => x.Message,
+                BetaManagedAgentsModelOverloadedError x => x.Message,
+                BetaManagedAgentsModelRateLimitedError x => x.Message,
+                BetaManagedAgentsModelRequestFailedError x => x.Message,
+                BetaManagedAgentsMcpConnectionFailedError x => x.Message,
+                BetaManagedAgentsMcpAuthenticationFailedError x => x.Message,
+                BetaManagedAgentsToolUseLimitReachedError x => x.Message,
+                BetaManagedAgentsCompactionLimitReachedError x => x.Message,
                 BetaManagedAgentsS3AccessDeniedErrorObject x => x.Message,
                 BetaManagedAgentsS3NotFoundErrorObject x => x.Message,
                 BetaManagedAgentsS3MountErrorObject x => x.Message,
@@ -170,18 +170,15 @@ public record class Error : ModelBase
         {
             return this.Value switch
             {
-                Events::BetaManagedAgentsUnknownError _ => ErrorType.UnknownError,
-                Events::BetaManagedAgentsModelOverloadedError _ => ErrorType.ModelOverloadedError,
-                Events::BetaManagedAgentsModelRateLimitedError _ => ErrorType.ModelRateLimitedError,
-                Events::BetaManagedAgentsModelRequestFailedError _ =>
-                    ErrorType.ModelRequestFailedError,
-                Events::BetaManagedAgentsMcpConnectionFailedError _ =>
-                    ErrorType.McpConnectionFailedError,
-                Events::BetaManagedAgentsMcpAuthenticationFailedError _ =>
+                BetaManagedAgentsUnknownError _ => ErrorType.UnknownError,
+                BetaManagedAgentsModelOverloadedError _ => ErrorType.ModelOverloadedError,
+                BetaManagedAgentsModelRateLimitedError _ => ErrorType.ModelRateLimitedError,
+                BetaManagedAgentsModelRequestFailedError _ => ErrorType.ModelRequestFailedError,
+                BetaManagedAgentsMcpConnectionFailedError _ => ErrorType.McpConnectionFailedError,
+                BetaManagedAgentsMcpAuthenticationFailedError _ =>
                     ErrorType.McpAuthenticationFailedError,
-                Events::BetaManagedAgentsToolUseLimitReachedError _ =>
-                    ErrorType.ToolUseLimitReachedError,
-                Events::BetaManagedAgentsCompactionLimitReachedError _ =>
+                BetaManagedAgentsToolUseLimitReachedError _ => ErrorType.ToolUseLimitReachedError,
+                BetaManagedAgentsCompactionLimitReachedError _ =>
                     ErrorType.CompactionLimitReachedError,
                 BetaManagedAgentsS3AccessDeniedErrorObject _ => ErrorType.S3AccessDeniedError,
                 BetaManagedAgentsS3NotFoundErrorObject _ => ErrorType.S3NotFoundError,
@@ -203,14 +200,14 @@ public record class Error : ModelBase
         {
             return this.Value switch
             {
-                Events::BetaManagedAgentsUnknownError _ => null,
-                Events::BetaManagedAgentsModelOverloadedError _ => null,
-                Events::BetaManagedAgentsModelRateLimitedError _ => null,
-                Events::BetaManagedAgentsModelRequestFailedError _ => null,
-                Events::BetaManagedAgentsMcpConnectionFailedError x => x.McpServerName,
-                Events::BetaManagedAgentsMcpAuthenticationFailedError x => x.McpServerName,
-                Events::BetaManagedAgentsToolUseLimitReachedError _ => null,
-                Events::BetaManagedAgentsCompactionLimitReachedError _ => null,
+                BetaManagedAgentsUnknownError _ => null,
+                BetaManagedAgentsModelOverloadedError _ => null,
+                BetaManagedAgentsModelRateLimitedError _ => null,
+                BetaManagedAgentsModelRequestFailedError _ => null,
+                BetaManagedAgentsMcpConnectionFailedError x => x.McpServerName,
+                BetaManagedAgentsMcpAuthenticationFailedError x => x.McpServerName,
+                BetaManagedAgentsToolUseLimitReachedError _ => null,
+                BetaManagedAgentsCompactionLimitReachedError _ => null,
                 BetaManagedAgentsS3AccessDeniedErrorObject _ => null,
                 BetaManagedAgentsS3NotFoundErrorObject _ => null,
                 BetaManagedAgentsS3MountErrorObject _ => null,
@@ -231,14 +228,14 @@ public record class Error : ModelBase
         {
             return this.Value switch
             {
-                Events::BetaManagedAgentsUnknownError _ => null,
-                Events::BetaManagedAgentsModelOverloadedError _ => null,
-                Events::BetaManagedAgentsModelRateLimitedError _ => null,
-                Events::BetaManagedAgentsModelRequestFailedError _ => null,
-                Events::BetaManagedAgentsMcpConnectionFailedError _ => null,
-                Events::BetaManagedAgentsMcpAuthenticationFailedError _ => null,
-                Events::BetaManagedAgentsToolUseLimitReachedError _ => null,
-                Events::BetaManagedAgentsCompactionLimitReachedError _ => null,
+                BetaManagedAgentsUnknownError _ => null,
+                BetaManagedAgentsModelOverloadedError _ => null,
+                BetaManagedAgentsModelRateLimitedError _ => null,
+                BetaManagedAgentsModelRequestFailedError _ => null,
+                BetaManagedAgentsMcpConnectionFailedError _ => null,
+                BetaManagedAgentsMcpAuthenticationFailedError _ => null,
+                BetaManagedAgentsToolUseLimitReachedError _ => null,
+                BetaManagedAgentsCompactionLimitReachedError _ => null,
                 BetaManagedAgentsS3AccessDeniedErrorObject x => x.Path,
                 BetaManagedAgentsS3NotFoundErrorObject x => x.Path,
                 BetaManagedAgentsS3MountErrorObject x => x.Path,
@@ -250,64 +247,49 @@ public record class Error : ModelBase
         }
     }
 
-    public Error(Events::BetaManagedAgentsUnknownError value, JsonElement? element = null)
+    public Error(BetaManagedAgentsUnknownError value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Error(Events::BetaManagedAgentsModelOverloadedError value, JsonElement? element = null)
+    public Error(BetaManagedAgentsModelOverloadedError value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Error(Events::BetaManagedAgentsModelRateLimitedError value, JsonElement? element = null)
+    public Error(BetaManagedAgentsModelRateLimitedError value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Error(
-        Events::BetaManagedAgentsModelRequestFailedError value,
-        JsonElement? element = null
-    )
+    public Error(BetaManagedAgentsModelRequestFailedError value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Error(
-        Events::BetaManagedAgentsMcpConnectionFailedError value,
-        JsonElement? element = null
-    )
+    public Error(BetaManagedAgentsMcpConnectionFailedError value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Error(
-        Events::BetaManagedAgentsMcpAuthenticationFailedError value,
-        JsonElement? element = null
-    )
+    public Error(BetaManagedAgentsMcpAuthenticationFailedError value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Error(
-        Events::BetaManagedAgentsToolUseLimitReachedError value,
-        JsonElement? element = null
-    )
+    public Error(BetaManagedAgentsToolUseLimitReachedError value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Error(
-        Events::BetaManagedAgentsCompactionLimitReachedError value,
-        JsonElement? element = null
-    )
+    public Error(BetaManagedAgentsCompactionLimitReachedError value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -356,185 +338,185 @@ public record class Error : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="Events::BetaManagedAgentsUnknownError"/>.
+    /// type <see cref="BetaManagedAgentsUnknownError"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaManagedAgentsUnknown(out var value)) {
-    ///     // `value` is of type `Events::BetaManagedAgentsUnknownError`
+    ///     // `value` is of type `BetaManagedAgentsUnknownError`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaManagedAgentsUnknown(
-        [NotNullWhen(true)] out Events::BetaManagedAgentsUnknownError? value
+        [NotNullWhen(true)] out BetaManagedAgentsUnknownError? value
     )
     {
-        value = this.Value as Events::BetaManagedAgentsUnknownError;
+        value = this.Value as BetaManagedAgentsUnknownError;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="Events::BetaManagedAgentsModelOverloadedError"/>.
+    /// type <see cref="BetaManagedAgentsModelOverloadedError"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaManagedAgentsModelOverloaded(out var value)) {
-    ///     // `value` is of type `Events::BetaManagedAgentsModelOverloadedError`
+    ///     // `value` is of type `BetaManagedAgentsModelOverloadedError`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaManagedAgentsModelOverloaded(
-        [NotNullWhen(true)] out Events::BetaManagedAgentsModelOverloadedError? value
+        [NotNullWhen(true)] out BetaManagedAgentsModelOverloadedError? value
     )
     {
-        value = this.Value as Events::BetaManagedAgentsModelOverloadedError;
+        value = this.Value as BetaManagedAgentsModelOverloadedError;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="Events::BetaManagedAgentsModelRateLimitedError"/>.
+    /// type <see cref="BetaManagedAgentsModelRateLimitedError"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaManagedAgentsModelRateLimited(out var value)) {
-    ///     // `value` is of type `Events::BetaManagedAgentsModelRateLimitedError`
+    ///     // `value` is of type `BetaManagedAgentsModelRateLimitedError`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaManagedAgentsModelRateLimited(
-        [NotNullWhen(true)] out Events::BetaManagedAgentsModelRateLimitedError? value
+        [NotNullWhen(true)] out BetaManagedAgentsModelRateLimitedError? value
     )
     {
-        value = this.Value as Events::BetaManagedAgentsModelRateLimitedError;
+        value = this.Value as BetaManagedAgentsModelRateLimitedError;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="Events::BetaManagedAgentsModelRequestFailedError"/>.
+    /// type <see cref="BetaManagedAgentsModelRequestFailedError"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaManagedAgentsModelRequestFailed(out var value)) {
-    ///     // `value` is of type `Events::BetaManagedAgentsModelRequestFailedError`
+    ///     // `value` is of type `BetaManagedAgentsModelRequestFailedError`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaManagedAgentsModelRequestFailed(
-        [NotNullWhen(true)] out Events::BetaManagedAgentsModelRequestFailedError? value
+        [NotNullWhen(true)] out BetaManagedAgentsModelRequestFailedError? value
     )
     {
-        value = this.Value as Events::BetaManagedAgentsModelRequestFailedError;
+        value = this.Value as BetaManagedAgentsModelRequestFailedError;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="Events::BetaManagedAgentsMcpConnectionFailedError"/>.
+    /// type <see cref="BetaManagedAgentsMcpConnectionFailedError"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaManagedAgentsMcpConnectionFailed(out var value)) {
-    ///     // `value` is of type `Events::BetaManagedAgentsMcpConnectionFailedError`
+    ///     // `value` is of type `BetaManagedAgentsMcpConnectionFailedError`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaManagedAgentsMcpConnectionFailed(
-        [NotNullWhen(true)] out Events::BetaManagedAgentsMcpConnectionFailedError? value
+        [NotNullWhen(true)] out BetaManagedAgentsMcpConnectionFailedError? value
     )
     {
-        value = this.Value as Events::BetaManagedAgentsMcpConnectionFailedError;
+        value = this.Value as BetaManagedAgentsMcpConnectionFailedError;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="Events::BetaManagedAgentsMcpAuthenticationFailedError"/>.
+    /// type <see cref="BetaManagedAgentsMcpAuthenticationFailedError"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaManagedAgentsMcpAuthenticationFailed(out var value)) {
-    ///     // `value` is of type `Events::BetaManagedAgentsMcpAuthenticationFailedError`
+    ///     // `value` is of type `BetaManagedAgentsMcpAuthenticationFailedError`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaManagedAgentsMcpAuthenticationFailed(
-        [NotNullWhen(true)] out Events::BetaManagedAgentsMcpAuthenticationFailedError? value
+        [NotNullWhen(true)] out BetaManagedAgentsMcpAuthenticationFailedError? value
     )
     {
-        value = this.Value as Events::BetaManagedAgentsMcpAuthenticationFailedError;
+        value = this.Value as BetaManagedAgentsMcpAuthenticationFailedError;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="Events::BetaManagedAgentsToolUseLimitReachedError"/>.
+    /// type <see cref="BetaManagedAgentsToolUseLimitReachedError"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaManagedAgentsToolUseLimitReached(out var value)) {
-    ///     // `value` is of type `Events::BetaManagedAgentsToolUseLimitReachedError`
+    ///     // `value` is of type `BetaManagedAgentsToolUseLimitReachedError`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaManagedAgentsToolUseLimitReached(
-        [NotNullWhen(true)] out Events::BetaManagedAgentsToolUseLimitReachedError? value
+        [NotNullWhen(true)] out BetaManagedAgentsToolUseLimitReachedError? value
     )
     {
-        value = this.Value as Events::BetaManagedAgentsToolUseLimitReachedError;
+        value = this.Value as BetaManagedAgentsToolUseLimitReachedError;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="Events::BetaManagedAgentsCompactionLimitReachedError"/>.
+    /// type <see cref="BetaManagedAgentsCompactionLimitReachedError"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaManagedAgentsCompactionLimitReached(out var value)) {
-    ///     // `value` is of type `Events::BetaManagedAgentsCompactionLimitReachedError`
+    ///     // `value` is of type `BetaManagedAgentsCompactionLimitReachedError`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaManagedAgentsCompactionLimitReached(
-        [NotNullWhen(true)] out Events::BetaManagedAgentsCompactionLimitReachedError? value
+        [NotNullWhen(true)] out BetaManagedAgentsCompactionLimitReachedError? value
     )
     {
-        value = this.Value as Events::BetaManagedAgentsCompactionLimitReachedError;
+        value = this.Value as BetaManagedAgentsCompactionLimitReachedError;
         return value != null;
     }
 
@@ -690,14 +672,14 @@ public record class Error : ModelBase
     /// <example>
     /// <code>
     /// instance.Switch(
-    ///     (Events::BetaManagedAgentsUnknownError value) =&gt; {...},
-    ///     (Events::BetaManagedAgentsModelOverloadedError value) =&gt; {...},
-    ///     (Events::BetaManagedAgentsModelRateLimitedError value) =&gt; {...},
-    ///     (Events::BetaManagedAgentsModelRequestFailedError value) =&gt; {...},
-    ///     (Events::BetaManagedAgentsMcpConnectionFailedError value) =&gt; {...},
-    ///     (Events::BetaManagedAgentsMcpAuthenticationFailedError value) =&gt; {...},
-    ///     (Events::BetaManagedAgentsToolUseLimitReachedError value) =&gt; {...},
-    ///     (Events::BetaManagedAgentsCompactionLimitReachedError value) =&gt; {...},
+    ///     (BetaManagedAgentsUnknownError value) =&gt; {...},
+    ///     (BetaManagedAgentsModelOverloadedError value) =&gt; {...},
+    ///     (BetaManagedAgentsModelRateLimitedError value) =&gt; {...},
+    ///     (BetaManagedAgentsModelRequestFailedError value) =&gt; {...},
+    ///     (BetaManagedAgentsMcpConnectionFailedError value) =&gt; {...},
+    ///     (BetaManagedAgentsMcpAuthenticationFailedError value) =&gt; {...},
+    ///     (BetaManagedAgentsToolUseLimitReachedError value) =&gt; {...},
+    ///     (BetaManagedAgentsCompactionLimitReachedError value) =&gt; {...},
     ///     (BetaManagedAgentsS3AccessDeniedErrorObject value) =&gt; {...},
     ///     (BetaManagedAgentsS3NotFoundErrorObject value) =&gt; {...},
     ///     (BetaManagedAgentsS3MountErrorObject value) =&gt; {...},
@@ -709,14 +691,14 @@ public record class Error : ModelBase
     /// </example>
     /// </summary>
     public void Switch(
-        Action<Events::BetaManagedAgentsUnknownError> betaManagedAgentsUnknown,
-        Action<Events::BetaManagedAgentsModelOverloadedError> betaManagedAgentsModelOverloaded,
-        Action<Events::BetaManagedAgentsModelRateLimitedError> betaManagedAgentsModelRateLimited,
-        Action<Events::BetaManagedAgentsModelRequestFailedError> betaManagedAgentsModelRequestFailed,
-        Action<Events::BetaManagedAgentsMcpConnectionFailedError> betaManagedAgentsMcpConnectionFailed,
-        Action<Events::BetaManagedAgentsMcpAuthenticationFailedError> betaManagedAgentsMcpAuthenticationFailed,
-        Action<Events::BetaManagedAgentsToolUseLimitReachedError> betaManagedAgentsToolUseLimitReached,
-        Action<Events::BetaManagedAgentsCompactionLimitReachedError> betaManagedAgentsCompactionLimitReached,
+        Action<BetaManagedAgentsUnknownError> betaManagedAgentsUnknown,
+        Action<BetaManagedAgentsModelOverloadedError> betaManagedAgentsModelOverloaded,
+        Action<BetaManagedAgentsModelRateLimitedError> betaManagedAgentsModelRateLimited,
+        Action<BetaManagedAgentsModelRequestFailedError> betaManagedAgentsModelRequestFailed,
+        Action<BetaManagedAgentsMcpConnectionFailedError> betaManagedAgentsMcpConnectionFailed,
+        Action<BetaManagedAgentsMcpAuthenticationFailedError> betaManagedAgentsMcpAuthenticationFailed,
+        Action<BetaManagedAgentsToolUseLimitReachedError> betaManagedAgentsToolUseLimitReached,
+        Action<BetaManagedAgentsCompactionLimitReachedError> betaManagedAgentsCompactionLimitReached,
         Action<BetaManagedAgentsS3AccessDeniedErrorObject> betaManagedAgentsS3AccessDeniedErrorObject,
         Action<BetaManagedAgentsS3NotFoundErrorObject> betaManagedAgentsS3NotFoundErrorObject,
         Action<BetaManagedAgentsS3MountErrorObject> betaManagedAgentsS3MountErrorObject,
@@ -727,28 +709,28 @@ public record class Error : ModelBase
     {
         switch (this.Value)
         {
-            case Events::BetaManagedAgentsUnknownError value:
+            case BetaManagedAgentsUnknownError value:
                 betaManagedAgentsUnknown(value);
                 break;
-            case Events::BetaManagedAgentsModelOverloadedError value:
+            case BetaManagedAgentsModelOverloadedError value:
                 betaManagedAgentsModelOverloaded(value);
                 break;
-            case Events::BetaManagedAgentsModelRateLimitedError value:
+            case BetaManagedAgentsModelRateLimitedError value:
                 betaManagedAgentsModelRateLimited(value);
                 break;
-            case Events::BetaManagedAgentsModelRequestFailedError value:
+            case BetaManagedAgentsModelRequestFailedError value:
                 betaManagedAgentsModelRequestFailed(value);
                 break;
-            case Events::BetaManagedAgentsMcpConnectionFailedError value:
+            case BetaManagedAgentsMcpConnectionFailedError value:
                 betaManagedAgentsMcpConnectionFailed(value);
                 break;
-            case Events::BetaManagedAgentsMcpAuthenticationFailedError value:
+            case BetaManagedAgentsMcpAuthenticationFailedError value:
                 betaManagedAgentsMcpAuthenticationFailed(value);
                 break;
-            case Events::BetaManagedAgentsToolUseLimitReachedError value:
+            case BetaManagedAgentsToolUseLimitReachedError value:
                 betaManagedAgentsToolUseLimitReached(value);
                 break;
-            case Events::BetaManagedAgentsCompactionLimitReachedError value:
+            case BetaManagedAgentsCompactionLimitReachedError value:
                 betaManagedAgentsCompactionLimitReached(value);
                 break;
             case BetaManagedAgentsS3AccessDeniedErrorObject value:
@@ -789,14 +771,14 @@ public record class Error : ModelBase
     /// <example>
     /// <code>
     /// var result = instance.Match(
-    ///     (Events::BetaManagedAgentsUnknownError value) =&gt; {...},
-    ///     (Events::BetaManagedAgentsModelOverloadedError value) =&gt; {...},
-    ///     (Events::BetaManagedAgentsModelRateLimitedError value) =&gt; {...},
-    ///     (Events::BetaManagedAgentsModelRequestFailedError value) =&gt; {...},
-    ///     (Events::BetaManagedAgentsMcpConnectionFailedError value) =&gt; {...},
-    ///     (Events::BetaManagedAgentsMcpAuthenticationFailedError value) =&gt; {...},
-    ///     (Events::BetaManagedAgentsToolUseLimitReachedError value) =&gt; {...},
-    ///     (Events::BetaManagedAgentsCompactionLimitReachedError value) =&gt; {...},
+    ///     (BetaManagedAgentsUnknownError value) =&gt; {...},
+    ///     (BetaManagedAgentsModelOverloadedError value) =&gt; {...},
+    ///     (BetaManagedAgentsModelRateLimitedError value) =&gt; {...},
+    ///     (BetaManagedAgentsModelRequestFailedError value) =&gt; {...},
+    ///     (BetaManagedAgentsMcpConnectionFailedError value) =&gt; {...},
+    ///     (BetaManagedAgentsMcpAuthenticationFailedError value) =&gt; {...},
+    ///     (BetaManagedAgentsToolUseLimitReachedError value) =&gt; {...},
+    ///     (BetaManagedAgentsCompactionLimitReachedError value) =&gt; {...},
     ///     (BetaManagedAgentsS3AccessDeniedErrorObject value) =&gt; {...},
     ///     (BetaManagedAgentsS3NotFoundErrorObject value) =&gt; {...},
     ///     (BetaManagedAgentsS3MountErrorObject value) =&gt; {...},
@@ -808,27 +790,18 @@ public record class Error : ModelBase
     /// </example>
     /// </summary>
     public T Match<T>(
-        Func<Events::BetaManagedAgentsUnknownError, T> betaManagedAgentsUnknown,
-        Func<Events::BetaManagedAgentsModelOverloadedError, T> betaManagedAgentsModelOverloaded,
-        Func<Events::BetaManagedAgentsModelRateLimitedError, T> betaManagedAgentsModelRateLimited,
+        Func<BetaManagedAgentsUnknownError, T> betaManagedAgentsUnknown,
+        Func<BetaManagedAgentsModelOverloadedError, T> betaManagedAgentsModelOverloaded,
+        Func<BetaManagedAgentsModelRateLimitedError, T> betaManagedAgentsModelRateLimited,
+        Func<BetaManagedAgentsModelRequestFailedError, T> betaManagedAgentsModelRequestFailed,
+        Func<BetaManagedAgentsMcpConnectionFailedError, T> betaManagedAgentsMcpConnectionFailed,
         Func<
-            Events::BetaManagedAgentsModelRequestFailedError,
-            T
-        > betaManagedAgentsModelRequestFailed,
-        Func<
-            Events::BetaManagedAgentsMcpConnectionFailedError,
-            T
-        > betaManagedAgentsMcpConnectionFailed,
-        Func<
-            Events::BetaManagedAgentsMcpAuthenticationFailedError,
+            BetaManagedAgentsMcpAuthenticationFailedError,
             T
         > betaManagedAgentsMcpAuthenticationFailed,
+        Func<BetaManagedAgentsToolUseLimitReachedError, T> betaManagedAgentsToolUseLimitReached,
         Func<
-            Events::BetaManagedAgentsToolUseLimitReachedError,
-            T
-        > betaManagedAgentsToolUseLimitReached,
-        Func<
-            Events::BetaManagedAgentsCompactionLimitReachedError,
+            BetaManagedAgentsCompactionLimitReachedError,
             T
         > betaManagedAgentsCompactionLimitReached,
         Func<
@@ -850,21 +823,23 @@ public record class Error : ModelBase
     {
         return this.Value switch
         {
-            Events::BetaManagedAgentsUnknownError value => betaManagedAgentsUnknown(value),
-            Events::BetaManagedAgentsModelOverloadedError value => betaManagedAgentsModelOverloaded(
+            BetaManagedAgentsUnknownError value => betaManagedAgentsUnknown(value),
+            BetaManagedAgentsModelOverloadedError value => betaManagedAgentsModelOverloaded(value),
+            BetaManagedAgentsModelRateLimitedError value => betaManagedAgentsModelRateLimited(
                 value
             ),
-            Events::BetaManagedAgentsModelRateLimitedError value =>
-                betaManagedAgentsModelRateLimited(value),
-            Events::BetaManagedAgentsModelRequestFailedError value =>
-                betaManagedAgentsModelRequestFailed(value),
-            Events::BetaManagedAgentsMcpConnectionFailedError value =>
-                betaManagedAgentsMcpConnectionFailed(value),
-            Events::BetaManagedAgentsMcpAuthenticationFailedError value =>
+            BetaManagedAgentsModelRequestFailedError value => betaManagedAgentsModelRequestFailed(
+                value
+            ),
+            BetaManagedAgentsMcpConnectionFailedError value => betaManagedAgentsMcpConnectionFailed(
+                value
+            ),
+            BetaManagedAgentsMcpAuthenticationFailedError value =>
                 betaManagedAgentsMcpAuthenticationFailed(value),
-            Events::BetaManagedAgentsToolUseLimitReachedError value =>
-                betaManagedAgentsToolUseLimitReached(value),
-            Events::BetaManagedAgentsCompactionLimitReachedError value =>
+            BetaManagedAgentsToolUseLimitReachedError value => betaManagedAgentsToolUseLimitReached(
+                value
+            ),
+            BetaManagedAgentsCompactionLimitReachedError value =>
                 betaManagedAgentsCompactionLimitReached(value),
             BetaManagedAgentsS3AccessDeniedErrorObject value =>
                 betaManagedAgentsS3AccessDeniedErrorObject(value),
@@ -881,33 +856,28 @@ public record class Error : ModelBase
         };
     }
 
-    public static implicit operator Error(Events::BetaManagedAgentsUnknownError value) =>
+    public static implicit operator Error(BetaManagedAgentsUnknownError value) => new(value);
+
+    public static implicit operator Error(BetaManagedAgentsModelOverloadedError value) =>
         new(value);
 
-    public static implicit operator Error(Events::BetaManagedAgentsModelOverloadedError value) =>
+    public static implicit operator Error(BetaManagedAgentsModelRateLimitedError value) =>
         new(value);
 
-    public static implicit operator Error(Events::BetaManagedAgentsModelRateLimitedError value) =>
+    public static implicit operator Error(BetaManagedAgentsModelRequestFailedError value) =>
         new(value);
 
-    public static implicit operator Error(Events::BetaManagedAgentsModelRequestFailedError value) =>
+    public static implicit operator Error(BetaManagedAgentsMcpConnectionFailedError value) =>
         new(value);
 
-    public static implicit operator Error(
-        Events::BetaManagedAgentsMcpConnectionFailedError value
-    ) => new(value);
+    public static implicit operator Error(BetaManagedAgentsMcpAuthenticationFailedError value) =>
+        new(value);
 
-    public static implicit operator Error(
-        Events::BetaManagedAgentsMcpAuthenticationFailedError value
-    ) => new(value);
+    public static implicit operator Error(BetaManagedAgentsToolUseLimitReachedError value) =>
+        new(value);
 
-    public static implicit operator Error(
-        Events::BetaManagedAgentsToolUseLimitReachedError value
-    ) => new(value);
-
-    public static implicit operator Error(
-        Events::BetaManagedAgentsCompactionLimitReachedError value
-    ) => new(value);
+    public static implicit operator Error(BetaManagedAgentsCompactionLimitReachedError value) =>
+        new(value);
 
     public static implicit operator Error(BetaManagedAgentsS3AccessDeniedErrorObject value) =>
         new(value);
@@ -992,14 +962,14 @@ public record class Error : ModelBase
     {
         return this.Value switch
         {
-            Events::BetaManagedAgentsUnknownError _ => 0,
-            Events::BetaManagedAgentsModelOverloadedError _ => 1,
-            Events::BetaManagedAgentsModelRateLimitedError _ => 2,
-            Events::BetaManagedAgentsModelRequestFailedError _ => 3,
-            Events::BetaManagedAgentsMcpConnectionFailedError _ => 4,
-            Events::BetaManagedAgentsMcpAuthenticationFailedError _ => 5,
-            Events::BetaManagedAgentsToolUseLimitReachedError _ => 6,
-            Events::BetaManagedAgentsCompactionLimitReachedError _ => 7,
+            BetaManagedAgentsUnknownError _ => 0,
+            BetaManagedAgentsModelOverloadedError _ => 1,
+            BetaManagedAgentsModelRateLimitedError _ => 2,
+            BetaManagedAgentsModelRequestFailedError _ => 3,
+            BetaManagedAgentsMcpConnectionFailedError _ => 4,
+            BetaManagedAgentsMcpAuthenticationFailedError _ => 5,
+            BetaManagedAgentsToolUseLimitReachedError _ => 6,
+            BetaManagedAgentsCompactionLimitReachedError _ => 7,
             BetaManagedAgentsS3AccessDeniedErrorObject _ => 8,
             BetaManagedAgentsS3NotFoundErrorObject _ => 9,
             BetaManagedAgentsS3MountErrorObject _ => 10,
@@ -1036,11 +1006,10 @@ sealed class ErrorConverter : JsonConverter<Error>
             {
                 try
                 {
-                    var deserialized =
-                        JsonSerializer.Deserialize<Events::BetaManagedAgentsUnknownError>(
-                            element,
-                            options
-                        );
+                    var deserialized = JsonSerializer.Deserialize<BetaManagedAgentsUnknownError>(
+                        element,
+                        options
+                    );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -1058,7 +1027,7 @@ sealed class ErrorConverter : JsonConverter<Error>
                 try
                 {
                     var deserialized =
-                        JsonSerializer.Deserialize<Events::BetaManagedAgentsModelOverloadedError>(
+                        JsonSerializer.Deserialize<BetaManagedAgentsModelOverloadedError>(
                             element,
                             options
                         );
@@ -1079,7 +1048,7 @@ sealed class ErrorConverter : JsonConverter<Error>
                 try
                 {
                     var deserialized =
-                        JsonSerializer.Deserialize<Events::BetaManagedAgentsModelRateLimitedError>(
+                        JsonSerializer.Deserialize<BetaManagedAgentsModelRateLimitedError>(
                             element,
                             options
                         );
@@ -1100,7 +1069,7 @@ sealed class ErrorConverter : JsonConverter<Error>
                 try
                 {
                     var deserialized =
-                        JsonSerializer.Deserialize<Events::BetaManagedAgentsModelRequestFailedError>(
+                        JsonSerializer.Deserialize<BetaManagedAgentsModelRequestFailedError>(
                             element,
                             options
                         );
@@ -1121,7 +1090,7 @@ sealed class ErrorConverter : JsonConverter<Error>
                 try
                 {
                     var deserialized =
-                        JsonSerializer.Deserialize<Events::BetaManagedAgentsMcpConnectionFailedError>(
+                        JsonSerializer.Deserialize<BetaManagedAgentsMcpConnectionFailedError>(
                             element,
                             options
                         );
@@ -1142,7 +1111,7 @@ sealed class ErrorConverter : JsonConverter<Error>
                 try
                 {
                     var deserialized =
-                        JsonSerializer.Deserialize<Events::BetaManagedAgentsMcpAuthenticationFailedError>(
+                        JsonSerializer.Deserialize<BetaManagedAgentsMcpAuthenticationFailedError>(
                             element,
                             options
                         );
@@ -1163,7 +1132,7 @@ sealed class ErrorConverter : JsonConverter<Error>
                 try
                 {
                     var deserialized =
-                        JsonSerializer.Deserialize<Events::BetaManagedAgentsToolUseLimitReachedError>(
+                        JsonSerializer.Deserialize<BetaManagedAgentsToolUseLimitReachedError>(
                             element,
                             options
                         );
@@ -1184,7 +1153,7 @@ sealed class ErrorConverter : JsonConverter<Error>
                 try
                 {
                     var deserialized =
-                        JsonSerializer.Deserialize<Events::BetaManagedAgentsCompactionLimitReachedError>(
+                        JsonSerializer.Deserialize<BetaManagedAgentsCompactionLimitReachedError>(
                             element,
                             options
                         );

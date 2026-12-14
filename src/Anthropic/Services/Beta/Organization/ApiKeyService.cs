@@ -94,6 +94,30 @@ public sealed class ApiKeyService : IApiKeyService
             .Read(cancellationToken)
             .ConfigureAwait(false);
     }
+
+    /// <inheritdoc/>
+    public async Task<BetaDeletedApiKey> Delete(
+        ApiKeyDeleteParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return await this
+            ._withRawResponse.Value.DeleteCall(parameters)
+            .Read(cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public Task<BetaDeletedApiKey> Delete(
+        string apiKeyID,
+        ApiKeyDeleteParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.Delete(parameters with { ApiKeyID = apiKeyID }, cancellationToken);
+    }
 }
 
 /// <inheritdoc/>
@@ -259,5 +283,60 @@ public sealed class ApiKeyServiceWithRawResponse : IApiKeyServiceWithRawResponse
                 );
             }
         );
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<BetaDeletedApiKey>> Delete(
+        ApiKeyDeleteParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return await this.DeleteCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<ApiKeyDeleteParams, BetaDeletedApiKey> DeleteCall(
+        ApiKeyDeleteParams parameters
+    )
+    {
+        if (parameters.ApiKeyID == null)
+        {
+            throw new AnthropicInvalidDataException("'parameters.ApiKeyID' cannot be null");
+        }
+
+        HttpRequest<ApiKeyDeleteParams> request = new()
+        {
+            Method = HttpMethod.Delete,
+            Params = parameters,
+            Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
+            SpanName = "anthropic.organization.api_keys.delete",
+            SpanResourceIds = [new("anthropic.organization.api_key.id", parameters.ApiKeyID)],
+        };
+        return new(
+            this._client,
+            request,
+            async (response, token) =>
+            {
+                var betaDeletedApiKey = await response
+                    .Deserialize<BetaDeletedApiKey>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    betaDeletedApiKey.Validate();
+                }
+                return betaDeletedApiKey;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse<BetaDeletedApiKey>> Delete(
+        string apiKeyID,
+        ApiKeyDeleteParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.Delete(parameters with { ApiKeyID = apiKeyID }, cancellationToken);
     }
 }

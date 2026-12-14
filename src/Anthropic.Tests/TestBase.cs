@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Anthropic;
 using Anthropic.Core;
 
 namespace Anthropic.Tests;

@@ -3,7 +3,6 @@ using System.Net;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using Anthropic;
 using Anthropic.Core;
 using Anthropic.Exceptions;
 using Moq;

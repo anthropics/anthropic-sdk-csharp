@@ -6,7 +6,6 @@ using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
 using System.Text.Json;
 using Anthropic.Core;
-using Anthropic.Services.Beta.Organization.Plugins;
 
 namespace Anthropic.Models.Beta.Organization.Plugins.Versions;
 
@@ -33,11 +32,10 @@ namespace Anthropic.Models.Beta.Organization.Plugins.Versions;
 /// a record is not guaranteed even then. The files are served whether or not the
 /// download is recorded. Downloads of organization-owned plugins are not recorded.</para>
 ///
-/// <para>Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`.
-/// A request without it returns `404`, exactly as if the endpoint did not exist.
-/// The Plugins API is in beta and is available to Claude Enterprise organizations
-/// only. It is not available to Claude Platform (Claude Console) organizations, or
-/// to organizations with HIPAA readiness enabled.</para>
+/// <para>The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not
+/// required. A request without it must send `anthropic-version`. The Plugins API
+/// is available to Claude Enterprise organizations only. It is not available to Claude
+/// Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.</para>
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -70,7 +68,7 @@ public record class VersionDownloadParams : ParamsBase
     }
 
     /// <summary>
-    /// This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header.
+    /// Optional header to specify the beta version(s) you want to use.
     /// </summary>
     public IReadOnlyList<ApiEnum<string, AnthropicBeta>>? Betas
     {
@@ -203,7 +201,6 @@ public record class VersionDownloadParams : ParamsBase
     {
         ParamsBase.AddDefaultHeaders(request, options);
         request.Headers.Add("Accept", "application/binary");
-        VersionService.AddDefaultHeaders(request);
         foreach (var item in this.RawHeaderData)
         {
             ParamsBase.AddHeaderElementToRequest(request, item.Key, item.Value);

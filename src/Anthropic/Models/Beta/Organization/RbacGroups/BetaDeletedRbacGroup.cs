@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -14,6 +15,7 @@ public sealed record class BetaDeletedRbacGroup : JsonModel
     /// <summary>
     /// ID of the RBAC Group.
     /// </summary>
+    [Obsolete("Use `rbac_group_id` instead; `id` always has the same value.")]
     public required string ID
     {
         get
@@ -22,6 +24,19 @@ public sealed record class BetaDeletedRbacGroup : JsonModel
             return this._rawData.GetNotNullClass<string>("id");
         }
         init { this._rawData.Set("id", value); }
+    }
+
+    /// <summary>
+    /// ID of the RBAC Group.
+    /// </summary>
+    public required string RbacGroupID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("rbac_group_id");
+        }
+        init { this._rawData.Set("rbac_group_id", value); }
     }
 
     /// <summary>
@@ -43,6 +58,7 @@ public sealed record class BetaDeletedRbacGroup : JsonModel
     public override void Validate()
     {
         _ = this.ID;
+        _ = this.RbacGroupID;
         if (
             !JsonElement.DeepEquals(
                 this.Type,
@@ -54,6 +70,7 @@ public sealed record class BetaDeletedRbacGroup : JsonModel
         }
     }
 
+    [Obsolete("Required properties are deprecated: id")]
     public BetaDeletedRbacGroup()
     {
         this.Type = JsonSerializer.SerializeToElement("rbac_group_deleted");
@@ -61,10 +78,12 @@ public sealed record class BetaDeletedRbacGroup : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
+    [Obsolete("Required properties are deprecated: id")]
     public BetaDeletedRbacGroup(BetaDeletedRbacGroup betaDeletedRbacGroup)
         : base(betaDeletedRbacGroup) { }
 #pragma warning restore CS8618
 
+    [Obsolete("Required properties are deprecated: id")]
     public BetaDeletedRbacGroup(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
@@ -73,6 +92,7 @@ public sealed record class BetaDeletedRbacGroup : JsonModel
     }
 
 #pragma warning disable CS8618
+    [Obsolete("Required properties are deprecated: id")]
     [SetsRequiredMembers]
     BetaDeletedRbacGroup(FrozenDictionary<string, JsonElement> rawData)
     {
@@ -86,13 +106,6 @@ public sealed record class BetaDeletedRbacGroup : JsonModel
     )
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
-
-    [SetsRequiredMembers]
-    public BetaDeletedRbacGroup(string id)
-        : this()
-    {
-        this.ID = id;
     }
 }
 

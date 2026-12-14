@@ -17,6 +17,7 @@ public class BetaApiKeyTest : TestBase
             CreatedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
             CreatedBy = new() { ID = "user_01WxYzAbCdEfGhJkMnPqRsTu", Type = ApiKeys::Type.User },
             ExpiresAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
+            KeyType = ApiKeys::BetaApiKeyType.User,
             Name = "Developer Key",
             PartialKeyHint = "sk-ant-api03-R2D...igAA",
             Principal = new ApiKeys::BetaApiKeyUserActor("user_01WxYzAbCdEfGhJkMnPqRsTu"),
@@ -32,6 +33,7 @@ public class BetaApiKeyTest : TestBase
             Type = ApiKeys::Type.User,
         };
         DateTimeOffset expectedExpiresAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z");
+        ApiEnum<string, ApiKeys::BetaApiKeyType> expectedKeyType = ApiKeys::BetaApiKeyType.User;
         string expectedName = "Developer Key";
         string expectedPartialKeyHint = "sk-ant-api03-R2D...igAA";
         ApiKeys::Principal expectedPrincipal = new ApiKeys::BetaApiKeyUserActor(
@@ -48,6 +50,7 @@ public class BetaApiKeyTest : TestBase
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedCreatedBy, model.CreatedBy);
         Assert.Equal(expectedExpiresAt, model.ExpiresAt);
+        Assert.Equal(expectedKeyType, model.KeyType);
         Assert.Equal(expectedName, model.Name);
         Assert.Equal(expectedPartialKeyHint, model.PartialKeyHint);
         Assert.Equal(expectedPrincipal, model.Principal);
@@ -65,6 +68,7 @@ public class BetaApiKeyTest : TestBase
             CreatedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
             CreatedBy = new() { ID = "user_01WxYzAbCdEfGhJkMnPqRsTu", Type = ApiKeys::Type.User },
             ExpiresAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
+            KeyType = ApiKeys::BetaApiKeyType.User,
             Name = "Developer Key",
             PartialKeyHint = "sk-ant-api03-R2D...igAA",
             Principal = new ApiKeys::BetaApiKeyUserActor("user_01WxYzAbCdEfGhJkMnPqRsTu"),
@@ -90,6 +94,7 @@ public class BetaApiKeyTest : TestBase
             CreatedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
             CreatedBy = new() { ID = "user_01WxYzAbCdEfGhJkMnPqRsTu", Type = ApiKeys::Type.User },
             ExpiresAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
+            KeyType = ApiKeys::BetaApiKeyType.User,
             Name = "Developer Key",
             PartialKeyHint = "sk-ant-api03-R2D...igAA",
             Principal = new ApiKeys::BetaApiKeyUserActor("user_01WxYzAbCdEfGhJkMnPqRsTu"),
@@ -112,6 +117,7 @@ public class BetaApiKeyTest : TestBase
             Type = ApiKeys::Type.User,
         };
         DateTimeOffset expectedExpiresAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z");
+        ApiEnum<string, ApiKeys::BetaApiKeyType> expectedKeyType = ApiKeys::BetaApiKeyType.User;
         string expectedName = "Developer Key";
         string expectedPartialKeyHint = "sk-ant-api03-R2D...igAA";
         ApiKeys::Principal expectedPrincipal = new ApiKeys::BetaApiKeyUserActor(
@@ -128,6 +134,7 @@ public class BetaApiKeyTest : TestBase
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedCreatedBy, deserialized.CreatedBy);
         Assert.Equal(expectedExpiresAt, deserialized.ExpiresAt);
+        Assert.Equal(expectedKeyType, deserialized.KeyType);
         Assert.Equal(expectedName, deserialized.Name);
         Assert.Equal(expectedPartialKeyHint, deserialized.PartialKeyHint);
         Assert.Equal(expectedPrincipal, deserialized.Principal);
@@ -145,6 +152,7 @@ public class BetaApiKeyTest : TestBase
             CreatedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
             CreatedBy = new() { ID = "user_01WxYzAbCdEfGhJkMnPqRsTu", Type = ApiKeys::Type.User },
             ExpiresAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
+            KeyType = ApiKeys::BetaApiKeyType.User,
             Name = "Developer Key",
             PartialKeyHint = "sk-ant-api03-R2D...igAA",
             Principal = new ApiKeys::BetaApiKeyUserActor("user_01WxYzAbCdEfGhJkMnPqRsTu"),
@@ -164,6 +172,7 @@ public class BetaApiKeyTest : TestBase
             CreatedAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
             CreatedBy = new() { ID = "user_01WxYzAbCdEfGhJkMnPqRsTu", Type = ApiKeys::Type.User },
             ExpiresAt = DateTimeOffset.Parse("2024-10-30T23:58:27.427722Z"),
+            KeyType = ApiKeys::BetaApiKeyType.User,
             Name = "Developer Key",
             PartialKeyHint = "sk-ant-api03-R2D...igAA",
             Principal = new ApiKeys::BetaApiKeyUserActor("user_01WxYzAbCdEfGhJkMnPqRsTu"),

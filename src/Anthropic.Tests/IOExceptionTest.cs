@@ -7,7 +7,6 @@ using System.Net.Sockets;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using Anthropic;
 using Anthropic.Core;
 using Anthropic.Exceptions;
 using Moq;

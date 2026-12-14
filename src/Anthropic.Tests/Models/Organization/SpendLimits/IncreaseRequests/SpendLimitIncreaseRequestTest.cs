@@ -23,6 +23,7 @@ public class SpendLimitIncreaseRequestTest : TestBase
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Period = SpendLimitPeriod.Daily,
+            Resolution = new SpendLimitIncreaseRequestDecisionResolution(),
             ResolvedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ResolvedBy = new SpendLimitUserActor()
             {
@@ -41,6 +42,12 @@ public class SpendLimitIncreaseRequestTest : TestBase
                     UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                 },
                 Amount = "50000",
+                AutoRaise = new()
+                {
+                    ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    RevertsTo = new SpendLimitAutoRaiseRevertsToAmount("50000"),
+                    SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+                },
                 Currency = "USD",
                 Period = SpendLimitPeriod.Daily,
                 PeriodToDateSpend = "12050.5",
@@ -61,6 +68,8 @@ public class SpendLimitIncreaseRequestTest : TestBase
         };
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         ApiEnum<string, SpendLimitPeriod> expectedPeriod = SpendLimitPeriod.Daily;
+        SpendLimitIncreaseRequestResolution expectedResolution =
+            new SpendLimitIncreaseRequestDecisionResolution();
         DateTimeOffset expectedResolvedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         SpendLimitIncreaseRequestResolvedBy expectedResolvedBy = new SpendLimitUserActor()
         {
@@ -79,6 +88,12 @@ public class SpendLimitIncreaseRequestTest : TestBase
                 UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
             },
             Amount = "50000",
+            AutoRaise = new()
+            {
+                ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                RevertsTo = new SpendLimitAutoRaiseRevertsToAmount("50000"),
+                SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+            },
             Currency = "USD",
             Period = SpendLimitPeriod.Daily,
             PeriodToDateSpend = "12050.5",
@@ -96,6 +111,7 @@ public class SpendLimitIncreaseRequestTest : TestBase
         Assert.Equal(expectedActor, model.Actor);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedPeriod, model.Period);
+        Assert.Equal(expectedResolution, model.Resolution);
         Assert.Equal(expectedResolvedAt, model.ResolvedAt);
         Assert.Equal(expectedResolvedBy, model.ResolvedBy);
         Assert.Equal(expectedSpendSummary, model.SpendSummary);
@@ -118,6 +134,7 @@ public class SpendLimitIncreaseRequestTest : TestBase
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Period = SpendLimitPeriod.Daily,
+            Resolution = new SpendLimitIncreaseRequestDecisionResolution(),
             ResolvedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ResolvedBy = new SpendLimitUserActor()
             {
@@ -136,6 +153,12 @@ public class SpendLimitIncreaseRequestTest : TestBase
                     UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                 },
                 Amount = "50000",
+                AutoRaise = new()
+                {
+                    ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    RevertsTo = new SpendLimitAutoRaiseRevertsToAmount("50000"),
+                    SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+                },
                 Currency = "USD",
                 Period = SpendLimitPeriod.Daily,
                 PeriodToDateSpend = "12050.5",
@@ -170,6 +193,7 @@ public class SpendLimitIncreaseRequestTest : TestBase
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Period = SpendLimitPeriod.Daily,
+            Resolution = new SpendLimitIncreaseRequestDecisionResolution(),
             ResolvedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ResolvedBy = new SpendLimitUserActor()
             {
@@ -188,6 +212,12 @@ public class SpendLimitIncreaseRequestTest : TestBase
                     UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                 },
                 Amount = "50000",
+                AutoRaise = new()
+                {
+                    ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    RevertsTo = new SpendLimitAutoRaiseRevertsToAmount("50000"),
+                    SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+                },
                 Currency = "USD",
                 Period = SpendLimitPeriod.Daily,
                 PeriodToDateSpend = "12050.5",
@@ -215,6 +245,8 @@ public class SpendLimitIncreaseRequestTest : TestBase
         };
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         ApiEnum<string, SpendLimitPeriod> expectedPeriod = SpendLimitPeriod.Daily;
+        SpendLimitIncreaseRequestResolution expectedResolution =
+            new SpendLimitIncreaseRequestDecisionResolution();
         DateTimeOffset expectedResolvedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         SpendLimitIncreaseRequestResolvedBy expectedResolvedBy = new SpendLimitUserActor()
         {
@@ -233,6 +265,12 @@ public class SpendLimitIncreaseRequestTest : TestBase
                 UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
             },
             Amount = "50000",
+            AutoRaise = new()
+            {
+                ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                RevertsTo = new SpendLimitAutoRaiseRevertsToAmount("50000"),
+                SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+            },
             Currency = "USD",
             Period = SpendLimitPeriod.Daily,
             PeriodToDateSpend = "12050.5",
@@ -250,6 +288,7 @@ public class SpendLimitIncreaseRequestTest : TestBase
         Assert.Equal(expectedActor, deserialized.Actor);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedPeriod, deserialized.Period);
+        Assert.Equal(expectedResolution, deserialized.Resolution);
         Assert.Equal(expectedResolvedAt, deserialized.ResolvedAt);
         Assert.Equal(expectedResolvedBy, deserialized.ResolvedBy);
         Assert.Equal(expectedSpendSummary, deserialized.SpendSummary);
@@ -272,6 +311,7 @@ public class SpendLimitIncreaseRequestTest : TestBase
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Period = SpendLimitPeriod.Daily,
+            Resolution = new SpendLimitIncreaseRequestDecisionResolution(),
             ResolvedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ResolvedBy = new SpendLimitUserActor()
             {
@@ -290,6 +330,12 @@ public class SpendLimitIncreaseRequestTest : TestBase
                     UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                 },
                 Amount = "50000",
+                AutoRaise = new()
+                {
+                    ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    RevertsTo = new SpendLimitAutoRaiseRevertsToAmount("50000"),
+                    SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+                },
                 Currency = "USD",
                 Period = SpendLimitPeriod.Daily,
                 PeriodToDateSpend = "12050.5",
@@ -318,6 +364,7 @@ public class SpendLimitIncreaseRequestTest : TestBase
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Period = SpendLimitPeriod.Daily,
+            Resolution = new SpendLimitIncreaseRequestDecisionResolution(),
             ResolvedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ResolvedBy = new SpendLimitUserActor()
             {
@@ -336,6 +383,12 @@ public class SpendLimitIncreaseRequestTest : TestBase
                     UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                 },
                 Amount = "50000",
+                AutoRaise = new()
+                {
+                    ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    RevertsTo = new SpendLimitAutoRaiseRevertsToAmount("50000"),
+                    SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+                },
                 Currency = "USD",
                 Period = SpendLimitPeriod.Daily,
                 PeriodToDateSpend = "12050.5",

@@ -44,6 +44,20 @@ public sealed record class BetaProjectTagKey : JsonModel
     }
 
     /// <summary>
+    /// Whether the tag key is also allowed on chats and sessions. Always `false`
+    /// while the key is archived.
+    /// </summary>
+    public required bool AllowOnChatsAndSessions
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<bool>("allow_on_chats_and_sessions");
+        }
+        init { this._rawData.Set("allow_on_chats_and_sessions", value); }
+    }
+
+    /// <summary>
     /// RFC 3339 datetime at which the tag key was archived, or `null` while it is active.
     /// </summary>
     public required DateTimeOffset? ArchivedAt
@@ -100,6 +114,7 @@ public sealed record class BetaProjectTagKey : JsonModel
     {
         _ = this.ID;
         _ = this.AllowAnyValue;
+        _ = this.AllowOnChatsAndSessions;
         _ = this.ArchivedAt;
         _ = this.CreatedAt;
         _ = this.Key;

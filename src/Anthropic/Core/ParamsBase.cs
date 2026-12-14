@@ -5,6 +5,7 @@ using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -179,24 +180,23 @@ public abstract record class ParamsBase
             case JsonValueKind.Array:
                 if (element.GetArrayLength() > 0)
                 {
-                    var value = string.Join(
-                        ",",
-                        Enumerable.Concat(
-                            Enumerable.Select(
-                                element.EnumerateArray(),
-                                x =>
-                                    x.ValueKind switch
-                                    {
-                                        JsonValueKind.Null => "",
-                                        JsonValueKind.True => "true",
-                                        JsonValueKind.False => "false",
-                                        JsonValueKind.Number => x.ToString(),
-                                        _ => x.GetString(),
-                                    }
-                            ),
-                            request.Headers.TryGetValues(key, out var existing) ? existing : []
-                        )
+                    var values = Enumerable.Select(
+                        element.EnumerateArray(),
+                        x =>
+                            x.ValueKind switch
+                            {
+                                JsonValueKind.Null => "",
+                                JsonValueKind.True => "true",
+                                JsonValueKind.False => "false",
+                                JsonValueKind.Number => x.ToString(),
+                                _ => x.GetString(),
+                            }
                     );
+                    if (request.Headers.TryGetValues(key, out var existing))
+                    {
+                        values = Enumerable.Concat(values, existing);
+                    }
+                    var value = string.Join(",", values);
                     request.Headers.Remove(key);
                     request.Headers.Add(key, value);
                 }
@@ -206,7 +206,7 @@ public abstract record class ParamsBase
 
     internal string QueryString(ClientOptions options)
     {
-        NameValueCollection collection = new();
+        var collection = new NameValueCollection();
         foreach (var item in this.RawQueryData)
         {
             ParamsBase.AddQueryElementToCollection(collection, item.Key, item.Value);
@@ -215,7 +215,7 @@ public abstract record class ParamsBase
         bool first = true;
         foreach (var key in collection.AllKeys)
         {
-            foreach (var value in collection.GetValues(key) ?? [])
+            foreach (var value in collection.GetValues(key) ?? Enumerable.Empty<string>())
             {
                 if (!first)
                 {
@@ -308,11 +308,19 @@ public abstract record class ParamsBase
 
         if (options.ApiKey != null)
         {
-            request.Headers.Add("Authorization", string.Format("Bearer {0}", options.ApiKey));
+            AddAuthHeader(
+                request,
+                "Authorization",
+                string.Format("Bearer {0}", options.ApiKey.Trim())
+            );
         }
         else if (options.AuthToken != null)
         {
-            request.Headers.Add("Authorization", string.Format("Bearer {0}", options.AuthToken));
+            AddAuthHeader(
+                request,
+                "Authorization",
+                string.Format("Bearer {0}", options.AuthToken.Trim())
+            );
         }
         request.Headers.Add(
             "X-Stainless-Timeout",
@@ -320,6 +328,31 @@ public abstract record class ParamsBase
                 CultureInfo.InvariantCulture
             )
         );
+    }
+
+    static void AddAuthHeader(HttpRequestMessage request, string name, string value)
+    {
+        // .NET Framework sends a line break as it is, which ends the header.
+        if (value.IndexOfAny(['\r', '\n']) >= 0)
+        {
+            throw new FormatException(
+                $"The credential for the '{name}' header contains a line break."
+            );
+        }
+
+        // .NET's exception quotes a value that it can't parse, and tools that record exceptions see
+        // it even if it's caught.
+        if (
+            name.Equals("Authorization", StringComparison.OrdinalIgnoreCase)
+            && !AuthenticationHeaderValue.TryParse(value, out _)
+        )
+        {
+            throw new FormatException(
+                $"The credential for the '{name}' header isn't a valid header value."
+            );
+        }
+
+        request.Headers.Add(name, value);
     }
 
     static string GetUserAgent() => $"{typeof(AnthropicClient).Name}/C# {GetPackageVersion()}";
@@ -331,22 +364,34 @@ public abstract record class ParamsBase
             ?.InformationalVersion
         ?? "unknown";
 
-    static string GetOSArch() =>
-        RuntimeInformation.OSArchitecture switch
+    static string GetOSArch()
+    {
+        var arch = RuntimeInformation.OSArchitecture;
+#if !NETSTANDARD2_0
+        if (arch == Architecture.Armv6)
+        {
+            return "arm64";
+        }
+        if (
+            arch
+            is Architecture.Wasm
+                or Architecture.S390x
+                or Architecture.LoongArch64
+                or Architecture.Ppc64le
+        )
+        {
+            return $"other:{arch}";
+        }
+#endif
+        return arch switch
         {
             Architecture.X86 => "x32",
             Architecture.X64 => "x64",
             Architecture.Arm => "arm",
             Architecture.Arm64 => "arm64",
-#if !NETSTANDARD2_0
-            Architecture.Armv6 => "arm64",
-            Architecture.Wasm
-            or Architecture.S390x
-            or Architecture.LoongArch64
-            or Architecture.Ppc64le => $"other:{RuntimeInformation.OSArchitecture}",
-#endif
             _ => "unknown",
         };
+    }
 
     static string GetOS()
     {

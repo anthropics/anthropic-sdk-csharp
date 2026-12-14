@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Net;
 using System.Net.Http;
@@ -17,7 +18,7 @@ public class SseTest : TestBase
         // event and data
         { "event: event\n" + "data: {\"foo\":true}\n\n", new[] { "{\"foo\": true}" } },
         // event missing data
-        { "event: event\n" + "\n", [] },
+        { "event: event\n" + "\n", Array.Empty<string>() },
         // event and empty data
         {
             "event: event\n" + "data:\n\n" + "event: event\n" + "data: {\"foo\":true}\n\n",
@@ -32,7 +33,7 @@ public class SseTest : TestBase
             new[] { "{\"foo\": true}", "{\"bar\": false}" }
         },
         // multiple events missing data
-        { "event: event\n" + "\n" + "event: event\n" + "\n", [] },
+        { "event: event\n" + "\n" + "event: event\n" + "\n", Array.Empty<string>() },
         // missing event type and the default event type
         {
             "data: {\"foo\":true}\n\n" + "event: message\n" + "data: {\"bar\": false}\n\n",

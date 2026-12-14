@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -17,9 +18,11 @@ namespace Anthropic.Models.Beta.Webhooks;
 public sealed record class BetaWebhookExternalStorageFailedEventData : JsonModel
 {
     /// <summary>
-    /// ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's
-    /// check or passes it again.
+    /// ID of the resource named by the prefix of `type`.
     /// </summary>
+    [Obsolete(
+        "Use the field named for the event's resource instead, such as `session_id` on a session event."
+    )]
     public required string ID
     {
         get
@@ -28,6 +31,20 @@ public sealed record class BetaWebhookExternalStorageFailedEventData : JsonModel
             return this._rawData.GetNotNullClass<string>("id");
         }
         init { this._rawData.Set("id", value); }
+    }
+
+    /// <summary>
+    /// ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's
+    /// check or passes it again.
+    /// </summary>
+    public required string ExternalStorageID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("external_storage_id");
+        }
+        init { this._rawData.Set("external_storage_id", value); }
     }
 
     public required string OrganizationID
@@ -54,6 +71,7 @@ public sealed record class BetaWebhookExternalStorageFailedEventData : JsonModel
     public override void Validate()
     {
         _ = this.ID;
+        _ = this.ExternalStorageID;
         _ = this.OrganizationID;
         if (
             !JsonElement.DeepEquals(
@@ -66,6 +84,7 @@ public sealed record class BetaWebhookExternalStorageFailedEventData : JsonModel
         }
     }
 
+    [Obsolete("Required properties are deprecated: id")]
     public BetaWebhookExternalStorageFailedEventData()
     {
         this.Type = JsonSerializer.SerializeToElement("external_storage.failed");
@@ -73,12 +92,14 @@ public sealed record class BetaWebhookExternalStorageFailedEventData : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
+    [Obsolete("Required properties are deprecated: id")]
     public BetaWebhookExternalStorageFailedEventData(
         BetaWebhookExternalStorageFailedEventData betaWebhookExternalStorageFailedEventData
     )
         : base(betaWebhookExternalStorageFailedEventData) { }
 #pragma warning restore CS8618
 
+    [Obsolete("Required properties are deprecated: id")]
     public BetaWebhookExternalStorageFailedEventData(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
@@ -89,6 +110,7 @@ public sealed record class BetaWebhookExternalStorageFailedEventData : JsonModel
     }
 
 #pragma warning disable CS8618
+    [Obsolete("Required properties are deprecated: id")]
     [SetsRequiredMembers]
     BetaWebhookExternalStorageFailedEventData(FrozenDictionary<string, JsonElement> rawData)
     {

@@ -28,6 +28,9 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
     protected override AITool CreateRawTool(string json) =>
         JsonSerializer.Deserialize<BetaToolUnion>(json)!.AsAITool();
 
+    protected override object CreateRawBlock(string json) =>
+        JsonSerializer.Deserialize<BetaContentBlockParam>(json)!;
+
     protected override System.Type ContentBlockUnion => typeof(BetaContentBlock);
 
     [Fact]
@@ -1098,6 +1101,213 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
             TestContext.Current.CancellationToken
         );
         Assert.NotNull(response);
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_SkillWithAnyCodeExecutionToolVersion_KeepsOneCodeExecutionTool()
+    {
+        var toolTypes = typeof(BetaToolUnion)
+            .GetConstructors()
+            .Select(c => c.GetParameters()[0].ParameterType)
+            .Where(t => t.Name.StartsWith("BetaCodeExecutionTool", StringComparison.Ordinal))
+            .ToList();
+        Assert.True(
+            toolTypes.Count >= 4,
+            $"Found only {toolTypes.Count} code execution tool versions on BetaToolUnion."
+        );
+
+        foreach (var toolType in toolTypes)
+        {
+            BetaToolUnion codeExecTool = (BetaToolUnion)
+                typeof(BetaToolUnion)
+                    .GetConstructor([toolType, typeof(JsonElement?)])!
+                    .Invoke([Activator.CreateInstance(toolType), null]);
+            BetaSkillParams skill = new()
+            {
+                Type = BetaSkillParamsType.Anthropic,
+                SkillID = "pptx",
+                Version = "latest",
+            };
+
+            VerbatimHttpHandler handler = new(
+                expectedRequest: "",
+                actualResponse: """
+                {
+                    "id": "msg_skill_code_exec_02",
+                    "type": "message",
+                    "role": "assistant",
+                    "model": "claude-haiku-4-5",
+                    "content": [{
+                        "type": "text",
+                        "text": "Done."
+                    }],
+                    "stop_reason": "end_turn",
+                    "usage": {
+                        "input_tokens": 25,
+                        "output_tokens": 10
+                    }
+                }
+                """
+            );
+            Anthropic.Tests.WireRecordingHandler recorder = new(handler);
+            AnthropicClient client = new()
+            {
+                HttpClient = new(recorder) { BaseAddress = new Uri("http://localhost") },
+                ApiKey = "test-key",
+            };
+            IChatClient chatClient = CreateChatClient(client, "claude-haiku-4-5");
+
+            ChatOptions options = new() { Tools = [codeExecTool.AsAITool(), skill.AsAITool()] };
+
+            ChatResponse response = await chatClient.GetResponseAsync(
+                "Make a deck",
+                options,
+                TestContext.Current.CancellationToken
+            );
+            Assert.NotNull(response);
+
+            var tools = Assert.Single(recorder.Requests).JsonBody["tools"]!.AsArray();
+            var toolNames = tools.Select(tool => tool!["name"]!.GetValue<string>()).ToList();
+            Assert.True(
+                toolNames.Count(name => name == "code_execution") == 1,
+                $"{toolType.Name} with a skill sent the tools [{string.Join(", ", toolNames)}]."
+                    + " Add it to IsCodeExecution in AnthropicBetaClientExtensions."
+            );
+        }
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_SkillWithNewerCodeExecutionTool_KeepsOneCodeExecutionTool()
+    {
+        VerbatimHttpHandler handler = new(
+            expectedRequest: """
+            {
+                "max_tokens": 1024,
+                "messages": [
+                    {
+                        "role": "user",
+                        "content": [
+                            {
+                                "type": "text",
+                                "text": "Make a deck"
+                            }
+                        ]
+                    }
+                ],
+                "model": "claude-haiku-4-5",
+                "container": {
+                    "skills": [
+                        {
+                            "skill_id": "pptx",
+                            "type": "anthropic",
+                            "version": "latest"
+                        }
+                    ]
+                },
+                "tools": [
+                    {
+                        "name": "code_execution",
+                        "type": "code_execution_20260120"
+                    }
+                ]
+            }
+            """,
+            actualResponse: """
+            {
+                "id": "msg_skill_code_exec_01",
+                "type": "message",
+                "role": "assistant",
+                "model": "claude-haiku-4-5",
+                "content": [{
+                    "type": "text",
+                    "text": "Done."
+                }],
+                "stop_reason": "end_turn",
+                "usage": {
+                    "input_tokens": 25,
+                    "output_tokens": 10
+                }
+            }
+            """
+        );
+
+        IChatClient chatClient = CreateChatClient(handler, "claude-haiku-4-5");
+
+        BetaToolUnion codeExecTool = new BetaCodeExecutionTool20260120();
+        BetaSkillParams skill = new()
+        {
+            Type = BetaSkillParamsType.Anthropic,
+            SkillID = "pptx",
+            Version = "latest",
+        };
+
+        ChatOptions options = new() { Tools = [codeExecTool.AsAITool(), skill.AsAITool()] };
+
+        ChatResponse response = await chatClient.GetResponseAsync(
+            "Make a deck",
+            options,
+            TestContext.Current.CancellationToken
+        );
+        Assert.NotNull(response);
+    }
+
+    [Fact]
+    public async Task GetStreamingResponseAsync_FallbackBlock_SurfacesRawBlock()
+    {
+        VerbatimHttpHandler handler = new(
+            expectedRequest: """
+            {
+                "max_tokens": 1024,
+                "model": "claude-haiku-4-5",
+                "messages": [{
+                    "role": "user",
+                    "content": [{
+                        "type": "text",
+                        "text": "Hello"
+                    }]
+                }],
+                "stream": true
+            }
+            """,
+            actualResponse: """
+            event: message_start
+            data: {"type":"message_start","message":{"id":"msg_stream_fb_01","type":"message","role":"assistant","model":"claude-haiku-4-5","content":[],"stop_reason":null,"stop_sequence":null,"usage":{"input_tokens":10,"output_tokens":0}}}
+
+            event: content_block_start
+            data: {"type":"content_block_start","index":0,"content_block":{"type":"fallback","from":{"model":"claude-opus-4-6"},"to":{"model":"claude-haiku-4-5"},"trigger":{"type":"refusal","category":null}}}
+
+            event: content_block_stop
+            data: {"type":"content_block_stop","index":0}
+
+            event: message_delta
+            data: {"type":"message_delta","delta":{"stop_reason":"end_turn","stop_sequence":null},"usage":{"output_tokens":5}}
+
+            event: message_stop
+            data: {"type":"message_stop"}
+
+            """
+        );
+
+        IChatClient chatClient = CreateChatClient(handler, "claude-haiku-4-5");
+
+        List<ChatResponseUpdate> updates = [];
+        await foreach (
+            var update in chatClient.GetStreamingResponseAsync(
+                "Hello",
+                new(),
+                TestContext.Current.CancellationToken
+            )
+        )
+        {
+            updates.Add(update);
+        }
+
+        var fallbackBlocks = updates
+            .SelectMany(u => u.Contents)
+            .Select(c => c.RawRepresentation)
+            .OfType<BetaFallbackBlock>()
+            .ToList();
+        Assert.Single(fallbackBlocks);
     }
 
     [Theory]
@@ -2424,7 +2634,7 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
         const string result = """
             { "type": "mcp_tool_result", "tool_use_id": "mcptoolu_01", "is_error": false, "content": [] }
             """;
-        bool? hasBetaHeader = null;
+        List<string> betas = [];
         VerbatimHttpHandler handler = new(
             expectedRequest: $$"""
             {
@@ -2451,7 +2661,7 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
             """
         )
         {
-            OnRequestHeaders = headers => hasBetaHeader = headers.Contains("anthropic-beta"),
+            OnRequestHeaders = headers => betas.AddRange(headers.GetValues("anthropic-beta")),
         };
         ChatOptions options = new()
         {
@@ -2471,8 +2681,17 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
         {
             AdditionalProperties = new() { ["anthropic:server_tool_block"] = result },
         };
+        AnthropicClient client = new()
+        {
+            HttpClient = new(handler),
+            ApiKey = "test-key",
+            ExtraHeaders = new Dictionary<string, string>
+            {
+                ["anthropic-beta"] = "mcp-client-2025-04-04",
+            },
+        };
 
-        await CreateChatClient(handler, "claude-haiku-4-5")
+        await CreateChatClient(client, "claude-haiku-4-5")
             .GetResponseAsync(
                 [
                     new(ChatRole.User, "Look up Acme"),
@@ -2483,7 +2702,7 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
                 TestContext.Current.CancellationToken
             );
 
-        Assert.False(hasBetaHeader);
+        Assert.Equal("mcp-client-2025-04-04", Assert.Single(betas));
     }
 
     [Fact]
@@ -3379,7 +3598,7 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
         using IHostedFileClient fileClient = CreateAnthropicClient(handler)
             .Beta.AsIHostedFileClient();
 
-        List<HostedFileContent> files = new();
+        List<HostedFileContent> files = [];
         await foreach (
             HostedFileContent file in fileClient.ListFilesAsync(
                 cancellationToken: TestContext.Current.CancellationToken

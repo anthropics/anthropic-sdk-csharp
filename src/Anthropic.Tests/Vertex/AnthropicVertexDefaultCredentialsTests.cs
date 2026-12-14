@@ -25,7 +25,7 @@ public sealed class AnthropicVertexDefaultCredentialsTests
         IDisposable
 {
     private readonly ServiceAccount _serviceAccount;
-    private readonly Dictionary<string, string?> _origEnv = new();
+    private readonly Dictionary<string, string?> _origEnv = [];
 
     public AnthropicVertexDefaultCredentialsTests(ServiceAccount serviceAccount)
     {

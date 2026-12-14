@@ -24,7 +24,7 @@ public class AnthropicClientCredentialsTests
     private class FakeHandler : HttpMessageHandler
     {
         private readonly Func<HttpRequestMessage, int, HttpResponseMessage> _handler;
-        public List<HttpRequestMessage> Requests { get; } = new();
+        public List<HttpRequestMessage> Requests { get; } = [];
 
         public FakeHandler()
             : this((_, _) => OkMessageResponse()) { }
@@ -751,7 +751,7 @@ public class AnthropicClientCredentialsTests
     /// </summary>
     private sealed class EnvScope : IDisposable
     {
-        private readonly List<(string Name, string? Original)> _saved = new();
+        private readonly List<(string Name, string? Original)> _saved = [];
 
         public EnvScope(params (string Name, string? Value)[] vars)
         {

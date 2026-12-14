@@ -126,6 +126,11 @@ internal static class SpanAttributes
                     JsonType.Integer
                 ),
                 new("anthropic.message.stop_reason", ["stop_reason"], JsonType.String),
+                new(
+                    "anthropic.message.stop_details.category",
+                    ["stop_details", "category"],
+                    JsonType.String
+                ),
             ],
         },
         ["anthropic.messages.count_tokens"] = new()

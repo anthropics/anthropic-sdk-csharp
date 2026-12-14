@@ -222,6 +222,51 @@ public class StreamingTest : TracingTestBase
         );
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task MessagesCreateStreaming_Refused_RecordsTheCategory(bool beta)
+    {
+        using var trace = new RecordedTrace();
+        (string, string)[] events =
+        [
+            Fixtures.MessageStart,
+            (
+                "message_delta",
+                """{"type":"message_delta","delta":{"stop_reason":"refusal","stop_sequence":null,"stop_details":{"type":"refusal","category":"cyber","explanation":null}},"usage":{"output_tokens":3}}"""
+            ),
+            ("message_stop", """{"type":"message_stop"}"""),
+        ];
+        var handler = new ScriptedHandler().RespondStream(Fixtures.Sse(events));
+        var client = Fixtures.Client(handler);
+
+        if (beta)
+        {
+            await foreach (
+                var _ in client.Beta.Messages.CreateStreaming(
+                    BetaParams(),
+                    TestContext.Current.CancellationToken
+                )
+            ) { }
+        }
+        else
+        {
+            await foreach (
+                var _ in client.Messages.CreateStreaming(
+                    MessageParams(),
+                    TestContext.Current.CancellationToken
+                )
+            ) { }
+        }
+
+        Assert.Equal(
+            "cyber",
+            trace
+                .Single("anthropic.messages.create")
+                .GetTagItem("anthropic.message.stop_details.category")
+        );
+    }
+
     /// <summary>
     /// The paths of the response attributes of a Messages create span that the
     /// <c>message_start</c> of a stream already has the value of.

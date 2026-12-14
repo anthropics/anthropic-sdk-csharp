@@ -87,8 +87,8 @@ public class AwsAdaptationOrderingTests
         )
         {
             HttpClient = new HttpClient(handlerMock.Object),
-            Handlers = new List<DelegatingHandler>
-            {
+            Handlers =
+            [
                 Handler.Create(
                     (request, next, cancellationToken) =>
                     {
@@ -100,7 +100,7 @@ public class AwsAdaptationOrderingTests
                         return next(request, cancellationToken);
                     }
                 ),
-            },
+            ],
         };
 
         var response = await client.WithRawResponse.Execute(

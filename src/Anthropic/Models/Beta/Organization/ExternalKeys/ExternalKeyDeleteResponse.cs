@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -16,6 +17,7 @@ public sealed record class ExternalKeyDeleteResponse : JsonModel
     /// <summary>
     /// ID of the deleted External Key.
     /// </summary>
+    [Obsolete("Use `external_key_id` instead; `id` always has the same value.")]
     public required string ID
     {
         get
@@ -24,6 +26,19 @@ public sealed record class ExternalKeyDeleteResponse : JsonModel
             return this._rawData.GetNotNullClass<string>("id");
         }
         init { this._rawData.Set("id", value); }
+    }
+
+    /// <summary>
+    /// ID of the deleted External Key.
+    /// </summary>
+    public required string ExternalKeyID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("external_key_id");
+        }
+        init { this._rawData.Set("external_key_id", value); }
     }
 
     public JsonElement Type
@@ -40,6 +55,7 @@ public sealed record class ExternalKeyDeleteResponse : JsonModel
     public override void Validate()
     {
         _ = this.ID;
+        _ = this.ExternalKeyID;
         if (
             !JsonElement.DeepEquals(
                 this.Type,
@@ -51,6 +67,7 @@ public sealed record class ExternalKeyDeleteResponse : JsonModel
         }
     }
 
+    [Obsolete("Required properties are deprecated: id")]
     public ExternalKeyDeleteResponse()
     {
         this.Type = JsonSerializer.SerializeToElement("external_key_deleted");
@@ -58,10 +75,12 @@ public sealed record class ExternalKeyDeleteResponse : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
+    [Obsolete("Required properties are deprecated: id")]
     public ExternalKeyDeleteResponse(ExternalKeyDeleteResponse externalKeyDeleteResponse)
         : base(externalKeyDeleteResponse) { }
 #pragma warning restore CS8618
 
+    [Obsolete("Required properties are deprecated: id")]
     public ExternalKeyDeleteResponse(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
@@ -70,6 +89,7 @@ public sealed record class ExternalKeyDeleteResponse : JsonModel
     }
 
 #pragma warning disable CS8618
+    [Obsolete("Required properties are deprecated: id")]
     [SetsRequiredMembers]
     ExternalKeyDeleteResponse(FrozenDictionary<string, JsonElement> rawData)
     {
@@ -83,13 +103,6 @@ public sealed record class ExternalKeyDeleteResponse : JsonModel
     )
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
-
-    [SetsRequiredMembers]
-    public ExternalKeyDeleteResponse(string id)
-        : this()
-    {
-        this.ID = id;
     }
 }
 

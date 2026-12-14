@@ -31,14 +31,12 @@ public sealed record class BetaContainerSkill : JsonModel
     /// <summary>
     /// Type of skill - either 'anthropic' (built-in) or 'custom' (user-defined)
     /// </summary>
-    public required ApiEnum<string, global::Anthropic.Models.Beta.Messages.Type> Type
+    public required ApiEnum<string, Type> Type
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<
-                ApiEnum<string, global::Anthropic.Models.Beta.Messages.Type>
-            >("type");
+            return this._rawData.GetNotNullClass<ApiEnum<string, Type>>("type");
         }
         init { this._rawData.Set("type", value); }
     }
@@ -111,9 +109,9 @@ public enum Type
     Custom = 1,
 }
 
-sealed class TypeConverter : JsonConverter<global::Anthropic.Models.Beta.Messages.Type>
+sealed class TypeConverter : JsonConverter<Type>
 {
-    public override global::Anthropic.Models.Beta.Messages.Type Read(
+    public override Type Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -123,15 +121,11 @@ sealed class TypeConverter : JsonConverter<global::Anthropic.Models.Beta.Message
         {
             "anthropic" => global::Anthropic.Models.Beta.Messages.Type.Anthropic,
             "custom" => global::Anthropic.Models.Beta.Messages.Type.Custom,
-            _ => (global::Anthropic.Models.Beta.Messages.Type)(-1),
+            _ => (Type)(-1),
         };
     }
 
-    public override void Write(
-        Utf8JsonWriter writer,
-        global::Anthropic.Models.Beta.Messages.Type value,
-        JsonSerializerOptions options
-    )
+    public override void Write(Utf8JsonWriter writer, Type value, JsonSerializerOptions options)
     {
         JsonSerializer.Serialize(
             writer,

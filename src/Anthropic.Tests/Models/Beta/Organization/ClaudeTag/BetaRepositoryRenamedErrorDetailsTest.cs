@@ -23,7 +23,7 @@ public class BetaRepositoryRenamedErrorDetailsTest : TestBase
         {
             Assert.True(model.CurrentNames.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, model.CurrentNames[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.True(JsonElement.DeepEquals(expectedErrorCode, model.ErrorCode));
     }
@@ -68,7 +68,7 @@ public class BetaRepositoryRenamedErrorDetailsTest : TestBase
         {
             Assert.True(deserialized.CurrentNames.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, deserialized.CurrentNames[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.True(JsonElement.DeepEquals(expectedErrorCode, deserialized.ErrorCode));
     }

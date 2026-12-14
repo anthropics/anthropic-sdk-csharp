@@ -7,9 +7,9 @@ namespace Anthropic.Core.Telemetry;
 /// <summary>
 /// A Message as the events of its stream, of type <typeparamref name="T"/>, have delivered it so
 /// far: the message of <c>message_start</c>, the model that a <c>fallback</c> content block named,
-/// the usage and stop reason that <c>message_delta</c> events changed, and, in content mode, the
-/// events themselves for the output content. It is complete once <c>message_stop</c> arrived, and
-/// has what it says of its output once a <c>message_delta</c> did.
+/// the usage, stop reason and stop details that <c>message_delta</c> events changed, and, in
+/// content mode, the events themselves for the output content. It is complete once
+/// <c>message_stop</c> arrived, and has what it says of its output once a <c>message_delta</c> did.
 /// </summary>
 /// <param name="nonContentEventJson">
 /// Gives the JSON of an event that the response attributes may come from, and null for a content
@@ -48,6 +48,11 @@ sealed class StreamedMessage<T>(
     internal string? StopReason { get; private set; }
 
     /// <summary>
+    /// The stop details, once a <c>message_delta</c> event brought some.
+    /// </summary>
+    internal JsonElement? StopDetails { get; private set; }
+
+    /// <summary>
     /// Whether a <c>message_delta</c> arrived. Until then the stop reason and the output tokens
     /// are those of <c>message_start</c>, which say nothing of the output.
     /// </summary>
@@ -74,9 +79,9 @@ sealed class StreamedMessage<T>(
 
     /// <summary>
     /// Takes from <paramref name="streamEvent"/> what the attributes need: the Message of
-    /// <c>message_start</c>, the model of a <c>fallback</c> content block, the usage and stop
-    /// reason of <c>message_delta</c>, and whether <c>message_stop</c> arrived. In content mode the
-    /// event also goes to the output content.
+    /// <c>message_start</c>, the model of a <c>fallback</c> content block, the usage, stop
+    /// reason and stop details of <c>message_delta</c>, and whether <c>message_stop</c> arrived. In
+    /// content mode the event also goes to the output content.
     /// </summary>
     internal void OnEvent(T streamEvent)
     {
@@ -115,6 +120,13 @@ sealed class StreamedMessage<T>(
                 {
                     StopReason = stopReason;
                 }
+                if (
+                    streamEvent.Property("delta")?.Property("stop_details") is
+                    { ValueKind: JsonValueKind.Object } stopDetails
+                )
+                {
+                    StopDetails = stopDetails;
+                }
                 break;
             case "message_stop":
                 ReachedMessageStop = true;
@@ -126,8 +138,8 @@ sealed class StreamedMessage<T>(
     /// The Message as far as the events delivered it, as the JSON of a Message that was read
     /// whole: the message of <c>message_start</c>, with the model that a <c>fallback</c> content
     /// block named, the usage as the <c>message_delta</c> events changed it, and their stop
-    /// reason. Until a <c>message_delta</c> arrived, nothing says how the output went, so it
-    /// leaves out what only that event says of it
+    /// reason and stop details. Until a <c>message_delta</c> arrived, nothing says how the output
+    /// went, so it leaves out what only that event says of it
     /// (<see cref="ResponseAttributes.FinalFromMessageDelta"/>). Null before
     /// <c>message_start</c> arrived.
     /// </summary>
@@ -149,6 +161,10 @@ sealed class StreamedMessage<T>(
         else
         {
             message.Remove("stop_reason");
+        }
+        if (StopDetails is { } details)
+        {
+            message["stop_details"] = details;
         }
         if (FallbackModel != null)
         {

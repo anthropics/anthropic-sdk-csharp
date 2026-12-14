@@ -109,13 +109,16 @@ public class HttpResponse : IDisposable
             this.CancellationToken,
             cancellationToken
         );
-        return await JsonSerializer
-            .DeserializeAsync<T>(
-                await this.ReadAsStream(cts.Token).ConfigureAwait(false),
-                ModelBase.SerializerOptions,
-                cts.Token
-            )
-            .ConfigureAwait(false);
+        var read = JsonSerializer.DeserializeAsync<T>(
+            await this.ReadAsStream(cts.Token).ConfigureAwait(false),
+            ModelBase.SerializerOptions,
+            cts.Token
+        );
+#if NET
+        return await read.ConfigureAwait(false);
+#else
+        return await WaitAsync(read.AsTask(), cts.Token).ConfigureAwait(false);
+#endif
     }
 
     public async Task<Stream> ReadAsStream(Threading::CancellationToken cancellationToken = default)
@@ -137,17 +140,36 @@ public class HttpResponse : IDisposable
         );
         try
         {
-            return await RawMessage.Content.ReadAsStringAsync(
 #if NET
-                cts.Token
+            var read = RawMessage.Content.ReadAsStringAsync(cts.Token);
+#else
+            var read = WaitAsync(RawMessage.Content.ReadAsStringAsync(), cts.Token);
 #endif
-            ).ConfigureAwait(false);
+            return await read.ConfigureAwait(false);
         }
         catch (HttpRequestException e)
         {
             throw new AnthropicIOException(RawMessage.RequestMessage?.RequestUri, e);
         }
     }
+
+#if !NET
+    // `Task<T>.WaitAsync` for .NET Standard 2.0, where a read from a connection can ignore its token.
+    static async Task<T> WaitAsync<T>(Task<T> task, Threading::CancellationToken cancellationToken)
+    {
+        TaskCompletionSource<T> canceled = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        using (cancellationToken.Register(() => canceled.TrySetCanceled(cancellationToken)))
+        {
+            var first = await Task.WhenAny(task, canceled.Task).ConfigureAwait(false);
+            if (first != task)
+            {
+                // Nothing awaits the task any more, so its failure is observed here.
+                _ = task.ContinueWith(static t => t.Exception, TaskScheduler.Default);
+            }
+            return await first.ConfigureAwait(false);
+        }
+    }
+#endif
 
     public void Dispose()
     {

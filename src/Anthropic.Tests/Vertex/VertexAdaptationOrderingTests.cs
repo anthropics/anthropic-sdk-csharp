@@ -112,8 +112,8 @@ public class VertexAdaptationOrderingTests
             ExtraHeaders = callerVersionHeader is null
                 ? null
                 : new Dictionary<string, string> { ["anthropic-version"] = callerVersionHeader },
-            Handlers = new List<DelegatingHandler>
-            {
+            Handlers =
+            [
                 Handler.Create(
                     async (request, next, cancellationToken) =>
                     {
@@ -127,7 +127,7 @@ public class VertexAdaptationOrderingTests
                         return await next(request, cancellationToken);
                     }
                 ),
-            },
+            ],
         };
 
         var response = await client.WithRawResponse.Execute(

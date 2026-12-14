@@ -1,10 +1,27 @@
 using System.Threading.Tasks;
-using Anthropic.Models.Beta.Organization.Plugins.InstallationSettings;
+using Anthropic.Models.Beta.Organization.Plugins;
 
 namespace Anthropic.Tests.Services.Beta.Organization.Plugins;
 
 public class InstallationSettingServiceTest : TestBase
 {
+    [Fact]
+    public async Task Update_Works()
+    {
+        var betaPluginInstallationSetting = await this
+            .client.WithQuery("beta=true")
+            .Beta.Organization.Plugins.InstallationSettings.Update(
+                "target",
+                new()
+                {
+                    PluginID = "plugin_id",
+                    InstallationPreference = BetaPluginInstallationPreference.Required,
+                },
+                TestContext.Current.CancellationToken
+            );
+        betaPluginInstallationSetting.Validate();
+    }
+
     [Fact]
     public async Task List_Works()
     {
@@ -29,22 +46,5 @@ public class InstallationSettingServiceTest : TestBase
                 TestContext.Current.CancellationToken
             );
         betaDeletedPluginInstallationSetting.Validate();
-    }
-
-    [Fact]
-    public async Task Set_Works()
-    {
-        var betaPluginInstallationSetting = await this
-            .client.WithQuery("beta=true")
-            .Beta.Organization.Plugins.InstallationSettings.Set(
-                "target",
-                new()
-                {
-                    PluginID = "plugin_id",
-                    InstallationPreference = InstallationPreference.Required,
-                },
-                TestContext.Current.CancellationToken
-            );
-        betaPluginInstallationSetting.Validate();
     }
 }

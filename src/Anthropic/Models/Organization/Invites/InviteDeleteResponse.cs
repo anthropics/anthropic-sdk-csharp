@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -14,6 +15,7 @@ public sealed record class InviteDeleteResponse : JsonModel
     /// <summary>
     /// ID of the Invite.
     /// </summary>
+    [Obsolete("Use `invite_id` instead; `id` always has the same value.")]
     public required string ID
     {
         get
@@ -22,6 +24,19 @@ public sealed record class InviteDeleteResponse : JsonModel
             return this._rawData.GetNotNullClass<string>("id");
         }
         init { this._rawData.Set("id", value); }
+    }
+
+    /// <summary>
+    /// ID of the Invite.
+    /// </summary>
+    public required string InviteID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("invite_id");
+        }
+        init { this._rawData.Set("invite_id", value); }
     }
 
     /// <summary>
@@ -43,12 +58,14 @@ public sealed record class InviteDeleteResponse : JsonModel
     public override void Validate()
     {
         _ = this.ID;
+        _ = this.InviteID;
         if (!JsonElement.DeepEquals(this.Type, JsonSerializer.SerializeToElement("invite_deleted")))
         {
             throw new AnthropicInvalidDataException("Invalid value given for constant");
         }
     }
 
+    [Obsolete("Required properties are deprecated: id")]
     public InviteDeleteResponse()
     {
         this.Type = JsonSerializer.SerializeToElement("invite_deleted");
@@ -56,10 +73,12 @@ public sealed record class InviteDeleteResponse : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
+    [Obsolete("Required properties are deprecated: id")]
     public InviteDeleteResponse(InviteDeleteResponse inviteDeleteResponse)
         : base(inviteDeleteResponse) { }
 #pragma warning restore CS8618
 
+    [Obsolete("Required properties are deprecated: id")]
     public InviteDeleteResponse(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
@@ -68,6 +87,7 @@ public sealed record class InviteDeleteResponse : JsonModel
     }
 
 #pragma warning disable CS8618
+    [Obsolete("Required properties are deprecated: id")]
     [SetsRequiredMembers]
     InviteDeleteResponse(FrozenDictionary<string, JsonElement> rawData)
     {
@@ -81,13 +101,6 @@ public sealed record class InviteDeleteResponse : JsonModel
     )
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
-
-    [SetsRequiredMembers]
-    public InviteDeleteResponse(string id)
-        : this()
-    {
-        this.ID = id;
     }
 }
 

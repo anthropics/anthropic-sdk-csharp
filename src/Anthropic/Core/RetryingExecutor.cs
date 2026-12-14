@@ -91,9 +91,10 @@ internal sealed class RetryingExecutor
         for (var retries = 0; ; retries++)
         {
             HttpResponse? response = null;
+            using CancellationTokenSource timeoutCts = new();
             try
             {
-                response = await ExecuteOnce(request, retries, span, cancellationToken)
+                response = await ExecuteOnce(request, retries, span, timeoutCts, cancellationToken)
                     .ConfigureAwait(false);
 
                 // 401 with token credentials: force-refresh the token and retry once.
@@ -138,10 +139,24 @@ internal sealed class RetryingExecutor
                         Tracing.SetResponseStatusCode(span, response.RawMessage);
                         response.Span = span;
                     }
-                    return response.IsSuccessStatusCode
-                        ? await read(response, cancellationToken).ConfigureAwait(false)
-                        : throw await ToException(response, cancellationToken)
-                            .ConfigureAwait(false);
+                    using var cts = CancellationTokenSource.CreateLinkedTokenSource(
+                        timeoutCts.Token,
+                        cancellationToken
+                    );
+                    try
+                    {
+                        return response.IsSuccessStatusCode
+                            ? await read(response, cts.Token).ConfigureAwait(false)
+                            : throw await ToException(response, cts.Token, cancellationToken)
+                                .ConfigureAwait(false);
+                    }
+                    catch (OperationCanceledException canceled)
+                        when (timeoutCts.IsCancellationRequested
+                            && !cancellationToken.IsCancellationRequested
+                        )
+                    {
+                        throw TimedOut(canceled);
+                    }
                 }
             }
             catch (Exception e)
@@ -171,6 +186,7 @@ internal sealed class RetryingExecutor
         HttpRequest<T> request,
         int retryCount,
         Activity? span,
+        CancellationTokenSource timeoutCts,
         CancellationToken cancellationToken = default
     )
         where T : ParamsBase
@@ -197,8 +213,7 @@ internal sealed class RetryingExecutor
                 retryCount.ToString(CultureInfo.InvariantCulture)
             );
         }
-        var timeout = this._client.Options.Timeout ?? ClientOptions.DefaultTimeout;
-        using CancellationTokenSource timeoutCts = new(timeout);
+        timeoutCts.CancelAfter(this._client.Options.Timeout ?? ClientOptions.DefaultTimeout);
         using var cts = CancellationTokenSource.CreateLinkedTokenSource(
             timeoutCts.Token,
             cancellationToken
@@ -242,13 +257,7 @@ internal sealed class RetryingExecutor
         catch (OperationCanceledException e)
             when (timeoutCts.IsCancellationRequested && !cancellationToken.IsCancellationRequested)
         {
-            throw new TaskCanceledException(
-                string.Format(
-                    "The request was canceled due to the configured client timeout of {0} elapsing.",
-                    timeout
-                ),
-                new TimeoutException(e.Message, e)
-            );
+            throw TimedOut(e);
         }
         // `cts` is disposed as this method returns, before any of the body has been read, so its
         // token must not travel with the response: every body read links against the response's
@@ -260,15 +269,19 @@ internal sealed class RetryingExecutor
 
     static async Task<Exception> ToException(
         HttpResponse response,
+        CancellationToken readToken,
         CancellationToken cancellationToken
     )
     {
         string responseBody;
         try
         {
-            responseBody = await response.ReadAsString(cancellationToken).ConfigureAwait(false);
+            responseBody = await response.ReadAsString(readToken).ConfigureAwait(false);
         }
-        catch (AnthropicIOException)
+        catch (Exception e)
+            when (e is AnthropicIOException
+                || (e is OperationCanceledException && !cancellationToken.IsCancellationRequested)
+            )
         {
             // The status arrived, so the call failed with that, whatever became of the body.
             responseBody = "";
@@ -279,6 +292,15 @@ internal sealed class RetryingExecutor
             response
         );
     }
+
+    TaskCanceledException TimedOut(Exception e) =>
+        new(
+            string.Format(
+                "The request was canceled due to the configured client timeout of {0} elapsing.",
+                this._client.Options.Timeout ?? ClientOptions.DefaultTimeout
+            ),
+            new TimeoutException(e.Message, e)
+        );
 
     static TimeSpan ComputeRetryBackoff(int retries, HttpResponse? response)
     {

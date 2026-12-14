@@ -77,14 +77,12 @@ public sealed record class BetaManagedAgentsBedrockAgentWithOverridesParams : Js
     /// and an inference profile ARN. Send the inference profile ID as a string, or
     /// as `id` in an object. Omit to use the agent's model.
     /// </summary>
-    public global::Anthropic.Models.Beta.Bedrock.Sessions.Model? Model
+    public Model? Model
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<global::Anthropic.Models.Beta.Bedrock.Sessions.Model>(
-                "model"
-            );
+            return this._rawData.GetNullableClass<Model>("model");
         }
         init
         {
@@ -265,7 +263,7 @@ class BetaManagedAgentsBedrockAgentWithOverridesParamsFromRaw
 /// profile ARN. Send the inference profile ID as a string, or as `id` in an object.
 /// Omit to use the agent's model.
 /// </summary>
-[JsonConverter(typeof(global::Anthropic.Models.Beta.Bedrock.Sessions.ModelConverter))]
+[JsonConverter(typeof(ModelConverter))]
 public record class Model : ModelBase
 {
     public object? Value { get; } = null;
@@ -411,13 +409,10 @@ public record class Model : ModelBase
         };
     }
 
-    public static implicit operator global::Anthropic.Models.Beta.Bedrock.Sessions.Model(
-        string value
-    ) => new(value);
+    public static implicit operator Model(string value) => new(value);
 
-    public static implicit operator global::Anthropic.Models.Beta.Bedrock.Sessions.Model(
-        BetaManagedAgentsBedrockModelConfigParams value
-    ) => new(value);
+    public static implicit operator Model(BetaManagedAgentsBedrockModelConfigParams value) =>
+        new(value);
 
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
@@ -442,7 +437,7 @@ public record class Model : ModelBase
         );
     }
 
-    public virtual bool Equals(global::Anthropic.Models.Beta.Bedrock.Sessions.Model? other) =>
+    public virtual bool Equals(Model? other) =>
         other != null
         && this.VariantIndex() == other.VariantIndex()
         && JsonElement.DeepEquals(this.Json, other.Json);
@@ -474,9 +469,9 @@ public record class Model : ModelBase
     }
 }
 
-sealed class ModelConverter : JsonConverter<global::Anthropic.Models.Beta.Bedrock.Sessions.Model>
+sealed class ModelConverter : JsonConverter<Model>
 {
-    public override global::Anthropic.Models.Beta.Bedrock.Sessions.Model? Read(
+    public override Model? Read(
         ref Utf8JsonReader reader,
         Type typeToConvert,
         JsonSerializerOptions options
@@ -517,11 +512,7 @@ sealed class ModelConverter : JsonConverter<global::Anthropic.Models.Beta.Bedroc
         return new(element);
     }
 
-    public override void Write(
-        Utf8JsonWriter writer,
-        global::Anthropic.Models.Beta.Bedrock.Sessions.Model value,
-        JsonSerializerOptions options
-    )
+    public override void Write(Utf8JsonWriter writer, Model value, JsonSerializerOptions options)
     {
         value.WriteTo(writer, options);
     }

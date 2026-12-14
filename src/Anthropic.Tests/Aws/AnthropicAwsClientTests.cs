@@ -729,6 +729,41 @@ public class AnthropicAwsClientTests : IDisposable
     }
 
     [Fact]
+    public async Task SigV4Mode_GetWithoutBody_IsSentWithoutContent()
+    {
+        var gateway = new SigV4VerifyingHandler(SigV4SecretKey, "{}");
+        var client = CreateSigV4ClientAgainst(gateway);
+
+        await client.WithRawResponse.Execute(
+            new HttpRequest<BlankParams> { Method = HttpMethod.Get, Params = new() },
+            TestContext.Current.CancellationToken
+        );
+
+        Assert.Null(gateway.VerifiedRequestContents.Single());
+    }
+
+    [Theory]
+    [InlineData("POST")]
+    [InlineData("DELETE")]
+    public async Task SigV4Mode_PostOrDeleteWithoutBody_IsSentWithEmptyContent(string method)
+    {
+        var gateway = new SigV4VerifyingHandler(SigV4SecretKey, "{}");
+        var wire = new WireRecordingHandler(gateway);
+        var client = CreateSigV4ClientAgainst(wire);
+
+        await client.WithRawResponse.Execute(
+            new HttpRequest<BlankParams> { Method = new HttpMethod(method), Params = new() },
+            TestContext.Current.CancellationToken
+        );
+
+        var content = gateway.VerifiedRequestContents.Single();
+        Assert.NotNull(content);
+        Assert.Null(content.Headers.ContentType);
+        Assert.Equal("", wire.Requests.Single().Body);
+        Assert.Contains(";content-length;", wire.Requests.Single().Headers["Authorization"]);
+    }
+
+    [Fact]
     public async Task SigV4Mode_UserAgent_IsSentUnsigned()
     {
         var client = new AnthropicAwsClient(

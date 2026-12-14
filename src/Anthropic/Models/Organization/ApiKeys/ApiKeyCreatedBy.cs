@@ -28,14 +28,12 @@ public sealed record class ApiKeyCreatedBy : JsonModel
     /// <summary>
     /// Type of the actor that created the object.
     /// </summary>
-    public required ApiEnum<string, global::Anthropic.Models.Organization.ApiKeys.Type> Type
+    public required ApiEnum<string, Type> Type
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<
-                ApiEnum<string, global::Anthropic.Models.Organization.ApiKeys.Type>
-            >("type");
+            return this._rawData.GetNotNullClass<ApiEnum<string, Type>>("type");
         }
         init { this._rawData.Set("type", value); }
     }
@@ -92,9 +90,9 @@ public enum Type
     User = 1,
 }
 
-sealed class TypeConverter : JsonConverter<global::Anthropic.Models.Organization.ApiKeys.Type>
+sealed class TypeConverter : JsonConverter<Type>
 {
-    public override global::Anthropic.Models.Organization.ApiKeys.Type Read(
+    public override Type Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -104,15 +102,11 @@ sealed class TypeConverter : JsonConverter<global::Anthropic.Models.Organization
         {
             "service_account" => global::Anthropic.Models.Organization.ApiKeys.Type.ServiceAccount,
             "user" => global::Anthropic.Models.Organization.ApiKeys.Type.User,
-            _ => (global::Anthropic.Models.Organization.ApiKeys.Type)(-1),
+            _ => (Type)(-1),
         };
     }
 
-    public override void Write(
-        Utf8JsonWriter writer,
-        global::Anthropic.Models.Organization.ApiKeys.Type value,
-        JsonSerializerOptions options
-    )
+    public override void Write(Utf8JsonWriter writer, Type value, JsonSerializerOptions options)
     {
         JsonSerializer.Serialize(
             writer,

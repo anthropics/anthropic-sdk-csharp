@@ -111,13 +111,13 @@ public class ModelWithArrayOfObjects : StructuredOutputModel
     public string Name { get; set; } = "";
 
     [SchemaProperty("List of skills", MinItems = 1)]
-    public List<SkillItem> Skills { get; set; } = new();
+    public List<SkillItem> Skills { get; set; } = [];
 }
 
 public class ModelWithArrayMinItemsUnsupported : StructuredOutputModel
 {
     [SchemaProperty("Items with high minItems", MinItems = 5)]
-    public List<SkillItem> Items { get; set; } = new();
+    public List<SkillItem> Items { get; set; } = [];
 }
 
 [SchemaClass("A model with a custom description")]
@@ -688,6 +688,14 @@ public class StructuredOutputTest
     const string BetaMessageWithPlainContent =
         """{"id":"msg_test","type":"message","role":"assistant","content":[{"type":"text","text":"plain text","citations":null}],"model":"claude-opus-4-6","stop_reason":"end_turn","stop_sequence":null,"container":null,"context_management":null,"usage":{"input_tokens":10,"output_tokens":20,"cache_creation_input_tokens":null,"cache_read_input_tokens":null,"server_tool_use":null,"cache_creation":null,"service_tier":null,"inference_geo":null,"iterations":null,"speed":null}}""";
 
+    // Minimal JSON for a GA Message that was refused
+    const string RefusedMessage =
+        """{"id":"msg_test","type":"message","role":"assistant","content":[],"model":"claude-opus-4-6","stop_reason":"refusal","stop_sequence":null,"stop_details":{"type":"refusal","category":"cyber","explanation":"declined"},"container":null,"diagnostics":{"cache_miss_reason":null},"usage":{"input_tokens":10,"output_tokens":20,"cache_creation_input_tokens":null,"cache_read_input_tokens":null,"server_tool_use":null,"cache_creation":null,"service_tier":null,"inference_geo":null}}""";
+
+    // Minimal JSON for a refused Beta Message carrying the beta-only top-level fields
+    const string BetaRefusedMessage =
+        """{"id":"msg_test","type":"message","role":"assistant","content":[],"model":"claude-opus-4-6","stop_reason":"refusal","stop_sequence":null,"stop_details":{"type":"refusal","category":"cyber","explanation":"declined","fallback_credit_token":null,"fallback_has_prefill_claim":null,"recommended_model":null},"container":null,"context_management":{"applied_edits":[]},"diagnostics":{"cache_miss_reason":null},"input_transformations":[{"type":"thinking_dropped","path":"messages.1.content.0","reason":"model_binding_mismatch"}],"usage":{"input_tokens":10,"output_tokens":20,"cache_creation_input_tokens":null,"cache_read_input_tokens":null,"server_tool_use":null,"cache_creation":null,"service_tier":null,"inference_geo":null,"iterations":null,"speed":null}}""";
+
     static Message MessageFromJson(string json) =>
         Message.FromRawUnchecked(
             JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(json)!
@@ -832,6 +840,159 @@ public class StructuredOutputTest
 
         var inner = Assert.IsType<JsonException>(exception.InnerException);
         Assert.Equal("$.age", inner.Path);
+    }
+
+    [Fact]
+    public async Task StructuredMessage_ForwardsMessageProperties()
+    {
+        var mockService = new Mock<Anthropic.Services.IMessageService>();
+        mockService
+            .Setup(s =>
+                s.Create(
+                    It.IsAny<Anthropic.Models.Messages.MessageCreateParams>(),
+                    It.IsAny<CancellationToken>()
+                )
+            )
+            .ReturnsAsync(MessageFromJson(RefusedMessage));
+
+        var message = await mockService.Object.Create<SimpleModel>(
+            new Anthropic.Models.Messages.MessageCreateParams
+            {
+                MaxTokens = 1024,
+                Messages = [new UserMessageParam { Content = "" }],
+                Model = Model.ClaudeSonnet5_5,
+            },
+            TestContext.Current.CancellationToken
+        );
+
+        var stopDetails = message.StopDetails;
+        Assert.NotNull(stopDetails);
+        Assert.Equal("declined", stopDetails.Explanation);
+
+        var diagnostics = message.Diagnostics;
+        Assert.NotNull(diagnostics);
+        Assert.Null(diagnostics.CacheMissReason);
+    }
+
+    [Fact]
+    public async Task BetaStructuredMessage_ForwardsBetaMessageProperties()
+    {
+        var mockService = new Mock<Anthropic.Services.Beta.IMessageService>();
+        mockService
+            .Setup(s =>
+                s.Create(
+                    It.IsAny<Anthropic.Models.Beta.Messages.MessageCreateParams>(),
+                    It.IsAny<CancellationToken>()
+                )
+            )
+            .ReturnsAsync(BetaMessageFromJson(BetaRefusedMessage));
+
+        var message = await mockService.Object.Create<SimpleModel>(
+            new Anthropic.Models.Beta.Messages.MessageCreateParams
+            {
+                MaxTokens = 1024,
+                Messages = [new BetaUserMessageParam { Content = "" }],
+                Model = Model.ClaudeSonnet5_5,
+            },
+            TestContext.Current.CancellationToken
+        );
+
+        var stopDetails = message.StopDetails;
+        Assert.NotNull(stopDetails);
+        Assert.Equal("declined", stopDetails.Explanation);
+
+        var contextManagement = message.ContextManagement;
+        Assert.NotNull(contextManagement);
+        Assert.Empty(contextManagement.AppliedEdits);
+
+        var diagnostics = message.Diagnostics;
+        Assert.NotNull(diagnostics);
+        Assert.Null(diagnostics.CacheMissReason);
+
+        var inputTransformations = message.InputTransformations;
+        Assert.NotNull(inputTransformations);
+        var inputTransformation = Assert.Single(inputTransformations);
+        Assert.Equal("messages.1.content.0", inputTransformation.Path);
+    }
+
+    [Fact]
+    public async Task Create_KeepsCallerOutputConfig()
+    {
+        Anthropic.Models.Messages.MessageCreateParams? sent = null;
+        var mockService = new Mock<Anthropic.Services.IMessageService>();
+        mockService
+            .Setup(s =>
+                s.Create(
+                    It.IsAny<Anthropic.Models.Messages.MessageCreateParams>(),
+                    It.IsAny<CancellationToken>()
+                )
+            )
+            .Callback<Anthropic.Models.Messages.MessageCreateParams, CancellationToken>(
+                (parameters, _) => sent = parameters
+            )
+            .ReturnsAsync(MessageFromJson(MessageWithJsonContent));
+
+        await mockService.Object.Create<SimpleModel>(
+            new Anthropic.Models.Messages.MessageCreateParams
+            {
+                MaxTokens = 1024,
+                Messages = [new UserMessageParam { Content = "" }],
+                Model = Model.ClaudeSonnet5_5,
+                OutputConfig = new() { Effort = Anthropic.Models.Messages.Effort.Low },
+            },
+            TestContext.Current.CancellationToken
+        );
+
+        Assert.NotNull(sent);
+        var outputConfig = sent.RawBodyData["output_config"];
+        Assert.Equal("low", outputConfig.GetProperty("effort").GetString());
+        Assert.Equal(
+            "json_schema",
+            outputConfig.GetProperty("format").GetProperty("type").GetString()
+        );
+    }
+
+    [Fact]
+    public async Task BetaCreate_KeepsCallerOutputConfig()
+    {
+        Anthropic.Models.Beta.Messages.MessageCreateParams? sent = null;
+        var mockService = new Mock<Anthropic.Services.Beta.IMessageService>();
+        mockService
+            .Setup(s =>
+                s.Create(
+                    It.IsAny<Anthropic.Models.Beta.Messages.MessageCreateParams>(),
+                    It.IsAny<CancellationToken>()
+                )
+            )
+            .Callback<Anthropic.Models.Beta.Messages.MessageCreateParams, CancellationToken>(
+                (parameters, _) => sent = parameters
+            )
+            .ReturnsAsync(BetaMessageFromJson(BetaMessageWithJsonContent));
+
+        await mockService.Object.Create<SimpleModel>(
+            new Anthropic.Models.Beta.Messages.MessageCreateParams
+            {
+                MaxTokens = 1024,
+                Messages = [new BetaUserMessageParam { Content = "" }],
+                Model = Model.ClaudeSonnet5_5,
+                OutputConfig = new()
+                {
+                    Effort = Anthropic.Models.Beta.Messages.Effort.Low,
+                    TaskBudget = new() { Total = 1024 },
+                },
+            },
+            TestContext.Current.CancellationToken
+        );
+
+        Assert.NotNull(sent);
+        var outputConfig = sent.RawBodyData["output_config"];
+        Assert.Equal("low", outputConfig.GetProperty("effort").GetString());
+        var taskBudget = outputConfig.GetProperty("task_budget");
+        Assert.Equal(1024, taskBudget.GetProperty("total").GetInt32());
+        Assert.Equal(
+            "json_schema",
+            outputConfig.GetProperty("format").GetProperty("type").GetString()
+        );
     }
 
     // =========================================================================

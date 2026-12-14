@@ -149,18 +149,16 @@ public sealed record class BetaManagedAgentsAgent : JsonModel
         init { this._rawData.Set("name", value); }
     }
 
-    public required IReadOnlyList<global::Anthropic.Models.Beta.Agents.Skill> Skills
+    public required IReadOnlyList<Skill> Skills
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<
-                ImmutableArray<global::Anthropic.Models.Beta.Agents.Skill>
-            >("skills");
+            return this._rawData.GetNotNullStruct<ImmutableArray<Skill>>("skills");
         }
         init
         {
-            this._rawData.Set<ImmutableArray<global::Anthropic.Models.Beta.Agents.Skill>>(
+            this._rawData.Set<ImmutableArray<Skill>>(
                 "skills",
                 ImmutableArray.ToImmutableArray(value)
             );
@@ -313,7 +311,7 @@ class BetaManagedAgentsAgentFromRaw : IFromRawJson<BetaManagedAgentsAgent>
 /// <summary>
 /// Resolved skill as returned in API responses.
 /// </summary>
-[JsonConverter(typeof(global::Anthropic.Models.Beta.Agents.SkillConverter))]
+[JsonConverter(typeof(SkillConverter))]
 public record class Skill : ModelBase
 {
     public object? Value { get; } = null;
@@ -338,27 +336,18 @@ public record class Skill : ModelBase
         }
     }
 
-    public ApiEnum<string, global::Anthropic.Models.Beta.Agents.SkillType> Type
+    public ApiEnum<string, SkillType> Type
     {
         get
         {
             return this.Value switch
             {
-                BetaManagedAgentsAnthropicSkill _ => global::Anthropic
-                    .Models
-                    .Beta
-                    .Agents
-                    .SkillType
-                    .Anthropic,
-                BetaManagedAgentsCustomSkill _ => global::Anthropic
-                    .Models
-                    .Beta
-                    .Agents
-                    .SkillType
-                    .Custom,
-                _ => WrappedJsonSerializer.GetNotNullClassProperty<
-                    ApiEnum<string, global::Anthropic.Models.Beta.Agents.SkillType>
-                >(this.Json, "type"),
+                BetaManagedAgentsAnthropicSkill _ => SkillType.Anthropic,
+                BetaManagedAgentsCustomSkill _ => SkillType.Custom,
+                _ => WrappedJsonSerializer.GetNotNullClassProperty<ApiEnum<string, SkillType>>(
+                    this.Json,
+                    "type"
+                ),
             };
         }
     }
@@ -511,13 +500,9 @@ public record class Skill : ModelBase
         };
     }
 
-    public static implicit operator global::Anthropic.Models.Beta.Agents.Skill(
-        BetaManagedAgentsAnthropicSkill value
-    ) => new(value);
+    public static implicit operator Skill(BetaManagedAgentsAnthropicSkill value) => new(value);
 
-    public static implicit operator global::Anthropic.Models.Beta.Agents.Skill(
-        BetaManagedAgentsCustomSkill value
-    ) => new(value);
+    public static implicit operator Skill(BetaManagedAgentsCustomSkill value) => new(value);
 
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
@@ -541,7 +526,7 @@ public record class Skill : ModelBase
         );
     }
 
-    public virtual bool Equals(global::Anthropic.Models.Beta.Agents.Skill? other) =>
+    public virtual bool Equals(Skill? other) =>
         other != null
         && this.VariantIndex() == other.VariantIndex()
         && JsonElement.DeepEquals(this.Json, other.Json);
@@ -573,9 +558,9 @@ public record class Skill : ModelBase
     }
 }
 
-sealed class SkillConverter : JsonConverter<global::Anthropic.Models.Beta.Agents.Skill>
+sealed class SkillConverter : JsonConverter<Skill>
 {
-    public override global::Anthropic.Models.Beta.Agents.Skill? Read(
+    public override Skill? Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -636,31 +621,27 @@ sealed class SkillConverter : JsonConverter<global::Anthropic.Models.Beta.Agents
             }
             default:
             {
-                return new global::Anthropic.Models.Beta.Agents.Skill(element);
+                return new Skill(element);
             }
         }
     }
 
-    public override void Write(
-        Utf8JsonWriter writer,
-        global::Anthropic.Models.Beta.Agents.Skill value,
-        JsonSerializerOptions options
-    )
+    public override void Write(Utf8JsonWriter writer, Skill value, JsonSerializerOptions options)
     {
         value.WriteTo(writer, options);
     }
 }
 
-[JsonConverter(typeof(global::Anthropic.Models.Beta.Agents.SkillTypeConverter))]
+[JsonConverter(typeof(SkillTypeConverter))]
 public enum SkillType
 {
     Anthropic = 0,
     Custom = 1,
 }
 
-sealed class SkillTypeConverter : JsonConverter<global::Anthropic.Models.Beta.Agents.SkillType>
+sealed class SkillTypeConverter : JsonConverter<SkillType>
 {
-    public override global::Anthropic.Models.Beta.Agents.SkillType Read(
+    public override SkillType Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -668,15 +649,15 @@ sealed class SkillTypeConverter : JsonConverter<global::Anthropic.Models.Beta.Ag
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "anthropic" => global::Anthropic.Models.Beta.Agents.SkillType.Anthropic,
-            "custom" => global::Anthropic.Models.Beta.Agents.SkillType.Custom,
-            _ => (global::Anthropic.Models.Beta.Agents.SkillType)(-1),
+            "anthropic" => SkillType.Anthropic,
+            "custom" => SkillType.Custom,
+            _ => (SkillType)(-1),
         };
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        global::Anthropic.Models.Beta.Agents.SkillType value,
+        SkillType value,
         JsonSerializerOptions options
     )
     {
@@ -684,8 +665,8 @@ sealed class SkillTypeConverter : JsonConverter<global::Anthropic.Models.Beta.Ag
             writer,
             value switch
             {
-                global::Anthropic.Models.Beta.Agents.SkillType.Anthropic => "anthropic",
-                global::Anthropic.Models.Beta.Agents.SkillType.Custom => "custom",
+                SkillType.Anthropic => "anthropic",
+                SkillType.Custom => "custom",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

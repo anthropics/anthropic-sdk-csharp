@@ -6,7 +6,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Anthropic.Core;
 using Anthropic.Exceptions;
-using Events = Anthropic.Models.Beta.Sessions.Events;
+using Anthropic.Models.Beta.Sessions.Events;
 
 namespace Anthropic.Models.Beta.Deployments;
 
@@ -156,8 +156,8 @@ public record class Rubric : ModelBase
         {
             return this.Value switch
             {
-                Events::BetaManagedAgentsFileRubric _ => RubricType.File,
-                Events::BetaManagedAgentsTextRubric _ => RubricType.Text,
+                BetaManagedAgentsFileRubric _ => RubricType.File,
+                BetaManagedAgentsTextRubric _ => RubricType.Text,
                 _ => WrappedJsonSerializer.GetNotNullClassProperty<ApiEnum<string, RubricType>>(
                     this.Json,
                     "type"
@@ -166,13 +166,13 @@ public record class Rubric : ModelBase
         }
     }
 
-    public Rubric(Events::BetaManagedAgentsFileRubric value, JsonElement? element = null)
+    public Rubric(BetaManagedAgentsFileRubric value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Rubric(Events::BetaManagedAgentsTextRubric value, JsonElement? element = null)
+    public Rubric(BetaManagedAgentsTextRubric value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -185,47 +185,47 @@ public record class Rubric : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="Events::BetaManagedAgentsFileRubric"/>.
+    /// type <see cref="BetaManagedAgentsFileRubric"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaManagedAgentsFile(out var value)) {
-    ///     // `value` is of type `Events::BetaManagedAgentsFileRubric`
+    ///     // `value` is of type `BetaManagedAgentsFileRubric`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaManagedAgentsFile(
-        [NotNullWhen(true)] out Events::BetaManagedAgentsFileRubric? value
+        [NotNullWhen(true)] out BetaManagedAgentsFileRubric? value
     )
     {
-        value = this.Value as Events::BetaManagedAgentsFileRubric;
+        value = this.Value as BetaManagedAgentsFileRubric;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="Events::BetaManagedAgentsTextRubric"/>.
+    /// type <see cref="BetaManagedAgentsTextRubric"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaManagedAgentsText(out var value)) {
-    ///     // `value` is of type `Events::BetaManagedAgentsTextRubric`
+    ///     // `value` is of type `BetaManagedAgentsTextRubric`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaManagedAgentsText(
-        [NotNullWhen(true)] out Events::BetaManagedAgentsTextRubric? value
+        [NotNullWhen(true)] out BetaManagedAgentsTextRubric? value
     )
     {
-        value = this.Value as Events::BetaManagedAgentsTextRubric;
+        value = this.Value as BetaManagedAgentsTextRubric;
         return value != null;
     }
 
@@ -243,23 +243,23 @@ public record class Rubric : ModelBase
     /// <example>
     /// <code>
     /// instance.Switch(
-    ///     (Events::BetaManagedAgentsFileRubric value) =&gt; {...},
-    ///     (Events::BetaManagedAgentsTextRubric value) =&gt; {...}
+    ///     (BetaManagedAgentsFileRubric value) =&gt; {...},
+    ///     (BetaManagedAgentsTextRubric value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
     public void Switch(
-        Action<Events::BetaManagedAgentsFileRubric> betaManagedAgentsFile,
-        Action<Events::BetaManagedAgentsTextRubric> betaManagedAgentsText
+        Action<BetaManagedAgentsFileRubric> betaManagedAgentsFile,
+        Action<BetaManagedAgentsTextRubric> betaManagedAgentsText
     )
     {
         switch (this.Value)
         {
-            case Events::BetaManagedAgentsFileRubric value:
+            case BetaManagedAgentsFileRubric value:
                 betaManagedAgentsFile(value);
                 break;
-            case Events::BetaManagedAgentsTextRubric value:
+            case BetaManagedAgentsTextRubric value:
                 betaManagedAgentsText(value);
                 break;
             default:
@@ -282,30 +282,30 @@ public record class Rubric : ModelBase
     /// <example>
     /// <code>
     /// var result = instance.Match(
-    ///     (Events::BetaManagedAgentsFileRubric value) =&gt; {...},
-    ///     (Events::BetaManagedAgentsTextRubric value) =&gt; {...}
+    ///     (BetaManagedAgentsFileRubric value) =&gt; {...},
+    ///     (BetaManagedAgentsTextRubric value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
     public T Match<T>(
-        Func<Events::BetaManagedAgentsFileRubric, T> betaManagedAgentsFile,
-        Func<Events::BetaManagedAgentsTextRubric, T> betaManagedAgentsText
+        Func<BetaManagedAgentsFileRubric, T> betaManagedAgentsFile,
+        Func<BetaManagedAgentsTextRubric, T> betaManagedAgentsText
     )
     {
         return this.Value switch
         {
-            Events::BetaManagedAgentsFileRubric value => betaManagedAgentsFile(value),
-            Events::BetaManagedAgentsTextRubric value => betaManagedAgentsText(value),
+            BetaManagedAgentsFileRubric value => betaManagedAgentsFile(value),
+            BetaManagedAgentsTextRubric value => betaManagedAgentsText(value),
             _ => throw new AnthropicInvalidDataException(
                 "Data did not match any variant of Rubric"
             ),
         };
     }
 
-    public static implicit operator Rubric(Events::BetaManagedAgentsFileRubric value) => new(value);
+    public static implicit operator Rubric(BetaManagedAgentsFileRubric value) => new(value);
 
-    public static implicit operator Rubric(Events::BetaManagedAgentsTextRubric value) => new(value);
+    public static implicit operator Rubric(BetaManagedAgentsTextRubric value) => new(value);
 
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
@@ -354,8 +354,8 @@ public record class Rubric : ModelBase
     {
         return this.Value switch
         {
-            Events::BetaManagedAgentsFileRubric _ => 0,
-            Events::BetaManagedAgentsTextRubric _ => 1,
+            BetaManagedAgentsFileRubric _ => 0,
+            BetaManagedAgentsTextRubric _ => 1,
             _ => -1,
         };
     }
@@ -386,11 +386,10 @@ sealed class RubricConverter : JsonConverter<Rubric>
             {
                 try
                 {
-                    var deserialized =
-                        JsonSerializer.Deserialize<Events::BetaManagedAgentsFileRubric>(
-                            element,
-                            options
-                        );
+                    var deserialized = JsonSerializer.Deserialize<BetaManagedAgentsFileRubric>(
+                        element,
+                        options
+                    );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -407,11 +406,10 @@ sealed class RubricConverter : JsonConverter<Rubric>
             {
                 try
                 {
-                    var deserialized =
-                        JsonSerializer.Deserialize<Events::BetaManagedAgentsTextRubric>(
-                            element,
-                            options
-                        );
+                    var deserialized = JsonSerializer.Deserialize<BetaManagedAgentsTextRubric>(
+                        element,
+                        options
+                    );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);

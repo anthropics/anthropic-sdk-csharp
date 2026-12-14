@@ -6,7 +6,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Anthropic.Core;
 using Anthropic.Exceptions;
-using Events = Anthropic.Models.Beta.Sessions.Events;
+using Anthropic.Models.Beta.Sessions.Events;
 
 namespace Anthropic.Models.Beta.Bedrock.Sessions.Events;
 
@@ -165,9 +165,9 @@ public record class RetryStatus : ModelBase
         {
             return this.Value switch
             {
-                Events::BetaManagedAgentsRetryStatusRetrying _ => RetryStatusType.Retrying,
-                Events::BetaManagedAgentsRetryStatusExhausted _ => RetryStatusType.Exhausted,
-                Events::BetaManagedAgentsRetryStatusTerminal _ => RetryStatusType.Terminal,
+                BetaManagedAgentsRetryStatusRetrying _ => RetryStatusType.Retrying,
+                BetaManagedAgentsRetryStatusExhausted _ => RetryStatusType.Exhausted,
+                BetaManagedAgentsRetryStatusTerminal _ => RetryStatusType.Terminal,
                 _ => WrappedJsonSerializer.GetNotNullClassProperty<
                     ApiEnum<string, RetryStatusType>
                 >(this.Json, "type"),
@@ -175,28 +175,19 @@ public record class RetryStatus : ModelBase
         }
     }
 
-    public RetryStatus(
-        Events::BetaManagedAgentsRetryStatusRetrying value,
-        JsonElement? element = null
-    )
+    public RetryStatus(BetaManagedAgentsRetryStatusRetrying value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public RetryStatus(
-        Events::BetaManagedAgentsRetryStatusExhausted value,
-        JsonElement? element = null
-    )
+    public RetryStatus(BetaManagedAgentsRetryStatusExhausted value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public RetryStatus(
-        Events::BetaManagedAgentsRetryStatusTerminal value,
-        JsonElement? element = null
-    )
+    public RetryStatus(BetaManagedAgentsRetryStatusTerminal value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -209,70 +200,70 @@ public record class RetryStatus : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="Events::BetaManagedAgentsRetryStatusRetrying"/>.
+    /// type <see cref="BetaManagedAgentsRetryStatusRetrying"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaManagedAgentsRetryStatusRetrying(out var value)) {
-    ///     // `value` is of type `Events::BetaManagedAgentsRetryStatusRetrying`
+    ///     // `value` is of type `BetaManagedAgentsRetryStatusRetrying`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaManagedAgentsRetryStatusRetrying(
-        [NotNullWhen(true)] out Events::BetaManagedAgentsRetryStatusRetrying? value
+        [NotNullWhen(true)] out BetaManagedAgentsRetryStatusRetrying? value
     )
     {
-        value = this.Value as Events::BetaManagedAgentsRetryStatusRetrying;
+        value = this.Value as BetaManagedAgentsRetryStatusRetrying;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="Events::BetaManagedAgentsRetryStatusExhausted"/>.
+    /// type <see cref="BetaManagedAgentsRetryStatusExhausted"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaManagedAgentsRetryStatusExhausted(out var value)) {
-    ///     // `value` is of type `Events::BetaManagedAgentsRetryStatusExhausted`
+    ///     // `value` is of type `BetaManagedAgentsRetryStatusExhausted`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaManagedAgentsRetryStatusExhausted(
-        [NotNullWhen(true)] out Events::BetaManagedAgentsRetryStatusExhausted? value
+        [NotNullWhen(true)] out BetaManagedAgentsRetryStatusExhausted? value
     )
     {
-        value = this.Value as Events::BetaManagedAgentsRetryStatusExhausted;
+        value = this.Value as BetaManagedAgentsRetryStatusExhausted;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="Events::BetaManagedAgentsRetryStatusTerminal"/>.
+    /// type <see cref="BetaManagedAgentsRetryStatusTerminal"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaManagedAgentsRetryStatusTerminal(out var value)) {
-    ///     // `value` is of type `Events::BetaManagedAgentsRetryStatusTerminal`
+    ///     // `value` is of type `BetaManagedAgentsRetryStatusTerminal`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaManagedAgentsRetryStatusTerminal(
-        [NotNullWhen(true)] out Events::BetaManagedAgentsRetryStatusTerminal? value
+        [NotNullWhen(true)] out BetaManagedAgentsRetryStatusTerminal? value
     )
     {
-        value = this.Value as Events::BetaManagedAgentsRetryStatusTerminal;
+        value = this.Value as BetaManagedAgentsRetryStatusTerminal;
         return value != null;
     }
 
@@ -290,28 +281,28 @@ public record class RetryStatus : ModelBase
     /// <example>
     /// <code>
     /// instance.Switch(
-    ///     (Events::BetaManagedAgentsRetryStatusRetrying value) =&gt; {...},
-    ///     (Events::BetaManagedAgentsRetryStatusExhausted value) =&gt; {...},
-    ///     (Events::BetaManagedAgentsRetryStatusTerminal value) =&gt; {...}
+    ///     (BetaManagedAgentsRetryStatusRetrying value) =&gt; {...},
+    ///     (BetaManagedAgentsRetryStatusExhausted value) =&gt; {...},
+    ///     (BetaManagedAgentsRetryStatusTerminal value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
     public void Switch(
-        Action<Events::BetaManagedAgentsRetryStatusRetrying> betaManagedAgentsRetryStatusRetrying,
-        Action<Events::BetaManagedAgentsRetryStatusExhausted> betaManagedAgentsRetryStatusExhausted,
-        Action<Events::BetaManagedAgentsRetryStatusTerminal> betaManagedAgentsRetryStatusTerminal
+        Action<BetaManagedAgentsRetryStatusRetrying> betaManagedAgentsRetryStatusRetrying,
+        Action<BetaManagedAgentsRetryStatusExhausted> betaManagedAgentsRetryStatusExhausted,
+        Action<BetaManagedAgentsRetryStatusTerminal> betaManagedAgentsRetryStatusTerminal
     )
     {
         switch (this.Value)
         {
-            case Events::BetaManagedAgentsRetryStatusRetrying value:
+            case BetaManagedAgentsRetryStatusRetrying value:
                 betaManagedAgentsRetryStatusRetrying(value);
                 break;
-            case Events::BetaManagedAgentsRetryStatusExhausted value:
+            case BetaManagedAgentsRetryStatusExhausted value:
                 betaManagedAgentsRetryStatusExhausted(value);
                 break;
-            case Events::BetaManagedAgentsRetryStatusTerminal value:
+            case BetaManagedAgentsRetryStatusTerminal value:
                 betaManagedAgentsRetryStatusTerminal(value);
                 break;
             default:
@@ -336,47 +327,44 @@ public record class RetryStatus : ModelBase
     /// <example>
     /// <code>
     /// var result = instance.Match(
-    ///     (Events::BetaManagedAgentsRetryStatusRetrying value) =&gt; {...},
-    ///     (Events::BetaManagedAgentsRetryStatusExhausted value) =&gt; {...},
-    ///     (Events::BetaManagedAgentsRetryStatusTerminal value) =&gt; {...}
+    ///     (BetaManagedAgentsRetryStatusRetrying value) =&gt; {...},
+    ///     (BetaManagedAgentsRetryStatusExhausted value) =&gt; {...},
+    ///     (BetaManagedAgentsRetryStatusTerminal value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
     public T Match<T>(
-        Func<Events::BetaManagedAgentsRetryStatusRetrying, T> betaManagedAgentsRetryStatusRetrying,
-        Func<
-            Events::BetaManagedAgentsRetryStatusExhausted,
-            T
-        > betaManagedAgentsRetryStatusExhausted,
-        Func<Events::BetaManagedAgentsRetryStatusTerminal, T> betaManagedAgentsRetryStatusTerminal
+        Func<BetaManagedAgentsRetryStatusRetrying, T> betaManagedAgentsRetryStatusRetrying,
+        Func<BetaManagedAgentsRetryStatusExhausted, T> betaManagedAgentsRetryStatusExhausted,
+        Func<BetaManagedAgentsRetryStatusTerminal, T> betaManagedAgentsRetryStatusTerminal
     )
     {
         return this.Value switch
         {
-            Events::BetaManagedAgentsRetryStatusRetrying value =>
-                betaManagedAgentsRetryStatusRetrying(value),
-            Events::BetaManagedAgentsRetryStatusExhausted value =>
-                betaManagedAgentsRetryStatusExhausted(value),
-            Events::BetaManagedAgentsRetryStatusTerminal value =>
-                betaManagedAgentsRetryStatusTerminal(value),
+            BetaManagedAgentsRetryStatusRetrying value => betaManagedAgentsRetryStatusRetrying(
+                value
+            ),
+            BetaManagedAgentsRetryStatusExhausted value => betaManagedAgentsRetryStatusExhausted(
+                value
+            ),
+            BetaManagedAgentsRetryStatusTerminal value => betaManagedAgentsRetryStatusTerminal(
+                value
+            ),
             _ => throw new AnthropicInvalidDataException(
                 "Data did not match any variant of RetryStatus"
             ),
         };
     }
 
-    public static implicit operator RetryStatus(
-        Events::BetaManagedAgentsRetryStatusRetrying value
-    ) => new(value);
+    public static implicit operator RetryStatus(BetaManagedAgentsRetryStatusRetrying value) =>
+        new(value);
 
-    public static implicit operator RetryStatus(
-        Events::BetaManagedAgentsRetryStatusExhausted value
-    ) => new(value);
+    public static implicit operator RetryStatus(BetaManagedAgentsRetryStatusExhausted value) =>
+        new(value);
 
-    public static implicit operator RetryStatus(
-        Events::BetaManagedAgentsRetryStatusTerminal value
-    ) => new(value);
+    public static implicit operator RetryStatus(BetaManagedAgentsRetryStatusTerminal value) =>
+        new(value);
 
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
@@ -431,9 +419,9 @@ public record class RetryStatus : ModelBase
     {
         return this.Value switch
         {
-            Events::BetaManagedAgentsRetryStatusRetrying _ => 0,
-            Events::BetaManagedAgentsRetryStatusExhausted _ => 1,
-            Events::BetaManagedAgentsRetryStatusTerminal _ => 2,
+            BetaManagedAgentsRetryStatusRetrying _ => 0,
+            BetaManagedAgentsRetryStatusExhausted _ => 1,
+            BetaManagedAgentsRetryStatusTerminal _ => 2,
             _ => -1,
         };
     }
@@ -465,7 +453,7 @@ sealed class RetryStatusConverter : JsonConverter<RetryStatus>
                 try
                 {
                     var deserialized =
-                        JsonSerializer.Deserialize<Events::BetaManagedAgentsRetryStatusRetrying>(
+                        JsonSerializer.Deserialize<BetaManagedAgentsRetryStatusRetrying>(
                             element,
                             options
                         );
@@ -486,7 +474,7 @@ sealed class RetryStatusConverter : JsonConverter<RetryStatus>
                 try
                 {
                     var deserialized =
-                        JsonSerializer.Deserialize<Events::BetaManagedAgentsRetryStatusExhausted>(
+                        JsonSerializer.Deserialize<BetaManagedAgentsRetryStatusExhausted>(
                             element,
                             options
                         );
@@ -507,7 +495,7 @@ sealed class RetryStatusConverter : JsonConverter<RetryStatus>
                 try
                 {
                     var deserialized =
-                        JsonSerializer.Deserialize<Events::BetaManagedAgentsRetryStatusTerminal>(
+                        JsonSerializer.Deserialize<BetaManagedAgentsRetryStatusTerminal>(
                             element,
                             options
                         );

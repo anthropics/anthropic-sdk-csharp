@@ -8,7 +8,6 @@ using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Threading;
 using System.Threading.Tasks;
-using Anthropic;
 using Anthropic.Core;
 using Anthropic.Models.Messages;
 
@@ -27,7 +26,7 @@ public sealed class TracingTest : IDisposable
     readonly DistributedContextPropagator _previousPropagator =
         DistributedContextPropagator.Current;
     readonly CountingPropagator _propagator = new();
-    readonly List<Activity> _spans = new();
+    readonly List<Activity> _spans = [];
     readonly ActivityListener _listener;
 
     public TracingTest()
@@ -328,7 +327,7 @@ public sealed class TracingTest : IDisposable
             _firstStatus = firstStatus;
         }
 
-        public List<HttpRequestHeaders> Requests { get; } = new();
+        public List<HttpRequestHeaders> Requests { get; } = [];
 
         protected override Task<HttpResponseMessage> SendAsync(
             HttpRequestMessage request,

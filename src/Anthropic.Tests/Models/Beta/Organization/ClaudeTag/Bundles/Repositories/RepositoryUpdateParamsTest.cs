@@ -15,15 +15,23 @@ public class RepositoryUpdateParamsTest : TestBase
         var parameters = new RepositoryUpdateParams
         {
             BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq",
+            ReadOnlyRepositories = ["acme/docs"],
             Repositories = ["acme/api", "acme-labs/*"],
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
         };
 
         string expectedBundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq";
+        List<string> expectedReadOnlyRepositories = ["acme/docs"];
         List<string> expectedRepositories = ["acme/api", "acme-labs/*"];
         List<ApiEnum<string, AnthropicBeta>> expectedBetas = [AnthropicBeta.ComputerUse2024_10_22];
 
         Assert.Equal(expectedBundleID, parameters.BundleID);
+        Assert.NotNull(parameters.ReadOnlyRepositories);
+        Assert.Equal(expectedReadOnlyRepositories.Count, parameters.ReadOnlyRepositories.Count);
+        for (int i = 0; i < expectedReadOnlyRepositories.Count; i++)
+        {
+            Assert.Equal(expectedReadOnlyRepositories[i], parameters.ReadOnlyRepositories[i]);
+        }
         Assert.NotNull(parameters.Repositories);
         Assert.Equal(expectedRepositories.Count, parameters.Repositories.Count);
         for (int i = 0; i < expectedRepositories.Count; i++)
@@ -44,6 +52,7 @@ public class RepositoryUpdateParamsTest : TestBase
         var parameters = new RepositoryUpdateParams
         {
             BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq",
+            ReadOnlyRepositories = ["acme/docs"],
             Repositories = ["acme/api", "acme-labs/*"],
         };
 
@@ -57,6 +66,7 @@ public class RepositoryUpdateParamsTest : TestBase
         var parameters = new RepositoryUpdateParams
         {
             BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq",
+            ReadOnlyRepositories = ["acme/docs"],
             Repositories = ["acme/api", "acme-labs/*"],
 
             // Null should be interpreted as omitted for these properties
@@ -73,6 +83,7 @@ public class RepositoryUpdateParamsTest : TestBase
         var parameters = new RepositoryUpdateParams
         {
             BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq",
+            ReadOnlyRepositories = ["acme/docs"],
             Repositories = ["acme/api", "acme-labs/*"],
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
         } with
@@ -94,6 +105,8 @@ public class RepositoryUpdateParamsTest : TestBase
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
         };
 
+        Assert.Null(parameters.ReadOnlyRepositories);
+        Assert.False(parameters.RawBodyData.ContainsKey("read_only_repositories"));
         Assert.Null(parameters.Repositories);
         Assert.False(parameters.RawBodyData.ContainsKey("repositories"));
     }
@@ -106,9 +119,12 @@ public class RepositoryUpdateParamsTest : TestBase
             BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq",
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
 
+            ReadOnlyRepositories = null,
             Repositories = null,
         };
 
+        Assert.Null(parameters.ReadOnlyRepositories);
+        Assert.True(parameters.RawBodyData.ContainsKey("read_only_repositories"));
         Assert.Null(parameters.Repositories);
         Assert.True(parameters.RawBodyData.ContainsKey("repositories"));
     }
@@ -154,6 +170,7 @@ public class RepositoryUpdateParamsTest : TestBase
         var parameters = new RepositoryUpdateParams
         {
             BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq",
+            ReadOnlyRepositories = ["acme/docs"],
             Repositories = ["acme/api", "acme-labs/*"],
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
         };

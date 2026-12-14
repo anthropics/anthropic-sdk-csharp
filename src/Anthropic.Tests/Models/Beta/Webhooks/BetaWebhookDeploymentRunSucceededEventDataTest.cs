@@ -12,16 +12,19 @@ public class BetaWebhookDeploymentRunSucceededEventDataTest : TestBase
         var model = new BetaWebhookDeploymentRunSucceededEventData
         {
             ID = "id",
+            DeploymentRunID = "deployment_run_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
 
         string expectedID = "id";
+        string expectedDeploymentRunID = "deployment_run_id";
         string expectedOrganizationID = "organization_id";
         JsonElement expectedType = JsonSerializer.SerializeToElement("deployment_run.succeeded");
         string expectedWorkspaceID = "workspace_id";
 
         Assert.Equal(expectedID, model.ID);
+        Assert.Equal(expectedDeploymentRunID, model.DeploymentRunID);
         Assert.Equal(expectedOrganizationID, model.OrganizationID);
         Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
         Assert.Equal(expectedWorkspaceID, model.WorkspaceID);
@@ -33,6 +36,7 @@ public class BetaWebhookDeploymentRunSucceededEventDataTest : TestBase
         var model = new BetaWebhookDeploymentRunSucceededEventData
         {
             ID = "id",
+            DeploymentRunID = "deployment_run_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -52,6 +56,7 @@ public class BetaWebhookDeploymentRunSucceededEventDataTest : TestBase
         var model = new BetaWebhookDeploymentRunSucceededEventData
         {
             ID = "id",
+            DeploymentRunID = "deployment_run_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -64,11 +69,13 @@ public class BetaWebhookDeploymentRunSucceededEventDataTest : TestBase
         Assert.NotNull(deserialized);
 
         string expectedID = "id";
+        string expectedDeploymentRunID = "deployment_run_id";
         string expectedOrganizationID = "organization_id";
         JsonElement expectedType = JsonSerializer.SerializeToElement("deployment_run.succeeded");
         string expectedWorkspaceID = "workspace_id";
 
         Assert.Equal(expectedID, deserialized.ID);
+        Assert.Equal(expectedDeploymentRunID, deserialized.DeploymentRunID);
         Assert.Equal(expectedOrganizationID, deserialized.OrganizationID);
         Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));
         Assert.Equal(expectedWorkspaceID, deserialized.WorkspaceID);
@@ -80,6 +87,7 @@ public class BetaWebhookDeploymentRunSucceededEventDataTest : TestBase
         var model = new BetaWebhookDeploymentRunSucceededEventData
         {
             ID = "id",
+            DeploymentRunID = "deployment_run_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
@@ -93,6 +101,7 @@ public class BetaWebhookDeploymentRunSucceededEventDataTest : TestBase
         var model = new BetaWebhookDeploymentRunSucceededEventData
         {
             ID = "id",
+            DeploymentRunID = "deployment_run_id",
             OrganizationID = "organization_id",
             WorkspaceID = "workspace_id",
         };
