@@ -10,7 +10,12 @@ namespace Anthropic.Models.Beta.Organization.Analytics;
 /// product in Slack. `chat_cowork_unified` is Chat and Cowork unified, Cowork's
 /// features inside claude.ai chat: chat and Cowork usage by a member who has it
 /// turned on is reported under this value instead of `chat` or `cowork`. It is accepted
-/// as a filter only where Chat and Cowork unified is available.
+/// as a filter only where Chat and Cowork unified is available. `claude_meetings`
+/// is work that Claude Meetings runs for the organization rather than for a user
+/// account. Some of that work is reported under `claude_code` instead, including
+/// work from before the organization's reports began to show `claude_meetings`.
+/// Other Claude Meetings usage, such as Claude using a member's connectors in a meeting,
+/// is reported as a member's own usage and not under `claude_meetings`.
 /// </summary>
 [JsonConverter(typeof(BetaAnalyticsUsageCostProductFilterConverter))]
 public enum BetaAnalyticsUsageCostProductFilter
@@ -21,6 +26,7 @@ public enum BetaAnalyticsUsageCostProductFilter
     ClaudeConsole = 3,
     ClaudeDesign = 4,
     ClaudeInChrome = 5,
+    ClaudeMeetings = 141621654,
     ClaudeTag = 6,
     Cowork = 7,
     ManagedAgentsApi = 8,
@@ -46,6 +52,7 @@ sealed class BetaAnalyticsUsageCostProductFilterConverter
             "claude_console" => BetaAnalyticsUsageCostProductFilter.ClaudeConsole,
             "claude_design" => BetaAnalyticsUsageCostProductFilter.ClaudeDesign,
             "claude_in_chrome" => BetaAnalyticsUsageCostProductFilter.ClaudeInChrome,
+            "claude_meetings" => BetaAnalyticsUsageCostProductFilter.ClaudeMeetings,
             "claude_tag" => BetaAnalyticsUsageCostProductFilter.ClaudeTag,
             "cowork" => BetaAnalyticsUsageCostProductFilter.Cowork,
             "managed_agents_api" => BetaAnalyticsUsageCostProductFilter.ManagedAgentsApi,
@@ -72,6 +79,7 @@ sealed class BetaAnalyticsUsageCostProductFilterConverter
                 BetaAnalyticsUsageCostProductFilter.ClaudeConsole => "claude_console",
                 BetaAnalyticsUsageCostProductFilter.ClaudeDesign => "claude_design",
                 BetaAnalyticsUsageCostProductFilter.ClaudeInChrome => "claude_in_chrome",
+                BetaAnalyticsUsageCostProductFilter.ClaudeMeetings => "claude_meetings",
                 BetaAnalyticsUsageCostProductFilter.ClaudeTag => "claude_tag",
                 BetaAnalyticsUsageCostProductFilter.Cowork => "cowork",
                 BetaAnalyticsUsageCostProductFilter.ManagedAgentsApi => "managed_agents_api",
