@@ -113,10 +113,17 @@ internal sealed class MantleAwsAdaptationHandler : DelegatingHandler
         var (accessKey, secretKey, sessionToken) = credentialsTask.Result;
 
         var bodyBytes = Encoding.UTF8.GetBytes(body);
-        var bodyStream = new MemoryStream(bodyBytes);
-        requestMessage.Content = new StreamContent(bodyStream);
-        requestMessage.Content.Headers.ContentType =
-            new System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
+
+        // .NET Framework refuses to send a GET that has content, even empty content. Other methods
+        // get empty content, because .NET resends a request without content if the server closes
+        // the connection without a reply, and a resent POST can run twice.
+        if (requestMessage.Content != null || requestMessage.Method != HttpMethod.Get)
+        {
+            var bodyStream = new MemoryStream(bodyBytes);
+            requestMessage.Content = new StreamContent(bodyStream);
+            requestMessage.Content.Headers.ContentType =
+                new System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
+        }
 
         var payloadHash = MantleAwsSigner.CalculateHash(body);
 

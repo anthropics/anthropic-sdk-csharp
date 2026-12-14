@@ -30,6 +30,8 @@ sealed class SigV4VerifyingHandler : HttpMessageHandler
 
     public List<Uri> VerifiedRequestUris { get; } = [];
 
+    public List<HttpContent?> VerifiedRequestContents { get; } = [];
+
     protected override async Task<HttpResponseMessage> SendAsync(
         HttpRequestMessage request,
         CancellationToken cancellationToken
@@ -51,6 +53,7 @@ sealed class SigV4VerifyingHandler : HttpMessageHandler
         }
 
         VerifiedRequestUris.Add(request.RequestUri!);
+        VerifiedRequestContents.Add(request.Content);
         return new HttpResponseMessage(HttpStatusCode.OK)
         {
             Content = new StringContent(_successBody, Encoding.UTF8, "application/json"),
