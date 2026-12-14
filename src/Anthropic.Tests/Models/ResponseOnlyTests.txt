@@ -1673,10 +1673,12 @@ src/Anthropic.Tests/Models/Beta/Bedrock/Agents/BetaManagedAgentsBedrockMultiagen
 src/Anthropic.Tests/Models/Beta/Bedrock/Agents/BetaManagedAgentsBedrockMultiagentRosterEntryTest.cs
 src/Anthropic.Tests/Models/Beta/Bedrock/Agents/BetaManagedAgentsCallerIdentityTest.cs
 src/Anthropic.Tests/Models/Beta/Bedrock/Agents/BetaManagedAgentsGatewayMcpServerTest.cs
+src/Anthropic.Tests/Models/Beta/Bedrock/Agents/BetaManagedAgentsIamUserActorTest.cs
 src/Anthropic.Tests/Models/Beta/Bedrock/Agents/BetaManagedAgentsMemoryToolConfigTest.cs
 src/Anthropic.Tests/Models/Beta/Bedrock/Agents/BetaManagedAgentsMemoryToolset20261030Test.cs
 src/Anthropic.Tests/Models/Beta/Bedrock/Agents/BetaManagedAgentsPersonActorTest.cs
 src/Anthropic.Tests/Models/Beta/Bedrock/Agents/BetaManagedAgentsRoleActorTest.cs
+src/Anthropic.Tests/Models/Beta/Bedrock/Agents/BetaManagedAgentsRootUserActorTest.cs
 src/Anthropic.Tests/Models/Beta/Bedrock/Agents/BetaManagedAgentsS3MountSkillTest.cs
 src/Anthropic.Tests/Models/Beta/Bedrock/Agents/BetaManagedAgentsSandboxPathSkillTest.cs
 src/Anthropic.Tests/Models/Beta/Bedrock/Agents/BetaManagedAgentsSandboxSkillTest.cs

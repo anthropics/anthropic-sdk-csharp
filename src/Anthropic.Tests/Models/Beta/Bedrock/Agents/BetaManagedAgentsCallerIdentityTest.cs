@@ -30,6 +30,24 @@ public class BetaManagedAgentsCallerIdentityTest : TestBase
     }
 
     [Fact]
+    public void IamUserActorValidationWorks()
+    {
+        BetaManagedAgentsCallerIdentity value = new BetaManagedAgentsIamUserActor()
+        {
+            Arn = "arn",
+            IamUserID = "iam_user_id",
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void RootUserActorValidationWorks()
+    {
+        BetaManagedAgentsCallerIdentity value = new BetaManagedAgentsRootUserActor("arn");
+        value.Validate();
+    }
+
+    [Fact]
     public void PersonActorSerializationRoundtripWorks()
     {
         BetaManagedAgentsCallerIdentity value = new BetaManagedAgentsPersonActor()
@@ -64,6 +82,36 @@ public class BetaManagedAgentsCallerIdentityTest : TestBase
     }
 
     [Fact]
+    public void IamUserActorSerializationRoundtripWorks()
+    {
+        BetaManagedAgentsCallerIdentity value = new BetaManagedAgentsIamUserActor()
+        {
+            Arn = "arn",
+            IamUserID = "iam_user_id",
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<BetaManagedAgentsCallerIdentity>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void RootUserActorSerializationRoundtripWorks()
+    {
+        BetaManagedAgentsCallerIdentity value = new BetaManagedAgentsRootUserActor("arn");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<BetaManagedAgentsCallerIdentity>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
     public void PersonActorTypeWorks()
     {
         BetaManagedAgentsCallerIdentity value = new BetaManagedAgentsPersonActor()
@@ -86,13 +134,32 @@ public class BetaManagedAgentsCallerIdentityTest : TestBase
     }
 
     [Fact]
+    public void IamUserActorTypeWorks()
+    {
+        BetaManagedAgentsCallerIdentity value = new BetaManagedAgentsIamUserActor()
+        {
+            Arn = "arn",
+            IamUserID = "iam_user_id",
+        };
+        Assert.Equal(BetaManagedAgentsCallerIdentityType.IamUserActor, value.Type.Value());
+    }
+
+    [Fact]
+    public void RootUserActorTypeWorks()
+    {
+        BetaManagedAgentsCallerIdentity value = new BetaManagedAgentsRootUserActor("arn");
+        Assert.Equal(BetaManagedAgentsCallerIdentityType.RootUserActor, value.Type.Value());
+    }
+
+    [Fact]
     public void UnknownVariantCommonProperties_Works()
     {
         BetaManagedAgentsCallerIdentity value = new(
             JsonSerializer.Deserialize<JsonElement>(
                 """
                 {
-                  "type": "role_actor"
+                  "type": "role_actor",
+                  "arn": "arn"
                 }
                 """
             )
@@ -101,14 +168,31 @@ public class BetaManagedAgentsCallerIdentityTest : TestBase
 
         ApiEnum<string, BetaManagedAgentsCallerIdentityType> expectedType =
             BetaManagedAgentsCallerIdentityType.RoleActor;
+        string expectedArn = "arn";
 
         Assert.Equal(expectedType, value.Type);
+        Assert.Equal(expectedArn, value.Arn);
 
         BetaManagedAgentsCallerIdentity emptyValue = new(
             JsonSerializer.Deserialize<JsonElement>("{}")
         );
 
         Assert.Throws<AnthropicInvalidDataException>(() => emptyValue.Type);
+        Assert.Null(emptyValue.Arn);
+
+        BetaManagedAgentsCallerIdentity mismatchedValue = new(
+            JsonSerializer.Deserialize<JsonElement>(
+                """
+                {
+                  "arn": [
+                    "invalid"
+                  ]
+                }
+                """
+            )
+        );
+
+        Assert.Null(mismatchedValue.Arn);
     }
 }
 
@@ -117,6 +201,8 @@ public class BetaManagedAgentsCallerIdentityTypeTest : TestBase
     [Theory]
     [InlineData(BetaManagedAgentsCallerIdentityType.PersonActor)]
     [InlineData(BetaManagedAgentsCallerIdentityType.RoleActor)]
+    [InlineData(BetaManagedAgentsCallerIdentityType.IamUserActor)]
+    [InlineData(BetaManagedAgentsCallerIdentityType.RootUserActor)]
     public void Validation_Works(BetaManagedAgentsCallerIdentityType rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -138,6 +224,8 @@ public class BetaManagedAgentsCallerIdentityTypeTest : TestBase
     [Theory]
     [InlineData(BetaManagedAgentsCallerIdentityType.PersonActor, 854578599, "person_actor")]
     [InlineData(BetaManagedAgentsCallerIdentityType.RoleActor, 62635179, "role_actor")]
+    [InlineData(BetaManagedAgentsCallerIdentityType.IamUserActor, 1486377292, "iam_user_actor")]
+    [InlineData(BetaManagedAgentsCallerIdentityType.RootUserActor, 2124639097, "root_user_actor")]
     public void EnumMemberSerializationRoundtrip_Works(
         BetaManagedAgentsCallerIdentityType rawValue,
         int number,
