@@ -16,15 +16,17 @@ static class ResponseAttributes
 {
     /// <summary>
     /// The paths in the JSON of a Message to what is final only once a <c>message_delta</c>
-    /// arrived: the stop reason, the output tokens with their details, and the iterations. The
-    /// <c>message_start</c> of a stream has placeholders there, so the span of a stream that ended
-    /// before its <c>message_delta</c> gets none of them (<see cref="StreamedMessage{T}.Snapshot"/>).
+    /// arrived: the stop reason and stop details, the output tokens with their details, and the
+    /// iterations. The <c>message_start</c> of a stream has placeholders there, so the span of a
+    /// stream that ended before its <c>message_delta</c> gets none of them
+    /// (<see cref="StreamedMessage{T}.Snapshot"/>).
     /// A response attribute of the SDK's configuration that a <c>message_delta</c> completes needs
     /// its path, or the one it is under, here.
     /// </summary>
     internal static readonly string[][] FinalFromMessageDelta =
     [
         ["stop_reason"],
+        ["stop_details"],
         ["usage", "output_tokens"],
         ["usage", "output_tokens_details"],
         ["usage", "iterations"],
