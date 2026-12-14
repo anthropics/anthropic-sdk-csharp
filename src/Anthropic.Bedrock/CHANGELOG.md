@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.4](https://github.com/anthropics/anthropic-sdk-csharp/compare/Bedrock-v1.1.3...Bedrock-v1.1.4) (2026-12-14)
+
+### Bug Fixes
+
+* **bedrock:** make signed GET requests of `AnthropicBedrockMantleClient` work on .NET Framework
+
 ## [1.1.3](https://github.com/anthropics/anthropic-sdk-csharp/compare/Bedrock-v1.1.2...Bedrock-v1.1.3) (2026-12-10)
 
 ### Bug Fixes

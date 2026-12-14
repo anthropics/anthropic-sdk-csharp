@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.5](https://github.com/anthropics/anthropic-sdk-csharp/compare/Aws-v1.0.4...Aws-v1.0.5) (2026-12-14)
+
+### Bug Fixes
+
+* **aws:** make signed GET requests work on .NET Framework
+
+  With SigV4 on .NET Framework, GET calls such as `Models.List` and `Files.List` threw `ProtocolViolationException`, because the client added an empty body. GET requests are now sent without it.
+
 ## [1.0.4](https://github.com/anthropics/anthropic-sdk-csharp/compare/Aws-v1.0.3...Aws-v1.0.4) (2026-12-10)
 
 ### Bug Fixes
