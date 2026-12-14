@@ -16,7 +16,6 @@ using Anthropic.Models.Beta.Organization.ConnectorRequestBlocks;
 using Anthropic.Models.Beta.Organization.ConnectorRequests;
 using Anthropic.Models.Beta.Organization.Connectors;
 using Anthropic.Models.Beta.Organization.IPAllowlist;
-using Anthropic.Models.Beta.Organization.Plugins;
 using Anthropic.Models.Beta.Organization.RbacGroups;
 using Anthropic.Models.Beta.Organization.SpendLimits;
 using Anthropic.Models.Beta.Organization.Users;
@@ -29,6 +28,7 @@ using Anthropic.Models.Organization.ApiKeys;
 using Anthropic.Models.Organization.ComplianceSettings;
 using Anthropic.Models.Organization.ExternalKeys;
 using Anthropic.Models.Organization.Invites;
+using Anthropic.Models.Organization.Plugins;
 using Anthropic.Models.Organization.RbacGroups;
 using Anthropic.Models.Organization.Users;
 using Anthropic.Models.Organization.Workspaces;
@@ -612,6 +612,52 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void UnsupportedCharsetValidationWorks()
+    {
+        ErrorDetails value = new UnsupportedCharsetErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void PluginNameTakenValidationWorks()
+    {
+        ErrorDetails value = new PluginNameTakenErrorDetails() { PluginID = "plugin_id" };
+        value.Validate();
+    }
+
+    [Fact]
+    public void SkillNameTakenValidationWorks()
+    {
+        ErrorDetails value = new SkillNameTakenErrorDetails("skill_name");
+        value.Validate();
+    }
+
+    [Fact]
+    public void RegistrationPendingValidationWorks()
+    {
+        ErrorDetails value = new RegistrationPendingErrorDetails()
+        {
+            PluginID = "plugin_id",
+            PluginVersionID = "plugin_version_id",
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void ScanFailedValidationWorks()
+    {
+        ErrorDetails value = new ScanFailedErrorDetails("plugin_version_id");
+        value.Validate();
+    }
+
+    [Fact]
+    public void ScanPendingValidationWorks()
+    {
+        ErrorDetails value = new ScanPendingErrorDetails("plugin_version_id");
+        value.Validate();
+    }
+
+    [Fact]
     public void BetaMcpServerNameInvalidValidationWorks()
     {
         ErrorDetails value = new BetaMcpServerNameInvalidErrorDetails();
@@ -1054,52 +1100,6 @@ public class ErrorDetailsTest : TestBase
     public void BetaSpendLimitsAdminApiWritesNotEnabledValidationWorks()
     {
         ErrorDetails value = new BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails();
-        value.Validate();
-    }
-
-    [Fact]
-    public void BetaUnsupportedCharsetValidationWorks()
-    {
-        ErrorDetails value = new BetaUnsupportedCharsetErrorDetails();
-        value.Validate();
-    }
-
-    [Fact]
-    public void BetaPluginNameTakenValidationWorks()
-    {
-        ErrorDetails value = new BetaPluginNameTakenErrorDetails() { PluginID = "plugin_id" };
-        value.Validate();
-    }
-
-    [Fact]
-    public void BetaSkillNameTakenValidationWorks()
-    {
-        ErrorDetails value = new BetaSkillNameTakenErrorDetails("skill_name");
-        value.Validate();
-    }
-
-    [Fact]
-    public void BetaRegistrationPendingValidationWorks()
-    {
-        ErrorDetails value = new BetaRegistrationPendingErrorDetails()
-        {
-            PluginID = "plugin_id",
-            PluginVersionID = "plugin_version_id",
-        };
-        value.Validate();
-    }
-
-    [Fact]
-    public void BetaScanFailedValidationWorks()
-    {
-        ErrorDetails value = new BetaScanFailedErrorDetails("plugin_version_id");
-        value.Validate();
-    }
-
-    [Fact]
-    public void BetaScanPendingValidationWorks()
-    {
-        ErrorDetails value = new BetaScanPendingErrorDetails("plugin_version_id");
         value.Validate();
     }
 
@@ -2478,6 +2478,88 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void UnsupportedCharsetSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new UnsupportedCharsetErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void PluginNameTakenSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new PluginNameTakenErrorDetails() { PluginID = "plugin_id" };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void SkillNameTakenSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new SkillNameTakenErrorDetails("skill_name");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void RegistrationPendingSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new RegistrationPendingErrorDetails()
+        {
+            PluginID = "plugin_id",
+            PluginVersionID = "plugin_version_id",
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void ScanFailedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new ScanFailedErrorDetails("plugin_version_id");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void ScanPendingSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new ScanPendingErrorDetails("plugin_version_id");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
     public void BetaMcpServerNameInvalidSerializationRoundtripWorks()
     {
         ErrorDetails value = new BetaMcpServerNameInvalidErrorDetails();
@@ -3262,88 +3344,6 @@ public class ErrorDetailsTest : TestBase
     public void BetaSpendLimitsAdminApiWritesNotEnabledSerializationRoundtripWorks()
     {
         ErrorDetails value = new BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails();
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
-            element,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void BetaUnsupportedCharsetSerializationRoundtripWorks()
-    {
-        ErrorDetails value = new BetaUnsupportedCharsetErrorDetails();
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
-            element,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void BetaPluginNameTakenSerializationRoundtripWorks()
-    {
-        ErrorDetails value = new BetaPluginNameTakenErrorDetails() { PluginID = "plugin_id" };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
-            element,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void BetaSkillNameTakenSerializationRoundtripWorks()
-    {
-        ErrorDetails value = new BetaSkillNameTakenErrorDetails("skill_name");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
-            element,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void BetaRegistrationPendingSerializationRoundtripWorks()
-    {
-        ErrorDetails value = new BetaRegistrationPendingErrorDetails()
-        {
-            PluginID = "plugin_id",
-            PluginVersionID = "plugin_version_id",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
-            element,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void BetaScanFailedSerializationRoundtripWorks()
-    {
-        ErrorDetails value = new BetaScanFailedErrorDetails("plugin_version_id");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
-            element,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void BetaScanPendingSerializationRoundtripWorks()
-    {
-        ErrorDetails value = new BetaScanPendingErrorDetails("plugin_version_id");
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -4592,6 +4592,52 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void UnsupportedCharsetErrorCodeWorks()
+    {
+        ErrorDetails value = new UnsupportedCharsetErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.UnsupportedCharset, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void PluginNameTakenErrorCodeWorks()
+    {
+        ErrorDetails value = new PluginNameTakenErrorDetails() { PluginID = "plugin_id" };
+        Assert.Equal(ErrorDetailsErrorCode.PluginNameTaken, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void SkillNameTakenErrorCodeWorks()
+    {
+        ErrorDetails value = new SkillNameTakenErrorDetails("skill_name");
+        Assert.Equal(ErrorDetailsErrorCode.SkillNameTaken, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void RegistrationPendingErrorCodeWorks()
+    {
+        ErrorDetails value = new RegistrationPendingErrorDetails()
+        {
+            PluginID = "plugin_id",
+            PluginVersionID = "plugin_version_id",
+        };
+        Assert.Equal(ErrorDetailsErrorCode.RegistrationPending, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void ScanFailedErrorCodeWorks()
+    {
+        ErrorDetails value = new ScanFailedErrorDetails("plugin_version_id");
+        Assert.Equal(ErrorDetailsErrorCode.ScanFailed, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void ScanPendingErrorCodeWorks()
+    {
+        ErrorDetails value = new ScanPendingErrorDetails("plugin_version_id");
+        Assert.Equal(ErrorDetailsErrorCode.ScanPending, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void BetaMcpServerNameInvalidErrorCodeWorks()
     {
         ErrorDetails value = new BetaMcpServerNameInvalidErrorDetails();
@@ -5053,52 +5099,6 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
-    public void BetaUnsupportedCharsetErrorCodeWorks()
-    {
-        ErrorDetails value = new BetaUnsupportedCharsetErrorDetails();
-        Assert.Equal(ErrorDetailsErrorCode.UnsupportedCharset, value.ErrorCode.Value());
-    }
-
-    [Fact]
-    public void BetaPluginNameTakenErrorCodeWorks()
-    {
-        ErrorDetails value = new BetaPluginNameTakenErrorDetails() { PluginID = "plugin_id" };
-        Assert.Equal(ErrorDetailsErrorCode.PluginNameTaken, value.ErrorCode.Value());
-    }
-
-    [Fact]
-    public void BetaSkillNameTakenErrorCodeWorks()
-    {
-        ErrorDetails value = new BetaSkillNameTakenErrorDetails("skill_name");
-        Assert.Equal(ErrorDetailsErrorCode.SkillNameTaken, value.ErrorCode.Value());
-    }
-
-    [Fact]
-    public void BetaRegistrationPendingErrorCodeWorks()
-    {
-        ErrorDetails value = new BetaRegistrationPendingErrorDetails()
-        {
-            PluginID = "plugin_id",
-            PluginVersionID = "plugin_version_id",
-        };
-        Assert.Equal(ErrorDetailsErrorCode.RegistrationPending, value.ErrorCode.Value());
-    }
-
-    [Fact]
-    public void BetaScanFailedErrorCodeWorks()
-    {
-        ErrorDetails value = new BetaScanFailedErrorDetails("plugin_version_id");
-        Assert.Equal(ErrorDetailsErrorCode.ScanFailed, value.ErrorCode.Value());
-    }
-
-    [Fact]
-    public void BetaScanPendingErrorCodeWorks()
-    {
-        ErrorDetails value = new BetaScanPendingErrorDetails("plugin_version_id");
-        Assert.Equal(ErrorDetailsErrorCode.ScanPending, value.ErrorCode.Value());
-    }
-
-    [Fact]
     public void BetaTooManyConnectorsErrorCodeWorks()
     {
         ErrorDetails value = new BetaTooManyConnectorsErrorDetails();
@@ -5450,9 +5450,9 @@ public class ErrorDetailsTest : TestBase
                   "paths": [
                     "string"
                   ],
-                  "ip_range": "ip_range",
                   "plugin_id": "plugin_id",
                   "plugin_version_id": "plugin_version_id",
+                  "ip_range": "ip_range",
                   "slack_channel_id": "slack_channel_id",
                   "repositories": [
                     "string"
@@ -5466,9 +5466,9 @@ public class ErrorDetailsTest : TestBase
         ApiEnum<string, ErrorDetailsErrorCode> expectedErrorCode =
             ErrorDetailsErrorCode.AvailableToolsLimitExceeded;
         List<string> expectedPaths = ["string"];
-        string expectedIPRange = "ip_range";
         string expectedPluginID = "plugin_id";
         string expectedPluginVersionID = "plugin_version_id";
+        string expectedIPRange = "ip_range";
         string expectedSlackChannelID = "slack_channel_id";
         List<string> expectedRepositories = ["string"];
 
@@ -5479,9 +5479,9 @@ public class ErrorDetailsTest : TestBase
         {
             Assert.Equal(expectedPaths[i], value.Paths[i]);
         }
-        Assert.Equal(expectedIPRange, value.IPRange);
         Assert.Equal(expectedPluginID, value.PluginID);
         Assert.Equal(expectedPluginVersionID, value.PluginVersionID);
+        Assert.Equal(expectedIPRange, value.IPRange);
         Assert.Equal(expectedSlackChannelID, value.SlackChannelID);
         Assert.NotNull(value.Repositories);
         Assert.Equal(expectedRepositories.Count, value.Repositories.Count);
@@ -5494,9 +5494,9 @@ public class ErrorDetailsTest : TestBase
 
         Assert.Throws<AnthropicInvalidDataException>(() => emptyValue.ErrorCode);
         Assert.Null(emptyValue.Paths);
-        Assert.Null(emptyValue.IPRange);
         Assert.Null(emptyValue.PluginID);
         Assert.Null(emptyValue.PluginVersionID);
+        Assert.Null(emptyValue.IPRange);
         Assert.Null(emptyValue.SlackChannelID);
         Assert.Null(emptyValue.Repositories);
 
@@ -5504,13 +5504,13 @@ public class ErrorDetailsTest : TestBase
             JsonSerializer.Deserialize<JsonElement>(
                 """
                 {
-                  "ip_range": [
-                    "invalid"
-                  ],
                   "plugin_id": [
                     "invalid"
                   ],
                   "plugin_version_id": [
+                    "invalid"
+                  ],
+                  "ip_range": [
                     "invalid"
                   ],
                   "slack_channel_id": [
@@ -5521,9 +5521,9 @@ public class ErrorDetailsTest : TestBase
             )
         );
 
-        Assert.Null(mismatchedValue.IPRange);
         Assert.Null(mismatchedValue.PluginID);
         Assert.Null(mismatchedValue.PluginVersionID);
+        Assert.Null(mismatchedValue.IPRange);
         Assert.Null(mismatchedValue.SlackChannelID);
     }
 }
@@ -5611,6 +5611,12 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.OrganizationTypeNotSupported)]
     [InlineData(ErrorDetailsErrorCode.ParentOrganizationRequired)]
     [InlineData(ErrorDetailsErrorCode.RbacRoleNotFound)]
+    [InlineData(ErrorDetailsErrorCode.UnsupportedCharset)]
+    [InlineData(ErrorDetailsErrorCode.PluginNameTaken)]
+    [InlineData(ErrorDetailsErrorCode.SkillNameTaken)]
+    [InlineData(ErrorDetailsErrorCode.RegistrationPending)]
+    [InlineData(ErrorDetailsErrorCode.ScanFailed)]
+    [InlineData(ErrorDetailsErrorCode.ScanPending)]
     [InlineData(ErrorDetailsErrorCode.McpServerNameInvalid)]
     [InlineData(ErrorDetailsErrorCode.EnvironmentCreateDisabled)]
     [InlineData(ErrorDetailsErrorCode.EnvironmentArchived)]
@@ -5669,12 +5675,6 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.ReportPageTooLarge)]
     [InlineData(ErrorDetailsErrorCode.TooManyReportGroups)]
     [InlineData(ErrorDetailsErrorCode.SpendLimitsAdminApiWritesNotEnabled)]
-    [InlineData(ErrorDetailsErrorCode.UnsupportedCharset)]
-    [InlineData(ErrorDetailsErrorCode.PluginNameTaken)]
-    [InlineData(ErrorDetailsErrorCode.SkillNameTaken)]
-    [InlineData(ErrorDetailsErrorCode.RegistrationPending)]
-    [InlineData(ErrorDetailsErrorCode.ScanFailed)]
-    [InlineData(ErrorDetailsErrorCode.ScanPending)]
     [InlineData(ErrorDetailsErrorCode.TooManyConnectors)]
     [InlineData(ErrorDetailsErrorCode.TooManyConnectorRequests)]
     [InlineData(ErrorDetailsErrorCode.ConnectorPreviouslyRemoved)]
@@ -5964,6 +5964,12 @@ public class ErrorDetailsErrorCodeTest : TestBase
         "parent_organization_required"
     )]
     [InlineData(ErrorDetailsErrorCode.RbacRoleNotFound, 61, "rbac_role_not_found")]
+    [InlineData(ErrorDetailsErrorCode.UnsupportedCharset, 76, "unsupported_charset")]
+    [InlineData(ErrorDetailsErrorCode.PluginNameTaken, 77, "plugin_name_taken")]
+    [InlineData(ErrorDetailsErrorCode.SkillNameTaken, 78, "skill_name_taken")]
+    [InlineData(ErrorDetailsErrorCode.RegistrationPending, 79, "registration_pending")]
+    [InlineData(ErrorDetailsErrorCode.ScanFailed, 80, "scan_failed")]
+    [InlineData(ErrorDetailsErrorCode.ScanPending, 81, "scan_pending")]
     [InlineData(ErrorDetailsErrorCode.McpServerNameInvalid, 1186859428, "mcp_server_name_invalid")]
     [InlineData(ErrorDetailsErrorCode.EnvironmentCreateDisabled, 62, "environment_create_disabled")]
     [InlineData(ErrorDetailsErrorCode.EnvironmentArchived, 63, "environment_archived")]
@@ -6154,12 +6160,6 @@ public class ErrorDetailsErrorCodeTest : TestBase
         75,
         "spend_limits_admin_api_writes_not_enabled"
     )]
-    [InlineData(ErrorDetailsErrorCode.UnsupportedCharset, 76, "unsupported_charset")]
-    [InlineData(ErrorDetailsErrorCode.PluginNameTaken, 77, "plugin_name_taken")]
-    [InlineData(ErrorDetailsErrorCode.SkillNameTaken, 78, "skill_name_taken")]
-    [InlineData(ErrorDetailsErrorCode.RegistrationPending, 79, "registration_pending")]
-    [InlineData(ErrorDetailsErrorCode.ScanFailed, 80, "scan_failed")]
-    [InlineData(ErrorDetailsErrorCode.ScanPending, 81, "scan_pending")]
     [InlineData(ErrorDetailsErrorCode.TooManyConnectors, 503410607, "too_many_connectors")]
     [InlineData(
         ErrorDetailsErrorCode.TooManyConnectorRequests,

@@ -1,6 +1,6 @@
 using System.Text;
 using System.Threading.Tasks;
-using Anthropic.Models.Beta.Organization.PluginMarketplaces;
+using Anthropic.Models.Beta.Organization.Plugins;
 
 namespace Anthropic.Tests.Services.Beta.Organization;
 
@@ -26,7 +26,10 @@ public class PluginMarketplaceServiceTest : TestBase
             .client.WithQuery("beta=true")
             .Beta.Organization.PluginMarketplaces.Update(
                 "marketplace_id",
-                new() { DefaultInstallationPreference = DefaultInstallationPreference.Available },
+                new()
+                {
+                    DefaultInstallationPreference = BetaPluginInstallationPreference.Available,
+                },
                 TestContext.Current.CancellationToken
             );
         betaPluginMarketplace.Validate();

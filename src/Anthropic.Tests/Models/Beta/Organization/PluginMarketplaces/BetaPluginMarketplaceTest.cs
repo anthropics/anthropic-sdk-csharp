@@ -3,7 +3,7 @@ using System.Text.Json;
 using Anthropic.Core;
 using Anthropic.Exceptions;
 using Anthropic.Models.Beta.Organization.PluginMarketplaces;
-using Plugins = Anthropic.Models.Beta.Organization.Plugins;
+using Anthropic.Models.Beta.Organization.Plugins;
 
 namespace Anthropic.Tests.Models.Beta.Organization.PluginMarketplaces;
 
@@ -16,31 +16,27 @@ public class BetaPluginMarketplaceTest : TestBase
         {
             ID = "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
             CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
-            DefaultInstallationPreference =
-                BetaPluginMarketplaceDefaultInstallationPreference.Available,
+            DefaultInstallationPreference = BetaPluginInstallationPreference.AutoInstall,
             LastSyncEndedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
             LastSyncReadSha = "9fceb02d0ae598e95dc970b74767f19372d61af8",
             Name = "engineering-tools",
-            Owner = new Plugins::BetaPluginOwnerOrganization(),
-            Source = BetaPluginMarketplaceSource.GitHub,
+            Owner = new BetaPluginOwnerOrganization(),
+            Source = BetaPluginMarketplaceSource.Directory,
             SyncStatus = SyncStatus.Success,
         };
 
         string expectedID = "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z");
-        ApiEnum<
-            string,
-            BetaPluginMarketplaceDefaultInstallationPreference
-        > expectedDefaultInstallationPreference =
-            BetaPluginMarketplaceDefaultInstallationPreference.Available;
+        ApiEnum<string, BetaPluginInstallationPreference> expectedDefaultInstallationPreference =
+            BetaPluginInstallationPreference.AutoInstall;
         DateTimeOffset expectedLastSyncEndedAt = DateTimeOffset.Parse(
             "2026-03-14T09:26:53.589793Z"
         );
         string expectedLastSyncReadSha = "9fceb02d0ae598e95dc970b74767f19372d61af8";
         string expectedName = "engineering-tools";
-        Owner expectedOwner = new Plugins::BetaPluginOwnerOrganization();
+        BetaPluginOwner expectedOwner = new BetaPluginOwnerOrganization();
         ApiEnum<string, BetaPluginMarketplaceSource> expectedSource =
-            BetaPluginMarketplaceSource.GitHub;
+            BetaPluginMarketplaceSource.Directory;
         ApiEnum<string, SyncStatus> expectedSyncStatus = SyncStatus.Success;
         JsonElement expectedType = JsonSerializer.SerializeToElement("plugin_marketplace");
 
@@ -63,13 +59,12 @@ public class BetaPluginMarketplaceTest : TestBase
         {
             ID = "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
             CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
-            DefaultInstallationPreference =
-                BetaPluginMarketplaceDefaultInstallationPreference.Available,
+            DefaultInstallationPreference = BetaPluginInstallationPreference.AutoInstall,
             LastSyncEndedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
             LastSyncReadSha = "9fceb02d0ae598e95dc970b74767f19372d61af8",
             Name = "engineering-tools",
-            Owner = new Plugins::BetaPluginOwnerOrganization(),
-            Source = BetaPluginMarketplaceSource.GitHub,
+            Owner = new BetaPluginOwnerOrganization(),
+            Source = BetaPluginMarketplaceSource.Directory,
             SyncStatus = SyncStatus.Success,
         };
 
@@ -89,13 +84,12 @@ public class BetaPluginMarketplaceTest : TestBase
         {
             ID = "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
             CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
-            DefaultInstallationPreference =
-                BetaPluginMarketplaceDefaultInstallationPreference.Available,
+            DefaultInstallationPreference = BetaPluginInstallationPreference.AutoInstall,
             LastSyncEndedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
             LastSyncReadSha = "9fceb02d0ae598e95dc970b74767f19372d61af8",
             Name = "engineering-tools",
-            Owner = new Plugins::BetaPluginOwnerOrganization(),
-            Source = BetaPluginMarketplaceSource.GitHub,
+            Owner = new BetaPluginOwnerOrganization(),
+            Source = BetaPluginMarketplaceSource.Directory,
             SyncStatus = SyncStatus.Success,
         };
 
@@ -108,19 +102,16 @@ public class BetaPluginMarketplaceTest : TestBase
 
         string expectedID = "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z");
-        ApiEnum<
-            string,
-            BetaPluginMarketplaceDefaultInstallationPreference
-        > expectedDefaultInstallationPreference =
-            BetaPluginMarketplaceDefaultInstallationPreference.Available;
+        ApiEnum<string, BetaPluginInstallationPreference> expectedDefaultInstallationPreference =
+            BetaPluginInstallationPreference.AutoInstall;
         DateTimeOffset expectedLastSyncEndedAt = DateTimeOffset.Parse(
             "2026-03-14T09:26:53.589793Z"
         );
         string expectedLastSyncReadSha = "9fceb02d0ae598e95dc970b74767f19372d61af8";
         string expectedName = "engineering-tools";
-        Owner expectedOwner = new Plugins::BetaPluginOwnerOrganization();
+        BetaPluginOwner expectedOwner = new BetaPluginOwnerOrganization();
         ApiEnum<string, BetaPluginMarketplaceSource> expectedSource =
-            BetaPluginMarketplaceSource.GitHub;
+            BetaPluginMarketplaceSource.Directory;
         ApiEnum<string, SyncStatus> expectedSyncStatus = SyncStatus.Success;
         JsonElement expectedType = JsonSerializer.SerializeToElement("plugin_marketplace");
 
@@ -146,13 +137,12 @@ public class BetaPluginMarketplaceTest : TestBase
         {
             ID = "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
             CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
-            DefaultInstallationPreference =
-                BetaPluginMarketplaceDefaultInstallationPreference.Available,
+            DefaultInstallationPreference = BetaPluginInstallationPreference.AutoInstall,
             LastSyncEndedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
             LastSyncReadSha = "9fceb02d0ae598e95dc970b74767f19372d61af8",
             Name = "engineering-tools",
-            Owner = new Plugins::BetaPluginOwnerOrganization(),
-            Source = BetaPluginMarketplaceSource.GitHub,
+            Owner = new BetaPluginOwnerOrganization(),
+            Source = BetaPluginMarketplaceSource.Directory,
             SyncStatus = SyncStatus.Success,
         };
 
@@ -166,301 +156,18 @@ public class BetaPluginMarketplaceTest : TestBase
         {
             ID = "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
             CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
-            DefaultInstallationPreference =
-                BetaPluginMarketplaceDefaultInstallationPreference.Available,
+            DefaultInstallationPreference = BetaPluginInstallationPreference.AutoInstall,
             LastSyncEndedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
             LastSyncReadSha = "9fceb02d0ae598e95dc970b74767f19372d61af8",
             Name = "engineering-tools",
-            Owner = new Plugins::BetaPluginOwnerOrganization(),
-            Source = BetaPluginMarketplaceSource.GitHub,
+            Owner = new BetaPluginOwnerOrganization(),
+            Source = BetaPluginMarketplaceSource.Directory,
             SyncStatus = SyncStatus.Success,
         };
 
         BetaPluginMarketplace copied = new(model);
 
         Assert.Equal(model, copied);
-    }
-}
-
-public class BetaPluginMarketplaceDefaultInstallationPreferenceTest : TestBase
-{
-    [Theory]
-    [InlineData(BetaPluginMarketplaceDefaultInstallationPreference.AutoInstall)]
-    [InlineData(BetaPluginMarketplaceDefaultInstallationPreference.Available)]
-    [InlineData(BetaPluginMarketplaceDefaultInstallationPreference.NotAvailable)]
-    [InlineData(BetaPluginMarketplaceDefaultInstallationPreference.Required)]
-    public void Validation_Works(BetaPluginMarketplaceDefaultInstallationPreference rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, BetaPluginMarketplaceDefaultInstallationPreference> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<
-            ApiEnum<string, BetaPluginMarketplaceDefaultInstallationPreference>
-        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-
-        Assert.NotNull(value);
-        Assert.Throws<AnthropicInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory]
-    [InlineData(BetaPluginMarketplaceDefaultInstallationPreference.AutoInstall, 0, "auto_install")]
-    [InlineData(BetaPluginMarketplaceDefaultInstallationPreference.Available, 1, "available")]
-    [InlineData(
-        BetaPluginMarketplaceDefaultInstallationPreference.NotAvailable,
-        2,
-        "not_available"
-    )]
-    [InlineData(BetaPluginMarketplaceDefaultInstallationPreference.Required, 3, "required")]
-    public void EnumMemberSerializationRoundtrip_Works(
-        BetaPluginMarketplaceDefaultInstallationPreference rawValue,
-        int number,
-        string apiValue
-    )
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, BetaPluginMarketplaceDefaultInstallationPreference> value = rawValue;
-        string apiJson = JsonSerializer.Serialize(apiValue, ModelBase.SerializerOptions);
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<
-            ApiEnum<string, BetaPluginMarketplaceDefaultInstallationPreference>
-        >(apiJson, ModelBase.SerializerOptions);
-
-        Assert.Equal(number, (int)rawValue);
-        Assert.Equal(apiJson, json);
-        Assert.NotNull(deserialized);
-        Assert.Equal(rawValue, deserialized.Value());
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<
-            ApiEnum<string, BetaPluginMarketplaceDefaultInstallationPreference>
-        >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<
-            ApiEnum<string, BetaPluginMarketplaceDefaultInstallationPreference>
-        >(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class OwnerTest : TestBase
-{
-    [Fact]
-    public void BetaPluginOwnerOrganizationValidationWorks()
-    {
-        Owner value = new Plugins::BetaPluginOwnerOrganization();
-        value.Validate();
-    }
-
-    [Fact]
-    public void BetaPluginOwnerUserValidationWorks()
-    {
-        Owner value = new Plugins::BetaPluginOwnerUser("user_01WxYzAbCdEfGhJkMnPqRsTu");
-        value.Validate();
-    }
-
-    [Fact]
-    public void BetaPluginOwnerOrganizationSerializationRoundtripWorks()
-    {
-        Owner value = new Plugins::BetaPluginOwnerOrganization();
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Owner>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void BetaPluginOwnerUserSerializationRoundtripWorks()
-    {
-        Owner value = new Plugins::BetaPluginOwnerUser("user_01WxYzAbCdEfGhJkMnPqRsTu");
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Owner>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void BetaPluginOwnerOrganizationTypeWorks()
-    {
-        Owner value = new Plugins::BetaPluginOwnerOrganization();
-        Assert.Equal(OwnerTypeValue.Organization, value.Type.Value());
-    }
-
-    [Fact]
-    public void BetaPluginOwnerUserTypeWorks()
-    {
-        Owner value = new Plugins::BetaPluginOwnerUser("user_01WxYzAbCdEfGhJkMnPqRsTu");
-        Assert.Equal(OwnerTypeValue.User, value.Type.Value());
-    }
-
-    [Fact]
-    public void UnknownVariantCommonProperties_Works()
-    {
-        Owner value = new(
-            JsonSerializer.Deserialize<JsonElement>(
-                """
-                {
-                  "type": "organization"
-                }
-                """
-            )
-        );
-        Assert.Throws<AnthropicInvalidDataException>(() => value.Validate());
-
-        ApiEnum<string, OwnerTypeValue> expectedType = OwnerTypeValue.Organization;
-
-        Assert.Equal(expectedType, value.Type);
-
-        Owner emptyValue = new(JsonSerializer.Deserialize<JsonElement>("{}"));
-
-        Assert.Throws<AnthropicInvalidDataException>(() => emptyValue.Type);
-    }
-}
-
-public class OwnerTypeValueTest : TestBase
-{
-    [Theory]
-    [InlineData(OwnerTypeValue.Organization)]
-    [InlineData(OwnerTypeValue.User)]
-    public void Validation_Works(OwnerTypeValue rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, OwnerTypeValue> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, OwnerTypeValue>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
-
-        Assert.NotNull(value);
-        Assert.Throws<AnthropicInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory]
-    [InlineData(OwnerTypeValue.Organization, 0, "organization")]
-    [InlineData(OwnerTypeValue.User, 1, "user")]
-    public void EnumMemberSerializationRoundtrip_Works(
-        OwnerTypeValue rawValue,
-        int number,
-        string apiValue
-    )
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, OwnerTypeValue> value = rawValue;
-        string apiJson = JsonSerializer.Serialize(apiValue, ModelBase.SerializerOptions);
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, OwnerTypeValue>>(
-            apiJson,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(number, (int)rawValue);
-        Assert.Equal(apiJson, json);
-        Assert.NotNull(deserialized);
-        Assert.Equal(rawValue, deserialized.Value());
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, OwnerTypeValue>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, OwnerTypeValue>>(
-            json,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class BetaPluginMarketplaceSourceTest : TestBase
-{
-    [Theory]
-    [InlineData(BetaPluginMarketplaceSource.Directory)]
-    [InlineData(BetaPluginMarketplaceSource.GitHub)]
-    [InlineData(BetaPluginMarketplaceSource.Gitlab)]
-    [InlineData(BetaPluginMarketplaceSource.Manual)]
-    [InlineData(BetaPluginMarketplaceSource.PublicGit)]
-    public void Validation_Works(BetaPluginMarketplaceSource rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, BetaPluginMarketplaceSource> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, BetaPluginMarketplaceSource>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
-
-        Assert.NotNull(value);
-        Assert.Throws<AnthropicInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory]
-    [InlineData(BetaPluginMarketplaceSource.Directory, 0, "directory")]
-    [InlineData(BetaPluginMarketplaceSource.GitHub, 1, "github")]
-    [InlineData(BetaPluginMarketplaceSource.Gitlab, 2, "gitlab")]
-    [InlineData(BetaPluginMarketplaceSource.Manual, 3, "manual")]
-    [InlineData(BetaPluginMarketplaceSource.PublicGit, 4, "public_git")]
-    public void EnumMemberSerializationRoundtrip_Works(
-        BetaPluginMarketplaceSource rawValue,
-        int number,
-        string apiValue
-    )
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, BetaPluginMarketplaceSource> value = rawValue;
-        string apiJson = JsonSerializer.Serialize(apiValue, ModelBase.SerializerOptions);
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, BetaPluginMarketplaceSource>>(
-            apiJson,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(number, (int)rawValue);
-        Assert.Equal(apiJson, json);
-        Assert.NotNull(deserialized);
-        Assert.Equal(rawValue, deserialized.Value());
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, BetaPluginMarketplaceSource>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, BetaPluginMarketplaceSource>>(
-            json,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(value, deserialized);
     }
 }
 

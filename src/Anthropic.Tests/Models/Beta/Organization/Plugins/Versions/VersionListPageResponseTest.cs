@@ -31,7 +31,7 @@ public class VersionListPageResponseTest : TestBase
                     ContentScan = new()
                     {
                         Assessment = Plugins::Assessment.Warn,
-                        Reason = "credential-exposure",
+                        Reason = Plugins::BetaPluginContentScanReason.CredentialExposure,
                         Status = Plugins::Status.Completed,
                     },
                     CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
@@ -44,7 +44,7 @@ public class VersionListPageResponseTest : TestBase
                     DisplayName = "Code Review Helper",
                     ManifestVersion = "1.2.0",
                     PluginID = "plugin_01JyHfbRkZvD1gW7oTqXc3Ne",
-                    Reach = Reach.Contained,
+                    Reach = Plugins::BetaPluginReach.Contained,
                     ReleaseNotes = "Adds a review checklist for database migrations.",
                 },
             ],
@@ -68,7 +68,7 @@ public class VersionListPageResponseTest : TestBase
                 ContentScan = new()
                 {
                     Assessment = Plugins::Assessment.Warn,
-                    Reason = "credential-exposure",
+                    Reason = Plugins::BetaPluginContentScanReason.CredentialExposure,
                     Status = Plugins::Status.Completed,
                 },
                 CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
@@ -81,7 +81,7 @@ public class VersionListPageResponseTest : TestBase
                 DisplayName = "Code Review Helper",
                 ManifestVersion = "1.2.0",
                 PluginID = "plugin_01JyHfbRkZvD1gW7oTqXc3Ne",
-                Reach = Reach.Contained,
+                Reach = Plugins::BetaPluginReach.Contained,
                 ReleaseNotes = "Adds a review checklist for database migrations.",
             },
         ];
@@ -117,7 +117,7 @@ public class VersionListPageResponseTest : TestBase
                     ContentScan = new()
                     {
                         Assessment = Plugins::Assessment.Warn,
-                        Reason = "credential-exposure",
+                        Reason = Plugins::BetaPluginContentScanReason.CredentialExposure,
                         Status = Plugins::Status.Completed,
                     },
                     CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
@@ -130,7 +130,7 @@ public class VersionListPageResponseTest : TestBase
                     DisplayName = "Code Review Helper",
                     ManifestVersion = "1.2.0",
                     PluginID = "plugin_01JyHfbRkZvD1gW7oTqXc3Ne",
-                    Reach = Reach.Contained,
+                    Reach = Plugins::BetaPluginReach.Contained,
                     ReleaseNotes = "Adds a review checklist for database migrations.",
                 },
             ],
@@ -168,7 +168,7 @@ public class VersionListPageResponseTest : TestBase
                     ContentScan = new()
                     {
                         Assessment = Plugins::Assessment.Warn,
-                        Reason = "credential-exposure",
+                        Reason = Plugins::BetaPluginContentScanReason.CredentialExposure,
                         Status = Plugins::Status.Completed,
                     },
                     CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
@@ -181,7 +181,7 @@ public class VersionListPageResponseTest : TestBase
                     DisplayName = "Code Review Helper",
                     ManifestVersion = "1.2.0",
                     PluginID = "plugin_01JyHfbRkZvD1gW7oTqXc3Ne",
-                    Reach = Reach.Contained,
+                    Reach = Plugins::BetaPluginReach.Contained,
                     ReleaseNotes = "Adds a review checklist for database migrations.",
                 },
             ],
@@ -212,7 +212,7 @@ public class VersionListPageResponseTest : TestBase
                 ContentScan = new()
                 {
                     Assessment = Plugins::Assessment.Warn,
-                    Reason = "credential-exposure",
+                    Reason = Plugins::BetaPluginContentScanReason.CredentialExposure,
                     Status = Plugins::Status.Completed,
                 },
                 CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
@@ -225,7 +225,7 @@ public class VersionListPageResponseTest : TestBase
                 DisplayName = "Code Review Helper",
                 ManifestVersion = "1.2.0",
                 PluginID = "plugin_01JyHfbRkZvD1gW7oTqXc3Ne",
-                Reach = Reach.Contained,
+                Reach = Plugins::BetaPluginReach.Contained,
                 ReleaseNotes = "Adds a review checklist for database migrations.",
             },
         ];
@@ -261,7 +261,7 @@ public class VersionListPageResponseTest : TestBase
                     ContentScan = new()
                     {
                         Assessment = Plugins::Assessment.Warn,
-                        Reason = "credential-exposure",
+                        Reason = Plugins::BetaPluginContentScanReason.CredentialExposure,
                         Status = Plugins::Status.Completed,
                     },
                     CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
@@ -274,7 +274,7 @@ public class VersionListPageResponseTest : TestBase
                     DisplayName = "Code Review Helper",
                     ManifestVersion = "1.2.0",
                     PluginID = "plugin_01JyHfbRkZvD1gW7oTqXc3Ne",
-                    Reach = Reach.Contained,
+                    Reach = Plugins::BetaPluginReach.Contained,
                     ReleaseNotes = "Adds a review checklist for database migrations.",
                 },
             ],
@@ -306,7 +306,7 @@ public class VersionListPageResponseTest : TestBase
                     ContentScan = new()
                     {
                         Assessment = Plugins::Assessment.Warn,
-                        Reason = "credential-exposure",
+                        Reason = Plugins::BetaPluginContentScanReason.CredentialExposure,
                         Status = Plugins::Status.Completed,
                     },
                     CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
@@ -319,7 +319,7 @@ public class VersionListPageResponseTest : TestBase
                     DisplayName = "Code Review Helper",
                     ManifestVersion = "1.2.0",
                     PluginID = "plugin_01JyHfbRkZvD1gW7oTqXc3Ne",
-                    Reach = Reach.Contained,
+                    Reach = Plugins::BetaPluginReach.Contained,
                     ReleaseNotes = "Adds a review checklist for database migrations.",
                 },
             ],

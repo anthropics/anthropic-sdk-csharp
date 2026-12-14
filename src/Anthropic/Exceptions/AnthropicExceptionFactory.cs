@@ -16,7 +16,6 @@ using Anthropic.Models.Beta.Organization.ConnectorRequests;
 using Anthropic.Models.Beta.Organization.Connectors;
 using Anthropic.Models.Beta.Organization.ExternalStorage;
 using Anthropic.Models.Beta.Organization.IPAllowlist;
-using Anthropic.Models.Beta.Organization.Plugins;
 using Anthropic.Models.Beta.Organization.RbacGroups;
 using Anthropic.Models.Beta.Organization.SpendLimits;
 using Anthropic.Models.Beta.Organization.Users;
@@ -29,6 +28,7 @@ using Anthropic.Models.Organization.ApiKeys;
 using Anthropic.Models.Organization.ComplianceSettings;
 using Anthropic.Models.Organization.ExternalKeys;
 using Anthropic.Models.Organization.Invites;
+using Anthropic.Models.Organization.Plugins;
 using Anthropic.Models.Organization.RbacGroups;
 using Anthropic.Models.Organization.Users;
 using Anthropic.Models.Organization.Workspaces;
@@ -868,7 +868,7 @@ public class AnthropicExceptionFactory
                 RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "scan_failed")] = (statusCode, responseBody, response) =>
-            new AnthropicBetaScanFailedException()
+            new AnthropicScanFailedException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,
@@ -1129,7 +1129,7 @@ public class AnthropicExceptionFactory
                 RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "unsupported_charset")] = (statusCode, responseBody, response) =>
-            new AnthropicBetaUnsupportedCharsetException()
+            new AnthropicUnsupportedCharsetException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,
@@ -1541,7 +1541,7 @@ public class AnthropicExceptionFactory
                 RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(409, "plugin_name_taken")] = (statusCode, responseBody, response) =>
-            new AnthropicBetaPluginNameTakenException()
+            new AnthropicPluginNameTakenException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,
@@ -1550,7 +1550,7 @@ public class AnthropicExceptionFactory
                 RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(409, "scan_pending")] = (statusCode, responseBody, response) =>
-            new AnthropicBetaScanPendingException()
+            new AnthropicScanPendingException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,
@@ -1559,7 +1559,7 @@ public class AnthropicExceptionFactory
                 RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(409, "skill_name_taken")] = (statusCode, responseBody, response) =>
-            new AnthropicBetaSkillNameTakenException()
+            new AnthropicSkillNameTakenException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,
@@ -1730,7 +1730,7 @@ public class AnthropicExceptionFactory
                 RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(503, "registration_pending")] = (statusCode, responseBody, response) =>
-            new AnthropicBetaRegistrationPendingException()
+            new AnthropicRegistrationPendingException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,

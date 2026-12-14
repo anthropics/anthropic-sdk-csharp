@@ -22,10 +22,11 @@ using Anthropic.Models.Beta.Organization.ClaudeTag;
 using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles.Targets;
 using Anthropic.Models.Beta.Organization.ConnectorRequests;
 using Anthropic.Models.Beta.Organization.ConnectorRequests.Requesters;
+using Anthropic.Models.Beta.Organization.Connectors;
 using Anthropic.Models.Beta.Organization.Connectors.RbacRoles;
 using Anthropic.Models.Beta.Organization.IPAllowlist;
+using Anthropic.Models.Beta.Organization.PluginMarketplaces;
 using Anthropic.Models.Beta.Organization.Plugins.InstallationSettings;
-using Anthropic.Models.Beta.Organization.Plugins.Versions;
 using Anthropic.Models.Beta.Organization.RbacRoles;
 using Anthropic.Models.Beta.Organization.SpendLimits.IncreaseRequests;
 using Anthropic.Models.Beta.Organization.TelemetryDestinations;
@@ -39,6 +40,10 @@ using Anthropic.Models.Organization;
 using Anthropic.Models.Organization.Analytics;
 using Anthropic.Models.Organization.ComplianceSettings;
 using Anthropic.Models.Organization.Federation.Issuers;
+using Anthropic.Models.Organization.PluginMarketplaces;
+using Anthropic.Models.Organization.Plugins;
+using Anthropic.Models.Organization.Plugins.InstallationSettings;
+using Anthropic.Models.Organization.Plugins.Shares;
 using Anthropic.Models.Organization.RateLimits;
 using Anthropic.Models.Organization.RbacRoles;
 using Anthropic.Models.Organization.RbacRoles.Permissions;
@@ -57,7 +62,6 @@ using BetaFiles = Anthropic.Models.Beta.Files;
 using BetaSkills = Anthropic.Models.Beta.Skills;
 using Cases = Anthropic.Models.Beta.Compliance.Review.Cases;
 using ComplianceSettings = Anthropic.Models.Beta.Organization.ComplianceSettings;
-using Connectors = Anthropic.Models.Beta.Organization.Connectors;
 using CostReport = Anthropic.Models.Beta.Organization.Analytics.CostReport;
 using Credentials = Anthropic.Models.Beta.Vaults.Credentials;
 using DataControls = Anthropic.Models.Beta.UserProfiles.Providers.Google.DataControls;
@@ -83,7 +87,6 @@ using OrganizationRbacGroups = Anthropic.Models.Beta.Organization.RbacGroups;
 using OrganizationServiceAccounts = Anthropic.Models.Beta.Organization.ServiceAccounts;
 using OrganizationSpendLimits = Anthropic.Models.Beta.Organization.SpendLimits;
 using Permissions = Anthropic.Models.Beta.Organization.RbacRoles.Permissions;
-using PluginMarketplaces = Anthropic.Models.Beta.Organization.PluginMarketplaces;
 using Plugins = Anthropic.Models.Beta.Organization.Plugins;
 using ProjectsDataControls = Anthropic.Models.Beta.Organization.Providers.Google.Projects.DataControls;
 using RateLimits = Anthropic.Models.Organization.Workspaces.RateLimits;
@@ -302,6 +305,21 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, RbacGroups::SourceType>(),
             new ApiEnumConverter<string, RbacRoleSourceType>(),
             new ApiEnumConverter<string, ResourceType>(),
+            new ApiEnumConverter<string, PluginActorType>(),
+            new ApiEnumConverter<string, PluginComponentType>(),
+            new ApiEnumConverter<string, PluginContentScanAssessment>(),
+            new ApiEnumConverter<string, PluginContentScanReason>(),
+            new ApiEnumConverter<string, PluginContentScanStatus>(),
+            new ApiEnumConverter<string, PluginInstallationPreference>(),
+            new ApiEnumConverter<string, PluginInstallationTargetType>(),
+            new ApiEnumConverter<string, PluginOwnerTypeValue>(),
+            new ApiEnumConverter<string, PluginOwnerType>(),
+            new ApiEnumConverter<string, PluginReach>(),
+            new ApiEnumConverter<string, PluginShareTargetType>(),
+            new ApiEnumConverter<string, InstallationSettingListTargetType>(),
+            new ApiEnumConverter<string, ShareListTargetType>(),
+            new ApiEnumConverter<string, PluginMarketplaceSyncStatus>(),
+            new ApiEnumConverter<string, PluginMarketplaceSource>(),
             new ApiEnumConverter<string, AnthropicBeta>(),
             new ApiEnumConverter<string, BetaCurrency>(),
             new ApiEnumConverter<string, BetaErrorType>(),
@@ -1067,39 +1085,27 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, OrganizationRbacGroups::SourceType>(),
             new ApiEnumConverter<string, BetaRbacRoleSourceType>(),
             new ApiEnumConverter<string, Permissions::ResourceType>(),
-            new ApiEnumConverter<string, Plugins::CreatedByType>(),
-            new ApiEnumConverter<string, Plugins::OrganizationInstallationPreference>(),
-            new ApiEnumConverter<string, Plugins::OwnerTypeValue>(),
-            new ApiEnumConverter<string, Plugins::Reach>(),
+            new ApiEnumConverter<string, Plugins::BetaPluginActorType>(),
             new ApiEnumConverter<string, Plugins::Type>(),
             new ApiEnumConverter<string, Plugins::Assessment>(),
+            new ApiEnumConverter<string, Plugins::BetaPluginContentScanReason>(),
             new ApiEnumConverter<string, Plugins::Status>(),
-            new ApiEnumConverter<string, Plugins::OwnerType>(),
-            new ApiEnumConverter<string, CreatedByType>(),
-            new ApiEnumConverter<string, Reach>(),
-            new ApiEnumConverter<string, TargetTypeValue>(),
-            new ApiEnumConverter<string, BetaPluginInstallationSettingInstallationPreference>(),
-            new ApiEnumConverter<string, BetaPluginInstallationSettingTargetType>(),
+            new ApiEnumConverter<string, Plugins::BetaPluginInstallationPreference>(),
+            new ApiEnumConverter<string, Plugins::BetaPluginInstallationTargetType>(),
+            new ApiEnumConverter<string, Plugins::BetaPluginOwnerTypeValue>(),
+            new ApiEnumConverter<string, Plugins::BetaPluginOwnerType>(),
+            new ApiEnumConverter<string, Plugins::BetaPluginReach>(),
+            new ApiEnumConverter<string, Plugins::BetaPluginShareTargetType>(),
             new ApiEnumConverter<string, TargetType>(),
-            new ApiEnumConverter<string, InstallationPreference>(),
-            new ApiEnumConverter<string, Shares::TargetTypeValue>(),
             new ApiEnumConverter<string, Shares::TargetType>(),
-            new ApiEnumConverter<
-                string,
-                PluginMarketplaces::BetaPluginMarketplaceDefaultInstallationPreference
-            >(),
-            new ApiEnumConverter<string, PluginMarketplaces::OwnerTypeValue>(),
-            new ApiEnumConverter<string, PluginMarketplaces::BetaPluginMarketplaceSource>(),
-            new ApiEnumConverter<string, PluginMarketplaces::SyncStatus>(),
-            new ApiEnumConverter<string, PluginMarketplaces::DefaultInstallationPreference>(),
-            new ApiEnumConverter<string, PluginMarketplaces::OwnerType>(),
-            new ApiEnumConverter<string, PluginMarketplaces::Source>(),
-            new ApiEnumConverter<string, Connectors::CreatedByType>(),
-            new ApiEnumConverter<string, Connectors::BetaConnectorInstallationSource>(),
-            new ApiEnumConverter<string, Connectors::UpdatedByType>(),
-            new ApiEnumConverter<string, Connectors::Setup>(),
-            new ApiEnumConverter<string, Connectors::MaxPermission>(),
-            new ApiEnumConverter<string, Connectors::InstallationSource>(),
+            new ApiEnumConverter<string, SyncStatus>(),
+            new ApiEnumConverter<string, BetaPluginMarketplaceSource>(),
+            new ApiEnumConverter<string, CreatedByType>(),
+            new ApiEnumConverter<string, BetaConnectorInstallationSource>(),
+            new ApiEnumConverter<string, UpdatedByType>(),
+            new ApiEnumConverter<string, Setup>(),
+            new ApiEnumConverter<string, MaxPermission>(),
+            new ApiEnumConverter<string, InstallationSource>(),
             new ApiEnumConverter<string, GrantedVia>(),
             new ApiEnumConverter<string, Permission>(),
             new ApiEnumConverter<string, BetaConnectorRequestResolvedByType>(),

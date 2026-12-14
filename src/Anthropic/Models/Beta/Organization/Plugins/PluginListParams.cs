@@ -1,14 +1,11 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
 using System.Text.Json;
-using System.Text.Json.Serialization;
 using Anthropic.Core;
-using Anthropic.Exceptions;
-using Anthropic.Services.Beta.Organization;
-using System = System;
 
 namespace Anthropic.Models.Beta.Organization.Plugins;
 
@@ -24,11 +21,10 @@ namespace Anthropic.Models.Beta.Organization.Plugins;
 /// <para>**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit`
 /// scope, or a Compliance Access Key with the `read:compliance_org_data` scope.</para>
 ///
-/// <para>Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`.
-/// A request without it returns `404`, exactly as if the endpoint did not exist.
-/// The Plugins API is in beta and is available to Claude Enterprise organizations
-/// only. It is not available to Claude Platform (Claude Console) organizations, or
-/// to organizations with HIPAA readiness enabled.</para>
+/// <para>The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not
+/// required. A request without it must send `anthropic-version`. The Plugins API
+/// is available to Claude Enterprise organizations only. It is not available to Claude
+/// Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.</para>
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -39,12 +35,12 @@ public record class PluginListParams : ParamsBase
     /// <summary>
     /// RFC 3339 timestamp bound; combine [gte], [gt], [lte], [lt].
     /// </summary>
-    public System::DateTimeOffset? CreatedAtGt
+    public DateTimeOffset? CreatedAtGt
     {
         get
         {
             this._rawQueryData.Freeze();
-            return this._rawQueryData.GetNullableStruct<System::DateTimeOffset>("created_at[gt]");
+            return this._rawQueryData.GetNullableStruct<DateTimeOffset>("created_at[gt]");
         }
         init { this._rawQueryData.Set("created_at[gt]", value); }
     }
@@ -52,12 +48,12 @@ public record class PluginListParams : ParamsBase
     /// <summary>
     /// RFC 3339 timestamp bound; combine [gte], [gt], [lte], [lt].
     /// </summary>
-    public System::DateTimeOffset? CreatedAtGte
+    public DateTimeOffset? CreatedAtGte
     {
         get
         {
             this._rawQueryData.Freeze();
-            return this._rawQueryData.GetNullableStruct<System::DateTimeOffset>("created_at[gte]");
+            return this._rawQueryData.GetNullableStruct<DateTimeOffset>("created_at[gte]");
         }
         init { this._rawQueryData.Set("created_at[gte]", value); }
     }
@@ -65,12 +61,12 @@ public record class PluginListParams : ParamsBase
     /// <summary>
     /// RFC 3339 timestamp bound; combine [gte], [gt], [lte], [lt].
     /// </summary>
-    public System::DateTimeOffset? CreatedAtLt
+    public DateTimeOffset? CreatedAtLt
     {
         get
         {
             this._rawQueryData.Freeze();
-            return this._rawQueryData.GetNullableStruct<System::DateTimeOffset>("created_at[lt]");
+            return this._rawQueryData.GetNullableStruct<DateTimeOffset>("created_at[lt]");
         }
         init { this._rawQueryData.Set("created_at[lt]", value); }
     }
@@ -78,12 +74,12 @@ public record class PluginListParams : ParamsBase
     /// <summary>
     /// RFC 3339 timestamp bound; combine [gte], [gt], [lte], [lt].
     /// </summary>
-    public System::DateTimeOffset? CreatedAtLte
+    public DateTimeOffset? CreatedAtLte
     {
         get
         {
             this._rawQueryData.Freeze();
-            return this._rawQueryData.GetNullableStruct<System::DateTimeOffset>("created_at[lte]");
+            return this._rawQueryData.GetNullableStruct<DateTimeOffset>("created_at[lte]");
         }
         init { this._rawQueryData.Set("created_at[lte]", value); }
     }
@@ -149,12 +145,14 @@ public record class PluginListParams : ParamsBase
     /// `organization` for Plugins in the organization's plugin marketplaces, `user`
     /// for Plugins in members' personal plugin marketplaces.
     /// </summary>
-    public ApiEnum<string, OwnerType>? OwnerType
+    public ApiEnum<string, BetaPluginOwnerType>? OwnerType
     {
         get
         {
             this._rawQueryData.Freeze();
-            return this._rawQueryData.GetNullableClass<ApiEnum<string, OwnerType>>("owner_type");
+            return this._rawQueryData.GetNullableClass<ApiEnum<string, BetaPluginOwnerType>>(
+                "owner_type"
+            );
         }
         init { this._rawQueryData.Set("owner_type", value); }
     }
@@ -187,7 +185,7 @@ public record class PluginListParams : ParamsBase
     }
 
     /// <summary>
-    /// This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header.
+    /// Optional header to specify the beta version(s) you want to use.
     /// </summary>
     public IReadOnlyList<ApiEnum<string, AnthropicBeta>>? Betas
     {
@@ -280,11 +278,9 @@ public record class PluginListParams : ParamsBase
             && this._rawQueryData.Equals(other._rawQueryData);
     }
 
-    public override System::Uri Url(ClientOptions options)
+    public override Uri Url(ClientOptions options)
     {
-        return new System::UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + "/v1/organizations/plugins"
-        )
+        return new UriBuilder(options.BaseUrl.ToString().TrimEnd('/') + "/v1/organizations/plugins")
         {
             Query = this.QueryString(options),
         }.Uri;
@@ -309,7 +305,6 @@ public record class PluginListParams : ParamsBase
     internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
     {
         ParamsBase.AddDefaultHeaders(request, options);
-        PluginService.AddDefaultHeaders(request);
         foreach (var item in this.RawHeaderData)
         {
             ParamsBase.AddHeaderElementToRequest(request, item.Key, item.Value);
@@ -319,53 +314,5 @@ public record class PluginListParams : ParamsBase
     public override int GetHashCode()
     {
         return 0;
-    }
-}
-
-/// <summary>
-/// `organization` for Plugins in the organization's plugin marketplaces, `user` for
-/// Plugins in members' personal plugin marketplaces.
-/// </summary>
-[JsonConverter(typeof(OwnerTypeConverter))]
-public enum OwnerType
-{
-    Organization = 0,
-    User = 1,
-}
-
-sealed class OwnerTypeConverter : JsonConverter<OwnerType>
-{
-    public override OwnerType Read(
-        ref Utf8JsonReader reader,
-        System::Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        return JsonSerializer.Deserialize<string>(ref reader, options) switch
-        {
-            "organization" => OwnerType.Organization,
-            "user" => OwnerType.User,
-            _ => (OwnerType)(-1),
-        };
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer,
-        OwnerType value,
-        JsonSerializerOptions options
-    )
-    {
-        JsonSerializer.Serialize(
-            writer,
-            value switch
-            {
-                OwnerType.Organization => "organization",
-                OwnerType.User => "user",
-                _ => throw new AnthropicInvalidDataException(
-                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
-                ),
-            },
-            options
-        );
     }
 }

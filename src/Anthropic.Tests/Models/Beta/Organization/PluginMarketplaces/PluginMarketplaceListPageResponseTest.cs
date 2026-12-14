@@ -20,13 +20,12 @@ public class PluginMarketplaceListPageResponseTest : TestBase
                 {
                     ID = "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
                     CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
-                    DefaultInstallationPreference =
-                        BetaPluginMarketplaceDefaultInstallationPreference.Available,
+                    DefaultInstallationPreference = BetaPluginInstallationPreference.AutoInstall,
                     LastSyncEndedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
                     LastSyncReadSha = "9fceb02d0ae598e95dc970b74767f19372d61af8",
                     Name = "engineering-tools",
                     Owner = new BetaPluginOwnerOrganization(),
-                    Source = BetaPluginMarketplaceSource.GitHub,
+                    Source = BetaPluginMarketplaceSource.Directory,
                     SyncStatus = SyncStatus.Success,
                 },
             ],
@@ -39,13 +38,12 @@ public class PluginMarketplaceListPageResponseTest : TestBase
             {
                 ID = "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
                 CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
-                DefaultInstallationPreference =
-                    BetaPluginMarketplaceDefaultInstallationPreference.Available,
+                DefaultInstallationPreference = BetaPluginInstallationPreference.AutoInstall,
                 LastSyncEndedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
                 LastSyncReadSha = "9fceb02d0ae598e95dc970b74767f19372d61af8",
                 Name = "engineering-tools",
                 Owner = new BetaPluginOwnerOrganization(),
-                Source = BetaPluginMarketplaceSource.GitHub,
+                Source = BetaPluginMarketplaceSource.Directory,
                 SyncStatus = SyncStatus.Success,
             },
         ];
@@ -70,13 +68,12 @@ public class PluginMarketplaceListPageResponseTest : TestBase
                 {
                     ID = "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
                     CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
-                    DefaultInstallationPreference =
-                        BetaPluginMarketplaceDefaultInstallationPreference.Available,
+                    DefaultInstallationPreference = BetaPluginInstallationPreference.AutoInstall,
                     LastSyncEndedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
                     LastSyncReadSha = "9fceb02d0ae598e95dc970b74767f19372d61af8",
                     Name = "engineering-tools",
                     Owner = new BetaPluginOwnerOrganization(),
-                    Source = BetaPluginMarketplaceSource.GitHub,
+                    Source = BetaPluginMarketplaceSource.Directory,
                     SyncStatus = SyncStatus.Success,
                 },
             ],
@@ -103,13 +100,12 @@ public class PluginMarketplaceListPageResponseTest : TestBase
                 {
                     ID = "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
                     CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
-                    DefaultInstallationPreference =
-                        BetaPluginMarketplaceDefaultInstallationPreference.Available,
+                    DefaultInstallationPreference = BetaPluginInstallationPreference.AutoInstall,
                     LastSyncEndedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
                     LastSyncReadSha = "9fceb02d0ae598e95dc970b74767f19372d61af8",
                     Name = "engineering-tools",
                     Owner = new BetaPluginOwnerOrganization(),
-                    Source = BetaPluginMarketplaceSource.GitHub,
+                    Source = BetaPluginMarketplaceSource.Directory,
                     SyncStatus = SyncStatus.Success,
                 },
             ],
@@ -129,13 +125,12 @@ public class PluginMarketplaceListPageResponseTest : TestBase
             {
                 ID = "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
                 CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
-                DefaultInstallationPreference =
-                    BetaPluginMarketplaceDefaultInstallationPreference.Available,
+                DefaultInstallationPreference = BetaPluginInstallationPreference.AutoInstall,
                 LastSyncEndedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
                 LastSyncReadSha = "9fceb02d0ae598e95dc970b74767f19372d61af8",
                 Name = "engineering-tools",
                 Owner = new BetaPluginOwnerOrganization(),
-                Source = BetaPluginMarketplaceSource.GitHub,
+                Source = BetaPluginMarketplaceSource.Directory,
                 SyncStatus = SyncStatus.Success,
             },
         ];
@@ -160,13 +155,12 @@ public class PluginMarketplaceListPageResponseTest : TestBase
                 {
                     ID = "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
                     CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
-                    DefaultInstallationPreference =
-                        BetaPluginMarketplaceDefaultInstallationPreference.Available,
+                    DefaultInstallationPreference = BetaPluginInstallationPreference.AutoInstall,
                     LastSyncEndedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
                     LastSyncReadSha = "9fceb02d0ae598e95dc970b74767f19372d61af8",
                     Name = "engineering-tools",
                     Owner = new BetaPluginOwnerOrganization(),
-                    Source = BetaPluginMarketplaceSource.GitHub,
+                    Source = BetaPluginMarketplaceSource.Directory,
                     SyncStatus = SyncStatus.Success,
                 },
             ],
@@ -187,13 +181,12 @@ public class PluginMarketplaceListPageResponseTest : TestBase
                 {
                     ID = "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
                     CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
-                    DefaultInstallationPreference =
-                        BetaPluginMarketplaceDefaultInstallationPreference.Available,
+                    DefaultInstallationPreference = BetaPluginInstallationPreference.AutoInstall,
                     LastSyncEndedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
                     LastSyncReadSha = "9fceb02d0ae598e95dc970b74767f19372d61af8",
                     Name = "engineering-tools",
                     Owner = new BetaPluginOwnerOrganization(),
-                    Source = BetaPluginMarketplaceSource.GitHub,
+                    Source = BetaPluginMarketplaceSource.Directory,
                     SyncStatus = SyncStatus.Success,
                 },
             ],

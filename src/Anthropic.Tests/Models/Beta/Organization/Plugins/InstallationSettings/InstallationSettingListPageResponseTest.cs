@@ -19,8 +19,7 @@ public class InstallationSettingListPageResponseTest : TestBase
                 new()
                 {
                     CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
-                    InstallationPreference =
-                        BetaPluginInstallationSettingInstallationPreference.Required,
+                    InstallationPreference = BetaPluginInstallationPreference.AutoInstall,
                     PluginID = "plugin_01JyHfbRkZvD1gW7oTqXc3Ne",
                     Target = new BetaPluginTargetOrganization(),
                     UpdatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
@@ -34,8 +33,7 @@ public class InstallationSettingListPageResponseTest : TestBase
             new()
             {
                 CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
-                InstallationPreference =
-                    BetaPluginInstallationSettingInstallationPreference.Required,
+                InstallationPreference = BetaPluginInstallationPreference.AutoInstall,
                 PluginID = "plugin_01JyHfbRkZvD1gW7oTqXc3Ne",
                 Target = new BetaPluginTargetOrganization(),
                 UpdatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
@@ -61,8 +59,7 @@ public class InstallationSettingListPageResponseTest : TestBase
                 new()
                 {
                     CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
-                    InstallationPreference =
-                        BetaPluginInstallationSettingInstallationPreference.Required,
+                    InstallationPreference = BetaPluginInstallationPreference.AutoInstall,
                     PluginID = "plugin_01JyHfbRkZvD1gW7oTqXc3Ne",
                     Target = new BetaPluginTargetOrganization(),
                     UpdatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
@@ -90,8 +87,7 @@ public class InstallationSettingListPageResponseTest : TestBase
                 new()
                 {
                     CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
-                    InstallationPreference =
-                        BetaPluginInstallationSettingInstallationPreference.Required,
+                    InstallationPreference = BetaPluginInstallationPreference.AutoInstall,
                     PluginID = "plugin_01JyHfbRkZvD1gW7oTqXc3Ne",
                     Target = new BetaPluginTargetOrganization(),
                     UpdatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
@@ -112,8 +108,7 @@ public class InstallationSettingListPageResponseTest : TestBase
             new()
             {
                 CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
-                InstallationPreference =
-                    BetaPluginInstallationSettingInstallationPreference.Required,
+                InstallationPreference = BetaPluginInstallationPreference.AutoInstall,
                 PluginID = "plugin_01JyHfbRkZvD1gW7oTqXc3Ne",
                 Target = new BetaPluginTargetOrganization(),
                 UpdatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
@@ -139,8 +134,7 @@ public class InstallationSettingListPageResponseTest : TestBase
                 new()
                 {
                     CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
-                    InstallationPreference =
-                        BetaPluginInstallationSettingInstallationPreference.Required,
+                    InstallationPreference = BetaPluginInstallationPreference.AutoInstall,
                     PluginID = "plugin_01JyHfbRkZvD1gW7oTqXc3Ne",
                     Target = new BetaPluginTargetOrganization(),
                     UpdatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
@@ -162,8 +156,7 @@ public class InstallationSettingListPageResponseTest : TestBase
                 new()
                 {
                     CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
-                    InstallationPreference =
-                        BetaPluginInstallationSettingInstallationPreference.Required,
+                    InstallationPreference = BetaPluginInstallationPreference.AutoInstall,
                     PluginID = "plugin_01JyHfbRkZvD1gW7oTqXc3Ne",
                     Target = new BetaPluginTargetOrganization(),
                     UpdatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),

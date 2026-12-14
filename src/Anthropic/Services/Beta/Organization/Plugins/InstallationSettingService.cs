@@ -12,11 +12,6 @@ namespace Anthropic.Services.Beta.Organization.Plugins;
 /// <inheritdoc/>
 public sealed class InstallationSettingService : IInstallationSettingService
 {
-    internal static void AddDefaultHeaders(HttpRequestMessage request)
-    {
-        request.Headers.Add("anthropic-beta", "ce-plugins-2026-09-01");
-    }
-
     readonly Lazy<InstallationSettingServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>
@@ -40,6 +35,28 @@ public sealed class InstallationSettingService : IInstallationSettingService
         _withRawResponse = new(() =>
             new InstallationSettingServiceWithRawResponse(client.WithRawResponse)
         );
+    }
+
+    /// <inheritdoc/>
+    public async Task<BetaPluginInstallationSetting> Update(
+        InstallationSettingUpdateParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return await this
+            ._withRawResponse.Value.UpdateCall(parameters)
+            .Read(cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public Task<BetaPluginInstallationSetting> Update(
+        string target,
+        InstallationSettingUpdateParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return this.Update(parameters with { Target = target }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -87,28 +104,6 @@ public sealed class InstallationSettingService : IInstallationSettingService
     {
         return this.Remove(parameters with { Target = target }, cancellationToken);
     }
-
-    /// <inheritdoc/>
-    public async Task<BetaPluginInstallationSetting> Set(
-        InstallationSettingSetParams parameters,
-        CancellationToken cancellationToken = default
-    )
-    {
-        return await this
-            ._withRawResponse.Value.SetCall(parameters)
-            .Read(cancellationToken)
-            .ConfigureAwait(false);
-    }
-
-    /// <inheritdoc/>
-    public Task<BetaPluginInstallationSetting> Set(
-        string target,
-        InstallationSettingSetParams parameters,
-        CancellationToken cancellationToken = default
-    )
-    {
-        return this.Set(parameters with { Target = target }, cancellationToken);
-    }
 }
 
 /// <inheritdoc/>
@@ -128,6 +123,63 @@ public sealed class InstallationSettingServiceWithRawResponse
     public InstallationSettingServiceWithRawResponse(IAnthropicClientWithRawResponse client)
     {
         _client = client;
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<BetaPluginInstallationSetting>> Update(
+        InstallationSettingUpdateParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return await this.UpdateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<InstallationSettingUpdateParams, BetaPluginInstallationSetting> UpdateCall(
+        InstallationSettingUpdateParams parameters
+    )
+    {
+        if (parameters.Target == null)
+        {
+            throw new AnthropicInvalidDataException("'parameters.Target' cannot be null");
+        }
+
+        HttpRequest<InstallationSettingUpdateParams> request = new()
+        {
+            Method = HttpMethod.Post,
+            Params = parameters,
+            Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
+            SpanName = "anthropic.organization.plugins.installation_settings.update",
+            SpanResourceIds =
+            [
+                new("anthropic.organization.plugin.id", parameters.PluginID),
+                new("anthropic.organization.plugin.installation_setting.id", parameters.Target),
+            ],
+        };
+        return new(
+            this._client,
+            request,
+            async (response, token) =>
+            {
+                var betaPluginInstallationSetting = await response
+                    .Deserialize<BetaPluginInstallationSetting>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    betaPluginInstallationSetting.Validate();
+                }
+                return betaPluginInstallationSetting;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse<BetaPluginInstallationSetting>> Update(
+        string target,
+        InstallationSettingUpdateParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return this.Update(parameters with { Target = target }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -245,62 +297,5 @@ public sealed class InstallationSettingServiceWithRawResponse
     )
     {
         return this.Remove(parameters with { Target = target }, cancellationToken);
-    }
-
-    /// <inheritdoc/>
-    public async Task<HttpResponse<BetaPluginInstallationSetting>> Set(
-        InstallationSettingSetParams parameters,
-        CancellationToken cancellationToken = default
-    )
-    {
-        return await this.SetCall(parameters).Send(cancellationToken).ConfigureAwait(false);
-    }
-
-    internal HttpCall<InstallationSettingSetParams, BetaPluginInstallationSetting> SetCall(
-        InstallationSettingSetParams parameters
-    )
-    {
-        if (parameters.Target == null)
-        {
-            throw new AnthropicInvalidDataException("'parameters.Target' cannot be null");
-        }
-
-        HttpRequest<InstallationSettingSetParams> request = new()
-        {
-            Method = HttpMethod.Post,
-            Params = parameters,
-            Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
-            SpanName = "anthropic.organization.plugins.installation_settings.set",
-            SpanResourceIds =
-            [
-                new("anthropic.organization.plugin.id", parameters.PluginID),
-                new("anthropic.organization.plugin.installation_setting.id", parameters.Target),
-            ],
-        };
-        return new(
-            this._client,
-            request,
-            async (response, token) =>
-            {
-                var betaPluginInstallationSetting = await response
-                    .Deserialize<BetaPluginInstallationSetting>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    betaPluginInstallationSetting.Validate();
-                }
-                return betaPluginInstallationSetting;
-            }
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<HttpResponse<BetaPluginInstallationSetting>> Set(
-        string target,
-        InstallationSettingSetParams parameters,
-        CancellationToken cancellationToken = default
-    )
-    {
-        return this.Set(parameters with { Target = target }, cancellationToken);
     }
 }

@@ -30,7 +30,7 @@ public class PluginListPageResponseTest : TestBase
                     ContentScan = new()
                     {
                         Assessment = Plugins::Assessment.Warn,
-                        Reason = "credential-exposure",
+                        Reason = Plugins::BetaPluginContentScanReason.CredentialExposure,
                         Status = Plugins::Status.Completed,
                     },
                     CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
@@ -46,10 +46,10 @@ public class PluginListPageResponseTest : TestBase
                     MarketplaceID = "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
                     Name = "code-review-helper",
                     OrganizationInstallationPreference =
-                        Plugins::OrganizationInstallationPreference.Available,
+                        Plugins::BetaPluginInstallationPreference.AutoInstall,
                     OrganizationInstallationPreferenceInherited = true,
                     Owner = new Plugins::BetaPluginOwnerOrganization(),
-                    Reach = Plugins::Reach.Contained,
+                    Reach = Plugins::BetaPluginReach.Contained,
                     ServedVersionID = "pluginver_01K9wPcHd4Rm2Tx8Vq6Ln3Sb",
                     ServedVersionPinned = true,
                     UpdatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
@@ -75,7 +75,7 @@ public class PluginListPageResponseTest : TestBase
                 ContentScan = new()
                 {
                     Assessment = Plugins::Assessment.Warn,
-                    Reason = "credential-exposure",
+                    Reason = Plugins::BetaPluginContentScanReason.CredentialExposure,
                     Status = Plugins::Status.Completed,
                 },
                 CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
@@ -91,10 +91,10 @@ public class PluginListPageResponseTest : TestBase
                 MarketplaceID = "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
                 Name = "code-review-helper",
                 OrganizationInstallationPreference =
-                    Plugins::OrganizationInstallationPreference.Available,
+                    Plugins::BetaPluginInstallationPreference.AutoInstall,
                 OrganizationInstallationPreferenceInherited = true,
                 Owner = new Plugins::BetaPluginOwnerOrganization(),
-                Reach = Plugins::Reach.Contained,
+                Reach = Plugins::BetaPluginReach.Contained,
                 ServedVersionID = "pluginver_01K9wPcHd4Rm2Tx8Vq6Ln3Sb",
                 ServedVersionPinned = true,
                 UpdatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
@@ -132,7 +132,7 @@ public class PluginListPageResponseTest : TestBase
                     ContentScan = new()
                     {
                         Assessment = Plugins::Assessment.Warn,
-                        Reason = "credential-exposure",
+                        Reason = Plugins::BetaPluginContentScanReason.CredentialExposure,
                         Status = Plugins::Status.Completed,
                     },
                     CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
@@ -148,10 +148,10 @@ public class PluginListPageResponseTest : TestBase
                     MarketplaceID = "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
                     Name = "code-review-helper",
                     OrganizationInstallationPreference =
-                        Plugins::OrganizationInstallationPreference.Available,
+                        Plugins::BetaPluginInstallationPreference.AutoInstall,
                     OrganizationInstallationPreferenceInherited = true,
                     Owner = new Plugins::BetaPluginOwnerOrganization(),
-                    Reach = Plugins::Reach.Contained,
+                    Reach = Plugins::BetaPluginReach.Contained,
                     ServedVersionID = "pluginver_01K9wPcHd4Rm2Tx8Vq6Ln3Sb",
                     ServedVersionPinned = true,
                     UpdatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
@@ -191,7 +191,7 @@ public class PluginListPageResponseTest : TestBase
                     ContentScan = new()
                     {
                         Assessment = Plugins::Assessment.Warn,
-                        Reason = "credential-exposure",
+                        Reason = Plugins::BetaPluginContentScanReason.CredentialExposure,
                         Status = Plugins::Status.Completed,
                     },
                     CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
@@ -207,10 +207,10 @@ public class PluginListPageResponseTest : TestBase
                     MarketplaceID = "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
                     Name = "code-review-helper",
                     OrganizationInstallationPreference =
-                        Plugins::OrganizationInstallationPreference.Available,
+                        Plugins::BetaPluginInstallationPreference.AutoInstall,
                     OrganizationInstallationPreferenceInherited = true,
                     Owner = new Plugins::BetaPluginOwnerOrganization(),
-                    Reach = Plugins::Reach.Contained,
+                    Reach = Plugins::BetaPluginReach.Contained,
                     ServedVersionID = "pluginver_01K9wPcHd4Rm2Tx8Vq6Ln3Sb",
                     ServedVersionPinned = true,
                     UpdatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
@@ -243,7 +243,7 @@ public class PluginListPageResponseTest : TestBase
                 ContentScan = new()
                 {
                     Assessment = Plugins::Assessment.Warn,
-                    Reason = "credential-exposure",
+                    Reason = Plugins::BetaPluginContentScanReason.CredentialExposure,
                     Status = Plugins::Status.Completed,
                 },
                 CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
@@ -259,10 +259,10 @@ public class PluginListPageResponseTest : TestBase
                 MarketplaceID = "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
                 Name = "code-review-helper",
                 OrganizationInstallationPreference =
-                    Plugins::OrganizationInstallationPreference.Available,
+                    Plugins::BetaPluginInstallationPreference.AutoInstall,
                 OrganizationInstallationPreferenceInherited = true,
                 Owner = new Plugins::BetaPluginOwnerOrganization(),
-                Reach = Plugins::Reach.Contained,
+                Reach = Plugins::BetaPluginReach.Contained,
                 ServedVersionID = "pluginver_01K9wPcHd4Rm2Tx8Vq6Ln3Sb",
                 ServedVersionPinned = true,
                 UpdatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
@@ -300,7 +300,7 @@ public class PluginListPageResponseTest : TestBase
                     ContentScan = new()
                     {
                         Assessment = Plugins::Assessment.Warn,
-                        Reason = "credential-exposure",
+                        Reason = Plugins::BetaPluginContentScanReason.CredentialExposure,
                         Status = Plugins::Status.Completed,
                     },
                     CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
@@ -316,10 +316,10 @@ public class PluginListPageResponseTest : TestBase
                     MarketplaceID = "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
                     Name = "code-review-helper",
                     OrganizationInstallationPreference =
-                        Plugins::OrganizationInstallationPreference.Available,
+                        Plugins::BetaPluginInstallationPreference.AutoInstall,
                     OrganizationInstallationPreferenceInherited = true,
                     Owner = new Plugins::BetaPluginOwnerOrganization(),
-                    Reach = Plugins::Reach.Contained,
+                    Reach = Plugins::BetaPluginReach.Contained,
                     ServedVersionID = "pluginver_01K9wPcHd4Rm2Tx8Vq6Ln3Sb",
                     ServedVersionPinned = true,
                     UpdatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
@@ -353,7 +353,7 @@ public class PluginListPageResponseTest : TestBase
                     ContentScan = new()
                     {
                         Assessment = Plugins::Assessment.Warn,
-                        Reason = "credential-exposure",
+                        Reason = Plugins::BetaPluginContentScanReason.CredentialExposure,
                         Status = Plugins::Status.Completed,
                     },
                     CreatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),
@@ -369,10 +369,10 @@ public class PluginListPageResponseTest : TestBase
                     MarketplaceID = "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
                     Name = "code-review-helper",
                     OrganizationInstallationPreference =
-                        Plugins::OrganizationInstallationPreference.Available,
+                        Plugins::BetaPluginInstallationPreference.AutoInstall,
                     OrganizationInstallationPreferenceInherited = true,
                     Owner = new Plugins::BetaPluginOwnerOrganization(),
-                    Reach = Plugins::Reach.Contained,
+                    Reach = Plugins::BetaPluginReach.Contained,
                     ServedVersionID = "pluginver_01K9wPcHd4Rm2Tx8Vq6Ln3Sb",
                     ServedVersionPinned = true,
                     UpdatedAt = DateTimeOffset.Parse("2026-03-14T09:26:53.589793Z"),

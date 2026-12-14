@@ -47,6 +47,8 @@ public sealed class OrganizationService : IOrganizationService
         _spendLimits = new(() => new SpendLimitService(client));
         _rbacGroups = new(() => new RbacGroupService(client));
         _rbacRoles = new(() => new RbacRoleService(client));
+        _plugins = new(() => new PluginService(client));
+        _pluginMarketplaces = new(() => new PluginMarketplaceService(client));
     }
 
     readonly Lazy<IApiKeyService> _apiKeys;
@@ -127,6 +129,18 @@ public sealed class OrganizationService : IOrganizationService
         get { return _rbacRoles.Value; }
     }
 
+    readonly Lazy<IPluginService> _plugins;
+    public IPluginService Plugins
+    {
+        get { return _plugins.Value; }
+    }
+
+    readonly Lazy<IPluginMarketplaceService> _pluginMarketplaces;
+    public IPluginMarketplaceService PluginMarketplaces
+    {
+        get { return _pluginMarketplaces.Value; }
+    }
+
     /// <inheritdoc/>
     public async Task<OrganizationInfo> Retrieve(
         OrganizationRetrieveParams? parameters = null,
@@ -170,6 +184,8 @@ public sealed class OrganizationServiceWithRawResponse : IOrganizationServiceWit
         _spendLimits = new(() => new SpendLimitServiceWithRawResponse(client));
         _rbacGroups = new(() => new RbacGroupServiceWithRawResponse(client));
         _rbacRoles = new(() => new RbacRoleServiceWithRawResponse(client));
+        _plugins = new(() => new PluginServiceWithRawResponse(client));
+        _pluginMarketplaces = new(() => new PluginMarketplaceServiceWithRawResponse(client));
     }
 
     readonly Lazy<IApiKeyServiceWithRawResponse> _apiKeys;
@@ -248,6 +264,18 @@ public sealed class OrganizationServiceWithRawResponse : IOrganizationServiceWit
     public IRbacRoleServiceWithRawResponse RbacRoles
     {
         get { return _rbacRoles.Value; }
+    }
+
+    readonly Lazy<IPluginServiceWithRawResponse> _plugins;
+    public IPluginServiceWithRawResponse Plugins
+    {
+        get { return _plugins.Value; }
+    }
+
+    readonly Lazy<IPluginMarketplaceServiceWithRawResponse> _pluginMarketplaces;
+    public IPluginMarketplaceServiceWithRawResponse PluginMarketplaces
+    {
+        get { return _pluginMarketplaces.Value; }
     }
 
     /// <inheritdoc/>

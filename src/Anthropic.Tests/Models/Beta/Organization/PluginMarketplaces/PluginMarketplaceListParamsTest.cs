@@ -1,11 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
-using System.Text.Json;
 using Anthropic.Core;
-using Anthropic.Exceptions;
 using Anthropic.Models.Beta;
 using Anthropic.Models.Beta.Organization.PluginMarketplaces;
+using Anthropic.Models.Beta.Organization.Plugins;
 
 namespace Anthropic.Tests.Models.Beta.Organization.PluginMarketplaces;
 
@@ -18,17 +17,18 @@ public class PluginMarketplaceListParamsTest : TestBase
         {
             Limit = 1,
             OrganizationID = "organization_id",
-            OwnerType = OwnerType.Organization,
+            OwnerType = BetaPluginOwnerType.Organization,
             Page = "page",
-            Source = Source.Directory,
+            Source = BetaPluginMarketplaceSource.Directory,
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
         };
 
         long expectedLimit = 1;
         string expectedOrganizationID = "organization_id";
-        ApiEnum<string, OwnerType> expectedOwnerType = OwnerType.Organization;
+        ApiEnum<string, BetaPluginOwnerType> expectedOwnerType = BetaPluginOwnerType.Organization;
         string expectedPage = "page";
-        ApiEnum<string, Source> expectedSource = Source.Directory;
+        ApiEnum<string, BetaPluginMarketplaceSource> expectedSource =
+            BetaPluginMarketplaceSource.Directory;
         List<ApiEnum<string, AnthropicBeta>> expectedBetas = [AnthropicBeta.ComputerUse2024_10_22];
 
         Assert.Equal(expectedLimit, parameters.Limit);
@@ -50,9 +50,9 @@ public class PluginMarketplaceListParamsTest : TestBase
         var parameters = new PluginMarketplaceListParams
         {
             OrganizationID = "organization_id",
-            OwnerType = OwnerType.Organization,
+            OwnerType = BetaPluginOwnerType.Organization,
             Page = "page",
-            Source = Source.Directory,
+            Source = BetaPluginMarketplaceSource.Directory,
         };
 
         Assert.Null(parameters.Limit);
@@ -67,9 +67,9 @@ public class PluginMarketplaceListParamsTest : TestBase
         var parameters = new PluginMarketplaceListParams
         {
             OrganizationID = "organization_id",
-            OwnerType = OwnerType.Organization,
+            OwnerType = BetaPluginOwnerType.Organization,
             Page = "page",
-            Source = Source.Directory,
+            Source = BetaPluginMarketplaceSource.Directory,
 
             // Null should be interpreted as omitted for these properties
             Limit = null,
@@ -89,9 +89,9 @@ public class PluginMarketplaceListParamsTest : TestBase
         {
             Limit = 1,
             OrganizationID = "organization_id",
-            OwnerType = OwnerType.Organization,
+            OwnerType = BetaPluginOwnerType.Organization,
             Page = "page",
-            Source = Source.Directory,
+            Source = BetaPluginMarketplaceSource.Directory,
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
         } with
         {
@@ -156,9 +156,9 @@ public class PluginMarketplaceListParamsTest : TestBase
         {
             Limit = 1,
             OrganizationID = "organization_id",
-            OwnerType = OwnerType.Organization,
+            OwnerType = BetaPluginOwnerType.Organization,
             Page = "page",
-            Source = Source.Directory,
+            Source = BetaPluginMarketplaceSource.Directory,
         };
 
         var url = parameters.Url(new() { ApiKey = "my-anthropic-api-key" });
@@ -185,7 +185,7 @@ public class PluginMarketplaceListParamsTest : TestBase
         parameters.AddHeadersToRequest(requestMessage, new() { ApiKey = "my-anthropic-api-key" });
 
         Assert.Equal(
-            ["computer-use-2024-10-22,ce-plugins-2026-09-01"],
+            ["computer-use-2024-10-22"],
             requestMessage.Headers.GetValues("anthropic-beta")
         );
     }
@@ -197,148 +197,14 @@ public class PluginMarketplaceListParamsTest : TestBase
         {
             Limit = 1,
             OrganizationID = "organization_id",
-            OwnerType = OwnerType.Organization,
+            OwnerType = BetaPluginOwnerType.Organization,
             Page = "page",
-            Source = Source.Directory,
+            Source = BetaPluginMarketplaceSource.Directory,
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
         };
 
         PluginMarketplaceListParams copied = new(parameters);
 
         Assert.Equal(parameters, copied);
-    }
-}
-
-public class OwnerTypeTest : TestBase
-{
-    [Theory]
-    [InlineData(OwnerType.Organization)]
-    [InlineData(OwnerType.User)]
-    public void Validation_Works(OwnerType rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, OwnerType> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, OwnerType>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
-
-        Assert.NotNull(value);
-        Assert.Throws<AnthropicInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory]
-    [InlineData(OwnerType.Organization, 0, "organization")]
-    [InlineData(OwnerType.User, 1, "user")]
-    public void EnumMemberSerializationRoundtrip_Works(
-        OwnerType rawValue,
-        int number,
-        string apiValue
-    )
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, OwnerType> value = rawValue;
-        string apiJson = JsonSerializer.Serialize(apiValue, ModelBase.SerializerOptions);
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, OwnerType>>(
-            apiJson,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(number, (int)rawValue);
-        Assert.Equal(apiJson, json);
-        Assert.NotNull(deserialized);
-        Assert.Equal(rawValue, deserialized.Value());
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, OwnerType>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, OwnerType>>(
-            json,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class SourceTest : TestBase
-{
-    [Theory]
-    [InlineData(Source.Directory)]
-    [InlineData(Source.GitHub)]
-    [InlineData(Source.Gitlab)]
-    [InlineData(Source.Manual)]
-    [InlineData(Source.PublicGit)]
-    public void Validation_Works(Source rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, Source> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Source>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
-
-        Assert.NotNull(value);
-        Assert.Throws<AnthropicInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory]
-    [InlineData(Source.Directory, 0, "directory")]
-    [InlineData(Source.GitHub, 1, "github")]
-    [InlineData(Source.Gitlab, 2, "gitlab")]
-    [InlineData(Source.Manual, 3, "manual")]
-    [InlineData(Source.PublicGit, 4, "public_git")]
-    public void EnumMemberSerializationRoundtrip_Works(Source rawValue, int number, string apiValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, Source> value = rawValue;
-        string apiJson = JsonSerializer.Serialize(apiValue, ModelBase.SerializerOptions);
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Source>>(
-            apiJson,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(number, (int)rawValue);
-        Assert.Equal(apiJson, json);
-        Assert.NotNull(deserialized);
-        Assert.Equal(rawValue, deserialized.Value());
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, Source>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Source>>(
-            json,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(value, deserialized);
     }
 }
