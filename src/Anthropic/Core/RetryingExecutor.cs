@@ -106,7 +106,7 @@ internal sealed class RetryingExecutor
                     )
                     .ConfigureAwait(false);
 
-                // 401 with token credentials: force-refresh the token and retry once.
+                // 401 with token credentials: replace the rejected token and retry once.
                 // Gated on retries == 0 so an auth retry never stacks on top of a transport
                 // retry, and on IsBodyRepeatable because a multipart body reads from the caller's
                 // streams, which the first attempt has already consumed.
@@ -115,13 +115,13 @@ internal sealed class RetryingExecutor
                     && this._client.ActiveTokenCache is { } tokenCache
                 )
                 {
+                    var failedToken = response.SentToken;
                     if (!authRetryConsumed && retries == 0 && request.Params.IsBodyRepeatable())
                     {
                         authRetryConsumed = true;
-                        var failedToken = tokenCache.Cached?.Token;
                         // Prime the cache so the retry's BeforeSend picks up the fresh token.
                         var fresh = await tokenCache
-                            .GetTokenAsync(forceRefresh: true, cancellationToken)
+                            .ReplaceAsync(failedToken, cancellationToken)
                             .ConfigureAwait(false);
                         // Only retry if the refresh actually produced a different token —
                         // StaticTokenCredentials / ANTHROPIC_AUTH_TOKEN can't change, so
@@ -134,8 +134,8 @@ internal sealed class RetryingExecutor
                     }
                     else
                     {
-                        // Not retrying — invalidate so the caller's next request fetches fresh.
-                        tokenCache.Invalidate();
+                        // Not retrying: drop the rejected token so the next request asks the provider.
+                        tokenCache.Invalidate(failedToken);
                     }
                 }
 
@@ -247,11 +247,13 @@ internal sealed class RetryingExecutor
         };
         call.Attach(requestMessage);
         HttpResponseMessage responseMessage;
+        string? sentToken;
         try
         {
             await this
                 ._client.SendingRequest(request, requestMessage, cts.Token)
                 .ConfigureAwait(false);
+            sentToken = AttachedToken.Take(requestMessage);
             if (span != null)
             {
                 Tracing.InjectTraceHeaders(span, requestMessage.Headers);
@@ -294,7 +296,7 @@ internal sealed class RetryingExecutor
         // token, and linking against a disposed source throws on .NET Framework in <=4.5.2
         // compatibility mode (and is inert everywhere else). Body reads are governed by the
         // tokens handed to them instead.
-        return new() { RawMessage = responseMessage };
+        return new() { RawMessage = responseMessage, SentToken = sentToken };
     }
 
     static async Task<Exception> ToException(

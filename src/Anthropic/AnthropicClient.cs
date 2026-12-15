@@ -521,6 +521,7 @@ public class AnthropicClientWithRawResponse : IAnthropicClientWithRawResponse
                 "Bearer",
                 token.Token
             );
+            AttachedToken.Set(requestMessage, token.Token);
             AppendBetaHeader(requestMessage, CredentialsConstants.ApiRequestBetaValue);
         }
 
