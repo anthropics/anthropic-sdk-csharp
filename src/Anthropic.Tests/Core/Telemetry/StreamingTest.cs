@@ -277,6 +277,7 @@ public class StreamingTest : TracingTestBase
         ["model"],
         ["usage", "cache_creation_input_tokens"],
         ["usage", "cache_read_input_tokens"],
+        ["usage", "input_tokens"],
         ["usage", "cache_creation", "ephemeral_5m_input_tokens"],
         ["usage", "cache_creation", "ephemeral_1h_input_tokens"],
         ["usage", "service_tier"],
@@ -300,6 +301,9 @@ public class StreamingTest : TracingTestBase
         [
             ["usage", "iterations"],
         ];
+        var sums = SpanAttributes.Tables["anthropic.messages.create"].ResponseSums!;
+        var summed = sums.Attributes.SelectMany(sum => sum.Paths);
+        paths = [.. paths, .. summed.Select(path => sums.Otherwise.Concat(path).ToArray())];
 
         Assert.All(
             paths,

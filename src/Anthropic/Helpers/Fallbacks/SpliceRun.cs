@@ -219,10 +219,10 @@ internal sealed class SpliceRun : LazySseBody.ISource
             : [];
         var fromModel = initial.Model ?? "";
 
-        // One `message` entry per refused hop, in order, the initial stream's first. Failed hops
+        // The entries of each refused hop, in order, the initial stream's first. Failed hops
         // are skipped (no usage came back); the serving hop is appended as `fallback_message`
         // when its message_delta arrives.
-        List<JsonObject> iterations = [WireShape.MessageIteration(initial.Model ?? "", heldUsage)];
+        var iterations = WireShape.HopIterations(initial.Model ?? "", heldUsage, refused: true);
 
         while (true)
         {
@@ -309,7 +309,7 @@ internal sealed class SpliceRun : LazySseBody.ISource
             partial = _policy.CarriedPrefillClaim
                 ? BlockAccumulator.ToPrefillBlocks(outcome.Blocks)
                 : [];
-            iterations.Add(WireShape.MessageIteration(model, heldUsage));
+            iterations.AddRange(WireShape.HopIterations(model, heldUsage, refused: true));
             fromModel = model;
             nextIndex = outcome.NextIndex;
         }

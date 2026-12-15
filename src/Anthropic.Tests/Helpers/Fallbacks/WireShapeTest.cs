@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -145,6 +146,52 @@ public class WireShapeTest
         // The terminal hop's usage is backfilled from its message_start.
         Assert.Equal(20, (int)iterations[1]!["input_tokens"]!);
         Assert.Equal(9, (int)iterations[1]!["output_tokens"]!);
+    }
+
+    [Theory]
+    [InlineData(false, "fallback_message")]
+    [InlineData(true, "message")]
+    public void RewriteTerminalUsageKeepsEveryCallOfTheHop(bool refused, string lastType)
+    {
+        var terminalDelta = Parse(
+            """
+            {"usage": {"input_tokens": 6, "iterations": [
+              {"type": "compaction", "input_tokens": 1},
+              {"type": "message", "input_tokens": 2},
+              {"type": "advisor_message", "model": "advisor", "input_tokens": 3},
+              {"type": "message", "input_tokens": 4}
+            ]}}
+            """
+        );
+
+        WireShape.RewriteTerminalUsage(terminalDelta, null, [], "m", refused);
+
+        var iterations = (JsonArray)terminalDelta["usage"]!["iterations"]!;
+        Assert.Equal(
+            ["compaction", "message", "advisor_message", lastType],
+            iterations.Select(entry => (string?)entry!["type"])
+        );
+        Assert.Equal(
+            [null, "m", "advisor", "m"],
+            iterations.Select(entry => (string?)entry!["model"])
+        );
+        Assert.Equal([1, 2, 3, 4], iterations.Select(entry => (int)entry!["input_tokens"]!));
+    }
+
+    [Fact]
+    public void RewriteTerminalUsageKeepsALoneCompactionOutOfTheHopsEntry()
+    {
+        var terminalDelta = Parse("""{"usage": {"iterations": [{"type": "compaction"}]}}""");
+        var startUsage = Parse("""{"cache_creation": {"ephemeral_5m_input_tokens": 9}}""");
+
+        WireShape.RewriteTerminalUsage(terminalDelta, startUsage, [], "m", refused: false);
+
+        var iterations = (JsonArray)terminalDelta["usage"]!["iterations"]!;
+        Assert.Equal(
+            ["compaction", "fallback_message"],
+            iterations.Select(entry => (string?)entry!["type"])
+        );
+        Assert.Null(iterations[1]!["cache_creation"]);
     }
 
     [Fact]

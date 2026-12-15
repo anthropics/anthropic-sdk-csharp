@@ -83,25 +83,14 @@ static class ResponseAttributes
     }
 
     /// <summary>
-    /// Sets on <paramref name="span"/> the token counts that are sums over the usage of
-    /// <paramref name="message"/>, the JSON of a Message: the input tokens, and the tokens of its
-    /// compactions.
+    /// Sets on <paramref name="span"/> the token counts that are sums over the compactions of
+    /// <paramref name="message"/>, the JSON of a Message.
     /// </summary>
     static void SetTokenSums(Activity span, IReadOnlyDictionary<string, JsonElement> message)
     {
         if (message.Property("usage") is not { } usage)
         {
             return;
-        }
-        if (usage.Long("input_tokens") is { } uncached)
-        {
-            // The conventions define the input tokens as the sum of these three.
-            span.SetTag(
-                AttributeGenAiUsageInputTokens,
-                uncached
-                    + (usage.Long("cache_read_input_tokens") ?? 0)
-                    + (usage.Long("cache_creation_input_tokens") ?? 0)
-            );
         }
         var compaction = CompactionTokens(usage.Property("iterations"));
         SetTag(span, AttributeAnthropicUsageCompactionInputTokens, compaction?.Input);
@@ -111,8 +100,7 @@ static class ResponseAttributes
     /// <summary>
     /// The input and output tokens of the compactions among <paramref name="iterations"/>, those of
     /// a response's usage, or null when none is a compaction. The response's own usage does not
-    /// include them. The input tokens of each are the sum that
-    /// <see cref="AttributeGenAiUsageInputTokens"/> is of the response's.
+    /// include them. The input tokens of each include the cached and cache-writing ones.
     /// </summary>
     static (long Input, long Output)? CompactionTokens(JsonElement? iterations)
     {
