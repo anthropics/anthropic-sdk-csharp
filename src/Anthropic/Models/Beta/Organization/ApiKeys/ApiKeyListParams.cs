@@ -1,5 +1,6 @@
 using System.Collections.Frozen;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
 using System.Text.Json;
@@ -79,6 +80,33 @@ public record class ApiKeyListParams : ParamsBase
     }
 
     /// <summary>
+    /// Filter by type of API key. Admin API keys are listed only if you ask for them.
+    /// </summary>
+    public IReadOnlyList<ApiEnum<string, BetaApiKeyType>>? KeyTypes
+    {
+        get
+        {
+            this._rawQueryData.Freeze();
+            return this._rawQueryData.GetNullableStruct<
+                ImmutableArray<ApiEnum<string, BetaApiKeyType>>
+            >("key_types");
+        }
+        init
+        {
+            if (value == null)
+            {
+                this._rawQueryData.Remove("key_types");
+                return;
+            }
+
+            this._rawQueryData.Set<ImmutableArray<ApiEnum<string, BetaApiKeyType>>?>(
+                "key_types",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
     /// Number of items to return per page.
     ///
     /// <para>Defaults to `20`. Ranges from `1` to `1000`.</para>
@@ -99,6 +127,32 @@ public record class ApiKeyListParams : ParamsBase
             }
 
             this._rawQueryData.Set("limit", value);
+        }
+    }
+
+    /// <summary>
+    /// Filter by the ID of the user or service account that the API key acts as.
+    /// An empty value matches the API keys that act as neither.
+    /// </summary>
+    public IReadOnlyList<string>? PrincipalIds
+    {
+        get
+        {
+            this._rawQueryData.Freeze();
+            return this._rawQueryData.GetNullableStruct<ImmutableArray<string>>("principal_ids");
+        }
+        init
+        {
+            if (value == null)
+            {
+                this._rawQueryData.Remove("principal_ids");
+                return;
+            }
+
+            this._rawQueryData.Set<ImmutableArray<string>?>(
+                "principal_ids",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
         }
     }
 
@@ -210,7 +264,16 @@ public record class ApiKeyListParams : ParamsBase
     internal override string Route => "/v1/organizations/api_keys";
 
     internal override IReadOnlyList<string> QueryParams =>
-        ["after_id", "before_id", "created_by_user_id", "limit", "status", "workspace_id"];
+        [
+            "after_id",
+            "before_id",
+            "created_by_user_id",
+            "key_types",
+            "limit",
+            "principal_ids",
+            "status",
+            "workspace_id",
+        ];
 
     internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
     {

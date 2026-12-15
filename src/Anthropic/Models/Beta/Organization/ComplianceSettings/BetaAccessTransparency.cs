@@ -15,17 +15,12 @@ namespace Anthropic.Models.Beta.Organization.ComplianceSettings;
 [JsonConverter(typeof(JsonModelConverter<BetaAccessTransparency, BetaAccessTransparencyFromRaw>))]
 public sealed record class BetaAccessTransparency : JsonModel
 {
-    public required ApiEnum<
-        string,
-        global::Anthropic.Models.Beta.Organization.ComplianceSettings.Type
-    > Type
+    public required ApiEnum<string, Type> Type
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<
-                ApiEnum<string, global::Anthropic.Models.Beta.Organization.ComplianceSettings.Type>
-            >("type");
+            return this._rawData.GetNotNullClass<ApiEnum<string, Type>>("type");
         }
         init { this._rawData.Set("type", value); }
     }
@@ -66,9 +61,7 @@ public sealed record class BetaAccessTransparency : JsonModel
     }
 
     [SetsRequiredMembers]
-    public BetaAccessTransparency(
-        ApiEnum<string, global::Anthropic.Models.Beta.Organization.ComplianceSettings.Type> type
-    )
+    public BetaAccessTransparency(ApiEnum<string, Type> type)
         : this()
     {
         this.Type = type;
@@ -90,10 +83,9 @@ public enum Type
     Enabled = 924343854,
 }
 
-sealed class TypeConverter
-    : JsonConverter<global::Anthropic.Models.Beta.Organization.ComplianceSettings.Type>
+sealed class TypeConverter : JsonConverter<Type>
 {
-    public override global::Anthropic.Models.Beta.Organization.ComplianceSettings.Type Read(
+    public override Type Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -109,15 +101,11 @@ sealed class TypeConverter
                 .Type
                 .Disabled,
             "enabled" => global::Anthropic.Models.Beta.Organization.ComplianceSettings.Type.Enabled,
-            _ => (global::Anthropic.Models.Beta.Organization.ComplianceSettings.Type)(-1),
+            _ => (Type)(-1),
         };
     }
 
-    public override void Write(
-        Utf8JsonWriter writer,
-        global::Anthropic.Models.Beta.Organization.ComplianceSettings.Type value,
-        JsonSerializerOptions options
-    )
+    public override void Write(Utf8JsonWriter writer, Type value, JsonSerializerOptions options)
     {
         JsonSerializer.Serialize(
             writer,

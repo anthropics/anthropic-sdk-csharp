@@ -29,7 +29,7 @@ public class BetaJsonOutputFormatTest : TestBase
         {
             Assert.True(model.Schema.TryGetValue(item.Key, out var value));
 
-            Assert.True(JsonElement.DeepEquals(value, model.Schema[item.Key]));
+            Assert.True(JsonElement.DeepEquals(item.Value, value));
         }
         Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
     }
@@ -83,7 +83,7 @@ public class BetaJsonOutputFormatTest : TestBase
         {
             Assert.True(deserialized.Schema.TryGetValue(item.Key, out var value));
 
-            Assert.True(JsonElement.DeepEquals(value, deserialized.Schema[item.Key]));
+            Assert.True(JsonElement.DeepEquals(item.Value, value));
         }
         Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));
     }

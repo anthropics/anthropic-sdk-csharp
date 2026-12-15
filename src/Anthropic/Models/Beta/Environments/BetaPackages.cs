@@ -130,14 +130,12 @@ public sealed record class BetaPackages : JsonModel
     /// <summary>
     /// Package configuration type
     /// </summary>
-    public ApiEnum<string, global::Anthropic.Models.Beta.Environments.Type>? Type
+    public ApiEnum<string, Type>? Type
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<
-                ApiEnum<string, global::Anthropic.Models.Beta.Environments.Type>
-            >("type");
+            return this._rawData.GetNullableClass<ApiEnum<string, Type>>("type");
         }
         init
         {
@@ -207,9 +205,9 @@ public enum Type
     Packages = 0,
 }
 
-sealed class TypeConverter : JsonConverter<global::Anthropic.Models.Beta.Environments.Type>
+sealed class TypeConverter : JsonConverter<Type>
 {
-    public override global::Anthropic.Models.Beta.Environments.Type Read(
+    public override Type Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -218,15 +216,11 @@ sealed class TypeConverter : JsonConverter<global::Anthropic.Models.Beta.Environ
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
             "packages" => global::Anthropic.Models.Beta.Environments.Type.Packages,
-            _ => (global::Anthropic.Models.Beta.Environments.Type)(-1),
+            _ => (Type)(-1),
         };
     }
 
-    public override void Write(
-        Utf8JsonWriter writer,
-        global::Anthropic.Models.Beta.Environments.Type value,
-        JsonSerializerOptions options
-    )
+    public override void Write(Utf8JsonWriter writer, Type value, JsonSerializerOptions options)
     {
         JsonSerializer.Serialize(
             writer,

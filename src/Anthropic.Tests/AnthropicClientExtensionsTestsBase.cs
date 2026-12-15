@@ -30,6 +30,8 @@ public abstract class AnthropicClientExtensionsTestsBase
 
     protected abstract AITool CreateRawTool(string json);
 
+    protected abstract object CreateRawBlock(string json);
+
     protected abstract System.Type ContentBlockUnion { get; }
 
     protected static AnthropicClient CreateAnthropicClient(VerbatimHttpHandler handler)
@@ -6705,6 +6707,236 @@ public abstract class AnthropicClientExtensionsTestsBase
                     {{codeResult}}
                 ]
             },
+            { "role": "user", "content": [{ "type": "text", "text": "Thanks" }] }
+            """
+        );
+    }
+
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(false, true)]
+    [InlineData(true, false)]
+    [InlineData(true, true)]
+    public async Task GetResponseAsync_SendsTextBlocksAndWebSearchCitationsBack(
+        bool streaming,
+        bool savedAsJson
+    )
+    {
+        const string citation = """
+            {"type":"web_search_result_location","cited_text":"Alice owns it.","encrypted_index":"opaque","title":"Acme","url":"https://acme.example"}
+            """;
+        // The follow-up request holds no document for this citation to point at.
+        const string documentCitation = """
+            {"type":"char_location","cited_text":"Alice","document_index":0,"document_title":null,"start_char_index":0,"end_char_index":5}
+            """;
+        VerbatimHttpHandler firstHandler = new(
+            expectedRequest: "",
+            actualResponse: streaming
+                ? $$$$"""
+                event: message_start
+                data: {"type":"message_start","message":{"id":"msg_01","type":"message","role":"assistant","model":"claude-haiku-4-5","content":[],"stop_reason":null,"stop_sequence":null,"usage":{"input_tokens":10,"output_tokens":0}}}
+
+                event: content_block_start
+                data: {"type":"content_block_start","index":0,"content_block":{"type":"text","text":""}}
+
+                event: content_block_delta
+                data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"The owner "}}
+
+                event: content_block_delta
+                data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"is "}}
+
+                event: content_block_stop
+                data: {"type":"content_block_stop","index":0}
+
+                event: content_block_start
+                data: {"type":"content_block_start","index":1,"content_block":{"type":"text","text":"","citations":[]}}
+
+                event: content_block_delta
+                data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"Alice"}}
+
+                event: content_block_delta
+                data: {"type":"content_block_delta","index":1,"delta":{"type":"citations_delta","citation":{{{{citation}}}}}}
+
+                event: content_block_delta
+                data: {"type":"content_block_delta","index":1,"delta":{"type":"citations_delta","citation":{{{{documentCitation}}}}}}
+
+                event: content_block_stop
+                data: {"type":"content_block_stop","index":1}
+
+                event: content_block_start
+                data: {"type":"content_block_start","index":2,"content_block":{"type":"text","text":"."}}
+
+                event: content_block_stop
+                data: {"type":"content_block_stop","index":2}
+
+                event: message_delta
+                data: {"type":"message_delta","delta":{"stop_reason":"end_turn","stop_sequence":null},"usage":{"output_tokens":5}}
+
+                event: message_stop
+                data: {"type":"message_stop"}
+
+                """
+                : $$"""
+                {
+                    "id": "msg_01",
+                    "type": "message",
+                    "role": "assistant",
+                    "model": "claude-haiku-4-5",
+                    "content": [
+                        { "type": "text", "text": "The owner is " },
+                        { "type": "text", "text": "Alice", "citations": [{{citation}}, {{documentCitation}}] },
+                        { "type": "text", "text": "." }
+                    ],
+                    "stop_reason": "end_turn",
+                    "usage": { "input_tokens": 10, "output_tokens": 5 }
+                }
+                """
+        );
+        IChatClient firstClient = CreateChatClient(firstHandler, "claude-haiku-4-5");
+        ChatResponse first = streaming
+            ? await firstClient
+                .GetStreamingResponseAsync(
+                    "Look up Acme",
+                    new(),
+                    TestContext.Current.CancellationToken
+                )
+                .ToChatResponseAsync(TestContext.Current.CancellationToken)
+            : await firstClient.GetResponseAsync(
+                "Look up Acme",
+                new(),
+                TestContext.Current.CancellationToken
+            );
+        Assert.Equal("The owner is Alice.", first.Text);
+
+        await AssertNextRequest(
+            [
+                .. savedAsJson ? first.Messages.Select(SaveAndLoad) : first.Messages,
+                new(ChatRole.User, "Thanks"),
+            ],
+            $$"""
+            {
+                "role": "assistant",
+                "content": [
+                    { "type": "text", "text": "The owner is " },
+                    { "type": "text", "text": "Alice", "citations": [{{citation}}] },
+                    { "type": "text", "text": "." }
+                ]
+            },
+            { "role": "user", "content": [{ "type": "text", "text": "Thanks" }] }
+            """
+        );
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_KeepsWhatTheCallerSetOnStreamedCitedText()
+    {
+        const string citations = """
+            [{"type":"web_search_result_location","cited_text":"Alice owns it.","encrypted_index":"opaque","title":"Acme","url":"https://acme.example"}]
+            """;
+        const string thanks = """
+            { "role": "user", "content": [{ "type": "text", "text": "Thanks" }] }
+            """;
+        static TextContent StreamedCitation() =>
+            new("") { AdditionalProperties = new() { [TextBlockHistory.Key] = citations } };
+
+        await AssertNextRequest(
+            [
+                new(
+                    ChatRole.Assistant,
+                    [
+                        new TextContent("Alice"),
+                        StreamedCitation().WithCacheControl(new CacheControlEphemeral()),
+                    ]
+                ),
+                new(ChatRole.User, "Thanks"),
+            ],
+            $$"""
+            {
+                "role": "assistant",
+                "content": [{
+                    "type": "text",
+                    "text": "Alice",
+                    "citations": {{citations}},
+                    "cache_control": { "type": "ephemeral" }
+                }]
+            },
+            {{thanks}}
+            """
+        );
+
+        const string rawBlock = """{ "type": "text", "text": "Bob" }""";
+        await AssertNextRequest(
+            [
+                new(
+                    ChatRole.Assistant,
+                    [
+                        new TextContent("Alice") { RawRepresentation = CreateRawBlock(rawBlock) },
+                        StreamedCitation(),
+                    ]
+                ),
+                new(ChatRole.User, "Thanks"),
+            ],
+            $$"""
+            { "role": "assistant", "content": [{{rawBlock}}] },
+            {{thanks}}
+            """
+        );
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_TrimsOnlyTheLastTextOfAnAssistantMessage()
+    {
+        await AssertNextRequest(
+            [new(ChatRole.Assistant, [new TextContent("Alice "), new TextContent("owns it. ")])],
+            """
+            {
+                "role": "assistant",
+                "content": [
+                    { "type": "text", "text": "Alice " },
+                    { "type": "text", "text": "owns it." }
+                ]
+            }
+            """
+        );
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_KeepsTextApartWithoutUsableCitations()
+    {
+        // The first message is a streamed reply as an earlier SDK version saved it, with no kept
+        // citations. The kept citations of the second message aren't a JSON array.
+        await AssertNextRequest(
+            [
+                new(
+                    ChatRole.Assistant,
+                    [
+                        new TextContent("Alice"),
+                        new TextContent("") { Annotations = [new CitationAnnotation()] },
+                        new TextContent(" owns it."),
+                    ]
+                ),
+                new(ChatRole.User, "Sure?"),
+                new(
+                    ChatRole.Assistant,
+                    [
+                        new TextContent("Yes.")
+                        {
+                            AdditionalProperties = new() { [TextBlockHistory.Key] = "{}" },
+                        },
+                    ]
+                ),
+                new(ChatRole.User, "Thanks"),
+            ],
+            """
+            {
+                "role": "assistant",
+                "content": [
+                    { "type": "text", "text": "Alice" },
+                    { "type": "text", "text": " owns it." }
+                ]
+            },
+            { "role": "user", "content": [{ "type": "text", "text": "Sure?" }] },
+            { "role": "assistant", "content": [{ "type": "text", "text": "Yes." }] },
             { "role": "user", "content": [{ "type": "text", "text": "Thanks" }] }
             """
         );

@@ -53,6 +53,10 @@ public interface IOrganizationService
 
     IRbacRoleService RbacRoles { get; }
 
+    IPluginService Plugins { get; }
+
+    IPluginMarketplaceService PluginMarketplaces { get; }
+
     /// <summary>
     /// Retrieve information about the organization associated with the authenticated
     /// API key.
@@ -101,6 +105,10 @@ public interface IOrganizationServiceWithRawResponse
     IRbacGroupServiceWithRawResponse RbacGroups { get; }
 
     IRbacRoleServiceWithRawResponse RbacRoles { get; }
+
+    IPluginServiceWithRawResponse Plugins { get; }
+
+    IPluginMarketplaceServiceWithRawResponse PluginMarketplaces { get; }
 
     /// <summary>
     /// Returns a raw HTTP response for <c>get /v1/organizations/me</c>, but is otherwise the

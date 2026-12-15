@@ -132,7 +132,7 @@ public class FileUploadParamsTest : TestBase
     [Fact]
     public void IsBodyRepeatableFromStream_Works()
     {
-        BinaryContent file = new BinaryContent
+        BinaryContent file = new()
         {
             Stream = new MemoryStream(Encoding.UTF8.GetBytes("Example data")),
         };

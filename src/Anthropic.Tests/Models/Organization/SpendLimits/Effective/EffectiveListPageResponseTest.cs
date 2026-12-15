@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using Anthropic.Core;
@@ -25,6 +26,12 @@ public class EffectiveListPageResponseTest : TestBase
                         UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                     },
                     Amount = "50000",
+                    AutoRaise = new()
+                    {
+                        ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        RevertsTo = new SpendLimitAutoRaiseRevertsToAmount("50000"),
+                        SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+                    },
                     Currency = "USD",
                     Period = SpendLimitPeriod.Daily,
                     PeriodToDateSpend = "12050.5",
@@ -48,6 +55,12 @@ public class EffectiveListPageResponseTest : TestBase
                     UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                 },
                 Amount = "50000",
+                AutoRaise = new()
+                {
+                    ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    RevertsTo = new SpendLimitAutoRaiseRevertsToAmount("50000"),
+                    SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+                },
                 Currency = "USD",
                 Period = SpendLimitPeriod.Daily,
                 PeriodToDateSpend = "12050.5",
@@ -83,6 +96,12 @@ public class EffectiveListPageResponseTest : TestBase
                         UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                     },
                     Amount = "50000",
+                    AutoRaise = new()
+                    {
+                        ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        RevertsTo = new SpendLimitAutoRaiseRevertsToAmount("50000"),
+                        SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+                    },
                     Currency = "USD",
                     Period = SpendLimitPeriod.Daily,
                     PeriodToDateSpend = "12050.5",
@@ -120,6 +139,12 @@ public class EffectiveListPageResponseTest : TestBase
                         UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                     },
                     Amount = "50000",
+                    AutoRaise = new()
+                    {
+                        ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        RevertsTo = new SpendLimitAutoRaiseRevertsToAmount("50000"),
+                        SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+                    },
                     Currency = "USD",
                     Period = SpendLimitPeriod.Daily,
                     PeriodToDateSpend = "12050.5",
@@ -150,6 +175,12 @@ public class EffectiveListPageResponseTest : TestBase
                     UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                 },
                 Amount = "50000",
+                AutoRaise = new()
+                {
+                    ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    RevertsTo = new SpendLimitAutoRaiseRevertsToAmount("50000"),
+                    SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+                },
                 Currency = "USD",
                 Period = SpendLimitPeriod.Daily,
                 PeriodToDateSpend = "12050.5",
@@ -185,6 +216,12 @@ public class EffectiveListPageResponseTest : TestBase
                         UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                     },
                     Amount = "50000",
+                    AutoRaise = new()
+                    {
+                        ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        RevertsTo = new SpendLimitAutoRaiseRevertsToAmount("50000"),
+                        SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+                    },
                     Currency = "USD",
                     Period = SpendLimitPeriod.Daily,
                     PeriodToDateSpend = "12050.5",
@@ -216,6 +253,12 @@ public class EffectiveListPageResponseTest : TestBase
                         UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                     },
                     Amount = "50000",
+                    AutoRaise = new()
+                    {
+                        ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        RevertsTo = new SpendLimitAutoRaiseRevertsToAmount("50000"),
+                        SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+                    },
                     Currency = "USD",
                     Period = SpendLimitPeriod.Daily,
                     PeriodToDateSpend = "12050.5",

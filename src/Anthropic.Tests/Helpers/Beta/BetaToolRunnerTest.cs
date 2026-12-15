@@ -243,7 +243,7 @@ public class BetaToolRunnerTest
                     if (callCount == 1)
                     {
                         return MakeMessage(
-                            [MakeToolUseBlock("tu_1", "nonexistent_tool", new())],
+                            [MakeToolUseBlock("tu_1", "nonexistent_tool", [])],
                             BetaStopReason.ToolUse
                         );
                     }
@@ -627,7 +627,7 @@ public class BetaToolRunnerTest
 
     private static BetaMessage MakeToolUseTurn(params string[] toolNames) =>
         MakeMessage(
-            [.. toolNames.Select(name => MakeToolUseBlock($"tu_{name}", name, new()))],
+            [.. toolNames.Select(name => MakeToolUseBlock($"tu_{name}", name, []))],
             BetaStopReason.ToolUse
         );
 
@@ -2369,7 +2369,7 @@ public class BetaToolRunnerTest
                     captured.Add(p);
                     return captured.Count == 1
                         ? MakeMessage(
-                            [MakeToolUseBlock("tu_1", "get_weather", new())],
+                            [MakeToolUseBlock("tu_1", "get_weather", [])],
                             BetaStopReason.ToolUse,
                             ServerContainer
                         )

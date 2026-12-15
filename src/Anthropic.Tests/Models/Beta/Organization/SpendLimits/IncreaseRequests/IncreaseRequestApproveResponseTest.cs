@@ -23,6 +23,7 @@ public class IncreaseRequestApproveResponseTest : TestBase
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Period = BetaSpendLimitPeriod.Daily,
+            Resolution = new BetaSpendLimitIncreaseRequestDecisionResolution(),
             ResolvedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ResolvedBy = new BetaSpendLimitUserActor()
             {
@@ -35,6 +36,12 @@ public class IncreaseRequestApproveResponseTest : TestBase
             {
                 ID = "id",
                 Amount = "50000",
+                AutoRaise = new()
+                {
+                    ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    RevertsTo = new BetaSpendLimitAutoRaiseRevertsToAmount("50000"),
+                    SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+                },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Currency = "USD",
                 IsEnabled = true,
@@ -52,6 +59,12 @@ public class IncreaseRequestApproveResponseTest : TestBase
                     UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                 },
                 Amount = "50000",
+                AutoRaise = new()
+                {
+                    ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    RevertsTo = new BetaSpendLimitAutoRaiseRevertsToAmount("50000"),
+                    SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+                },
                 Currency = "USD",
                 Period = BetaSpendLimitPeriod.Daily,
                 PeriodToDateSpend = "12050.5",
@@ -72,6 +85,8 @@ public class IncreaseRequestApproveResponseTest : TestBase
         };
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         ApiEnum<string, BetaSpendLimitPeriod> expectedPeriod = BetaSpendLimitPeriod.Daily;
+        BetaSpendLimitIncreaseRequestResolution expectedResolution =
+            new BetaSpendLimitIncreaseRequestDecisionResolution();
         DateTimeOffset expectedResolvedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         BetaSpendLimitIncreaseRequestResolvedBy expectedResolvedBy = new BetaSpendLimitUserActor()
         {
@@ -84,6 +99,12 @@ public class IncreaseRequestApproveResponseTest : TestBase
         {
             ID = "id",
             Amount = "50000",
+            AutoRaise = new()
+            {
+                ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                RevertsTo = new BetaSpendLimitAutoRaiseRevertsToAmount("50000"),
+                SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+            },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = "USD",
             IsEnabled = true,
@@ -101,6 +122,12 @@ public class IncreaseRequestApproveResponseTest : TestBase
                 UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
             },
             Amount = "50000",
+            AutoRaise = new()
+            {
+                ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                RevertsTo = new BetaSpendLimitAutoRaiseRevertsToAmount("50000"),
+                SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+            },
             Currency = "USD",
             Period = BetaSpendLimitPeriod.Daily,
             PeriodToDateSpend = "12050.5",
@@ -118,6 +145,7 @@ public class IncreaseRequestApproveResponseTest : TestBase
         Assert.Equal(expectedActor, model.Actor);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedPeriod, model.Period);
+        Assert.Equal(expectedResolution, model.Resolution);
         Assert.Equal(expectedResolvedAt, model.ResolvedAt);
         Assert.Equal(expectedResolvedBy, model.ResolvedBy);
         Assert.Equal(expectedSpendLimit, model.SpendLimit);
@@ -141,6 +169,7 @@ public class IncreaseRequestApproveResponseTest : TestBase
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Period = BetaSpendLimitPeriod.Daily,
+            Resolution = new BetaSpendLimitIncreaseRequestDecisionResolution(),
             ResolvedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ResolvedBy = new BetaSpendLimitUserActor()
             {
@@ -153,6 +182,12 @@ public class IncreaseRequestApproveResponseTest : TestBase
             {
                 ID = "id",
                 Amount = "50000",
+                AutoRaise = new()
+                {
+                    ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    RevertsTo = new BetaSpendLimitAutoRaiseRevertsToAmount("50000"),
+                    SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+                },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Currency = "USD",
                 IsEnabled = true,
@@ -170,6 +205,12 @@ public class IncreaseRequestApproveResponseTest : TestBase
                     UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                 },
                 Amount = "50000",
+                AutoRaise = new()
+                {
+                    ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    RevertsTo = new BetaSpendLimitAutoRaiseRevertsToAmount("50000"),
+                    SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+                },
                 Currency = "USD",
                 Period = BetaSpendLimitPeriod.Daily,
                 PeriodToDateSpend = "12050.5",
@@ -204,6 +245,7 @@ public class IncreaseRequestApproveResponseTest : TestBase
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Period = BetaSpendLimitPeriod.Daily,
+            Resolution = new BetaSpendLimitIncreaseRequestDecisionResolution(),
             ResolvedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ResolvedBy = new BetaSpendLimitUserActor()
             {
@@ -216,6 +258,12 @@ public class IncreaseRequestApproveResponseTest : TestBase
             {
                 ID = "id",
                 Amount = "50000",
+                AutoRaise = new()
+                {
+                    ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    RevertsTo = new BetaSpendLimitAutoRaiseRevertsToAmount("50000"),
+                    SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+                },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Currency = "USD",
                 IsEnabled = true,
@@ -233,6 +281,12 @@ public class IncreaseRequestApproveResponseTest : TestBase
                     UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                 },
                 Amount = "50000",
+                AutoRaise = new()
+                {
+                    ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    RevertsTo = new BetaSpendLimitAutoRaiseRevertsToAmount("50000"),
+                    SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+                },
                 Currency = "USD",
                 Period = BetaSpendLimitPeriod.Daily,
                 PeriodToDateSpend = "12050.5",
@@ -260,6 +314,8 @@ public class IncreaseRequestApproveResponseTest : TestBase
         };
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         ApiEnum<string, BetaSpendLimitPeriod> expectedPeriod = BetaSpendLimitPeriod.Daily;
+        BetaSpendLimitIncreaseRequestResolution expectedResolution =
+            new BetaSpendLimitIncreaseRequestDecisionResolution();
         DateTimeOffset expectedResolvedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         BetaSpendLimitIncreaseRequestResolvedBy expectedResolvedBy = new BetaSpendLimitUserActor()
         {
@@ -272,6 +328,12 @@ public class IncreaseRequestApproveResponseTest : TestBase
         {
             ID = "id",
             Amount = "50000",
+            AutoRaise = new()
+            {
+                ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                RevertsTo = new BetaSpendLimitAutoRaiseRevertsToAmount("50000"),
+                SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+            },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = "USD",
             IsEnabled = true,
@@ -289,6 +351,12 @@ public class IncreaseRequestApproveResponseTest : TestBase
                 UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
             },
             Amount = "50000",
+            AutoRaise = new()
+            {
+                ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                RevertsTo = new BetaSpendLimitAutoRaiseRevertsToAmount("50000"),
+                SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+            },
             Currency = "USD",
             Period = BetaSpendLimitPeriod.Daily,
             PeriodToDateSpend = "12050.5",
@@ -306,6 +374,7 @@ public class IncreaseRequestApproveResponseTest : TestBase
         Assert.Equal(expectedActor, deserialized.Actor);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedPeriod, deserialized.Period);
+        Assert.Equal(expectedResolution, deserialized.Resolution);
         Assert.Equal(expectedResolvedAt, deserialized.ResolvedAt);
         Assert.Equal(expectedResolvedBy, deserialized.ResolvedBy);
         Assert.Equal(expectedSpendLimit, deserialized.SpendLimit);
@@ -329,6 +398,7 @@ public class IncreaseRequestApproveResponseTest : TestBase
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Period = BetaSpendLimitPeriod.Daily,
+            Resolution = new BetaSpendLimitIncreaseRequestDecisionResolution(),
             ResolvedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ResolvedBy = new BetaSpendLimitUserActor()
             {
@@ -341,6 +411,12 @@ public class IncreaseRequestApproveResponseTest : TestBase
             {
                 ID = "id",
                 Amount = "50000",
+                AutoRaise = new()
+                {
+                    ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    RevertsTo = new BetaSpendLimitAutoRaiseRevertsToAmount("50000"),
+                    SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+                },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Currency = "USD",
                 IsEnabled = true,
@@ -358,6 +434,12 @@ public class IncreaseRequestApproveResponseTest : TestBase
                     UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                 },
                 Amount = "50000",
+                AutoRaise = new()
+                {
+                    ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    RevertsTo = new BetaSpendLimitAutoRaiseRevertsToAmount("50000"),
+                    SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+                },
                 Currency = "USD",
                 Period = BetaSpendLimitPeriod.Daily,
                 PeriodToDateSpend = "12050.5",
@@ -386,6 +468,7 @@ public class IncreaseRequestApproveResponseTest : TestBase
             },
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Period = BetaSpendLimitPeriod.Daily,
+            Resolution = new BetaSpendLimitIncreaseRequestDecisionResolution(),
             ResolvedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ResolvedBy = new BetaSpendLimitUserActor()
             {
@@ -398,6 +481,12 @@ public class IncreaseRequestApproveResponseTest : TestBase
             {
                 ID = "id",
                 Amount = "50000",
+                AutoRaise = new()
+                {
+                    ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    RevertsTo = new BetaSpendLimitAutoRaiseRevertsToAmount("50000"),
+                    SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+                },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Currency = "USD",
                 IsEnabled = true,
@@ -415,6 +504,12 @@ public class IncreaseRequestApproveResponseTest : TestBase
                     UserID = "user_01WxYzAbCdEfGhJkMnPqRsTu",
                 },
                 Amount = "50000",
+                AutoRaise = new()
+                {
+                    ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    RevertsTo = new BetaSpendLimitAutoRaiseRevertsToAmount("50000"),
+                    SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+                },
                 Currency = "USD",
                 Period = BetaSpendLimitPeriod.Daily,
                 PeriodToDateSpend = "12050.5",

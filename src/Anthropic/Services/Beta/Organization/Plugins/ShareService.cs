@@ -12,11 +12,6 @@ namespace Anthropic.Services.Beta.Organization.Plugins;
 /// <inheritdoc/>
 public sealed class ShareService : IShareService
 {
-    internal static void AddDefaultHeaders(HttpRequestMessage request)
-    {
-        request.Headers.Add("anthropic-beta", "ce-plugins-2026-09-01");
-    }
-
     readonly Lazy<ShareServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>

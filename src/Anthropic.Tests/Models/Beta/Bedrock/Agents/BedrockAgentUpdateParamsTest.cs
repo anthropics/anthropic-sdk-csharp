@@ -132,7 +132,7 @@ public class BedrockAgentUpdateParamsTest : TestBase
         {
             Assert.True(parameters.Metadata.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, parameters.Metadata[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedModel, parameters.Model);
         Assert.Equal(expectedMultiagent, parameters.Multiagent);

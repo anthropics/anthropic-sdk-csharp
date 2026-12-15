@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Anthropic.Core;
 using Anthropic.Models;
 using Anthropic.Models.Beta.Skills.Versions;
+using Anthropic.Models.Files;
 
 namespace Anthropic.Services.Beta.Skills;
 
@@ -34,6 +35,7 @@ public interface IVersionService
     /// <exception cref="AnthropicCmekKeyDisabledException"/>
     /// <exception cref="AnthropicCmekKeyNetworkBlockedException"/>
     /// <exception cref="AnthropicOrganizationOnHoldException"/>
+    /// <exception cref="AnthropicStorageQuotaExceededException"/>
     /// <exception cref="AnthropicCmekContextUnavailableException"/>
     Task<BetaSkillVersion> Create(
         VersionCreateParams parameters,

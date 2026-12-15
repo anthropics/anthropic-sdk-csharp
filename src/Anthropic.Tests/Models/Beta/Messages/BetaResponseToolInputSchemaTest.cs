@@ -75,7 +75,7 @@ public class BetaResponseToolInputSchemaTest : TestBase
         {
             Assert.True(model.Properties.TryGetValue(item.Key, out var value));
 
-            Assert.True(JsonElement.DeepEquals(value, model.Properties[item.Key]));
+            Assert.True(JsonElement.DeepEquals(item.Value, value));
         }
         Assert.NotNull(model.Required);
         Assert.Equal(expectedRequired.Count, model.Required.Count);
@@ -202,7 +202,7 @@ public class BetaResponseToolInputSchemaTest : TestBase
         {
             Assert.True(deserialized.Properties.TryGetValue(item.Key, out var value));
 
-            Assert.True(JsonElement.DeepEquals(value, deserialized.Properties[item.Key]));
+            Assert.True(JsonElement.DeepEquals(item.Value, value));
         }
         Assert.NotNull(deserialized.Required);
         Assert.Equal(expectedRequired.Count, deserialized.Required.Count);

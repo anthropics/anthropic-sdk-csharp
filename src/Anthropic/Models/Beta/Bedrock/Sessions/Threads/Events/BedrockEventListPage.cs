@@ -6,15 +6,15 @@ using System.Threading;
 using System.Threading.Tasks;
 using Anthropic.Core;
 using Anthropic.Exceptions;
+using Anthropic.Models.Beta.Bedrock.Sessions.Events;
 using Anthropic.Services.Beta.Bedrock.Sessions.Threads;
-using Events = Anthropic.Models.Beta.Bedrock.Sessions.Events;
 
 namespace Anthropic.Models.Beta.Bedrock.Sessions.Threads.Events;
 
 /// <summary>
 /// A single page from the paginated endpoint that <see cref="IBedrockEventService.List(BedrockEventListParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class BedrockEventListPage : IPage<Events::BetaManagedAgentsBedrockSessionEvent>
+public sealed class BedrockEventListPage : IPage<BetaManagedAgentsBedrockSessionEvent>
 {
     readonly BedrockEventListParams parameters;
     readonly BedrockEventListPageResponse response;
@@ -47,7 +47,7 @@ public sealed class BedrockEventListPage : IPage<Events::BetaManagedAgentsBedroc
     }
 
     /// <inheritdoc/>
-    public IReadOnlyList<Events::BetaManagedAgentsBedrockSessionEvent> Items
+    public IReadOnlyList<BetaManagedAgentsBedrockSessionEvent> Items
     {
         get { return response.Data; }
     }
@@ -69,10 +69,9 @@ public sealed class BedrockEventListPage : IPage<Events::BetaManagedAgentsBedroc
 
     /// <inheritdoc/>
     async Task<
-        IPage<Events::BetaManagedAgentsBedrockSessionEvent>
-    > IPage<Events::BetaManagedAgentsBedrockSessionEvent>.Next(
-        CancellationToken cancellationToken
-    ) => await this.Next(cancellationToken).ConfigureAwait(false);
+        IPage<BetaManagedAgentsBedrockSessionEvent>
+    > IPage<BetaManagedAgentsBedrockSessionEvent>.Next(CancellationToken cancellationToken) =>
+        await this.Next(cancellationToken).ConfigureAwait(false);
 
     /// <inheritdoc cref="IPage{T}.Next"/>
     public async Task<BedrockEventListPage> Next(CancellationToken cancellationToken = default)

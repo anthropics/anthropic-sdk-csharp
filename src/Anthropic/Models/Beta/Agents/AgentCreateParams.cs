@@ -7,8 +7,8 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Anthropic.Core;
 using Anthropic.Exceptions;
+using Anthropic.Models.Beta.Sessions;
 using Anthropic.Services.Beta;
-using Sessions = Anthropic.Models.Beta.Sessions;
 using System = System;
 
 namespace Anthropic.Models.Beta.Agents;
@@ -142,12 +142,12 @@ public record class AgentCreateParams : ParamsBase
     /// <summary>
     /// Multiagent orchestration configuration.
     /// </summary>
-    public Sessions::BetaManagedAgentsMultiagentParams? Multiagent
+    public BetaManagedAgentsMultiagentParams? Multiagent
     {
         get
         {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<Sessions::BetaManagedAgentsMultiagentParams>(
+            return this._rawBodyData.GetNullableClass<BetaManagedAgentsMultiagentParams>(
                 "multiagent"
             );
         }

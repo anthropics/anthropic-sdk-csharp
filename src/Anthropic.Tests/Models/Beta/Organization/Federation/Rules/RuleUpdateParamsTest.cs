@@ -67,7 +67,7 @@ public class RuleUpdateParamsTest : TestBase
         {
             Assert.True(parameters.Attributes.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, parameters.Attributes[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedDescription, parameters.Description);
         Assert.Equal(expectedMatch, parameters.Match);

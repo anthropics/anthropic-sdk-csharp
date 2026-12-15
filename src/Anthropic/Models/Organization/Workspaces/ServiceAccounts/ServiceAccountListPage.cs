@@ -6,15 +6,15 @@ using System.Threading;
 using System.Threading.Tasks;
 using Anthropic.Core;
 using Anthropic.Exceptions;
+using Anthropic.Models.Organization.ServiceAccounts;
 using Anthropic.Services.Organization.Workspaces;
-using ServiceAccounts = Anthropic.Models.Organization.ServiceAccounts;
 
 namespace Anthropic.Models.Organization.Workspaces.ServiceAccounts;
 
 /// <summary>
 /// A single page from the paginated endpoint that <see cref="IServiceAccountService.List(ServiceAccountListParams, CancellationToken)"/> queries.
 /// </summary>
-public sealed class ServiceAccountListPage : IPage<ServiceAccounts::ServiceAccountWorkspaceMember>
+public sealed class ServiceAccountListPage : IPage<ServiceAccountWorkspaceMember>
 {
     readonly ServiceAccountListParams parameters;
     readonly ServiceAccountListPageResponse response;
@@ -51,7 +51,7 @@ public sealed class ServiceAccountListPage : IPage<ServiceAccounts::ServiceAccou
     }
 
     /// <inheritdoc/>
-    public IReadOnlyList<ServiceAccounts::ServiceAccountWorkspaceMember> Items
+    public IReadOnlyList<ServiceAccountWorkspaceMember> Items
     {
         get { return response.Data; }
     }
@@ -72,9 +72,7 @@ public sealed class ServiceAccountListPage : IPage<ServiceAccounts::ServiceAccou
     }
 
     /// <inheritdoc/>
-    async Task<
-        IPage<ServiceAccounts::ServiceAccountWorkspaceMember>
-    > IPage<ServiceAccounts::ServiceAccountWorkspaceMember>.Next(
+    async Task<IPage<ServiceAccountWorkspaceMember>> IPage<ServiceAccountWorkspaceMember>.Next(
         CancellationToken cancellationToken
     ) => await this.Next(cancellationToken).ConfigureAwait(false);
 

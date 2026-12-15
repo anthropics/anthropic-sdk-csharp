@@ -13,17 +13,20 @@ public class BetaWebhookVaultDeletedEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            VaultID = "vault_id",
             WorkspaceID = "workspace_id",
         };
 
         string expectedID = "id";
         string expectedOrganizationID = "organization_id";
         JsonElement expectedType = JsonSerializer.SerializeToElement("vault.deleted");
+        string expectedVaultID = "vault_id";
         string expectedWorkspaceID = "workspace_id";
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedOrganizationID, model.OrganizationID);
         Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
+        Assert.Equal(expectedVaultID, model.VaultID);
         Assert.Equal(expectedWorkspaceID, model.WorkspaceID);
     }
 
@@ -34,6 +37,7 @@ public class BetaWebhookVaultDeletedEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            VaultID = "vault_id",
             WorkspaceID = "workspace_id",
         };
 
@@ -53,6 +57,7 @@ public class BetaWebhookVaultDeletedEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            VaultID = "vault_id",
             WorkspaceID = "workspace_id",
         };
 
@@ -66,11 +71,13 @@ public class BetaWebhookVaultDeletedEventDataTest : TestBase
         string expectedID = "id";
         string expectedOrganizationID = "organization_id";
         JsonElement expectedType = JsonSerializer.SerializeToElement("vault.deleted");
+        string expectedVaultID = "vault_id";
         string expectedWorkspaceID = "workspace_id";
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedOrganizationID, deserialized.OrganizationID);
         Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));
+        Assert.Equal(expectedVaultID, deserialized.VaultID);
         Assert.Equal(expectedWorkspaceID, deserialized.WorkspaceID);
     }
 
@@ -81,6 +88,7 @@ public class BetaWebhookVaultDeletedEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            VaultID = "vault_id",
             WorkspaceID = "workspace_id",
         };
 
@@ -94,6 +102,7 @@ public class BetaWebhookVaultDeletedEventDataTest : TestBase
         {
             ID = "id",
             OrganizationID = "organization_id",
+            VaultID = "vault_id",
             WorkspaceID = "workspace_id",
         };
 

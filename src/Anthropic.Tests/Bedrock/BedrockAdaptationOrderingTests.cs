@@ -125,8 +125,8 @@ public class BedrockAdaptationOrderingTests
             ExtraHeaders = callerVersionHeader is null
                 ? null
                 : new Dictionary<string, string> { ["anthropic-version"] = callerVersionHeader },
-            Handlers = new List<DelegatingHandler>
-            {
+            Handlers =
+            [
                 Handler.Create(
                     async (request, next, cancellationToken) =>
                     {
@@ -146,7 +146,7 @@ public class BedrockAdaptationOrderingTests
                         return response;
                     }
                 ),
-            },
+            ],
         };
 
         var response = await client.WithRawResponse.Execute(

@@ -32,7 +32,7 @@ public class BetaMcpToolTest : TestBase
         {
             Assert.True(model.InputSchema.TryGetValue(item.Key, out var value));
 
-            Assert.True(JsonElement.DeepEquals(value, model.InputSchema[item.Key]));
+            Assert.True(JsonElement.DeepEquals(item.Value, value));
         }
         Assert.Equal(expectedName, model.Name);
         Assert.Equal(expectedDescription, model.Description);
@@ -92,7 +92,7 @@ public class BetaMcpToolTest : TestBase
         {
             Assert.True(deserialized.InputSchema.TryGetValue(item.Key, out var value));
 
-            Assert.True(JsonElement.DeepEquals(value, deserialized.InputSchema[item.Key]));
+            Assert.True(JsonElement.DeepEquals(item.Value, value));
         }
         Assert.Equal(expectedName, deserialized.Name);
         Assert.Equal(expectedDescription, deserialized.Description);

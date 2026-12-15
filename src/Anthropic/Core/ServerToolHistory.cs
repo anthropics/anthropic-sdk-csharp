@@ -18,7 +18,9 @@ internal static class ServerToolHistory
     internal const string Key = "anthropic:server_tool_block";
 
     // The JSON of each call that a response left waiting, for as long as its response object lives.
+#pragma warning disable IDE0028 // The collection expression it asks for does not compile on netstandard2.0.
     static readonly ConditionalWeakTable<object, string> s_waitingCalls = new();
+#pragma warning restore IDE0028
 
     /// <summary>Keeps the server tool blocks of one response.</summary>
     internal sealed class Keeper
@@ -398,10 +400,16 @@ internal static class ServerToolHistory
             && content.RawRepresentation is { } responseObject
             && s_waitingCalls.TryGetValue(responseObject, out json);
 
+        return ParseKeptText(json ?? value);
+    }
+
+    /// <summary>The JSON in a value that was kept as text, or null if there is no valid JSON.</summary>
+    internal static JsonElement? ParseKeptText(object? value)
+    {
         try
         {
             // Text comes back as a JsonElement when a history is loaded from JSON.
-            json ??= value is JsonElement { ValueKind: JsonValueKind.String } element
+            string? json = value is JsonElement { ValueKind: JsonValueKind.String } element
                 ? element.GetString()
                 : value as string;
             return json is null

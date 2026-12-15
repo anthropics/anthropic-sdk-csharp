@@ -55,18 +55,14 @@ public sealed record class BetaAdvisorTool20260301 : JsonModel
         init { this._rawData.Set("type", value); }
     }
 
-    public IReadOnlyList<
-        ApiEnum<string, global::Anthropic.Models.Beta.Messages.AllowedCaller>
-    >? AllowedCallers
+    public IReadOnlyList<ApiEnum<string, AllowedCaller>>? AllowedCallers
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<
-                ImmutableArray<
-                    ApiEnum<string, global::Anthropic.Models.Beta.Messages.AllowedCaller>
-                >
-            >("allowed_callers");
+            return this._rawData.GetNullableStruct<ImmutableArray<ApiEnum<string, AllowedCaller>>>(
+                "allowed_callers"
+            );
         }
         init
         {
@@ -76,9 +72,10 @@ public sealed record class BetaAdvisorTool20260301 : JsonModel
                 return;
             }
 
-            this._rawData.Set<ImmutableArray<
-                ApiEnum<string, global::Anthropic.Models.Beta.Messages.AllowedCaller>
-            >?>("allowed_callers", value == null ? null : ImmutableArray.ToImmutableArray(value));
+            this._rawData.Set<ImmutableArray<ApiEnum<string, AllowedCaller>>?>(
+                "allowed_callers",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
         }
     }
 
@@ -277,7 +274,7 @@ class BetaAdvisorTool20260301FromRaw : IFromRawJson<BetaAdvisorTool20260301>
 ///     code_execution_20260521: The tool can be called from the code execution environment
 /// (v2 with persistence).</para>
 /// </summary>
-[JsonConverter(typeof(global::Anthropic.Models.Beta.Messages.AllowedCallerConverter))]
+[JsonConverter(typeof(AllowedCallerConverter))]
 public enum AllowedCaller
 {
     Direct = 0,
@@ -286,10 +283,9 @@ public enum AllowedCaller
     CodeExecution20260521 = 3,
 }
 
-sealed class AllowedCallerConverter
-    : JsonConverter<global::Anthropic.Models.Beta.Messages.AllowedCaller>
+sealed class AllowedCallerConverter : JsonConverter<AllowedCaller>
 {
-    public override global::Anthropic.Models.Beta.Messages.AllowedCaller Read(
+    public override AllowedCaller Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -297,32 +293,17 @@ sealed class AllowedCallerConverter
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "direct" => global::Anthropic.Models.Beta.Messages.AllowedCaller.Direct,
-            "code_execution_20250825" => global::Anthropic
-                .Models
-                .Beta
-                .Messages
-                .AllowedCaller
-                .CodeExecution20250825,
-            "code_execution_20260120" => global::Anthropic
-                .Models
-                .Beta
-                .Messages
-                .AllowedCaller
-                .CodeExecution20260120,
-            "code_execution_20260521" => global::Anthropic
-                .Models
-                .Beta
-                .Messages
-                .AllowedCaller
-                .CodeExecution20260521,
-            _ => (global::Anthropic.Models.Beta.Messages.AllowedCaller)(-1),
+            "direct" => AllowedCaller.Direct,
+            "code_execution_20250825" => AllowedCaller.CodeExecution20250825,
+            "code_execution_20260120" => AllowedCaller.CodeExecution20260120,
+            "code_execution_20260521" => AllowedCaller.CodeExecution20260521,
+            _ => (AllowedCaller)(-1),
         };
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        global::Anthropic.Models.Beta.Messages.AllowedCaller value,
+        AllowedCaller value,
         JsonSerializerOptions options
     )
     {
@@ -330,13 +311,10 @@ sealed class AllowedCallerConverter
             writer,
             value switch
             {
-                global::Anthropic.Models.Beta.Messages.AllowedCaller.Direct => "direct",
-                global::Anthropic.Models.Beta.Messages.AllowedCaller.CodeExecution20250825 =>
-                    "code_execution_20250825",
-                global::Anthropic.Models.Beta.Messages.AllowedCaller.CodeExecution20260120 =>
-                    "code_execution_20260120",
-                global::Anthropic.Models.Beta.Messages.AllowedCaller.CodeExecution20260521 =>
-                    "code_execution_20260521",
+                AllowedCaller.Direct => "direct",
+                AllowedCaller.CodeExecution20250825 => "code_execution_20250825",
+                AllowedCaller.CodeExecution20260120 => "code_execution_20260120",
+                AllowedCaller.CodeExecution20260521 => "code_execution_20260521",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

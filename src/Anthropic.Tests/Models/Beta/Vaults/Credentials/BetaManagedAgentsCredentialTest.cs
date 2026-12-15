@@ -47,7 +47,7 @@ public class BetaManagedAgentsCredentialTest : TestBase
         {
             Assert.True(model.Metadata.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, model.Metadata[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
         Assert.Equal(expectedUpdatedAt, model.UpdatedAt);
@@ -126,7 +126,7 @@ public class BetaManagedAgentsCredentialTest : TestBase
         {
             Assert.True(deserialized.Metadata.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, deserialized.Metadata[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));
         Assert.Equal(expectedUpdatedAt, deserialized.UpdatedAt);

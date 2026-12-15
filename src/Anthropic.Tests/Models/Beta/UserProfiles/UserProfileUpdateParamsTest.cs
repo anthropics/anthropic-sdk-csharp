@@ -70,7 +70,7 @@ public class UserProfileUpdateParamsTest : TestBase
         {
             Assert.True(parameters.Metadata.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, parameters.Metadata[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedName, parameters.Name);
         Assert.NotNull(parameters.PolicyAttestations);
@@ -79,7 +79,7 @@ public class UserProfileUpdateParamsTest : TestBase
         {
             Assert.True(parameters.PolicyAttestations.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, parameters.PolicyAttestations[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.NotNull(parameters.Betas);
         Assert.Equal(expectedBetas.Count, parameters.Betas.Count);

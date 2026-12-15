@@ -202,14 +202,12 @@ public sealed record class Tool : JsonModel
         }
     }
 
-    public ApiEnum<string, global::Anthropic.Models.Messages.Type>? Type
+    public ApiEnum<string, Type>? Type
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<
-                ApiEnum<string, global::Anthropic.Models.Messages.Type>
-            >("type");
+            return this._rawData.GetNullableClass<ApiEnum<string, Type>>("type");
         }
         init { this._rawData.Set("type", value); }
     }
@@ -436,9 +434,9 @@ public enum Type
     Custom = 0,
 }
 
-sealed class TypeConverter : JsonConverter<global::Anthropic.Models.Messages.Type>
+sealed class TypeConverter : JsonConverter<Type>
 {
-    public override global::Anthropic.Models.Messages.Type Read(
+    public override Type Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -447,15 +445,11 @@ sealed class TypeConverter : JsonConverter<global::Anthropic.Models.Messages.Typ
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
             "custom" => global::Anthropic.Models.Messages.Type.Custom,
-            _ => (global::Anthropic.Models.Messages.Type)(-1),
+            _ => (Type)(-1),
         };
     }
 
-    public override void Write(
-        Utf8JsonWriter writer,
-        global::Anthropic.Models.Messages.Type value,
-        JsonSerializerOptions options
-    )
+    public override void Write(Utf8JsonWriter writer, Type value, JsonSerializerOptions options)
     {
         JsonSerializer.Serialize(
             writer,

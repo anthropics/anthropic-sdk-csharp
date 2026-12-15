@@ -65,7 +65,7 @@ public class UserProfileTest : TestBase
             OnboardedAt = DateTimeOffset.Parse("2024-11-02T08:15:00Z"),
             ReferenceID = "user_12345",
         };
-        Dictionary<string, string> expectedMetadata = new();
+        Dictionary<string, string> expectedMetadata = [];
         string expectedName = "Example User";
         UserProfilePrograms expectedPrograms = new()
         {
@@ -100,7 +100,7 @@ public class UserProfileTest : TestBase
         {
             Assert.True(model.Metadata.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, model.Metadata[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedName, model.Name);
         Assert.Equal(expectedPrograms, model.Programs);
@@ -221,7 +221,7 @@ public class UserProfileTest : TestBase
             OnboardedAt = DateTimeOffset.Parse("2024-11-02T08:15:00Z"),
             ReferenceID = "user_12345",
         };
-        Dictionary<string, string> expectedMetadata = new();
+        Dictionary<string, string> expectedMetadata = [];
         string expectedName = "Example User";
         UserProfilePrograms expectedPrograms = new()
         {
@@ -256,7 +256,7 @@ public class UserProfileTest : TestBase
         {
             Assert.True(deserialized.Metadata.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, deserialized.Metadata[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedName, deserialized.Name);
         Assert.Equal(expectedPrograms, deserialized.Programs);

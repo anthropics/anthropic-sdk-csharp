@@ -6,7 +6,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Anthropic.Core;
 using Anthropic.Exceptions;
-using Sessions = Anthropic.Models.Beta.Sessions;
+using Anthropic.Models.Beta.Sessions;
 
 namespace Anthropic.Models.Beta.Deployments;
 
@@ -164,8 +164,8 @@ public record class Checkout : ModelBase
         {
             return this.Value switch
             {
-                Sessions::BetaManagedAgentsBranchCheckout _ => CheckoutType.Branch,
-                Sessions::BetaManagedAgentsCommitCheckout _ => CheckoutType.Commit,
+                BetaManagedAgentsBranchCheckout _ => CheckoutType.Branch,
+                BetaManagedAgentsCommitCheckout _ => CheckoutType.Commit,
                 _ => WrappedJsonSerializer.GetNotNullClassProperty<ApiEnum<string, CheckoutType>>(
                     this.Json,
                     "type"
@@ -174,13 +174,13 @@ public record class Checkout : ModelBase
         }
     }
 
-    public Checkout(Sessions::BetaManagedAgentsBranchCheckout value, JsonElement? element = null)
+    public Checkout(BetaManagedAgentsBranchCheckout value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Checkout(Sessions::BetaManagedAgentsCommitCheckout value, JsonElement? element = null)
+    public Checkout(BetaManagedAgentsCommitCheckout value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -193,47 +193,47 @@ public record class Checkout : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="Sessions::BetaManagedAgentsBranchCheckout"/>.
+    /// type <see cref="BetaManagedAgentsBranchCheckout"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaManagedAgentsBranch(out var value)) {
-    ///     // `value` is of type `Sessions::BetaManagedAgentsBranchCheckout`
+    ///     // `value` is of type `BetaManagedAgentsBranchCheckout`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaManagedAgentsBranch(
-        [NotNullWhen(true)] out Sessions::BetaManagedAgentsBranchCheckout? value
+        [NotNullWhen(true)] out BetaManagedAgentsBranchCheckout? value
     )
     {
-        value = this.Value as Sessions::BetaManagedAgentsBranchCheckout;
+        value = this.Value as BetaManagedAgentsBranchCheckout;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="Sessions::BetaManagedAgentsCommitCheckout"/>.
+    /// type <see cref="BetaManagedAgentsCommitCheckout"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaManagedAgentsCommit(out var value)) {
-    ///     // `value` is of type `Sessions::BetaManagedAgentsCommitCheckout`
+    ///     // `value` is of type `BetaManagedAgentsCommitCheckout`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaManagedAgentsCommit(
-        [NotNullWhen(true)] out Sessions::BetaManagedAgentsCommitCheckout? value
+        [NotNullWhen(true)] out BetaManagedAgentsCommitCheckout? value
     )
     {
-        value = this.Value as Sessions::BetaManagedAgentsCommitCheckout;
+        value = this.Value as BetaManagedAgentsCommitCheckout;
         return value != null;
     }
 
@@ -251,23 +251,23 @@ public record class Checkout : ModelBase
     /// <example>
     /// <code>
     /// instance.Switch(
-    ///     (Sessions::BetaManagedAgentsBranchCheckout value) =&gt; {...},
-    ///     (Sessions::BetaManagedAgentsCommitCheckout value) =&gt; {...}
+    ///     (BetaManagedAgentsBranchCheckout value) =&gt; {...},
+    ///     (BetaManagedAgentsCommitCheckout value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
     public void Switch(
-        Action<Sessions::BetaManagedAgentsBranchCheckout> betaManagedAgentsBranch,
-        Action<Sessions::BetaManagedAgentsCommitCheckout> betaManagedAgentsCommit
+        Action<BetaManagedAgentsBranchCheckout> betaManagedAgentsBranch,
+        Action<BetaManagedAgentsCommitCheckout> betaManagedAgentsCommit
     )
     {
         switch (this.Value)
         {
-            case Sessions::BetaManagedAgentsBranchCheckout value:
+            case BetaManagedAgentsBranchCheckout value:
                 betaManagedAgentsBranch(value);
                 break;
-            case Sessions::BetaManagedAgentsCommitCheckout value:
+            case BetaManagedAgentsCommitCheckout value:
                 betaManagedAgentsCommit(value);
                 break;
             default:
@@ -292,32 +292,30 @@ public record class Checkout : ModelBase
     /// <example>
     /// <code>
     /// var result = instance.Match(
-    ///     (Sessions::BetaManagedAgentsBranchCheckout value) =&gt; {...},
-    ///     (Sessions::BetaManagedAgentsCommitCheckout value) =&gt; {...}
+    ///     (BetaManagedAgentsBranchCheckout value) =&gt; {...},
+    ///     (BetaManagedAgentsCommitCheckout value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
     public T Match<T>(
-        Func<Sessions::BetaManagedAgentsBranchCheckout, T> betaManagedAgentsBranch,
-        Func<Sessions::BetaManagedAgentsCommitCheckout, T> betaManagedAgentsCommit
+        Func<BetaManagedAgentsBranchCheckout, T> betaManagedAgentsBranch,
+        Func<BetaManagedAgentsCommitCheckout, T> betaManagedAgentsCommit
     )
     {
         return this.Value switch
         {
-            Sessions::BetaManagedAgentsBranchCheckout value => betaManagedAgentsBranch(value),
-            Sessions::BetaManagedAgentsCommitCheckout value => betaManagedAgentsCommit(value),
+            BetaManagedAgentsBranchCheckout value => betaManagedAgentsBranch(value),
+            BetaManagedAgentsCommitCheckout value => betaManagedAgentsCommit(value),
             _ => throw new AnthropicInvalidDataException(
                 "Data did not match any variant of Checkout"
             ),
         };
     }
 
-    public static implicit operator Checkout(Sessions::BetaManagedAgentsBranchCheckout value) =>
-        new(value);
+    public static implicit operator Checkout(BetaManagedAgentsBranchCheckout value) => new(value);
 
-    public static implicit operator Checkout(Sessions::BetaManagedAgentsCommitCheckout value) =>
-        new(value);
+    public static implicit operator Checkout(BetaManagedAgentsCommitCheckout value) => new(value);
 
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
@@ -366,8 +364,8 @@ public record class Checkout : ModelBase
     {
         return this.Value switch
         {
-            Sessions::BetaManagedAgentsBranchCheckout _ => 0,
-            Sessions::BetaManagedAgentsCommitCheckout _ => 1,
+            BetaManagedAgentsBranchCheckout _ => 0,
+            BetaManagedAgentsCommitCheckout _ => 1,
             _ => -1,
         };
     }
@@ -398,11 +396,10 @@ sealed class CheckoutConverter : JsonConverter<Checkout?>
             {
                 try
                 {
-                    var deserialized =
-                        JsonSerializer.Deserialize<Sessions::BetaManagedAgentsBranchCheckout>(
-                            element,
-                            options
-                        );
+                    var deserialized = JsonSerializer.Deserialize<BetaManagedAgentsBranchCheckout>(
+                        element,
+                        options
+                    );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -419,11 +416,10 @@ sealed class CheckoutConverter : JsonConverter<Checkout?>
             {
                 try
                 {
-                    var deserialized =
-                        JsonSerializer.Deserialize<Sessions::BetaManagedAgentsCommitCheckout>(
-                            element,
-                            options
-                        );
+                    var deserialized = JsonSerializer.Deserialize<BetaManagedAgentsCommitCheckout>(
+                        element,
+                        options
+                    );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);

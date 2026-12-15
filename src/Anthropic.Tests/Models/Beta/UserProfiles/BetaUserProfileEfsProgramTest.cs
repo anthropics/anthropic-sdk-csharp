@@ -35,7 +35,7 @@ public class BetaUserProfileEfsProgramTest : TestBase
         {
             Assert.True(model.Features.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, model.Features[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedStatus, model.Status);
     }
@@ -98,7 +98,7 @@ public class BetaUserProfileEfsProgramTest : TestBase
         {
             Assert.True(deserialized.Features.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, deserialized.Features[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedStatus, deserialized.Status);
     }

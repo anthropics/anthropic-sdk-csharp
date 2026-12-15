@@ -71,7 +71,7 @@ public class WorkspaceUpdateParamsTest : TestBase
         {
             Assert.True(parameters.Tags.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, parameters.Tags[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedUserProfileID, parameters.UserProfileID);
         Assert.NotNull(parameters.Betas);

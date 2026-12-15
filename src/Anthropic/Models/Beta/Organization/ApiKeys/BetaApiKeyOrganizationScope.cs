@@ -15,7 +15,7 @@ public sealed record class BetaApiKeyOrganizationScope : JsonModel
 {
     /// <summary>
     /// Scope type. Always `"organization"`: the API key has no Workspace. Only a
-    /// principal-bound API key can have this scope.
+    /// principal-bound API key or an Admin API key can have this scope.
     /// </summary>
     public JsonElement Type
     {

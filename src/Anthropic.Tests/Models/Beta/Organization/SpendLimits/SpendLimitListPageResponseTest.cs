@@ -19,6 +19,12 @@ public class SpendLimitListPageResponseTest : TestBase
                 {
                     ID = "id",
                     Amount = "50000",
+                    AutoRaise = new()
+                    {
+                        ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        RevertsTo = new BetaSpendLimitAutoRaiseRevertsToAmount("50000"),
+                        SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+                    },
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "USD",
                     IsEnabled = true,
@@ -36,6 +42,12 @@ public class SpendLimitListPageResponseTest : TestBase
             {
                 ID = "id",
                 Amount = "50000",
+                AutoRaise = new()
+                {
+                    ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    RevertsTo = new BetaSpendLimitAutoRaiseRevertsToAmount("50000"),
+                    SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+                },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Currency = "USD",
                 IsEnabled = true,
@@ -65,6 +77,12 @@ public class SpendLimitListPageResponseTest : TestBase
                 {
                     ID = "id",
                     Amount = "50000",
+                    AutoRaise = new()
+                    {
+                        ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        RevertsTo = new BetaSpendLimitAutoRaiseRevertsToAmount("50000"),
+                        SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+                    },
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "USD",
                     IsEnabled = true,
@@ -96,6 +114,12 @@ public class SpendLimitListPageResponseTest : TestBase
                 {
                     ID = "id",
                     Amount = "50000",
+                    AutoRaise = new()
+                    {
+                        ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        RevertsTo = new BetaSpendLimitAutoRaiseRevertsToAmount("50000"),
+                        SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+                    },
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "USD",
                     IsEnabled = true,
@@ -120,6 +144,12 @@ public class SpendLimitListPageResponseTest : TestBase
             {
                 ID = "id",
                 Amount = "50000",
+                AutoRaise = new()
+                {
+                    ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    RevertsTo = new BetaSpendLimitAutoRaiseRevertsToAmount("50000"),
+                    SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+                },
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Currency = "USD",
                 IsEnabled = true,
@@ -149,6 +179,12 @@ public class SpendLimitListPageResponseTest : TestBase
                 {
                     ID = "id",
                     Amount = "50000",
+                    AutoRaise = new()
+                    {
+                        ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        RevertsTo = new BetaSpendLimitAutoRaiseRevertsToAmount("50000"),
+                        SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+                    },
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "USD",
                     IsEnabled = true,
@@ -174,6 +210,12 @@ public class SpendLimitListPageResponseTest : TestBase
                 {
                     ID = "id",
                     Amount = "50000",
+                    AutoRaise = new()
+                    {
+                        ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        RevertsTo = new BetaSpendLimitAutoRaiseRevertsToAmount("50000"),
+                        SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
+                    },
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "USD",
                     IsEnabled = true,

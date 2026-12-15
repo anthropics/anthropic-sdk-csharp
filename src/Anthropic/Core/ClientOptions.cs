@@ -188,7 +188,9 @@ public record struct ClientOptions
     /// Sets the maximum time allowed for a complete HTTP call, not including retries.
     ///
     /// <para>This includes resolving DNS, connecting, writing the request body, server processing, as
-    /// well as reading the response body.</para>
+    /// well as reading the response body. It doesn't include a body that you read yourself: a stream,
+    /// a binary response or a raw response. An error response whose body takes too long throws the
+    /// exception for its status, with an empty body.</para>
     ///
     /// <para>An attempt that exceeds this timeout is retried like a connection error (see
     /// <see cref="MaxRetries"/>); once retries are exhausted a
@@ -536,12 +538,22 @@ public record struct ClientOptions
         }
     }
 
-    static HttpClientHandler CreateHttpClientHandler()
+    internal static HttpMessageHandler CreateHttpClientHandler()
     {
 #if NET
+        // Browsers and mobile systems need HttpClientHandler, which can use their own HTTP stack.
+        if (OperatingSystem.IsWindows() || OperatingSystem.IsLinux() || OperatingSystem.IsMacOS())
+        {
+            return new SocketsHttpHandler()
+            {
+                AutomaticDecompression = DecompressionMethods.Available,
+                ConnectCallback = TcpKeepAlive.ConnectAsync,
+            };
+        }
+
         return new HttpClientHandler() { AutomaticDecompression = DecompressionMethods.Available };
 #else
-        return new ConnectionLimitHandler()
+        return new NetFrameworkHandler()
         {
             AutomaticDecompression = DecompressionMethods.Available,
         };
@@ -549,7 +561,7 @@ public record struct ClientOptions
     }
 
 #if !NET
-    sealed class ConnectionLimitHandler : HttpClientHandler
+    sealed class NetFrameworkHandler : HttpClientHandler
     {
         readonly object _lock = new();
         bool _started;
@@ -559,8 +571,7 @@ public record struct ClientOptions
             CancellationToken cancellationToken
         )
         {
-            // The check, and each request after the limit is removed, look up the proxy before they
-            // return, which can block the calling thread.
+            // Each request looks up the proxy before it returns, which can block the calling thread.
             return Task.Run(
                 () =>
                 {
@@ -573,6 +584,9 @@ public record struct ClientOptions
                             RemoveDefaultLimit(request.RequestUri);
                         }
                     }
+
+                    // .NET Framework forgets an idle host's settings, so each request sets this again.
+                    TcpKeepAlive.Enable(request.RequestUri);
 
                     cancellationToken.ThrowIfCancellationRequested();
                     return base.SendAsync(request, cancellationToken);

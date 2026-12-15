@@ -621,6 +621,40 @@ public class AnthropicBedrockMantleClientTests : IDisposable
     }
 
     [Fact]
+    public async Task SigV4Mode_GetWithoutBody_IsSentWithoutContent()
+    {
+        var gateway = new SigV4VerifyingHandler(SigV4SecretKey, "{}");
+        var client = CreateSigV4ClientAgainst(gateway);
+
+        await client.WithRawResponse.Execute(
+            new HttpRequest<BlankParams> { Method = HttpMethod.Get, Params = new() },
+            TestContext.Current.CancellationToken
+        );
+
+        Assert.Null(gateway.VerifiedRequestContents.Single());
+    }
+
+    [Theory]
+    [InlineData("POST")]
+    [InlineData("DELETE")]
+    public async Task SigV4Mode_PostOrDeleteWithoutBody_IsSentWithEmptyContent(string method)
+    {
+        var gateway = new SigV4VerifyingHandler(SigV4SecretKey, "{}");
+        var wire = new WireRecordingHandler(gateway);
+        var client = CreateSigV4ClientAgainst(wire);
+
+        await client.WithRawResponse.Execute(
+            new HttpRequest<BlankParams> { Method = new HttpMethod(method), Params = new() },
+            TestContext.Current.CancellationToken
+        );
+
+        var content = gateway.VerifiedRequestContents.Single();
+        Assert.NotNull(content);
+        Assert.Equal("application/json", content.Headers.ContentType?.ToString());
+        Assert.Equal("", wire.Requests.Single().Body);
+    }
+
+    [Fact]
     public async Task SigV4Mode_UserAgent_IsSentUnsigned()
     {
         var client = new AnthropicBedrockMantleClient(

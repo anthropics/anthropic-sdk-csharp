@@ -1,7 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.Net.Http;
-using Anthropic;
 using Anthropic.Core;
 
 namespace Anthropic.Tests;
@@ -17,8 +14,8 @@ internal static class TestClientExtensions
         return client.WithOptions(options =>
             options with
             {
-                Handlers = new List<DelegatingHandler>
-                {
+                Handlers =
+                [
                     Handler.Create(
                         (request, next, cancellationToken) =>
                         {
@@ -30,7 +27,7 @@ internal static class TestClientExtensions
                             return next(request, cancellationToken);
                         }
                     ),
-                },
+                ],
             }
         );
     }

@@ -20,14 +20,12 @@ public sealed record class BetaSkillSource : JsonModel
     /// * `"anthropic_example"`: Anthropic-published sample Skill * `"plugin"`: resolved
     /// from an installed plugin</para>
     /// </summary>
-    public required ApiEnum<string, global::Anthropic.Models.Beta.Skills.Type> Type
+    public required ApiEnum<string, Type> Type
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<
-                ApiEnum<string, global::Anthropic.Models.Beta.Skills.Type>
-            >("type");
+            return this._rawData.GetNotNullClass<ApiEnum<string, Type>>("type");
         }
         init { this._rawData.Set("type", value); }
     }
@@ -66,7 +64,7 @@ public sealed record class BetaSkillSource : JsonModel
     }
 
     [SetsRequiredMembers]
-    public BetaSkillSource(ApiEnum<string, global::Anthropic.Models.Beta.Skills.Type> type)
+    public BetaSkillSource(ApiEnum<string, Type> type)
         : this()
     {
         this.Type = type;
@@ -97,9 +95,9 @@ public enum Type
     Plugin = 3,
 }
 
-sealed class TypeConverter : JsonConverter<global::Anthropic.Models.Beta.Skills.Type>
+sealed class TypeConverter : JsonConverter<Type>
 {
-    public override global::Anthropic.Models.Beta.Skills.Type Read(
+    public override Type Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -111,15 +109,11 @@ sealed class TypeConverter : JsonConverter<global::Anthropic.Models.Beta.Skills.
             "anthropic" => global::Anthropic.Models.Beta.Skills.Type.Anthropic,
             "anthropic_example" => global::Anthropic.Models.Beta.Skills.Type.AnthropicExample,
             "plugin" => global::Anthropic.Models.Beta.Skills.Type.Plugin,
-            _ => (global::Anthropic.Models.Beta.Skills.Type)(-1),
+            _ => (Type)(-1),
         };
     }
 
-    public override void Write(
-        Utf8JsonWriter writer,
-        global::Anthropic.Models.Beta.Skills.Type value,
-        JsonSerializerOptions options
-    )
+    public override void Write(Utf8JsonWriter writer, Type value, JsonSerializerOptions options)
     {
         JsonSerializer.Serialize(
             writer,

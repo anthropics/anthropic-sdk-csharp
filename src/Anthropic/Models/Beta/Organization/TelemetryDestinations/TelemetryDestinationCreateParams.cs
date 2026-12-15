@@ -130,16 +130,7 @@ public record class TelemetryDestinationCreateParams : ParamsBase
                 "traces"
             );
         }
-        init
-        {
-            if (value == null)
-            {
-                this._rawBodyData.Remove("traces");
-                return;
-            }
-
-            this._rawBodyData.Set("traces", value);
-        }
+        init { this._rawBodyData.Set("traces", value); }
     }
 
     /// <summary>

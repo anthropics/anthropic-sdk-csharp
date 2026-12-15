@@ -5,10 +5,8 @@ using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
 using System.Text.Json;
-using System.Text.Json.Serialization;
 using Anthropic.Core;
-using Anthropic.Exceptions;
-using Anthropic.Services.Beta.Organization;
+using Anthropic.Models.Beta.Organization.Plugins;
 
 namespace Anthropic.Models.Beta.Organization.PluginMarketplaces;
 
@@ -22,11 +20,10 @@ namespace Anthropic.Models.Beta.Organization.PluginMarketplaces;
 ///
 /// <para>**Accepted credentials:** an Admin API key with the `write:plugins` scope.</para>
 ///
-/// <para>Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`.
-/// A request without it returns `404`, exactly as if the endpoint did not exist.
-/// The Plugins API is in beta and is available to Claude Enterprise organizations
-/// only. It is not available to Claude Platform (Claude Console) organizations, or
-/// to organizations with HIPAA readiness enabled.</para>
+/// <para>The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not
+/// required. A request without it must send `anthropic-version`. The Plugins API
+/// is available to Claude Enterprise organizations only. It is not available to Claude
+/// Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.</para>
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -47,20 +44,20 @@ public record class PluginMarketplaceUpdateParams : ParamsBase
     /// without one of its own gets: one of `required`, `auto_install`, `available`,
     /// `not_available`. Once set it can be changed but not removed.
     /// </summary>
-    public required ApiEnum<string, DefaultInstallationPreference> DefaultInstallationPreference
+    public required ApiEnum<string, BetaPluginInstallationPreference> DefaultInstallationPreference
     {
         get
         {
             this._rawBodyData.Freeze();
             return this._rawBodyData.GetNotNullClass<
-                ApiEnum<string, DefaultInstallationPreference>
+                ApiEnum<string, BetaPluginInstallationPreference>
             >("default_installation_preference");
         }
         init { this._rawBodyData.Set("default_installation_preference", value); }
     }
 
     /// <summary>
-    /// This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header.
+    /// Optional header to specify the beta version(s) you want to use.
     /// </summary>
     public IReadOnlyList<ApiEnum<string, AnthropicBeta>>? Betas
     {
@@ -198,7 +195,6 @@ public record class PluginMarketplaceUpdateParams : ParamsBase
     internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
     {
         ParamsBase.AddDefaultHeaders(request, options);
-        PluginMarketplaceService.AddDefaultHeaders(request);
         foreach (var item in this.RawHeaderData)
         {
             ParamsBase.AddHeaderElementToRequest(request, item.Key, item.Value);
@@ -208,60 +204,5 @@ public record class PluginMarketplaceUpdateParams : ParamsBase
     public override int GetHashCode()
     {
         return 0;
-    }
-}
-
-/// <summary>
-/// The organization-wide installation setting every Plugin in the marketplace without
-/// one of its own gets: one of `required`, `auto_install`, `available`, `not_available`.
-/// Once set it can be changed but not removed.
-/// </summary>
-[JsonConverter(typeof(DefaultInstallationPreferenceConverter))]
-public enum DefaultInstallationPreference
-{
-    AutoInstall = 0,
-    Available = 1,
-    NotAvailable = 2,
-    Required = 3,
-}
-
-sealed class DefaultInstallationPreferenceConverter : JsonConverter<DefaultInstallationPreference>
-{
-    public override DefaultInstallationPreference Read(
-        ref Utf8JsonReader reader,
-        Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        return JsonSerializer.Deserialize<string>(ref reader, options) switch
-        {
-            "auto_install" => DefaultInstallationPreference.AutoInstall,
-            "available" => DefaultInstallationPreference.Available,
-            "not_available" => DefaultInstallationPreference.NotAvailable,
-            "required" => DefaultInstallationPreference.Required,
-            _ => (DefaultInstallationPreference)(-1),
-        };
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer,
-        DefaultInstallationPreference value,
-        JsonSerializerOptions options
-    )
-    {
-        JsonSerializer.Serialize(
-            writer,
-            value switch
-            {
-                DefaultInstallationPreference.AutoInstall => "auto_install",
-                DefaultInstallationPreference.Available => "available",
-                DefaultInstallationPreference.NotAvailable => "not_available",
-                DefaultInstallationPreference.Required => "required",
-                _ => throw new AnthropicInvalidDataException(
-                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
-                ),
-            },
-            options
-        );
     }
 }

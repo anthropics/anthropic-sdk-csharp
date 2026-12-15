@@ -9,9 +9,9 @@ using System.Text.Json.Serialization;
 using Anthropic.Core;
 using Anthropic.Exceptions;
 using Anthropic.Models.Beta.Bedrock.Sessions.Events;
+using Anthropic.Models.Beta.Sessions;
 using Anthropic.Services.Beta.Bedrock;
 using Agents = Anthropic.Models.Beta.Agents;
-using Sessions = Anthropic.Models.Beta.Sessions;
 
 namespace Anthropic.Models.Beta.Bedrock.Sessions;
 
@@ -74,14 +74,12 @@ public record class BedrockSessionCreateParams : ParamsBase
     /// is not created. A retry does not help. A session created without this field
     /// has no spend ceiling, so send the request again without it only if you accept that.
     /// </summary>
-    public Sessions::BetaManagedAgentsBudgetLimit? Budget
+    public BetaManagedAgentsBudgetLimit? Budget
     {
         get
         {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<Sessions::BetaManagedAgentsBudgetLimit>(
-                "budget"
-            );
+            return this._rawBodyData.GetNullableClass<BetaManagedAgentsBudgetLimit>("budget");
         }
         init
         {
@@ -425,7 +423,7 @@ public record class Agent : ModelBase
             return this.Value switch
             {
                 string _ => null,
-                Sessions::BetaManagedAgentsAgentParams x => x.ID,
+                BetaManagedAgentsAgentParams x => x.ID,
                 BetaManagedAgentsBedrockAgentWithOverridesParams x => x.ID,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<string>(this.Json, "id"),
             };
@@ -439,7 +437,7 @@ public record class Agent : ModelBase
             return this.Value switch
             {
                 string _ => null,
-                Sessions::BetaManagedAgentsAgentParams x => x.Type,
+                BetaManagedAgentsAgentParams x => x.Type,
                 BetaManagedAgentsBedrockAgentWithOverridesParams x => x.Type,
                 _ => WrappedJsonSerializer.GetNullableStructProperty<JsonElement>(
                     this.Json,
@@ -456,7 +454,7 @@ public record class Agent : ModelBase
             return this.Value switch
             {
                 string _ => null,
-                Sessions::BetaManagedAgentsAgentParams x => x.Version,
+                BetaManagedAgentsAgentParams x => x.Version,
                 BetaManagedAgentsBedrockAgentWithOverridesParams x => x.Version,
                 _ => WrappedJsonSerializer.GetNullableStructProperty<int>(this.Json, "version"),
             };
@@ -469,7 +467,7 @@ public record class Agent : ModelBase
         this._element = element;
     }
 
-    public Agent(Sessions::BetaManagedAgentsAgentParams value, JsonElement? element = null)
+    public Agent(BetaManagedAgentsAgentParams value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -512,24 +510,24 @@ public record class Agent : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="Sessions::BetaManagedAgentsAgentParams"/>.
+    /// type <see cref="BetaManagedAgentsAgentParams"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaManagedAgentsAgentParams(out var value)) {
-    ///     // `value` is of type `Sessions::BetaManagedAgentsAgentParams`
+    ///     // `value` is of type `BetaManagedAgentsAgentParams`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaManagedAgentsAgentParams(
-        [NotNullWhen(true)] out Sessions::BetaManagedAgentsAgentParams? value
+        [NotNullWhen(true)] out BetaManagedAgentsAgentParams? value
     )
     {
-        value = this.Value as Sessions::BetaManagedAgentsAgentParams;
+        value = this.Value as BetaManagedAgentsAgentParams;
         return value != null;
     }
 
@@ -571,7 +569,7 @@ public record class Agent : ModelBase
     /// <code>
     /// instance.Switch(
     ///     (string value) =&gt; {...},
-    ///     (Sessions::BetaManagedAgentsAgentParams value) =&gt; {...},
+    ///     (BetaManagedAgentsAgentParams value) =&gt; {...},
     ///     (BetaManagedAgentsBedrockAgentWithOverridesParams value) =&gt; {...}
     /// );
     /// </code>
@@ -579,7 +577,7 @@ public record class Agent : ModelBase
     /// </summary>
     public void Switch(
         Action<string> @string,
-        Action<Sessions::BetaManagedAgentsAgentParams> betaManagedAgentsAgentParams,
+        Action<BetaManagedAgentsAgentParams> betaManagedAgentsAgentParams,
         Action<BetaManagedAgentsBedrockAgentWithOverridesParams> betaManagedAgentsBedrockAgentWithOverridesParams
     )
     {
@@ -588,7 +586,7 @@ public record class Agent : ModelBase
             case string value:
                 @string(value);
                 break;
-            case Sessions::BetaManagedAgentsAgentParams value:
+            case BetaManagedAgentsAgentParams value:
                 betaManagedAgentsAgentParams(value);
                 break;
             case BetaManagedAgentsBedrockAgentWithOverridesParams value:
@@ -615,7 +613,7 @@ public record class Agent : ModelBase
     /// <code>
     /// var result = instance.Match(
     ///     (string value) =&gt; {...},
-    ///     (Sessions::BetaManagedAgentsAgentParams value) =&gt; {...},
+    ///     (BetaManagedAgentsAgentParams value) =&gt; {...},
     ///     (BetaManagedAgentsBedrockAgentWithOverridesParams value) =&gt; {...}
     /// );
     /// </code>
@@ -623,7 +621,7 @@ public record class Agent : ModelBase
     /// </summary>
     public T Match<T>(
         Func<string, T> @string,
-        Func<Sessions::BetaManagedAgentsAgentParams, T> betaManagedAgentsAgentParams,
+        Func<BetaManagedAgentsAgentParams, T> betaManagedAgentsAgentParams,
         Func<
             BetaManagedAgentsBedrockAgentWithOverridesParams,
             T
@@ -633,7 +631,7 @@ public record class Agent : ModelBase
         return this.Value switch
         {
             string value => @string(value),
-            Sessions::BetaManagedAgentsAgentParams value => betaManagedAgentsAgentParams(value),
+            BetaManagedAgentsAgentParams value => betaManagedAgentsAgentParams(value),
             BetaManagedAgentsBedrockAgentWithOverridesParams value =>
                 betaManagedAgentsBedrockAgentWithOverridesParams(value),
             _ => throw new AnthropicInvalidDataException("Data did not match any variant of Agent"),
@@ -642,8 +640,7 @@ public record class Agent : ModelBase
 
     public static implicit operator Agent(string value) => new(value);
 
-    public static implicit operator Agent(Sessions::BetaManagedAgentsAgentParams value) =>
-        new(value);
+    public static implicit operator Agent(BetaManagedAgentsAgentParams value) => new(value);
 
     public static implicit operator Agent(BetaManagedAgentsBedrockAgentWithOverridesParams value) =>
         new(value);
@@ -698,7 +695,7 @@ public record class Agent : ModelBase
         return this.Value switch
         {
             string _ => 0,
-            Sessions::BetaManagedAgentsAgentParams _ => 1,
+            BetaManagedAgentsAgentParams _ => 1,
             BetaManagedAgentsBedrockAgentWithOverridesParams _ => 2,
             _ => -1,
         };
@@ -730,11 +727,10 @@ sealed class AgentConverter : JsonConverter<Agent>
             {
                 try
                 {
-                    var deserialized =
-                        JsonSerializer.Deserialize<Sessions::BetaManagedAgentsAgentParams>(
-                            element,
-                            options
-                        );
+                    var deserialized = JsonSerializer.Deserialize<BetaManagedAgentsAgentParams>(
+                        element,
+                        options
+                    );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);

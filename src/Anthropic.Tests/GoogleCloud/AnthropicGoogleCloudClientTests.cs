@@ -32,7 +32,7 @@ public class AnthropicGoogleCloudClientTests : IDisposable
         "GOOGLE_APPLICATION_CREDENTIALS",
     ];
 
-    private readonly Dictionary<string, string?> _origEnv = new();
+    private readonly Dictionary<string, string?> _origEnv = [];
 
     public AnthropicGoogleCloudClientTests()
     {
@@ -221,11 +221,10 @@ public class AnthropicGoogleCloudClientTests : IDisposable
     ];
 
     public static TheoryData<string, string> RouteFamilyBaseUrls() =>
-        new(
-            s_organizationRouteFamilies
-                .Select(family => (family, OrganizationBaseUrl))
-                .Concat(s_workspaceRouteFamilies.Select(family => (family, WorkspaceBaseUrl)))
-        );
+        [
+            .. s_organizationRouteFamilies.Select(family => (family, OrganizationBaseUrl)),
+            .. s_workspaceRouteFamilies.Select(family => (family, WorkspaceBaseUrl)),
+        ];
 
     private static IEnumerable<string> GeneratedRoutes() =>
         typeof(ParamsBase)

@@ -135,7 +135,7 @@ public class VersionCreateParamsTest : TestBase
         parameters.AddHeadersToRequest(requestMessage, new() { ApiKey = "my-anthropic-api-key" });
 
         Assert.Equal(
-            ["computer-use-2024-10-22,ce-plugins-2026-09-01"],
+            ["computer-use-2024-10-22"],
             requestMessage.Headers.GetValues("anthropic-beta")
         );
     }
@@ -159,7 +159,7 @@ public class VersionCreateParamsTest : TestBase
     [Fact]
     public void IsBodyRepeatableFromStream_Works()
     {
-        BinaryContent files = new BinaryContent
+        BinaryContent files = new()
         {
             Stream = new MemoryStream(Encoding.UTF8.GetBytes("Example data")),
         };

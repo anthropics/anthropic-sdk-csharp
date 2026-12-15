@@ -152,7 +152,7 @@ public class BetaManagedAgentsBedrockAgentTest : TestBase
         {
             Assert.True(model.Metadata.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, model.Metadata[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedModel, model.Model);
         Assert.Null(model.Multiagent);
@@ -400,7 +400,7 @@ public class BetaManagedAgentsBedrockAgentTest : TestBase
         {
             Assert.True(deserialized.Metadata.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, deserialized.Metadata[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedModel, deserialized.Model);
         Assert.Null(deserialized.Multiagent);

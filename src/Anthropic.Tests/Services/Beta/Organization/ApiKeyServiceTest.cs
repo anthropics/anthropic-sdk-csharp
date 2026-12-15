@@ -38,4 +38,17 @@ public class ApiKeyServiceTest : TestBase
             .Beta.Organization.ApiKeys.List(new(), TestContext.Current.CancellationToken);
         page.Validate();
     }
+
+    [Fact]
+    public async Task Delete_Works()
+    {
+        var betaDeletedApiKey = await this
+            .client.WithQuery("beta=true")
+            .Beta.Organization.ApiKeys.Delete(
+                "api_key_id",
+                new(),
+                TestContext.Current.CancellationToken
+            );
+        betaDeletedApiKey.Validate();
+    }
 }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -17,8 +18,11 @@ namespace Anthropic.Models.Beta.Webhooks;
 public sealed record class BetaWebhookDeploymentRunStartedEventData : JsonModel
 {
     /// <summary>
-    /// ID of the deployment run that triggered the event.
+    /// ID of the resource named by the prefix of `type`.
     /// </summary>
+    [Obsolete(
+        "Use the field named for the event's resource instead, such as `session_id` on a session event."
+    )]
     public required string ID
     {
         get
@@ -27,6 +31,19 @@ public sealed record class BetaWebhookDeploymentRunStartedEventData : JsonModel
             return this._rawData.GetNotNullClass<string>("id");
         }
         init { this._rawData.Set("id", value); }
+    }
+
+    /// <summary>
+    /// ID of the deployment run that triggered the event.
+    /// </summary>
+    public required string DeploymentRunID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("deployment_run_id");
+        }
+        init { this._rawData.Set("deployment_run_id", value); }
     }
 
     public required string OrganizationID
@@ -63,6 +80,7 @@ public sealed record class BetaWebhookDeploymentRunStartedEventData : JsonModel
     public override void Validate()
     {
         _ = this.ID;
+        _ = this.DeploymentRunID;
         _ = this.OrganizationID;
         if (
             !JsonElement.DeepEquals(
@@ -76,6 +94,7 @@ public sealed record class BetaWebhookDeploymentRunStartedEventData : JsonModel
         _ = this.WorkspaceID;
     }
 
+    [Obsolete("Required properties are deprecated: id")]
     public BetaWebhookDeploymentRunStartedEventData()
     {
         this.Type = JsonSerializer.SerializeToElement("deployment_run.started");
@@ -83,12 +102,14 @@ public sealed record class BetaWebhookDeploymentRunStartedEventData : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
+    [Obsolete("Required properties are deprecated: id")]
     public BetaWebhookDeploymentRunStartedEventData(
         BetaWebhookDeploymentRunStartedEventData betaWebhookDeploymentRunStartedEventData
     )
         : base(betaWebhookDeploymentRunStartedEventData) { }
 #pragma warning restore CS8618
 
+    [Obsolete("Required properties are deprecated: id")]
     public BetaWebhookDeploymentRunStartedEventData(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
@@ -99,6 +120,7 @@ public sealed record class BetaWebhookDeploymentRunStartedEventData : JsonModel
     }
 
 #pragma warning disable CS8618
+    [Obsolete("Required properties are deprecated: id")]
     [SetsRequiredMembers]
     BetaWebhookDeploymentRunStartedEventData(FrozenDictionary<string, JsonElement> rawData)
     {

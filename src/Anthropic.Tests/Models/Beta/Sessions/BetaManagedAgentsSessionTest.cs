@@ -173,7 +173,7 @@ public class BetaManagedAgentsSessionTest : TestBase
             new BetaManagedAgentsSessionAsyncToolsDisabled();
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z");
         string expectedEnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW";
-        Dictionary<string, string> expectedMetadata = new();
+        Dictionary<string, string> expectedMetadata = [];
         List<BetaManagedAgentsOutcomeEvaluationResource> expectedOutcomeEvaluations =
         [
             new()
@@ -241,7 +241,7 @@ public class BetaManagedAgentsSessionTest : TestBase
         {
             Assert.True(model.Metadata.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, model.Metadata[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedOutcomeEvaluations.Count, model.OutcomeEvaluations.Count);
         for (int i = 0; i < expectedOutcomeEvaluations.Count; i++)
@@ -553,7 +553,7 @@ public class BetaManagedAgentsSessionTest : TestBase
             new BetaManagedAgentsSessionAsyncToolsDisabled();
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z");
         string expectedEnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW";
-        Dictionary<string, string> expectedMetadata = new();
+        Dictionary<string, string> expectedMetadata = [];
         List<BetaManagedAgentsOutcomeEvaluationResource> expectedOutcomeEvaluations =
         [
             new()
@@ -621,7 +621,7 @@ public class BetaManagedAgentsSessionTest : TestBase
         {
             Assert.True(deserialized.Metadata.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, deserialized.Metadata[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.Equal(expectedOutcomeEvaluations.Count, deserialized.OutcomeEvaluations.Count);
         for (int i = 0; i < expectedOutcomeEvaluations.Count; i++)

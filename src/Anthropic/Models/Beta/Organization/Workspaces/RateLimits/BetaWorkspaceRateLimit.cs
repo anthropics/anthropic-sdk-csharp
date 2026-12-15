@@ -6,7 +6,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Anthropic.Core;
 using Anthropic.Exceptions;
-using RateLimits = Anthropic.Models.Beta.Organization.RateLimits;
+using Anthropic.Models.Beta.Organization.RateLimits;
 using System = System;
 
 namespace Anthropic.Models.Beta.Organization.Workspaces.RateLimits;
@@ -197,12 +197,12 @@ public record class Group : ModelBase
         {
             return this.Value switch
             {
-                RateLimits::BetaOrganizationRateLimitModelGroup x => x.ID,
-                RateLimits::BetaOrganizationRateLimitBatchGroup x => x.ID,
-                RateLimits::BetaOrganizationRateLimitTokenCountGroup x => x.ID,
-                RateLimits::BetaOrganizationRateLimitFilesGroup x => x.ID,
-                RateLimits::BetaOrganizationRateLimitSkillsGroup x => x.ID,
-                RateLimits::BetaOrganizationRateLimitWebSearchGroup x => x.ID,
+                BetaOrganizationRateLimitModelGroup x => x.ID,
+                BetaOrganizationRateLimitBatchGroup x => x.ID,
+                BetaOrganizationRateLimitTokenCountGroup x => x.ID,
+                BetaOrganizationRateLimitFilesGroup x => x.ID,
+                BetaOrganizationRateLimitSkillsGroup x => x.ID,
+                BetaOrganizationRateLimitWebSearchGroup x => x.ID,
                 _ => WrappedJsonSerializer.GetNotNullClassProperty<string>(this.Json, "id"),
             };
         }
@@ -214,12 +214,12 @@ public record class Group : ModelBase
         {
             return this.Value switch
             {
-                RateLimits::BetaOrganizationRateLimitModelGroup _ => GroupTypeValue.ModelGroup,
-                RateLimits::BetaOrganizationRateLimitBatchGroup _ => GroupTypeValue.Batch,
-                RateLimits::BetaOrganizationRateLimitTokenCountGroup _ => GroupTypeValue.TokenCount,
-                RateLimits::BetaOrganizationRateLimitFilesGroup _ => GroupTypeValue.Files,
-                RateLimits::BetaOrganizationRateLimitSkillsGroup _ => GroupTypeValue.Skills,
-                RateLimits::BetaOrganizationRateLimitWebSearchGroup _ => GroupTypeValue.WebSearch,
+                BetaOrganizationRateLimitModelGroup _ => GroupTypeValue.ModelGroup,
+                BetaOrganizationRateLimitBatchGroup _ => GroupTypeValue.Batch,
+                BetaOrganizationRateLimitTokenCountGroup _ => GroupTypeValue.TokenCount,
+                BetaOrganizationRateLimitFilesGroup _ => GroupTypeValue.Files,
+                BetaOrganizationRateLimitSkillsGroup _ => GroupTypeValue.Skills,
+                BetaOrganizationRateLimitWebSearchGroup _ => GroupTypeValue.WebSearch,
                 _ => WrappedJsonSerializer.GetNotNullClassProperty<ApiEnum<string, GroupTypeValue>>(
                     this.Json,
                     "type"
@@ -228,46 +228,37 @@ public record class Group : ModelBase
         }
     }
 
-    public Group(RateLimits::BetaOrganizationRateLimitModelGroup value, JsonElement? element = null)
+    public Group(BetaOrganizationRateLimitModelGroup value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Group(RateLimits::BetaOrganizationRateLimitBatchGroup value, JsonElement? element = null)
+    public Group(BetaOrganizationRateLimitBatchGroup value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Group(
-        RateLimits::BetaOrganizationRateLimitTokenCountGroup value,
-        JsonElement? element = null
-    )
+    public Group(BetaOrganizationRateLimitTokenCountGroup value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Group(RateLimits::BetaOrganizationRateLimitFilesGroup value, JsonElement? element = null)
+    public Group(BetaOrganizationRateLimitFilesGroup value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Group(
-        RateLimits::BetaOrganizationRateLimitSkillsGroup value,
-        JsonElement? element = null
-    )
+    public Group(BetaOrganizationRateLimitSkillsGroup value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
     }
 
-    public Group(
-        RateLimits::BetaOrganizationRateLimitWebSearchGroup value,
-        JsonElement? element = null
-    )
+    public Group(BetaOrganizationRateLimitWebSearchGroup value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -280,139 +271,139 @@ public record class Group : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="RateLimits::BetaOrganizationRateLimitModelGroup"/>.
+    /// type <see cref="BetaOrganizationRateLimitModelGroup"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaOrganizationRateLimitModel(out var value)) {
-    ///     // `value` is of type `RateLimits::BetaOrganizationRateLimitModelGroup`
+    ///     // `value` is of type `BetaOrganizationRateLimitModelGroup`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaOrganizationRateLimitModel(
-        [NotNullWhen(true)] out RateLimits::BetaOrganizationRateLimitModelGroup? value
+        [NotNullWhen(true)] out BetaOrganizationRateLimitModelGroup? value
     )
     {
-        value = this.Value as RateLimits::BetaOrganizationRateLimitModelGroup;
+        value = this.Value as BetaOrganizationRateLimitModelGroup;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="RateLimits::BetaOrganizationRateLimitBatchGroup"/>.
+    /// type <see cref="BetaOrganizationRateLimitBatchGroup"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaOrganizationRateLimitBatch(out var value)) {
-    ///     // `value` is of type `RateLimits::BetaOrganizationRateLimitBatchGroup`
+    ///     // `value` is of type `BetaOrganizationRateLimitBatchGroup`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaOrganizationRateLimitBatch(
-        [NotNullWhen(true)] out RateLimits::BetaOrganizationRateLimitBatchGroup? value
+        [NotNullWhen(true)] out BetaOrganizationRateLimitBatchGroup? value
     )
     {
-        value = this.Value as RateLimits::BetaOrganizationRateLimitBatchGroup;
+        value = this.Value as BetaOrganizationRateLimitBatchGroup;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="RateLimits::BetaOrganizationRateLimitTokenCountGroup"/>.
+    /// type <see cref="BetaOrganizationRateLimitTokenCountGroup"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaOrganizationRateLimitTokenCount(out var value)) {
-    ///     // `value` is of type `RateLimits::BetaOrganizationRateLimitTokenCountGroup`
+    ///     // `value` is of type `BetaOrganizationRateLimitTokenCountGroup`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaOrganizationRateLimitTokenCount(
-        [NotNullWhen(true)] out RateLimits::BetaOrganizationRateLimitTokenCountGroup? value
+        [NotNullWhen(true)] out BetaOrganizationRateLimitTokenCountGroup? value
     )
     {
-        value = this.Value as RateLimits::BetaOrganizationRateLimitTokenCountGroup;
+        value = this.Value as BetaOrganizationRateLimitTokenCountGroup;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="RateLimits::BetaOrganizationRateLimitFilesGroup"/>.
+    /// type <see cref="BetaOrganizationRateLimitFilesGroup"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaOrganizationRateLimitFiles(out var value)) {
-    ///     // `value` is of type `RateLimits::BetaOrganizationRateLimitFilesGroup`
+    ///     // `value` is of type `BetaOrganizationRateLimitFilesGroup`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaOrganizationRateLimitFiles(
-        [NotNullWhen(true)] out RateLimits::BetaOrganizationRateLimitFilesGroup? value
+        [NotNullWhen(true)] out BetaOrganizationRateLimitFilesGroup? value
     )
     {
-        value = this.Value as RateLimits::BetaOrganizationRateLimitFilesGroup;
+        value = this.Value as BetaOrganizationRateLimitFilesGroup;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="RateLimits::BetaOrganizationRateLimitSkillsGroup"/>.
+    /// type <see cref="BetaOrganizationRateLimitSkillsGroup"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaOrganizationRateLimitSkills(out var value)) {
-    ///     // `value` is of type `RateLimits::BetaOrganizationRateLimitSkillsGroup`
+    ///     // `value` is of type `BetaOrganizationRateLimitSkillsGroup`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaOrganizationRateLimitSkills(
-        [NotNullWhen(true)] out RateLimits::BetaOrganizationRateLimitSkillsGroup? value
+        [NotNullWhen(true)] out BetaOrganizationRateLimitSkillsGroup? value
     )
     {
-        value = this.Value as RateLimits::BetaOrganizationRateLimitSkillsGroup;
+        value = this.Value as BetaOrganizationRateLimitSkillsGroup;
         return value != null;
     }
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="RateLimits::BetaOrganizationRateLimitWebSearchGroup"/>.
+    /// type <see cref="BetaOrganizationRateLimitWebSearchGroup"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaOrganizationRateLimitWebSearch(out var value)) {
-    ///     // `value` is of type `RateLimits::BetaOrganizationRateLimitWebSearchGroup`
+    ///     // `value` is of type `BetaOrganizationRateLimitWebSearchGroup`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaOrganizationRateLimitWebSearch(
-        [NotNullWhen(true)] out RateLimits::BetaOrganizationRateLimitWebSearchGroup? value
+        [NotNullWhen(true)] out BetaOrganizationRateLimitWebSearchGroup? value
     )
     {
-        value = this.Value as RateLimits::BetaOrganizationRateLimitWebSearchGroup;
+        value = this.Value as BetaOrganizationRateLimitWebSearchGroup;
         return value != null;
     }
 
@@ -430,43 +421,43 @@ public record class Group : ModelBase
     /// <example>
     /// <code>
     /// instance.Switch(
-    ///     (RateLimits::BetaOrganizationRateLimitModelGroup value) =&gt; {...},
-    ///     (RateLimits::BetaOrganizationRateLimitBatchGroup value) =&gt; {...},
-    ///     (RateLimits::BetaOrganizationRateLimitTokenCountGroup value) =&gt; {...},
-    ///     (RateLimits::BetaOrganizationRateLimitFilesGroup value) =&gt; {...},
-    ///     (RateLimits::BetaOrganizationRateLimitSkillsGroup value) =&gt; {...},
-    ///     (RateLimits::BetaOrganizationRateLimitWebSearchGroup value) =&gt; {...}
+    ///     (BetaOrganizationRateLimitModelGroup value) =&gt; {...},
+    ///     (BetaOrganizationRateLimitBatchGroup value) =&gt; {...},
+    ///     (BetaOrganizationRateLimitTokenCountGroup value) =&gt; {...},
+    ///     (BetaOrganizationRateLimitFilesGroup value) =&gt; {...},
+    ///     (BetaOrganizationRateLimitSkillsGroup value) =&gt; {...},
+    ///     (BetaOrganizationRateLimitWebSearchGroup value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
     public void Switch(
-        System::Action<RateLimits::BetaOrganizationRateLimitModelGroup> betaOrganizationRateLimitModel,
-        System::Action<RateLimits::BetaOrganizationRateLimitBatchGroup> betaOrganizationRateLimitBatch,
-        System::Action<RateLimits::BetaOrganizationRateLimitTokenCountGroup> betaOrganizationRateLimitTokenCount,
-        System::Action<RateLimits::BetaOrganizationRateLimitFilesGroup> betaOrganizationRateLimitFiles,
-        System::Action<RateLimits::BetaOrganizationRateLimitSkillsGroup> betaOrganizationRateLimitSkills,
-        System::Action<RateLimits::BetaOrganizationRateLimitWebSearchGroup> betaOrganizationRateLimitWebSearch
+        System::Action<BetaOrganizationRateLimitModelGroup> betaOrganizationRateLimitModel,
+        System::Action<BetaOrganizationRateLimitBatchGroup> betaOrganizationRateLimitBatch,
+        System::Action<BetaOrganizationRateLimitTokenCountGroup> betaOrganizationRateLimitTokenCount,
+        System::Action<BetaOrganizationRateLimitFilesGroup> betaOrganizationRateLimitFiles,
+        System::Action<BetaOrganizationRateLimitSkillsGroup> betaOrganizationRateLimitSkills,
+        System::Action<BetaOrganizationRateLimitWebSearchGroup> betaOrganizationRateLimitWebSearch
     )
     {
         switch (this.Value)
         {
-            case RateLimits::BetaOrganizationRateLimitModelGroup value:
+            case BetaOrganizationRateLimitModelGroup value:
                 betaOrganizationRateLimitModel(value);
                 break;
-            case RateLimits::BetaOrganizationRateLimitBatchGroup value:
+            case BetaOrganizationRateLimitBatchGroup value:
                 betaOrganizationRateLimitBatch(value);
                 break;
-            case RateLimits::BetaOrganizationRateLimitTokenCountGroup value:
+            case BetaOrganizationRateLimitTokenCountGroup value:
                 betaOrganizationRateLimitTokenCount(value);
                 break;
-            case RateLimits::BetaOrganizationRateLimitFilesGroup value:
+            case BetaOrganizationRateLimitFilesGroup value:
                 betaOrganizationRateLimitFiles(value);
                 break;
-            case RateLimits::BetaOrganizationRateLimitSkillsGroup value:
+            case BetaOrganizationRateLimitSkillsGroup value:
                 betaOrganizationRateLimitSkills(value);
                 break;
-            case RateLimits::BetaOrganizationRateLimitWebSearchGroup value:
+            case BetaOrganizationRateLimitWebSearchGroup value:
                 betaOrganizationRateLimitWebSearch(value);
                 break;
             default:
@@ -489,83 +480,57 @@ public record class Group : ModelBase
     /// <example>
     /// <code>
     /// var result = instance.Match(
-    ///     (RateLimits::BetaOrganizationRateLimitModelGroup value) =&gt; {...},
-    ///     (RateLimits::BetaOrganizationRateLimitBatchGroup value) =&gt; {...},
-    ///     (RateLimits::BetaOrganizationRateLimitTokenCountGroup value) =&gt; {...},
-    ///     (RateLimits::BetaOrganizationRateLimitFilesGroup value) =&gt; {...},
-    ///     (RateLimits::BetaOrganizationRateLimitSkillsGroup value) =&gt; {...},
-    ///     (RateLimits::BetaOrganizationRateLimitWebSearchGroup value) =&gt; {...}
+    ///     (BetaOrganizationRateLimitModelGroup value) =&gt; {...},
+    ///     (BetaOrganizationRateLimitBatchGroup value) =&gt; {...},
+    ///     (BetaOrganizationRateLimitTokenCountGroup value) =&gt; {...},
+    ///     (BetaOrganizationRateLimitFilesGroup value) =&gt; {...},
+    ///     (BetaOrganizationRateLimitSkillsGroup value) =&gt; {...},
+    ///     (BetaOrganizationRateLimitWebSearchGroup value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
     public T Match<T>(
+        System::Func<BetaOrganizationRateLimitModelGroup, T> betaOrganizationRateLimitModel,
+        System::Func<BetaOrganizationRateLimitBatchGroup, T> betaOrganizationRateLimitBatch,
         System::Func<
-            RateLimits::BetaOrganizationRateLimitModelGroup,
-            T
-        > betaOrganizationRateLimitModel,
-        System::Func<
-            RateLimits::BetaOrganizationRateLimitBatchGroup,
-            T
-        > betaOrganizationRateLimitBatch,
-        System::Func<
-            RateLimits::BetaOrganizationRateLimitTokenCountGroup,
+            BetaOrganizationRateLimitTokenCountGroup,
             T
         > betaOrganizationRateLimitTokenCount,
-        System::Func<
-            RateLimits::BetaOrganizationRateLimitFilesGroup,
-            T
-        > betaOrganizationRateLimitFiles,
-        System::Func<
-            RateLimits::BetaOrganizationRateLimitSkillsGroup,
-            T
-        > betaOrganizationRateLimitSkills,
-        System::Func<
-            RateLimits::BetaOrganizationRateLimitWebSearchGroup,
-            T
-        > betaOrganizationRateLimitWebSearch
+        System::Func<BetaOrganizationRateLimitFilesGroup, T> betaOrganizationRateLimitFiles,
+        System::Func<BetaOrganizationRateLimitSkillsGroup, T> betaOrganizationRateLimitSkills,
+        System::Func<BetaOrganizationRateLimitWebSearchGroup, T> betaOrganizationRateLimitWebSearch
     )
     {
         return this.Value switch
         {
-            RateLimits::BetaOrganizationRateLimitModelGroup value => betaOrganizationRateLimitModel(
+            BetaOrganizationRateLimitModelGroup value => betaOrganizationRateLimitModel(value),
+            BetaOrganizationRateLimitBatchGroup value => betaOrganizationRateLimitBatch(value),
+            BetaOrganizationRateLimitTokenCountGroup value => betaOrganizationRateLimitTokenCount(
                 value
             ),
-            RateLimits::BetaOrganizationRateLimitBatchGroup value => betaOrganizationRateLimitBatch(
+            BetaOrganizationRateLimitFilesGroup value => betaOrganizationRateLimitFiles(value),
+            BetaOrganizationRateLimitSkillsGroup value => betaOrganizationRateLimitSkills(value),
+            BetaOrganizationRateLimitWebSearchGroup value => betaOrganizationRateLimitWebSearch(
                 value
             ),
-            RateLimits::BetaOrganizationRateLimitTokenCountGroup value =>
-                betaOrganizationRateLimitTokenCount(value),
-            RateLimits::BetaOrganizationRateLimitFilesGroup value => betaOrganizationRateLimitFiles(
-                value
-            ),
-            RateLimits::BetaOrganizationRateLimitSkillsGroup value =>
-                betaOrganizationRateLimitSkills(value),
-            RateLimits::BetaOrganizationRateLimitWebSearchGroup value =>
-                betaOrganizationRateLimitWebSearch(value),
             _ => throw new AnthropicInvalidDataException("Data did not match any variant of Group"),
         };
     }
 
-    public static implicit operator Group(RateLimits::BetaOrganizationRateLimitModelGroup value) =>
+    public static implicit operator Group(BetaOrganizationRateLimitModelGroup value) => new(value);
+
+    public static implicit operator Group(BetaOrganizationRateLimitBatchGroup value) => new(value);
+
+    public static implicit operator Group(BetaOrganizationRateLimitTokenCountGroup value) =>
         new(value);
 
-    public static implicit operator Group(RateLimits::BetaOrganizationRateLimitBatchGroup value) =>
+    public static implicit operator Group(BetaOrganizationRateLimitFilesGroup value) => new(value);
+
+    public static implicit operator Group(BetaOrganizationRateLimitSkillsGroup value) => new(value);
+
+    public static implicit operator Group(BetaOrganizationRateLimitWebSearchGroup value) =>
         new(value);
-
-    public static implicit operator Group(
-        RateLimits::BetaOrganizationRateLimitTokenCountGroup value
-    ) => new(value);
-
-    public static implicit operator Group(RateLimits::BetaOrganizationRateLimitFilesGroup value) =>
-        new(value);
-
-    public static implicit operator Group(RateLimits::BetaOrganizationRateLimitSkillsGroup value) =>
-        new(value);
-
-    public static implicit operator Group(
-        RateLimits::BetaOrganizationRateLimitWebSearchGroup value
-    ) => new(value);
 
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
@@ -618,12 +583,12 @@ public record class Group : ModelBase
     {
         return this.Value switch
         {
-            RateLimits::BetaOrganizationRateLimitModelGroup _ => 0,
-            RateLimits::BetaOrganizationRateLimitBatchGroup _ => 1,
-            RateLimits::BetaOrganizationRateLimitTokenCountGroup _ => 2,
-            RateLimits::BetaOrganizationRateLimitFilesGroup _ => 3,
-            RateLimits::BetaOrganizationRateLimitSkillsGroup _ => 4,
-            RateLimits::BetaOrganizationRateLimitWebSearchGroup _ => 5,
+            BetaOrganizationRateLimitModelGroup _ => 0,
+            BetaOrganizationRateLimitBatchGroup _ => 1,
+            BetaOrganizationRateLimitTokenCountGroup _ => 2,
+            BetaOrganizationRateLimitFilesGroup _ => 3,
+            BetaOrganizationRateLimitSkillsGroup _ => 4,
+            BetaOrganizationRateLimitWebSearchGroup _ => 5,
             _ => -1,
         };
     }
@@ -655,7 +620,7 @@ sealed class GroupConverter : JsonConverter<Group>
                 try
                 {
                     var deserialized =
-                        JsonSerializer.Deserialize<RateLimits::BetaOrganizationRateLimitModelGroup>(
+                        JsonSerializer.Deserialize<BetaOrganizationRateLimitModelGroup>(
                             element,
                             options
                         );
@@ -676,7 +641,7 @@ sealed class GroupConverter : JsonConverter<Group>
                 try
                 {
                     var deserialized =
-                        JsonSerializer.Deserialize<RateLimits::BetaOrganizationRateLimitBatchGroup>(
+                        JsonSerializer.Deserialize<BetaOrganizationRateLimitBatchGroup>(
                             element,
                             options
                         );
@@ -697,7 +662,7 @@ sealed class GroupConverter : JsonConverter<Group>
                 try
                 {
                     var deserialized =
-                        JsonSerializer.Deserialize<RateLimits::BetaOrganizationRateLimitTokenCountGroup>(
+                        JsonSerializer.Deserialize<BetaOrganizationRateLimitTokenCountGroup>(
                             element,
                             options
                         );
@@ -718,7 +683,7 @@ sealed class GroupConverter : JsonConverter<Group>
                 try
                 {
                     var deserialized =
-                        JsonSerializer.Deserialize<RateLimits::BetaOrganizationRateLimitFilesGroup>(
+                        JsonSerializer.Deserialize<BetaOrganizationRateLimitFilesGroup>(
                             element,
                             options
                         );
@@ -739,7 +704,7 @@ sealed class GroupConverter : JsonConverter<Group>
                 try
                 {
                     var deserialized =
-                        JsonSerializer.Deserialize<RateLimits::BetaOrganizationRateLimitSkillsGroup>(
+                        JsonSerializer.Deserialize<BetaOrganizationRateLimitSkillsGroup>(
                             element,
                             options
                         );
@@ -760,7 +725,7 @@ sealed class GroupConverter : JsonConverter<Group>
                 try
                 {
                     var deserialized =
-                        JsonSerializer.Deserialize<RateLimits::BetaOrganizationRateLimitWebSearchGroup>(
+                        JsonSerializer.Deserialize<BetaOrganizationRateLimitWebSearchGroup>(
                             element,
                             options
                         );

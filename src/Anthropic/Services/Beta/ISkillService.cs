@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Anthropic.Core;
 using Anthropic.Models;
 using Anthropic.Models.Beta.Skills;
+using Anthropic.Models.Files;
 using Anthropic.Services.Beta.Skills;
 
 namespace Anthropic.Services.Beta;
@@ -37,6 +38,7 @@ public interface ISkillService
     /// <exception cref="AnthropicCmekKeyDisabledException"/>
     /// <exception cref="AnthropicCmekKeyNetworkBlockedException"/>
     /// <exception cref="AnthropicOrganizationOnHoldException"/>
+    /// <exception cref="AnthropicStorageQuotaExceededException"/>
     /// <exception cref="AnthropicCmekContextUnavailableException"/>
     Task<BetaSkill> Create(
         SkillCreateParams parameters,

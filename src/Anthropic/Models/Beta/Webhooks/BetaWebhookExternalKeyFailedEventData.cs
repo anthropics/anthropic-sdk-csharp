@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -17,8 +18,11 @@ namespace Anthropic.Models.Beta.Webhooks;
 public sealed record class BetaWebhookExternalKeyFailedEventData : JsonModel
 {
     /// <summary>
-    /// ID (`ekey_...`) of the external key that stopped working or works again.
+    /// ID of the resource named by the prefix of `type`.
     /// </summary>
+    [Obsolete(
+        "Use the field named for the event's resource instead, such as `session_id` on a session event."
+    )]
     public required string ID
     {
         get
@@ -27,6 +31,19 @@ public sealed record class BetaWebhookExternalKeyFailedEventData : JsonModel
             return this._rawData.GetNotNullClass<string>("id");
         }
         init { this._rawData.Set("id", value); }
+    }
+
+    /// <summary>
+    /// ID (`ekey_...`) of the external key that stopped working or works again.
+    /// </summary>
+    public required string ExternalKeyID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("external_key_id");
+        }
+        init { this._rawData.Set("external_key_id", value); }
     }
 
     public required string OrganizationID
@@ -53,6 +70,7 @@ public sealed record class BetaWebhookExternalKeyFailedEventData : JsonModel
     public override void Validate()
     {
         _ = this.ID;
+        _ = this.ExternalKeyID;
         _ = this.OrganizationID;
         if (
             !JsonElement.DeepEquals(
@@ -65,6 +83,7 @@ public sealed record class BetaWebhookExternalKeyFailedEventData : JsonModel
         }
     }
 
+    [Obsolete("Required properties are deprecated: id")]
     public BetaWebhookExternalKeyFailedEventData()
     {
         this.Type = JsonSerializer.SerializeToElement("external_key.failed");
@@ -72,12 +91,14 @@ public sealed record class BetaWebhookExternalKeyFailedEventData : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
+    [Obsolete("Required properties are deprecated: id")]
     public BetaWebhookExternalKeyFailedEventData(
         BetaWebhookExternalKeyFailedEventData betaWebhookExternalKeyFailedEventData
     )
         : base(betaWebhookExternalKeyFailedEventData) { }
 #pragma warning restore CS8618
 
+    [Obsolete("Required properties are deprecated: id")]
     public BetaWebhookExternalKeyFailedEventData(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
@@ -86,6 +107,7 @@ public sealed record class BetaWebhookExternalKeyFailedEventData : JsonModel
     }
 
 #pragma warning disable CS8618
+    [Obsolete("Required properties are deprecated: id")]
     [SetsRequiredMembers]
     BetaWebhookExternalKeyFailedEventData(FrozenDictionary<string, JsonElement> rawData)
     {

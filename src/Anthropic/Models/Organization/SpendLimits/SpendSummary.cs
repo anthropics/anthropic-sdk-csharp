@@ -42,6 +42,21 @@ public sealed record class SpendSummary : JsonModel
     }
 
     /// <summary>
+    /// The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless
+    /// `source` is the member's own per-user limit (type `user`) and that limit
+    /// has an automatic raise.
+    /// </summary>
+    public required SpendLimitAutoRaise? AutoRaise
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<SpendLimitAutoRaise>("auto_raise");
+        }
+        init { this._rawData.Set("auto_raise", value); }
+    }
+
+    /// <summary>
     /// ISO 4217 code of the organization's billing currency; the unit for `amount`
     /// and `period_to_date_spend`.
     /// </summary>
@@ -119,6 +134,7 @@ public sealed record class SpendSummary : JsonModel
     {
         this.Actor.Validate();
         _ = this.Amount;
+        this.AutoRaise?.Validate();
         _ = this.Currency;
         this.Period.Validate();
         _ = this.PeriodToDateSpend;

@@ -6,11 +6,11 @@ namespace Anthropic.Services;
 
 internal static class MessageServiceHelpers
 {
-    private static readonly HashSet<string> ModelsToWarnWithThinkingEnabled = new()
-    {
+    private static readonly HashSet<string> ModelsToWarnWithThinkingEnabled =
+    [
         "claude-opus-4-6",
         "claude-mythos-preview",
-    };
+    ];
 
     internal static void WarnIfDeprecatedThinkingConfig(MessageCreateParams parameters)
     {

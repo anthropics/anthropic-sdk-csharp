@@ -35,7 +35,7 @@ public class BetaClaudeCodeRbacGroupDefaultManagedSettingsTest : TestBase
         {
             Assert.True(model.Settings.TryGetValue(item.Key, out var value));
 
-            Assert.True(JsonElement.DeepEquals(value, model.Settings[item.Key]));
+            Assert.True(JsonElement.DeepEquals(item.Value, value));
         }
         Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
         Assert.Equal(expectedUpdatedAt, model.UpdatedAt);
@@ -98,7 +98,7 @@ public class BetaClaudeCodeRbacGroupDefaultManagedSettingsTest : TestBase
         {
             Assert.True(deserialized.Settings.TryGetValue(item.Key, out var value));
 
-            Assert.True(JsonElement.DeepEquals(value, deserialized.Settings[item.Key]));
+            Assert.True(JsonElement.DeepEquals(item.Value, value));
         }
         Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));
         Assert.Equal(expectedUpdatedAt, deserialized.UpdatedAt);

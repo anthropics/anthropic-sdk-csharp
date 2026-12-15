@@ -76,7 +76,7 @@ public class BetaWorkspaceTest : TestBase
         {
             Assert.True(model.Tags.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, model.Tags[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
         Assert.Equal(expectedUserProfileID, model.UserProfileID);
@@ -195,7 +195,7 @@ public class BetaWorkspaceTest : TestBase
         {
             Assert.True(deserialized.Tags.TryGetValue(item.Key, out var value));
 
-            Assert.Equal(value, deserialized.Tags[item.Key]);
+            Assert.Equal(item.Value, value);
         }
         Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));
         Assert.Equal(expectedUserProfileID, deserialized.UserProfileID);

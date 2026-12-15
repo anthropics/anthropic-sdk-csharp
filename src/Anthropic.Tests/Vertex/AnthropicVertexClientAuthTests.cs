@@ -104,7 +104,7 @@ public class AnthropicVertexClientAuthTests : IDisposable
         IAnthropicClient client = new AnthropicVertexClient(new FakeVertexCredentials())
         {
             HttpClient = new HttpClient(handlerMock.Object),
-            Handlers = new List<DelegatingHandler>(),
+            Handlers = [],
         };
         if (freshOptions)
         {

@@ -134,14 +134,12 @@ public record class ThreadSendParams : ParamsBase
     /// <summary>
     /// Container identifier for reuse across requests.
     /// </summary>
-    public global::Anthropic.Models.Beta.Messages.Container? Container
+    public Container? Container
     {
         get
         {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<global::Anthropic.Models.Beta.Messages.Container>(
-                "container"
-            );
+            return this._rawBodyData.GetNullableClass<Container>("container");
         }
         init { this._rawBodyData.Set("container", value); }
     }
@@ -301,14 +299,12 @@ public record class ThreadSendParams : ParamsBase
     /// See [service-tiers](https://platform.claude.com/docs/en/api/service-tiers)
     /// for details.</para>
     /// </summary>
-    public ApiEnum<string, global::Anthropic.Models.Beta.Messages.ServiceTier>? ServiceTier
+    public ApiEnum<string, ServiceTier>? ServiceTier
     {
         get
         {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<
-                ApiEnum<string, global::Anthropic.Models.Beta.Messages.ServiceTier>
-            >("service_tier");
+            return this._rawBodyData.GetNullableClass<ApiEnum<string, ServiceTier>>("service_tier");
         }
         init
         {
@@ -329,14 +325,12 @@ public record class ThreadSendParams : ParamsBase
     /// is `"fast"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode)
     /// for which models.</para>
     /// </summary>
-    public ApiEnum<string, global::Anthropic.Models.Beta.Messages.Speed>? Speed
+    public ApiEnum<string, Speed>? Speed
     {
         get
         {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<
-                ApiEnum<string, global::Anthropic.Models.Beta.Messages.Speed>
-            >("speed");
+            return this._rawBodyData.GetNullableClass<ApiEnum<string, Speed>>("speed");
         }
         init { this._rawBodyData.Set("speed", value); }
     }
@@ -381,14 +375,12 @@ public record class ThreadSendParams : ParamsBase
     /// <para>A system prompt is a way of providing context and instructions to Claude,
     /// such as specifying a particular goal or role. See our [guide to system prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role).</para>
     /// </summary>
-    public global::Anthropic.Models.Beta.Messages.MessageCreateParamsSystem? System
+    public MessageCreateParamsSystem? System
     {
         get
         {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<global::Anthropic.Models.Beta.Messages.MessageCreateParamsSystem>(
-                "system"
-            );
+            return this._rawBodyData.GetNullableClass<MessageCreateParamsSystem>("system");
         }
         init
         {

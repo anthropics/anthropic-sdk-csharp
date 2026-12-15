@@ -99,16 +99,25 @@ internal sealed class AwsAdaptationHandler : DelegatingHandler
                 .ConfigureAwait(false);
         }
 
-        var bodyStream = new MemoryStream(bodyBytes);
-        var newContent = new StreamContent(bodyStream);
-        // Content-Type and Content-Length are content headers per the HTTP spec and must be
-        // set on Content.Headers (HttpClient may strip or reject them on request headers).
-        if (originalContentType != null)
+        // .NET Framework refuses to send a GET that has content, even empty content. Other methods
+        // get empty content, because .NET resends a request without content if the server closes
+        // the connection without a reply, and a resent POST can run twice.
+        if (requestMessage.Content != null || requestMessage.Method != HttpMethod.Get)
         {
-            newContent.Headers.TryAddWithoutValidation("Content-Type", originalContentType);
+            var bodyStream = new MemoryStream(bodyBytes);
+            var newContent = new StreamContent(bodyStream);
+            // Content-Type and Content-Length are content headers per the HTTP spec and must be
+            // set on Content.Headers (HttpClient may strip or reject them on request headers).
+            if (originalContentType != null)
+            {
+                newContent.Headers.TryAddWithoutValidation("Content-Type", originalContentType);
+            }
+            newContent.Headers.TryAddWithoutValidation(
+                "Content-Length",
+                bodyBytes.Length.ToString()
+            );
+            requestMessage.Content = newContent;
         }
-        newContent.Headers.TryAddWithoutValidation("Content-Length", bodyBytes.Length.ToString());
-        requestMessage.Content = newContent;
 
         var payloadHash = AwsSigner.CalculateHash(bodyBytes);
 
@@ -142,7 +151,11 @@ internal sealed class AwsAdaptationHandler : DelegatingHandler
                 // The trace-context headers stay unsigned: an HTTP instrumentation may
                 // replace them after signing.
                 Headers = TraceContextHeaders
-                    .Signed(requestMessage.Headers.Concat(requestMessage.Content.Headers))
+                    .Signed(
+                        requestMessage.Headers.Concat(
+                            requestMessage.Content?.Headers.AsEnumerable() ?? []
+                        )
+                    )
                     // User-Agent stays unsigned: .NET joins its values with a space, not ", ".
                     .Where(e => !e.Key.Equals("User-Agent", StringComparison.OrdinalIgnoreCase))
                     .ToDictionary(

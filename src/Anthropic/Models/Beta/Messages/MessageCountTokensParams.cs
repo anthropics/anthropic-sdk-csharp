@@ -7,7 +7,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Anthropic.Core;
 using Anthropic.Exceptions;
-using Messages = Anthropic.Models.Messages;
+using Anthropic.Models.Messages;
 using System = System;
 
 namespace Anthropic.Models.Beta.Messages;
@@ -107,12 +107,12 @@ public record class MessageCountTokensParams : ParamsBase
     /// <para>See [models](https://docs.anthropic.com/en/docs/models-overview) for
     /// additional details and options.</para>
     /// </summary>
-    public required ApiEnum<string, Messages::Model> Model
+    public required ApiEnum<string, Model> Model
     {
         get
         {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNotNullClass<ApiEnum<string, Messages::Model>>("model");
+            return this._rawBodyData.GetNotNullClass<ApiEnum<string, Model>>("model");
         }
         init { this._rawBodyData.Set("model", value); }
     }

@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text.Json;
+using System.Threading;
+using System.Threading.Tasks;
 using Anthropic.Core;
 using Anthropic.Exceptions;
 using Anthropic.Helpers;
@@ -81,10 +84,44 @@ public class BetaManagedAgentsEventAggregatorTest
         );
     }
 
+    static Events::BetaManagedAgentsStreamSessionEvents EventDeltaWithContent(
+        string eventID,
+        string content,
+        long index = 0
+    )
+    {
+        return SseEvent(
+            $$$"""{"type":"event_delta","event_id":"{{{eventID}}}","delta":{"type":"content_delta","index":{{{index}}},"content":{{{content}}}}}"""
+        );
+    }
+
+    static Events::BetaManagedAgentsStreamSessionEvents AgentMessage(string eventID, string text)
+    {
+        return SseEvent(
+            $$$$"""{"type":"agent.message","id":"{{{{eventID}}}}","processed_at":"2024-01-01T00:00:00Z","content":[{"type":"text","text":"{{{{text}}}}"}]}"""
+        );
+    }
+
+    static Events::BetaManagedAgentsStreamSessionEvents ModelRequestEnd()
+    {
+        return SseEvent(
+            """{"type":"span.model_request_end","id":"sevt_2","model_request_start_id":"sevt_1","is_error":true,"processed_at":"2024-01-01T00:00:00Z"}"""
+        );
+    }
+
     static string TextOf(Events::BetaManagedAgentsAgentMessageEventContent content)
     {
         Assert.True(content.TryPickBetaManagedAgentsTextBlock(out var textBlock));
         return textBlock.Text;
+    }
+
+    static void AssertJson(string expectedJson, JsonElement actual)
+    {
+        using var expected = JsonDocument.Parse(expectedJson);
+        Assert.True(
+            JsonElement.DeepEquals(expected.RootElement, actual),
+            $"Expected {expectedJson} but got {actual.GetRawText()}"
+        );
     }
 
     static BetaManagedAgentsEventAggregator Aggregate(
@@ -266,6 +303,10 @@ public class BetaManagedAgentsEventAggregatorTest
         Assert.Throws<AnthropicInvalidDataException>(() =>
             aggregator.Aggregate(EventDelta("evt_1", "y", -1))
         );
+
+        Assert.Empty(aggregator.AgentMessages["evt_1"].Content);
+        aggregator.Aggregate(EventDelta("evt_1", "z", 0));
+        Assert.Equal("z", aggregator.GetAgentMessageText("evt_1"));
     }
 
     [Fact]
@@ -302,7 +343,7 @@ public class BetaManagedAgentsEventAggregatorTest
         );
 
         var stored = Assert.Contains("evt_1", aggregator.AgentMessages);
-        Assert.Equal(canonicalEvent, stored);
+        Assert.Same(canonicalEvent, stored);
         Assert.Single(stored.Content);
         Assert.Equal("final", aggregator.GetAgentMessageText("evt_1"));
     }
@@ -371,7 +412,8 @@ public class BetaManagedAgentsEventAggregatorTest
             """{"type":"event_delta","event_id":"evt_1","delta":{"type":"content_delta","index":0,"content":{"type":"text","text":"lo"}}}"""
         );
 
-        Assert.Single(aggregator.AgentMessages);
+        var message = Assert.Single(aggregator.AgentMessages).Value;
+        Assert.Equal("Hello", TextOf(Assert.Single(message.Content)));
         Assert.Equal("Hello", aggregator.GetAgentMessageText("evt_1"));
     }
 
@@ -456,5 +498,284 @@ public class BetaManagedAgentsEventAggregatorTest
 
         string[] expected = ["evt_c", "evt_a", "evt_b"];
         Assert.Equal(expected, aggregator.AgentMessages.Keys);
+    }
+
+    [Fact]
+    public void HeldSnapshotAndItsCopyNeverChange()
+    {
+        var aggregator = Aggregate(EventStart("evt_1"), EventDelta("evt_1", "Hel", 0));
+        var held = aggregator.AgentMessages["evt_1"];
+        var copy = held with { ID = "copy" };
+
+        aggregator.Aggregate(EventDelta("evt_1", "lo", 0));
+        Assert.Equal("Hello", TextOf(Assert.Single(aggregator.AgentMessages["evt_1"].Content)));
+        aggregator.Aggregate(EventDelta("evt_1", "World", 1));
+        aggregator.Aggregate(AgentMessage("evt_1", "complete"));
+
+        Assert.Equal("evt_1", held.ID);
+        Assert.Equal("Hel", TextOf(Assert.Single(held.Content)));
+        Assert.Equal("Hel", TextOf(Assert.Single(copy.Content)));
+        Assert.Equal("evt_1", Assert.Single(aggregator.AgentMessages).Key);
+    }
+
+    [Fact]
+    public void ReadsWithNoEventBetweenThemReturnTheSameSnapshot()
+    {
+        var aggregator = Aggregate(EventStart("evt_1"), EventDelta("evt_1", "Hel", 0));
+        var snapshot = aggregator.AgentMessages["evt_1"];
+
+        Assert.Same(snapshot, aggregator.AgentMessages["evt_1"]);
+        Assert.True(aggregator.AgentMessages.TryGetValue("evt_1", out var found));
+        Assert.Same(snapshot, found);
+        Assert.Same(snapshot, Assert.Single(aggregator.AgentMessages.Values));
+        Assert.Same(snapshot, Assert.Single(aggregator.AgentMessages).Value);
+
+        aggregator.Aggregate(EventDelta("evt_2", "ignored", 0));
+        Assert.Same(snapshot, aggregator.AgentMessages["evt_1"]);
+
+        aggregator.Aggregate(EventDelta("evt_1", "lo", 0));
+        Assert.NotSame(snapshot, aggregator.AgentMessages["evt_1"]);
+    }
+
+    [Fact]
+    public void DeltaToOneBlockKeepsTheOtherBlocksObjects()
+    {
+        var aggregator = Aggregate(
+            EventStart("evt_1"),
+            EventDelta("evt_1", "Hel", 0),
+            EventDelta("evt_1", "lo", 0),
+            EventDelta("evt_1", "Wor", 1)
+        );
+        var before = aggregator.AgentMessages["evt_1"].Content;
+
+        aggregator.Aggregate(EventDelta("evt_1", "ld", 1));
+
+        var after = aggregator.AgentMessages["evt_1"].Content;
+        Assert.Same(before[0], after[0]);
+        Assert.Equal("Wor", TextOf(before[1]));
+        Assert.Equal("World", TextOf(after[1]));
+    }
+
+    [Fact]
+    public void AgentMessagesIsALiveView()
+    {
+        BetaManagedAgentsEventAggregator aggregator = new();
+        var view = aggregator.AgentMessages;
+        var keys = view.Keys;
+        var values = view.Values;
+
+        aggregator.Aggregate(EventStart("evt_1"));
+        aggregator.Aggregate(EventDelta("evt_1", "partial", 0));
+
+        Assert.Same(view, aggregator.AgentMessages);
+        Assert.Same(values, view.Values);
+        Assert.True(view.ContainsKey("evt_1"));
+        Assert.True(view.TryGetValue("evt_1", out var preview));
+        Assert.Equal("partial", TextOf(Assert.Single(preview.Content)));
+        Assert.False(view.ContainsKey("evt_2"));
+        Assert.False(view.TryGetValue("evt_2", out _));
+        Assert.Throws<KeyNotFoundException>(() => view["evt_2"]);
+
+        aggregator.Aggregate(AgentMessage("evt_1", "complete"));
+        aggregator.Aggregate(EventStart("evt_2"));
+        aggregator.Aggregate(EventDelta("evt_2", "open", 0));
+
+        Assert.Equal(2, view.Count);
+        Assert.Equal(["evt_1", "evt_2"], keys);
+        Assert.Equal(["evt_1", "evt_2"], view.Select(entry => entry.Key));
+        Assert.Equal(["complete", "open"], values.Select(message => TextOf(message.Content[0])));
+
+        aggregator.Aggregate(ModelRequestEnd());
+
+        Assert.Equal(["evt_1"], keys);
+        Assert.Equal("complete", TextOf(Assert.Single(values).Content[0]));
+        Assert.False(view.ContainsKey("evt_2"));
+
+        aggregator.Aggregate(EventStart("evt_2"));
+
+        Assert.Equal(["evt_1", "evt_2"], keys);
+        Assert.Empty(view["evt_2"].Content);
+    }
+
+    [Fact]
+    public void RestartResetsAnOpenPreviewInPlace()
+    {
+        var aggregator = Aggregate(
+            EventStart("evt_a"),
+            EventDelta("evt_a", "old", 0),
+            EventStart("evt_b"),
+            EventStart("evt_a"),
+            EventDelta("evt_a", "new", 0)
+        );
+
+        Assert.Equal(["evt_a", "evt_b"], aggregator.AgentMessages.Keys);
+        Assert.Equal("new", TextOf(Assert.Single(aggregator.AgentMessages["evt_a"].Content)));
+        Assert.Equal("new", aggregator.GetAgentMessageText("evt_a"));
+    }
+
+    [Fact]
+    public void InterleavedDeltasLandInTheirOwnMessageAndBlock()
+    {
+        var aggregator = Aggregate(
+            EventStart("evt_a"),
+            EventStart("evt_b"),
+            EventDelta("evt_a", "a0", 0),
+            EventDelta("evt_b", "b0", 0),
+            EventDelta("evt_a", "A1", 1),
+            EventDelta("evt_b", "+b0", 0),
+            EventDelta("evt_a", "+a0", 0),
+            EventDelta("evt_a", "+A1", 1)
+        );
+
+        Assert.Equal(["a0+a0", "A1+A1"], aggregator.AgentMessages["evt_a"].Content.Select(TextOf));
+        Assert.Equal("a0+a0A1+A1", aggregator.GetAgentMessageText("evt_a"));
+        Assert.Equal("b0+b0", aggregator.GetAgentMessageText("evt_b"));
+    }
+
+    [Fact]
+    public void PreviewEqualsTheSameMessageBuiltByHand()
+    {
+        var aggregator = Aggregate(
+            EventStart("evt_1"),
+            EventDelta("evt_1", """He said \"hi\"\n""", 0),
+            EventDelta("evt_1", "é <&>", 0),
+            EventDelta("evt_1", "second", 1)
+        );
+
+        Events::BetaManagedAgentsAgentMessageEvent expected = new()
+        {
+            ID = "evt_1",
+            Content =
+            [
+                new Events::BetaManagedAgentsTextBlock("He said \"hi\"\né <&>"),
+                new Events::BetaManagedAgentsTextBlock("second"),
+            ],
+            ProcessedAt = default,
+        };
+        Assert.Equal(expected, aggregator.AgentMessages["evt_1"]);
+        Assert.Equal(
+            JsonSerializer.Serialize(expected, ModelBase.SerializerOptions),
+            JsonSerializer.Serialize(aggregator.AgentMessages["evt_1"], ModelBase.SerializerOptions)
+        );
+    }
+
+    [Fact]
+    public void FirstFragmentsOtherFieldsAreKept()
+    {
+        var aggregator = Aggregate(
+            EventStart("evt_1"),
+            EventDeltaWithContent("evt_1", """{"type":"text","text":"x","future":{"k":1}}"""),
+            EventDeltaWithContent("evt_1", """{"type":"text","text":"y","other":2}""")
+        );
+
+        AssertJson(
+            """{"type":"text","text":"xy","future":{"k":1}}""",
+            Assert.Single(aggregator.AgentMessages["evt_1"].Content).Json
+        );
+    }
+
+    // This records what callers see today. Aggregate's doc comment promises the exception for the
+    // malformed fragment itself, and a fix for that changes this test.
+    [Theory]
+    [InlineData("""{"type":"text"}""")]
+    [InlineData("""{"type":"text","text":null}""")]
+    [InlineData("""{"type":"text","text":5}""")]
+    public void MalformedFirstFragmentIsKeptAndFailsWhenItsTextIsRead(string content)
+    {
+        var aggregator = Aggregate(EventStart("evt_1"), EventDeltaWithContent("evt_1", content));
+
+        Assert.Throws<AnthropicInvalidDataException>(() =>
+            aggregator.TryGetAgentMessageText("evt_1")
+        );
+        Assert.Throws<AnthropicInvalidDataException>(() =>
+            aggregator.Aggregate(EventDelta("evt_1", "x", 0))
+        );
+        AssertJson(content, Assert.Single(aggregator.AgentMessages["evt_1"].Content).Json);
+    }
+
+    [Theory]
+    [InlineData(0, """{"type":"text"}""", typeof(AnthropicInvalidDataException))]
+    [InlineData(0, """{"type":"text","text":null}""", typeof(AnthropicInvalidDataException))]
+    [InlineData(0, """{"type":"text","text":5}""", typeof(AnthropicInvalidDataException))]
+    [InlineData(0, "\"text\"", typeof(AnthropicInvalidDataException))]
+    // Half a surrogate pair parses but can't be written again. The type is what callers see today:
+    // Aggregate's doc comment promises AnthropicInvalidDataException, and a fix changes this row.
+    [InlineData(1, """{"type":"text","text":"\ud83d"}""", typeof(JsonException))]
+    public void FragmentThatThrowsLeavesTheStateIntact(int index, string content, Type exception)
+    {
+        var aggregator = Aggregate(EventStart("evt_1"), EventDelta("evt_1", "x", 0));
+        var before = aggregator.AgentMessages["evt_1"];
+
+        Assert.Throws(
+            exception,
+            () => aggregator.Aggregate(EventDeltaWithContent("evt_1", content, index))
+        );
+
+        Assert.Same(before, aggregator.AgentMessages["evt_1"]);
+        aggregator.Aggregate(EventDelta("evt_1", "y", 0));
+        Assert.Equal("xy", aggregator.GetAgentMessageText("evt_1"));
+    }
+
+    static void Meet(Barrier barrier)
+    {
+        Assert.True(
+            barrier.SignalAndWait(TimeSpan.FromSeconds(30), TestContext.Current.CancellationToken)
+        );
+    }
+
+    // The class isn't thread-safe, but a caller that redraws an open preview from another thread
+    // has always been given whole texts, so a change shouldn't take that away unnoticed.
+    [Fact]
+    public async Task ReadersOnOtherThreadsSeeWholeTextsWhileDeltasArrive()
+    {
+        var fragments = Enumerable.Range(0, 1000).Select(i => $"[{i:D4}]").ToArray();
+        var full = string.Concat(fragments);
+        var aggregator = Aggregate(EventStart("evt_1"));
+        Func<string>[] reads =
+        [
+            () => aggregator.GetAgentMessageText("evt_1"),
+            () => string.Concat(aggregator.AgentMessages["evt_1"].Content.Select(TextOf)),
+        ];
+        using Barrier started = new(reads.Length + 1);
+        var done = false;
+
+        // Threads of their own, because they wait at a barrier and a busy pool could hold one back.
+        var readers = reads
+            .Select(read =>
+                Task.Factory.StartNew(
+                    () =>
+                    {
+                        var longest = read().Length;
+                        Meet(started);
+                        while (!Volatile.Read(ref done))
+                        {
+                            var text = read();
+                            Assert.StartsWith(text, full, StringComparison.Ordinal);
+                            Assert.Equal(0, text.Length % fragments[0].Length);
+                            Assert.True(text.Length >= longest);
+                            longest = text.Length;
+                        }
+                    },
+                    TestContext.Current.CancellationToken,
+                    TaskCreationOptions.LongRunning,
+                    TaskScheduler.Default
+                )
+            )
+            .ToArray();
+        try
+        {
+            Meet(started);
+            foreach (var fragment in fragments)
+            {
+                aggregator.Aggregate(EventDelta("evt_1", fragment, 0));
+            }
+        }
+        finally
+        {
+            Volatile.Write(ref done, true);
+        }
+
+        await Task.WhenAll(readers);
+        Assert.Equal(full, aggregator.GetAgentMessageText("evt_1"));
     }
 }

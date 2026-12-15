@@ -38,7 +38,7 @@ public class JwksInlineTest : TestBase
             {
                 Assert.True(model.Keys[i].TryGetValue(item.Key, out var value));
 
-                Assert.True(JsonElement.DeepEquals(value, model.Keys[i][item.Key]));
+                Assert.True(JsonElement.DeepEquals(item.Value, value));
             }
         }
         Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
@@ -105,7 +105,7 @@ public class JwksInlineTest : TestBase
             {
                 Assert.True(deserialized.Keys[i].TryGetValue(item.Key, out var value));
 
-                Assert.True(JsonElement.DeepEquals(value, deserialized.Keys[i][item.Key]));
+                Assert.True(JsonElement.DeepEquals(item.Value, value));
             }
         }
         Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));

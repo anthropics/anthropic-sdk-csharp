@@ -11,8 +11,8 @@ using Anthropic.Services.Beta.Organization.ClaudeTag.Bundles;
 namespace Anthropic.Models.Beta.Organization.ClaudeTag.Bundles.Repositories;
 
 /// <summary>
-/// Get the GitHub repositories a Bundle grants Claude read and write access to, by
-/// their current names. Read-only access, access to a personal account's repositories,
+/// Get the GitHub repositories a Bundle grants Claude write access or read-only
+/// access to, by their current names. Access to a personal account's repositories
 /// and access that Claude's GitHub App cannot use now are not returned.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with

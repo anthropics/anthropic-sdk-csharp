@@ -14,6 +14,7 @@ public class BetaProjectTagKeyTest : TestBase
         {
             ID = "id",
             AllowAnyValue = true,
+            AllowOnChatsAndSessions = true,
             ArchivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Key = "key",
@@ -21,6 +22,7 @@ public class BetaProjectTagKeyTest : TestBase
 
         string expectedID = "id";
         bool expectedAllowAnyValue = true;
+        bool expectedAllowOnChatsAndSessions = true;
         DateTimeOffset expectedArchivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedKey = "key";
@@ -28,6 +30,7 @@ public class BetaProjectTagKeyTest : TestBase
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedAllowAnyValue, model.AllowAnyValue);
+        Assert.Equal(expectedAllowOnChatsAndSessions, model.AllowOnChatsAndSessions);
         Assert.Equal(expectedArchivedAt, model.ArchivedAt);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedKey, model.Key);
@@ -41,6 +44,7 @@ public class BetaProjectTagKeyTest : TestBase
         {
             ID = "id",
             AllowAnyValue = true,
+            AllowOnChatsAndSessions = true,
             ArchivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Key = "key",
@@ -62,6 +66,7 @@ public class BetaProjectTagKeyTest : TestBase
         {
             ID = "id",
             AllowAnyValue = true,
+            AllowOnChatsAndSessions = true,
             ArchivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Key = "key",
@@ -76,6 +81,7 @@ public class BetaProjectTagKeyTest : TestBase
 
         string expectedID = "id";
         bool expectedAllowAnyValue = true;
+        bool expectedAllowOnChatsAndSessions = true;
         DateTimeOffset expectedArchivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedKey = "key";
@@ -83,6 +89,7 @@ public class BetaProjectTagKeyTest : TestBase
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedAllowAnyValue, deserialized.AllowAnyValue);
+        Assert.Equal(expectedAllowOnChatsAndSessions, deserialized.AllowOnChatsAndSessions);
         Assert.Equal(expectedArchivedAt, deserialized.ArchivedAt);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedKey, deserialized.Key);
@@ -96,6 +103,7 @@ public class BetaProjectTagKeyTest : TestBase
         {
             ID = "id",
             AllowAnyValue = true,
+            AllowOnChatsAndSessions = true,
             ArchivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Key = "key",
@@ -111,6 +119,7 @@ public class BetaProjectTagKeyTest : TestBase
         {
             ID = "id",
             AllowAnyValue = true,
+            AllowOnChatsAndSessions = true,
             ArchivedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Key = "key",

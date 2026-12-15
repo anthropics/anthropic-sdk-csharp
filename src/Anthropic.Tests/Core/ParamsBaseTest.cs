@@ -1,3 +1,7 @@
+using System;
+using System.Collections.Concurrent;
+using System.Net.Http;
+using System.Runtime.ExceptionServices;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Anthropic.Core;
@@ -100,5 +104,61 @@ public class ParamsBaseTest : TestBase
 #endif
             )
         );
+    }
+
+    [Theory]
+    [InlineData("fake-token\n")]
+    [InlineData("fake-token\r")]
+    [InlineData("fake-token\r\n")]
+    [InlineData("\r\n    fake-token\r\n  ")]
+    public void AddDefaultHeaders_DropsWhitespaceAroundToken(string token)
+    {
+        using var request = new HttpRequestMessage();
+
+        AddDefaultHeaders(request, token);
+
+        Assert.Equal("fake-token", request.Headers.Authorization?.Parameter);
+    }
+
+    [Theory]
+    [InlineData("fake-token\nX-Other: 1")]
+    [InlineData("fake-token\rX-Other: 1")]
+    [InlineData("fake-token,")]
+    [InlineData("fake-token\"")]
+    public void AddDefaultHeaders_RejectsInvalidTokenWithoutQuotingIt(string token)
+    {
+        using var request = new HttpRequestMessage();
+
+        var exception = Assert.Throws<FormatException>(() => AddDefaultHeaders(request, token));
+
+        Assert.Contains("'Authorization'", exception.Message);
+        Assert.DoesNotContain("fake-token", exception.ToString());
+    }
+
+    [Fact]
+    public void AddDefaultHeaders_KeepsInvalidTokenOutOfFirstChanceExceptions()
+    {
+        using var request = new HttpRequestMessage();
+        ConcurrentQueue<string> messages = new();
+        void Record(object? sender, FirstChanceExceptionEventArgs args) =>
+            messages.Enqueue(args.Exception.Message);
+
+        AppDomain.CurrentDomain.FirstChanceException += Record;
+        try
+        {
+            Assert.Throws<FormatException>(() => AddDefaultHeaders(request, "fake-token,"));
+        }
+        finally
+        {
+            AppDomain.CurrentDomain.FirstChanceException -= Record;
+        }
+
+        Assert.DoesNotContain(messages, message => message.Contains("fake-token"));
+    }
+
+    static void AddDefaultHeaders(HttpRequestMessage request, string token)
+    {
+        ClientOptions options = new() { ApiKey = token };
+        ParamsBase.AddDefaultHeaders(request, options);
     }
 }

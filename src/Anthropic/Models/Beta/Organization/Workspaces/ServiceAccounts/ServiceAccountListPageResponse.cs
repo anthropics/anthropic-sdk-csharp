@@ -5,7 +5,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Anthropic.Core;
-using ServiceAccounts = Anthropic.Models.Beta.Organization.ServiceAccounts;
+using Anthropic.Models.Beta.Organization.ServiceAccounts;
 
 namespace Anthropic.Models.Beta.Organization.Workspaces.ServiceAccounts;
 
@@ -17,18 +17,18 @@ namespace Anthropic.Models.Beta.Organization.Workspaces.ServiceAccounts;
 )]
 public sealed record class ServiceAccountListPageResponse : JsonModel
 {
-    public required IReadOnlyList<ServiceAccounts::BetaServiceAccountWorkspaceMember> Data
+    public required IReadOnlyList<BetaServiceAccountWorkspaceMember> Data
     {
         get
         {
             this._rawData.Freeze();
             return this._rawData.GetNotNullStruct<
-                ImmutableArray<ServiceAccounts::BetaServiceAccountWorkspaceMember>
+                ImmutableArray<BetaServiceAccountWorkspaceMember>
             >("data");
         }
         init
         {
-            this._rawData.Set<ImmutableArray<ServiceAccounts::BetaServiceAccountWorkspaceMember>>(
+            this._rawData.Set<ImmutableArray<BetaServiceAccountWorkspaceMember>>(
                 "data",
                 ImmutableArray.ToImmutableArray(value)
             );

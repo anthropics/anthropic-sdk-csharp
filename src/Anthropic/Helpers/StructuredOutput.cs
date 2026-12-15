@@ -90,10 +90,12 @@ public static class StructuredOutput
 
     // Keyed on the JsonTypeInfo, not the Type: a hot reload clears the System.Text.Json cache,
     // so a changed type gets a new JsonTypeInfo.
+#pragma warning disable IDE0028 // The collection expression it asks for does not compile on netstandard2.0.
     static readonly ConditionalWeakTable<
         JsonTypeInfo,
         FrozenDictionary<string, JsonElement>
     > Schemas = new();
+#pragma warning restore IDE0028
 
     static readonly JsonSerializerOptions DeserializeOptions = new()
     {

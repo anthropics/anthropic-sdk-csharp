@@ -14,6 +14,7 @@ public class BetaAnalyticsProductFilterTest : TestBase
     [InlineData(BetaAnalyticsProductFilter.ClaudeCode)]
     [InlineData(BetaAnalyticsProductFilter.ClaudeDesign)]
     [InlineData(BetaAnalyticsProductFilter.ClaudeInChrome)]
+    [InlineData(BetaAnalyticsProductFilter.ClaudeMeetings)]
     [InlineData(BetaAnalyticsProductFilter.Cowork)]
     [InlineData(BetaAnalyticsProductFilter.OfficeAgent)]
     public void Validation_Works(BetaAnalyticsProductFilter rawValue)
@@ -42,6 +43,7 @@ public class BetaAnalyticsProductFilterTest : TestBase
     [InlineData(BetaAnalyticsProductFilter.ClaudeCode, 3, "claude_code")]
     [InlineData(BetaAnalyticsProductFilter.ClaudeDesign, 4, "claude_design")]
     [InlineData(BetaAnalyticsProductFilter.ClaudeInChrome, 5, "claude_in_chrome")]
+    [InlineData(BetaAnalyticsProductFilter.ClaudeMeetings, 141621654, "claude_meetings")]
     [InlineData(BetaAnalyticsProductFilter.Cowork, 6, "cowork")]
     [InlineData(BetaAnalyticsProductFilter.OfficeAgent, 7, "office_agent")]
     public void EnumMemberSerializationRoundtrip_Works(

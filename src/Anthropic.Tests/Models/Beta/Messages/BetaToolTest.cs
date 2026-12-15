@@ -128,7 +128,7 @@ public class BetaToolTest : TestBase
             {
                 Assert.True(model.InputExamples[i].TryGetValue(item.Key, out var value));
 
-                Assert.True(JsonElement.DeepEquals(value, model.InputExamples[i][item.Key]));
+                Assert.True(JsonElement.DeepEquals(item.Value, value));
             }
         }
         Assert.Equal(expectedStrict, model.Strict);
@@ -319,7 +319,7 @@ public class BetaToolTest : TestBase
             {
                 Assert.True(deserialized.InputExamples[i].TryGetValue(item.Key, out var value));
 
-                Assert.True(JsonElement.DeepEquals(value, deserialized.InputExamples[i][item.Key]));
+                Assert.True(JsonElement.DeepEquals(item.Value, value));
             }
         }
         Assert.Equal(expectedStrict, deserialized.Strict);
@@ -1004,7 +1004,7 @@ public class InputSchemaTest : TestBase
         {
             Assert.True(model.Properties.TryGetValue(item.Key, out var value));
 
-            Assert.True(JsonElement.DeepEquals(value, model.Properties[item.Key]));
+            Assert.True(JsonElement.DeepEquals(item.Value, value));
         }
         Assert.NotNull(model.Required);
         Assert.Equal(expectedRequired.Count, model.Required.Count);
@@ -1131,7 +1131,7 @@ public class InputSchemaTest : TestBase
         {
             Assert.True(deserialized.Properties.TryGetValue(item.Key, out var value));
 
-            Assert.True(JsonElement.DeepEquals(value, deserialized.Properties[item.Key]));
+            Assert.True(JsonElement.DeepEquals(item.Value, value));
         }
         Assert.NotNull(deserialized.Required);
         Assert.Equal(expectedRequired.Count, deserialized.Required.Count);

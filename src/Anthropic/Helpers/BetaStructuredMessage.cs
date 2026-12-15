@@ -31,11 +31,20 @@ public sealed class BetaStructuredMessage<T>
     /// <inheritdoc cref="BetaMessage.Container"/>
     public BetaContainer? Container => Message.Container;
 
+    /// <inheritdoc cref="BetaMessage.ContextManagement"/>
+    public BetaContextManagementResponse? ContextManagement => Message.ContextManagement;
+
+    /// <inheritdoc cref="BetaMessage.Diagnostics"/>
+    public BetaDiagnostics? Diagnostics => Message.Diagnostics;
+
     /// <inheritdoc cref="BetaMessage.Model"/>
     public ApiEnum<string, Model> Model => Message.Model;
 
     /// <inheritdoc cref="BetaMessage.Role"/>
     public JsonElement Role => Message.Role;
+
+    /// <inheritdoc cref="BetaMessage.StopDetails"/>
+    public BetaRefusalStopDetails? StopDetails => Message.StopDetails;
 
     /// <inheritdoc cref="BetaMessage.StopReason"/>
     public ApiEnum<string, BetaStopReason>? StopReason => Message.StopReason;
@@ -48,6 +57,10 @@ public sealed class BetaStructuredMessage<T>
 
     /// <inheritdoc cref="BetaMessage.Usage"/>
     public BetaUsage Usage => Message.Usage;
+
+    /// <inheritdoc cref="BetaMessage.InputTransformations"/>
+    public IReadOnlyList<BetaInputTransformation>? InputTransformations =>
+        Message.InputTransformations;
 
     /// <inheritdoc cref="Anthropic.Core.JsonModel.RawData"/>
     public IReadOnlyDictionary<string, JsonElement> RawData => Message.RawData;
