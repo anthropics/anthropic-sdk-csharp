@@ -58,10 +58,7 @@ static class TcpKeepAlive
 
         async Task AttemptAsync(IPAddress address)
         {
-            var socket = new Socket(address.AddressFamily, SocketType.Stream, ProtocolType.Tcp)
-            {
-                NoDelay = true,
-            };
+            var socket = new Socket(SocketType.Stream, ProtocolType.Tcp) { NoDelay = true };
             try
             {
                 await socket.ConnectAsync(address, port, race.Token).ConfigureAwait(false);

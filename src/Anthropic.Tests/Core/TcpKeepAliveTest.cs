@@ -68,7 +68,23 @@ public class TcpKeepAliveTest
             TestContext.Current.CancellationToken
         );
 
-        Assert.Equal(workingAddress, ((IPEndPoint)socket.RemoteEndPoint!).Address);
+        Assert.Equal(workingAddress, ((IPEndPoint)socket.RemoteEndPoint!).Address.MapToIPv4());
+    }
+
+    [Fact]
+    public async Task ConnectAsync_ReachesIPv4MappedAddress()
+    {
+        Assert.SkipUnless(Socket.OSSupportsIPv6, "Needs IPv6 sockets");
+        using var listener = new TcpListener(IPAddress.Loopback, 0);
+        listener.Start();
+
+        using var socket = await TcpKeepAlive.ConnectAsync(
+            [IPAddress.Parse("::ffff:127.0.0.1")],
+            ((IPEndPoint)listener.LocalEndpoint).Port,
+            TestContext.Current.CancellationToken
+        );
+
+        Assert.True(socket.Connected);
     }
 #else
     [Fact]
