@@ -91,9 +91,23 @@ public sealed record class AnalyticsPluginActivity : JsonModel
     }
 
     /// <summary>
-    /// Stable plugin identifier when available (e.g. `serena@claude-plugins-official`).
-    /// Null for third-party Claude Code plugins (redacted at the source) and Cowork
-    /// slash commands that carry only a hashed id.
+    /// ID of the organization's own plugin, as the Plugins API returns it. Null for
+    /// other plugins, and if the ID isn't known. A future API version will return
+    /// it as `plugin_id` instead.
+    /// </summary>
+    public required string? OrganizationPluginID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("organization_plugin_id");
+        }
+        init { this._rawData.Set("organization_plugin_id", value); }
+    }
+
+    /// <summary>
+    /// Same as `qualified_plugin_name`. A future API version will return the plugin's
+    /// ID here instead.
     /// </summary>
     public required string? PluginID
     {
@@ -116,6 +130,20 @@ public sealed record class AnalyticsPluginActivity : JsonModel
             return this._rawData.GetNotNullClass<string>("plugin_name");
         }
         init { this._rawData.Set("plugin_name", value); }
+    }
+
+    /// <summary>
+    /// Plugin and marketplace name (e.g. `serena@claude-plugins-official`). Null
+    /// if it isn't known.
+    /// </summary>
+    public required string? QualifiedPluginName
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("qualified_plugin_name");
+        }
+        init { this._rawData.Set("qualified_plugin_name", value); }
     }
 
     /// <summary>
@@ -208,8 +236,10 @@ public sealed record class AnalyticsPluginActivity : JsonModel
         _ = this.DistinctUserCount;
         _ = this.InstallCount;
         _ = this.InvocationCount;
+        _ = this.OrganizationPluginID;
         _ = this.PluginID;
         _ = this.PluginName;
+        _ = this.QualifiedPluginName;
         this.ChatCoworkUnifiedMetrics?.Validate();
         _ = this.Product;
         _ = this.RbacGroupID;
