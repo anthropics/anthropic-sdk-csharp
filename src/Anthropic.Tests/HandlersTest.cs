@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Net;
 using System.Net.Http;
 using System.Text;
@@ -198,6 +199,54 @@ public class HandlersTest : TestBase
         var handler = new RecordingHandler([], "outer") { InnerHandler = new HttpClientHandler() };
 
         Assert.Throws<ArgumentException>(() => new AnthropicClient() { Handlers = [handler] });
+    }
+
+    [Fact]
+    public async Task RequestSentByHandler_IsRetriedOnItsOwn()
+    {
+        var sent = new List<HttpRequestMessage>();
+        var handlers = new List<DelegatingHandler>
+        {
+            Handler.Create(
+                async (request, next, cancellationToken) =>
+                {
+                    var call = ApiCall.From(request)!;
+                    await next(request, cancellationToken);
+                    call.StopRetries();
+                    var response = await call.Send(
+                        () => new(HttpMethod.Post, request.RequestUri),
+                        next,
+                        cancellationToken
+                    );
+                    return response.RawMessage;
+                }
+            ),
+            Handler.Create(
+                (request, _, _) =>
+                {
+                    sent.Add(request);
+                    if (sent.Count == 3)
+                    {
+                        ApiCall.From(request)?.StopRetries();
+                    }
+                    return request.Method == HttpMethod.Get
+                        ? Task.FromResult(new HttpResponseMessage())
+                        : throw new IOException();
+                }
+            ),
+        };
+
+        AnthropicClient client = new() { Handlers = handlers, MaxRetries = 2 };
+
+        await Assert.ThrowsAsync<IOException>(() =>
+            client.WithRawResponse.Execute(
+                new HttpRequest<BlankParams> { Method = HttpMethod.Get, Params = new() },
+                TestContext.Current.CancellationToken
+            )
+        );
+
+        Assert.Equal(["GET", "POST", "POST"], sent.ConvertAll(request => request.Method.Method));
+        Assert.Equal("1", Assert.Single(sent[2].Headers.GetValues("x-stainless-retry-count")));
     }
 
 #if !NET

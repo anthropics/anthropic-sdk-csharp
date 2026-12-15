@@ -79,7 +79,8 @@ internal sealed class RetryingExecutor
         HttpRequest<P> request,
         Func<HttpResponse, CancellationToken, Task<T>> read,
         Activity? span,
-        CancellationToken cancellationToken
+        CancellationToken cancellationToken,
+        NextHandler? send = null
     )
         where P : ParamsBase
     {
@@ -94,7 +95,15 @@ internal sealed class RetryingExecutor
             using CancellationTokenSource timeoutCts = new();
             try
             {
-                response = await ExecuteOnce(request, retries, span, timeoutCts, cancellationToken)
+                response = await ExecuteOnce(
+                        request,
+                        retries,
+                        span,
+                        timeoutCts,
+                        () => maxRetries = 0,
+                        send,
+                        cancellationToken
+                    )
                     .ConfigureAwait(false);
 
                 // 401 with token credentials: force-refresh the token and retry once.
@@ -187,6 +196,8 @@ internal sealed class RetryingExecutor
         int retryCount,
         Activity? span,
         CancellationTokenSource timeoutCts,
+        Action stopRetries,
+        NextHandler? send = null,
         CancellationToken cancellationToken = default
     )
         where T : ParamsBase
@@ -213,11 +224,28 @@ internal sealed class RetryingExecutor
                 retryCount.ToString(CultureInfo.InvariantCulture)
             );
         }
-        timeoutCts.CancelAfter(this._client.Options.Timeout ?? ClientOptions.DefaultTimeout);
+        var timeout = this._client.Options.Timeout ?? ClientOptions.DefaultTimeout;
+        timeoutCts.CancelAfter(timeout);
         using var cts = CancellationTokenSource.CreateLinkedTokenSource(
             timeoutCts.Token,
             cancellationToken
         );
+        ApiCall call = new()
+        {
+            Params = request.Params,
+            PauseTimeout = () => timeoutCts.CancelAfter(Timeout.InfiniteTimeSpan),
+            RestartTimeout = () => timeoutCts.CancelAfter(timeout),
+            StopRetries = stopRetries,
+            Execute = (sendAttempt, token) =>
+                ExecuteWithRetries(
+                    request,
+                    (response, _) => Task.FromResult(response),
+                    null,
+                    token,
+                    sendAttempt
+                ),
+        };
+        call.Attach(requestMessage);
         HttpResponseMessage responseMessage;
         try
         {
@@ -234,8 +262,10 @@ internal sealed class RetryingExecutor
                     Content.IsRecorded(this._client.Options.ResolvedOpenTelemetry)
                 );
             }
-            responseMessage = await this
-                ._client.Options.SendRequestAsync(requestMessage, cts.Token)
+            responseMessage = await (send ?? this._client.Options.SendRequestAsync)(
+                requestMessage,
+                cts.Token
+            )
                 .ConfigureAwait(false);
             await this
                 ._client.ReceivedResponse(request, responseMessage, cts.Token)
