@@ -16,7 +16,8 @@ namespace Anthropic.Models.Beta.Organization.PluginMarketplaces;
 public sealed record class BetaPluginMarketplaceValidationPluginWarning : JsonModel
 {
     /// <summary>
-    /// A stable identifier for the kind of warning.
+    /// A stable identifier for the kind of warning. `message` says what to do, if
+    /// anything. More codes may be added.
     /// </summary>
     public required string ErrorCode
     {
