@@ -1072,8 +1072,8 @@ public class AnthropicGoogleCloudClientTests : IDisposable
             undecidedFamilies.Count == 0,
             $"No endpoint decision for /v1/ route families: {string.Join(", ", undecidedFamilies)}."
                 + " Decide whether Google Cloud serves each at the organization or the workspace"
-                + " endpoint. For the organization endpoint, add it to IsOrganizationRoute in"
-                + " src/Anthropic.GoogleCloud/GoogleCloudAdaptationHandler.cs. Then add it to"
+                + " endpoint. For the organization endpoint, add it to the `google_cloud` client's"
+                + " `organization` host in the generator's config. Then add it to"
                 + $" {nameof(s_organizationRouteFamilies)} or {nameof(s_workspaceRouteFamilies)}."
         );
     }

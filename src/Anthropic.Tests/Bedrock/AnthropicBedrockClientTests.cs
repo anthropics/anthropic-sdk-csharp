@@ -9,7 +9,6 @@ using Anthropic.Core;
 using Anthropic.Exceptions;
 using Anthropic.Services;
 using Anthropic.Services.Beta;
-using Anthropic.Tests.Helpers;
 using static Anthropic.Tests.TestHelpers.ReflectionTripwire;
 using MessageCreateParams = Anthropic.Models.Messages.MessageCreateParams;
 using Status = Anthropic.Models.Beta.Bedrock.Sessions.Status;
@@ -101,10 +100,16 @@ public class AnthropicBedrockClientTests : IDisposable
         Assert.Contains("/us-east-1/bedrock/aws4_request,", sent.Headers["Authorization"]);
     }
 
+    static DelegatingHandler EmptyObjectGateway() =>
+        Handler.Create(
+            static (_, _, _) =>
+                Task.FromResult(new HttpResponseMessage { Content = new StringContent("{}") })
+        );
+
     [Fact]
     public async Task BedrockRoutes_SendTheBearerToken()
     {
-        var wire = new WireRecordingHandler(new FakeTransport().EnqueueJson(200, "{}"));
+        var wire = new WireRecordingHandler(EmptyObjectGateway());
         var credentials = new AnthropicBedrockApiTokenCredentials
         {
             BearerToken = "test-key",
@@ -300,7 +305,7 @@ public class AnthropicBedrockClientTests : IDisposable
     [Fact]
     public async Task BedrockRoutes_WithAnIDThatDecodesToTheMessagesPath_AreSentAsBuilt()
     {
-        var wire = new WireRecordingHandler(new FakeTransport().EnqueueJson(200, "{}"));
+        var wire = new WireRecordingHandler(EmptyObjectGateway());
         var credentials = new AnthropicBedrockApiTokenCredentials
         {
             BearerToken = "test-key",
