@@ -6,9 +6,11 @@ using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
 using Anthropic.Core;
+using Anthropic.Models.Messages;
 using Anthropic.Vertex;
 using Moq;
 using Moq.Protected;
+using BetaMessages = Anthropic.Models.Beta.Messages;
 
 namespace Anthropic.Tests.Vertex;
 
@@ -159,5 +161,66 @@ public class VertexAdaptationOrderingTests
         Assert.Equal(expectedBodyVersion, (string?)wireVersion);
         Assert.False(wireRequest.Headers.Contains("anthropic-version"));
         Assert.True(wireRequest.Headers.Contains("Authorization"));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task CountTokens_SendsTheModelInTheBody(bool beta)
+    {
+        var handlerMock = new Mock<HttpMessageHandler>();
+        handlerMock
+            .Protected()
+            .Setup<Task<HttpResponseMessage>>(
+                "SendAsync",
+                ItExpr.IsAny<HttpRequestMessage>(),
+                ItExpr.IsAny<CancellationToken>()
+            )
+            .ReturnsAsync(
+                new HttpResponseMessage
+                {
+                    StatusCode = HttpStatusCode.OK,
+                    Content = new StringContent("{\"input_tokens\":10}"),
+                }
+            );
+        var wire = new WireRecordingHandler(handlerMock.Object);
+        var client = new AnthropicVertexClient(new FakeVertexCredentials())
+        {
+            HttpClient = new HttpClient(wire),
+        };
+
+        long inputTokens;
+        if (beta)
+        {
+            var count = await client.Beta.Messages.CountTokens(
+                new()
+                {
+                    Messages = [new BetaMessages::BetaUserMessageParam { Content = "hello" }],
+                    Model = "claude-sonnet-4-5",
+                },
+                TestContext.Current.CancellationToken
+            );
+            inputTokens = count.InputTokens;
+        }
+        else
+        {
+            var count = await client.Messages.CountTokens(
+                new()
+                {
+                    Messages = [new UserMessageParam { Content = "hello" }],
+                    Model = "claude-sonnet-4-5",
+                },
+                TestContext.Current.CancellationToken
+            );
+            inputTokens = count.InputTokens;
+        }
+
+        Assert.Equal(10, inputTokens);
+        var request = Assert.Single(wire.Requests);
+        Assert.Equal(
+            "/v1/projects/test-project/locations/us-east5/publishers/anthropic/models/count-tokens:rawPredict",
+            request.Uri.AbsolutePath
+        );
+        Assert.Equal("claude-sonnet-4-5", (string?)request.JsonBody["model"]);
     }
 }
