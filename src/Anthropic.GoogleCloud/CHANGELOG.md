@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.6](https://github.com/anthropics/anthropic-sdk-csharp/compare/GoogleCloud-v1.0.5...GoogleCloud-v1.0.6) (2026-12-16)
+
+### Chores
+
+* **internal:** generate the clients for other platforms
+
 ## [1.0.5](https://github.com/anthropics/anthropic-sdk-csharp/compare/GoogleCloud-v1.0.4...GoogleCloud-v1.0.5) (2026-12-10)
 
 ### Bug Fixes
