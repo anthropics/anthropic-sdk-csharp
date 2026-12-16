@@ -60,6 +60,7 @@ public interface IMessageService
     /// <exception cref="AnthropicInferenceGeoRequiredException"/>
     /// <exception cref="AnthropicMediaDownloadFailedException"/>
     /// <exception cref="AnthropicMediaProcessingFailedException"/>
+    /// <exception cref="AnthropicOrganizationMediaUrlsDisabledException"/>
     /// <exception cref="AnthropicOrganizationOnHoldException"/>
     /// <exception cref="AnthropicOrganizationUrlFetchDisabledException"/>
     /// <exception cref="AnthropicRequestBodyEncodingInvalidException"/>
@@ -118,6 +119,7 @@ public interface IMessageService
     /// <exception cref="AnthropicInferenceGeoRequiredException"/>
     /// <exception cref="AnthropicMediaDownloadFailedException"/>
     /// <exception cref="AnthropicMediaProcessingFailedException"/>
+    /// <exception cref="AnthropicOrganizationMediaUrlsDisabledException"/>
     /// <exception cref="AnthropicOrganizationOnHoldException"/>
     /// <exception cref="AnthropicOrganizationUrlFetchDisabledException"/>
     /// <exception cref="AnthropicRequestBodyEncodingInvalidException"/>
@@ -168,6 +170,7 @@ public interface IMessageService
     /// <exception cref="AnthropicCompactionToolChangesMismatchException"/>
     /// <exception cref="AnthropicDocumentTextLimitExceededException"/>
     /// <exception cref="AnthropicMediaProcessingFailedException"/>
+    /// <exception cref="AnthropicOrganizationMediaUrlsDisabledException"/>
     /// <exception cref="AnthropicOrganizationOnHoldException"/>
     /// <exception cref="AnthropicOrganizationUrlFetchDisabledException"/>
     /// <exception cref="AnthropicRequestBodyEncodingInvalidException"/>

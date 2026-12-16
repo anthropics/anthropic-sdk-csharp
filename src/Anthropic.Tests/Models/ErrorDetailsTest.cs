@@ -164,6 +164,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void OrganizationMediaUrlsDisabledValidationWorks()
+    {
+        ErrorDetails value = new OrganizationMediaUrlsDisabledErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
     public void OrganizationOnHoldValidationWorks()
     {
         ErrorDetails value = new OrganizationOnHoldErrorDetails() { AppealUrl = "appeal_url" };
@@ -661,6 +668,13 @@ public class ErrorDetailsTest : TestBase
     public void BetaMcpServerNameInvalidValidationWorks()
     {
         ErrorDetails value = new BetaMcpServerNameInvalidErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaOrganizationMcpServersDisabledValidationWorks()
+    {
+        ErrorDetails value = new BetaOrganizationMcpServersDisabledErrorDetails();
         value.Validate();
     }
 
@@ -1652,6 +1666,19 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void OrganizationMediaUrlsDisabledSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new OrganizationMediaUrlsDisabledErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
     public void OrganizationOnHoldSerializationRoundtripWorks()
     {
         ErrorDetails value = new OrganizationOnHoldErrorDetails() { AppealUrl = "appeal_url" };
@@ -2563,6 +2590,19 @@ public class ErrorDetailsTest : TestBase
     public void BetaMcpServerNameInvalidSerializationRoundtripWorks()
     {
         ErrorDetails value = new BetaMcpServerNameInvalidErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaOrganizationMcpServersDisabledSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaOrganizationMcpServersDisabledErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -4126,6 +4166,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void OrganizationMediaUrlsDisabledErrorCodeWorks()
+    {
+        ErrorDetails value = new OrganizationMediaUrlsDisabledErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.OrganizationMediaUrlsDisabled, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void OrganizationOnHoldErrorCodeWorks()
     {
         ErrorDetails value = new OrganizationOnHoldErrorDetails() { AppealUrl = "appeal_url" };
@@ -4642,6 +4689,13 @@ public class ErrorDetailsTest : TestBase
     {
         ErrorDetails value = new BetaMcpServerNameInvalidErrorDetails();
         Assert.Equal(ErrorDetailsErrorCode.McpServerNameInvalid, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaOrganizationMcpServersDisabledErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaOrganizationMcpServersDisabledErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.OrganizationMcpServersDisabled, value.ErrorCode.Value());
     }
 
     [Fact]
@@ -5548,6 +5602,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.InferenceGeoRequired)]
     [InlineData(ErrorDetailsErrorCode.MediaDownloadFailed)]
     [InlineData(ErrorDetailsErrorCode.MediaProcessingFailed)]
+    [InlineData(ErrorDetailsErrorCode.OrganizationMediaUrlsDisabled)]
     [InlineData(ErrorDetailsErrorCode.OrganizationOnHold)]
     [InlineData(ErrorDetailsErrorCode.OrganizationUrlFetchDisabled)]
     [InlineData(ErrorDetailsErrorCode.RequestBodyEncodingInvalid)]
@@ -5618,6 +5673,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.ScanFailed)]
     [InlineData(ErrorDetailsErrorCode.ScanPending)]
     [InlineData(ErrorDetailsErrorCode.McpServerNameInvalid)]
+    [InlineData(ErrorDetailsErrorCode.OrganizationMcpServersDisabled)]
     [InlineData(ErrorDetailsErrorCode.EnvironmentCreateDisabled)]
     [InlineData(ErrorDetailsErrorCode.EnvironmentArchived)]
     [InlineData(ErrorDetailsErrorCode.InvalidConfigTypeChange)]
@@ -5785,6 +5841,11 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.InferenceGeoRequired, 1184471430, "inference_geo_required")]
     [InlineData(ErrorDetailsErrorCode.MediaDownloadFailed, 1803038722, "media_download_failed")]
     [InlineData(ErrorDetailsErrorCode.MediaProcessingFailed, 600678351, "media_processing_failed")]
+    [InlineData(
+        ErrorDetailsErrorCode.OrganizationMediaUrlsDisabled,
+        1075490380,
+        "organization_media_urls_disabled"
+    )]
     [InlineData(ErrorDetailsErrorCode.OrganizationOnHold, 13, "organization_on_hold")]
     [InlineData(
         ErrorDetailsErrorCode.OrganizationUrlFetchDisabled,
@@ -5971,6 +6032,11 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.ScanFailed, 80, "scan_failed")]
     [InlineData(ErrorDetailsErrorCode.ScanPending, 81, "scan_pending")]
     [InlineData(ErrorDetailsErrorCode.McpServerNameInvalid, 1186859428, "mcp_server_name_invalid")]
+    [InlineData(
+        ErrorDetailsErrorCode.OrganizationMcpServersDisabled,
+        2119587580,
+        "organization_mcp_servers_disabled"
+    )]
     [InlineData(ErrorDetailsErrorCode.EnvironmentCreateDisabled, 62, "environment_create_disabled")]
     [InlineData(ErrorDetailsErrorCode.EnvironmentArchived, 63, "environment_archived")]
     [InlineData(ErrorDetailsErrorCode.InvalidConfigTypeChange, 64, "invalid_config_type_change")]

@@ -87,6 +87,8 @@ public record class ErrorDetails : ModelBase
                     ErrorDetailsErrorCode.MediaDownloadFailed,
                 Messages::MediaProcessingFailedErrorDetails _ =>
                     ErrorDetailsErrorCode.MediaProcessingFailed,
+                OrganizationMediaUrlsDisabledErrorDetails _ =>
+                    ErrorDetailsErrorCode.OrganizationMediaUrlsDisabled,
                 OrganizationOnHoldErrorDetails _ => ErrorDetailsErrorCode.OrganizationOnHold,
                 OrganizationUrlFetchDisabledErrorDetails _ =>
                     ErrorDetailsErrorCode.OrganizationUrlFetchDisabled,
@@ -202,6 +204,8 @@ public record class ErrorDetails : ModelBase
                 ScanPendingErrorDetails _ => ErrorDetailsErrorCode.ScanPending,
                 BetaMcpServerNameInvalidErrorDetails _ =>
                     ErrorDetailsErrorCode.McpServerNameInvalid,
+                BetaOrganizationMcpServersDisabledErrorDetails _ =>
+                    ErrorDetailsErrorCode.OrganizationMcpServersDisabled,
                 Environments::BetaEnvironmentCreateDisabledErrorDetails _ =>
                     ErrorDetailsErrorCode.EnvironmentCreateDisabled,
                 Environments::BetaEnvironmentArchivedErrorDetails _ =>
@@ -401,6 +405,7 @@ public record class ErrorDetails : ModelBase
                 InferenceGeoRequiredErrorDetails _ => null,
                 Messages::MediaDownloadFailedErrorDetails x => x.Paths,
                 Messages::MediaProcessingFailedErrorDetails x => x.Paths,
+                OrganizationMediaUrlsDisabledErrorDetails _ => null,
                 OrganizationOnHoldErrorDetails _ => null,
                 OrganizationUrlFetchDisabledErrorDetails _ => null,
                 RequestBodyEncodingInvalidErrorDetails _ => null,
@@ -471,6 +476,7 @@ public record class ErrorDetails : ModelBase
                 ScanFailedErrorDetails _ => null,
                 ScanPendingErrorDetails _ => null,
                 BetaMcpServerNameInvalidErrorDetails _ => null,
+                BetaOrganizationMcpServersDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentCreateDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentArchivedErrorDetails _ => null,
                 Environments::BetaInvalidConfigTypeChangeErrorDetails _ => null,
@@ -604,6 +610,7 @@ public record class ErrorDetails : ModelBase
                 InferenceGeoRequiredErrorDetails _ => null,
                 Messages::MediaDownloadFailedErrorDetails _ => null,
                 Messages::MediaProcessingFailedErrorDetails _ => null,
+                OrganizationMediaUrlsDisabledErrorDetails _ => null,
                 OrganizationOnHoldErrorDetails _ => null,
                 OrganizationUrlFetchDisabledErrorDetails _ => null,
                 RequestBodyEncodingInvalidErrorDetails _ => null,
@@ -674,6 +681,7 @@ public record class ErrorDetails : ModelBase
                 ScanFailedErrorDetails _ => null,
                 ScanPendingErrorDetails _ => null,
                 BetaMcpServerNameInvalidErrorDetails _ => null,
+                BetaOrganizationMcpServersDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentCreateDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentArchivedErrorDetails _ => null,
                 Environments::BetaInvalidConfigTypeChangeErrorDetails _ => null,
@@ -804,6 +812,7 @@ public record class ErrorDetails : ModelBase
                 InferenceGeoRequiredErrorDetails _ => null,
                 Messages::MediaDownloadFailedErrorDetails _ => null,
                 Messages::MediaProcessingFailedErrorDetails _ => null,
+                OrganizationMediaUrlsDisabledErrorDetails _ => null,
                 OrganizationOnHoldErrorDetails _ => null,
                 OrganizationUrlFetchDisabledErrorDetails _ => null,
                 RequestBodyEncodingInvalidErrorDetails _ => null,
@@ -874,6 +883,7 @@ public record class ErrorDetails : ModelBase
                 ScanFailedErrorDetails x => x.PluginVersionID,
                 ScanPendingErrorDetails x => x.PluginVersionID,
                 BetaMcpServerNameInvalidErrorDetails _ => null,
+                BetaOrganizationMcpServersDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentCreateDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentArchivedErrorDetails _ => null,
                 Environments::BetaInvalidConfigTypeChangeErrorDetails _ => null,
@@ -1007,6 +1017,7 @@ public record class ErrorDetails : ModelBase
                 InferenceGeoRequiredErrorDetails _ => null,
                 Messages::MediaDownloadFailedErrorDetails _ => null,
                 Messages::MediaProcessingFailedErrorDetails _ => null,
+                OrganizationMediaUrlsDisabledErrorDetails _ => null,
                 OrganizationOnHoldErrorDetails _ => null,
                 OrganizationUrlFetchDisabledErrorDetails _ => null,
                 RequestBodyEncodingInvalidErrorDetails _ => null,
@@ -1077,6 +1088,7 @@ public record class ErrorDetails : ModelBase
                 ScanFailedErrorDetails _ => null,
                 ScanPendingErrorDetails _ => null,
                 BetaMcpServerNameInvalidErrorDetails _ => null,
+                BetaOrganizationMcpServersDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentCreateDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentArchivedErrorDetails _ => null,
                 Environments::BetaInvalidConfigTypeChangeErrorDetails _ => null,
@@ -1207,6 +1219,7 @@ public record class ErrorDetails : ModelBase
                 InferenceGeoRequiredErrorDetails _ => null,
                 Messages::MediaDownloadFailedErrorDetails _ => null,
                 Messages::MediaProcessingFailedErrorDetails _ => null,
+                OrganizationMediaUrlsDisabledErrorDetails _ => null,
                 OrganizationOnHoldErrorDetails _ => null,
                 OrganizationUrlFetchDisabledErrorDetails _ => null,
                 RequestBodyEncodingInvalidErrorDetails _ => null,
@@ -1277,6 +1290,7 @@ public record class ErrorDetails : ModelBase
                 ScanFailedErrorDetails _ => null,
                 ScanPendingErrorDetails _ => null,
                 BetaMcpServerNameInvalidErrorDetails _ => null,
+                BetaOrganizationMcpServersDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentCreateDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentArchivedErrorDetails _ => null,
                 Environments::BetaInvalidConfigTypeChangeErrorDetails _ => null,
@@ -1410,6 +1424,7 @@ public record class ErrorDetails : ModelBase
                 InferenceGeoRequiredErrorDetails _ => null,
                 Messages::MediaDownloadFailedErrorDetails _ => null,
                 Messages::MediaProcessingFailedErrorDetails _ => null,
+                OrganizationMediaUrlsDisabledErrorDetails _ => null,
                 OrganizationOnHoldErrorDetails _ => null,
                 OrganizationUrlFetchDisabledErrorDetails _ => null,
                 RequestBodyEncodingInvalidErrorDetails _ => null,
@@ -1480,6 +1495,7 @@ public record class ErrorDetails : ModelBase
                 ScanFailedErrorDetails _ => null,
                 ScanPendingErrorDetails _ => null,
                 BetaMcpServerNameInvalidErrorDetails _ => null,
+                BetaOrganizationMcpServersDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentCreateDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentArchivedErrorDetails _ => null,
                 Environments::BetaInvalidConfigTypeChangeErrorDetails _ => null,
@@ -1724,6 +1740,15 @@ public record class ErrorDetails : ModelBase
 
     public ErrorDetails(
         Messages::MediaProcessingFailedErrorDetails value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(
+        OrganizationMediaUrlsDisabledErrorDetails value,
         JsonElement? element = null
     )
     {
@@ -2203,6 +2228,15 @@ public record class ErrorDetails : ModelBase
     }
 
     public ErrorDetails(BetaMcpServerNameInvalidErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(
+        BetaOrganizationMcpServersDisabledErrorDetails value,
+        JsonElement? element = null
+    )
     {
         this.Value = value;
         this._element = element;
@@ -3340,6 +3374,29 @@ public record class ErrorDetails : ModelBase
     )
     {
         value = this.Value as Messages::MediaProcessingFailedErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="OrganizationMediaUrlsDisabledErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickOrganizationMediaUrlsDisabled(out var value)) {
+    ///     // `value` is of type `OrganizationMediaUrlsDisabledErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickOrganizationMediaUrlsDisabled(
+        [NotNullWhen(true)] out OrganizationMediaUrlsDisabledErrorDetails? value
+    )
+    {
+        value = this.Value as OrganizationMediaUrlsDisabledErrorDetails;
         return value != null;
     }
 
@@ -4934,6 +4991,29 @@ public record class ErrorDetails : ModelBase
     )
     {
         value = this.Value as BetaMcpServerNameInvalidErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaOrganizationMcpServersDisabledErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaOrganizationMcpServersDisabled(out var value)) {
+    ///     // `value` is of type `BetaOrganizationMcpServersDisabledErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaOrganizationMcpServersDisabled(
+        [NotNullWhen(true)] out BetaOrganizationMcpServersDisabledErrorDetails? value
+    )
+    {
+        value = this.Value as BetaOrganizationMcpServersDisabledErrorDetails;
         return value != null;
     }
 
@@ -7310,6 +7390,7 @@ public record class ErrorDetails : ModelBase
     ///     (InferenceGeoRequiredErrorDetails value) =&gt; {...},
     ///     (Messages::MediaDownloadFailedErrorDetails value) =&gt; {...},
     ///     (Messages::MediaProcessingFailedErrorDetails value) =&gt; {...},
+    ///     (OrganizationMediaUrlsDisabledErrorDetails value) =&gt; {...},
     ///     (OrganizationOnHoldErrorDetails value) =&gt; {...},
     ///     (OrganizationUrlFetchDisabledErrorDetails value) =&gt; {...},
     ///     (RequestBodyEncodingInvalidErrorDetails value) =&gt; {...},
@@ -7380,6 +7461,7 @@ public record class ErrorDetails : ModelBase
     ///     (ScanFailedErrorDetails value) =&gt; {...},
     ///     (ScanPendingErrorDetails value) =&gt; {...},
     ///     (BetaMcpServerNameInvalidErrorDetails value) =&gt; {...},
+    ///     (BetaOrganizationMcpServersDisabledErrorDetails value) =&gt; {...},
     ///     (Environments::BetaEnvironmentCreateDisabledErrorDetails value) =&gt; {...},
     ///     (Environments::BetaEnvironmentArchivedErrorDetails value) =&gt; {...},
     ///     (Environments::BetaInvalidConfigTypeChangeErrorDetails value) =&gt; {...},
@@ -7504,6 +7586,7 @@ public record class ErrorDetails : ModelBase
         Action<InferenceGeoRequiredErrorDetails> inferenceGeoRequired,
         Action<Messages::MediaDownloadFailedErrorDetails> mediaDownloadFailed,
         Action<Messages::MediaProcessingFailedErrorDetails> mediaProcessingFailed,
+        Action<OrganizationMediaUrlsDisabledErrorDetails> organizationMediaUrlsDisabled,
         Action<OrganizationOnHoldErrorDetails> organizationOnHold,
         Action<OrganizationUrlFetchDisabledErrorDetails> organizationUrlFetchDisabled,
         Action<RequestBodyEncodingInvalidErrorDetails> requestBodyEncodingInvalid,
@@ -7574,6 +7657,7 @@ public record class ErrorDetails : ModelBase
         Action<ScanFailedErrorDetails> scanFailed,
         Action<ScanPendingErrorDetails> scanPending,
         Action<BetaMcpServerNameInvalidErrorDetails> betaMcpServerNameInvalid,
+        Action<BetaOrganizationMcpServersDisabledErrorDetails> betaOrganizationMcpServersDisabled,
         Action<Environments::BetaEnvironmentCreateDisabledErrorDetails> betaEnvironmentCreateDisabled,
         Action<Environments::BetaEnvironmentArchivedErrorDetails> betaEnvironmentArchived,
         Action<Environments::BetaInvalidConfigTypeChangeErrorDetails> betaInvalidConfigTypeChange,
@@ -7730,6 +7814,9 @@ public record class ErrorDetails : ModelBase
                 break;
             case Messages::MediaProcessingFailedErrorDetails value:
                 mediaProcessingFailed(value);
+                break;
+            case OrganizationMediaUrlsDisabledErrorDetails value:
+                organizationMediaUrlsDisabled(value);
                 break;
             case OrganizationOnHoldErrorDetails value:
                 organizationOnHold(value);
@@ -7940,6 +8027,9 @@ public record class ErrorDetails : ModelBase
                 break;
             case BetaMcpServerNameInvalidErrorDetails value:
                 betaMcpServerNameInvalid(value);
+                break;
+            case BetaOrganizationMcpServersDisabledErrorDetails value:
+                betaOrganizationMcpServersDisabled(value);
                 break;
             case Environments::BetaEnvironmentCreateDisabledErrorDetails value:
                 betaEnvironmentCreateDisabled(value);
@@ -8286,6 +8376,7 @@ public record class ErrorDetails : ModelBase
     ///     (InferenceGeoRequiredErrorDetails value) =&gt; {...},
     ///     (Messages::MediaDownloadFailedErrorDetails value) =&gt; {...},
     ///     (Messages::MediaProcessingFailedErrorDetails value) =&gt; {...},
+    ///     (OrganizationMediaUrlsDisabledErrorDetails value) =&gt; {...},
     ///     (OrganizationOnHoldErrorDetails value) =&gt; {...},
     ///     (OrganizationUrlFetchDisabledErrorDetails value) =&gt; {...},
     ///     (RequestBodyEncodingInvalidErrorDetails value) =&gt; {...},
@@ -8356,6 +8447,7 @@ public record class ErrorDetails : ModelBase
     ///     (ScanFailedErrorDetails value) =&gt; {...},
     ///     (ScanPendingErrorDetails value) =&gt; {...},
     ///     (BetaMcpServerNameInvalidErrorDetails value) =&gt; {...},
+    ///     (BetaOrganizationMcpServersDisabledErrorDetails value) =&gt; {...},
     ///     (Environments::BetaEnvironmentCreateDisabledErrorDetails value) =&gt; {...},
     ///     (Environments::BetaEnvironmentArchivedErrorDetails value) =&gt; {...},
     ///     (Environments::BetaInvalidConfigTypeChangeErrorDetails value) =&gt; {...},
@@ -8483,6 +8575,7 @@ public record class ErrorDetails : ModelBase
         Func<InferenceGeoRequiredErrorDetails, T> inferenceGeoRequired,
         Func<Messages::MediaDownloadFailedErrorDetails, T> mediaDownloadFailed,
         Func<Messages::MediaProcessingFailedErrorDetails, T> mediaProcessingFailed,
+        Func<OrganizationMediaUrlsDisabledErrorDetails, T> organizationMediaUrlsDisabled,
         Func<OrganizationOnHoldErrorDetails, T> organizationOnHold,
         Func<OrganizationUrlFetchDisabledErrorDetails, T> organizationUrlFetchDisabled,
         Func<RequestBodyEncodingInvalidErrorDetails, T> requestBodyEncodingInvalid,
@@ -8562,6 +8655,7 @@ public record class ErrorDetails : ModelBase
         Func<ScanFailedErrorDetails, T> scanFailed,
         Func<ScanPendingErrorDetails, T> scanPending,
         Func<BetaMcpServerNameInvalidErrorDetails, T> betaMcpServerNameInvalid,
+        Func<BetaOrganizationMcpServersDisabledErrorDetails, T> betaOrganizationMcpServersDisabled,
         Func<
             Environments::BetaEnvironmentCreateDisabledErrorDetails,
             T
@@ -8739,6 +8833,7 @@ public record class ErrorDetails : ModelBase
             InferenceGeoRequiredErrorDetails value => inferenceGeoRequired(value),
             Messages::MediaDownloadFailedErrorDetails value => mediaDownloadFailed(value),
             Messages::MediaProcessingFailedErrorDetails value => mediaProcessingFailed(value),
+            OrganizationMediaUrlsDisabledErrorDetails value => organizationMediaUrlsDisabled(value),
             OrganizationOnHoldErrorDetails value => organizationOnHold(value),
             OrganizationUrlFetchDisabledErrorDetails value => organizationUrlFetchDisabled(value),
             RequestBodyEncodingInvalidErrorDetails value => requestBodyEncodingInvalid(value),
@@ -8829,6 +8924,8 @@ public record class ErrorDetails : ModelBase
             ScanFailedErrorDetails value => scanFailed(value),
             ScanPendingErrorDetails value => scanPending(value),
             BetaMcpServerNameInvalidErrorDetails value => betaMcpServerNameInvalid(value),
+            BetaOrganizationMcpServersDisabledErrorDetails value =>
+                betaOrganizationMcpServersDisabled(value),
             Environments::BetaEnvironmentCreateDisabledErrorDetails value =>
                 betaEnvironmentCreateDisabled(value),
             Environments::BetaEnvironmentArchivedErrorDetails value => betaEnvironmentArchived(
@@ -9050,6 +9147,9 @@ public record class ErrorDetails : ModelBase
         Messages::MediaProcessingFailedErrorDetails value
     ) => new(value);
 
+    public static implicit operator ErrorDetails(OrganizationMediaUrlsDisabledErrorDetails value) =>
+        new(value);
+
     public static implicit operator ErrorDetails(OrganizationOnHoldErrorDetails value) =>
         new(value);
 
@@ -9269,6 +9369,10 @@ public record class ErrorDetails : ModelBase
 
     public static implicit operator ErrorDetails(BetaMcpServerNameInvalidErrorDetails value) =>
         new(value);
+
+    public static implicit operator ErrorDetails(
+        BetaOrganizationMcpServersDisabledErrorDetails value
+    ) => new(value);
 
     public static implicit operator ErrorDetails(
         Environments::BetaEnvironmentCreateDisabledErrorDetails value
@@ -9644,6 +9748,7 @@ public record class ErrorDetails : ModelBase
             (inferenceGeoRequired) => inferenceGeoRequired.Validate(),
             (mediaDownloadFailed) => mediaDownloadFailed.Validate(),
             (mediaProcessingFailed) => mediaProcessingFailed.Validate(),
+            (organizationMediaUrlsDisabled) => organizationMediaUrlsDisabled.Validate(),
             (organizationOnHold) => organizationOnHold.Validate(),
             (organizationUrlFetchDisabled) => organizationUrlFetchDisabled.Validate(),
             (requestBodyEncodingInvalid) => requestBodyEncodingInvalid.Validate(),
@@ -9716,6 +9821,7 @@ public record class ErrorDetails : ModelBase
             (scanFailed) => scanFailed.Validate(),
             (scanPending) => scanPending.Validate(),
             (betaMcpServerNameInvalid) => betaMcpServerNameInvalid.Validate(),
+            (betaOrganizationMcpServersDisabled) => betaOrganizationMcpServersDisabled.Validate(),
             (betaEnvironmentCreateDisabled) => betaEnvironmentCreateDisabled.Validate(),
             (betaEnvironmentArchived) => betaEnvironmentArchived.Validate(),
             (betaInvalidConfigTypeChange) => betaInvalidConfigTypeChange.Validate(),
@@ -9874,178 +9980,180 @@ public record class ErrorDetails : ModelBase
             InferenceGeoRequiredErrorDetails _ => 14,
             Messages::MediaDownloadFailedErrorDetails _ => 15,
             Messages::MediaProcessingFailedErrorDetails _ => 16,
-            OrganizationOnHoldErrorDetails _ => 17,
-            OrganizationUrlFetchDisabledErrorDetails _ => 18,
-            RequestBodyEncodingInvalidErrorDetails _ => 19,
-            RequestBodyEncodingUnsupportedErrorDetails _ => 20,
-            RequestJsonValuesLimitExceededErrorDetails _ => 21,
-            Messages::ThreadAlreadyContinuedErrorDetails _ => 22,
-            Messages::ThreadContinueInFlightErrorDetails _ => 23,
-            Messages::ThreadFingerprintMismatchErrorDetails _ => 24,
-            Messages::ThreadUnsupportedRequestErrorDetails _ => 25,
-            Messages::ToolNameConflictErrorDetails _ => 26,
-            Messages::ToolReferenceUnresolvedErrorDetails _ => 27,
-            UserProfileRequiredErrorDetails _ => 28,
-            LinkedOrganizationBillingUnavailableErrorDetails _ => 29,
-            LinkedOrganizationSpendLimitReachedErrorDetails _ => 30,
-            LinkedBillingRequiredErrorDetails _ => 31,
-            UserProfileBillingNotAuthorizedErrorDetails _ => 32,
-            UserProfileNotBillableErrorDetails _ => 33,
-            Messages::ThreadNotFoundErrorDetails _ => 34,
-            Skills::SkillReadBlockedUndecryptableErrorDetails _ => 35,
-            RequestBodyTooLargeAfterDecodingErrorDetails _ => 36,
-            ContractSpendLimitReachedErrorDetails _ => 37,
-            EnforcedSpendLimitReachedErrorDetails _ => 38,
-            RampLimitExceededErrorDetails _ => 39,
-            CmekKeyUnreachableErrorDetails _ => 40,
-            StorageNotReadyErrorDetails _ => 41,
-            Messages::CompactionUnavailableErrorDetails _ => 42,
-            Messages::DocumentTextLimitExceededErrorDetails _ => 43,
-            WorkspaceHumanReviewDisabledErrorDetails _ => 44,
-            Files::StorageQuotaExceededErrorDetails _ => 45,
-            Files::FileNotDownloadableErrorDetails _ => 46,
-            Files::FileExpiredErrorDetails _ => 47,
-            CmekContextUnavailableErrorDetails _ => 48,
-            ApiKeys::OrgApiKeyLimitExceededErrorDetails _ => 49,
-            ApiKeys::WorkspaceApiKeyLimitExceededErrorDetails _ => 50,
-            ApiKeyRequesterUnconfirmedErrorDetails _ => 51,
-            SandboxEgressRestrictedErrorDetails _ => 52,
-            UserProfileNotFoundErrorDetails _ => 53,
-            ExternalKeyInWorkspacePolicyErrorDetails _ => 54,
-            AlreadyMemberErrorDetails _ => 55,
-            CannotInviteEmailsWithUnverifiedDomainsErrorDetails _ => 56,
-            EmailDomainNotAllowedErrorDetails _ => 57,
-            InviteAlreadyExistsErrorDetails _ => 58,
-            OrgMemberLimitExceededErrorDetails _ => 59,
-            RbacGroupGrantsOwnerAccessErrorDetails _ => 60,
-            RbacGroupOwnerAccessUnconfirmedErrorDetails _ => 61,
-            CannotRemoveLastMemberErrorDetails _ => 62,
-            ConcurrentMembershipChangeErrorDetails _ => 63,
-            ExternalKeyValidationFailedErrorDetails _ => 64,
-            ExternalKeyValidationTimedOutErrorDetails _ => 65,
-            KeyProfileMismatchErrorDetails _ => 66,
-            WorkspacePolicyViolationErrorDetails _ => 67,
-            ExternalKeyChangedErrorDetails _ => 68,
-            WorkspaceCreatedIncompleteErrorDetails _ => 69,
-            BaaConfirmationRequiredErrorDetails _ => 70,
-            StorageProfileMismatchErrorDetails _ => 71,
-            UserProfileClearedErrorDetails _ => 72,
-            ChangeOutcomeUnknownErrorDetails _ => 73,
-            StorageAttachedDuringArchiveErrorDetails _ => 74,
-            WorkspaceMemberLimitExceededErrorDetails _ => 75,
-            ComplianceApiInUseErrorDetails _ => 76,
-            OrganizationTypeNotSupportedErrorDetails _ => 77,
-            ParentOrganizationRequiredErrorDetails _ => 78,
-            RbacRoleNotFoundErrorDetails _ => 79,
-            UnsupportedCharsetErrorDetails _ => 80,
-            PluginNameTakenErrorDetails _ => 81,
-            SkillNameTakenErrorDetails _ => 82,
-            RegistrationPendingErrorDetails _ => 83,
-            ScanFailedErrorDetails _ => 84,
-            ScanPendingErrorDetails _ => 85,
-            BetaMcpServerNameInvalidErrorDetails _ => 86,
-            Environments::BetaEnvironmentCreateDisabledErrorDetails _ => 87,
-            Environments::BetaEnvironmentArchivedErrorDetails _ => 88,
-            Environments::BetaInvalidConfigTypeChangeErrorDetails _ => 89,
-            Environments::BetaEnvironmentUpdateDisabledErrorDetails _ => 90,
-            BetaHeartbeatPreconditionFailedErrorDetails _ => 91,
-            Environments::BetaInvalidMetadataErrorDetails _ => 92,
-            BetaAuthorizationCheckUnavailableErrorDetails _ => 93,
-            BetaEligibilityListNotFoundErrorDetails _ => 94,
-            BetaEligibilityListFileRetiredErrorDetails _ => 95,
-            BetaGrantRequiredErrorDetails _ => 96,
-            BetaOrganizationNotEligibleErrorDetails _ => 97,
-            BetaProviderNotAllowedErrorDetails _ => 98,
-            BetaUnsupportedRegionErrorDetails _ => 99,
-            BetaStorageAlreadyRegisteredErrorDetails _ => 100,
-            BetaInvalidStorageArnErrorDetails _ => 101,
-            BetaExternalStorageInUseErrorDetails _ => 102,
-            BetaExternalStorageInWorkspacePolicyErrorDetails _ => 103,
-            BetaStorageVerificationFailedErrorDetails _ => 104,
-            BetaCmekNotApprovedErrorDetails _ => 105,
-            BetaExternalKeyNotFoundErrorDetails _ => 106,
-            BetaExternalKeyProviderMismatchErrorDetails _ => 107,
-            BetaGcpProjectNotVerifiedErrorDetails _ => 108,
-            BetaRegionNotSupportedErrorDetails _ => 109,
-            BetaStorageNotApprovedErrorDetails _ => 110,
-            BetaGcpProjectControlledByAnotherOrganizationErrorDetails _ => 111,
-            BetaStorageInUseErrorDetails _ => 112,
-            BetaCannotSignOutPrimaryOwnerErrorDetails _ => 113,
-            BetaCannotSignOutSelfErrorDetails _ => 114,
-            BetaOrganizationNotEnrolledInBetaErrorDetails _ => 115,
-            BetaCannotSignOutManagedMemberErrorDetails _ => 116,
-            BetaCannotSignOutMembershipAdminErrorDetails _ => 117,
-            BetaCannotSignOutOwnerErrorDetails _ => 118,
-            BetaCannotSignOutPrivilegedMemberErrorDetails _ => 119,
-            BetaApprovalRequiredErrorDetails _ => 120,
-            BetaExternalStorageNotAvailableErrorDetails _ => 121,
-            BetaHumanReviewNotAvailableErrorDetails _ => 122,
-            Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => 123,
-            BetaStorageCapacityReachedErrorDetails _ => 124,
-            BetaStorageNotAttachableErrorDetails _ => 125,
-            Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => 126,
-            BetaStorageAttachLimitReachedErrorDetails _ => 127,
-            BetaStorageProfileStillRequiredErrorDetails _ => 128,
-            BetaStorageChangedConcurrentlyErrorDetails _ => 129,
-            Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => 130,
-            BetaIPNotInAllowedRangeErrorDetails _ => 131,
-            BetaIPAllowlistCannotRemoveLastRangeErrorDetails _ => 132,
-            BetaIPAllowlistDuplicateRangeErrorDetails _ => 133,
-            BetaIPAllowlistRangeTooBroadErrorDetails _ => 134,
-            BetaIPAllowlistTooManyChangesErrorDetails _ => 135,
-            BetaIPAllowlistTooManyRangesErrorDetails _ => 136,
-            BetaIPAllowlistWouldLockOutErrorDetails _ => 137,
-            BetaIPAllowlistChangesDisabledErrorDetails _ => 138,
-            BetaIPAllowlistBusyErrorDetails _ => 139,
-            BetaIPAllowlistVersionMismatchErrorDetails _ => 140,
-            BetaReportPageTooLargeErrorDetails _ => 141,
-            BetaTooManyReportGroupsErrorDetails _ => 142,
-            BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => 143,
-            BetaTooManyConnectorsErrorDetails _ => 144,
-            BetaTooManyConnectorRequestsErrorDetails _ => 145,
-            BetaConnectorPreviouslyRemovedErrorDetails _ => 146,
-            BetaConnectorRequestDeniedErrorDetails _ => 147,
-            BetaConnectorRequiresSetupErrorDetails _ => 148,
-            BetaConnectorUnavailableErrorDetails _ => 149,
-            BetaLegalAttestationRequiredErrorDetails _ => 150,
-            BetaBlockNotRemovedErrorDetails _ => 151,
-            BetaConnectorRequestApprovedErrorDetails _ => 152,
-            BetaBlockNotRecordedErrorDetails _ => 153,
-            BetaTagKeyNotListErrorDetails _ => 154,
-            BetaInvalidTagValueErrorDetails _ => 155,
-            BetaTagKeyArchivedErrorDetails _ => 156,
-            BetaTooManyListedTagValuesErrorDetails _ => 157,
-            BetaTagValueArchivedErrorDetails _ => 158,
-            BetaTagValueNotOnListErrorDetails _ => 159,
-            BetaTooManyUnlistedTagValuesErrorDetails _ => 160,
-            BetaUnknownTagKeyErrorDetails _ => 161,
-            BetaRequestBodyTimeoutErrorDetails _ => 162,
-            BetaSettingsDocumentLimitExceededErrorDetails _ => 163,
-            BetaSettingsHistoryLimitExceededErrorDetails _ => 164,
-            BetaCmekFeatureUnsupportedErrorDetails _ => 165,
-            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 166,
-            BetaRbacGroupOrderLimitExceededErrorDetails _ => 167,
-            BetaRbacGroupNotFoundErrorDetails _ => 168,
-            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 169,
-            BetaApiKeyScopeMissingErrorDetails _ => 170,
-            BetaClaudeTagWritesNotEnabledErrorDetails _ => 171,
-            BetaComplianceConfigurationRestrictedErrorDetails _ => 172,
-            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 173,
-            Environments::BetaEnvironmentNotFoundErrorDetails _ => 174,
-            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 175,
-            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 176,
-            BetaBundleAttachmentNotSupportedErrorDetails _ => 177,
-            BetaBundleOnCallErrorDetails _ => 178,
-            BetaCmekNotRuledOutErrorDetails _ => 179,
-            BetaCmekOperationUnsupportedErrorDetails _ => 180,
-            BetaPluginLimitExceededErrorDetails _ => 181,
-            BetaPluginNotAvailableErrorDetails _ => 182,
-            BetaRemoteSessionsNotEnabledErrorDetails _ => 183,
-            BetaRepositoryLimitExceededErrorDetails _ => 184,
-            BetaRepositoryNotAvailableErrorDetails _ => 185,
-            BetaRepositoryReadOnlyErrorDetails _ => 186,
-            BetaRepositoryRenamedErrorDetails _ => 187,
-            BetaRepositoryWritableErrorDetails _ => 188,
+            OrganizationMediaUrlsDisabledErrorDetails _ => 17,
+            OrganizationOnHoldErrorDetails _ => 18,
+            OrganizationUrlFetchDisabledErrorDetails _ => 19,
+            RequestBodyEncodingInvalidErrorDetails _ => 20,
+            RequestBodyEncodingUnsupportedErrorDetails _ => 21,
+            RequestJsonValuesLimitExceededErrorDetails _ => 22,
+            Messages::ThreadAlreadyContinuedErrorDetails _ => 23,
+            Messages::ThreadContinueInFlightErrorDetails _ => 24,
+            Messages::ThreadFingerprintMismatchErrorDetails _ => 25,
+            Messages::ThreadUnsupportedRequestErrorDetails _ => 26,
+            Messages::ToolNameConflictErrorDetails _ => 27,
+            Messages::ToolReferenceUnresolvedErrorDetails _ => 28,
+            UserProfileRequiredErrorDetails _ => 29,
+            LinkedOrganizationBillingUnavailableErrorDetails _ => 30,
+            LinkedOrganizationSpendLimitReachedErrorDetails _ => 31,
+            LinkedBillingRequiredErrorDetails _ => 32,
+            UserProfileBillingNotAuthorizedErrorDetails _ => 33,
+            UserProfileNotBillableErrorDetails _ => 34,
+            Messages::ThreadNotFoundErrorDetails _ => 35,
+            Skills::SkillReadBlockedUndecryptableErrorDetails _ => 36,
+            RequestBodyTooLargeAfterDecodingErrorDetails _ => 37,
+            ContractSpendLimitReachedErrorDetails _ => 38,
+            EnforcedSpendLimitReachedErrorDetails _ => 39,
+            RampLimitExceededErrorDetails _ => 40,
+            CmekKeyUnreachableErrorDetails _ => 41,
+            StorageNotReadyErrorDetails _ => 42,
+            Messages::CompactionUnavailableErrorDetails _ => 43,
+            Messages::DocumentTextLimitExceededErrorDetails _ => 44,
+            WorkspaceHumanReviewDisabledErrorDetails _ => 45,
+            Files::StorageQuotaExceededErrorDetails _ => 46,
+            Files::FileNotDownloadableErrorDetails _ => 47,
+            Files::FileExpiredErrorDetails _ => 48,
+            CmekContextUnavailableErrorDetails _ => 49,
+            ApiKeys::OrgApiKeyLimitExceededErrorDetails _ => 50,
+            ApiKeys::WorkspaceApiKeyLimitExceededErrorDetails _ => 51,
+            ApiKeyRequesterUnconfirmedErrorDetails _ => 52,
+            SandboxEgressRestrictedErrorDetails _ => 53,
+            UserProfileNotFoundErrorDetails _ => 54,
+            ExternalKeyInWorkspacePolicyErrorDetails _ => 55,
+            AlreadyMemberErrorDetails _ => 56,
+            CannotInviteEmailsWithUnverifiedDomainsErrorDetails _ => 57,
+            EmailDomainNotAllowedErrorDetails _ => 58,
+            InviteAlreadyExistsErrorDetails _ => 59,
+            OrgMemberLimitExceededErrorDetails _ => 60,
+            RbacGroupGrantsOwnerAccessErrorDetails _ => 61,
+            RbacGroupOwnerAccessUnconfirmedErrorDetails _ => 62,
+            CannotRemoveLastMemberErrorDetails _ => 63,
+            ConcurrentMembershipChangeErrorDetails _ => 64,
+            ExternalKeyValidationFailedErrorDetails _ => 65,
+            ExternalKeyValidationTimedOutErrorDetails _ => 66,
+            KeyProfileMismatchErrorDetails _ => 67,
+            WorkspacePolicyViolationErrorDetails _ => 68,
+            ExternalKeyChangedErrorDetails _ => 69,
+            WorkspaceCreatedIncompleteErrorDetails _ => 70,
+            BaaConfirmationRequiredErrorDetails _ => 71,
+            StorageProfileMismatchErrorDetails _ => 72,
+            UserProfileClearedErrorDetails _ => 73,
+            ChangeOutcomeUnknownErrorDetails _ => 74,
+            StorageAttachedDuringArchiveErrorDetails _ => 75,
+            WorkspaceMemberLimitExceededErrorDetails _ => 76,
+            ComplianceApiInUseErrorDetails _ => 77,
+            OrganizationTypeNotSupportedErrorDetails _ => 78,
+            ParentOrganizationRequiredErrorDetails _ => 79,
+            RbacRoleNotFoundErrorDetails _ => 80,
+            UnsupportedCharsetErrorDetails _ => 81,
+            PluginNameTakenErrorDetails _ => 82,
+            SkillNameTakenErrorDetails _ => 83,
+            RegistrationPendingErrorDetails _ => 84,
+            ScanFailedErrorDetails _ => 85,
+            ScanPendingErrorDetails _ => 86,
+            BetaMcpServerNameInvalidErrorDetails _ => 87,
+            BetaOrganizationMcpServersDisabledErrorDetails _ => 88,
+            Environments::BetaEnvironmentCreateDisabledErrorDetails _ => 89,
+            Environments::BetaEnvironmentArchivedErrorDetails _ => 90,
+            Environments::BetaInvalidConfigTypeChangeErrorDetails _ => 91,
+            Environments::BetaEnvironmentUpdateDisabledErrorDetails _ => 92,
+            BetaHeartbeatPreconditionFailedErrorDetails _ => 93,
+            Environments::BetaInvalidMetadataErrorDetails _ => 94,
+            BetaAuthorizationCheckUnavailableErrorDetails _ => 95,
+            BetaEligibilityListNotFoundErrorDetails _ => 96,
+            BetaEligibilityListFileRetiredErrorDetails _ => 97,
+            BetaGrantRequiredErrorDetails _ => 98,
+            BetaOrganizationNotEligibleErrorDetails _ => 99,
+            BetaProviderNotAllowedErrorDetails _ => 100,
+            BetaUnsupportedRegionErrorDetails _ => 101,
+            BetaStorageAlreadyRegisteredErrorDetails _ => 102,
+            BetaInvalidStorageArnErrorDetails _ => 103,
+            BetaExternalStorageInUseErrorDetails _ => 104,
+            BetaExternalStorageInWorkspacePolicyErrorDetails _ => 105,
+            BetaStorageVerificationFailedErrorDetails _ => 106,
+            BetaCmekNotApprovedErrorDetails _ => 107,
+            BetaExternalKeyNotFoundErrorDetails _ => 108,
+            BetaExternalKeyProviderMismatchErrorDetails _ => 109,
+            BetaGcpProjectNotVerifiedErrorDetails _ => 110,
+            BetaRegionNotSupportedErrorDetails _ => 111,
+            BetaStorageNotApprovedErrorDetails _ => 112,
+            BetaGcpProjectControlledByAnotherOrganizationErrorDetails _ => 113,
+            BetaStorageInUseErrorDetails _ => 114,
+            BetaCannotSignOutPrimaryOwnerErrorDetails _ => 115,
+            BetaCannotSignOutSelfErrorDetails _ => 116,
+            BetaOrganizationNotEnrolledInBetaErrorDetails _ => 117,
+            BetaCannotSignOutManagedMemberErrorDetails _ => 118,
+            BetaCannotSignOutMembershipAdminErrorDetails _ => 119,
+            BetaCannotSignOutOwnerErrorDetails _ => 120,
+            BetaCannotSignOutPrivilegedMemberErrorDetails _ => 121,
+            BetaApprovalRequiredErrorDetails _ => 122,
+            BetaExternalStorageNotAvailableErrorDetails _ => 123,
+            BetaHumanReviewNotAvailableErrorDetails _ => 124,
+            Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => 125,
+            BetaStorageCapacityReachedErrorDetails _ => 126,
+            BetaStorageNotAttachableErrorDetails _ => 127,
+            Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => 128,
+            BetaStorageAttachLimitReachedErrorDetails _ => 129,
+            BetaStorageProfileStillRequiredErrorDetails _ => 130,
+            BetaStorageChangedConcurrentlyErrorDetails _ => 131,
+            Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => 132,
+            BetaIPNotInAllowedRangeErrorDetails _ => 133,
+            BetaIPAllowlistCannotRemoveLastRangeErrorDetails _ => 134,
+            BetaIPAllowlistDuplicateRangeErrorDetails _ => 135,
+            BetaIPAllowlistRangeTooBroadErrorDetails _ => 136,
+            BetaIPAllowlistTooManyChangesErrorDetails _ => 137,
+            BetaIPAllowlistTooManyRangesErrorDetails _ => 138,
+            BetaIPAllowlistWouldLockOutErrorDetails _ => 139,
+            BetaIPAllowlistChangesDisabledErrorDetails _ => 140,
+            BetaIPAllowlistBusyErrorDetails _ => 141,
+            BetaIPAllowlistVersionMismatchErrorDetails _ => 142,
+            BetaReportPageTooLargeErrorDetails _ => 143,
+            BetaTooManyReportGroupsErrorDetails _ => 144,
+            BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => 145,
+            BetaTooManyConnectorsErrorDetails _ => 146,
+            BetaTooManyConnectorRequestsErrorDetails _ => 147,
+            BetaConnectorPreviouslyRemovedErrorDetails _ => 148,
+            BetaConnectorRequestDeniedErrorDetails _ => 149,
+            BetaConnectorRequiresSetupErrorDetails _ => 150,
+            BetaConnectorUnavailableErrorDetails _ => 151,
+            BetaLegalAttestationRequiredErrorDetails _ => 152,
+            BetaBlockNotRemovedErrorDetails _ => 153,
+            BetaConnectorRequestApprovedErrorDetails _ => 154,
+            BetaBlockNotRecordedErrorDetails _ => 155,
+            BetaTagKeyNotListErrorDetails _ => 156,
+            BetaInvalidTagValueErrorDetails _ => 157,
+            BetaTagKeyArchivedErrorDetails _ => 158,
+            BetaTooManyListedTagValuesErrorDetails _ => 159,
+            BetaTagValueArchivedErrorDetails _ => 160,
+            BetaTagValueNotOnListErrorDetails _ => 161,
+            BetaTooManyUnlistedTagValuesErrorDetails _ => 162,
+            BetaUnknownTagKeyErrorDetails _ => 163,
+            BetaRequestBodyTimeoutErrorDetails _ => 164,
+            BetaSettingsDocumentLimitExceededErrorDetails _ => 165,
+            BetaSettingsHistoryLimitExceededErrorDetails _ => 166,
+            BetaCmekFeatureUnsupportedErrorDetails _ => 167,
+            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 168,
+            BetaRbacGroupOrderLimitExceededErrorDetails _ => 169,
+            BetaRbacGroupNotFoundErrorDetails _ => 170,
+            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 171,
+            BetaApiKeyScopeMissingErrorDetails _ => 172,
+            BetaClaudeTagWritesNotEnabledErrorDetails _ => 173,
+            BetaComplianceConfigurationRestrictedErrorDetails _ => 174,
+            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 175,
+            Environments::BetaEnvironmentNotFoundErrorDetails _ => 176,
+            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 177,
+            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 178,
+            BetaBundleAttachmentNotSupportedErrorDetails _ => 179,
+            BetaBundleOnCallErrorDetails _ => 180,
+            BetaCmekNotRuledOutErrorDetails _ => 181,
+            BetaCmekOperationUnsupportedErrorDetails _ => 182,
+            BetaPluginLimitExceededErrorDetails _ => 183,
+            BetaPluginNotAvailableErrorDetails _ => 184,
+            BetaRemoteSessionsNotEnabledErrorDetails _ => 185,
+            BetaRepositoryLimitExceededErrorDetails _ => 186,
+            BetaRepositoryNotAvailableErrorDetails _ => 187,
+            BetaRepositoryReadOnlyErrorDetails _ => 188,
+            BetaRepositoryRenamedErrorDetails _ => 189,
+            BetaRepositoryWritableErrorDetails _ => 190,
             _ => -1,
         };
     }
@@ -10412,6 +10520,27 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
                 {
                     var deserialized =
                         JsonSerializer.Deserialize<Messages::MediaProcessingFailedErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "organization_media_urls_disabled":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<OrganizationMediaUrlsDisabledErrorDetails>(
                             element,
                             options
                         );
@@ -11861,6 +11990,27 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
                 {
                     var deserialized =
                         JsonSerializer.Deserialize<BetaMcpServerNameInvalidErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "organization_mcp_servers_disabled":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaOrganizationMcpServersDisabledErrorDetails>(
                             element,
                             options
                         );
@@ -14041,6 +14191,7 @@ public enum ErrorDetailsErrorCode
     InferenceGeoRequired = 1184471430,
     MediaDownloadFailed = 1803038722,
     MediaProcessingFailed = 600678351,
+    OrganizationMediaUrlsDisabled = 1075490380,
     OrganizationOnHold = 13,
     OrganizationUrlFetchDisabled = 1454133132,
     RequestBodyEncodingInvalid = 14,
@@ -14111,6 +14262,7 @@ public enum ErrorDetailsErrorCode
     ScanFailed = 80,
     ScanPending = 81,
     McpServerNameInvalid = 1186859428,
+    OrganizationMcpServersDisabled = 2119587580,
     EnvironmentCreateDisabled = 62,
     EnvironmentArchived = 63,
     InvalidConfigTypeChange = 64,
@@ -14245,6 +14397,8 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
             "inference_geo_required" => ErrorDetailsErrorCode.InferenceGeoRequired,
             "media_download_failed" => ErrorDetailsErrorCode.MediaDownloadFailed,
             "media_processing_failed" => ErrorDetailsErrorCode.MediaProcessingFailed,
+            "organization_media_urls_disabled" =>
+                ErrorDetailsErrorCode.OrganizationMediaUrlsDisabled,
             "organization_on_hold" => ErrorDetailsErrorCode.OrganizationOnHold,
             "organization_url_fetch_disabled" => ErrorDetailsErrorCode.OrganizationUrlFetchDisabled,
             "request_body_encoding_invalid" => ErrorDetailsErrorCode.RequestBodyEncodingInvalid,
@@ -14327,6 +14481,8 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
             "scan_failed" => ErrorDetailsErrorCode.ScanFailed,
             "scan_pending" => ErrorDetailsErrorCode.ScanPending,
             "mcp_server_name_invalid" => ErrorDetailsErrorCode.McpServerNameInvalid,
+            "organization_mcp_servers_disabled" =>
+                ErrorDetailsErrorCode.OrganizationMcpServersDisabled,
             "environment_create_disabled" => ErrorDetailsErrorCode.EnvironmentCreateDisabled,
             "environment_archived" => ErrorDetailsErrorCode.EnvironmentArchived,
             "invalid_config_type_change" => ErrorDetailsErrorCode.InvalidConfigTypeChange,
@@ -14481,6 +14637,8 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                 ErrorDetailsErrorCode.InferenceGeoRequired => "inference_geo_required",
                 ErrorDetailsErrorCode.MediaDownloadFailed => "media_download_failed",
                 ErrorDetailsErrorCode.MediaProcessingFailed => "media_processing_failed",
+                ErrorDetailsErrorCode.OrganizationMediaUrlsDisabled =>
+                    "organization_media_urls_disabled",
                 ErrorDetailsErrorCode.OrganizationOnHold => "organization_on_hold",
                 ErrorDetailsErrorCode.OrganizationUrlFetchDisabled =>
                     "organization_url_fetch_disabled",
@@ -14570,6 +14728,8 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                 ErrorDetailsErrorCode.ScanFailed => "scan_failed",
                 ErrorDetailsErrorCode.ScanPending => "scan_pending",
                 ErrorDetailsErrorCode.McpServerNameInvalid => "mcp_server_name_invalid",
+                ErrorDetailsErrorCode.OrganizationMcpServersDisabled =>
+                    "organization_mcp_servers_disabled",
                 ErrorDetailsErrorCode.EnvironmentCreateDisabled => "environment_create_disabled",
                 ErrorDetailsErrorCode.EnvironmentArchived => "environment_archived",
                 ErrorDetailsErrorCode.InvalidConfigTypeChange => "invalid_config_type_change",
