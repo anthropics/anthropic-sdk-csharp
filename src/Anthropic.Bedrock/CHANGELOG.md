@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.2.0](https://github.com/anthropics/anthropic-sdk-csharp/compare/Bedrock-v1.1.4...Bedrock-v1.2.0) (2026-12-16)
+
+### Features
+
+* **bedrock:** support token counting on the Bedrock client
+
+
+### Chores
+
+* **internal:** generate the clients for other platforms
+
 ## [1.1.4](https://github.com/anthropics/anthropic-sdk-csharp/compare/Bedrock-v1.1.3...Bedrock-v1.1.4) (2026-12-14)
 
 ### Bug Fixes
