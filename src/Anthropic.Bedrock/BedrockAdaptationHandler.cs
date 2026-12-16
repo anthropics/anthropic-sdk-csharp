@@ -257,7 +257,7 @@ internal sealed class BedrockAdaptationHandler : DelegatingHandler
         if (
             segments.Length >= v1 + 3
             && segments[v1 + 1].Trim('/') is "messages"
-            && segments[v1 + 2].Trim('/') is "batches"
+            && segments[v1 + 2].Trim('/') is not "count_tokens"
         )
         {
             throw new AnthropicInvalidDataException(
