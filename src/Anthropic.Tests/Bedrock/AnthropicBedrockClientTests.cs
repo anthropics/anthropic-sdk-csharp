@@ -51,8 +51,6 @@ public class AnthropicBedrockClientTests : IDisposable
     static WireRecordingHandler SigV4Gateway(string successBody = "{}") =>
         new(new SigV4VerifyingHandler(SecretKey, successBody));
 
-    // A resource that fails here needs a member on the interfaces of IBedrockBetaService.cs and on
-    // their implementations in AnthropicBedrockClient.cs.
     [Theory]
     [InlineData(typeof(IBedrockService), typeof(IBedrockBetaService))]
     [InlineData(typeof(IBedrockServiceWithRawResponse), typeof(IBedrockBetaServiceWithRawResponse))]
