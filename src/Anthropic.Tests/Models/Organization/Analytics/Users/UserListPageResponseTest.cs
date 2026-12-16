@@ -32,6 +32,7 @@ public class UserListPageResponseTest : TestBase
                         SharedConversationsViewedCount = 0,
                         ThinkingMessageCount = 0,
                     },
+                    ClaudeAppsTaggedRequestCount = 0,
                     ClaudeCodeMetrics = new()
                     {
                         CoreMetrics = new()
@@ -193,6 +194,7 @@ public class UserListPageResponseTest : TestBase
                     SharedConversationsViewedCount = 0,
                     ThinkingMessageCount = 0,
                 },
+                ClaudeAppsTaggedRequestCount = 0,
                 ClaudeCodeMetrics = new()
                 {
                     CoreMetrics = new()
@@ -366,6 +368,7 @@ public class UserListPageResponseTest : TestBase
                         SharedConversationsViewedCount = 0,
                         ThinkingMessageCount = 0,
                     },
+                    ClaudeAppsTaggedRequestCount = 0,
                     ClaudeCodeMetrics = new()
                     {
                         CoreMetrics = new()
@@ -541,6 +544,7 @@ public class UserListPageResponseTest : TestBase
                         SharedConversationsViewedCount = 0,
                         ThinkingMessageCount = 0,
                     },
+                    ClaudeAppsTaggedRequestCount = 0,
                     ClaudeCodeMetrics = new()
                     {
                         CoreMetrics = new()
@@ -709,6 +713,7 @@ public class UserListPageResponseTest : TestBase
                     SharedConversationsViewedCount = 0,
                     ThinkingMessageCount = 0,
                 },
+                ClaudeAppsTaggedRequestCount = 0,
                 ClaudeCodeMetrics = new()
                 {
                     CoreMetrics = new()
@@ -882,6 +887,7 @@ public class UserListPageResponseTest : TestBase
                         SharedConversationsViewedCount = 0,
                         ThinkingMessageCount = 0,
                     },
+                    ClaudeAppsTaggedRequestCount = 0,
                     ClaudeCodeMetrics = new()
                     {
                         CoreMetrics = new()
@@ -1051,6 +1057,7 @@ public class UserListPageResponseTest : TestBase
                         SharedConversationsViewedCount = 0,
                         ThinkingMessageCount = 0,
                     },
+                    ClaudeAppsTaggedRequestCount = 0,
                     ClaudeCodeMetrics = new()
                     {
                         CoreMetrics = new()

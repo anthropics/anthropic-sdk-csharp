@@ -26,6 +26,7 @@ public class BetaAnalyticsUserActivityTest : TestBase
                 SharedConversationsViewedCount = 0,
                 ThinkingMessageCount = 0,
             },
+            ClaudeAppsTaggedRequestCount = 0,
             ClaudeCodeMetrics = new()
             {
                 CoreMetrics = new()
@@ -180,6 +181,7 @@ public class BetaAnalyticsUserActivityTest : TestBase
             SharedConversationsViewedCount = 0,
             ThinkingMessageCount = 0,
         };
+        long expectedClaudeAppsTaggedRequestCount = 0;
         BetaAnalyticsClaudeCodeMetrics expectedClaudeCodeMetrics = new()
         {
             CoreMetrics = new()
@@ -323,6 +325,7 @@ public class BetaAnalyticsUserActivityTest : TestBase
         string expectedRbacGroupName = "rbac_group_name";
 
         Assert.Equal(expectedChatMetrics, model.ChatMetrics);
+        Assert.Equal(expectedClaudeAppsTaggedRequestCount, model.ClaudeAppsTaggedRequestCount);
         Assert.Equal(expectedClaudeCodeMetrics, model.ClaudeCodeMetrics);
         Assert.Equal(expectedCoworkMetrics, model.CoworkMetrics);
         Assert.Equal(expectedDesignMetrics, model.DesignMetrics);
@@ -358,6 +361,7 @@ public class BetaAnalyticsUserActivityTest : TestBase
                 SharedConversationsViewedCount = 0,
                 ThinkingMessageCount = 0,
             },
+            ClaudeAppsTaggedRequestCount = 0,
             ClaudeCodeMetrics = new()
             {
                 CoreMetrics = new()
@@ -526,6 +530,7 @@ public class BetaAnalyticsUserActivityTest : TestBase
                 SharedConversationsViewedCount = 0,
                 ThinkingMessageCount = 0,
             },
+            ClaudeAppsTaggedRequestCount = 0,
             ClaudeCodeMetrics = new()
             {
                 CoreMetrics = new()
@@ -687,6 +692,7 @@ public class BetaAnalyticsUserActivityTest : TestBase
             SharedConversationsViewedCount = 0,
             ThinkingMessageCount = 0,
         };
+        long expectedClaudeAppsTaggedRequestCount = 0;
         BetaAnalyticsClaudeCodeMetrics expectedClaudeCodeMetrics = new()
         {
             CoreMetrics = new()
@@ -830,6 +836,10 @@ public class BetaAnalyticsUserActivityTest : TestBase
         string expectedRbacGroupName = "rbac_group_name";
 
         Assert.Equal(expectedChatMetrics, deserialized.ChatMetrics);
+        Assert.Equal(
+            expectedClaudeAppsTaggedRequestCount,
+            deserialized.ClaudeAppsTaggedRequestCount
+        );
         Assert.Equal(expectedClaudeCodeMetrics, deserialized.ClaudeCodeMetrics);
         Assert.Equal(expectedCoworkMetrics, deserialized.CoworkMetrics);
         Assert.Equal(expectedDesignMetrics, deserialized.DesignMetrics);
@@ -865,6 +875,7 @@ public class BetaAnalyticsUserActivityTest : TestBase
                 SharedConversationsViewedCount = 0,
                 ThinkingMessageCount = 0,
             },
+            ClaudeAppsTaggedRequestCount = 0,
             ClaudeCodeMetrics = new()
             {
                 CoreMetrics = new()
@@ -1027,6 +1038,7 @@ public class BetaAnalyticsUserActivityTest : TestBase
                 SharedConversationsViewedCount = 0,
                 ThinkingMessageCount = 0,
             },
+            ClaudeAppsTaggedRequestCount = 0,
             ClaudeCodeMetrics = new()
             {
                 CoreMetrics = new()
@@ -1156,6 +1168,7 @@ public class BetaAnalyticsUserActivityTest : TestBase
                 SharedConversationsViewedCount = 0,
                 ThinkingMessageCount = 0,
             },
+            ClaudeAppsTaggedRequestCount = 0,
             ClaudeCodeMetrics = new()
             {
                 CoreMetrics = new()
@@ -1276,6 +1289,7 @@ public class BetaAnalyticsUserActivityTest : TestBase
                 SharedConversationsViewedCount = 0,
                 ThinkingMessageCount = 0,
             },
+            ClaudeAppsTaggedRequestCount = 0,
             ClaudeCodeMetrics = new()
             {
                 CoreMetrics = new()
@@ -1411,6 +1425,7 @@ public class BetaAnalyticsUserActivityTest : TestBase
                 SharedConversationsViewedCount = 0,
                 ThinkingMessageCount = 0,
             },
+            ClaudeAppsTaggedRequestCount = 0,
             ClaudeCodeMetrics = new()
             {
                 CoreMetrics = new()
@@ -1537,6 +1552,7 @@ public class BetaAnalyticsUserActivityTest : TestBase
                 SharedConversationsViewedCount = 0,
                 ThinkingMessageCount = 0,
             },
+            ClaudeAppsTaggedRequestCount = 0,
             ClaudeCodeMetrics = new()
             {
                 CoreMetrics = new()
