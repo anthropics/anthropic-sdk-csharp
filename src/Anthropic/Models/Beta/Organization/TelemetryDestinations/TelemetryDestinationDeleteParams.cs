@@ -6,7 +6,6 @@ using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
 using System.Text.Json;
 using Anthropic.Core;
-using Anthropic.Services.Beta.Organization;
 
 namespace Anthropic.Models.Beta.Organization.TelemetryDestinations;
 
@@ -29,8 +28,7 @@ public record class TelemetryDestinationDeleteParams : ParamsBase
     public string? DestinationID { get; init; }
 
     /// <summary>
-    /// This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11`
-    /// in this header.
+    /// Optional header to specify the beta version(s) you want to use.
     /// </summary>
     public IReadOnlyList<ApiEnum<string, AnthropicBeta>>? Betas
     {
@@ -153,7 +151,6 @@ public record class TelemetryDestinationDeleteParams : ParamsBase
     internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
     {
         ParamsBase.AddDefaultHeaders(request, options);
-        TelemetryDestinationService.AddDefaultHeaders(request);
         foreach (var item in this.RawHeaderData)
         {
             ParamsBase.AddHeaderElementToRequest(request, item.Key, item.Value);

@@ -145,7 +145,7 @@ public sealed record class BetaAnalyticsUsageUsersItem : JsonModel
     /// Model that produced the usage or cost, as a model name in the form the `models[]`
     /// filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in
     /// `group_by[]`; it can also be null on grouped rows whose usage or cost is
-    /// not attributed to a specific model, such as code execution.
+    /// not attributed to a specific model, such as code execution or some flat fees.
     /// </summary>
     public required string? Model
     {

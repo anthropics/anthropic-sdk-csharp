@@ -24,7 +24,7 @@ public class ExternalStorageListPageResponseTest : TestBase
                     {
                         AccountID = "111122223333",
                         BucketName = "acme-safety-retention",
-                        Region = "us-east-2",
+                        Region = "us-east-1",
                     },
                     SetupTemplateVersion = "2",
                     Status = new BetaPendingConfigurationExternalStorageStatus(),
@@ -46,7 +46,7 @@ public class ExternalStorageListPageResponseTest : TestBase
                 {
                     AccountID = "111122223333",
                     BucketName = "acme-safety-retention",
-                    Region = "us-east-2",
+                    Region = "us-east-1",
                 },
                 SetupTemplateVersion = "2",
                 Status = new BetaPendingConfigurationExternalStorageStatus(),
@@ -80,7 +80,7 @@ public class ExternalStorageListPageResponseTest : TestBase
                     {
                         AccountID = "111122223333",
                         BucketName = "acme-safety-retention",
-                        Region = "us-east-2",
+                        Region = "us-east-1",
                     },
                     SetupTemplateVersion = "2",
                     Status = new BetaPendingConfigurationExternalStorageStatus(),
@@ -116,7 +116,7 @@ public class ExternalStorageListPageResponseTest : TestBase
                     {
                         AccountID = "111122223333",
                         BucketName = "acme-safety-retention",
-                        Region = "us-east-2",
+                        Region = "us-east-1",
                     },
                     SetupTemplateVersion = "2",
                     Status = new BetaPendingConfigurationExternalStorageStatus(),
@@ -145,7 +145,7 @@ public class ExternalStorageListPageResponseTest : TestBase
                 {
                     AccountID = "111122223333",
                     BucketName = "acme-safety-retention",
-                    Region = "us-east-2",
+                    Region = "us-east-1",
                 },
                 SetupTemplateVersion = "2",
                 Status = new BetaPendingConfigurationExternalStorageStatus(),
@@ -179,7 +179,7 @@ public class ExternalStorageListPageResponseTest : TestBase
                     {
                         AccountID = "111122223333",
                         BucketName = "acme-safety-retention",
-                        Region = "us-east-2",
+                        Region = "us-east-1",
                     },
                     SetupTemplateVersion = "2",
                     Status = new BetaPendingConfigurationExternalStorageStatus(),
@@ -209,7 +209,7 @@ public class ExternalStorageListPageResponseTest : TestBase
                     {
                         AccountID = "111122223333",
                         BucketName = "acme-safety-retention",
-                        Region = "us-east-2",
+                        Region = "us-east-1",
                     },
                     SetupTemplateVersion = "2",
                     Status = new BetaPendingConfigurationExternalStorageStatus(),

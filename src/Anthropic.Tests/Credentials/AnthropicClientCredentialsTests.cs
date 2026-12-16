@@ -46,6 +46,53 @@ public class AnthropicClientCredentialsTests
         }
     }
 
+    /// <summary>
+    /// Rejects the first two requests, and holds the first one's 401 until a later request
+    /// has gone through.
+    /// </summary>
+    private sealed class LateUnauthorizedHandler : HttpMessageHandler
+    {
+        private readonly TaskCompletionSource<bool> _accepted = new(
+            TaskCreationOptions.RunContinuationsAsynchronously
+        );
+
+        private readonly TaskCompletionSource<bool> _held = new(
+            TaskCreationOptions.RunContinuationsAsynchronously
+        );
+
+        public List<string?> Tokens { get; } = [];
+        public Task FirstRequestHeld => _held.Task;
+
+        protected override async Task<HttpResponseMessage> SendAsync(
+            HttpRequestMessage request,
+            CancellationToken cancellationToken
+        )
+        {
+            int count;
+            lock (Tokens)
+            {
+                Tokens.Add(request.Headers.Authorization?.Parameter);
+                count = Tokens.Count;
+            }
+
+            if (count > 2)
+            {
+                _accepted.TrySetResult(true);
+                return OkMessageResponse();
+            }
+            if (count == 1)
+            {
+                _held.SetResult(true);
+                await _accepted.Task;
+            }
+            return new HttpResponseMessage(HttpStatusCode.Unauthorized)
+            {
+                Content = new StringContent("{}", Encoding.UTF8, "application/json"),
+                RequestMessage = request,
+            };
+        }
+    }
+
     private static HttpResponseMessage OkMessageResponse()
     {
         var json = JsonSerializer.Serialize(
@@ -1501,6 +1548,195 @@ public class AnthropicClientCredentialsTests
 
         Assert.Equal(2, handler.Requests.Count);
         Assert.Equal(1, creds.ForceRefreshCount);
+    }
+
+    [Fact]
+    public async Task LateUnauthorizedResponse_ForReplacedToken_RetriesWithoutRefreshing()
+    {
+        var creds = new FakeCredentials((n, _) => new AccessToken($"token-{n}"));
+        var handler = new LateUnauthorizedHandler();
+        using var client = new AnthropicClient(
+            new ClientOptions
+            {
+                Credentials = creds,
+                HttpClient = new HttpClient(handler),
+                MaxRetries = 0,
+            }
+        );
+
+        var late = client.Messages.Create(TestParams(), TestContext.Current.CancellationToken);
+        await handler.FirstRequestHeld;
+        await client.Messages.Create(TestParams(), TestContext.Current.CancellationToken);
+        await late;
+
+        Assert.Equal(["token-1", "token-1", "token-2", "token-2"], handler.Tokens);
+        Assert.Equal(1, creds.ForceRefreshCount);
+    }
+
+    [Fact]
+    public async Task LateUnauthorizedResponse_NotRetried_KeepsTheTokenThatReplacedIt()
+    {
+        var creds = new FakeCredentials((n, _) => new AccessToken($"token-{n}"));
+        var handler = new LateUnauthorizedHandler();
+        using var client = new AnthropicClient(
+            new ClientOptions
+            {
+                Credentials = creds,
+                HttpClient = new HttpClient(handler),
+                MaxRetries = 0,
+            }
+        );
+
+        var stream = new MemoryStream(Encoding.UTF8.GetBytes("file contents"));
+        var late = client.Files.Upload(
+            new FileUploadParams { File = new BinaryContent { Stream = stream } },
+            TestContext.Current.CancellationToken
+        );
+        await handler.FirstRequestHeld;
+        await client.Messages.Create(TestParams(), TestContext.Current.CancellationToken);
+        await Assert.ThrowsAsync<AnthropicUnauthorizedException>(() => late);
+        await client.Messages.Create(TestParams(), TestContext.Current.CancellationToken);
+
+        Assert.Equal(["token-1", "token-1", "token-2", "token-2"], handler.Tokens);
+        Assert.Equal(2, creds.CallCount);
+    }
+
+    [Fact]
+    public async Task LateUnauthorizedResponse_PerRequestTokens_ForcesRefresh()
+    {
+        var creds = new FakeCredentials((n, _) => new AccessToken($"token-{n}", expiresAt: 0));
+        var handler = new LateUnauthorizedHandler();
+        using var client = new AnthropicClient(
+            new ClientOptions
+            {
+                Credentials = creds,
+                HttpClient = new HttpClient(handler),
+                MaxRetries = 0,
+            }
+        );
+
+        var late = client.Messages.Create(TestParams(), TestContext.Current.CancellationToken);
+        await handler.FirstRequestHeld;
+        await client.Messages.Create(TestParams(), TestContext.Current.CancellationToken);
+        await late;
+
+        Assert.Equal(2, creds.ForceRefreshCount);
+    }
+
+    [Fact]
+    public async Task UnauthorizedResponse_HandlerRewritesAuthorization_ForcesRefresh()
+    {
+        var creds = new FakeCredentials((n, _) => new AccessToken($"token-{n}"));
+        var handler = new FakeHandler(
+            (request, callNumber) =>
+                callNumber == 1
+                    ? new HttpResponseMessage(HttpStatusCode.Unauthorized)
+                    {
+                        Content = new StringContent("{}", Encoding.UTF8, "application/json"),
+                        RequestMessage = request,
+                    }
+                    : OkMessageResponse()
+        );
+        using var client = new AnthropicClient(
+            new ClientOptions
+            {
+                Credentials = creds,
+                HttpClient = new HttpClient(handler),
+                MaxRetries = 0,
+                Handlers =
+                [
+                    Handler.Create(
+                        (request, next, cancellationToken) =>
+                        {
+                            request.Headers.Authorization = new("Bearer", "gateway-token");
+                            return next(request, cancellationToken);
+                        }
+                    ),
+                ],
+            }
+        );
+
+        await client.Messages.Create(TestParams(), TestContext.Current.CancellationToken);
+
+        Assert.Equal(1, creds.ForceRefreshCount);
+    }
+
+    [Fact]
+    public async Task UnauthorizedResponse_BeforeSendRewritesAuthorization_ForcesRefresh()
+    {
+        var creds = new FakeCredentials((n, _) => new AccessToken($"token-{n}"));
+        var handler = new FakeHandler(
+            (_, callNumber) =>
+                callNumber == 1
+                    ? new HttpResponseMessage(HttpStatusCode.Unauthorized)
+                    {
+                        Content = new StringContent("{}", Encoding.UTF8, "application/json"),
+                    }
+                    : OkMessageResponse()
+        );
+        using var client = new GatewayClient(
+            new ClientOptions
+            {
+                Credentials = creds,
+                HttpClient = new HttpClient(handler),
+                MaxRetries = 0,
+            }
+        );
+
+        using var response = await client.Models.Retrieve(
+            "m",
+            cancellationToken: TestContext.Current.CancellationToken
+        );
+
+        Assert.Equal(1, creds.ForceRefreshCount);
+    }
+
+    private sealed class GatewayClient(ClientOptions options)
+        : AnthropicClientWithRawResponse(options)
+    {
+        protected override async ValueTask BeforeSend<T>(
+            HttpRequest<T> request,
+            HttpRequestMessage requestMessage,
+            CancellationToken cancellationToken
+        )
+        {
+            await base.BeforeSend(request, requestMessage, cancellationToken);
+            requestMessage.Headers.Authorization = new("Bearer", "gateway-token");
+        }
+    }
+
+    [Fact]
+    public async Task UnauthorizedResponse_NotRetried_DropsTheRejectedToken()
+    {
+        var creds = new FakeCredentials((n, _) => new AccessToken($"token-{n}"));
+        var handler = new FakeHandler(
+            (_, callNumber) =>
+                callNumber == 1
+                    ? new HttpResponseMessage(HttpStatusCode.Unauthorized)
+                    {
+                        Content = new StringContent("{}", Encoding.UTF8, "application/json"),
+                    }
+                    : OkMessageResponse()
+        );
+        using var client = new AnthropicClient(
+            new ClientOptions
+            {
+                Credentials = creds,
+                HttpClient = new HttpClient(handler),
+                MaxRetries = 0,
+            }
+        );
+
+        var stream = new MemoryStream(Encoding.UTF8.GetBytes("file contents"));
+        await Assert.ThrowsAsync<AnthropicUnauthorizedException>(() =>
+            client.Files.Upload(
+                new FileUploadParams { File = new BinaryContent { Stream = stream } },
+                TestContext.Current.CancellationToken
+            )
+        );
+        await client.Messages.Create(TestParams(), TestContext.Current.CancellationToken);
+
+        Assert.Equal("token-2", handler.LastRequest!.Headers.Authorization!.Parameter);
     }
 
     [Fact]

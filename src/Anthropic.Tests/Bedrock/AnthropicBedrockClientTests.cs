@@ -9,7 +9,6 @@ using Anthropic.Core;
 using Anthropic.Exceptions;
 using Anthropic.Services;
 using Anthropic.Services.Beta;
-using Anthropic.Tests.Helpers;
 using static Anthropic.Tests.TestHelpers.ReflectionTripwire;
 using MessageCreateParams = Anthropic.Models.Messages.MessageCreateParams;
 using Status = Anthropic.Models.Beta.Bedrock.Sessions.Status;
@@ -49,7 +48,8 @@ public class AnthropicBedrockClientTests : IDisposable
     /// <summary>
     /// Answers 403, which the client throws on, unless the signature covers the request as sent.
     /// </summary>
-    static WireRecordingHandler SigV4Gateway() => new(new SigV4VerifyingHandler(SecretKey, "{}"));
+    static WireRecordingHandler SigV4Gateway(string successBody = "{}") =>
+        new(new SigV4VerifyingHandler(SecretKey, successBody));
 
     // A resource that fails here needs a member on the interfaces of IBedrockBetaService.cs and on
     // their implementations in AnthropicBedrockClient.cs.
@@ -101,10 +101,16 @@ public class AnthropicBedrockClientTests : IDisposable
         Assert.Contains("/us-east-1/bedrock/aws4_request,", sent.Headers["Authorization"]);
     }
 
+    static DelegatingHandler EmptyObjectGateway() =>
+        Handler.Create(
+            static (_, _, _) =>
+                Task.FromResult(new HttpResponseMessage { Content = new StringContent("{}") })
+        );
+
     [Fact]
     public async Task BedrockRoutes_SendTheBearerToken()
     {
-        var wire = new WireRecordingHandler(new FakeTransport().EnqueueJson(200, "{}"));
+        var wire = new WireRecordingHandler(EmptyObjectGateway());
         var credentials = new AnthropicBedrockApiTokenCredentials
         {
             BearerToken = "test-key",
@@ -297,10 +303,57 @@ public class AnthropicBedrockClientTests : IDisposable
         Assert.DoesNotContain("stream", sent.JsonBody.Select(property => property.Key));
     }
 
+    [Theory]
+    [InlineData("https://example.com:8443/proxy/bedrock", true)]
+    [InlineData("https://example.com:8443/proxy/bedrock", false)]
+    [InlineData("https://example.com/v1", false)]
+    public async Task BaseUrl_WithAPath_KeepsItOnCountTokens(string baseUrl, bool fromVariable)
+    {
+        Environment.SetEnvironmentVariable(BaseUrlVariable, fromVariable ? baseUrl : null);
+        var wire = SigV4Gateway("{\"inputTokens\":42}");
+        var client = new AnthropicBedrockClient(s_credentials) { HttpClient = new(wire) };
+        if (!fromVariable)
+        {
+            client = (AnthropicBedrockClient)
+                client.WithOptions(options => options with { BaseUrl = baseUrl });
+        }
+
+        var count = await client.Messages.CountTokens(
+            new()
+            {
+                Messages = [new UserMessageParam { Content = "hello" }],
+                Model = "anthropic.claude-haiku-4-5-20251001-v1:0",
+            },
+            Ct
+        );
+
+        Assert.Equal(42, count.InputTokens);
+        Assert.Equal(
+            $"{baseUrl}/model/anthropic.claude-haiku-4-5-20251001-v1:0/count-tokens",
+            Assert.Single(wire.Requests).Uri.AbsoluteUri
+        );
+    }
+
+    [Fact]
+    public async Task BedrockRoutes_AreNotAdaptedAsTokenCounts()
+    {
+        var wire = SigV4Gateway("{\"inputTokens\":42}");
+        var client = new AnthropicBedrockClient(s_credentials) { HttpClient = new(wire) };
+
+        using var response = await client.Beta.WithRawResponse.Agents.Update(
+            "agent_1",
+            new() { Name = "agent", Version = 1 },
+            Ct
+        );
+
+        Assert.Equal("{\"name\":\"agent\",\"version\":1}", Assert.Single(wire.Requests).Body);
+        Assert.Equal("{\"inputTokens\":42}", await response.ReadAsString(Ct));
+    }
+
     [Fact]
     public async Task BedrockRoutes_WithAnIDThatDecodesToTheMessagesPath_AreSentAsBuilt()
     {
-        var wire = new WireRecordingHandler(new FakeTransport().EnqueueJson(200, "{}"));
+        var wire = new WireRecordingHandler(EmptyObjectGateway());
         var credentials = new AnthropicBedrockApiTokenCredentials
         {
             BearerToken = "test-key",
@@ -333,21 +386,14 @@ public class AnthropicBedrockClientTests : IDisposable
             HttpClient = new(wire),
         };
 
-        var countTokens = await Assert.ThrowsAsync<AnthropicInvalidDataException>(() =>
-            client.Messages.CountTokens(
-                new()
-                {
-                    Messages = [new UserMessageParam { Content = "hello" }],
-                    Model = "claude-sonnet-4-5",
-                },
-                Ct
-            )
+        var batches = await Assert.ThrowsAsync<AnthropicInvalidDataException>(() =>
+            client.Messages.Batches.List(cancellationToken: Ct)
         );
         await Assert.ThrowsAsync<NotSupportedException>(() =>
             client.Beta.UserProfiles.Retrieve("uprof_test", cancellationToken: Ct)
         );
 
-        Assert.Contains("count_tokens", countTokens.Message);
+        Assert.Contains("batches", batches.Message);
         Assert.Empty(wire.Requests);
     }
 

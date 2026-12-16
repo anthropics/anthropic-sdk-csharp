@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Net.Http;
 using System.Net.ServerSentEvents;
 using System.Text;
@@ -160,10 +161,8 @@ internal static class WireShape
 
     /// <summary>
     /// Replaces a terminal message_delta's usage with the backfilled chain shape: every prior
-    /// hop's entry plus this hop's own, <c>fallback_message</c> when it served or <c>message</c>
-    /// when it refused (a refused terminal hop didn't serve). The hop's self-reported
-    /// single-entry chain (a fresh request counts itself as one <c>message</c> hop) is replaced,
-    /// not appended to.
+    /// hop's entries plus this hop's own, <c>fallback_message</c> when it served or <c>message</c>
+    /// when it refused (a refused terminal hop didn't serve).
     /// </summary>
     public static void RewriteTerminalUsage(
         JsonObject @event,
@@ -174,9 +173,9 @@ internal static class WireShape
     )
     {
         var usage = Backfill(@event["usage"] as JsonObject, startUsage);
-        var chain = CloneAll(priorIterations);
-        chain.Add(refused ? MessageIteration(model, usage) : FallbackIteration(model, usage));
-        usage["iterations"] = chain;
+        usage["iterations"] = CloneAll(
+            [.. priorIterations, .. HopIterations(model, usage, refused)]
+        );
         @event["usage"] = usage;
     }
 
@@ -203,6 +202,36 @@ internal static class WireShape
         "cache_read_input_tokens",
         "cache_creation_input_tokens",
     ];
+
+    /// <summary>The entries that a hop reported, or one built from its usage when it made a
+    /// single call. A serving hop's last <c>message</c> is its <c>fallback_message</c>.</summary>
+    public static List<JsonObject> HopIterations(string model, JsonObject usage, bool refused)
+    {
+        JsonObject Own(JsonObject? counts) =>
+            refused ? MessageIteration(model, counts) : FallbackIteration(model, counts);
+
+        var reported = usage["iterations"]?.DeepClone() as JsonArray ?? [];
+        var entries = reported.OfType<JsonObject>().ToList();
+        var messages = entries.FindAll(entry => GetString(entry["type"]) == "message");
+        if (entries.Count == messages.Count && messages.Count <= 1)
+        {
+            return [Own(usage)];
+        }
+        if (messages.Count == 0)
+        {
+            // The hop only compacted, so the counts from its message_start are the compaction's.
+            return [.. entries, Own(new() { ["cache_creation"] = null })];
+        }
+        foreach (var message in messages)
+        {
+            message["model"] ??= model;
+        }
+        if (!refused)
+        {
+            messages.Last()["type"] = "fallback_message";
+        }
+        return entries;
+    }
 
     /// <summary>
     /// Builds a <c>usage.iterations</c> entry for a refused hop from its (raw, backfilled) usage.

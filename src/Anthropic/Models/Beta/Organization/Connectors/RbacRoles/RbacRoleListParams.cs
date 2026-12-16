@@ -29,7 +29,8 @@ namespace Anthropic.Models.Beta.Organization.Connectors.RbacRoles;
 /// its own scopes, such as `read:org_audit`.</para>
 ///
 /// <para>**Accepted credentials:** an Admin API key with the `read:connectors` or
-/// `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.</para>
+/// `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data`
+/// scope. That scope is accepted only while the Compliance API is enabled.</para>
 ///
 /// <para>Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`.
 /// A request without it returns `404`, exactly as if the endpoint did not exist.

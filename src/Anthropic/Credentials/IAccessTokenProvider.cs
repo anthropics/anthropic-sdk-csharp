@@ -17,9 +17,9 @@ public interface IAccessTokenProvider : IDisposable
     /// <summary>
     /// Retrieves an access token.
     /// </summary>
-    /// <param name="forceRefresh">When <c>true</c>, the provider must bypass any internal
-    /// short-circuit and obtain a fresh token from its source. Set by the client after a
-    /// <c>401 Unauthorized</c> response.</param>
+    /// <param name="forceRefresh">When <c>true</c>, the provider must not serve the rejected
+    /// token again: it obtains a fresh token from its source, or serves a newer one that another
+    /// process stored. Set by the client after a <c>401 Unauthorized</c> response.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
     ValueTask<AccessToken> GetTokenAsync(
         bool forceRefresh = false,

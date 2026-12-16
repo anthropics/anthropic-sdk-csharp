@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Anthropic.Core;
@@ -8,10 +9,11 @@ namespace Anthropic.Bedrock;
 /// <summary>
 /// Adapts requests and responses for AWS Bedrock: rewrites the Anthropic-shaped URL
 /// and body into Bedrock's wire shape, signs the request, and translates streaming
-/// responses from the AWS <i>EventStream</i> framing back into SSE.
+/// responses from the AWS <i>EventStream</i> framing back into SSE and token counts
+/// back into the Anthropic shape.
 ///
 /// <para>Attached as the innermost handler so user handlers observe Anthropic-shaped
-/// requests and SSE responses, and any mutation they perform is covered by the
+/// requests and responses, and any mutation they perform is covered by the
 /// request signature.</para>
 /// </summary>
 internal sealed class BedrockAdaptationHandler : DelegatingHandler
@@ -51,6 +53,7 @@ internal sealed class BedrockAdaptationHandler : DelegatingHandler
         CancellationToken cancellationToken
     )
     {
+        var isCountTokensRequest = IsCountTokensRequest(requestMessage);
         if (Qualifiers.From(requestMessage) is { } qualifiers && qualifiers.ContainsKey("bedrock"))
         {
             requestMessage.Headers.TryAddWithoutValidation("Host", requestMessage.RequestUri!.Host);
@@ -62,8 +65,21 @@ internal sealed class BedrockAdaptationHandler : DelegatingHandler
         }
         var responseMessage = await base.SendAsync(requestMessage, cancellationToken)
             .ConfigureAwait(false);
-        await TranslateResponse(responseMessage, cancellationToken).ConfigureAwait(false);
+        if (isCountTokensRequest)
+        {
+            await TranslateCountResponse(responseMessage, cancellationToken).ConfigureAwait(false);
+        }
+        else
+        {
+            await TranslateResponse(responseMessage, cancellationToken).ConfigureAwait(false);
+        }
         return responseMessage;
+    }
+
+    private static bool IsCountTokensRequest(HttpRequestMessage requestMessage)
+    {
+        var path = requestMessage.RequestUri?.AbsolutePath ?? "";
+        return path.EndsWith("/v1/messages/count_tokens", StringComparison.Ordinal);
     }
 
     private async Task AdaptRequest(
@@ -72,6 +88,7 @@ internal sealed class BedrockAdaptationHandler : DelegatingHandler
     )
     {
         var basePath = ValidateRequest(requestMessage);
+        var isCountTokensRequest = IsCountTokensRequest(requestMessage);
 
         // Bedrock takes the API version from the body. A caller's value follows the SDK's own.
         var version = requestMessage.Headers.TryGetValues(HeaderAnthropicVersion, out var values)
@@ -112,7 +129,7 @@ internal sealed class BedrockAdaptationHandler : DelegatingHandler
 
             if (requestMessage.Headers.TryGetValues(HeaderUserProfileID, out var userProfileIDs))
             {
-                if (!bodyContent.AsObject().ContainsKey("user_profile_id"))
+                if (!isCountTokensRequest && !bodyContent.AsObject().ContainsKey("user_profile_id"))
                 {
                     bodyContent["user_profile_id"] = string.Join(",", userProfileIDs);
                 }
@@ -128,6 +145,12 @@ internal sealed class BedrockAdaptationHandler : DelegatingHandler
             bodyContent.Root.AsObject().Remove("model");
             var parsedStreamValue = ((bool?)bodyContent["stream"]?.AsValue()) ?? false;
             bodyContent.Root.AsObject().Remove("stream");
+
+            if (isCountTokensRequest)
+            {
+                requestMessage.Headers.Remove(HeaderAnthropicBeta);
+                bodyContent = WrapInCountTokensInput(bodyContent);
+            }
 
             var contentStream = new MemoryStream();
             requestMessage.Content = new StreamContent(contentStream);
@@ -145,8 +168,12 @@ internal sealed class BedrockAdaptationHandler : DelegatingHandler
                 "content-length",
                 contentStream.Length.ToString()
             );
+            var action =
+                isCountTokensRequest ? "count-tokens"
+                : parsedStreamValue ? "invoke-with-response-stream"
+                : "invoke";
             var strUri =
-                $"{requestMessage.RequestUri!.Scheme}://{requestMessage.RequestUri.Authority}{basePath}model/{model}/{(parsedStreamValue ? "invoke-with-response-stream" : "invoke")}";
+                $"{requestMessage.RequestUri!.Scheme}://{requestMessage.RequestUri.Authority}{basePath}model/{model}/{action}";
 
 #if NET6_0_OR_GREATER
             // The UriCreationOptions and DangerousDisablePathAndQueryCanonicalization were added in .NET 6 and allows
@@ -192,6 +219,29 @@ internal sealed class BedrockAdaptationHandler : DelegatingHandler
         return _credentials.Apply(requestMessage);
     }
 
+    private static JsonObject WrapInCountTokensInput(JsonNode invokeBody)
+    {
+        // Bedrock answers 400 unless max_tokens is present and above the thinking budget.
+        if (invokeBody["max_tokens"] is null)
+        {
+            var budgetTokens = (long?)invokeBody["thinking"]?["budget_tokens"] ?? 0;
+            invokeBody["max_tokens"] = Math.Max(1024, budgetTokens + 1);
+        }
+
+        return new JsonObject
+        {
+            ["input"] = new JsonObject
+            {
+                ["invokeModel"] = new JsonObject
+                {
+                    ["body"] = Convert.ToBase64String(
+                        Encoding.UTF8.GetBytes(invokeBody.ToJsonString())
+                    ),
+                },
+            },
+        };
+    }
+
     /// <returns>The path of the base URL, which ends with a slash.</returns>
     private static string ValidateRequest(HttpRequestMessage requestMessage)
     {
@@ -207,7 +257,7 @@ internal sealed class BedrockAdaptationHandler : DelegatingHandler
         if (
             segments.Length >= v1 + 3
             && segments[v1 + 1].Trim('/') is "messages"
-            && segments[v1 + 2].Trim('/') is "batches" or "count_tokens"
+            && segments[v1 + 2].Trim('/') is "batches"
         )
         {
             throw new AnthropicInvalidDataException(
@@ -230,6 +280,30 @@ internal sealed class BedrockAdaptationHandler : DelegatingHandler
         }
 
         return string.Concat(segments.Take(v1));
+    }
+
+    private static async Task TranslateCountResponse(
+        HttpResponseMessage httpResponseMessage,
+        CancellationToken cancellationToken
+    )
+    {
+        if (!httpResponseMessage.IsSuccessStatusCode)
+        {
+            return;
+        }
+
+        var body = await httpResponseMessage.Content.ReadAsStringAsync(
+#if NET
+                cancellationToken
+#endif
+        ).ConfigureAwait(false);
+        var tokensCount = JsonNode.Parse(body)!.AsObject();
+        var inputTokens = tokensCount["inputTokens"];
+        tokensCount.Remove("inputTokens");
+        tokensCount["input_tokens"] = inputTokens;
+        var contentType = httpResponseMessage.Content.Headers.ContentType;
+        httpResponseMessage.Content = new StringContent(tokensCount.ToJsonString());
+        httpResponseMessage.Content.Headers.ContentType = contentType;
     }
 
     private static async Task TranslateResponse(

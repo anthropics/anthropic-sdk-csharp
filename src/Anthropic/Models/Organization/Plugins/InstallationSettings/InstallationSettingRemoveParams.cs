@@ -30,6 +30,9 @@ namespace Anthropic.Models.Organization.Plugins.InstallationSettings;
 ///
 /// <para>**Accepted credentials:** an Admin API key with the `write:plugins` scope.</para>
 ///
+/// <para>**Rate limit:** 60 requests per minute per organization, shared by all Plugins
+/// API requests that create, change, or delete something.</para>
+///
 /// <para>The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not
 /// required. A request without it must send `anthropic-version`. The Plugins API
 /// is available to Claude Enterprise organizations only. It is not available to Claude

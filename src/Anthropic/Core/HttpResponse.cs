@@ -42,6 +42,11 @@ public class HttpResponse : IDisposable
     internal Activity? Span { get; set; }
 
     /// <summary>
+    /// The access token the client put on the request, if it came from token credentials.
+    /// </summary>
+    internal string? SentToken { get; init; }
+
+    /// <summary>
     /// Whether the body is a stream, which the application reads item by item or not at all.
     /// </summary>
     internal virtual bool IsStream => false;

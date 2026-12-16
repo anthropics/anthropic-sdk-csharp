@@ -167,11 +167,78 @@ public class TokenCacheTests
         var token1 = await cache.GetTokenAsync();
         Assert.Equal("tok-1", token1.Token);
 
-        cache.Invalidate();
+        cache.Invalidate("tok-1");
 
         var token2 = await cache.GetTokenAsync();
         Assert.Equal("tok-2", token2.Token);
         Assert.Equal(2, provider.CallCount);
+    }
+
+    [Fact]
+    public async Task Replace_ConcurrentRejectionsOfOneToken_RefreshOnce()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var gate = new TaskCompletionSource<bool>();
+        var provider = new FakeTokenProvider(async n =>
+        {
+            if (n > 1)
+            {
+                await gate.Task;
+            }
+            return new AccessToken($"tok-{n}", DateTimeOffset.UtcNow.ToUnixTimeSeconds() + 600);
+        });
+
+        using var cache = new TokenCache(provider);
+        await cache.GetTokenAsync(cancellationToken: ct);
+
+        var first = cache.ReplaceAsync("tok-1", ct);
+        var second = cache.ReplaceAsync("tok-1", ct);
+        var unforced = cache.GetTokenAsync(cancellationToken: ct).AsTask();
+        gate.SetResult(true);
+
+        Assert.All(
+            await Task.WhenAll(first, second, unforced),
+            t => Assert.Equal("tok-2", t.Token)
+        );
+        Assert.Equal(2, provider.CallCount);
+        Assert.True(provider.LastForceRefresh);
+    }
+
+    [Theory]
+    [InlineData("tok-2", 600, 2)]
+    [InlineData("tok-1", 600, 3)]
+    [InlineData("tok-2", 60, 3)]
+    public async Task Replace_DuringBackgroundRefresh_ForcesUnlessItReplacedTheToken(
+        string fetched,
+        int expiresIn,
+        int expectedCalls
+    )
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var gate = new TaskCompletionSource<bool>();
+        var provider = new FakeTokenProvider(async n =>
+        {
+            if (n == 1)
+            {
+                return new AccessToken("tok-1", DateTimeOffset.UtcNow.ToUnixTimeSeconds() + 60);
+            }
+            await gate.Task;
+            return new AccessToken(
+                n == 2 ? fetched : $"tok-{n}",
+                DateTimeOffset.UtcNow.ToUnixTimeSeconds() + expiresIn
+            );
+        });
+
+        using var cache = new TokenCache(provider);
+        await cache.GetTokenAsync(cancellationToken: ct);
+        await cache.GetTokenAsync(cancellationToken: ct); // Starts the background refresh.
+
+        var replaced = cache.ReplaceAsync("tok-1", ct);
+        gate.SetResult(true);
+
+        Assert.Equal($"tok-{expectedCalls}", (await replaced).Token);
+        Assert.Equal(expectedCalls, provider.CallCount);
+        Assert.Equal(expectedCalls == 3, provider.LastForceRefresh);
     }
 
     [Fact]

@@ -58,9 +58,6 @@ static class SemanticConventions
     /// <summary>One of <see cref="GenAiToolType"/>.</summary>
     internal const string AttributeGenAiToolType = "gen_ai.tool.type";
 
-    /// <summary>All the input tokens, the cached and cache-writing ones included.</summary>
-    internal const string AttributeGenAiUsageInputTokens = "gen_ai.usage.input_tokens";
-
     /// <summary>
     /// Set, to true, when the size limit removed message parts or tool result blocks from the
     /// span's content attributes, or left out the stop sequences or a tool call's arguments.

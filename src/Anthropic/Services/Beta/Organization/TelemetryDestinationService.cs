@@ -13,11 +13,6 @@ namespace Anthropic.Services.Beta.Organization;
 /// <inheritdoc/>
 public sealed class TelemetryDestinationService : ITelemetryDestinationService
 {
-    internal static void AddDefaultHeaders(HttpRequestMessage request)
-    {
-        request.Headers.Add("anthropic-beta", "telemetry-destinations-2026-08-11");
-    }
-
     readonly Lazy<TelemetryDestinationServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>

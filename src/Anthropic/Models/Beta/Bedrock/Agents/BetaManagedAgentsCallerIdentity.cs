@@ -8,7 +8,8 @@ using Anthropic.Exceptions;
 namespace Anthropic.Models.Beta.Bedrock.Agents;
 
 /// <summary>
-/// The caller that made a request: a person or an IAM role.
+/// The caller that made a request: a person, an IAM role, an IAM user or an AWS account's
+/// root user. Treat a `type` you don't know as an unknown caller.
 /// </summary>
 [JsonConverter(typeof(BetaManagedAgentsCallerIdentityConverter))]
 public record class BetaManagedAgentsCallerIdentity : ModelBase
@@ -30,9 +31,27 @@ public record class BetaManagedAgentsCallerIdentity : ModelBase
             {
                 BetaManagedAgentsPersonActor _ => BetaManagedAgentsCallerIdentityType.PersonActor,
                 BetaManagedAgentsRoleActor _ => BetaManagedAgentsCallerIdentityType.RoleActor,
+                BetaManagedAgentsIamUserActor _ => BetaManagedAgentsCallerIdentityType.IamUserActor,
+                BetaManagedAgentsRootUserActor _ =>
+                    BetaManagedAgentsCallerIdentityType.RootUserActor,
                 _ => WrappedJsonSerializer.GetNotNullClassProperty<
                     ApiEnum<string, BetaManagedAgentsCallerIdentityType>
                 >(this.Json, "type"),
+            };
+        }
+    }
+
+    public string? Arn
+    {
+        get
+        {
+            return this.Value switch
+            {
+                BetaManagedAgentsPersonActor _ => null,
+                BetaManagedAgentsRoleActor x => x.Arn,
+                BetaManagedAgentsIamUserActor x => x.Arn,
+                BetaManagedAgentsRootUserActor x => x.Arn,
+                _ => WrappedJsonSerializer.GetNullableClassProperty<string>(this.Json, "arn"),
             };
         }
     }
@@ -48,6 +67,24 @@ public record class BetaManagedAgentsCallerIdentity : ModelBase
 
     public BetaManagedAgentsCallerIdentity(
         BetaManagedAgentsRoleActor value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public BetaManagedAgentsCallerIdentity(
+        BetaManagedAgentsIamUserActor value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public BetaManagedAgentsCallerIdentity(
+        BetaManagedAgentsRootUserActor value,
         JsonElement? element = null
     )
     {
@@ -103,6 +140,48 @@ public record class BetaManagedAgentsCallerIdentity : ModelBase
     }
 
     /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaManagedAgentsIamUserActor"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickIamUserActor(out var value)) {
+    ///     // `value` is of type `BetaManagedAgentsIamUserActor`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickIamUserActor([NotNullWhen(true)] out BetaManagedAgentsIamUserActor? value)
+    {
+        value = this.Value as BetaManagedAgentsIamUserActor;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaManagedAgentsRootUserActor"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickRootUserActor(out var value)) {
+    ///     // `value` is of type `BetaManagedAgentsRootUserActor`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickRootUserActor([NotNullWhen(true)] out BetaManagedAgentsRootUserActor? value)
+    {
+        value = this.Value as BetaManagedAgentsRootUserActor;
+        return value != null;
+    }
+
+    /// <summary>
     /// Calls the function parameter corresponding to the variant the instance was constructed with.
     ///
     /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
@@ -117,14 +196,18 @@ public record class BetaManagedAgentsCallerIdentity : ModelBase
     /// <code>
     /// instance.Switch(
     ///     (BetaManagedAgentsPersonActor value) =&gt; {...},
-    ///     (BetaManagedAgentsRoleActor value) =&gt; {...}
+    ///     (BetaManagedAgentsRoleActor value) =&gt; {...},
+    ///     (BetaManagedAgentsIamUserActor value) =&gt; {...},
+    ///     (BetaManagedAgentsRootUserActor value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
     public void Switch(
         Action<BetaManagedAgentsPersonActor> personActor,
-        Action<BetaManagedAgentsRoleActor> roleActor
+        Action<BetaManagedAgentsRoleActor> roleActor,
+        Action<BetaManagedAgentsIamUserActor> iamUserActor,
+        Action<BetaManagedAgentsRootUserActor> rootUserActor
     )
     {
         switch (this.Value)
@@ -134,6 +217,12 @@ public record class BetaManagedAgentsCallerIdentity : ModelBase
                 break;
             case BetaManagedAgentsRoleActor value:
                 roleActor(value);
+                break;
+            case BetaManagedAgentsIamUserActor value:
+                iamUserActor(value);
+                break;
+            case BetaManagedAgentsRootUserActor value:
+                rootUserActor(value);
                 break;
             default:
                 throw new AnthropicInvalidDataException(
@@ -158,20 +247,26 @@ public record class BetaManagedAgentsCallerIdentity : ModelBase
     /// <code>
     /// var result = instance.Match(
     ///     (BetaManagedAgentsPersonActor value) =&gt; {...},
-    ///     (BetaManagedAgentsRoleActor value) =&gt; {...}
+    ///     (BetaManagedAgentsRoleActor value) =&gt; {...},
+    ///     (BetaManagedAgentsIamUserActor value) =&gt; {...},
+    ///     (BetaManagedAgentsRootUserActor value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
     public T Match<T>(
         Func<BetaManagedAgentsPersonActor, T> personActor,
-        Func<BetaManagedAgentsRoleActor, T> roleActor
+        Func<BetaManagedAgentsRoleActor, T> roleActor,
+        Func<BetaManagedAgentsIamUserActor, T> iamUserActor,
+        Func<BetaManagedAgentsRootUserActor, T> rootUserActor
     )
     {
         return this.Value switch
         {
             BetaManagedAgentsPersonActor value => personActor(value),
             BetaManagedAgentsRoleActor value => roleActor(value),
+            BetaManagedAgentsIamUserActor value => iamUserActor(value),
+            BetaManagedAgentsRootUserActor value => rootUserActor(value),
             _ => throw new AnthropicInvalidDataException(
                 "Data did not match any variant of BetaManagedAgentsCallerIdentity"
             ),
@@ -184,6 +279,14 @@ public record class BetaManagedAgentsCallerIdentity : ModelBase
 
     public static implicit operator BetaManagedAgentsCallerIdentity(
         BetaManagedAgentsRoleActor value
+    ) => new(value);
+
+    public static implicit operator BetaManagedAgentsCallerIdentity(
+        BetaManagedAgentsIamUserActor value
+    ) => new(value);
+
+    public static implicit operator BetaManagedAgentsCallerIdentity(
+        BetaManagedAgentsRootUserActor value
     ) => new(value);
 
     /// <summary>
@@ -204,7 +307,12 @@ public record class BetaManagedAgentsCallerIdentity : ModelBase
                 "Data did not match any variant of BetaManagedAgentsCallerIdentity"
             );
         }
-        this.Switch((personActor) => personActor.Validate(), (roleActor) => roleActor.Validate());
+        this.Switch(
+            (personActor) => personActor.Validate(),
+            (roleActor) => roleActor.Validate(),
+            (iamUserActor) => iamUserActor.Validate(),
+            (rootUserActor) => rootUserActor.Validate()
+        );
     }
 
     public virtual bool Equals(BetaManagedAgentsCallerIdentity? other) =>
@@ -234,6 +342,8 @@ public record class BetaManagedAgentsCallerIdentity : ModelBase
         {
             BetaManagedAgentsPersonActor _ => 0,
             BetaManagedAgentsRoleActor _ => 1,
+            BetaManagedAgentsIamUserActor _ => 2,
+            BetaManagedAgentsRootUserActor _ => 3,
             _ => -1,
         };
     }
@@ -301,6 +411,46 @@ sealed class BetaManagedAgentsCallerIdentityConverter
 
                 return new(element);
             }
+            case "iam_user_actor":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<BetaManagedAgentsIamUserActor>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "root_user_actor":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<BetaManagedAgentsRootUserActor>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
             default:
             {
                 return new BetaManagedAgentsCallerIdentity(element);
@@ -323,6 +473,8 @@ public enum BetaManagedAgentsCallerIdentityType
 {
     PersonActor = 854578599,
     RoleActor = 62635179,
+    IamUserActor = 1486377292,
+    RootUserActor = 2124639097,
 }
 
 sealed class BetaManagedAgentsCallerIdentityTypeConverter
@@ -338,6 +490,8 @@ sealed class BetaManagedAgentsCallerIdentityTypeConverter
         {
             "person_actor" => BetaManagedAgentsCallerIdentityType.PersonActor,
             "role_actor" => BetaManagedAgentsCallerIdentityType.RoleActor,
+            "iam_user_actor" => BetaManagedAgentsCallerIdentityType.IamUserActor,
+            "root_user_actor" => BetaManagedAgentsCallerIdentityType.RootUserActor,
             _ => (BetaManagedAgentsCallerIdentityType)(-1),
         };
     }
@@ -354,6 +508,8 @@ sealed class BetaManagedAgentsCallerIdentityTypeConverter
             {
                 BetaManagedAgentsCallerIdentityType.PersonActor => "person_actor",
                 BetaManagedAgentsCallerIdentityType.RoleActor => "role_actor",
+                BetaManagedAgentsCallerIdentityType.IamUserActor => "iam_user_actor",
+                BetaManagedAgentsCallerIdentityType.RootUserActor => "root_user_actor",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

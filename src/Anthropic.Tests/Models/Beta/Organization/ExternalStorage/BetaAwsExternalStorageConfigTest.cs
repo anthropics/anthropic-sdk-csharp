@@ -13,12 +13,12 @@ public class BetaAwsExternalStorageConfigTest : TestBase
         {
             AccountID = "111122223333",
             BucketName = "acme-safety-retention",
-            Region = "us-east-2",
+            Region = "us-east-1",
         };
 
         string expectedAccountID = "111122223333";
         string expectedBucketName = "acme-safety-retention";
-        string expectedRegion = "us-east-2";
+        string expectedRegion = "us-east-1";
         JsonElement expectedType = JsonSerializer.SerializeToElement("aws");
 
         Assert.Equal(expectedAccountID, model.AccountID);
@@ -34,7 +34,7 @@ public class BetaAwsExternalStorageConfigTest : TestBase
         {
             AccountID = "111122223333",
             BucketName = "acme-safety-retention",
-            Region = "us-east-2",
+            Region = "us-east-1",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -53,7 +53,7 @@ public class BetaAwsExternalStorageConfigTest : TestBase
         {
             AccountID = "111122223333",
             BucketName = "acme-safety-retention",
-            Region = "us-east-2",
+            Region = "us-east-1",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -65,7 +65,7 @@ public class BetaAwsExternalStorageConfigTest : TestBase
 
         string expectedAccountID = "111122223333";
         string expectedBucketName = "acme-safety-retention";
-        string expectedRegion = "us-east-2";
+        string expectedRegion = "us-east-1";
         JsonElement expectedType = JsonSerializer.SerializeToElement("aws");
 
         Assert.Equal(expectedAccountID, deserialized.AccountID);
@@ -81,7 +81,7 @@ public class BetaAwsExternalStorageConfigTest : TestBase
         {
             AccountID = "111122223333",
             BucketName = "acme-safety-retention",
-            Region = "us-east-2",
+            Region = "us-east-1",
         };
 
         model.Validate();
@@ -94,7 +94,7 @@ public class BetaAwsExternalStorageConfigTest : TestBase
         {
             AccountID = "111122223333",
             BucketName = "acme-safety-retention",
-            Region = "us-east-2",
+            Region = "us-east-1",
         };
 
         BetaAwsExternalStorageConfig copied = new(model);

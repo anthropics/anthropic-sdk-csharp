@@ -30,8 +30,6 @@ public sealed class AnthropicBedrockClient : AnthropicClient
     /// <inheritdoc/>
     protected override bool ShouldAutoResolveCredentials => false;
 
-    private const string ServiceName = "bedrock-runtime";
-
     private readonly IAnthropicBedrockCredentials _bedrockCredentials;
 
     /// <summary>
@@ -44,7 +42,7 @@ public sealed class AnthropicBedrockClient : AnthropicClient
                 ? new ClientOptions { BaseUrl = baseUrl }
                 : new ClientOptions
                 {
-                    BaseUrl = $"https://{ServiceName}.{bedrockCredentials.Region}.amazonaws.com",
+                    BaseUrl = $"https://bedrock-runtime.{bedrockCredentials.Region}.amazonaws.com",
                     // A URL derived from the region doesn't count as explicit.
                     BaseUrlExplicit = false,
                 }

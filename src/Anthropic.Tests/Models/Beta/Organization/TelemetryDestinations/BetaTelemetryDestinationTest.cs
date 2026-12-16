@@ -15,18 +15,14 @@ public class BetaTelemetryDestinationTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            DeliveryHealth = new()
-            {
-                LastError = "last_error",
-                LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Traces = new()
+            DeliveryHealth = new(
+                new BetaTelemetryDestinationSignalDeliveryHealth()
                 {
                     LastError = "last_error",
                     LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                },
-            },
+                }
+            ),
             DisplayName = "display_name",
             EndpointUrl = "endpoint_url",
             HeaderNames = ["string"],
@@ -44,18 +40,14 @@ public class BetaTelemetryDestinationTest : TestBase
 
         string expectedID = "id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        BetaTelemetryDestinationDeliveryHealth expectedDeliveryHealth = new()
-        {
-            LastError = "last_error",
-            LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Traces = new()
+        BetaTelemetryDestinationDeliveryHealth expectedDeliveryHealth = new(
+            new BetaTelemetryDestinationSignalDeliveryHealth()
             {
                 LastError = "last_error",
                 LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },
-        };
+            }
+        );
         string expectedDisplayName = "display_name";
         string expectedEndpointUrl = "endpoint_url";
         List<string> expectedHeaderNames = ["string"];
@@ -96,18 +88,14 @@ public class BetaTelemetryDestinationTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            DeliveryHealth = new()
-            {
-                LastError = "last_error",
-                LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Traces = new()
+            DeliveryHealth = new(
+                new BetaTelemetryDestinationSignalDeliveryHealth()
                 {
                     LastError = "last_error",
                     LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                },
-            },
+                }
+            ),
             DisplayName = "display_name",
             EndpointUrl = "endpoint_url",
             HeaderNames = ["string"],
@@ -139,18 +127,14 @@ public class BetaTelemetryDestinationTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            DeliveryHealth = new()
-            {
-                LastError = "last_error",
-                LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Traces = new()
+            DeliveryHealth = new(
+                new BetaTelemetryDestinationSignalDeliveryHealth()
                 {
                     LastError = "last_error",
                     LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                },
-            },
+                }
+            ),
             DisplayName = "display_name",
             EndpointUrl = "endpoint_url",
             HeaderNames = ["string"],
@@ -175,18 +159,14 @@ public class BetaTelemetryDestinationTest : TestBase
 
         string expectedID = "id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        BetaTelemetryDestinationDeliveryHealth expectedDeliveryHealth = new()
-        {
-            LastError = "last_error",
-            LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Traces = new()
+        BetaTelemetryDestinationDeliveryHealth expectedDeliveryHealth = new(
+            new BetaTelemetryDestinationSignalDeliveryHealth()
             {
                 LastError = "last_error",
                 LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            },
-        };
+            }
+        );
         string expectedDisplayName = "display_name";
         string expectedEndpointUrl = "endpoint_url";
         List<string> expectedHeaderNames = ["string"];
@@ -227,18 +207,14 @@ public class BetaTelemetryDestinationTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            DeliveryHealth = new()
-            {
-                LastError = "last_error",
-                LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Traces = new()
+            DeliveryHealth = new(
+                new BetaTelemetryDestinationSignalDeliveryHealth()
                 {
                     LastError = "last_error",
                     LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                },
-            },
+                }
+            ),
             DisplayName = "display_name",
             EndpointUrl = "endpoint_url",
             HeaderNames = ["string"],
@@ -264,18 +240,14 @@ public class BetaTelemetryDestinationTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            DeliveryHealth = new()
-            {
-                LastError = "last_error",
-                LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                Traces = new()
+            DeliveryHealth = new(
+                new BetaTelemetryDestinationSignalDeliveryHealth()
                 {
                     LastError = "last_error",
                     LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-                },
-            },
+                }
+            ),
             DisplayName = "display_name",
             EndpointUrl = "endpoint_url",
             HeaderNames = ["string"],

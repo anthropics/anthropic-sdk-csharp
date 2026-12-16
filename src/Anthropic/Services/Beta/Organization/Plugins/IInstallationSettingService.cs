@@ -44,6 +44,9 @@ public interface IInstallationSettingService
     ///
     /// <para>**Accepted credentials:** an Admin API key with the `write:plugins` scope.</para>
     ///
+    /// <para>**Rate limit:** 60 requests per minute per organization, shared by all
+    /// Plugins API requests that create, change, or delete something.</para>
+    ///
     /// <para>The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not
     /// required. A request without it must send `anthropic-version`. The Plugins API is
     /// available to Claude Enterprise organizations only. It is not available to Claude
@@ -74,7 +77,12 @@ public interface IInstallationSettingService
     ///
     /// <para>**Accepted credentials:** an Admin API key with the `read:plugins` or
     /// `read:org_audit` scope, or a Compliance Access Key with the
-    /// `read:compliance_org_data` scope.</para>
+    /// `read:compliance_org_data` scope. That scope is accepted only while the
+    /// Compliance API is enabled.</para>
+    ///
+    /// <para>**Rate limit:** 300 requests per minute for the organization the key was
+    /// created in (the parent organization, if the key has no organization of its own),
+    /// shared by all Plugins API `GET` and validation requests.</para>
     ///
     /// <para>The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not
     /// required. A request without it must send `anthropic-version`. The Plugins API is
@@ -115,6 +123,9 @@ public interface IInstallationSettingService
     /// already gone.</para>
     ///
     /// <para>**Accepted credentials:** an Admin API key with the `write:plugins` scope.</para>
+    ///
+    /// <para>**Rate limit:** 60 requests per minute per organization, shared by all
+    /// Plugins API requests that create, change, or delete something.</para>
     ///
     /// <para>The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not
     /// required. A request without it must send `anthropic-version`. The Plugins API is

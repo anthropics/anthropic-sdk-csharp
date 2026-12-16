@@ -79,7 +79,8 @@ internal sealed class RetryingExecutor
         HttpRequest<P> request,
         Func<HttpResponse, CancellationToken, Task<T>> read,
         Activity? span,
-        CancellationToken cancellationToken
+        CancellationToken cancellationToken,
+        NextHandler? send = null
     )
         where P : ParamsBase
     {
@@ -94,10 +95,18 @@ internal sealed class RetryingExecutor
             using CancellationTokenSource timeoutCts = new();
             try
             {
-                response = await ExecuteOnce(request, retries, span, timeoutCts, cancellationToken)
+                response = await ExecuteOnce(
+                        request,
+                        retries,
+                        span,
+                        timeoutCts,
+                        () => maxRetries = 0,
+                        send,
+                        cancellationToken
+                    )
                     .ConfigureAwait(false);
 
-                // 401 with token credentials: force-refresh the token and retry once.
+                // 401 with token credentials: replace the rejected token and retry once.
                 // Gated on retries == 0 so an auth retry never stacks on top of a transport
                 // retry, and on IsBodyRepeatable because a multipart body reads from the caller's
                 // streams, which the first attempt has already consumed.
@@ -106,13 +115,13 @@ internal sealed class RetryingExecutor
                     && this._client.ActiveTokenCache is { } tokenCache
                 )
                 {
+                    var failedToken = response.SentToken;
                     if (!authRetryConsumed && retries == 0 && request.Params.IsBodyRepeatable())
                     {
                         authRetryConsumed = true;
-                        var failedToken = tokenCache.Cached?.Token;
                         // Prime the cache so the retry's BeforeSend picks up the fresh token.
                         var fresh = await tokenCache
-                            .GetTokenAsync(forceRefresh: true, cancellationToken)
+                            .ReplaceAsync(failedToken, cancellationToken)
                             .ConfigureAwait(false);
                         // Only retry if the refresh actually produced a different token —
                         // StaticTokenCredentials / ANTHROPIC_AUTH_TOKEN can't change, so
@@ -125,8 +134,8 @@ internal sealed class RetryingExecutor
                     }
                     else
                     {
-                        // Not retrying — invalidate so the caller's next request fetches fresh.
-                        tokenCache.Invalidate();
+                        // Not retrying: drop the rejected token so the next request asks the provider.
+                        tokenCache.Invalidate(failedToken);
                     }
                 }
 
@@ -187,6 +196,8 @@ internal sealed class RetryingExecutor
         int retryCount,
         Activity? span,
         CancellationTokenSource timeoutCts,
+        Action stopRetries,
+        NextHandler? send = null,
         CancellationToken cancellationToken = default
     )
         where T : ParamsBase
@@ -213,17 +224,36 @@ internal sealed class RetryingExecutor
                 retryCount.ToString(CultureInfo.InvariantCulture)
             );
         }
-        timeoutCts.CancelAfter(this._client.Options.Timeout ?? ClientOptions.DefaultTimeout);
+        var timeout = this._client.Options.Timeout ?? ClientOptions.DefaultTimeout;
+        timeoutCts.CancelAfter(timeout);
         using var cts = CancellationTokenSource.CreateLinkedTokenSource(
             timeoutCts.Token,
             cancellationToken
         );
+        ApiCall call = new()
+        {
+            Params = request.Params,
+            PauseTimeout = () => timeoutCts.CancelAfter(Timeout.InfiniteTimeSpan),
+            RestartTimeout = () => timeoutCts.CancelAfter(timeout),
+            StopRetries = stopRetries,
+            Execute = (sendAttempt, token) =>
+                ExecuteWithRetries(
+                    request,
+                    (response, _) => Task.FromResult(response),
+                    null,
+                    token,
+                    sendAttempt
+                ),
+        };
+        call.Attach(requestMessage);
         HttpResponseMessage responseMessage;
+        string? sentToken;
         try
         {
             await this
                 ._client.SendingRequest(request, requestMessage, cts.Token)
                 .ConfigureAwait(false);
+            sentToken = AttachedToken.Take(requestMessage);
             if (span != null)
             {
                 Tracing.InjectTraceHeaders(span, requestMessage.Headers);
@@ -234,8 +264,10 @@ internal sealed class RetryingExecutor
                     Content.IsRecorded(this._client.Options.ResolvedOpenTelemetry)
                 );
             }
-            responseMessage = await this
-                ._client.Options.SendRequestAsync(requestMessage, cts.Token)
+            responseMessage = await (send ?? this._client.Options.SendRequestAsync)(
+                requestMessage,
+                cts.Token
+            )
                 .ConfigureAwait(false);
             await this
                 ._client.ReceivedResponse(request, responseMessage, cts.Token)
@@ -264,7 +296,7 @@ internal sealed class RetryingExecutor
         // token, and linking against a disposed source throws on .NET Framework in <=4.5.2
         // compatibility mode (and is inert everywhere else). Body reads are governed by the
         // tokens handed to them instead.
-        return new() { RawMessage = responseMessage };
+        return new() { RawMessage = responseMessage, SentToken = sentToken };
     }
 
     static async Task<Exception> ToException(

@@ -12,11 +12,6 @@ namespace Anthropic.Services.Beta.Organization.TelemetryDestinations;
 /// <inheritdoc/>
 public sealed class WorkspaceService : IWorkspaceService
 {
-    internal static void AddDefaultHeaders(HttpRequestMessage request)
-    {
-        request.Headers.Add("anthropic-beta", "telemetry-destinations-2026-08-11");
-    }
-
     readonly Lazy<WorkspaceServiceWithRawResponse> _withRawResponse;
 
     /// <inheritdoc/>

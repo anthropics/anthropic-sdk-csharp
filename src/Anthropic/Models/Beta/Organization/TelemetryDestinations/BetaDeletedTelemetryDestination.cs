@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -20,20 +19,6 @@ namespace Anthropic.Models.Beta.Organization.TelemetryDestinations;
 )]
 public sealed record class BetaDeletedTelemetryDestination : JsonModel
 {
-    /// <summary>
-    /// ID of the deleted destination (`tdst_...`).
-    /// </summary>
-    [Obsolete("Use `telemetry_destination_id` instead; `id` always has the same value.")]
-    public required string ID
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("id");
-        }
-        init { this._rawData.Set("id", value); }
-    }
-
     /// <summary>
     /// ID of the deleted destination (`tdst_...`).
     /// </summary>
@@ -60,7 +45,6 @@ public sealed record class BetaDeletedTelemetryDestination : JsonModel
     /// <inheritdoc/>
     public override void Validate()
     {
-        _ = this.ID;
         _ = this.TelemetryDestinationID;
         if (
             !JsonElement.DeepEquals(
@@ -73,7 +57,6 @@ public sealed record class BetaDeletedTelemetryDestination : JsonModel
         }
     }
 
-    [Obsolete("Required properties are deprecated: id")]
     public BetaDeletedTelemetryDestination()
     {
         this.Type = JsonSerializer.SerializeToElement("telemetry_destination_deleted");
@@ -81,14 +64,12 @@ public sealed record class BetaDeletedTelemetryDestination : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    [Obsolete("Required properties are deprecated: id")]
     public BetaDeletedTelemetryDestination(
         BetaDeletedTelemetryDestination betaDeletedTelemetryDestination
     )
         : base(betaDeletedTelemetryDestination) { }
 #pragma warning restore CS8618
 
-    [Obsolete("Required properties are deprecated: id")]
     public BetaDeletedTelemetryDestination(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
@@ -97,7 +78,6 @@ public sealed record class BetaDeletedTelemetryDestination : JsonModel
     }
 
 #pragma warning disable CS8618
-    [Obsolete("Required properties are deprecated: id")]
     [SetsRequiredMembers]
     BetaDeletedTelemetryDestination(FrozenDictionary<string, JsonElement> rawData)
     {
@@ -111,6 +91,13 @@ public sealed record class BetaDeletedTelemetryDestination : JsonModel
     )
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+
+    [SetsRequiredMembers]
+    public BetaDeletedTelemetryDestination(string telemetryDestinationID)
+        : this()
+    {
+        this.TelemetryDestinationID = telemetryDestinationID;
     }
 }
 

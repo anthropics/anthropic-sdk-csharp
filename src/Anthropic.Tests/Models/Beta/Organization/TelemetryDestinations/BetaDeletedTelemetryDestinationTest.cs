@@ -11,17 +11,14 @@ public class BetaDeletedTelemetryDestinationTest : TestBase
     {
         var model = new BetaDeletedTelemetryDestination
         {
-            ID = "id",
             TelemetryDestinationID = "telemetry_destination_id",
         };
 
-        string expectedID = "id";
         string expectedTelemetryDestinationID = "telemetry_destination_id";
         JsonElement expectedType = JsonSerializer.SerializeToElement(
             "telemetry_destination_deleted"
         );
 
-        Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedTelemetryDestinationID, model.TelemetryDestinationID);
         Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
     }
@@ -31,7 +28,6 @@ public class BetaDeletedTelemetryDestinationTest : TestBase
     {
         var model = new BetaDeletedTelemetryDestination
         {
-            ID = "id",
             TelemetryDestinationID = "telemetry_destination_id",
         };
 
@@ -49,7 +45,6 @@ public class BetaDeletedTelemetryDestinationTest : TestBase
     {
         var model = new BetaDeletedTelemetryDestination
         {
-            ID = "id",
             TelemetryDestinationID = "telemetry_destination_id",
         };
 
@@ -60,13 +55,11 @@ public class BetaDeletedTelemetryDestinationTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        string expectedID = "id";
         string expectedTelemetryDestinationID = "telemetry_destination_id";
         JsonElement expectedType = JsonSerializer.SerializeToElement(
             "telemetry_destination_deleted"
         );
 
-        Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedTelemetryDestinationID, deserialized.TelemetryDestinationID);
         Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));
     }
@@ -76,7 +69,6 @@ public class BetaDeletedTelemetryDestinationTest : TestBase
     {
         var model = new BetaDeletedTelemetryDestination
         {
-            ID = "id",
             TelemetryDestinationID = "telemetry_destination_id",
         };
 
@@ -88,7 +80,6 @@ public class BetaDeletedTelemetryDestinationTest : TestBase
     {
         var model = new BetaDeletedTelemetryDestination
         {
-            ID = "id",
             TelemetryDestinationID = "telemetry_destination_id",
         };
 

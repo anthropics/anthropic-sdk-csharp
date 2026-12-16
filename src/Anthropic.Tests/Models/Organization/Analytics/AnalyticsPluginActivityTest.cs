@@ -16,8 +16,10 @@ public class AnalyticsPluginActivityTest : TestBase
             DistinctUserCount = 0,
             InstallCount = 0,
             InvocationCount = 0,
+            OrganizationPluginID = "organization_plugin_id",
             PluginID = "plugin_id",
             PluginName = "plugin_name",
+            QualifiedPluginName = "qualified_plugin_name",
             ChatCoworkUnifiedMetrics = new(0),
             Product = "product",
             RbacGroupID = "rbac_group_id",
@@ -30,8 +32,10 @@ public class AnalyticsPluginActivityTest : TestBase
         long expectedDistinctUserCount = 0;
         long expectedInstallCount = 0;
         long expectedInvocationCount = 0;
+        string expectedOrganizationPluginID = "organization_plugin_id";
         string expectedPluginID = "plugin_id";
         string expectedPluginName = "plugin_name";
+        string expectedQualifiedPluginName = "qualified_plugin_name";
         AnalyticsPluginChatCoworkUnifiedMetrics expectedChatCoworkUnifiedMetrics = new(0);
         string expectedProduct = "product";
         string expectedRbacGroupID = "rbac_group_id";
@@ -43,8 +47,10 @@ public class AnalyticsPluginActivityTest : TestBase
         Assert.Equal(expectedDistinctUserCount, model.DistinctUserCount);
         Assert.Equal(expectedInstallCount, model.InstallCount);
         Assert.Equal(expectedInvocationCount, model.InvocationCount);
+        Assert.Equal(expectedOrganizationPluginID, model.OrganizationPluginID);
         Assert.Equal(expectedPluginID, model.PluginID);
         Assert.Equal(expectedPluginName, model.PluginName);
+        Assert.Equal(expectedQualifiedPluginName, model.QualifiedPluginName);
         Assert.Equal(expectedChatCoworkUnifiedMetrics, model.ChatCoworkUnifiedMetrics);
         Assert.Equal(expectedProduct, model.Product);
         Assert.Equal(expectedRbacGroupID, model.RbacGroupID);
@@ -62,8 +68,10 @@ public class AnalyticsPluginActivityTest : TestBase
             DistinctUserCount = 0,
             InstallCount = 0,
             InvocationCount = 0,
+            OrganizationPluginID = "organization_plugin_id",
             PluginID = "plugin_id",
             PluginName = "plugin_name",
+            QualifiedPluginName = "qualified_plugin_name",
             ChatCoworkUnifiedMetrics = new(0),
             Product = "product",
             RbacGroupID = "rbac_group_id",
@@ -90,8 +98,10 @@ public class AnalyticsPluginActivityTest : TestBase
             DistinctUserCount = 0,
             InstallCount = 0,
             InvocationCount = 0,
+            OrganizationPluginID = "organization_plugin_id",
             PluginID = "plugin_id",
             PluginName = "plugin_name",
+            QualifiedPluginName = "qualified_plugin_name",
             ChatCoworkUnifiedMetrics = new(0),
             Product = "product",
             RbacGroupID = "rbac_group_id",
@@ -111,8 +121,10 @@ public class AnalyticsPluginActivityTest : TestBase
         long expectedDistinctUserCount = 0;
         long expectedInstallCount = 0;
         long expectedInvocationCount = 0;
+        string expectedOrganizationPluginID = "organization_plugin_id";
         string expectedPluginID = "plugin_id";
         string expectedPluginName = "plugin_name";
+        string expectedQualifiedPluginName = "qualified_plugin_name";
         AnalyticsPluginChatCoworkUnifiedMetrics expectedChatCoworkUnifiedMetrics = new(0);
         string expectedProduct = "product";
         string expectedRbacGroupID = "rbac_group_id";
@@ -124,8 +136,10 @@ public class AnalyticsPluginActivityTest : TestBase
         Assert.Equal(expectedDistinctUserCount, deserialized.DistinctUserCount);
         Assert.Equal(expectedInstallCount, deserialized.InstallCount);
         Assert.Equal(expectedInvocationCount, deserialized.InvocationCount);
+        Assert.Equal(expectedOrganizationPluginID, deserialized.OrganizationPluginID);
         Assert.Equal(expectedPluginID, deserialized.PluginID);
         Assert.Equal(expectedPluginName, deserialized.PluginName);
+        Assert.Equal(expectedQualifiedPluginName, deserialized.QualifiedPluginName);
         Assert.Equal(expectedChatCoworkUnifiedMetrics, deserialized.ChatCoworkUnifiedMetrics);
         Assert.Equal(expectedProduct, deserialized.Product);
         Assert.Equal(expectedRbacGroupID, deserialized.RbacGroupID);
@@ -143,8 +157,10 @@ public class AnalyticsPluginActivityTest : TestBase
             DistinctUserCount = 0,
             InstallCount = 0,
             InvocationCount = 0,
+            OrganizationPluginID = "organization_plugin_id",
             PluginID = "plugin_id",
             PluginName = "plugin_name",
+            QualifiedPluginName = "qualified_plugin_name",
             ChatCoworkUnifiedMetrics = new(0),
             Product = "product",
             RbacGroupID = "rbac_group_id",
@@ -165,8 +181,10 @@ public class AnalyticsPluginActivityTest : TestBase
             DistinctUserCount = 0,
             InstallCount = 0,
             InvocationCount = 0,
+            OrganizationPluginID = "organization_plugin_id",
             PluginID = "plugin_id",
             PluginName = "plugin_name",
+            QualifiedPluginName = "qualified_plugin_name",
         };
 
         Assert.Null(model.ChatCoworkUnifiedMetrics);
@@ -191,8 +209,10 @@ public class AnalyticsPluginActivityTest : TestBase
             DistinctUserCount = 0,
             InstallCount = 0,
             InvocationCount = 0,
+            OrganizationPluginID = "organization_plugin_id",
             PluginID = "plugin_id",
             PluginName = "plugin_name",
+            QualifiedPluginName = "qualified_plugin_name",
         };
 
         model.Validate();
@@ -208,8 +228,10 @@ public class AnalyticsPluginActivityTest : TestBase
             DistinctUserCount = 0,
             InstallCount = 0,
             InvocationCount = 0,
+            OrganizationPluginID = "organization_plugin_id",
             PluginID = "plugin_id",
             PluginName = "plugin_name",
+            QualifiedPluginName = "qualified_plugin_name",
 
             ChatCoworkUnifiedMetrics = null,
             Product = null,
@@ -240,8 +262,10 @@ public class AnalyticsPluginActivityTest : TestBase
             DistinctUserCount = 0,
             InstallCount = 0,
             InvocationCount = 0,
+            OrganizationPluginID = "organization_plugin_id",
             PluginID = "plugin_id",
             PluginName = "plugin_name",
+            QualifiedPluginName = "qualified_plugin_name",
 
             ChatCoworkUnifiedMetrics = null,
             Product = null,
@@ -263,8 +287,10 @@ public class AnalyticsPluginActivityTest : TestBase
             DistinctUserCount = 0,
             InstallCount = 0,
             InvocationCount = 0,
+            OrganizationPluginID = "organization_plugin_id",
             PluginID = "plugin_id",
             PluginName = "plugin_name",
+            QualifiedPluginName = "qualified_plugin_name",
             ChatCoworkUnifiedMetrics = new(0),
             Product = "product",
             RbacGroupID = "rbac_group_id",

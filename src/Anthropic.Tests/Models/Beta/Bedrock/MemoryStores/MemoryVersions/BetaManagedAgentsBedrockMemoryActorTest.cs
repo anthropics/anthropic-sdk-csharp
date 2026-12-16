@@ -43,6 +43,24 @@ public class BetaManagedAgentsBedrockMemoryActorTest : TestBase
     }
 
     [Fact]
+    public void IamUserValidationWorks()
+    {
+        BetaManagedAgentsBedrockMemoryActor value = new BetaManagedAgentsIamUserActor()
+        {
+            Arn = "arn",
+            IamUserID = "iam_user_id",
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void RootUserValidationWorks()
+    {
+        BetaManagedAgentsBedrockMemoryActor value = new BetaManagedAgentsRootUserActor("arn");
+        value.Validate();
+    }
+
+    [Fact]
     public void SessionSerializationRoundtripWorks()
     {
         BetaManagedAgentsBedrockMemoryActor value = new BetaManagedAgentsBedrockSessionActor()
@@ -95,6 +113,36 @@ public class BetaManagedAgentsBedrockMemoryActorTest : TestBase
     }
 
     [Fact]
+    public void IamUserSerializationRoundtripWorks()
+    {
+        BetaManagedAgentsBedrockMemoryActor value = new BetaManagedAgentsIamUserActor()
+        {
+            Arn = "arn",
+            IamUserID = "iam_user_id",
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<BetaManagedAgentsBedrockMemoryActor>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void RootUserSerializationRoundtripWorks()
+    {
+        BetaManagedAgentsBedrockMemoryActor value = new BetaManagedAgentsRootUserActor("arn");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<BetaManagedAgentsBedrockMemoryActor>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
     public void SessionTypeWorks()
     {
         BetaManagedAgentsBedrockMemoryActor value = new BetaManagedAgentsBedrockSessionActor()
@@ -129,13 +177,32 @@ public class BetaManagedAgentsBedrockMemoryActorTest : TestBase
     }
 
     [Fact]
+    public void IamUserTypeWorks()
+    {
+        BetaManagedAgentsBedrockMemoryActor value = new BetaManagedAgentsIamUserActor()
+        {
+            Arn = "arn",
+            IamUserID = "iam_user_id",
+        };
+        Assert.Equal(BetaManagedAgentsBedrockMemoryActorType.IamUserActor, value.Type.Value());
+    }
+
+    [Fact]
+    public void RootUserTypeWorks()
+    {
+        BetaManagedAgentsBedrockMemoryActor value = new BetaManagedAgentsRootUserActor("arn");
+        Assert.Equal(BetaManagedAgentsBedrockMemoryActorType.RootUserActor, value.Type.Value());
+    }
+
+    [Fact]
     public void UnknownVariantCommonProperties_Works()
     {
         BetaManagedAgentsBedrockMemoryActor value = new(
             JsonSerializer.Deserialize<JsonElement>(
                 """
                 {
-                  "type": "session_actor"
+                  "type": "session_actor",
+                  "arn": "arn"
                 }
                 """
             )
@@ -144,14 +211,31 @@ public class BetaManagedAgentsBedrockMemoryActorTest : TestBase
 
         ApiEnum<string, BetaManagedAgentsBedrockMemoryActorType> expectedType =
             BetaManagedAgentsBedrockMemoryActorType.SessionActor;
+        string expectedArn = "arn";
 
         Assert.Equal(expectedType, value.Type);
+        Assert.Equal(expectedArn, value.Arn);
 
         BetaManagedAgentsBedrockMemoryActor emptyValue = new(
             JsonSerializer.Deserialize<JsonElement>("{}")
         );
 
         Assert.Throws<AnthropicInvalidDataException>(() => emptyValue.Type);
+        Assert.Null(emptyValue.Arn);
+
+        BetaManagedAgentsBedrockMemoryActor mismatchedValue = new(
+            JsonSerializer.Deserialize<JsonElement>(
+                """
+                {
+                  "arn": [
+                    "invalid"
+                  ]
+                }
+                """
+            )
+        );
+
+        Assert.Null(mismatchedValue.Arn);
     }
 }
 
@@ -161,6 +245,8 @@ public class BetaManagedAgentsBedrockMemoryActorTypeTest : TestBase
     [InlineData(BetaManagedAgentsBedrockMemoryActorType.SessionActor)]
     [InlineData(BetaManagedAgentsBedrockMemoryActorType.PersonActor)]
     [InlineData(BetaManagedAgentsBedrockMemoryActorType.RoleActor)]
+    [InlineData(BetaManagedAgentsBedrockMemoryActorType.IamUserActor)]
+    [InlineData(BetaManagedAgentsBedrockMemoryActorType.RootUserActor)]
     public void Validation_Works(BetaManagedAgentsBedrockMemoryActorType rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -183,6 +269,12 @@ public class BetaManagedAgentsBedrockMemoryActorTypeTest : TestBase
     [InlineData(BetaManagedAgentsBedrockMemoryActorType.SessionActor, 1769323798, "session_actor")]
     [InlineData(BetaManagedAgentsBedrockMemoryActorType.PersonActor, 854578599, "person_actor")]
     [InlineData(BetaManagedAgentsBedrockMemoryActorType.RoleActor, 62635179, "role_actor")]
+    [InlineData(BetaManagedAgentsBedrockMemoryActorType.IamUserActor, 1486377292, "iam_user_actor")]
+    [InlineData(
+        BetaManagedAgentsBedrockMemoryActorType.RootUserActor,
+        2124639097,
+        "root_user_actor"
+    )]
     public void EnumMemberSerializationRoundtrip_Works(
         BetaManagedAgentsBedrockMemoryActorType rawValue,
         int number,

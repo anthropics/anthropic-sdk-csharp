@@ -44,6 +44,48 @@ public class TcpKeepAliveTest
         Assert.Equal(60, socket.GetSocketOption(tcp, SocketOptionName.TcpKeepAliveInterval));
         Assert.Equal(5, socket.GetSocketOption(tcp, SocketOptionName.TcpKeepAliveRetryCount));
     }
+
+    [Fact(Timeout = 10_000)]
+    public async Task ConnectAsync_FallsBackWhenAnAddressHangs()
+    {
+        Assert.SkipUnless(OperatingSystem.IsLinux(), "Needs a second loopback address");
+        var hangingAddress = IPAddress.Parse("127.0.0.1");
+        var workingAddress = IPAddress.Parse("127.0.0.2");
+
+        // Linux drops connection attempts once the backlog is full.
+        using var hanging = new TcpListener(hangingAddress, 0);
+        hanging.Start(backlog: 0);
+        var port = ((IPEndPoint)hanging.LocalEndpoint).Port;
+        using var queued = new TcpClient();
+        await queued.ConnectAsync(hangingAddress, port, TestContext.Current.CancellationToken);
+
+        using var working = new TcpListener(workingAddress, port);
+        working.Start();
+
+        using var socket = await TcpKeepAlive.ConnectAsync(
+            [hangingAddress, workingAddress],
+            port,
+            TestContext.Current.CancellationToken
+        );
+
+        Assert.Equal(workingAddress, ((IPEndPoint)socket.RemoteEndPoint!).Address.MapToIPv4());
+    }
+
+    [Fact]
+    public async Task ConnectAsync_ReachesIPv4MappedAddress()
+    {
+        Assert.SkipUnless(Socket.OSSupportsIPv6, "Needs IPv6 sockets");
+        using var listener = new TcpListener(IPAddress.Loopback, 0);
+        listener.Start();
+
+        using var socket = await TcpKeepAlive.ConnectAsync(
+            [IPAddress.Parse("::ffff:127.0.0.1")],
+            ((IPEndPoint)listener.LocalEndpoint).Port,
+            TestContext.Current.CancellationToken
+        );
+
+        Assert.True(socket.Connected);
+    }
 #else
     [Fact]
     public async Task DefaultHandler_EnablesKeepAlive()

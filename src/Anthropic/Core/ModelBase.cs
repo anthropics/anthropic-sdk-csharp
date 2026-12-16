@@ -48,6 +48,7 @@ using Anthropic.Models.Organization.RateLimits;
 using Anthropic.Models.Organization.RbacRoles;
 using Anthropic.Models.Organization.RbacRoles.Permissions;
 using Anthropic.Models.Organization.SpendLimits.IncreaseRequests;
+using Anthropic.Models.Organization.TelemetryDestinations;
 using Anthropic.Models.Organization.Users;
 using Anthropic.Models.Organization.Workspaces;
 using Anthropic.Models.UserProfiles;
@@ -320,6 +321,13 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, ShareListTargetType>(),
             new ApiEnumConverter<string, PluginMarketplaceSyncStatus>(),
             new ApiEnumConverter<string, PluginMarketplaceSource>(),
+            new ApiEnumConverter<string, TelemetryDestinationContentMode>(),
+            new ApiEnumConverter<string, TelemetryDestinationDisabledReasonType>(),
+            new ApiEnumConverter<string, TelemetryDestinationStateType>(),
+            new ApiEnumConverter<string, TelemetryDestinationStateParamsType>(),
+            new ApiEnumConverter<string, TelemetryDestinationTestResultType>(),
+            new ApiEnumConverter<string, TelemetryDestinationWorkspacesType>(),
+            new ApiEnumConverter<string, TelemetryDestinationWorkspacesParamsType>(),
             new ApiEnumConverter<string, AnthropicBeta>(),
             new ApiEnumConverter<string, BetaCurrency>(),
             new ApiEnumConverter<string, BetaErrorType>(),

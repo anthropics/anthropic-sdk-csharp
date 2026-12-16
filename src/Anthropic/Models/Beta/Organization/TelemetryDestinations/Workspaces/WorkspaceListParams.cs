@@ -6,7 +6,6 @@ using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
 using System.Text.Json;
 using Anthropic.Core;
-using Anthropic.Services.Beta.Organization.TelemetryDestinations;
 
 namespace Anthropic.Models.Beta.Organization.TelemetryDestinations.Workspaces;
 
@@ -73,8 +72,7 @@ public record class WorkspaceListParams : ParamsBase
     }
 
     /// <summary>
-    /// This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11`
-    /// in this header.
+    /// Optional header to specify the beta version(s) you want to use.
     /// </summary>
     public IReadOnlyList<ApiEnum<string, AnthropicBeta>>? Betas
     {
@@ -198,7 +196,6 @@ public record class WorkspaceListParams : ParamsBase
     internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
     {
         ParamsBase.AddDefaultHeaders(request, options);
-        WorkspaceService.AddDefaultHeaders(request);
         foreach (var item in this.RawHeaderData)
         {
             ParamsBase.AddHeaderElementToRequest(request, item.Key, item.Value);

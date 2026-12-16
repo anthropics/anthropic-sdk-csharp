@@ -36,9 +36,29 @@ public record class BetaManagedAgentsBedrockMemoryActor : ModelBase
                 BetaManagedAgentsPersonActor _ =>
                     BetaManagedAgentsBedrockMemoryActorType.PersonActor,
                 BetaManagedAgentsRoleActor _ => BetaManagedAgentsBedrockMemoryActorType.RoleActor,
+                BetaManagedAgentsIamUserActor _ =>
+                    BetaManagedAgentsBedrockMemoryActorType.IamUserActor,
+                BetaManagedAgentsRootUserActor _ =>
+                    BetaManagedAgentsBedrockMemoryActorType.RootUserActor,
                 _ => WrappedJsonSerializer.GetNotNullClassProperty<
                     ApiEnum<string, BetaManagedAgentsBedrockMemoryActorType>
                 >(this.Json, "type"),
+            };
+        }
+    }
+
+    public string? Arn
+    {
+        get
+        {
+            return this.Value switch
+            {
+                BetaManagedAgentsBedrockSessionActor _ => null,
+                BetaManagedAgentsPersonActor _ => null,
+                BetaManagedAgentsRoleActor x => x.Arn,
+                BetaManagedAgentsIamUserActor x => x.Arn,
+                BetaManagedAgentsRootUserActor x => x.Arn,
+                _ => WrappedJsonSerializer.GetNullableClassProperty<string>(this.Json, "arn"),
             };
         }
     }
@@ -63,6 +83,24 @@ public record class BetaManagedAgentsBedrockMemoryActor : ModelBase
 
     public BetaManagedAgentsBedrockMemoryActor(
         BetaManagedAgentsRoleActor value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public BetaManagedAgentsBedrockMemoryActor(
+        BetaManagedAgentsIamUserActor value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public BetaManagedAgentsBedrockMemoryActor(
+        BetaManagedAgentsRootUserActor value,
         JsonElement? element = null
     )
     {
@@ -139,6 +177,48 @@ public record class BetaManagedAgentsBedrockMemoryActor : ModelBase
     }
 
     /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaManagedAgentsIamUserActor"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickIamUser(out var value)) {
+    ///     // `value` is of type `BetaManagedAgentsIamUserActor`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickIamUser([NotNullWhen(true)] out BetaManagedAgentsIamUserActor? value)
+    {
+        value = this.Value as BetaManagedAgentsIamUserActor;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaManagedAgentsRootUserActor"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickRootUser(out var value)) {
+    ///     // `value` is of type `BetaManagedAgentsRootUserActor`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickRootUser([NotNullWhen(true)] out BetaManagedAgentsRootUserActor? value)
+    {
+        value = this.Value as BetaManagedAgentsRootUserActor;
+        return value != null;
+    }
+
+    /// <summary>
     /// Calls the function parameter corresponding to the variant the instance was constructed with.
     ///
     /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
@@ -154,7 +234,9 @@ public record class BetaManagedAgentsBedrockMemoryActor : ModelBase
     /// instance.Switch(
     ///     (BetaManagedAgentsBedrockSessionActor value) =&gt; {...},
     ///     (BetaManagedAgentsPersonActor value) =&gt; {...},
-    ///     (BetaManagedAgentsRoleActor value) =&gt; {...}
+    ///     (BetaManagedAgentsRoleActor value) =&gt; {...},
+    ///     (BetaManagedAgentsIamUserActor value) =&gt; {...},
+    ///     (BetaManagedAgentsRootUserActor value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -162,7 +244,9 @@ public record class BetaManagedAgentsBedrockMemoryActor : ModelBase
     public void Switch(
         Action<BetaManagedAgentsBedrockSessionActor> session,
         Action<BetaManagedAgentsPersonActor> person,
-        Action<BetaManagedAgentsRoleActor> role
+        Action<BetaManagedAgentsRoleActor> role,
+        Action<BetaManagedAgentsIamUserActor> iamUser,
+        Action<BetaManagedAgentsRootUserActor> rootUser
     )
     {
         switch (this.Value)
@@ -175,6 +259,12 @@ public record class BetaManagedAgentsBedrockMemoryActor : ModelBase
                 break;
             case BetaManagedAgentsRoleActor value:
                 role(value);
+                break;
+            case BetaManagedAgentsIamUserActor value:
+                iamUser(value);
+                break;
+            case BetaManagedAgentsRootUserActor value:
+                rootUser(value);
                 break;
             default:
                 throw new AnthropicInvalidDataException(
@@ -200,7 +290,9 @@ public record class BetaManagedAgentsBedrockMemoryActor : ModelBase
     /// var result = instance.Match(
     ///     (BetaManagedAgentsBedrockSessionActor value) =&gt; {...},
     ///     (BetaManagedAgentsPersonActor value) =&gt; {...},
-    ///     (BetaManagedAgentsRoleActor value) =&gt; {...}
+    ///     (BetaManagedAgentsRoleActor value) =&gt; {...},
+    ///     (BetaManagedAgentsIamUserActor value) =&gt; {...},
+    ///     (BetaManagedAgentsRootUserActor value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -208,7 +300,9 @@ public record class BetaManagedAgentsBedrockMemoryActor : ModelBase
     public T Match<T>(
         Func<BetaManagedAgentsBedrockSessionActor, T> session,
         Func<BetaManagedAgentsPersonActor, T> person,
-        Func<BetaManagedAgentsRoleActor, T> role
+        Func<BetaManagedAgentsRoleActor, T> role,
+        Func<BetaManagedAgentsIamUserActor, T> iamUser,
+        Func<BetaManagedAgentsRootUserActor, T> rootUser
     )
     {
         return this.Value switch
@@ -216,6 +310,8 @@ public record class BetaManagedAgentsBedrockMemoryActor : ModelBase
             BetaManagedAgentsBedrockSessionActor value => session(value),
             BetaManagedAgentsPersonActor value => person(value),
             BetaManagedAgentsRoleActor value => role(value),
+            BetaManagedAgentsIamUserActor value => iamUser(value),
+            BetaManagedAgentsRootUserActor value => rootUser(value),
             _ => throw new AnthropicInvalidDataException(
                 "Data did not match any variant of BetaManagedAgentsBedrockMemoryActor"
             ),
@@ -232,6 +328,14 @@ public record class BetaManagedAgentsBedrockMemoryActor : ModelBase
 
     public static implicit operator BetaManagedAgentsBedrockMemoryActor(
         BetaManagedAgentsRoleActor value
+    ) => new(value);
+
+    public static implicit operator BetaManagedAgentsBedrockMemoryActor(
+        BetaManagedAgentsIamUserActor value
+    ) => new(value);
+
+    public static implicit operator BetaManagedAgentsBedrockMemoryActor(
+        BetaManagedAgentsRootUserActor value
     ) => new(value);
 
     /// <summary>
@@ -255,7 +359,9 @@ public record class BetaManagedAgentsBedrockMemoryActor : ModelBase
         this.Switch(
             (session) => session.Validate(),
             (person) => person.Validate(),
-            (role) => role.Validate()
+            (role) => role.Validate(),
+            (iamUser) => iamUser.Validate(),
+            (rootUser) => rootUser.Validate()
         );
     }
 
@@ -287,6 +393,8 @@ public record class BetaManagedAgentsBedrockMemoryActor : ModelBase
             BetaManagedAgentsBedrockSessionActor _ => 0,
             BetaManagedAgentsPersonActor _ => 1,
             BetaManagedAgentsRoleActor _ => 2,
+            BetaManagedAgentsIamUserActor _ => 3,
+            BetaManagedAgentsRootUserActor _ => 4,
             _ => -1,
         };
     }
@@ -375,6 +483,46 @@ sealed class BetaManagedAgentsBedrockMemoryActorConverter
 
                 return new(element);
             }
+            case "iam_user_actor":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<BetaManagedAgentsIamUserActor>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "root_user_actor":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<BetaManagedAgentsRootUserActor>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
             default:
             {
                 return new BetaManagedAgentsBedrockMemoryActor(element);
@@ -398,6 +546,8 @@ public enum BetaManagedAgentsBedrockMemoryActorType
     SessionActor = 1769323798,
     PersonActor = 854578599,
     RoleActor = 62635179,
+    IamUserActor = 1486377292,
+    RootUserActor = 2124639097,
 }
 
 sealed class BetaManagedAgentsBedrockMemoryActorTypeConverter
@@ -414,6 +564,8 @@ sealed class BetaManagedAgentsBedrockMemoryActorTypeConverter
             "session_actor" => BetaManagedAgentsBedrockMemoryActorType.SessionActor,
             "person_actor" => BetaManagedAgentsBedrockMemoryActorType.PersonActor,
             "role_actor" => BetaManagedAgentsBedrockMemoryActorType.RoleActor,
+            "iam_user_actor" => BetaManagedAgentsBedrockMemoryActorType.IamUserActor,
+            "root_user_actor" => BetaManagedAgentsBedrockMemoryActorType.RootUserActor,
             _ => (BetaManagedAgentsBedrockMemoryActorType)(-1),
         };
     }
@@ -431,6 +583,8 @@ sealed class BetaManagedAgentsBedrockMemoryActorTypeConverter
                 BetaManagedAgentsBedrockMemoryActorType.SessionActor => "session_actor",
                 BetaManagedAgentsBedrockMemoryActorType.PersonActor => "person_actor",
                 BetaManagedAgentsBedrockMemoryActorType.RoleActor => "role_actor",
+                BetaManagedAgentsBedrockMemoryActorType.IamUserActor => "iam_user_actor",
+                BetaManagedAgentsBedrockMemoryActorType.RootUserActor => "root_user_actor",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

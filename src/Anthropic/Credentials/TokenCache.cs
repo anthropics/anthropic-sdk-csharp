@@ -34,9 +34,7 @@ internal sealed class TokenCache : IAccessTokenProvider
     {
         if (forceRefresh)
         {
-            _cached = null;
-            return await RefreshAndCacheAsync(forceRefresh: true, cancellationToken)
-                .ConfigureAwait(false);
+            return await ReplaceAsync(rejectedToken: null, cancellationToken).ConfigureAwait(false);
         }
 
         var token = _cached;
@@ -82,30 +80,45 @@ internal sealed class TokenCache : IAccessTokenProvider
     }
 
     /// <summary>
-    /// The currently-cached token, or <c>null</c> if none. Read-only peek for the
-    /// 401-retry path to compare the failed token against a forced refresh.
+    /// Drops the cached token, unless it has already replaced <paramref name="rejectedToken"/>.
     /// </summary>
-    internal AccessToken? Cached => _cached;
-
-    internal void Invalidate()
+    internal void Invalidate(string? rejectedToken)
     {
-        _cached = null;
+        var current = _cached;
+        if (rejectedToken == null || current?.Token == rejectedToken)
+        {
+            Interlocked.CompareExchange(ref _cached, null, current);
+        }
+    }
+
+    /// <summary>
+    /// Forces a refresh, unless a usable token has already replaced
+    /// <paramref name="rejectedToken"/>.
+    /// </summary>
+    internal Task<AccessToken> ReplaceAsync(
+        string? rejectedToken,
+        CancellationToken cancellationToken
+    )
+    {
+        Invalidate(rejectedToken);
+        return RefreshAndCacheAsync(forceRefresh: true, cancellationToken, rejectedToken);
     }
 
     private async Task<AccessToken> RefreshAndCacheAsync(
         bool forceRefresh,
-        CancellationToken cancellationToken
+        CancellationToken cancellationToken,
+        string? rejectedToken = null
     )
     {
         await _refreshLock.WaitAsync(cancellationToken).ConfigureAwait(false);
         try
         {
             // Double-check: another thread may have refreshed while we waited.
-            // Skip when forceRefresh — the caller explicitly asked for a fresh fetch.
-            if (!forceRefresh)
+            // A forced refresh also uses that token, if it isn't the rejected one.
+            if (!forceRefresh || rejectedToken != null)
             {
                 var current = _cached;
-                if (current != null)
+                if (current != null && current.Token != rejectedToken)
                 {
                     if (current.ExpiresAt == null)
                     {
@@ -114,7 +127,13 @@ internal sealed class TokenCache : IAccessTokenProvider
 
                     var remaining =
                         current.ExpiresAt.Value - DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-                    if (remaining > CredentialsConstants.MandatoryRefreshSeconds)
+                    // A background refresh can swap in a different token that is rejected too.
+                    // A file's token changes only when some process has refreshed it.
+                    var minimum =
+                        forceRefresh && _inner is not CredentialsFileProvider
+                            ? CredentialsConstants.AdvisoryRefreshSeconds
+                            : CredentialsConstants.MandatoryRefreshSeconds;
+                    if (remaining > minimum)
                     {
                         return current;
                     }

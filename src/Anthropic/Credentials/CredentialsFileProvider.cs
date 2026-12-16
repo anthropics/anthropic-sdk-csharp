@@ -39,6 +39,9 @@ public sealed class CredentialsFileProvider : IAccessTokenProvider
     private readonly HttpClient _tokenHttpClient;
     private readonly bool _ownsHttpClient;
 
+    // The file's token this provider last returned. Unchanged when a refresh can't be saved.
+    private volatile string? _lastServedToken;
+
     public CredentialsFileProvider(
         string credentialsFilePath,
         string? baseUrl = null,
@@ -88,22 +91,23 @@ public sealed class CredentialsFileProvider : IAccessTokenProvider
             );
         }
 
-        // If the token has not expired, return it. Skip this short-circuit on forceRefresh
-        // (the server just rejected the on-disk token with a 401).
-        if (!forceRefresh)
+        // If the token has not expired, return it. On forceRefresh (after a 401), return it only
+        // if another process has replaced the rejected one, since a refresh would revoke it.
+        var rejectedToken = forceRefresh ? _lastServedToken ?? data.AccessToken : null;
+        if (data.AccessToken != rejectedToken)
         {
             if (data.ExpiresAt != null)
             {
                 var remaining = data.ExpiresAt.Value - DateTimeOffset.UtcNow.ToUnixTimeSeconds();
                 if (remaining > CredentialsConstants.MandatoryRefreshSeconds)
                 {
-                    return new AccessToken(data.AccessToken, data.ExpiresAt);
+                    return Serve(data.AccessToken, data.ExpiresAt);
                 }
             }
             else
             {
                 // No expiration — treat as valid
-                return new AccessToken(data.AccessToken, null);
+                return Serve(data.AccessToken, null);
             }
         }
 
@@ -115,12 +119,12 @@ public sealed class CredentialsFileProvider : IAccessTokenProvider
         {
             // Re-read: another caller may have already refreshed the token while we waited.
             data = ReadCredentialsFile();
-            if (!forceRefresh && data.AccessToken != null && data.ExpiresAt != null)
+            if (data.AccessToken != rejectedToken && data.AccessToken != null)
             {
-                var remaining = data.ExpiresAt.Value - DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-                if (remaining > CredentialsConstants.MandatoryRefreshSeconds)
+                var remaining = data.ExpiresAt - DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                if (remaining is null or > CredentialsConstants.MandatoryRefreshSeconds)
                 {
-                    return new AccessToken(data.AccessToken, data.ExpiresAt);
+                    return Serve(data.AccessToken, data.ExpiresAt);
                 }
             }
 
@@ -137,6 +141,12 @@ public sealed class CredentialsFileProvider : IAccessTokenProvider
         {
             fileLock.Release();
         }
+    }
+
+    private AccessToken Serve(string accessToken, long? expiresAt)
+    {
+        _lastServedToken = accessToken;
+        return new AccessToken(accessToken, expiresAt);
     }
 
     private CredentialsFileData ReadCredentialsFile()
@@ -261,6 +271,7 @@ public sealed class CredentialsFileProvider : IAccessTokenProvider
             try
             {
                 WriteRefreshedCredentials(data, tokenResponse, newRefreshToken ?? refreshToken);
+                _lastServedToken = tokenResponse.Token;
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {

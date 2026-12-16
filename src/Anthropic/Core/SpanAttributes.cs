@@ -43,6 +43,21 @@ internal static class SpanAttributes
         bool IsArray = false
     );
 
+    /// <summary>An attribute that adds up the integers at each of its paths.</summary>
+    internal readonly record struct Sum(string Attribute, params string[][] Paths);
+
+    /// <summary>
+    /// Sums over the entries of the list at <c>Over</c> whose <c>type</c> is one of <c>Types</c>,
+    /// or over the object at <c>Otherwise</c> when there is no such entry.
+    /// </summary>
+    internal sealed class Sums
+    {
+        internal required string[] Over { get; init; }
+        internal required string[] Types { get; init; }
+        internal required string[] Otherwise { get; init; }
+        internal required Sum[] Attributes { get; init; }
+    }
+
     /// <summary>
     /// The attributes that the SDK's configuration gives the call spans with one name.
     /// </summary>
@@ -66,6 +81,9 @@ internal static class SpanAttributes
 
         /// <summary>The attributes from the JSON body of the response.</summary>
         internal Source[] Response { get; init; } = [];
+
+        /// <summary>The attributes that are sums over a list in the JSON body of the response.</summary>
+        internal Sums? ResponseSums { get; init; }
     }
 
     /// <summary>
@@ -98,28 +116,7 @@ internal static class SpanAttributes
             [
                 new("gen_ai.response.id", ["id"], JsonType.String),
                 new("gen_ai.response.model", ["model"], JsonType.String),
-                new(
-                    "gen_ai.usage.cache_write.input_tokens",
-                    ["usage", "cache_creation_input_tokens"],
-                    JsonType.Integer
-                ),
-                new(
-                    "gen_ai.usage.cache_read.input_tokens",
-                    ["usage", "cache_read_input_tokens"],
-                    JsonType.Integer
-                ),
-                new(
-                    "anthropic.usage.cache_creation.ephemeral_5m_input_tokens",
-                    ["usage", "cache_creation", "ephemeral_5m_input_tokens"],
-                    JsonType.Integer
-                ),
-                new(
-                    "anthropic.usage.cache_creation.ephemeral_1h_input_tokens",
-                    ["usage", "cache_creation", "ephemeral_1h_input_tokens"],
-                    JsonType.Integer
-                ),
                 new("anthropic.response.service_tier", ["usage", "service_tier"], JsonType.String),
-                new("gen_ai.usage.output_tokens", ["usage", "output_tokens"], JsonType.Integer),
                 new(
                     "gen_ai.usage.reasoning.output_tokens",
                     ["usage", "output_tokens_details", "thinking_tokens"],
@@ -132,6 +129,32 @@ internal static class SpanAttributes
                     JsonType.String
                 ),
             ],
+            ResponseSums = new()
+            {
+                Over = ["usage", "iterations"],
+                Types = ["message", "fallback_message"],
+                Otherwise = ["usage"],
+                Attributes =
+                [
+                    new(
+                        "gen_ai.usage.input_tokens",
+                        ["input_tokens"],
+                        ["cache_read_input_tokens"],
+                        ["cache_creation_input_tokens"]
+                    ),
+                    new("gen_ai.usage.output_tokens", ["output_tokens"]),
+                    new("gen_ai.usage.cache_read.input_tokens", ["cache_read_input_tokens"]),
+                    new("gen_ai.usage.cache_write.input_tokens", ["cache_creation_input_tokens"]),
+                    new(
+                        "anthropic.usage.cache_creation.ephemeral_5m_input_tokens",
+                        ["cache_creation", "ephemeral_5m_input_tokens"]
+                    ),
+                    new(
+                        "anthropic.usage.cache_creation.ephemeral_1h_input_tokens",
+                        ["cache_creation", "ephemeral_1h_input_tokens"]
+                    ),
+                ],
+            },
         },
         ["anthropic.messages.count_tokens"] = new()
         {
@@ -256,10 +279,45 @@ internal static class SpanAttributes
                     span.SetTag(source.Attribute, value);
                 }
             }
+            if (table.ResponseSums is { } sums)
+            {
+                SetSums(span, response, sums);
+            }
         }
         catch (Exception)
         {
             // A failure to record telemetry must not fail the API call.
+        }
+    }
+
+    static void SetSums(Activity span, IReadOnlyDictionary<string, JsonElement> response, Sums sums)
+    {
+        List<JsonElement> entries = [];
+        if (Json(response, sums.Over) is { ValueKind: JsonValueKind.Array } list)
+        {
+            entries.AddRange(
+                list.EnumerateArray()
+                    .Where(entry =>
+                        Json(entry, ["type"]) is { ValueKind: JsonValueKind.String } type
+                        && sums.Types.Any(type.ValueEquals)
+                    )
+            );
+        }
+        if (entries.Count == 0 && Json(response, sums.Otherwise) is { } otherwise)
+        {
+            entries.Add(otherwise);
+        }
+        foreach (var sum in sums.Attributes)
+        {
+            var values = entries
+                .SelectMany(entry => sum.Paths.Select(path => Json(entry, path)))
+                .Select(json => json is { } value ? Scalar(value, JsonType.Integer) : null)
+                .OfType<long>()
+                .ToList();
+            if (values.Count > 0)
+            {
+                span.SetTag(sum.Attribute, values.Sum());
+            }
         }
     }
 
@@ -273,7 +331,12 @@ internal static class SpanAttributes
         {
             return null;
         }
-        for (var index = 1; index < path.Length; index++)
+        return Json(value, path, start: 1);
+    }
+
+    static JsonElement? Json(JsonElement value, string[] path, int start = 0)
+    {
+        for (var index = start; index < path.Length; index++)
         {
             if (
                 value.ValueKind != JsonValueKind.Object

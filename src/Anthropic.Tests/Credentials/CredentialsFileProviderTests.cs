@@ -333,6 +333,178 @@ public class CredentialsFileProviderTests : IDisposable
     }
 
     [Fact]
+    public async Task ForceRefresh_UsesTokenAnotherProcessWrote_UntilItIsRejectedToo()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var path = WriteTokens("at-1", expiresIn: 600, "rt-1");
+        var spent = new List<string?>();
+        using var httpClient = new HttpClient(RecordingRefreshHandler(spent));
+        using var provider = new CredentialsFileProvider(
+            path,
+            "https://api.anthropic.com",
+            httpClient
+        );
+        await provider.GetTokenAsync(cancellationToken: ct);
+
+        WriteTokens("at-2", expiresIn: 600, "rt-2");
+
+        Assert.Equal("at-2", (await provider.GetTokenAsync(forceRefresh: true, ct)).Token);
+        Assert.Empty(spent);
+
+        Assert.Equal("refreshed-1", (await provider.GetTokenAsync(forceRefresh: true, ct)).Token);
+        Assert.Equal("refreshed-2", (await provider.GetTokenAsync(forceRefresh: true, ct)).Token);
+        Assert.Equal(["rt-2", "rotated-1"], spent);
+    }
+
+    [Fact]
+    public async Task CachedTokenFromAnotherProcess_NearExpiry_IsKeptAfterLateRejection()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var path = WriteTokens("at-2", expiresIn: 100, "rt-2");
+        var spent = new List<string?>();
+        using var httpClient = new HttpClient(RecordingRefreshHandler(spent));
+        using var cache = new TokenCache(
+            new CredentialsFileProvider(path, "https://api.anthropic.com", httpClient)
+        );
+        await cache.GetTokenAsync(cancellationToken: ct);
+
+        var token = await cache.ReplaceAsync("at-1", ct);
+
+        Assert.Equal("at-2", token.Token);
+        Assert.Empty(spent);
+    }
+
+    [Fact]
+    public async Task ForceRefresh_OnFirstCall_Refreshes()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var path = WriteTokens("at-1", expiresIn: 600, "rt-1");
+        using var httpClient = new HttpClient(RecordingRefreshHandler([]));
+        using var provider = new CredentialsFileProvider(
+            path,
+            "https://api.anthropic.com",
+            httpClient
+        );
+
+        Assert.Equal("refreshed-1", (await provider.GetTokenAsync(forceRefresh: true, ct)).Token);
+    }
+
+    [Fact]
+    public async Task ForceRefresh_ExpiredTokenFromAnotherProcess_RefreshesWithItsRefreshToken()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var path = WriteTokens("at-1", expiresIn: 600, "rt-1");
+        var spent = new List<string?>();
+        using var httpClient = new HttpClient(RecordingRefreshHandler(spent));
+        using var provider = new CredentialsFileProvider(
+            path,
+            "https://api.anthropic.com",
+            httpClient
+        );
+        await provider.GetTokenAsync(cancellationToken: ct);
+
+        WriteTokens("at-2", expiresIn: -100, "rt-2");
+
+        Assert.Equal("refreshed-1", (await provider.GetTokenAsync(forceRefresh: true, ct)).Token);
+        Assert.Equal(["rt-2"], spent);
+    }
+
+    [Theory]
+    [InlineData(600)]
+    [InlineData(null)]
+    public async Task ForceRefresh_NoRefreshToken_UsesTokenAnotherProcessWrote(int? expiresIn)
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var path = WriteTokens("at-1", expiresIn, refreshToken: null);
+        using var provider = new CredentialsFileProvider(path, "https://api.anthropic.com");
+        await provider.GetTokenAsync(cancellationToken: ct);
+
+        WriteTokens("at-2", expiresIn, refreshToken: null);
+
+        Assert.Equal("at-2", (await provider.GetTokenAsync(forceRefresh: true, ct)).Token);
+
+        var ex = await Assert.ThrowsAsync<WorkloadIdentityException>(async () =>
+            await provider.GetTokenAsync(forceRefresh: true, ct)
+        );
+        Assert.DoesNotContain("at-2", ex.ToString());
+    }
+
+    [Fact]
+    public async Task ForceRefresh_TwoProvidersOnOneFile_RefreshOnce()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var path = WriteTokens("at-1", expiresIn: 600, "rt-1");
+        var spent = new List<string?>();
+        var gate = new TaskCompletionSource<bool>();
+        using var httpClient = new HttpClient(RecordingRefreshHandler(spent, gate.Task));
+        using var first = new CredentialsFileProvider(
+            path,
+            "https://api.anthropic.com",
+            httpClient
+        );
+        using var second = new CredentialsFileProvider(
+            path,
+            "https://api.anthropic.com",
+            httpClient
+        );
+        await first.GetTokenAsync(cancellationToken: ct);
+        await second.GetTokenAsync(cancellationToken: ct);
+
+        var firstToken = first.GetTokenAsync(forceRefresh: true, ct).AsTask();
+        var secondToken = second.GetTokenAsync(forceRefresh: true, ct).AsTask();
+        gate.SetResult(true);
+
+        Assert.All(
+            await Task.WhenAll(firstToken, secondToken),
+            t => Assert.Equal("refreshed-1", t.Token)
+        );
+        Assert.Equal(["rt-1"], spent);
+    }
+
+    [Theory]
+    [InlineData(true, null)]
+    [InlineData(true, "rt-2")]
+    [InlineData(false, null)]
+    [InlineData(false, "rt-2")]
+    public async Task TokenWithNoExpiry_WrittenDuringTheWaitForTheFileLock_IsServed(
+        bool forceRefresh,
+        string? refreshToken
+    )
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var path = WriteTokens("at-1", expiresIn: forceRefresh ? 600 : -100, "rt-1");
+        var gate = new TaskCompletionSource<bool>();
+        var handler = new FakeHandler(async _ =>
+        {
+            await gate.Task;
+            return new HttpResponseMessage(HttpStatusCode.BadRequest)
+            {
+                Content = new StringContent("{\"error\":\"invalid_grant\"}"),
+            };
+        });
+        using var httpClient = new HttpClient(handler);
+        using var holder = new CredentialsFileProvider(
+            path,
+            "https://api.anthropic.com",
+            httpClient
+        );
+        using var waiter = new CredentialsFileProvider(
+            path,
+            "https://api.anthropic.com",
+            httpClient
+        );
+
+        var holderToken = holder.GetTokenAsync(forceRefresh, ct).AsTask();
+        var waiterToken = waiter.GetTokenAsync(forceRefresh, ct).AsTask();
+        WriteTokens("at-2", expiresIn: null, refreshToken);
+        gate.SetResult(true);
+
+        await Assert.ThrowsAsync<WorkloadIdentityException>(() => holderToken);
+        Assert.Equal("at-2", (await waiterToken).Token);
+        Assert.Single(handler.Requests);
+    }
+
+    [Fact]
     public async Task Refresh_WritesUpdatedCredentialsFile()
     {
         var path = WriteCredentialsFile(
@@ -643,7 +815,81 @@ public class CredentialsFileProviderTests : IDisposable
         Assert.Contains("failed to persist refreshed credentials", captured.ToString());
         Assert.Contains("in-memory only", captured.ToString());
     }
+
+    [Fact]
+    public async Task ForceRefresh_AfterWriteFailure_DoesNotGoBackToTheTokenInTheFile()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        if (!OperatingSystem.IsLinux() && !OperatingSystem.IsMacOS())
+        {
+            return;
+        }
+
+        var path = WriteTokens("at-1", expiresIn: 600, "rt-1");
+        using var httpClient = new HttpClient(RecordingRefreshHandler([]));
+        using var provider = new CredentialsFileProvider(
+            path,
+            "https://api.anthropic.com",
+            httpClient
+        );
+        await provider.GetTokenAsync(cancellationToken: ct);
+
+        var originalErr = Console.Error;
+        Console.SetError(new StringWriter());
+        File.SetUnixFileMode(_tempDir, UnixFileMode.UserRead | UnixFileMode.UserExecute);
+        try
+        {
+            Assert.Equal(
+                "refreshed-1",
+                (await provider.GetTokenAsync(forceRefresh: true, ct)).Token
+            );
+            Assert.Equal(
+                "refreshed-2",
+                (await provider.GetTokenAsync(forceRefresh: true, ct)).Token
+            );
+        }
+        finally
+        {
+            Console.SetError(originalErr);
+            File.SetUnixFileMode(
+                _tempDir,
+                UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute
+            );
+        }
+    }
 #endif
+
+    private string WriteTokens(string accessToken, int? expiresIn, string? refreshToken)
+    {
+        return WriteCredentialsFile(
+            new
+            {
+                version = "1.0",
+                type = "oauth_token",
+                access_token = accessToken,
+                expires_at = DateTimeOffset.UtcNow.ToUnixTimeSeconds() + expiresIn,
+                refresh_token = refreshToken,
+            }
+        );
+    }
+
+    private static FakeHandler RecordingRefreshHandler(List<string?> spent, Task? gate = null)
+    {
+        return new FakeHandler(async request =>
+        {
+            using var body = JsonDocument.Parse(await request.Content!.ReadAsStringAsync());
+            spent.Add(body.RootElement.GetProperty("refresh_token").GetString());
+            await (gate ?? Task.CompletedTask);
+            return Ok(
+                new
+                {
+                    access_token = $"refreshed-{spent.Count}",
+                    expires_in = 600,
+                    refresh_token = $"rotated-{spent.Count}",
+                }
+            );
+        });
+    }
 
     private string WriteExpiredFixture()
     {
