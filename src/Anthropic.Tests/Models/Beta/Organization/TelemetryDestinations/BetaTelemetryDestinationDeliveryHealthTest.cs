@@ -12,9 +12,6 @@ public class BetaTelemetryDestinationDeliveryHealthTest : TestBase
     {
         var model = new BetaTelemetryDestinationDeliveryHealth
         {
-            LastError = "last_error",
-            LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Traces = new()
             {
                 LastError = "last_error",
@@ -23,9 +20,6 @@ public class BetaTelemetryDestinationDeliveryHealthTest : TestBase
             },
         };
 
-        string expectedLastError = "last_error";
-        DateTimeOffset expectedLastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        DateTimeOffset expectedLastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         BetaTelemetryDestinationSignalDeliveryHealth expectedTraces = new()
         {
             LastError = "last_error",
@@ -33,9 +27,6 @@ public class BetaTelemetryDestinationDeliveryHealthTest : TestBase
             LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
-        Assert.Equal(expectedLastError, model.LastError);
-        Assert.Equal(expectedLastErrorAt, model.LastErrorAt);
-        Assert.Equal(expectedLastSuccessAt, model.LastSuccessAt);
         Assert.Equal(expectedTraces, model.Traces);
     }
 
@@ -44,9 +35,6 @@ public class BetaTelemetryDestinationDeliveryHealthTest : TestBase
     {
         var model = new BetaTelemetryDestinationDeliveryHealth
         {
-            LastError = "last_error",
-            LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Traces = new()
             {
                 LastError = "last_error",
@@ -69,9 +57,6 @@ public class BetaTelemetryDestinationDeliveryHealthTest : TestBase
     {
         var model = new BetaTelemetryDestinationDeliveryHealth
         {
-            LastError = "last_error",
-            LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Traces = new()
             {
                 LastError = "last_error",
@@ -87,9 +72,6 @@ public class BetaTelemetryDestinationDeliveryHealthTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        string expectedLastError = "last_error";
-        DateTimeOffset expectedLastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        DateTimeOffset expectedLastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         BetaTelemetryDestinationSignalDeliveryHealth expectedTraces = new()
         {
             LastError = "last_error",
@@ -97,9 +79,6 @@ public class BetaTelemetryDestinationDeliveryHealthTest : TestBase
             LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
-        Assert.Equal(expectedLastError, deserialized.LastError);
-        Assert.Equal(expectedLastErrorAt, deserialized.LastErrorAt);
-        Assert.Equal(expectedLastSuccessAt, deserialized.LastSuccessAt);
         Assert.Equal(expectedTraces, deserialized.Traces);
     }
 
@@ -108,9 +87,6 @@ public class BetaTelemetryDestinationDeliveryHealthTest : TestBase
     {
         var model = new BetaTelemetryDestinationDeliveryHealth
         {
-            LastError = "last_error",
-            LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Traces = new()
             {
                 LastError = "last_error",
@@ -127,9 +103,6 @@ public class BetaTelemetryDestinationDeliveryHealthTest : TestBase
     {
         var model = new BetaTelemetryDestinationDeliveryHealth
         {
-            LastError = "last_error",
-            LastErrorAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            LastSuccessAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Traces = new()
             {
                 LastError = "last_error",

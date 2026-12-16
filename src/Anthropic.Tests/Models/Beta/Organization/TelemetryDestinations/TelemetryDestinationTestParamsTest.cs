@@ -101,7 +101,7 @@ public class TelemetryDestinationTestParamsTest : TestBase
         parameters.AddHeadersToRequest(requestMessage, new() { ApiKey = "my-anthropic-api-key" });
 
         Assert.Equal(
-            ["computer-use-2024-10-22,telemetry-destinations-2026-08-11"],
+            ["computer-use-2024-10-22"],
             requestMessage.Headers.GetValues("anthropic-beta")
         );
     }
