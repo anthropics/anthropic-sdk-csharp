@@ -608,15 +608,12 @@ public class AnthropicClientCredentialsTests
             Path.GetTempPath(),
             "anthropic_test_cfg_" + Guid.NewGuid().ToString("N")
         );
-        Directory.CreateDirectory(Path.Combine(dir, "configs"));
-        Directory.CreateDirectory(Path.Combine(dir, "credentials"));
-        File.WriteAllText(
+        OwnerOnlyFile.Write(
             Path.Combine(dir, "configs", "default.json"),
             "{\"authentication\":{\"type\":\"user_oauth\"}}"
         );
-        var credPath = Path.Combine(dir, "credentials", "default.json");
-        File.WriteAllText(
-            credPath,
+        OwnerOnlyFile.Write(
+            Path.Combine(dir, "credentials", "default.json"),
             JsonSerializer.Serialize(
                 new
                 {
@@ -627,12 +624,6 @@ public class AnthropicClientCredentialsTests
                 }
             )
         );
-#if NET
-        if (OperatingSystem.IsLinux() || OperatingSystem.IsMacOS())
-        {
-            File.SetUnixFileMode(credPath, UnixFileMode.UserRead | UnixFileMode.UserWrite);
-        }
-#endif
         try
         {
             using var env = new EnvScope(
@@ -725,8 +716,6 @@ public class AnthropicClientCredentialsTests
                 Path.GetTempPath(),
                 "anthropic_test_baseurl_" + Guid.NewGuid().ToString("N")
             );
-            Directory.CreateDirectory(Path.Combine(dir, "configs"));
-            Directory.CreateDirectory(Path.Combine(dir, "credentials"));
             var fixture = new ProfileFixture(dir);
             fixture.AddProfile("default", "disk-tok", profileBaseUrl, workspaceId);
             return fixture;
@@ -739,7 +728,7 @@ public class AnthropicClientCredentialsTests
             string? workspaceId = null
         )
         {
-            File.WriteAllText(
+            OwnerOnlyFile.Write(
                 Path.Combine(Dir, "configs", name + ".json"),
                 JsonSerializer.Serialize(
                     new
@@ -750,9 +739,8 @@ public class AnthropicClientCredentialsTests
                     }
                 )
             );
-            var credPath = Path.Combine(Dir, "credentials", name + ".json");
-            File.WriteAllText(
-                credPath,
+            OwnerOnlyFile.Write(
+                Path.Combine(Dir, "credentials", name + ".json"),
                 JsonSerializer.Serialize(
                     new
                     {
@@ -763,12 +751,6 @@ public class AnthropicClientCredentialsTests
                     }
                 )
             );
-#if NET
-            if (OperatingSystem.IsLinux() || OperatingSystem.IsMacOS())
-            {
-                File.SetUnixFileMode(credPath, UnixFileMode.UserRead | UnixFileMode.UserWrite);
-            }
-#endif
         }
 
         public EnvScope Env(string? envBaseUrl, string? envProfile = null) =>

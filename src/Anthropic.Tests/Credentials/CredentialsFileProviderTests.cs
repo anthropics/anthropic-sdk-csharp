@@ -9,6 +9,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using Anthropic.Core.SecureFileSystem;
 using Anthropic.Credentials;
 using Anthropic.Exceptions;
 
@@ -44,13 +45,7 @@ public class CredentialsFileProviderTests : IDisposable
     private string WriteCredentialsFile(object data)
     {
         var path = Path.Combine(_tempDir, "credentials.json");
-        File.WriteAllText(path, JsonSerializer.Serialize(data));
-#if NET
-        if (OperatingSystem.IsLinux() || OperatingSystem.IsMacOS())
-        {
-            File.SetUnixFileMode(path, UnixFileMode.UserRead | UnixFileMode.UserWrite);
-        }
-#endif
+        OwnerOnlyFile.Write(path, JsonSerializer.Serialize(data));
         return path;
     }
 
@@ -265,6 +260,50 @@ public class CredentialsFileProviderTests : IDisposable
         await Assert.ThrowsAsync<FileNotFoundException>(async () => await provider.GetTokenAsync());
     }
 
+#if NET
+    [Theory]
+    [InlineData(UnixFileMode.UserRead | UnixFileMode.GroupRead, "chmod 600")]
+    [InlineData(UnixFileMode.None, "EACCES")]
+    public async Task ThrowsOnWrongMode(UnixFileMode mode, string error)
+    {
+        if (
+            OperatingSystem.IsWindows()
+            || (mode == UnixFileMode.None && Environment.IsPrivilegedProcess)
+        )
+        {
+            return;
+        }
+
+        var path = WriteCredentialsFile(new { type = "oauth_token", access_token = "tok" });
+        File.SetUnixFileMode(path, mode);
+
+        using var provider = new CredentialsFileProvider(path, "https://api.anthropic.com");
+
+        var exception = await Assert.ThrowsAsync<WorkloadIdentityException>(async () =>
+            await provider.GetTokenAsync(cancellationToken: TestContext.Current.CancellationToken)
+        );
+
+        Assert.Contains(error, exception.Message);
+        Assert.IsType<SecureFsException>(exception.InnerException);
+    }
+
+    [Fact]
+    public async Task ThrowsRetryableExceptionOnIOError()
+    {
+        if (!OperatingSystem.IsLinux())
+        {
+            return;
+        }
+
+        // A file that only its owner can access, and whose first byte can't be read.
+        using var provider = new CredentialsFileProvider("/proc/self/mem");
+
+        await Assert.ThrowsAsync<AnthropicIOException>(async () =>
+            await provider.GetTokenAsync(cancellationToken: TestContext.Current.CancellationToken)
+        );
+    }
+#endif
+
     [Fact]
     public async Task ThrowsWhenExpiredAndNoRefreshToken()
     {
@@ -473,9 +512,11 @@ public class CredentialsFileProviderTests : IDisposable
     {
         var ct = TestContext.Current.CancellationToken;
         var path = WriteTokens("at-1", expiresIn: forceRefresh ? 600 : -100, "rt-1");
+        var refreshing = new TaskCompletionSource<bool>();
         var gate = new TaskCompletionSource<bool>();
         var handler = new FakeHandler(async _ =>
         {
+            refreshing.TrySetResult(true);
             await gate.Task;
             return new HttpResponseMessage(HttpStatusCode.BadRequest)
             {
@@ -494,8 +535,15 @@ public class CredentialsFileProviderTests : IDisposable
             httpClient
         );
 
+        if (forceRefresh)
+        {
+            await waiter.GetTokenAsync(cancellationToken: ct);
+        }
         var holderToken = holder.GetTokenAsync(forceRefresh, ct).AsTask();
+        await refreshing.Task;
         var waiterToken = waiter.GetTokenAsync(forceRefresh, ct).AsTask();
+        // Long enough for the waiter to reach the lock. The test passes even if it doesn't.
+        await Task.Delay(100, ct);
         WriteTokens("at-2", expiresIn: null, refreshToken);
         gate.SetResult(true);
 
@@ -760,12 +808,10 @@ public class CredentialsFileProviderTests : IDisposable
         }
 
         // Create the credentials file inside a subdirectory, then make that
-        // directory read-only so the temp-file write in WriteRefreshedCredentials
-        // fails with UnauthorizedAccessException.
+        // directory read-only so the write of the refreshed file fails.
         var subdir = Path.Combine(_tempDir, "ro");
-        Directory.CreateDirectory(subdir);
         var path = Path.Combine(subdir, "credentials.json");
-        File.WriteAllText(
+        OwnerOnlyFile.Write(
             path,
             JsonSerializer.Serialize(
                 new
@@ -778,7 +824,6 @@ public class CredentialsFileProviderTests : IDisposable
                 }
             )
         );
-        File.SetUnixFileMode(path, UnixFileMode.UserRead | UnixFileMode.UserWrite);
         // Directory: r-x only — file is still readable, but creating the
         // sibling temp file fails.
         File.SetUnixFileMode(subdir, UnixFileMode.UserRead | UnixFileMode.UserExecute);

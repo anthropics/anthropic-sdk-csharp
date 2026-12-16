@@ -1,7 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Net.Http;
 using System.Text.Json;
+using Anthropic.Core.SecureFileSystem;
+using Anthropic.Exceptions;
 
 namespace Anthropic.Credentials;
 
@@ -38,71 +41,24 @@ internal static class SecurityHelpers
     }
 
     /// <summary>
-    /// Validates a profile name to prevent path traversal attacks.
+    /// Decodes a text file, by its byte order mark if it has one and as UTF-8 otherwise.
     /// </summary>
-    internal static void ValidateProfileName(string profile)
+    internal static string Decode(byte[] bytes)
     {
-        if (string.IsNullOrEmpty(profile))
-        {
-            throw new ArgumentException("Profile name cannot be empty.", nameof(profile));
-        }
-
-#if NET
-        if (profile.StartsWith('.'))
-#else
-        if (profile.StartsWith(".", StringComparison.Ordinal))
-#endif
-        {
-            throw new ArgumentException("Profile name cannot start with a dot.", nameof(profile));
-        }
-
-        // string overloads (not char) for netstandard2.0 compat — Contains(char) is netcoreapp2.1+.
-        if (
-            profile.Contains("..")
-            || profile.Contains("/")
-            || profile.Contains("\\")
-            || profile.Contains("\0")
-        )
-        {
-            throw new ArgumentException(
-                "Profile name contains invalid characters.",
-                nameof(profile)
-            );
-        }
+        using var reader = new StreamReader(new MemoryStream(bytes));
+        return reader.ReadToEnd();
     }
 
-#if NET
     /// <summary>
-    /// On Linux and macOS, throws if group or others can read or write the credentials file.
+    /// The exception for a file that could not be read. The client retries an I/O error.
     /// </summary>
-    internal static void CheckFilePermissions(string path)
+    internal static AnthropicException ReadFailure(string file, SecureFsException cause)
     {
-        if (!OperatingSystem.IsLinux() && !OperatingSystem.IsMacOS())
-        {
-            return;
-        }
-
-        var mode = File.GetUnixFileMode(path);
-
-        const UnixFileMode groupOrOtherAccess =
-            UnixFileMode.GroupRead
-            | UnixFileMode.GroupWrite
-            | UnixFileMode.OtherRead
-            | UnixFileMode.OtherWrite;
-
-        if ((mode & groupOrOtherAccess) != 0)
-        {
-            throw new InvalidOperationException(
-                $"Credentials file {path} is readable or writable by group or others (mode 0{Convert.ToString((int)mode, 8)}). Run `chmod 600 {path}`."
-            );
-        }
+        var message = $"Failed to read {file}: {cause.Message}";
+        return cause.Code == SecureFsErrorCode.Io && cause.Errno is not ("EACCES" or "EPERM")
+            ? new AnthropicIOException(message, new HttpRequestException(cause.Message, cause))
+            : new WorkloadIdentityException(message, cause);
     }
-#else
-    internal static void CheckFilePermissions(string path)
-    {
-        // File permission checks are only available on .NET 8+
-    }
-#endif
 
     /// <summary>
     /// Deserializes a token-endpoint 2xx response body, wrapping JSON failures in
