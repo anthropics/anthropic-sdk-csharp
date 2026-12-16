@@ -20,7 +20,7 @@ public class ExternalStorageCreateParamsTest : TestBase
             {
                 AccountID = "111122223333",
                 BucketName = "acme-safety-retention",
-                Region = "us-east-2",
+                Region = "us-east-1",
             },
             DisplayName = "x",
             UserProfileID = "uprof_01SDCCSbTxrXDpWc1phhtcfK",
@@ -31,7 +31,7 @@ public class ExternalStorageCreateParamsTest : TestBase
         {
             AccountID = "111122223333",
             BucketName = "acme-safety-retention",
-            Region = "us-east-2",
+            Region = "us-east-1",
         };
         string expectedDisplayName = "x";
         string expectedUserProfileID = "uprof_01SDCCSbTxrXDpWc1phhtcfK";
@@ -57,7 +57,7 @@ public class ExternalStorageCreateParamsTest : TestBase
             {
                 AccountID = "111122223333",
                 BucketName = "acme-safety-retention",
-                Region = "us-east-2",
+                Region = "us-east-1",
             },
             DisplayName = "x",
             UserProfileID = "uprof_01SDCCSbTxrXDpWc1phhtcfK",
@@ -76,7 +76,7 @@ public class ExternalStorageCreateParamsTest : TestBase
             {
                 AccountID = "111122223333",
                 BucketName = "acme-safety-retention",
-                Region = "us-east-2",
+                Region = "us-east-1",
             },
             DisplayName = "x",
             UserProfileID = "uprof_01SDCCSbTxrXDpWc1phhtcfK",
@@ -98,7 +98,7 @@ public class ExternalStorageCreateParamsTest : TestBase
             {
                 AccountID = "111122223333",
                 BucketName = "acme-safety-retention",
-                Region = "us-east-2",
+                Region = "us-east-1",
             },
             DisplayName = "x",
             UserProfileID = "uprof_01SDCCSbTxrXDpWc1phhtcfK",
@@ -122,7 +122,7 @@ public class ExternalStorageCreateParamsTest : TestBase
             {
                 AccountID = "111122223333",
                 BucketName = "acme-safety-retention",
-                Region = "us-east-2",
+                Region = "us-east-1",
             },
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
         };
@@ -142,7 +142,7 @@ public class ExternalStorageCreateParamsTest : TestBase
             {
                 AccountID = "111122223333",
                 BucketName = "acme-safety-retention",
-                Region = "us-east-2",
+                Region = "us-east-1",
             },
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
 
@@ -165,7 +165,7 @@ public class ExternalStorageCreateParamsTest : TestBase
             {
                 AccountID = "111122223333",
                 BucketName = "acme-safety-retention",
-                Region = "us-east-2",
+                Region = "us-east-1",
             },
         };
 
@@ -189,7 +189,7 @@ public class ExternalStorageCreateParamsTest : TestBase
             {
                 AccountID = "111122223333",
                 BucketName = "acme-safety-retention",
-                Region = "us-east-2",
+                Region = "us-east-1",
             },
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
         };
@@ -211,7 +211,7 @@ public class ExternalStorageCreateParamsTest : TestBase
             {
                 AccountID = "111122223333",
                 BucketName = "acme-safety-retention",
-                Region = "us-east-2",
+                Region = "us-east-1",
             },
             DisplayName = "x",
             UserProfileID = "uprof_01SDCCSbTxrXDpWc1phhtcfK",
@@ -233,7 +233,7 @@ public class ProviderConfigTest : TestBase
         {
             AccountID = "111122223333",
             BucketName = "acme-safety-retention",
-            Region = "us-east-2",
+            Region = "us-east-1",
         };
         value.Validate();
     }
@@ -257,7 +257,7 @@ public class ProviderConfigTest : TestBase
         {
             AccountID = "111122223333",
             BucketName = "acme-safety-retention",
-            Region = "us-east-2",
+            Region = "us-east-1",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ProviderConfig>(
@@ -293,7 +293,7 @@ public class ProviderConfigTest : TestBase
         {
             AccountID = "111122223333",
             BucketName = "acme-safety-retention",
-            Region = "us-east-2",
+            Region = "us-east-1",
         };
         Assert.Equal(ProviderConfigType.Aws, value.Type.Value());
     }
@@ -318,7 +318,7 @@ public class ProviderConfigTest : TestBase
                 """
                 {
                   "bucket_name": "acme-safety-retention",
-                  "region": "us-east-2",
+                  "region": "us-east-1",
                   "type": "aws"
                 }
                 """
@@ -327,7 +327,7 @@ public class ProviderConfigTest : TestBase
         Assert.Throws<AnthropicInvalidDataException>(() => value.Validate());
 
         string expectedBucketName = "acme-safety-retention";
-        string expectedRegion = "us-east-2";
+        string expectedRegion = "us-east-1";
         ApiEnum<string, ProviderConfigType> expectedType = ProviderConfigType.Aws;
 
         Assert.Equal(expectedBucketName, value.BucketName);

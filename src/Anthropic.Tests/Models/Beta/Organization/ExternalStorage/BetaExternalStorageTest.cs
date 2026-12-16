@@ -20,7 +20,7 @@ public class BetaExternalStorageTest : TestBase
             {
                 AccountID = "111122223333",
                 BucketName = "acme-safety-retention",
-                Region = "us-east-2",
+                Region = "us-east-1",
             },
             SetupTemplateVersion = "2",
             Status = new BetaPendingConfigurationExternalStorageStatus(),
@@ -36,7 +36,7 @@ public class BetaExternalStorageTest : TestBase
             {
                 AccountID = "111122223333",
                 BucketName = "acme-safety-retention",
-                Region = "us-east-2",
+                Region = "us-east-1",
             };
         string expectedSetupTemplateVersion = "2";
         Status expectedStatus = new BetaPendingConfigurationExternalStorageStatus();
@@ -67,7 +67,7 @@ public class BetaExternalStorageTest : TestBase
             {
                 AccountID = "111122223333",
                 BucketName = "acme-safety-retention",
-                Region = "us-east-2",
+                Region = "us-east-1",
             },
             SetupTemplateVersion = "2",
             Status = new BetaPendingConfigurationExternalStorageStatus(),
@@ -96,7 +96,7 @@ public class BetaExternalStorageTest : TestBase
             {
                 AccountID = "111122223333",
                 BucketName = "acme-safety-retention",
-                Region = "us-east-2",
+                Region = "us-east-1",
             },
             SetupTemplateVersion = "2",
             Status = new BetaPendingConfigurationExternalStorageStatus(),
@@ -119,7 +119,7 @@ public class BetaExternalStorageTest : TestBase
             {
                 AccountID = "111122223333",
                 BucketName = "acme-safety-retention",
-                Region = "us-east-2",
+                Region = "us-east-1",
             };
         string expectedSetupTemplateVersion = "2";
         Status expectedStatus = new BetaPendingConfigurationExternalStorageStatus();
@@ -150,7 +150,7 @@ public class BetaExternalStorageTest : TestBase
             {
                 AccountID = "111122223333",
                 BucketName = "acme-safety-retention",
-                Region = "us-east-2",
+                Region = "us-east-1",
             },
             SetupTemplateVersion = "2",
             Status = new BetaPendingConfigurationExternalStorageStatus(),
@@ -173,7 +173,7 @@ public class BetaExternalStorageTest : TestBase
             {
                 AccountID = "111122223333",
                 BucketName = "acme-safety-retention",
-                Region = "us-east-2",
+                Region = "us-east-1",
             },
             SetupTemplateVersion = "2",
             Status = new BetaPendingConfigurationExternalStorageStatus(),
@@ -196,7 +196,7 @@ public class BetaExternalStorageProviderConfigTest : TestBase
         {
             AccountID = "111122223333",
             BucketName = "acme-safety-retention",
-            Region = "us-east-2",
+            Region = "us-east-1",
         };
         value.Validate();
     }
@@ -220,7 +220,7 @@ public class BetaExternalStorageProviderConfigTest : TestBase
         {
             AccountID = "111122223333",
             BucketName = "acme-safety-retention",
-            Region = "us-east-2",
+            Region = "us-east-1",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<BetaExternalStorageProviderConfig>(
@@ -256,7 +256,7 @@ public class BetaExternalStorageProviderConfigTest : TestBase
         {
             AccountID = "111122223333",
             BucketName = "acme-safety-retention",
-            Region = "us-east-2",
+            Region = "us-east-1",
         };
         Assert.Equal(BetaExternalStorageProviderConfigType.Aws, value.Type.Value());
     }
@@ -281,7 +281,7 @@ public class BetaExternalStorageProviderConfigTest : TestBase
                 """
                 {
                   "bucket_name": "acme-safety-retention",
-                  "region": "us-east-2",
+                  "region": "us-east-1",
                   "type": "aws"
                 }
                 """
@@ -290,7 +290,7 @@ public class BetaExternalStorageProviderConfigTest : TestBase
         Assert.Throws<AnthropicInvalidDataException>(() => value.Validate());
 
         string expectedBucketName = "acme-safety-retention";
-        string expectedRegion = "us-east-2";
+        string expectedRegion = "us-east-1";
         ApiEnum<string, BetaExternalStorageProviderConfigType> expectedType =
             BetaExternalStorageProviderConfigType.Aws;
 
