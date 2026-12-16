@@ -274,10 +274,7 @@ public class ApiCallSpansTest : TracingTestBase
                     OpenTelemetryRequest = new() { ConversationId = "conv_42" },
                 }
             );
-        var parameters = BetaParams() with
-        {
-            Betas = [Anthropic.Models.Beta.AnthropicBeta.FilesApi2025_04_14],
-        };
+        var parameters = BetaParams() with { Betas = ["files-api-2025-04-14"] };
 
         await client.Beta.Messages.Create(parameters, TestContext.Current.CancellationToken);
         await foreach (

@@ -60,40 +60,6 @@ public enum AnthropicBeta
     MessageThreads2026_08_12 = 43,
     AnalyticsUsageCost2026_08_24 = 44,
     ExperimentalClaudeTag2026_10_21 = 45,
-
-    [Obsolete("This value is no longer needed. Remove it from your requests.")]
-    MessageBatches2024_09_24 = 46,
-
-    [Obsolete("This value is no longer needed. Remove it from your requests.")]
-    PromptCaching2024_07_31 = 47,
-
-    [Obsolete("This value is no longer needed. Remove it from your requests.")]
-    Pdfs2024_09_25 = 48,
-
-    [Obsolete("This value is no longer needed. Remove it from your requests.")]
-    TokenCounting2024_11_01 = 49,
-
-    [Obsolete("This value is no longer needed. Remove it from your requests.")]
-    TokenEfficientTools2025_02_19 = 50,
-
-    [Obsolete(
-        "Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14"
-    )]
-    FilesApi2025_04_14 = 51,
-
-    [Obsolete("This value is no longer needed. Remove it from your requests.")]
-    ExtendedCacheTtl2025_04_11 = 52,
-
-    [Obsolete(
-        "Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02"
-    )]
-    Skills2025_10_02 = 53,
-
-    [Obsolete("This value is no longer needed. Remove it from your requests.")]
-    CacheDiagnosis2026_04_07 = 54,
-
-    [Obsolete("This value is no longer needed. Remove it from your requests.")]
-    CEUserManagement2026_07_13 = 55,
     AdminIPAllowlist2026_10_22 = 849924627,
     CEClaudeCodeManagedSettings2026_10_06 = 56,
     CEConnectors2026_09_16 = 1826618460,
@@ -165,16 +131,6 @@ sealed class AnthropicBetaConverter : JsonConverter<AnthropicBeta>
             "message-threads-2026-08-12" => AnthropicBeta.MessageThreads2026_08_12,
             "analytics-usage-cost-2026-08-24" => AnthropicBeta.AnalyticsUsageCost2026_08_24,
             "experimental-claude-tag-2026-10-21" => AnthropicBeta.ExperimentalClaudeTag2026_10_21,
-            "message-batches-2024-09-24" => AnthropicBeta.MessageBatches2024_09_24,
-            "prompt-caching-2024-07-31" => AnthropicBeta.PromptCaching2024_07_31,
-            "pdfs-2024-09-25" => AnthropicBeta.Pdfs2024_09_25,
-            "token-counting-2024-11-01" => AnthropicBeta.TokenCounting2024_11_01,
-            "token-efficient-tools-2025-02-19" => AnthropicBeta.TokenEfficientTools2025_02_19,
-            "files-api-2025-04-14" => AnthropicBeta.FilesApi2025_04_14,
-            "extended-cache-ttl-2025-04-11" => AnthropicBeta.ExtendedCacheTtl2025_04_11,
-            "skills-2025-10-02" => AnthropicBeta.Skills2025_10_02,
-            "cache-diagnosis-2026-04-07" => AnthropicBeta.CacheDiagnosis2026_04_07,
-            "ce-user-management-2026-07-13" => AnthropicBeta.CEUserManagement2026_07_13,
             "admin-ip-allowlist-2026-10-22" => AnthropicBeta.AdminIPAllowlist2026_10_22,
             "ce-claude-code-managed-settings-2026-10-06" =>
                 AnthropicBeta.CEClaudeCodeManagedSettings2026_10_06,
@@ -253,16 +209,6 @@ sealed class AnthropicBetaConverter : JsonConverter<AnthropicBeta>
                 AnthropicBeta.AnalyticsUsageCost2026_08_24 => "analytics-usage-cost-2026-08-24",
                 AnthropicBeta.ExperimentalClaudeTag2026_10_21 =>
                     "experimental-claude-tag-2026-10-21",
-                AnthropicBeta.MessageBatches2024_09_24 => "message-batches-2024-09-24",
-                AnthropicBeta.PromptCaching2024_07_31 => "prompt-caching-2024-07-31",
-                AnthropicBeta.Pdfs2024_09_25 => "pdfs-2024-09-25",
-                AnthropicBeta.TokenCounting2024_11_01 => "token-counting-2024-11-01",
-                AnthropicBeta.TokenEfficientTools2025_02_19 => "token-efficient-tools-2025-02-19",
-                AnthropicBeta.FilesApi2025_04_14 => "files-api-2025-04-14",
-                AnthropicBeta.ExtendedCacheTtl2025_04_11 => "extended-cache-ttl-2025-04-11",
-                AnthropicBeta.Skills2025_10_02 => "skills-2025-10-02",
-                AnthropicBeta.CacheDiagnosis2026_04_07 => "cache-diagnosis-2026-04-07",
-                AnthropicBeta.CEUserManagement2026_07_13 => "ce-user-management-2026-07-13",
                 AnthropicBeta.AdminIPAllowlist2026_10_22 => "admin-ip-allowlist-2026-10-22",
                 AnthropicBeta.CEClaudeCodeManagedSettings2026_10_06 =>
                     "ce-claude-code-managed-settings-2026-10-06",
