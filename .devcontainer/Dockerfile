@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/devcontainers/dotnet:1-9.0-noble
+FROM mcr.microsoft.com/devcontainers/dotnet:2-9.0-noble
 
 # devcontainer.json's features are installed before its onCreateCommand, so their downloads get the TLS settings here
 COPY tls.sh /root/
