@@ -1329,6 +1329,7 @@ src/Anthropic.Tests/Models/Beta/Organization/Workspaces/BetaExternalStorageMembe
 src/Anthropic.Tests/Models/Beta/Organization/Workspaces/BetaHumanReviewOnWithExternalStorageErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/Workspaces/BetaInferenceDataPrivacyTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/Workspaces/BetaInternalStorageTest.cs
+src/Anthropic.Tests/Models/Beta/Organization/Workspaces/BetaNoStorageTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/Workspaces/BetaStorageMemberTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/Workspaces/BetaTranscriptsStorageRequiredErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Organization/Workspaces/BetaWorkspaceTest.cs
