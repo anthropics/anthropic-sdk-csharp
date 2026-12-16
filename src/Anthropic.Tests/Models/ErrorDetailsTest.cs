@@ -164,13 +164,6 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
-    public void OrganizationMediaUrlsDisabledValidationWorks()
-    {
-        ErrorDetails value = new OrganizationMediaUrlsDisabledErrorDetails();
-        value.Validate();
-    }
-
-    [Fact]
     public void OrganizationOnHoldValidationWorks()
     {
         ErrorDetails value = new OrganizationOnHoldErrorDetails() { AppealUrl = "appeal_url" };
@@ -275,6 +268,13 @@ public class ErrorDetailsTest : TestBase
     public void LinkedBillingRequiredValidationWorks()
     {
         ErrorDetails value = new LinkedBillingRequiredErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void OrganizationMediaUrlsDisabledValidationWorks()
+    {
+        ErrorDetails value = new OrganizationMediaUrlsDisabledErrorDetails();
         value.Validate();
     }
 
@@ -1666,19 +1666,6 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
-    public void OrganizationMediaUrlsDisabledSerializationRoundtripWorks()
-    {
-        ErrorDetails value = new OrganizationMediaUrlsDisabledErrorDetails();
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
-            element,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
     public void OrganizationOnHoldSerializationRoundtripWorks()
     {
         ErrorDetails value = new OrganizationOnHoldErrorDetails() { AppealUrl = "appeal_url" };
@@ -1867,6 +1854,19 @@ public class ErrorDetailsTest : TestBase
     public void LinkedBillingRequiredSerializationRoundtripWorks()
     {
         ErrorDetails value = new LinkedBillingRequiredErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void OrganizationMediaUrlsDisabledSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new OrganizationMediaUrlsDisabledErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -4166,13 +4166,6 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
-    public void OrganizationMediaUrlsDisabledErrorCodeWorks()
-    {
-        ErrorDetails value = new OrganizationMediaUrlsDisabledErrorDetails();
-        Assert.Equal(ErrorDetailsErrorCode.OrganizationMediaUrlsDisabled, value.ErrorCode.Value());
-    }
-
-    [Fact]
     public void OrganizationOnHoldErrorCodeWorks()
     {
         ErrorDetails value = new OrganizationOnHoldErrorDetails() { AppealUrl = "appeal_url" };
@@ -4284,6 +4277,13 @@ public class ErrorDetailsTest : TestBase
     {
         ErrorDetails value = new LinkedBillingRequiredErrorDetails();
         Assert.Equal(ErrorDetailsErrorCode.LinkedBillingRequired, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void OrganizationMediaUrlsDisabledErrorCodeWorks()
+    {
+        ErrorDetails value = new OrganizationMediaUrlsDisabledErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.OrganizationMediaUrlsDisabled, value.ErrorCode.Value());
     }
 
     [Fact]
@@ -5602,7 +5602,6 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.InferenceGeoRequired)]
     [InlineData(ErrorDetailsErrorCode.MediaDownloadFailed)]
     [InlineData(ErrorDetailsErrorCode.MediaProcessingFailed)]
-    [InlineData(ErrorDetailsErrorCode.OrganizationMediaUrlsDisabled)]
     [InlineData(ErrorDetailsErrorCode.OrganizationOnHold)]
     [InlineData(ErrorDetailsErrorCode.OrganizationUrlFetchDisabled)]
     [InlineData(ErrorDetailsErrorCode.RequestBodyEncodingInvalid)]
@@ -5618,6 +5617,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.LinkedOrganizationBillingUnavailable)]
     [InlineData(ErrorDetailsErrorCode.LinkedOrganizationSpendLimitReached)]
     [InlineData(ErrorDetailsErrorCode.LinkedBillingRequired)]
+    [InlineData(ErrorDetailsErrorCode.OrganizationMediaUrlsDisabled)]
     [InlineData(ErrorDetailsErrorCode.UserProfileBillingNotAuthorized)]
     [InlineData(ErrorDetailsErrorCode.UserProfileNotBillable)]
     [InlineData(ErrorDetailsErrorCode.ThreadNotFound)]
@@ -5841,11 +5841,6 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.InferenceGeoRequired, 1184471430, "inference_geo_required")]
     [InlineData(ErrorDetailsErrorCode.MediaDownloadFailed, 1803038722, "media_download_failed")]
     [InlineData(ErrorDetailsErrorCode.MediaProcessingFailed, 600678351, "media_processing_failed")]
-    [InlineData(
-        ErrorDetailsErrorCode.OrganizationMediaUrlsDisabled,
-        1075490380,
-        "organization_media_urls_disabled"
-    )]
     [InlineData(ErrorDetailsErrorCode.OrganizationOnHold, 13, "organization_on_hold")]
     [InlineData(
         ErrorDetailsErrorCode.OrganizationUrlFetchDisabled,
@@ -5885,6 +5880,11 @@ public class ErrorDetailsErrorCodeTest : TestBase
         "linked_organization_spend_limit_reached"
     )]
     [InlineData(ErrorDetailsErrorCode.LinkedBillingRequired, 1904427794, "linked_billing_required")]
+    [InlineData(
+        ErrorDetailsErrorCode.OrganizationMediaUrlsDisabled,
+        1075490380,
+        "organization_media_urls_disabled"
+    )]
     [InlineData(
         ErrorDetailsErrorCode.UserProfileBillingNotAuthorized,
         25,

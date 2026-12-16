@@ -87,8 +87,6 @@ public record class ErrorDetails : ModelBase
                     ErrorDetailsErrorCode.MediaDownloadFailed,
                 Messages::MediaProcessingFailedErrorDetails _ =>
                     ErrorDetailsErrorCode.MediaProcessingFailed,
-                OrganizationMediaUrlsDisabledErrorDetails _ =>
-                    ErrorDetailsErrorCode.OrganizationMediaUrlsDisabled,
                 OrganizationOnHoldErrorDetails _ => ErrorDetailsErrorCode.OrganizationOnHold,
                 OrganizationUrlFetchDisabledErrorDetails _ =>
                     ErrorDetailsErrorCode.OrganizationUrlFetchDisabled,
@@ -115,6 +113,8 @@ public record class ErrorDetails : ModelBase
                 LinkedOrganizationSpendLimitReachedErrorDetails _ =>
                     ErrorDetailsErrorCode.LinkedOrganizationSpendLimitReached,
                 LinkedBillingRequiredErrorDetails _ => ErrorDetailsErrorCode.LinkedBillingRequired,
+                OrganizationMediaUrlsDisabledErrorDetails _ =>
+                    ErrorDetailsErrorCode.OrganizationMediaUrlsDisabled,
                 UserProfileBillingNotAuthorizedErrorDetails _ =>
                     ErrorDetailsErrorCode.UserProfileBillingNotAuthorized,
                 UserProfileNotBillableErrorDetails _ =>
@@ -405,7 +405,6 @@ public record class ErrorDetails : ModelBase
                 InferenceGeoRequiredErrorDetails _ => null,
                 Messages::MediaDownloadFailedErrorDetails x => x.Paths,
                 Messages::MediaProcessingFailedErrorDetails x => x.Paths,
-                OrganizationMediaUrlsDisabledErrorDetails _ => null,
                 OrganizationOnHoldErrorDetails _ => null,
                 OrganizationUrlFetchDisabledErrorDetails _ => null,
                 RequestBodyEncodingInvalidErrorDetails _ => null,
@@ -421,6 +420,7 @@ public record class ErrorDetails : ModelBase
                 LinkedOrganizationBillingUnavailableErrorDetails _ => null,
                 LinkedOrganizationSpendLimitReachedErrorDetails _ => null,
                 LinkedBillingRequiredErrorDetails _ => null,
+                OrganizationMediaUrlsDisabledErrorDetails _ => null,
                 UserProfileBillingNotAuthorizedErrorDetails _ => null,
                 UserProfileNotBillableErrorDetails _ => null,
                 Messages::ThreadNotFoundErrorDetails _ => null,
@@ -610,7 +610,6 @@ public record class ErrorDetails : ModelBase
                 InferenceGeoRequiredErrorDetails _ => null,
                 Messages::MediaDownloadFailedErrorDetails _ => null,
                 Messages::MediaProcessingFailedErrorDetails _ => null,
-                OrganizationMediaUrlsDisabledErrorDetails _ => null,
                 OrganizationOnHoldErrorDetails _ => null,
                 OrganizationUrlFetchDisabledErrorDetails _ => null,
                 RequestBodyEncodingInvalidErrorDetails _ => null,
@@ -626,6 +625,7 @@ public record class ErrorDetails : ModelBase
                 LinkedOrganizationBillingUnavailableErrorDetails _ => null,
                 LinkedOrganizationSpendLimitReachedErrorDetails _ => null,
                 LinkedBillingRequiredErrorDetails _ => null,
+                OrganizationMediaUrlsDisabledErrorDetails _ => null,
                 UserProfileBillingNotAuthorizedErrorDetails _ => null,
                 UserProfileNotBillableErrorDetails _ => null,
                 Messages::ThreadNotFoundErrorDetails _ => null,
@@ -812,7 +812,6 @@ public record class ErrorDetails : ModelBase
                 InferenceGeoRequiredErrorDetails _ => null,
                 Messages::MediaDownloadFailedErrorDetails _ => null,
                 Messages::MediaProcessingFailedErrorDetails _ => null,
-                OrganizationMediaUrlsDisabledErrorDetails _ => null,
                 OrganizationOnHoldErrorDetails _ => null,
                 OrganizationUrlFetchDisabledErrorDetails _ => null,
                 RequestBodyEncodingInvalidErrorDetails _ => null,
@@ -828,6 +827,7 @@ public record class ErrorDetails : ModelBase
                 LinkedOrganizationBillingUnavailableErrorDetails _ => null,
                 LinkedOrganizationSpendLimitReachedErrorDetails _ => null,
                 LinkedBillingRequiredErrorDetails _ => null,
+                OrganizationMediaUrlsDisabledErrorDetails _ => null,
                 UserProfileBillingNotAuthorizedErrorDetails _ => null,
                 UserProfileNotBillableErrorDetails _ => null,
                 Messages::ThreadNotFoundErrorDetails _ => null,
@@ -1017,7 +1017,6 @@ public record class ErrorDetails : ModelBase
                 InferenceGeoRequiredErrorDetails _ => null,
                 Messages::MediaDownloadFailedErrorDetails _ => null,
                 Messages::MediaProcessingFailedErrorDetails _ => null,
-                OrganizationMediaUrlsDisabledErrorDetails _ => null,
                 OrganizationOnHoldErrorDetails _ => null,
                 OrganizationUrlFetchDisabledErrorDetails _ => null,
                 RequestBodyEncodingInvalidErrorDetails _ => null,
@@ -1033,6 +1032,7 @@ public record class ErrorDetails : ModelBase
                 LinkedOrganizationBillingUnavailableErrorDetails _ => null,
                 LinkedOrganizationSpendLimitReachedErrorDetails _ => null,
                 LinkedBillingRequiredErrorDetails _ => null,
+                OrganizationMediaUrlsDisabledErrorDetails _ => null,
                 UserProfileBillingNotAuthorizedErrorDetails _ => null,
                 UserProfileNotBillableErrorDetails _ => null,
                 Messages::ThreadNotFoundErrorDetails _ => null,
@@ -1219,7 +1219,6 @@ public record class ErrorDetails : ModelBase
                 InferenceGeoRequiredErrorDetails _ => null,
                 Messages::MediaDownloadFailedErrorDetails _ => null,
                 Messages::MediaProcessingFailedErrorDetails _ => null,
-                OrganizationMediaUrlsDisabledErrorDetails _ => null,
                 OrganizationOnHoldErrorDetails _ => null,
                 OrganizationUrlFetchDisabledErrorDetails _ => null,
                 RequestBodyEncodingInvalidErrorDetails _ => null,
@@ -1235,6 +1234,7 @@ public record class ErrorDetails : ModelBase
                 LinkedOrganizationBillingUnavailableErrorDetails _ => null,
                 LinkedOrganizationSpendLimitReachedErrorDetails _ => null,
                 LinkedBillingRequiredErrorDetails _ => null,
+                OrganizationMediaUrlsDisabledErrorDetails _ => null,
                 UserProfileBillingNotAuthorizedErrorDetails _ => null,
                 UserProfileNotBillableErrorDetails _ => null,
                 Messages::ThreadNotFoundErrorDetails _ => null,
@@ -1424,7 +1424,6 @@ public record class ErrorDetails : ModelBase
                 InferenceGeoRequiredErrorDetails _ => null,
                 Messages::MediaDownloadFailedErrorDetails _ => null,
                 Messages::MediaProcessingFailedErrorDetails _ => null,
-                OrganizationMediaUrlsDisabledErrorDetails _ => null,
                 OrganizationOnHoldErrorDetails _ => null,
                 OrganizationUrlFetchDisabledErrorDetails _ => null,
                 RequestBodyEncodingInvalidErrorDetails _ => null,
@@ -1440,6 +1439,7 @@ public record class ErrorDetails : ModelBase
                 LinkedOrganizationBillingUnavailableErrorDetails _ => null,
                 LinkedOrganizationSpendLimitReachedErrorDetails _ => null,
                 LinkedBillingRequiredErrorDetails _ => null,
+                OrganizationMediaUrlsDisabledErrorDetails _ => null,
                 UserProfileBillingNotAuthorizedErrorDetails _ => null,
                 UserProfileNotBillableErrorDetails _ => null,
                 Messages::ThreadNotFoundErrorDetails _ => null,
@@ -1747,15 +1747,6 @@ public record class ErrorDetails : ModelBase
         this._element = element;
     }
 
-    public ErrorDetails(
-        OrganizationMediaUrlsDisabledErrorDetails value,
-        JsonElement? element = null
-    )
-    {
-        this.Value = value;
-        this._element = element;
-    }
-
     public ErrorDetails(OrganizationOnHoldErrorDetails value, JsonElement? element = null)
     {
         this.Value = value;
@@ -1868,6 +1859,15 @@ public record class ErrorDetails : ModelBase
     }
 
     public ErrorDetails(LinkedBillingRequiredErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(
+        OrganizationMediaUrlsDisabledErrorDetails value,
+        JsonElement? element = null
+    )
     {
         this.Value = value;
         this._element = element;
@@ -3379,29 +3379,6 @@ public record class ErrorDetails : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="OrganizationMediaUrlsDisabledErrorDetails"/>.
-    ///
-    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
-    ///
-    /// <example>
-    /// <code>
-    /// if (instance.TryPickOrganizationMediaUrlsDisabled(out var value)) {
-    ///     // `value` is of type `OrganizationMediaUrlsDisabledErrorDetails`
-    ///     Console.WriteLine(value);
-    /// }
-    /// </code>
-    /// </example>
-    /// </summary>
-    public bool TryPickOrganizationMediaUrlsDisabled(
-        [NotNullWhen(true)] out OrganizationMediaUrlsDisabledErrorDetails? value
-    )
-    {
-        value = this.Value as OrganizationMediaUrlsDisabledErrorDetails;
-        return value != null;
-    }
-
-    /// <summary>
-    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
     /// type <see cref="OrganizationOnHoldErrorDetails"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
@@ -3742,6 +3719,29 @@ public record class ErrorDetails : ModelBase
     )
     {
         value = this.Value as LinkedBillingRequiredErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="OrganizationMediaUrlsDisabledErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickOrganizationMediaUrlsDisabled(out var value)) {
+    ///     // `value` is of type `OrganizationMediaUrlsDisabledErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickOrganizationMediaUrlsDisabled(
+        [NotNullWhen(true)] out OrganizationMediaUrlsDisabledErrorDetails? value
+    )
+    {
+        value = this.Value as OrganizationMediaUrlsDisabledErrorDetails;
         return value != null;
     }
 
@@ -7390,7 +7390,6 @@ public record class ErrorDetails : ModelBase
     ///     (InferenceGeoRequiredErrorDetails value) =&gt; {...},
     ///     (Messages::MediaDownloadFailedErrorDetails value) =&gt; {...},
     ///     (Messages::MediaProcessingFailedErrorDetails value) =&gt; {...},
-    ///     (OrganizationMediaUrlsDisabledErrorDetails value) =&gt; {...},
     ///     (OrganizationOnHoldErrorDetails value) =&gt; {...},
     ///     (OrganizationUrlFetchDisabledErrorDetails value) =&gt; {...},
     ///     (RequestBodyEncodingInvalidErrorDetails value) =&gt; {...},
@@ -7406,6 +7405,7 @@ public record class ErrorDetails : ModelBase
     ///     (LinkedOrganizationBillingUnavailableErrorDetails value) =&gt; {...},
     ///     (LinkedOrganizationSpendLimitReachedErrorDetails value) =&gt; {...},
     ///     (LinkedBillingRequiredErrorDetails value) =&gt; {...},
+    ///     (OrganizationMediaUrlsDisabledErrorDetails value) =&gt; {...},
     ///     (UserProfileBillingNotAuthorizedErrorDetails value) =&gt; {...},
     ///     (UserProfileNotBillableErrorDetails value) =&gt; {...},
     ///     (Messages::ThreadNotFoundErrorDetails value) =&gt; {...},
@@ -7586,7 +7586,6 @@ public record class ErrorDetails : ModelBase
         Action<InferenceGeoRequiredErrorDetails> inferenceGeoRequired,
         Action<Messages::MediaDownloadFailedErrorDetails> mediaDownloadFailed,
         Action<Messages::MediaProcessingFailedErrorDetails> mediaProcessingFailed,
-        Action<OrganizationMediaUrlsDisabledErrorDetails> organizationMediaUrlsDisabled,
         Action<OrganizationOnHoldErrorDetails> organizationOnHold,
         Action<OrganizationUrlFetchDisabledErrorDetails> organizationUrlFetchDisabled,
         Action<RequestBodyEncodingInvalidErrorDetails> requestBodyEncodingInvalid,
@@ -7602,6 +7601,7 @@ public record class ErrorDetails : ModelBase
         Action<LinkedOrganizationBillingUnavailableErrorDetails> linkedOrganizationBillingUnavailable,
         Action<LinkedOrganizationSpendLimitReachedErrorDetails> linkedOrganizationSpendLimitReached,
         Action<LinkedBillingRequiredErrorDetails> linkedBillingRequired,
+        Action<OrganizationMediaUrlsDisabledErrorDetails> organizationMediaUrlsDisabled,
         Action<UserProfileBillingNotAuthorizedErrorDetails> userProfileBillingNotAuthorized,
         Action<UserProfileNotBillableErrorDetails> userProfileNotBillable,
         Action<Messages::ThreadNotFoundErrorDetails> threadNotFound,
@@ -7815,9 +7815,6 @@ public record class ErrorDetails : ModelBase
             case Messages::MediaProcessingFailedErrorDetails value:
                 mediaProcessingFailed(value);
                 break;
-            case OrganizationMediaUrlsDisabledErrorDetails value:
-                organizationMediaUrlsDisabled(value);
-                break;
             case OrganizationOnHoldErrorDetails value:
                 organizationOnHold(value);
                 break;
@@ -7862,6 +7859,9 @@ public record class ErrorDetails : ModelBase
                 break;
             case LinkedBillingRequiredErrorDetails value:
                 linkedBillingRequired(value);
+                break;
+            case OrganizationMediaUrlsDisabledErrorDetails value:
+                organizationMediaUrlsDisabled(value);
                 break;
             case UserProfileBillingNotAuthorizedErrorDetails value:
                 userProfileBillingNotAuthorized(value);
@@ -8376,7 +8376,6 @@ public record class ErrorDetails : ModelBase
     ///     (InferenceGeoRequiredErrorDetails value) =&gt; {...},
     ///     (Messages::MediaDownloadFailedErrorDetails value) =&gt; {...},
     ///     (Messages::MediaProcessingFailedErrorDetails value) =&gt; {...},
-    ///     (OrganizationMediaUrlsDisabledErrorDetails value) =&gt; {...},
     ///     (OrganizationOnHoldErrorDetails value) =&gt; {...},
     ///     (OrganizationUrlFetchDisabledErrorDetails value) =&gt; {...},
     ///     (RequestBodyEncodingInvalidErrorDetails value) =&gt; {...},
@@ -8392,6 +8391,7 @@ public record class ErrorDetails : ModelBase
     ///     (LinkedOrganizationBillingUnavailableErrorDetails value) =&gt; {...},
     ///     (LinkedOrganizationSpendLimitReachedErrorDetails value) =&gt; {...},
     ///     (LinkedBillingRequiredErrorDetails value) =&gt; {...},
+    ///     (OrganizationMediaUrlsDisabledErrorDetails value) =&gt; {...},
     ///     (UserProfileBillingNotAuthorizedErrorDetails value) =&gt; {...},
     ///     (UserProfileNotBillableErrorDetails value) =&gt; {...},
     ///     (Messages::ThreadNotFoundErrorDetails value) =&gt; {...},
@@ -8575,7 +8575,6 @@ public record class ErrorDetails : ModelBase
         Func<InferenceGeoRequiredErrorDetails, T> inferenceGeoRequired,
         Func<Messages::MediaDownloadFailedErrorDetails, T> mediaDownloadFailed,
         Func<Messages::MediaProcessingFailedErrorDetails, T> mediaProcessingFailed,
-        Func<OrganizationMediaUrlsDisabledErrorDetails, T> organizationMediaUrlsDisabled,
         Func<OrganizationOnHoldErrorDetails, T> organizationOnHold,
         Func<OrganizationUrlFetchDisabledErrorDetails, T> organizationUrlFetchDisabled,
         Func<RequestBodyEncodingInvalidErrorDetails, T> requestBodyEncodingInvalid,
@@ -8597,6 +8596,7 @@ public record class ErrorDetails : ModelBase
             T
         > linkedOrganizationSpendLimitReached,
         Func<LinkedBillingRequiredErrorDetails, T> linkedBillingRequired,
+        Func<OrganizationMediaUrlsDisabledErrorDetails, T> organizationMediaUrlsDisabled,
         Func<UserProfileBillingNotAuthorizedErrorDetails, T> userProfileBillingNotAuthorized,
         Func<UserProfileNotBillableErrorDetails, T> userProfileNotBillable,
         Func<Messages::ThreadNotFoundErrorDetails, T> threadNotFound,
@@ -8833,7 +8833,6 @@ public record class ErrorDetails : ModelBase
             InferenceGeoRequiredErrorDetails value => inferenceGeoRequired(value),
             Messages::MediaDownloadFailedErrorDetails value => mediaDownloadFailed(value),
             Messages::MediaProcessingFailedErrorDetails value => mediaProcessingFailed(value),
-            OrganizationMediaUrlsDisabledErrorDetails value => organizationMediaUrlsDisabled(value),
             OrganizationOnHoldErrorDetails value => organizationOnHold(value),
             OrganizationUrlFetchDisabledErrorDetails value => organizationUrlFetchDisabled(value),
             RequestBodyEncodingInvalidErrorDetails value => requestBodyEncodingInvalid(value),
@@ -8857,6 +8856,7 @@ public record class ErrorDetails : ModelBase
             LinkedOrganizationSpendLimitReachedErrorDetails value =>
                 linkedOrganizationSpendLimitReached(value),
             LinkedBillingRequiredErrorDetails value => linkedBillingRequired(value),
+            OrganizationMediaUrlsDisabledErrorDetails value => organizationMediaUrlsDisabled(value),
             UserProfileBillingNotAuthorizedErrorDetails value => userProfileBillingNotAuthorized(
                 value
             ),
@@ -9147,9 +9147,6 @@ public record class ErrorDetails : ModelBase
         Messages::MediaProcessingFailedErrorDetails value
     ) => new(value);
 
-    public static implicit operator ErrorDetails(OrganizationMediaUrlsDisabledErrorDetails value) =>
-        new(value);
-
     public static implicit operator ErrorDetails(OrganizationOnHoldErrorDetails value) =>
         new(value);
 
@@ -9202,6 +9199,9 @@ public record class ErrorDetails : ModelBase
     ) => new(value);
 
     public static implicit operator ErrorDetails(LinkedBillingRequiredErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(OrganizationMediaUrlsDisabledErrorDetails value) =>
         new(value);
 
     public static implicit operator ErrorDetails(
@@ -9748,7 +9748,6 @@ public record class ErrorDetails : ModelBase
             (inferenceGeoRequired) => inferenceGeoRequired.Validate(),
             (mediaDownloadFailed) => mediaDownloadFailed.Validate(),
             (mediaProcessingFailed) => mediaProcessingFailed.Validate(),
-            (organizationMediaUrlsDisabled) => organizationMediaUrlsDisabled.Validate(),
             (organizationOnHold) => organizationOnHold.Validate(),
             (organizationUrlFetchDisabled) => organizationUrlFetchDisabled.Validate(),
             (requestBodyEncodingInvalid) => requestBodyEncodingInvalid.Validate(),
@@ -9765,6 +9764,7 @@ public record class ErrorDetails : ModelBase
                 linkedOrganizationBillingUnavailable.Validate(),
             (linkedOrganizationSpendLimitReached) => linkedOrganizationSpendLimitReached.Validate(),
             (linkedBillingRequired) => linkedBillingRequired.Validate(),
+            (organizationMediaUrlsDisabled) => organizationMediaUrlsDisabled.Validate(),
             (userProfileBillingNotAuthorized) => userProfileBillingNotAuthorized.Validate(),
             (userProfileNotBillable) => userProfileNotBillable.Validate(),
             (threadNotFound) => threadNotFound.Validate(),
@@ -9980,22 +9980,22 @@ public record class ErrorDetails : ModelBase
             InferenceGeoRequiredErrorDetails _ => 14,
             Messages::MediaDownloadFailedErrorDetails _ => 15,
             Messages::MediaProcessingFailedErrorDetails _ => 16,
-            OrganizationMediaUrlsDisabledErrorDetails _ => 17,
-            OrganizationOnHoldErrorDetails _ => 18,
-            OrganizationUrlFetchDisabledErrorDetails _ => 19,
-            RequestBodyEncodingInvalidErrorDetails _ => 20,
-            RequestBodyEncodingUnsupportedErrorDetails _ => 21,
-            RequestJsonValuesLimitExceededErrorDetails _ => 22,
-            Messages::ThreadAlreadyContinuedErrorDetails _ => 23,
-            Messages::ThreadContinueInFlightErrorDetails _ => 24,
-            Messages::ThreadFingerprintMismatchErrorDetails _ => 25,
-            Messages::ThreadUnsupportedRequestErrorDetails _ => 26,
-            Messages::ToolNameConflictErrorDetails _ => 27,
-            Messages::ToolReferenceUnresolvedErrorDetails _ => 28,
-            UserProfileRequiredErrorDetails _ => 29,
-            LinkedOrganizationBillingUnavailableErrorDetails _ => 30,
-            LinkedOrganizationSpendLimitReachedErrorDetails _ => 31,
-            LinkedBillingRequiredErrorDetails _ => 32,
+            OrganizationOnHoldErrorDetails _ => 17,
+            OrganizationUrlFetchDisabledErrorDetails _ => 18,
+            RequestBodyEncodingInvalidErrorDetails _ => 19,
+            RequestBodyEncodingUnsupportedErrorDetails _ => 20,
+            RequestJsonValuesLimitExceededErrorDetails _ => 21,
+            Messages::ThreadAlreadyContinuedErrorDetails _ => 22,
+            Messages::ThreadContinueInFlightErrorDetails _ => 23,
+            Messages::ThreadFingerprintMismatchErrorDetails _ => 24,
+            Messages::ThreadUnsupportedRequestErrorDetails _ => 25,
+            Messages::ToolNameConflictErrorDetails _ => 26,
+            Messages::ToolReferenceUnresolvedErrorDetails _ => 27,
+            UserProfileRequiredErrorDetails _ => 28,
+            LinkedOrganizationBillingUnavailableErrorDetails _ => 29,
+            LinkedOrganizationSpendLimitReachedErrorDetails _ => 30,
+            LinkedBillingRequiredErrorDetails _ => 31,
+            OrganizationMediaUrlsDisabledErrorDetails _ => 32,
             UserProfileBillingNotAuthorizedErrorDetails _ => 33,
             UserProfileNotBillableErrorDetails _ => 34,
             Messages::ThreadNotFoundErrorDetails _ => 35,
@@ -10535,27 +10535,6 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
 
                 return new(element);
             }
-            case "organization_media_urls_disabled":
-            {
-                try
-                {
-                    var deserialized =
-                        JsonSerializer.Deserialize<OrganizationMediaUrlsDisabledErrorDetails>(
-                            element,
-                            options
-                        );
-                    if (deserialized != null)
-                    {
-                        return new(deserialized, element);
-                    }
-                }
-                catch (JsonException)
-                {
-                    // ignore
-                }
-
-                return new(element);
-            }
             case "organization_on_hold":
             {
                 try
@@ -10854,6 +10833,27 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
                 {
                     var deserialized =
                         JsonSerializer.Deserialize<LinkedBillingRequiredErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "organization_media_urls_disabled":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<OrganizationMediaUrlsDisabledErrorDetails>(
                             element,
                             options
                         );
@@ -14191,7 +14191,6 @@ public enum ErrorDetailsErrorCode
     InferenceGeoRequired = 1184471430,
     MediaDownloadFailed = 1803038722,
     MediaProcessingFailed = 600678351,
-    OrganizationMediaUrlsDisabled = 1075490380,
     OrganizationOnHold = 13,
     OrganizationUrlFetchDisabled = 1454133132,
     RequestBodyEncodingInvalid = 14,
@@ -14207,6 +14206,7 @@ public enum ErrorDetailsErrorCode
     LinkedOrganizationBillingUnavailable = 23,
     LinkedOrganizationSpendLimitReached = 24,
     LinkedBillingRequired = 1904427794,
+    OrganizationMediaUrlsDisabled = 1075490380,
     UserProfileBillingNotAuthorized = 25,
     UserProfileNotBillable = 26,
     ThreadNotFound = 27,
@@ -14397,8 +14397,6 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
             "inference_geo_required" => ErrorDetailsErrorCode.InferenceGeoRequired,
             "media_download_failed" => ErrorDetailsErrorCode.MediaDownloadFailed,
             "media_processing_failed" => ErrorDetailsErrorCode.MediaProcessingFailed,
-            "organization_media_urls_disabled" =>
-                ErrorDetailsErrorCode.OrganizationMediaUrlsDisabled,
             "organization_on_hold" => ErrorDetailsErrorCode.OrganizationOnHold,
             "organization_url_fetch_disabled" => ErrorDetailsErrorCode.OrganizationUrlFetchDisabled,
             "request_body_encoding_invalid" => ErrorDetailsErrorCode.RequestBodyEncodingInvalid,
@@ -14418,6 +14416,8 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
             "linked_organization_spend_limit_reached" =>
                 ErrorDetailsErrorCode.LinkedOrganizationSpendLimitReached,
             "linked_billing_required" => ErrorDetailsErrorCode.LinkedBillingRequired,
+            "organization_media_urls_disabled" =>
+                ErrorDetailsErrorCode.OrganizationMediaUrlsDisabled,
             "user_profile_billing_not_authorized" =>
                 ErrorDetailsErrorCode.UserProfileBillingNotAuthorized,
             "user_profile_not_billable" => ErrorDetailsErrorCode.UserProfileNotBillable,
@@ -14637,8 +14637,6 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                 ErrorDetailsErrorCode.InferenceGeoRequired => "inference_geo_required",
                 ErrorDetailsErrorCode.MediaDownloadFailed => "media_download_failed",
                 ErrorDetailsErrorCode.MediaProcessingFailed => "media_processing_failed",
-                ErrorDetailsErrorCode.OrganizationMediaUrlsDisabled =>
-                    "organization_media_urls_disabled",
                 ErrorDetailsErrorCode.OrganizationOnHold => "organization_on_hold",
                 ErrorDetailsErrorCode.OrganizationUrlFetchDisabled =>
                     "organization_url_fetch_disabled",
@@ -14659,6 +14657,8 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                 ErrorDetailsErrorCode.LinkedOrganizationSpendLimitReached =>
                     "linked_organization_spend_limit_reached",
                 ErrorDetailsErrorCode.LinkedBillingRequired => "linked_billing_required",
+                ErrorDetailsErrorCode.OrganizationMediaUrlsDisabled =>
+                    "organization_media_urls_disabled",
                 ErrorDetailsErrorCode.UserProfileBillingNotAuthorized =>
                     "user_profile_billing_not_authorized",
                 ErrorDetailsErrorCode.UserProfileNotBillable => "user_profile_not_billable",

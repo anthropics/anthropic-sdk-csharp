@@ -660,24 +660,6 @@ public class AnthropicExceptionFactory
                 WorkspaceID = response?.WorkspaceID,
                 RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
-        [(400, "organization_mcp_servers_disabled")] = (statusCode, responseBody, response) =>
-            new AnthropicBetaOrganizationMcpServersDisabledException()
-            {
-                StatusCode = statusCode,
-                ResponseBody = responseBody,
-                RequestID = response?.RequestID,
-                WorkspaceID = response?.WorkspaceID,
-                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
-            },
-        [(400, "organization_media_urls_disabled")] = (statusCode, responseBody, response) =>
-            new AnthropicOrganizationMediaUrlsDisabledException()
-            {
-                StatusCode = statusCode,
-                ResponseBody = responseBody,
-                RequestID = response?.RequestID,
-                WorkspaceID = response?.WorkspaceID,
-                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
-            },
         [(400, "organization_not_eligible")] = (statusCode, responseBody, response) =>
             new AnthropicBetaOrganizationNotEligibleException()
             {
@@ -1368,6 +1350,24 @@ public class AnthropicExceptionFactory
             response
         ) =>
             new AnthropicBetaOrganizationLevelScopedApiKeyRequiredException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(403, "organization_mcp_servers_disabled")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaOrganizationMcpServersDisabledException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(403, "organization_media_urls_disabled")] = (statusCode, responseBody, response) =>
+            new AnthropicOrganizationMediaUrlsDisabledException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,

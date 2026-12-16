@@ -8,7 +8,7 @@ namespace Anthropic.Models;
 /// An admin of the organization has turned off URL sources in the Console, so the
 /// request cannot give an image or document by URL.
 /// </summary>
-public sealed class AnthropicOrganizationMediaUrlsDisabledException : AnthropicBadRequestException
+public sealed class AnthropicOrganizationMediaUrlsDisabledException : AnthropicForbiddenException
 {
     public AnthropicOrganizationMediaUrlsDisabledException(
         HttpRequestException? innerException = null

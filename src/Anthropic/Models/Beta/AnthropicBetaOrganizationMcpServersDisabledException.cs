@@ -9,7 +9,7 @@ namespace Anthropic.Models.Beta;
 /// request cannot use `mcp_servers`.
 /// </summary>
 public sealed class AnthropicBetaOrganizationMcpServersDisabledException
-    : AnthropicBadRequestException
+    : AnthropicForbiddenException
 {
     public AnthropicBetaOrganizationMcpServersDisabledException(
         HttpRequestException? innerException = null

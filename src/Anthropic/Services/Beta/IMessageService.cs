@@ -63,8 +63,6 @@ public interface IMessageService
     /// <exception cref="AnthropicBetaMcpServerNameInvalidException"/>
     /// <exception cref="AnthropicMediaDownloadFailedException"/>
     /// <exception cref="AnthropicMediaProcessingFailedException"/>
-    /// <exception cref="AnthropicBetaOrganizationMcpServersDisabledException"/>
-    /// <exception cref="AnthropicOrganizationMediaUrlsDisabledException"/>
     /// <exception cref="AnthropicOrganizationOnHoldException"/>
     /// <exception cref="AnthropicOrganizationUrlFetchDisabledException"/>
     /// <exception cref="AnthropicRequestBodyEncodingInvalidException"/>
@@ -80,6 +78,8 @@ public interface IMessageService
     /// <exception cref="AnthropicLinkedOrganizationBillingUnavailableException"/>
     /// <exception cref="AnthropicLinkedOrganizationSpendLimitReachedException"/>
     /// <exception cref="AnthropicLinkedBillingRequiredException"/>
+    /// <exception cref="AnthropicBetaOrganizationMcpServersDisabledException"/>
+    /// <exception cref="AnthropicOrganizationMediaUrlsDisabledException"/>
     /// <exception cref="AnthropicUserProfileBillingNotAuthorizedException"/>
     /// <exception cref="AnthropicUserProfileNotBillableException"/>
     /// <exception cref="AnthropicThreadNotFoundException"/>
@@ -124,8 +124,6 @@ public interface IMessageService
     /// <exception cref="AnthropicBetaMcpServerNameInvalidException"/>
     /// <exception cref="AnthropicMediaDownloadFailedException"/>
     /// <exception cref="AnthropicMediaProcessingFailedException"/>
-    /// <exception cref="AnthropicBetaOrganizationMcpServersDisabledException"/>
-    /// <exception cref="AnthropicOrganizationMediaUrlsDisabledException"/>
     /// <exception cref="AnthropicOrganizationOnHoldException"/>
     /// <exception cref="AnthropicOrganizationUrlFetchDisabledException"/>
     /// <exception cref="AnthropicRequestBodyEncodingInvalidException"/>
@@ -141,6 +139,8 @@ public interface IMessageService
     /// <exception cref="AnthropicLinkedOrganizationBillingUnavailableException"/>
     /// <exception cref="AnthropicLinkedOrganizationSpendLimitReachedException"/>
     /// <exception cref="AnthropicLinkedBillingRequiredException"/>
+    /// <exception cref="AnthropicBetaOrganizationMcpServersDisabledException"/>
+    /// <exception cref="AnthropicOrganizationMediaUrlsDisabledException"/>
     /// <exception cref="AnthropicUserProfileBillingNotAuthorizedException"/>
     /// <exception cref="AnthropicUserProfileNotBillableException"/>
     /// <exception cref="AnthropicThreadNotFoundException"/>
@@ -177,8 +177,6 @@ public interface IMessageService
     /// <exception cref="AnthropicDocumentTextLimitExceededException"/>
     /// <exception cref="AnthropicBetaMcpServerNameInvalidException"/>
     /// <exception cref="AnthropicMediaProcessingFailedException"/>
-    /// <exception cref="AnthropicBetaOrganizationMcpServersDisabledException"/>
-    /// <exception cref="AnthropicOrganizationMediaUrlsDisabledException"/>
     /// <exception cref="AnthropicOrganizationOnHoldException"/>
     /// <exception cref="AnthropicOrganizationUrlFetchDisabledException"/>
     /// <exception cref="AnthropicRequestBodyEncodingInvalidException"/>
@@ -186,6 +184,8 @@ public interface IMessageService
     /// <exception cref="AnthropicRequestJsonValuesLimitExceededException"/>
     /// <exception cref="AnthropicToolNameConflictException"/>
     /// <exception cref="AnthropicToolReferenceUnresolvedException"/>
+    /// <exception cref="AnthropicBetaOrganizationMcpServersDisabledException"/>
+    /// <exception cref="AnthropicOrganizationMediaUrlsDisabledException"/>
     /// <exception cref="AnthropicRequestBodyTooLargeAfterDecodingException"/>
     /// <exception cref="AnthropicEnforcedSpendLimitReachedException"/>
     /// <exception cref="AnthropicCompactionUnavailableException"/>
