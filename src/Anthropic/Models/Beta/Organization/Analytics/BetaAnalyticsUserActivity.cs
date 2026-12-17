@@ -62,6 +62,46 @@ public sealed record class BetaAnalyticsUserActivity : JsonModel
     }
 
     /// <summary>
+    /// Number of completed connector file downloads by the user, into any product.
+    /// File content that a connector takes or returns inside a tool call does not
+    /// count, which leaves out the Google Drive, Gmail and Microsoft 365 connectors.
+    /// A transfer on a day when the user had no other activity is not reported. Null
+    /// if the organization has a customer-managed encryption key, on a row filtered
+    /// by project, when no covered day was measured, and when the value cannot be
+    /// read for the request. Counted from 2026-12-14; a date range that starts earlier
+    /// covers only the days since.
+    /// </summary>
+    public required long? ConnectorFileDownloadCount
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<long>("connector_file_download_count");
+        }
+        init { this._rawData.Set("connector_file_download_count", value); }
+    }
+
+    /// <summary>
+    /// Number of completed connector file uploads by the user, from any product.
+    /// File content that a connector takes or returns inside a tool call does not
+    /// count, which leaves out the Google Drive, Gmail and Microsoft 365 connectors.
+    /// A transfer on a day when the user had no other activity is not reported. Null
+    /// if the organization has a customer-managed encryption key, on a row filtered
+    /// by project, when no covered day was measured, and when the value cannot be
+    /// read for the request. Counted from 2026-12-14; a date range that starts earlier
+    /// covers only the days since.
+    /// </summary>
+    public required long? ConnectorFileUploadCount
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<long>("connector_file_upload_count");
+        }
+        init { this._rawData.Set("connector_file_upload_count", value); }
+    }
+
+    /// <summary>
     /// Cowork activity metrics for a single user on a given day.
     /// </summary>
     public required BetaAnalyticsCoworkMetrics CoworkMetrics
@@ -249,6 +289,8 @@ public sealed record class BetaAnalyticsUserActivity : JsonModel
         this.ChatMetrics.Validate();
         _ = this.ClaudeAppsTaggedRequestCount;
         this.ClaudeCodeMetrics.Validate();
+        _ = this.ConnectorFileDownloadCount;
+        _ = this.ConnectorFileUploadCount;
         this.CoworkMetrics.Validate();
         this.DesignMetrics.Validate();
         _ = this.DistinctUserCount;

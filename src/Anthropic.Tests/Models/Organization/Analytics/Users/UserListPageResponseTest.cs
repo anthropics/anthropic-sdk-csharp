@@ -51,6 +51,8 @@ public class UserListPageResponseTest : TestBase
                             WriteTool = new() { AcceptedCount = 0, RejectedCount = 0 },
                         },
                     },
+                    ConnectorFileDownloadCount = 0,
+                    ConnectorFileUploadCount = 0,
                     CoworkMetrics = new()
                     {
                         ActionCount = 0,
@@ -213,6 +215,8 @@ public class UserListPageResponseTest : TestBase
                         WriteTool = new() { AcceptedCount = 0, RejectedCount = 0 },
                     },
                 },
+                ConnectorFileDownloadCount = 0,
+                ConnectorFileUploadCount = 0,
                 CoworkMetrics = new()
                 {
                     ActionCount = 0,
@@ -387,6 +391,8 @@ public class UserListPageResponseTest : TestBase
                             WriteTool = new() { AcceptedCount = 0, RejectedCount = 0 },
                         },
                     },
+                    ConnectorFileDownloadCount = 0,
+                    ConnectorFileUploadCount = 0,
                     CoworkMetrics = new()
                     {
                         ActionCount = 0,
@@ -563,6 +569,8 @@ public class UserListPageResponseTest : TestBase
                             WriteTool = new() { AcceptedCount = 0, RejectedCount = 0 },
                         },
                     },
+                    ConnectorFileDownloadCount = 0,
+                    ConnectorFileUploadCount = 0,
                     CoworkMetrics = new()
                     {
                         ActionCount = 0,
@@ -732,6 +740,8 @@ public class UserListPageResponseTest : TestBase
                         WriteTool = new() { AcceptedCount = 0, RejectedCount = 0 },
                     },
                 },
+                ConnectorFileDownloadCount = 0,
+                ConnectorFileUploadCount = 0,
                 CoworkMetrics = new()
                 {
                     ActionCount = 0,
@@ -906,6 +916,8 @@ public class UserListPageResponseTest : TestBase
                             WriteTool = new() { AcceptedCount = 0, RejectedCount = 0 },
                         },
                     },
+                    ConnectorFileDownloadCount = 0,
+                    ConnectorFileUploadCount = 0,
                     CoworkMetrics = new()
                     {
                         ActionCount = 0,
@@ -1076,6 +1088,8 @@ public class UserListPageResponseTest : TestBase
                             WriteTool = new() { AcceptedCount = 0, RejectedCount = 0 },
                         },
                     },
+                    ConnectorFileDownloadCount = 0,
+                    ConnectorFileUploadCount = 0,
                     CoworkMetrics = new()
                     {
                         ActionCount = 0,

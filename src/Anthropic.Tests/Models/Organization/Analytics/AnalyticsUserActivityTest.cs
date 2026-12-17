@@ -45,6 +45,8 @@ public class AnalyticsUserActivityTest : TestBase
                     WriteTool = new() { AcceptedCount = 0, RejectedCount = 0 },
                 },
             },
+            ConnectorFileDownloadCount = 0,
+            ConnectorFileUploadCount = 0,
             CoworkMetrics = new()
             {
                 ActionCount = 0,
@@ -200,6 +202,8 @@ public class AnalyticsUserActivityTest : TestBase
                 WriteTool = new() { AcceptedCount = 0, RejectedCount = 0 },
             },
         };
+        long expectedConnectorFileDownloadCount = 0;
+        long expectedConnectorFileUploadCount = 0;
         AnalyticsCoworkMetrics expectedCoworkMetrics = new()
         {
             ActionCount = 0,
@@ -327,6 +331,8 @@ public class AnalyticsUserActivityTest : TestBase
         Assert.Equal(expectedChatMetrics, model.ChatMetrics);
         Assert.Equal(expectedClaudeAppsTaggedRequestCount, model.ClaudeAppsTaggedRequestCount);
         Assert.Equal(expectedClaudeCodeMetrics, model.ClaudeCodeMetrics);
+        Assert.Equal(expectedConnectorFileDownloadCount, model.ConnectorFileDownloadCount);
+        Assert.Equal(expectedConnectorFileUploadCount, model.ConnectorFileUploadCount);
         Assert.Equal(expectedCoworkMetrics, model.CoworkMetrics);
         Assert.Equal(expectedDesignMetrics, model.DesignMetrics);
         Assert.Equal(expectedDistinctUserCount, model.DistinctUserCount);
@@ -380,6 +386,8 @@ public class AnalyticsUserActivityTest : TestBase
                     WriteTool = new() { AcceptedCount = 0, RejectedCount = 0 },
                 },
             },
+            ConnectorFileDownloadCount = 0,
+            ConnectorFileUploadCount = 0,
             CoworkMetrics = new()
             {
                 ActionCount = 0,
@@ -549,6 +557,8 @@ public class AnalyticsUserActivityTest : TestBase
                     WriteTool = new() { AcceptedCount = 0, RejectedCount = 0 },
                 },
             },
+            ConnectorFileDownloadCount = 0,
+            ConnectorFileUploadCount = 0,
             CoworkMetrics = new()
             {
                 ActionCount = 0,
@@ -711,6 +721,8 @@ public class AnalyticsUserActivityTest : TestBase
                 WriteTool = new() { AcceptedCount = 0, RejectedCount = 0 },
             },
         };
+        long expectedConnectorFileDownloadCount = 0;
+        long expectedConnectorFileUploadCount = 0;
         AnalyticsCoworkMetrics expectedCoworkMetrics = new()
         {
             ActionCount = 0,
@@ -841,6 +853,8 @@ public class AnalyticsUserActivityTest : TestBase
             deserialized.ClaudeAppsTaggedRequestCount
         );
         Assert.Equal(expectedClaudeCodeMetrics, deserialized.ClaudeCodeMetrics);
+        Assert.Equal(expectedConnectorFileDownloadCount, deserialized.ConnectorFileDownloadCount);
+        Assert.Equal(expectedConnectorFileUploadCount, deserialized.ConnectorFileUploadCount);
         Assert.Equal(expectedCoworkMetrics, deserialized.CoworkMetrics);
         Assert.Equal(expectedDesignMetrics, deserialized.DesignMetrics);
         Assert.Equal(expectedDistinctUserCount, deserialized.DistinctUserCount);
@@ -894,6 +908,8 @@ public class AnalyticsUserActivityTest : TestBase
                     WriteTool = new() { AcceptedCount = 0, RejectedCount = 0 },
                 },
             },
+            ConnectorFileDownloadCount = 0,
+            ConnectorFileUploadCount = 0,
             CoworkMetrics = new()
             {
                 ActionCount = 0,
@@ -1057,6 +1073,8 @@ public class AnalyticsUserActivityTest : TestBase
                     WriteTool = new() { AcceptedCount = 0, RejectedCount = 0 },
                 },
             },
+            ConnectorFileDownloadCount = 0,
+            ConnectorFileUploadCount = 0,
             CoworkMetrics = new()
             {
                 ActionCount = 0,
@@ -1187,6 +1205,8 @@ public class AnalyticsUserActivityTest : TestBase
                     WriteTool = new() { AcceptedCount = 0, RejectedCount = 0 },
                 },
             },
+            ConnectorFileDownloadCount = 0,
+            ConnectorFileUploadCount = 0,
             CoworkMetrics = new()
             {
                 ActionCount = 0,
@@ -1308,6 +1328,8 @@ public class AnalyticsUserActivityTest : TestBase
                     WriteTool = new() { AcceptedCount = 0, RejectedCount = 0 },
                 },
             },
+            ConnectorFileDownloadCount = 0,
+            ConnectorFileUploadCount = 0,
             CoworkMetrics = new()
             {
                 ActionCount = 0,
@@ -1444,6 +1466,8 @@ public class AnalyticsUserActivityTest : TestBase
                     WriteTool = new() { AcceptedCount = 0, RejectedCount = 0 },
                 },
             },
+            ConnectorFileDownloadCount = 0,
+            ConnectorFileUploadCount = 0,
             CoworkMetrics = new()
             {
                 ActionCount = 0,
@@ -1571,6 +1595,8 @@ public class AnalyticsUserActivityTest : TestBase
                     WriteTool = new() { AcceptedCount = 0, RejectedCount = 0 },
                 },
             },
+            ConnectorFileDownloadCount = 0,
+            ConnectorFileUploadCount = 0,
             CoworkMetrics = new()
             {
                 ActionCount = 0,
