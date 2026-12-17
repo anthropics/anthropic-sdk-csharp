@@ -13,15 +13,31 @@ public class BetaManagedAgentsUrlMcpServerParamsTest : TestBase
         {
             Name = "example-mcp",
             Url = "https://example-server.modelcontextprotocol.io/sse",
+            Skills = new BetaManagedAgentsMcpSkillsEnabledParams()
+            {
+                DefaultConfig = new()
+                {
+                    PermissionPolicy = new BetaManagedAgentsAlwaysAllowPolicy(),
+                },
+            },
         };
 
         string expectedName = "example-mcp";
         JsonElement expectedType = JsonSerializer.SerializeToElement("url");
         string expectedUrl = "https://example-server.modelcontextprotocol.io/sse";
+        BetaManagedAgentsMcpSkillsParams expectedSkills =
+            new BetaManagedAgentsMcpSkillsEnabledParams()
+            {
+                DefaultConfig = new()
+                {
+                    PermissionPolicy = new BetaManagedAgentsAlwaysAllowPolicy(),
+                },
+            };
 
         Assert.Equal(expectedName, model.Name);
         Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
         Assert.Equal(expectedUrl, model.Url);
+        Assert.Equal(expectedSkills, model.Skills);
     }
 
     [Fact]
@@ -31,6 +47,13 @@ public class BetaManagedAgentsUrlMcpServerParamsTest : TestBase
         {
             Name = "example-mcp",
             Url = "https://example-server.modelcontextprotocol.io/sse",
+            Skills = new BetaManagedAgentsMcpSkillsEnabledParams()
+            {
+                DefaultConfig = new()
+                {
+                    PermissionPolicy = new BetaManagedAgentsAlwaysAllowPolicy(),
+                },
+            },
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -49,6 +72,13 @@ public class BetaManagedAgentsUrlMcpServerParamsTest : TestBase
         {
             Name = "example-mcp",
             Url = "https://example-server.modelcontextprotocol.io/sse",
+            Skills = new BetaManagedAgentsMcpSkillsEnabledParams()
+            {
+                DefaultConfig = new()
+                {
+                    PermissionPolicy = new BetaManagedAgentsAlwaysAllowPolicy(),
+                },
+            },
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -61,10 +91,19 @@ public class BetaManagedAgentsUrlMcpServerParamsTest : TestBase
         string expectedName = "example-mcp";
         JsonElement expectedType = JsonSerializer.SerializeToElement("url");
         string expectedUrl = "https://example-server.modelcontextprotocol.io/sse";
+        BetaManagedAgentsMcpSkillsParams expectedSkills =
+            new BetaManagedAgentsMcpSkillsEnabledParams()
+            {
+                DefaultConfig = new()
+                {
+                    PermissionPolicy = new BetaManagedAgentsAlwaysAllowPolicy(),
+                },
+            };
 
         Assert.Equal(expectedName, deserialized.Name);
         Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));
         Assert.Equal(expectedUrl, deserialized.Url);
+        Assert.Equal(expectedSkills, deserialized.Skills);
     }
 
     [Fact]
@@ -74,6 +113,67 @@ public class BetaManagedAgentsUrlMcpServerParamsTest : TestBase
         {
             Name = "example-mcp",
             Url = "https://example-server.modelcontextprotocol.io/sse",
+            Skills = new BetaManagedAgentsMcpSkillsEnabledParams()
+            {
+                DefaultConfig = new()
+                {
+                    PermissionPolicy = new BetaManagedAgentsAlwaysAllowPolicy(),
+                },
+            },
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new BetaManagedAgentsUrlMcpServerParams
+        {
+            Name = "example-mcp",
+            Url = "https://example-server.modelcontextprotocol.io/sse",
+        };
+
+        Assert.Null(model.Skills);
+        Assert.False(model.RawData.ContainsKey("skills"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new BetaManagedAgentsUrlMcpServerParams
+        {
+            Name = "example-mcp",
+            Url = "https://example-server.modelcontextprotocol.io/sse",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new BetaManagedAgentsUrlMcpServerParams
+        {
+            Name = "example-mcp",
+            Url = "https://example-server.modelcontextprotocol.io/sse",
+
+            Skills = null,
+        };
+
+        Assert.Null(model.Skills);
+        Assert.True(model.RawData.ContainsKey("skills"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new BetaManagedAgentsUrlMcpServerParams
+        {
+            Name = "example-mcp",
+            Url = "https://example-server.modelcontextprotocol.io/sse",
+
+            Skills = null,
         };
 
         model.Validate();
@@ -86,6 +186,13 @@ public class BetaManagedAgentsUrlMcpServerParamsTest : TestBase
         {
             Name = "example-mcp",
             Url = "https://example-server.modelcontextprotocol.io/sse",
+            Skills = new BetaManagedAgentsMcpSkillsEnabledParams()
+            {
+                DefaultConfig = new()
+                {
+                    PermissionPolicy = new BetaManagedAgentsAlwaysAllowPolicy(),
+                },
+            },
         };
 
         BetaManagedAgentsUrlMcpServerParams copied = new(model);

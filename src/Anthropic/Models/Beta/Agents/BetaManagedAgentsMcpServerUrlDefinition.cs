@@ -29,6 +29,19 @@ public sealed record class BetaManagedAgentsMcpServerUrlDefinition : JsonModel
         init { this._rawData.Set("name", value); }
     }
 
+    /// <summary>
+    /// Whether the agent can read this server's skills.
+    /// </summary>
+    public required BetaManagedAgentsMcpSkills? Skills
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<BetaManagedAgentsMcpSkills>("skills");
+        }
+        init { this._rawData.Set("skills", value); }
+    }
+
     public JsonElement Type
     {
         get
@@ -53,6 +66,7 @@ public sealed record class BetaManagedAgentsMcpServerUrlDefinition : JsonModel
     public override void Validate()
     {
         _ = this.Name;
+        this.Skills?.Validate();
         if (!JsonElement.DeepEquals(this.Type, JsonSerializer.SerializeToElement("url")))
         {
             throw new AnthropicInvalidDataException("Invalid value given for constant");

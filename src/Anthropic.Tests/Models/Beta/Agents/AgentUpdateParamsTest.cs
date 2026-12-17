@@ -28,6 +28,13 @@ public class AgentUpdateParamsTest : TestBase
                 {
                     Name = "example-mcp",
                     Url = "https://example-server.modelcontextprotocol.io/sse",
+                    Skills = new Agents::BetaManagedAgentsMcpSkillsEnabledParams()
+                    {
+                        DefaultConfig = new()
+                        {
+                            PermissionPolicy = new Agents::BetaManagedAgentsAlwaysAllowPolicy(),
+                        },
+                    },
                 },
             ],
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
@@ -92,6 +99,13 @@ public class AgentUpdateParamsTest : TestBase
             {
                 Name = "example-mcp",
                 Url = "https://example-server.modelcontextprotocol.io/sse",
+                Skills = new Agents::BetaManagedAgentsMcpSkillsEnabledParams()
+                {
+                    DefaultConfig = new()
+                    {
+                        PermissionPolicy = new Agents::BetaManagedAgentsAlwaysAllowPolicy(),
+                    },
+                },
             },
         ];
         Dictionary<string, string?> expectedMetadata = new() { { "foo", "string" } };
@@ -200,6 +214,13 @@ public class AgentUpdateParamsTest : TestBase
                 {
                     Name = "example-mcp",
                     Url = "https://example-server.modelcontextprotocol.io/sse",
+                    Skills = new Agents::BetaManagedAgentsMcpSkillsEnabledParams()
+                    {
+                        DefaultConfig = new()
+                        {
+                            PermissionPolicy = new Agents::BetaManagedAgentsAlwaysAllowPolicy(),
+                        },
+                    },
                 },
             ],
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
@@ -269,6 +290,13 @@ public class AgentUpdateParamsTest : TestBase
                 {
                     Name = "example-mcp",
                     Url = "https://example-server.modelcontextprotocol.io/sse",
+                    Skills = new Agents::BetaManagedAgentsMcpSkillsEnabledParams()
+                    {
+                        DefaultConfig = new()
+                        {
+                            PermissionPolicy = new Agents::BetaManagedAgentsAlwaysAllowPolicy(),
+                        },
+                    },
                 },
             ],
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
@@ -345,6 +373,13 @@ public class AgentUpdateParamsTest : TestBase
                 {
                     Name = "example-mcp",
                     Url = "https://example-server.modelcontextprotocol.io/sse",
+                    Skills = new Agents::BetaManagedAgentsMcpSkillsEnabledParams()
+                    {
+                        DefaultConfig = new()
+                        {
+                            PermissionPolicy = new Agents::BetaManagedAgentsAlwaysAllowPolicy(),
+                        },
+                    },
                 },
             ],
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
@@ -554,6 +589,13 @@ public class AgentUpdateParamsTest : TestBase
                 {
                     Name = "example-mcp",
                     Url = "https://example-server.modelcontextprotocol.io/sse",
+                    Skills = new Agents::BetaManagedAgentsMcpSkillsEnabledParams()
+                    {
+                        DefaultConfig = new()
+                        {
+                            PermissionPolicy = new Agents::BetaManagedAgentsAlwaysAllowPolicy(),
+                        },
+                    },
                 },
             ],
             Metadata = new Dictionary<string, string?>() { { "foo", "string" } },

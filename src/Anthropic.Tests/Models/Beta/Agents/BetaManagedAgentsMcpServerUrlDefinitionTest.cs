@@ -12,14 +12,17 @@ public class BetaManagedAgentsMcpServerUrlDefinitionTest : TestBase
         var model = new BetaManagedAgentsMcpServerUrlDefinition
         {
             Name = "example-mcp",
+            Skills = new BetaManagedAgentsMcpSkillsDisabled(),
             Url = "https://example-server.modelcontextprotocol.io/sse",
         };
 
         string expectedName = "example-mcp";
+        BetaManagedAgentsMcpSkills expectedSkills = new BetaManagedAgentsMcpSkillsDisabled();
         JsonElement expectedType = JsonSerializer.SerializeToElement("url");
         string expectedUrl = "https://example-server.modelcontextprotocol.io/sse";
 
         Assert.Equal(expectedName, model.Name);
+        Assert.Equal(expectedSkills, model.Skills);
         Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
         Assert.Equal(expectedUrl, model.Url);
     }
@@ -30,6 +33,7 @@ public class BetaManagedAgentsMcpServerUrlDefinitionTest : TestBase
         var model = new BetaManagedAgentsMcpServerUrlDefinition
         {
             Name = "example-mcp",
+            Skills = new BetaManagedAgentsMcpSkillsDisabled(),
             Url = "https://example-server.modelcontextprotocol.io/sse",
         };
 
@@ -48,6 +52,7 @@ public class BetaManagedAgentsMcpServerUrlDefinitionTest : TestBase
         var model = new BetaManagedAgentsMcpServerUrlDefinition
         {
             Name = "example-mcp",
+            Skills = new BetaManagedAgentsMcpSkillsDisabled(),
             Url = "https://example-server.modelcontextprotocol.io/sse",
         };
 
@@ -59,10 +64,12 @@ public class BetaManagedAgentsMcpServerUrlDefinitionTest : TestBase
         Assert.NotNull(deserialized);
 
         string expectedName = "example-mcp";
+        BetaManagedAgentsMcpSkills expectedSkills = new BetaManagedAgentsMcpSkillsDisabled();
         JsonElement expectedType = JsonSerializer.SerializeToElement("url");
         string expectedUrl = "https://example-server.modelcontextprotocol.io/sse";
 
         Assert.Equal(expectedName, deserialized.Name);
+        Assert.Equal(expectedSkills, deserialized.Skills);
         Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));
         Assert.Equal(expectedUrl, deserialized.Url);
     }
@@ -73,6 +80,7 @@ public class BetaManagedAgentsMcpServerUrlDefinitionTest : TestBase
         var model = new BetaManagedAgentsMcpServerUrlDefinition
         {
             Name = "example-mcp",
+            Skills = new BetaManagedAgentsMcpSkillsDisabled(),
             Url = "https://example-server.modelcontextprotocol.io/sse",
         };
 
@@ -85,6 +93,7 @@ public class BetaManagedAgentsMcpServerUrlDefinitionTest : TestBase
         var model = new BetaManagedAgentsMcpServerUrlDefinition
         {
             Name = "example-mcp",
+            Skills = new BetaManagedAgentsMcpSkillsDisabled(),
             Url = "https://example-server.modelcontextprotocol.io/sse",
         };
 

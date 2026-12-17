@@ -516,6 +516,7 @@ public class BetaManagedAgentsStreamSessionThreadEventsTest : TestBase
                         new()
                         {
                             Name = "example-mcp",
+                            Skills = new Agents::BetaManagedAgentsMcpSkillsDisabled(),
                             Url = "https://example-server.modelcontextprotocol.io/sse",
                         },
                     ],
@@ -617,6 +618,57 @@ public class BetaManagedAgentsStreamSessionThreadEventsTest : TestBase
             },
             Budget = new(new BetaMonetaryAmount() { Amount = "2500", Currency = BetaCurrency.Usd }),
         };
+        value.Validate();
+    }
+
+    [Fact]
+    public void AgentMcpSkillReadEventValidationWorks()
+    {
+        BetaManagedAgentsStreamSessionThreadEvents value =
+            new BetaManagedAgentsAgentMcpSkillReadEvent()
+            {
+                ID = "id",
+                EvaluatedPermission = BetaManagedAgentsAgentEvaluatedPermission.Allow,
+                Evaluation = new BetaManagedAgentsAgentToolEvaluationAlwaysAllow(),
+                McpServerName = "mcp_server_name",
+                Path = "path",
+                ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                SessionThreadID = "session_thread_id",
+                SkillDescription = "skill_description",
+                SkillName = "skill_name",
+                SkillUri = "skill_uri",
+                SkillVersion = "skill_version",
+            };
+        value.Validate();
+    }
+
+    [Fact]
+    public void AgentMcpSkillReadResultEventValidationWorks()
+    {
+        BetaManagedAgentsStreamSessionThreadEvents value =
+            new BetaManagedAgentsAgentMcpSkillReadResultEvent()
+            {
+                ID = "id",
+                Content = [new BetaManagedAgentsTextBlock("Where is my order #1234?")],
+                IsError = true,
+                McpSkillReadID = "mcp_skill_read_id",
+                ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            };
+        value.Validate();
+    }
+
+    [Fact]
+    public void UserMcpSkillConfirmationEventValidationWorks()
+    {
+        BetaManagedAgentsStreamSessionThreadEvents value =
+            new BetaManagedAgentsUserMcpSkillConfirmationEvent()
+            {
+                ID = "id",
+                Decision = new BetaManagedAgentsMcpSkillDecisionAllow(),
+                McpSkillReadID = "mcp_skill_read_id",
+                ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                SessionThreadID = "session_thread_id",
+            };
         value.Validate();
     }
 
@@ -1424,6 +1476,7 @@ public class BetaManagedAgentsStreamSessionThreadEventsTest : TestBase
                         new()
                         {
                             Name = "example-mcp",
+                            Skills = new Agents::BetaManagedAgentsMcpSkillsDisabled(),
                             Url = "https://example-server.modelcontextprotocol.io/sse",
                         },
                     ],
@@ -1549,6 +1602,75 @@ public class BetaManagedAgentsStreamSessionThreadEventsTest : TestBase
             },
             Budget = new(new BetaMonetaryAmount() { Amount = "2500", Currency = BetaCurrency.Usd }),
         };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<BetaManagedAgentsStreamSessionThreadEvents>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void AgentMcpSkillReadEventSerializationRoundtripWorks()
+    {
+        BetaManagedAgentsStreamSessionThreadEvents value =
+            new BetaManagedAgentsAgentMcpSkillReadEvent()
+            {
+                ID = "id",
+                EvaluatedPermission = BetaManagedAgentsAgentEvaluatedPermission.Allow,
+                Evaluation = new BetaManagedAgentsAgentToolEvaluationAlwaysAllow(),
+                McpServerName = "mcp_server_name",
+                Path = "path",
+                ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                SessionThreadID = "session_thread_id",
+                SkillDescription = "skill_description",
+                SkillName = "skill_name",
+                SkillUri = "skill_uri",
+                SkillVersion = "skill_version",
+            };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<BetaManagedAgentsStreamSessionThreadEvents>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void AgentMcpSkillReadResultEventSerializationRoundtripWorks()
+    {
+        BetaManagedAgentsStreamSessionThreadEvents value =
+            new BetaManagedAgentsAgentMcpSkillReadResultEvent()
+            {
+                ID = "id",
+                Content = [new BetaManagedAgentsTextBlock("Where is my order #1234?")],
+                IsError = true,
+                McpSkillReadID = "mcp_skill_read_id",
+                ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<BetaManagedAgentsStreamSessionThreadEvents>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void UserMcpSkillConfirmationEventSerializationRoundtripWorks()
+    {
+        BetaManagedAgentsStreamSessionThreadEvents value =
+            new BetaManagedAgentsUserMcpSkillConfirmationEvent()
+            {
+                ID = "id",
+                Decision = new BetaManagedAgentsMcpSkillDecisionAllow(),
+                McpSkillReadID = "mcp_skill_read_id",
+                ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                SessionThreadID = "session_thread_id",
+            };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<BetaManagedAgentsStreamSessionThreadEvents>(
             element,
@@ -2308,6 +2430,7 @@ public class BetaManagedAgentsStreamSessionThreadEventsTest : TestBase
                         new()
                         {
                             Name = "example-mcp",
+                            Skills = new Agents::BetaManagedAgentsMcpSkillsDisabled(),
                             Url = "https://example-server.modelcontextprotocol.io/sse",
                         },
                     ],
@@ -2417,6 +2540,66 @@ public class BetaManagedAgentsStreamSessionThreadEventsTest : TestBase
         };
         Assert.Equal(
             BetaManagedAgentsStreamSessionThreadEventsType.SessionUsage,
+            value.Type.Value()
+        );
+    }
+
+    [Fact]
+    public void AgentMcpSkillReadEventTypeWorks()
+    {
+        BetaManagedAgentsStreamSessionThreadEvents value =
+            new BetaManagedAgentsAgentMcpSkillReadEvent()
+            {
+                ID = "id",
+                EvaluatedPermission = BetaManagedAgentsAgentEvaluatedPermission.Allow,
+                Evaluation = new BetaManagedAgentsAgentToolEvaluationAlwaysAllow(),
+                McpServerName = "mcp_server_name",
+                Path = "path",
+                ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                SessionThreadID = "session_thread_id",
+                SkillDescription = "skill_description",
+                SkillName = "skill_name",
+                SkillUri = "skill_uri",
+                SkillVersion = "skill_version",
+            };
+        Assert.Equal(
+            BetaManagedAgentsStreamSessionThreadEventsType.AgentMcpSkillRead,
+            value.Type.Value()
+        );
+    }
+
+    [Fact]
+    public void AgentMcpSkillReadResultEventTypeWorks()
+    {
+        BetaManagedAgentsStreamSessionThreadEvents value =
+            new BetaManagedAgentsAgentMcpSkillReadResultEvent()
+            {
+                ID = "id",
+                Content = [new BetaManagedAgentsTextBlock("Where is my order #1234?")],
+                IsError = true,
+                McpSkillReadID = "mcp_skill_read_id",
+                ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            };
+        Assert.Equal(
+            BetaManagedAgentsStreamSessionThreadEventsType.AgentMcpSkillReadResult,
+            value.Type.Value()
+        );
+    }
+
+    [Fact]
+    public void UserMcpSkillConfirmationEventTypeWorks()
+    {
+        BetaManagedAgentsStreamSessionThreadEvents value =
+            new BetaManagedAgentsUserMcpSkillConfirmationEvent()
+            {
+                ID = "id",
+                Decision = new BetaManagedAgentsMcpSkillDecisionAllow(),
+                McpSkillReadID = "mcp_skill_read_id",
+                ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                SessionThreadID = "session_thread_id",
+            };
+        Assert.Equal(
+            BetaManagedAgentsStreamSessionThreadEventsType.UserMcpSkillConfirmation,
             value.Type.Value()
         );
     }
@@ -2569,6 +2752,7 @@ public class BetaManagedAgentsStreamSessionThreadEventsTest : TestBase
                   "evaluation": {
                     "type": "always_allow"
                   },
+                  "mcp_server_name": "mcp_server_name",
                   "stop_details": {
                     "category": "cyber",
                     "explanation": "explanation",
@@ -2586,6 +2770,7 @@ public class BetaManagedAgentsStreamSessionThreadEventsTest : TestBase
                     },
                     "type": "limit"
                   },
+                  "mcp_skill_read_id": "mcp_skill_read_id",
                   "workflow_run_phase_id": "wrph_011CZm4Kq7RtY2Wn8Vx3LbHd"
                 }
                 """
@@ -2605,6 +2790,7 @@ public class BetaManagedAgentsStreamSessionThreadEventsTest : TestBase
             BetaManagedAgentsAgentEvaluatedPermission.Allow;
         BetaManagedAgentsAgentToolEvaluation expectedEvaluation =
             new BetaManagedAgentsAgentToolEvaluationAlwaysAllow();
+        string expectedMcpServerName = "mcp_server_name";
         BetaManagedAgentsSessionRefusalStopDetails expectedStopDetails = new()
         {
             Category = Category.Cyber,
@@ -2617,6 +2803,7 @@ public class BetaManagedAgentsStreamSessionThreadEventsTest : TestBase
         BetaManagedAgentsBudgetLimit expectedBudget = new(
             new BetaMonetaryAmount() { Amount = "2500", Currency = BetaCurrency.Usd }
         );
+        string expectedMcpSkillReadID = "mcp_skill_read_id";
         string expectedWorkflowRunPhaseID = "wrph_011CZm4Kq7RtY2Wn8Vx3LbHd";
 
         Assert.Equal(expectedID, value.ID);
@@ -2628,6 +2815,7 @@ public class BetaManagedAgentsStreamSessionThreadEventsTest : TestBase
         Assert.Equal(expectedName, value.Name);
         Assert.Equal(expectedEvaluatedPermission, value.EvaluatedPermission);
         Assert.Equal(expectedEvaluation, value.Evaluation);
+        Assert.Equal(expectedMcpServerName, value.McpServerName);
         Assert.Equal(expectedStopDetails, value.StopDetails);
         Assert.Equal(expectedAgentName, value.AgentName);
         Assert.Null(value.WorkflowRunID);
@@ -2635,6 +2823,7 @@ public class BetaManagedAgentsStreamSessionThreadEventsTest : TestBase
         Assert.Equal(expectedOutcomeID, value.OutcomeID);
         Assert.Equal(expectedDescription, value.Description);
         Assert.Equal(expectedBudget, value.Budget);
+        Assert.Equal(expectedMcpSkillReadID, value.McpSkillReadID);
         Assert.Equal(expectedWorkflowRunPhaseID, value.WorkflowRunPhaseID);
 
         BetaManagedAgentsStreamSessionThreadEvents emptyValue = new(
@@ -2650,6 +2839,7 @@ public class BetaManagedAgentsStreamSessionThreadEventsTest : TestBase
         Assert.Null(emptyValue.Name);
         Assert.Null(emptyValue.EvaluatedPermission);
         Assert.Null(emptyValue.Evaluation);
+        Assert.Null(emptyValue.McpServerName);
         Assert.Null(emptyValue.StopDetails);
         Assert.Null(emptyValue.AgentName);
         Assert.Null(emptyValue.WorkflowRunID);
@@ -2657,6 +2847,7 @@ public class BetaManagedAgentsStreamSessionThreadEventsTest : TestBase
         Assert.Null(emptyValue.OutcomeID);
         Assert.Null(emptyValue.Description);
         Assert.Null(emptyValue.Budget);
+        Assert.Null(emptyValue.McpSkillReadID);
         Assert.Null(emptyValue.WorkflowRunPhaseID);
 
         BetaManagedAgentsStreamSessionThreadEvents mismatchedValue = new(
@@ -2681,6 +2872,9 @@ public class BetaManagedAgentsStreamSessionThreadEventsTest : TestBase
                   "name": [
                     "invalid"
                   ],
+                  "mcp_server_name": [
+                    "invalid"
+                  ],
                   "stop_details": [
                     "invalid"
                   ],
@@ -2702,6 +2896,9 @@ public class BetaManagedAgentsStreamSessionThreadEventsTest : TestBase
                   "budget": [
                     "invalid"
                   ],
+                  "mcp_skill_read_id": [
+                    "invalid"
+                  ],
                   "workflow_run_phase_id": [
                     "invalid"
                   ]
@@ -2716,6 +2913,7 @@ public class BetaManagedAgentsStreamSessionThreadEventsTest : TestBase
         Assert.Null(mismatchedValue.ToolUseID);
         Assert.Null(mismatchedValue.IsError);
         Assert.Null(mismatchedValue.Name);
+        Assert.Null(mismatchedValue.McpServerName);
         Assert.Null(mismatchedValue.StopDetails);
         Assert.Null(mismatchedValue.AgentName);
         Assert.Null(mismatchedValue.WorkflowRunID);
@@ -2723,6 +2921,7 @@ public class BetaManagedAgentsStreamSessionThreadEventsTest : TestBase
         Assert.Null(mismatchedValue.OutcomeID);
         Assert.Null(mismatchedValue.Description);
         Assert.Null(mismatchedValue.Budget);
+        Assert.Null(mismatchedValue.McpSkillReadID);
         Assert.Null(mismatchedValue.WorkflowRunPhaseID);
     }
 }
@@ -2767,6 +2966,9 @@ public class BetaManagedAgentsStreamSessionThreadEventsTypeTest : TestBase
     [InlineData(BetaManagedAgentsStreamSessionThreadEventsType.EventDelta)]
     [InlineData(BetaManagedAgentsStreamSessionThreadEventsType.SystemMessage)]
     [InlineData(BetaManagedAgentsStreamSessionThreadEventsType.SessionUsage)]
+    [InlineData(BetaManagedAgentsStreamSessionThreadEventsType.AgentMcpSkillRead)]
+    [InlineData(BetaManagedAgentsStreamSessionThreadEventsType.AgentMcpSkillReadResult)]
+    [InlineData(BetaManagedAgentsStreamSessionThreadEventsType.UserMcpSkillConfirmation)]
     [InlineData(BetaManagedAgentsStreamSessionThreadEventsType.WorkflowRunCreated)]
     [InlineData(BetaManagedAgentsStreamSessionThreadEventsType.WorkflowRunStatusEnded)]
     [InlineData(BetaManagedAgentsStreamSessionThreadEventsType.WorkflowRunPhaseStarted)]
@@ -2938,6 +3140,21 @@ public class BetaManagedAgentsStreamSessionThreadEventsTypeTest : TestBase
     [InlineData(BetaManagedAgentsStreamSessionThreadEventsType.EventDelta, 34, "event_delta")]
     [InlineData(BetaManagedAgentsStreamSessionThreadEventsType.SystemMessage, 35, "system.message")]
     [InlineData(BetaManagedAgentsStreamSessionThreadEventsType.SessionUsage, 36, "session.usage")]
+    [InlineData(
+        BetaManagedAgentsStreamSessionThreadEventsType.AgentMcpSkillRead,
+        1285440736,
+        "agent.mcp_skill_read"
+    )]
+    [InlineData(
+        BetaManagedAgentsStreamSessionThreadEventsType.AgentMcpSkillReadResult,
+        174223786,
+        "agent.mcp_skill_read_result"
+    )]
+    [InlineData(
+        BetaManagedAgentsStreamSessionThreadEventsType.UserMcpSkillConfirmation,
+        1217274032,
+        "user.mcp_skill_confirmation"
+    )]
     [InlineData(
         BetaManagedAgentsStreamSessionThreadEventsType.WorkflowRunCreated,
         37,

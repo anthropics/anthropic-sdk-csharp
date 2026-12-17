@@ -405,6 +405,13 @@ public class AgentTest : TestBase
                 {
                     Name = "example-mcp",
                     Url = "https://example-server.modelcontextprotocol.io/sse",
+                    Skills = new Agents::BetaManagedAgentsMcpSkillsEnabledParams()
+                    {
+                        DefaultConfig = new()
+                        {
+                            PermissionPolicy = new Agents::BetaManagedAgentsAlwaysAllowPolicy(),
+                        },
+                    },
                 },
             ],
             Model = new Agents::BetaManagedAgentsModelConfigParams()
@@ -480,6 +487,13 @@ public class AgentTest : TestBase
                 {
                     Name = "example-mcp",
                     Url = "https://example-server.modelcontextprotocol.io/sse",
+                    Skills = new Agents::BetaManagedAgentsMcpSkillsEnabledParams()
+                    {
+                        DefaultConfig = new()
+                        {
+                            PermissionPolicy = new Agents::BetaManagedAgentsAlwaysAllowPolicy(),
+                        },
+                    },
                 },
             ],
             Model = new Agents::BetaManagedAgentsModelConfigParams()

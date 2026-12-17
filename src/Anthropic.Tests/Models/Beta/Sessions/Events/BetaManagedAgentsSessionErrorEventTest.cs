@@ -389,6 +389,18 @@ public class ErrorTest : TestBase
     }
 
     [Fact]
+    public void BetaManagedAgentsMcpSkillsSkippedValidationWorks()
+    {
+        Error value = new BetaManagedAgentsMcpSkillsSkippedError()
+        {
+            McpServerName = "mcp_server_name",
+            Message = "message",
+            RetryStatus = new BetaManagedAgentsRetryStatusRetrying(),
+        };
+        value.Validate();
+    }
+
+    [Fact]
     public void BetaManagedAgentsUnknownSerializationRoundtripWorks()
     {
         Error value = new BetaManagedAgentsUnknownError()
@@ -695,6 +707,21 @@ public class ErrorTest : TestBase
     }
 
     [Fact]
+    public void BetaManagedAgentsMcpSkillsSkippedSerializationRoundtripWorks()
+    {
+        Error value = new BetaManagedAgentsMcpSkillsSkippedError()
+        {
+            McpServerName = "mcp_server_name",
+            Message = "message",
+            RetryStatus = new BetaManagedAgentsRetryStatusRetrying(),
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Error>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
     public void BetaManagedAgentsUnknownTypeWorks()
     {
         Error value = new BetaManagedAgentsUnknownError()
@@ -941,6 +968,18 @@ public class ErrorTest : TestBase
     }
 
     [Fact]
+    public void BetaManagedAgentsMcpSkillsSkippedTypeWorks()
+    {
+        Error value = new BetaManagedAgentsMcpSkillsSkippedError()
+        {
+            McpServerName = "mcp_server_name",
+            Message = "message",
+            RetryStatus = new BetaManagedAgentsRetryStatusRetrying(),
+        };
+        Assert.Equal(ErrorType.McpSkillsSkippedError, value.Type.Value());
+    }
+
+    [Fact]
     public void UnknownVariantCommonProperties_Works()
     {
         Error value = new(
@@ -1037,6 +1076,7 @@ public class ErrorTypeTest : TestBase
     [InlineData(ErrorType.ImageDimensionsTooLargeError)]
     [InlineData(ErrorType.FileNotFoundError)]
     [InlineData(ErrorType.MediaRejectedError)]
+    [InlineData(ErrorType.McpSkillsSkippedError)]
     public void Validation_Works(ErrorType rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -1081,6 +1121,7 @@ public class ErrorTypeTest : TestBase
     )]
     [InlineData(ErrorType.FileNotFoundError, 65662917, "file_not_found_error")]
     [InlineData(ErrorType.MediaRejectedError, 1615579847, "media_rejected_error")]
+    [InlineData(ErrorType.McpSkillsSkippedError, 48956828, "mcp_skills_skipped_error")]
     public void EnumMemberSerializationRoundtrip_Works(
         ErrorType rawValue,
         int number,

@@ -66,6 +66,9 @@ public record class BetaManagedAgentsStreamSessionThreadEvents : ModelBase
                 BetaManagedAgentsDeltaEvent _ => null,
                 BetaManagedAgentsSystemMessageEvent x => x.ID,
                 BetaManagedAgentsSessionUsageEvent x => x.ID,
+                BetaManagedAgentsAgentMcpSkillReadEvent x => x.ID,
+                BetaManagedAgentsAgentMcpSkillReadResultEvent x => x.ID,
+                BetaManagedAgentsUserMcpSkillConfirmationEvent x => x.ID,
                 BetaManagedAgentsWorkflowRunCreatedEvent x => x.ID,
                 BetaManagedAgentsWorkflowRunStatusEndedEvent x => x.ID,
                 BetaManagedAgentsWorkflowRunPhaseStartedEvent x => x.ID,
@@ -158,6 +161,12 @@ public record class BetaManagedAgentsStreamSessionThreadEvents : ModelBase
                     BetaManagedAgentsStreamSessionThreadEventsType.SystemMessage,
                 BetaManagedAgentsSessionUsageEvent _ =>
                     BetaManagedAgentsStreamSessionThreadEventsType.SessionUsage,
+                BetaManagedAgentsAgentMcpSkillReadEvent _ =>
+                    BetaManagedAgentsStreamSessionThreadEventsType.AgentMcpSkillRead,
+                BetaManagedAgentsAgentMcpSkillReadResultEvent _ =>
+                    BetaManagedAgentsStreamSessionThreadEventsType.AgentMcpSkillReadResult,
+                BetaManagedAgentsUserMcpSkillConfirmationEvent _ =>
+                    BetaManagedAgentsStreamSessionThreadEventsType.UserMcpSkillConfirmation,
                 BetaManagedAgentsWorkflowRunCreatedEvent _ =>
                     BetaManagedAgentsStreamSessionThreadEventsType.WorkflowRunCreated,
                 BetaManagedAgentsWorkflowRunStatusEndedEvent _ =>
@@ -222,6 +231,9 @@ public record class BetaManagedAgentsStreamSessionThreadEvents : ModelBase
                 BetaManagedAgentsDeltaEvent _ => null,
                 BetaManagedAgentsSystemMessageEvent x => x.ProcessedAt,
                 BetaManagedAgentsSessionUsageEvent x => x.ProcessedAt,
+                BetaManagedAgentsAgentMcpSkillReadEvent x => x.ProcessedAt,
+                BetaManagedAgentsAgentMcpSkillReadResultEvent x => x.ProcessedAt,
+                BetaManagedAgentsUserMcpSkillConfirmationEvent x => x.ProcessedAt,
                 BetaManagedAgentsWorkflowRunCreatedEvent x => x.ProcessedAt,
                 BetaManagedAgentsWorkflowRunStatusEndedEvent x => x.ProcessedAt,
                 BetaManagedAgentsWorkflowRunPhaseStartedEvent x => x.ProcessedAt,
@@ -280,6 +292,9 @@ public record class BetaManagedAgentsStreamSessionThreadEvents : ModelBase
                 BetaManagedAgentsDeltaEvent _ => null,
                 BetaManagedAgentsSystemMessageEvent _ => null,
                 BetaManagedAgentsSessionUsageEvent _ => null,
+                BetaManagedAgentsAgentMcpSkillReadEvent x => x.SessionThreadID,
+                BetaManagedAgentsAgentMcpSkillReadResultEvent _ => null,
+                BetaManagedAgentsUserMcpSkillConfirmationEvent x => x.SessionThreadID,
                 BetaManagedAgentsWorkflowRunCreatedEvent _ => null,
                 BetaManagedAgentsWorkflowRunStatusEndedEvent _ => null,
                 BetaManagedAgentsWorkflowRunPhaseStartedEvent _ => null,
@@ -338,6 +353,9 @@ public record class BetaManagedAgentsStreamSessionThreadEvents : ModelBase
                 BetaManagedAgentsDeltaEvent _ => null,
                 BetaManagedAgentsSystemMessageEvent _ => null,
                 BetaManagedAgentsSessionUsageEvent _ => null,
+                BetaManagedAgentsAgentMcpSkillReadEvent _ => null,
+                BetaManagedAgentsAgentMcpSkillReadResultEvent _ => null,
+                BetaManagedAgentsUserMcpSkillConfirmationEvent _ => null,
                 BetaManagedAgentsWorkflowRunCreatedEvent _ => null,
                 BetaManagedAgentsWorkflowRunStatusEndedEvent _ => null,
                 BetaManagedAgentsWorkflowRunPhaseStartedEvent _ => null,
@@ -396,6 +414,9 @@ public record class BetaManagedAgentsStreamSessionThreadEvents : ModelBase
                 BetaManagedAgentsDeltaEvent _ => null,
                 BetaManagedAgentsSystemMessageEvent _ => null,
                 BetaManagedAgentsSessionUsageEvent _ => null,
+                BetaManagedAgentsAgentMcpSkillReadEvent _ => null,
+                BetaManagedAgentsAgentMcpSkillReadResultEvent x => x.IsError,
+                BetaManagedAgentsUserMcpSkillConfirmationEvent _ => null,
                 BetaManagedAgentsWorkflowRunCreatedEvent _ => null,
                 BetaManagedAgentsWorkflowRunStatusEndedEvent _ => null,
                 BetaManagedAgentsWorkflowRunPhaseStartedEvent _ => null,
@@ -451,6 +472,9 @@ public record class BetaManagedAgentsStreamSessionThreadEvents : ModelBase
                 BetaManagedAgentsDeltaEvent _ => null,
                 BetaManagedAgentsSystemMessageEvent _ => null,
                 BetaManagedAgentsSessionUsageEvent _ => null,
+                BetaManagedAgentsAgentMcpSkillReadEvent _ => null,
+                BetaManagedAgentsAgentMcpSkillReadResultEvent _ => null,
+                BetaManagedAgentsUserMcpSkillConfirmationEvent _ => null,
                 BetaManagedAgentsWorkflowRunCreatedEvent x => x.Name,
                 BetaManagedAgentsWorkflowRunStatusEndedEvent _ => null,
                 BetaManagedAgentsWorkflowRunPhaseStartedEvent _ => null,
@@ -506,6 +530,9 @@ public record class BetaManagedAgentsStreamSessionThreadEvents : ModelBase
                 BetaManagedAgentsDeltaEvent _ => null,
                 BetaManagedAgentsSystemMessageEvent _ => null,
                 BetaManagedAgentsSessionUsageEvent _ => null,
+                BetaManagedAgentsAgentMcpSkillReadEvent x => x.EvaluatedPermission,
+                BetaManagedAgentsAgentMcpSkillReadResultEvent _ => null,
+                BetaManagedAgentsUserMcpSkillConfirmationEvent _ => null,
                 BetaManagedAgentsWorkflowRunCreatedEvent _ => null,
                 BetaManagedAgentsWorkflowRunStatusEndedEvent _ => null,
                 BetaManagedAgentsWorkflowRunPhaseStartedEvent _ => null,
@@ -563,6 +590,9 @@ public record class BetaManagedAgentsStreamSessionThreadEvents : ModelBase
                 BetaManagedAgentsDeltaEvent _ => null,
                 BetaManagedAgentsSystemMessageEvent _ => null,
                 BetaManagedAgentsSessionUsageEvent _ => null,
+                BetaManagedAgentsAgentMcpSkillReadEvent x => x.Evaluation,
+                BetaManagedAgentsAgentMcpSkillReadResultEvent _ => null,
+                BetaManagedAgentsUserMcpSkillConfirmationEvent _ => null,
                 BetaManagedAgentsWorkflowRunCreatedEvent _ => null,
                 BetaManagedAgentsWorkflowRunStatusEndedEvent _ => null,
                 BetaManagedAgentsWorkflowRunPhaseStartedEvent _ => null,
@@ -575,6 +605,67 @@ public record class BetaManagedAgentsStreamSessionThreadEvents : ModelBase
                         this.Json,
                         "evaluation"
                     ),
+            };
+        }
+    }
+
+    public string? McpServerName
+    {
+        get
+        {
+            return this.Value switch
+            {
+                BetaManagedAgentsUserMessageEvent _ => null,
+                BetaManagedAgentsUserInterruptEvent _ => null,
+                BetaManagedAgentsUserToolConfirmationEvent _ => null,
+                BetaManagedAgentsUserCustomToolResultEvent _ => null,
+                BetaManagedAgentsAgentCustomToolUseEvent _ => null,
+                BetaManagedAgentsAgentMessageEvent _ => null,
+                BetaManagedAgentsAgentThinkingEvent _ => null,
+                BetaManagedAgentsAgentMcpToolUseEvent x => x.McpServerName,
+                BetaManagedAgentsAgentMcpToolResultEvent _ => null,
+                BetaManagedAgentsAgentToolUseEvent _ => null,
+                BetaManagedAgentsAgentToolResultEvent _ => null,
+                BetaManagedAgentsAgentThreadMessageReceivedEvent _ => null,
+                BetaManagedAgentsAgentThreadMessageSentEvent _ => null,
+                BetaManagedAgentsAgentThreadContextCompactedEvent _ => null,
+                BetaManagedAgentsSessionErrorEvent _ => null,
+                BetaManagedAgentsSessionStatusRescheduledEvent _ => null,
+                BetaManagedAgentsSessionStatusRunningEvent _ => null,
+                BetaManagedAgentsSessionStatusIdleEvent _ => null,
+                BetaManagedAgentsSessionStatusTerminatedEvent _ => null,
+                BetaManagedAgentsSessionThreadCreatedEvent _ => null,
+                BetaManagedAgentsSpanOutcomeEvaluationStartEvent _ => null,
+                BetaManagedAgentsSpanOutcomeEvaluationEndEvent _ => null,
+                BetaManagedAgentsSpanModelRequestStartEvent _ => null,
+                BetaManagedAgentsSpanModelRequestEndEvent _ => null,
+                BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent _ => null,
+                BetaManagedAgentsUserDefineOutcomeEvent _ => null,
+                BetaManagedAgentsSessionDeletedEvent _ => null,
+                BetaManagedAgentsSessionThreadStatusRunningEvent _ => null,
+                BetaManagedAgentsSessionThreadStatusIdleEvent _ => null,
+                BetaManagedAgentsSessionThreadStatusTerminatedEvent _ => null,
+                BetaManagedAgentsUserToolResultEvent _ => null,
+                BetaManagedAgentsSessionThreadStatusRescheduledEvent _ => null,
+                BetaManagedAgentsSessionUpdatedEvent _ => null,
+                BetaManagedAgentsStartEvent _ => null,
+                BetaManagedAgentsDeltaEvent _ => null,
+                BetaManagedAgentsSystemMessageEvent _ => null,
+                BetaManagedAgentsSessionUsageEvent _ => null,
+                BetaManagedAgentsAgentMcpSkillReadEvent x => x.McpServerName,
+                BetaManagedAgentsAgentMcpSkillReadResultEvent _ => null,
+                BetaManagedAgentsUserMcpSkillConfirmationEvent _ => null,
+                BetaManagedAgentsWorkflowRunCreatedEvent _ => null,
+                BetaManagedAgentsWorkflowRunStatusEndedEvent _ => null,
+                BetaManagedAgentsWorkflowRunPhaseStartedEvent _ => null,
+                BetaManagedAgentsWorkflowRunPhaseEndedEvent _ => null,
+                BetaManagedAgentsWorkflowRunStatusRunningEvent _ => null,
+                BetaManagedAgentsWorkflowRunStatusIdleEvent _ => null,
+                BetaManagedAgentsWorkflowRunErrorEvent _ => null,
+                _ => WrappedJsonSerializer.GetNullableClassProperty<string>(
+                    this.Json,
+                    "mcp_server_name"
+                ),
             };
         }
     }
@@ -622,6 +713,9 @@ public record class BetaManagedAgentsStreamSessionThreadEvents : ModelBase
                 BetaManagedAgentsDeltaEvent _ => null,
                 BetaManagedAgentsSystemMessageEvent _ => null,
                 BetaManagedAgentsSessionUsageEvent _ => null,
+                BetaManagedAgentsAgentMcpSkillReadEvent _ => null,
+                BetaManagedAgentsAgentMcpSkillReadResultEvent _ => null,
+                BetaManagedAgentsUserMcpSkillConfirmationEvent _ => null,
                 BetaManagedAgentsWorkflowRunCreatedEvent _ => null,
                 BetaManagedAgentsWorkflowRunStatusEndedEvent _ => null,
                 BetaManagedAgentsWorkflowRunPhaseStartedEvent _ => null,
@@ -681,6 +775,9 @@ public record class BetaManagedAgentsStreamSessionThreadEvents : ModelBase
                 BetaManagedAgentsDeltaEvent _ => null,
                 BetaManagedAgentsSystemMessageEvent _ => null,
                 BetaManagedAgentsSessionUsageEvent _ => null,
+                BetaManagedAgentsAgentMcpSkillReadEvent _ => null,
+                BetaManagedAgentsAgentMcpSkillReadResultEvent _ => null,
+                BetaManagedAgentsUserMcpSkillConfirmationEvent _ => null,
                 BetaManagedAgentsWorkflowRunCreatedEvent _ => null,
                 BetaManagedAgentsWorkflowRunStatusEndedEvent _ => null,
                 BetaManagedAgentsWorkflowRunPhaseStartedEvent _ => null,
@@ -739,6 +836,9 @@ public record class BetaManagedAgentsStreamSessionThreadEvents : ModelBase
                 BetaManagedAgentsDeltaEvent _ => null,
                 BetaManagedAgentsSystemMessageEvent _ => null,
                 BetaManagedAgentsSessionUsageEvent _ => null,
+                BetaManagedAgentsAgentMcpSkillReadEvent _ => null,
+                BetaManagedAgentsAgentMcpSkillReadResultEvent _ => null,
+                BetaManagedAgentsUserMcpSkillConfirmationEvent _ => null,
                 BetaManagedAgentsWorkflowRunCreatedEvent x => x.WorkflowRunID,
                 BetaManagedAgentsWorkflowRunStatusEndedEvent x => x.WorkflowRunID,
                 BetaManagedAgentsWorkflowRunPhaseStartedEvent x => x.WorkflowRunID,
@@ -797,6 +897,9 @@ public record class BetaManagedAgentsStreamSessionThreadEvents : ModelBase
                 BetaManagedAgentsDeltaEvent _ => null,
                 BetaManagedAgentsSystemMessageEvent _ => null,
                 BetaManagedAgentsSessionUsageEvent _ => null,
+                BetaManagedAgentsAgentMcpSkillReadEvent _ => null,
+                BetaManagedAgentsAgentMcpSkillReadResultEvent _ => null,
+                BetaManagedAgentsUserMcpSkillConfirmationEvent _ => null,
                 BetaManagedAgentsWorkflowRunCreatedEvent _ => null,
                 BetaManagedAgentsWorkflowRunStatusEndedEvent _ => null,
                 BetaManagedAgentsWorkflowRunPhaseStartedEvent _ => null,
@@ -852,6 +955,9 @@ public record class BetaManagedAgentsStreamSessionThreadEvents : ModelBase
                 BetaManagedAgentsDeltaEvent _ => null,
                 BetaManagedAgentsSystemMessageEvent _ => null,
                 BetaManagedAgentsSessionUsageEvent _ => null,
+                BetaManagedAgentsAgentMcpSkillReadEvent _ => null,
+                BetaManagedAgentsAgentMcpSkillReadResultEvent _ => null,
+                BetaManagedAgentsUserMcpSkillConfirmationEvent _ => null,
                 BetaManagedAgentsWorkflowRunCreatedEvent _ => null,
                 BetaManagedAgentsWorkflowRunStatusEndedEvent _ => null,
                 BetaManagedAgentsWorkflowRunPhaseStartedEvent _ => null,
@@ -910,6 +1016,9 @@ public record class BetaManagedAgentsStreamSessionThreadEvents : ModelBase
                 BetaManagedAgentsDeltaEvent _ => null,
                 BetaManagedAgentsSystemMessageEvent _ => null,
                 BetaManagedAgentsSessionUsageEvent _ => null,
+                BetaManagedAgentsAgentMcpSkillReadEvent _ => null,
+                BetaManagedAgentsAgentMcpSkillReadResultEvent _ => null,
+                BetaManagedAgentsUserMcpSkillConfirmationEvent _ => null,
                 BetaManagedAgentsWorkflowRunCreatedEvent x => x.Description,
                 BetaManagedAgentsWorkflowRunStatusEndedEvent _ => null,
                 BetaManagedAgentsWorkflowRunPhaseStartedEvent _ => null,
@@ -968,6 +1077,9 @@ public record class BetaManagedAgentsStreamSessionThreadEvents : ModelBase
                 BetaManagedAgentsDeltaEvent _ => null,
                 BetaManagedAgentsSystemMessageEvent _ => null,
                 BetaManagedAgentsSessionUsageEvent x => x.Budget,
+                BetaManagedAgentsAgentMcpSkillReadEvent _ => null,
+                BetaManagedAgentsAgentMcpSkillReadResultEvent _ => null,
+                BetaManagedAgentsUserMcpSkillConfirmationEvent _ => null,
                 BetaManagedAgentsWorkflowRunCreatedEvent _ => null,
                 BetaManagedAgentsWorkflowRunStatusEndedEvent _ => null,
                 BetaManagedAgentsWorkflowRunPhaseStartedEvent _ => null,
@@ -978,6 +1090,67 @@ public record class BetaManagedAgentsStreamSessionThreadEvents : ModelBase
                 _ => WrappedJsonSerializer.GetNullableClassProperty<BetaManagedAgentsBudgetLimit>(
                     this.Json,
                     "budget"
+                ),
+            };
+        }
+    }
+
+    public string? McpSkillReadID
+    {
+        get
+        {
+            return this.Value switch
+            {
+                BetaManagedAgentsUserMessageEvent _ => null,
+                BetaManagedAgentsUserInterruptEvent _ => null,
+                BetaManagedAgentsUserToolConfirmationEvent _ => null,
+                BetaManagedAgentsUserCustomToolResultEvent _ => null,
+                BetaManagedAgentsAgentCustomToolUseEvent _ => null,
+                BetaManagedAgentsAgentMessageEvent _ => null,
+                BetaManagedAgentsAgentThinkingEvent _ => null,
+                BetaManagedAgentsAgentMcpToolUseEvent _ => null,
+                BetaManagedAgentsAgentMcpToolResultEvent _ => null,
+                BetaManagedAgentsAgentToolUseEvent _ => null,
+                BetaManagedAgentsAgentToolResultEvent _ => null,
+                BetaManagedAgentsAgentThreadMessageReceivedEvent _ => null,
+                BetaManagedAgentsAgentThreadMessageSentEvent _ => null,
+                BetaManagedAgentsAgentThreadContextCompactedEvent _ => null,
+                BetaManagedAgentsSessionErrorEvent _ => null,
+                BetaManagedAgentsSessionStatusRescheduledEvent _ => null,
+                BetaManagedAgentsSessionStatusRunningEvent _ => null,
+                BetaManagedAgentsSessionStatusIdleEvent _ => null,
+                BetaManagedAgentsSessionStatusTerminatedEvent _ => null,
+                BetaManagedAgentsSessionThreadCreatedEvent _ => null,
+                BetaManagedAgentsSpanOutcomeEvaluationStartEvent _ => null,
+                BetaManagedAgentsSpanOutcomeEvaluationEndEvent _ => null,
+                BetaManagedAgentsSpanModelRequestStartEvent _ => null,
+                BetaManagedAgentsSpanModelRequestEndEvent _ => null,
+                BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent _ => null,
+                BetaManagedAgentsUserDefineOutcomeEvent _ => null,
+                BetaManagedAgentsSessionDeletedEvent _ => null,
+                BetaManagedAgentsSessionThreadStatusRunningEvent _ => null,
+                BetaManagedAgentsSessionThreadStatusIdleEvent _ => null,
+                BetaManagedAgentsSessionThreadStatusTerminatedEvent _ => null,
+                BetaManagedAgentsUserToolResultEvent _ => null,
+                BetaManagedAgentsSessionThreadStatusRescheduledEvent _ => null,
+                BetaManagedAgentsSessionUpdatedEvent _ => null,
+                BetaManagedAgentsStartEvent _ => null,
+                BetaManagedAgentsDeltaEvent _ => null,
+                BetaManagedAgentsSystemMessageEvent _ => null,
+                BetaManagedAgentsSessionUsageEvent _ => null,
+                BetaManagedAgentsAgentMcpSkillReadEvent _ => null,
+                BetaManagedAgentsAgentMcpSkillReadResultEvent x => x.McpSkillReadID,
+                BetaManagedAgentsUserMcpSkillConfirmationEvent x => x.McpSkillReadID,
+                BetaManagedAgentsWorkflowRunCreatedEvent _ => null,
+                BetaManagedAgentsWorkflowRunStatusEndedEvent _ => null,
+                BetaManagedAgentsWorkflowRunPhaseStartedEvent _ => null,
+                BetaManagedAgentsWorkflowRunPhaseEndedEvent _ => null,
+                BetaManagedAgentsWorkflowRunStatusRunningEvent _ => null,
+                BetaManagedAgentsWorkflowRunStatusIdleEvent _ => null,
+                BetaManagedAgentsWorkflowRunErrorEvent _ => null,
+                _ => WrappedJsonSerializer.GetNullableClassProperty<string>(
+                    this.Json,
+                    "mcp_skill_read_id"
                 ),
             };
         }
@@ -1026,6 +1199,9 @@ public record class BetaManagedAgentsStreamSessionThreadEvents : ModelBase
                 BetaManagedAgentsDeltaEvent _ => null,
                 BetaManagedAgentsSystemMessageEvent _ => null,
                 BetaManagedAgentsSessionUsageEvent _ => null,
+                BetaManagedAgentsAgentMcpSkillReadEvent _ => null,
+                BetaManagedAgentsAgentMcpSkillReadResultEvent _ => null,
+                BetaManagedAgentsUserMcpSkillConfirmationEvent _ => null,
                 BetaManagedAgentsWorkflowRunCreatedEvent _ => null,
                 BetaManagedAgentsWorkflowRunStatusEndedEvent _ => null,
                 BetaManagedAgentsWorkflowRunPhaseStartedEvent x => x.WorkflowRunPhaseID,
@@ -1367,6 +1543,33 @@ public record class BetaManagedAgentsStreamSessionThreadEvents : ModelBase
 
     public BetaManagedAgentsStreamSessionThreadEvents(
         BetaManagedAgentsSessionUsageEvent value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public BetaManagedAgentsStreamSessionThreadEvents(
+        BetaManagedAgentsAgentMcpSkillReadEvent value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public BetaManagedAgentsStreamSessionThreadEvents(
+        BetaManagedAgentsAgentMcpSkillReadResultEvent value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public BetaManagedAgentsStreamSessionThreadEvents(
+        BetaManagedAgentsUserMcpSkillConfirmationEvent value,
         JsonElement? element = null
     )
     {
@@ -2291,6 +2494,75 @@ public record class BetaManagedAgentsStreamSessionThreadEvents : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaManagedAgentsAgentMcpSkillReadEvent"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickAgentMcpSkillReadEvent(out var value)) {
+    ///     // `value` is of type `BetaManagedAgentsAgentMcpSkillReadEvent`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickAgentMcpSkillReadEvent(
+        [NotNullWhen(true)] out BetaManagedAgentsAgentMcpSkillReadEvent? value
+    )
+    {
+        value = this.Value as BetaManagedAgentsAgentMcpSkillReadEvent;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaManagedAgentsAgentMcpSkillReadResultEvent"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickAgentMcpSkillReadResultEvent(out var value)) {
+    ///     // `value` is of type `BetaManagedAgentsAgentMcpSkillReadResultEvent`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickAgentMcpSkillReadResultEvent(
+        [NotNullWhen(true)] out BetaManagedAgentsAgentMcpSkillReadResultEvent? value
+    )
+    {
+        value = this.Value as BetaManagedAgentsAgentMcpSkillReadResultEvent;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaManagedAgentsUserMcpSkillConfirmationEvent"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickUserMcpSkillConfirmationEvent(out var value)) {
+    ///     // `value` is of type `BetaManagedAgentsUserMcpSkillConfirmationEvent`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickUserMcpSkillConfirmationEvent(
+        [NotNullWhen(true)] out BetaManagedAgentsUserMcpSkillConfirmationEvent? value
+    )
+    {
+        value = this.Value as BetaManagedAgentsUserMcpSkillConfirmationEvent;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
     /// type <see cref="BetaManagedAgentsWorkflowRunCreatedEvent"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
@@ -2501,6 +2773,9 @@ public record class BetaManagedAgentsStreamSessionThreadEvents : ModelBase
     ///     (BetaManagedAgentsDeltaEvent value) =&gt; {...},
     ///     (BetaManagedAgentsSystemMessageEvent value) =&gt; {...},
     ///     (BetaManagedAgentsSessionUsageEvent value) =&gt; {...},
+    ///     (BetaManagedAgentsAgentMcpSkillReadEvent value) =&gt; {...},
+    ///     (BetaManagedAgentsAgentMcpSkillReadResultEvent value) =&gt; {...},
+    ///     (BetaManagedAgentsUserMcpSkillConfirmationEvent value) =&gt; {...},
     ///     (BetaManagedAgentsWorkflowRunCreatedEvent value) =&gt; {...},
     ///     (BetaManagedAgentsWorkflowRunStatusEndedEvent value) =&gt; {...},
     ///     (BetaManagedAgentsWorkflowRunPhaseStartedEvent value) =&gt; {...},
@@ -2550,6 +2825,9 @@ public record class BetaManagedAgentsStreamSessionThreadEvents : ModelBase
         Action<BetaManagedAgentsDeltaEvent> deltaEvent,
         Action<BetaManagedAgentsSystemMessageEvent> systemMessageEvent,
         Action<BetaManagedAgentsSessionUsageEvent> sessionUsageEvent,
+        Action<BetaManagedAgentsAgentMcpSkillReadEvent> agentMcpSkillReadEvent,
+        Action<BetaManagedAgentsAgentMcpSkillReadResultEvent> agentMcpSkillReadResultEvent,
+        Action<BetaManagedAgentsUserMcpSkillConfirmationEvent> userMcpSkillConfirmationEvent,
         Action<BetaManagedAgentsWorkflowRunCreatedEvent> workflowRunCreatedEvent,
         Action<BetaManagedAgentsWorkflowRunStatusEndedEvent> workflowRunStatusEndedEvent,
         Action<BetaManagedAgentsWorkflowRunPhaseStartedEvent> workflowRunPhaseStartedEvent,
@@ -2672,6 +2950,15 @@ public record class BetaManagedAgentsStreamSessionThreadEvents : ModelBase
             case BetaManagedAgentsSessionUsageEvent value:
                 sessionUsageEvent(value);
                 break;
+            case BetaManagedAgentsAgentMcpSkillReadEvent value:
+                agentMcpSkillReadEvent(value);
+                break;
+            case BetaManagedAgentsAgentMcpSkillReadResultEvent value:
+                agentMcpSkillReadResultEvent(value);
+                break;
+            case BetaManagedAgentsUserMcpSkillConfirmationEvent value:
+                userMcpSkillConfirmationEvent(value);
+                break;
             case BetaManagedAgentsWorkflowRunCreatedEvent value:
                 workflowRunCreatedEvent(value);
                 break;
@@ -2752,6 +3039,9 @@ public record class BetaManagedAgentsStreamSessionThreadEvents : ModelBase
     ///     (BetaManagedAgentsDeltaEvent value) =&gt; {...},
     ///     (BetaManagedAgentsSystemMessageEvent value) =&gt; {...},
     ///     (BetaManagedAgentsSessionUsageEvent value) =&gt; {...},
+    ///     (BetaManagedAgentsAgentMcpSkillReadEvent value) =&gt; {...},
+    ///     (BetaManagedAgentsAgentMcpSkillReadResultEvent value) =&gt; {...},
+    ///     (BetaManagedAgentsUserMcpSkillConfirmationEvent value) =&gt; {...},
     ///     (BetaManagedAgentsWorkflowRunCreatedEvent value) =&gt; {...},
     ///     (BetaManagedAgentsWorkflowRunStatusEndedEvent value) =&gt; {...},
     ///     (BetaManagedAgentsWorkflowRunPhaseStartedEvent value) =&gt; {...},
@@ -2810,6 +3100,9 @@ public record class BetaManagedAgentsStreamSessionThreadEvents : ModelBase
         Func<BetaManagedAgentsDeltaEvent, T> deltaEvent,
         Func<BetaManagedAgentsSystemMessageEvent, T> systemMessageEvent,
         Func<BetaManagedAgentsSessionUsageEvent, T> sessionUsageEvent,
+        Func<BetaManagedAgentsAgentMcpSkillReadEvent, T> agentMcpSkillReadEvent,
+        Func<BetaManagedAgentsAgentMcpSkillReadResultEvent, T> agentMcpSkillReadResultEvent,
+        Func<BetaManagedAgentsUserMcpSkillConfirmationEvent, T> userMcpSkillConfirmationEvent,
         Func<BetaManagedAgentsWorkflowRunCreatedEvent, T> workflowRunCreatedEvent,
         Func<BetaManagedAgentsWorkflowRunStatusEndedEvent, T> workflowRunStatusEndedEvent,
         Func<BetaManagedAgentsWorkflowRunPhaseStartedEvent, T> workflowRunPhaseStartedEvent,
@@ -2875,6 +3168,13 @@ public record class BetaManagedAgentsStreamSessionThreadEvents : ModelBase
             BetaManagedAgentsDeltaEvent value => deltaEvent(value),
             BetaManagedAgentsSystemMessageEvent value => systemMessageEvent(value),
             BetaManagedAgentsSessionUsageEvent value => sessionUsageEvent(value),
+            BetaManagedAgentsAgentMcpSkillReadEvent value => agentMcpSkillReadEvent(value),
+            BetaManagedAgentsAgentMcpSkillReadResultEvent value => agentMcpSkillReadResultEvent(
+                value
+            ),
+            BetaManagedAgentsUserMcpSkillConfirmationEvent value => userMcpSkillConfirmationEvent(
+                value
+            ),
             BetaManagedAgentsWorkflowRunCreatedEvent value => workflowRunCreatedEvent(value),
             BetaManagedAgentsWorkflowRunStatusEndedEvent value => workflowRunStatusEndedEvent(
                 value
@@ -3043,6 +3343,18 @@ public record class BetaManagedAgentsStreamSessionThreadEvents : ModelBase
     ) => new(value);
 
     public static implicit operator BetaManagedAgentsStreamSessionThreadEvents(
+        BetaManagedAgentsAgentMcpSkillReadEvent value
+    ) => new(value);
+
+    public static implicit operator BetaManagedAgentsStreamSessionThreadEvents(
+        BetaManagedAgentsAgentMcpSkillReadResultEvent value
+    ) => new(value);
+
+    public static implicit operator BetaManagedAgentsStreamSessionThreadEvents(
+        BetaManagedAgentsUserMcpSkillConfirmationEvent value
+    ) => new(value);
+
+    public static implicit operator BetaManagedAgentsStreamSessionThreadEvents(
         BetaManagedAgentsWorkflowRunCreatedEvent value
     ) => new(value);
 
@@ -3126,6 +3438,9 @@ public record class BetaManagedAgentsStreamSessionThreadEvents : ModelBase
             (deltaEvent) => deltaEvent.Validate(),
             (systemMessageEvent) => systemMessageEvent.Validate(),
             (sessionUsageEvent) => sessionUsageEvent.Validate(),
+            (agentMcpSkillReadEvent) => agentMcpSkillReadEvent.Validate(),
+            (agentMcpSkillReadResultEvent) => agentMcpSkillReadResultEvent.Validate(),
+            (userMcpSkillConfirmationEvent) => userMcpSkillConfirmationEvent.Validate(),
             (workflowRunCreatedEvent) => workflowRunCreatedEvent.Validate(),
             (workflowRunStatusEndedEvent) => workflowRunStatusEndedEvent.Validate(),
             (workflowRunPhaseStartedEvent) => workflowRunPhaseStartedEvent.Validate(),
@@ -3201,13 +3516,16 @@ public record class BetaManagedAgentsStreamSessionThreadEvents : ModelBase
             BetaManagedAgentsDeltaEvent _ => 34,
             BetaManagedAgentsSystemMessageEvent _ => 35,
             BetaManagedAgentsSessionUsageEvent _ => 36,
-            BetaManagedAgentsWorkflowRunCreatedEvent _ => 37,
-            BetaManagedAgentsWorkflowRunStatusEndedEvent _ => 38,
-            BetaManagedAgentsWorkflowRunPhaseStartedEvent _ => 39,
-            BetaManagedAgentsWorkflowRunPhaseEndedEvent _ => 40,
-            BetaManagedAgentsWorkflowRunStatusRunningEvent _ => 41,
-            BetaManagedAgentsWorkflowRunStatusIdleEvent _ => 42,
-            BetaManagedAgentsWorkflowRunErrorEvent _ => 43,
+            BetaManagedAgentsAgentMcpSkillReadEvent _ => 37,
+            BetaManagedAgentsAgentMcpSkillReadResultEvent _ => 38,
+            BetaManagedAgentsUserMcpSkillConfirmationEvent _ => 39,
+            BetaManagedAgentsWorkflowRunCreatedEvent _ => 40,
+            BetaManagedAgentsWorkflowRunStatusEndedEvent _ => 41,
+            BetaManagedAgentsWorkflowRunPhaseStartedEvent _ => 42,
+            BetaManagedAgentsWorkflowRunPhaseEndedEvent _ => 43,
+            BetaManagedAgentsWorkflowRunStatusRunningEvent _ => 44,
+            BetaManagedAgentsWorkflowRunStatusIdleEvent _ => 45,
+            BetaManagedAgentsWorkflowRunErrorEvent _ => 46,
             _ => -1,
         };
     }
@@ -4010,6 +4328,69 @@ sealed class BetaManagedAgentsStreamSessionThreadEventsConverter
 
                 return new(element);
             }
+            case "agent.mcp_skill_read":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaManagedAgentsAgentMcpSkillReadEvent>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "agent.mcp_skill_read_result":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaManagedAgentsAgentMcpSkillReadResultEvent>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "user.mcp_skill_confirmation":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaManagedAgentsUserMcpSkillConfirmationEvent>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
             case "workflow_run.created":
             {
                 try
@@ -4214,6 +4595,9 @@ public enum BetaManagedAgentsStreamSessionThreadEventsType
     EventDelta = 34,
     SystemMessage = 35,
     SessionUsage = 36,
+    AgentMcpSkillRead = 1285440736,
+    AgentMcpSkillReadResult = 174223786,
+    UserMcpSkillConfirmation = 1217274032,
     WorkflowRunCreated = 37,
     WorkflowRunStatusEnded = 38,
     WorkflowRunPhaseStarted = 39,
@@ -4293,6 +4677,12 @@ sealed class BetaManagedAgentsStreamSessionThreadEventsTypeConverter
             "event_delta" => BetaManagedAgentsStreamSessionThreadEventsType.EventDelta,
             "system.message" => BetaManagedAgentsStreamSessionThreadEventsType.SystemMessage,
             "session.usage" => BetaManagedAgentsStreamSessionThreadEventsType.SessionUsage,
+            "agent.mcp_skill_read" =>
+                BetaManagedAgentsStreamSessionThreadEventsType.AgentMcpSkillRead,
+            "agent.mcp_skill_read_result" =>
+                BetaManagedAgentsStreamSessionThreadEventsType.AgentMcpSkillReadResult,
+            "user.mcp_skill_confirmation" =>
+                BetaManagedAgentsStreamSessionThreadEventsType.UserMcpSkillConfirmation,
             "workflow_run.created" =>
                 BetaManagedAgentsStreamSessionThreadEventsType.WorkflowRunCreated,
             "workflow_run.status_ended" =>
@@ -4381,6 +4771,12 @@ sealed class BetaManagedAgentsStreamSessionThreadEventsTypeConverter
                 BetaManagedAgentsStreamSessionThreadEventsType.EventDelta => "event_delta",
                 BetaManagedAgentsStreamSessionThreadEventsType.SystemMessage => "system.message",
                 BetaManagedAgentsStreamSessionThreadEventsType.SessionUsage => "session.usage",
+                BetaManagedAgentsStreamSessionThreadEventsType.AgentMcpSkillRead =>
+                    "agent.mcp_skill_read",
+                BetaManagedAgentsStreamSessionThreadEventsType.AgentMcpSkillReadResult =>
+                    "agent.mcp_skill_read_result",
+                BetaManagedAgentsStreamSessionThreadEventsType.UserMcpSkillConfirmation =>
+                    "user.mcp_skill_confirmation",
                 BetaManagedAgentsStreamSessionThreadEventsType.WorkflowRunCreated =>
                     "workflow_run.created",
                 BetaManagedAgentsStreamSessionThreadEventsType.WorkflowRunStatusEnded =>

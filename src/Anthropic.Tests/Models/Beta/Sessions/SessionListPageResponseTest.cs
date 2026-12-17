@@ -31,6 +31,7 @@ public class SessionListPageResponseTest : TestBase
                             new()
                             {
                                 Name = "example-mcp",
+                                Skills = new BetaManagedAgentsMcpSkillsDisabled(),
                                 Url = "https://example-server.modelcontextprotocol.io/sse",
                             },
                         ],
@@ -151,6 +152,7 @@ public class SessionListPageResponseTest : TestBase
                         new()
                         {
                             Name = "example-mcp",
+                            Skills = new BetaManagedAgentsMcpSkillsDisabled(),
                             Url = "https://example-server.modelcontextprotocol.io/sse",
                         },
                     ],
@@ -281,6 +283,7 @@ public class SessionListPageResponseTest : TestBase
                             new()
                             {
                                 Name = "example-mcp",
+                                Skills = new BetaManagedAgentsMcpSkillsDisabled(),
                                 Url = "https://example-server.modelcontextprotocol.io/sse",
                             },
                         ],
@@ -415,6 +418,7 @@ public class SessionListPageResponseTest : TestBase
                             new()
                             {
                                 Name = "example-mcp",
+                                Skills = new BetaManagedAgentsMcpSkillsDisabled(),
                                 Url = "https://example-server.modelcontextprotocol.io/sse",
                             },
                         ],
@@ -542,6 +546,7 @@ public class SessionListPageResponseTest : TestBase
                         new()
                         {
                             Name = "example-mcp",
+                            Skills = new BetaManagedAgentsMcpSkillsDisabled(),
                             Url = "https://example-server.modelcontextprotocol.io/sse",
                         },
                     ],
@@ -672,6 +677,7 @@ public class SessionListPageResponseTest : TestBase
                             new()
                             {
                                 Name = "example-mcp",
+                                Skills = new BetaManagedAgentsMcpSkillsDisabled(),
                                 Url = "https://example-server.modelcontextprotocol.io/sse",
                             },
                         ],
@@ -841,6 +847,7 @@ public class SessionListPageResponseTest : TestBase
                             new()
                             {
                                 Name = "example-mcp",
+                                Skills = new BetaManagedAgentsMcpSkillsDisabled(),
                                 Url = "https://example-server.modelcontextprotocol.io/sse",
                             },
                         ],
@@ -989,6 +996,7 @@ public class SessionListPageResponseTest : TestBase
                             new()
                             {
                                 Name = "example-mcp",
+                                Skills = new BetaManagedAgentsMcpSkillsDisabled(),
                                 Url = "https://example-server.modelcontextprotocol.io/sse",
                             },
                         ],
@@ -1118,6 +1126,7 @@ public class SessionListPageResponseTest : TestBase
                             new()
                             {
                                 Name = "example-mcp",
+                                Skills = new BetaManagedAgentsMcpSkillsDisabled(),
                                 Url = "https://example-server.modelcontextprotocol.io/sse",
                             },
                         ],
@@ -1244,6 +1253,7 @@ public class SessionListPageResponseTest : TestBase
                             new()
                             {
                                 Name = "example-mcp",
+                                Skills = new BetaManagedAgentsMcpSkillsDisabled(),
                                 Url = "https://example-server.modelcontextprotocol.io/sse",
                             },
                         ],
@@ -1376,6 +1386,7 @@ public class SessionListPageResponseTest : TestBase
                             new()
                             {
                                 Name = "example-mcp",
+                                Skills = new BetaManagedAgentsMcpSkillsDisabled(),
                                 Url = "https://example-server.modelcontextprotocol.io/sse",
                             },
                         ],
@@ -1505,6 +1516,7 @@ public class SessionListPageResponseTest : TestBase
                             new()
                             {
                                 Name = "example-mcp",
+                                Skills = new BetaManagedAgentsMcpSkillsDisabled(),
                                 Url = "https://example-server.modelcontextprotocol.io/sse",
                             },
                         ],

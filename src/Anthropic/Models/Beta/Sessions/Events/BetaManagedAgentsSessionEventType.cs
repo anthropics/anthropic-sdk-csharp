@@ -52,6 +52,9 @@ public enum BetaManagedAgentsSessionEventType
     WorkflowRunError = 38,
     WorkflowRunPhaseStarted = 39,
     WorkflowRunPhaseEnded = 40,
+    AgentMcpSkillRead = 1285440736,
+    AgentMcpSkillReadResult = 174223786,
+    UserMcpSkillConfirmation = 1217274032,
 }
 
 sealed class BetaManagedAgentsSessionEventTypeConverter
@@ -119,6 +122,11 @@ sealed class BetaManagedAgentsSessionEventTypeConverter
             "workflow_run.phase_started" =>
                 BetaManagedAgentsSessionEventType.WorkflowRunPhaseStarted,
             "workflow_run.phase_ended" => BetaManagedAgentsSessionEventType.WorkflowRunPhaseEnded,
+            "agent.mcp_skill_read" => BetaManagedAgentsSessionEventType.AgentMcpSkillRead,
+            "agent.mcp_skill_read_result" =>
+                BetaManagedAgentsSessionEventType.AgentMcpSkillReadResult,
+            "user.mcp_skill_confirmation" =>
+                BetaManagedAgentsSessionEventType.UserMcpSkillConfirmation,
             _ => (BetaManagedAgentsSessionEventType)(-1),
         };
     }
@@ -192,6 +200,11 @@ sealed class BetaManagedAgentsSessionEventTypeConverter
                     "workflow_run.phase_started",
                 BetaManagedAgentsSessionEventType.WorkflowRunPhaseEnded =>
                     "workflow_run.phase_ended",
+                BetaManagedAgentsSessionEventType.AgentMcpSkillRead => "agent.mcp_skill_read",
+                BetaManagedAgentsSessionEventType.AgentMcpSkillReadResult =>
+                    "agent.mcp_skill_read_result",
+                BetaManagedAgentsSessionEventType.UserMcpSkillConfirmation =>
+                    "user.mcp_skill_confirmation",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

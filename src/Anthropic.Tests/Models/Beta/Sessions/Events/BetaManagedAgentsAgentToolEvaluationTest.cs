@@ -33,6 +33,22 @@ public class BetaManagedAgentsAgentToolEvaluationTest : TestBase
     }
 
     [Fact]
+    public void PreviouslyConfirmedValidationWorks()
+    {
+        BetaManagedAgentsAgentToolEvaluation value =
+            new BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed("confirmation_id");
+        value.Validate();
+    }
+
+    [Fact]
+    public void AskOnceValidationWorks()
+    {
+        BetaManagedAgentsAgentToolEvaluation value =
+            new BetaManagedAgentsAgentToolEvaluationAskOnce();
+        value.Validate();
+    }
+
+    [Fact]
     public void AlwaysAllowSerializationRoundtripWorks()
     {
         BetaManagedAgentsAgentToolEvaluation value =
@@ -76,6 +92,34 @@ public class BetaManagedAgentsAgentToolEvaluationTest : TestBase
     }
 
     [Fact]
+    public void PreviouslyConfirmedSerializationRoundtripWorks()
+    {
+        BetaManagedAgentsAgentToolEvaluation value =
+            new BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed("confirmation_id");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<BetaManagedAgentsAgentToolEvaluation>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void AskOnceSerializationRoundtripWorks()
+    {
+        BetaManagedAgentsAgentToolEvaluation value =
+            new BetaManagedAgentsAgentToolEvaluationAskOnce();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<BetaManagedAgentsAgentToolEvaluation>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
     public void AlwaysAllowTypeWorks()
     {
         BetaManagedAgentsAgentToolEvaluation value =
@@ -98,6 +142,25 @@ public class BetaManagedAgentsAgentToolEvaluationTest : TestBase
             new BetaManagedAgentsAgentAutoEvaluatedPermissionAllow()
         );
         Assert.Equal(BetaManagedAgentsAgentToolEvaluationType.Auto, value.Type.Value());
+    }
+
+    [Fact]
+    public void PreviouslyConfirmedTypeWorks()
+    {
+        BetaManagedAgentsAgentToolEvaluation value =
+            new BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed("confirmation_id");
+        Assert.Equal(
+            BetaManagedAgentsAgentToolEvaluationType.PreviouslyConfirmed,
+            value.Type.Value()
+        );
+    }
+
+    [Fact]
+    public void AskOnceTypeWorks()
+    {
+        BetaManagedAgentsAgentToolEvaluation value =
+            new BetaManagedAgentsAgentToolEvaluationAskOnce();
+        Assert.Equal(BetaManagedAgentsAgentToolEvaluationType.AskOnce, value.Type.Value());
     }
 
     [Fact]
@@ -133,6 +196,8 @@ public class BetaManagedAgentsAgentToolEvaluationTypeTest : TestBase
     [InlineData(BetaManagedAgentsAgentToolEvaluationType.AlwaysAllow)]
     [InlineData(BetaManagedAgentsAgentToolEvaluationType.AlwaysAsk)]
     [InlineData(BetaManagedAgentsAgentToolEvaluationType.Auto)]
+    [InlineData(BetaManagedAgentsAgentToolEvaluationType.PreviouslyConfirmed)]
+    [InlineData(BetaManagedAgentsAgentToolEvaluationType.AskOnce)]
     public void Validation_Works(BetaManagedAgentsAgentToolEvaluationType rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -155,6 +220,12 @@ public class BetaManagedAgentsAgentToolEvaluationTypeTest : TestBase
     [InlineData(BetaManagedAgentsAgentToolEvaluationType.AlwaysAllow, 0, "always_allow")]
     [InlineData(BetaManagedAgentsAgentToolEvaluationType.AlwaysAsk, 1, "always_ask")]
     [InlineData(BetaManagedAgentsAgentToolEvaluationType.Auto, 2, "auto")]
+    [InlineData(
+        BetaManagedAgentsAgentToolEvaluationType.PreviouslyConfirmed,
+        1446883774,
+        "previously_confirmed"
+    )]
+    [InlineData(BetaManagedAgentsAgentToolEvaluationType.AskOnce, 1276676502, "ask_once")]
     public void EnumMemberSerializationRoundtrip_Works(
         BetaManagedAgentsAgentToolEvaluationType rawValue,
         int number,

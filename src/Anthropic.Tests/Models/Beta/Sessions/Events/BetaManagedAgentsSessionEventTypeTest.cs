@@ -49,6 +49,9 @@ public class BetaManagedAgentsSessionEventTypeTest : TestBase
     [InlineData(BetaManagedAgentsSessionEventType.WorkflowRunError)]
     [InlineData(BetaManagedAgentsSessionEventType.WorkflowRunPhaseStarted)]
     [InlineData(BetaManagedAgentsSessionEventType.WorkflowRunPhaseEnded)]
+    [InlineData(BetaManagedAgentsSessionEventType.AgentMcpSkillRead)]
+    [InlineData(BetaManagedAgentsSessionEventType.AgentMcpSkillReadResult)]
+    [InlineData(BetaManagedAgentsSessionEventType.UserMcpSkillConfirmation)]
     public void Validation_Works(BetaManagedAgentsSessionEventType rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -201,6 +204,21 @@ public class BetaManagedAgentsSessionEventTypeTest : TestBase
         BetaManagedAgentsSessionEventType.WorkflowRunPhaseEnded,
         40,
         "workflow_run.phase_ended"
+    )]
+    [InlineData(
+        BetaManagedAgentsSessionEventType.AgentMcpSkillRead,
+        1285440736,
+        "agent.mcp_skill_read"
+    )]
+    [InlineData(
+        BetaManagedAgentsSessionEventType.AgentMcpSkillReadResult,
+        174223786,
+        "agent.mcp_skill_read_result"
+    )]
+    [InlineData(
+        BetaManagedAgentsSessionEventType.UserMcpSkillConfirmation,
+        1217274032,
+        "user.mcp_skill_confirmation"
     )]
     public void EnumMemberSerializationRoundtrip_Works(
         BetaManagedAgentsSessionEventType rawValue,

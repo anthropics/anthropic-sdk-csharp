@@ -22,6 +22,7 @@ public class BetaManagedAgentsSessionAgentTest : TestBase
                 new()
                 {
                     Name = "example-mcp",
+                    Skills = new Agents::BetaManagedAgentsMcpSkillsDisabled(),
                     Url = "https://example-server.modelcontextprotocol.io/sse",
                 },
             ],
@@ -69,6 +70,7 @@ public class BetaManagedAgentsSessionAgentTest : TestBase
             new()
             {
                 Name = "example-mcp",
+                Skills = new Agents::BetaManagedAgentsMcpSkillsDisabled(),
                 Url = "https://example-server.modelcontextprotocol.io/sse",
             },
         ];
@@ -145,6 +147,7 @@ public class BetaManagedAgentsSessionAgentTest : TestBase
                 new()
                 {
                     Name = "example-mcp",
+                    Skills = new Agents::BetaManagedAgentsMcpSkillsDisabled(),
                     Url = "https://example-server.modelcontextprotocol.io/sse",
                 },
             ],
@@ -205,6 +208,7 @@ public class BetaManagedAgentsSessionAgentTest : TestBase
                 new()
                 {
                     Name = "example-mcp",
+                    Skills = new Agents::BetaManagedAgentsMcpSkillsDisabled(),
                     Url = "https://example-server.modelcontextprotocol.io/sse",
                 },
             ],
@@ -259,6 +263,7 @@ public class BetaManagedAgentsSessionAgentTest : TestBase
             new()
             {
                 Name = "example-mcp",
+                Skills = new Agents::BetaManagedAgentsMcpSkillsDisabled(),
                 Url = "https://example-server.modelcontextprotocol.io/sse",
             },
         ];
@@ -335,6 +340,7 @@ public class BetaManagedAgentsSessionAgentTest : TestBase
                 new()
                 {
                     Name = "example-mcp",
+                    Skills = new Agents::BetaManagedAgentsMcpSkillsDisabled(),
                     Url = "https://example-server.modelcontextprotocol.io/sse",
                 },
             ],
@@ -389,6 +395,7 @@ public class BetaManagedAgentsSessionAgentTest : TestBase
                 new()
                 {
                     Name = "example-mcp",
+                    Skills = new Agents::BetaManagedAgentsMcpSkillsDisabled(),
                     Url = "https://example-server.modelcontextprotocol.io/sse",
                 },
             ],
