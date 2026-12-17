@@ -1038,7 +1038,9 @@ public static class AnthropicBetaClientExtensions
                                 _ => new(
                                     JsonSerializer.Serialize(
                                         frc.Result,
-                                        AIJsonUtilities.DefaultOptions.GetTypeInfo(typeof(object))
+                                        AnthropicClientExtensions.ToolResultJsonOptions.GetTypeInfo(
+                                            typeof(object)
+                                        )
                                     )
                                 ),
                             };
@@ -1201,7 +1203,7 @@ public static class AnthropicBetaClientExtensions
                                                     {
                                                         Text = JsonSerializer.Serialize(
                                                             ac,
-                                                            AIJsonUtilities.DefaultOptions.GetTypeInfo(
+                                                            AnthropicClientExtensions.ToolResultJsonOptions.GetTypeInfo(
                                                                 typeof(object)
                                                             )
                                                         ),
