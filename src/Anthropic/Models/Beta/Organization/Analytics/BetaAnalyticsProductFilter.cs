@@ -15,7 +15,9 @@ namespace Anthropic.Models.Beta.Organization.Analytics;
 /// account. Some of that work is reported under `claude_code` instead, including
 /// work from before the organization's reports began to show `claude_meetings`.
 /// Other Claude Meetings usage, such as Claude using a member's connectors in a meeting,
-/// is reported as a member's own usage and not under `claude_meetings`.
+/// is reported as a member's own usage and not under `claude_meetings`. `science`
+/// is Claude Science. Use of the Claude Science plugin in chat and Cowork can be
+/// reported under `chat`, `cowork`, or `chat_cowork_unified` instead.
 /// </summary>
 [JsonConverter(typeof(BetaAnalyticsProductFilterConverter))]
 public enum BetaAnalyticsProductFilter
@@ -29,6 +31,7 @@ public enum BetaAnalyticsProductFilter
     ClaudeMeetings = 141621654,
     Cowork = 6,
     OfficeAgent = 7,
+    Science = 123710389,
 }
 
 sealed class BetaAnalyticsProductFilterConverter : JsonConverter<BetaAnalyticsProductFilter>
@@ -50,6 +53,7 @@ sealed class BetaAnalyticsProductFilterConverter : JsonConverter<BetaAnalyticsPr
             "claude_meetings" => BetaAnalyticsProductFilter.ClaudeMeetings,
             "cowork" => BetaAnalyticsProductFilter.Cowork,
             "office_agent" => BetaAnalyticsProductFilter.OfficeAgent,
+            "science" => BetaAnalyticsProductFilter.Science,
             _ => (BetaAnalyticsProductFilter)(-1),
         };
     }
@@ -73,6 +77,7 @@ sealed class BetaAnalyticsProductFilterConverter : JsonConverter<BetaAnalyticsPr
                 BetaAnalyticsProductFilter.ClaudeMeetings => "claude_meetings",
                 BetaAnalyticsProductFilter.Cowork => "cowork",
                 BetaAnalyticsProductFilter.OfficeAgent => "office_agent",
+                BetaAnalyticsProductFilter.Science => "science",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

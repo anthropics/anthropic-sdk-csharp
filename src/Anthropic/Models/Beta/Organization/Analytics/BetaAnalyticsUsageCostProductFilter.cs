@@ -15,7 +15,9 @@ namespace Anthropic.Models.Beta.Organization.Analytics;
 /// account. Some of that work is reported under `claude_code` instead, including
 /// work from before the organization's reports began to show `claude_meetings`.
 /// Other Claude Meetings usage, such as Claude using a member's connectors in a meeting,
-/// is reported as a member's own usage and not under `claude_meetings`.
+/// is reported as a member's own usage and not under `claude_meetings`. `science`
+/// is Claude Science. Use of the Claude Science plugin in chat and Cowork can be
+/// reported under `chat`, `cowork`, or `chat_cowork_unified` instead.
 /// </summary>
 [JsonConverter(typeof(BetaAnalyticsUsageCostProductFilterConverter))]
 public enum BetaAnalyticsUsageCostProductFilter
@@ -33,6 +35,7 @@ public enum BetaAnalyticsUsageCostProductFilter
     MessageBatchesApi = 9,
     MessagesApi = 10,
     OfficeAgent = 11,
+    Science = 123710389,
 }
 
 sealed class BetaAnalyticsUsageCostProductFilterConverter
@@ -59,6 +62,7 @@ sealed class BetaAnalyticsUsageCostProductFilterConverter
             "message_batches_api" => BetaAnalyticsUsageCostProductFilter.MessageBatchesApi,
             "messages_api" => BetaAnalyticsUsageCostProductFilter.MessagesApi,
             "office_agent" => BetaAnalyticsUsageCostProductFilter.OfficeAgent,
+            "science" => BetaAnalyticsUsageCostProductFilter.Science,
             _ => (BetaAnalyticsUsageCostProductFilter)(-1),
         };
     }
@@ -86,6 +90,7 @@ sealed class BetaAnalyticsUsageCostProductFilterConverter
                 BetaAnalyticsUsageCostProductFilter.MessageBatchesApi => "message_batches_api",
                 BetaAnalyticsUsageCostProductFilter.MessagesApi => "messages_api",
                 BetaAnalyticsUsageCostProductFilter.OfficeAgent => "office_agent",
+                BetaAnalyticsUsageCostProductFilter.Science => "science",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

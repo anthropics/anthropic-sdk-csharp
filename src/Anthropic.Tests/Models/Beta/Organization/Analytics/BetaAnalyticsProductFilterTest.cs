@@ -17,6 +17,7 @@ public class BetaAnalyticsProductFilterTest : TestBase
     [InlineData(BetaAnalyticsProductFilter.ClaudeMeetings)]
     [InlineData(BetaAnalyticsProductFilter.Cowork)]
     [InlineData(BetaAnalyticsProductFilter.OfficeAgent)]
+    [InlineData(BetaAnalyticsProductFilter.Science)]
     public void Validation_Works(BetaAnalyticsProductFilter rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -46,6 +47,7 @@ public class BetaAnalyticsProductFilterTest : TestBase
     [InlineData(BetaAnalyticsProductFilter.ClaudeMeetings, 141621654, "claude_meetings")]
     [InlineData(BetaAnalyticsProductFilter.Cowork, 6, "cowork")]
     [InlineData(BetaAnalyticsProductFilter.OfficeAgent, 7, "office_agent")]
+    [InlineData(BetaAnalyticsProductFilter.Science, 123710389, "science")]
     public void EnumMemberSerializationRoundtrip_Works(
         BetaAnalyticsProductFilter rawValue,
         int number,
