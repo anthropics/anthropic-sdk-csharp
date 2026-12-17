@@ -177,7 +177,7 @@ public record class BetaRequestMcpToolResultBlockParamContent : ModelBase
     }
 
     public BetaRequestMcpToolResultBlockParamContent(
-        IReadOnlyList<BetaTextBlockParam> value,
+        IReadOnlyList<BetaMcpToolResultContentParam> value,
         JsonElement? element = null
     )
     {
@@ -213,24 +213,24 @@ public record class BetaRequestMcpToolResultBlockParamContent : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="List{T}"/> where <c>T</c> is a <c>BetaTextBlockParam</c>.
+    /// type <see cref="List{T}"/> where <c>T</c> is a <c>BetaMcpToolResultContentParam</c>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaMcpToolResultBlockParam(out var value)) {
-    ///     // `value` is of type `IReadOnlyList&lt;BetaTextBlockParam&gt;`
+    ///     // `value` is of type `IReadOnlyList&lt;BetaMcpToolResultContentParam&gt;`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaMcpToolResultBlockParam(
-        [NotNullWhen(true)] out IReadOnlyList<BetaTextBlockParam>? value
+        [NotNullWhen(true)] out IReadOnlyList<BetaMcpToolResultContentParam>? value
     )
     {
-        value = this.Value as IReadOnlyList<BetaTextBlockParam>;
+        value = this.Value as IReadOnlyList<BetaMcpToolResultContentParam>;
         return value != null;
     }
 
@@ -249,14 +249,16 @@ public record class BetaRequestMcpToolResultBlockParamContent : ModelBase
     /// <code>
     /// instance.Switch(
     ///     (string value) =&gt; {...},
-    ///     (IReadOnlyList&lt;BetaTextBlockParam&gt; value) =&gt; {...}
+    ///     (IReadOnlyList&lt;BetaMcpToolResultContentParam&gt; value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
     public void Switch(
         System::Action<string> @string,
-        System::Action<IReadOnlyList<BetaTextBlockParam>> betaMcpToolResultBlockParamContent
+        System::Action<
+            IReadOnlyList<BetaMcpToolResultContentParam>
+        > betaMcpToolResultBlockParamContent
     )
     {
         switch (this.Value)
@@ -264,7 +266,7 @@ public record class BetaRequestMcpToolResultBlockParamContent : ModelBase
             case string value:
                 @string(value);
                 break;
-            case IReadOnlyList<BetaTextBlockParam> value:
+            case IReadOnlyList<BetaMcpToolResultContentParam> value:
                 betaMcpToolResultBlockParamContent(value);
                 break;
             default:
@@ -290,20 +292,24 @@ public record class BetaRequestMcpToolResultBlockParamContent : ModelBase
     /// <code>
     /// var result = instance.Match(
     ///     (string value) =&gt; {...},
-    ///     (IReadOnlyList&lt;BetaTextBlockParam&gt; value) =&gt; {...}
+    ///     (IReadOnlyList&lt;BetaMcpToolResultContentParam&gt; value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
     public T Match<T>(
         System::Func<string, T> @string,
-        System::Func<IReadOnlyList<BetaTextBlockParam>, T> betaMcpToolResultBlockParamContent
+        System::Func<
+            IReadOnlyList<BetaMcpToolResultContentParam>,
+            T
+        > betaMcpToolResultBlockParamContent
     )
     {
         return this.Value switch
         {
             string value => @string(value),
-            IReadOnlyList<BetaTextBlockParam> value => betaMcpToolResultBlockParamContent(value),
+            IReadOnlyList<BetaMcpToolResultContentParam> value =>
+                betaMcpToolResultBlockParamContent(value),
             _ => throw new AnthropicInvalidDataException(
                 "Data did not match any variant of BetaRequestMcpToolResultBlockParamContent"
             ),
@@ -314,8 +320,8 @@ public record class BetaRequestMcpToolResultBlockParamContent : ModelBase
         new(value);
 
     public static implicit operator BetaRequestMcpToolResultBlockParamContent(
-        List<BetaTextBlockParam> value
-    ) => new((IReadOnlyList<BetaTextBlockParam>)value);
+        List<BetaMcpToolResultContentParam> value
+    ) => new((IReadOnlyList<BetaMcpToolResultContentParam>)value);
 
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
@@ -373,7 +379,7 @@ public record class BetaRequestMcpToolResultBlockParamContent : ModelBase
         return this.Value switch
         {
             string _ => 0,
-            IReadOnlyList<BetaTextBlockParam> _ => 1,
+            IReadOnlyList<BetaMcpToolResultContentParam> _ => 1,
             _ => -1,
         };
     }
@@ -404,16 +410,12 @@ sealed class BetaRequestMcpToolResultBlockParamContentConverter
 
         try
         {
-            var deserialized = JsonSerializer.Deserialize<List<BetaTextBlockParam>>(
+            var deserialized = JsonSerializer.Deserialize<List<BetaMcpToolResultContentParam>>(
                 element,
                 options
             );
             if (deserialized != null)
             {
-                foreach (var item in deserialized)
-                {
-                    item.Validate();
-                }
                 return new(deserialized, element);
             }
         }

@@ -268,22 +268,24 @@ public class BetaRequestMcpToolResultBlockParamContentTest : TestBase
     {
         BetaRequestMcpToolResultBlockParamContent value = new(
             [
-                new BetaTextBlockParam()
-                {
-                    Text = "x",
-                    CacheControl = new() { Ttl = Ttl.Ttl5m },
-                    Citations =
-                    [
-                        new BetaCitationCharLocationParam()
-                        {
-                            CitedText = "The grass is green. The sky is blue.",
-                            DocumentIndex = 0,
-                            DocumentTitle = "x",
-                            EndCharIndex = 0,
-                            StartCharIndex = 0,
-                        },
-                    ],
-                },
+                new BetaMcpToolResultContentParam(
+                    new BetaTextBlockParam()
+                    {
+                        Text = "x",
+                        CacheControl = new() { Ttl = Ttl.Ttl5m },
+                        Citations =
+                        [
+                            new BetaCitationCharLocationParam()
+                            {
+                                CitedText = "The grass is green. The sky is blue.",
+                                DocumentIndex = 0,
+                                DocumentTitle = "x",
+                                EndCharIndex = 0,
+                                StartCharIndex = 0,
+                            },
+                        ],
+                    }
+                ),
             ]
         );
         value.Validate();
@@ -307,22 +309,24 @@ public class BetaRequestMcpToolResultBlockParamContentTest : TestBase
     {
         BetaRequestMcpToolResultBlockParamContent value = new(
             [
-                new BetaTextBlockParam()
-                {
-                    Text = "x",
-                    CacheControl = new() { Ttl = Ttl.Ttl5m },
-                    Citations =
-                    [
-                        new BetaCitationCharLocationParam()
-                        {
-                            CitedText = "The grass is green. The sky is blue.",
-                            DocumentIndex = 0,
-                            DocumentTitle = "x",
-                            EndCharIndex = 0,
-                            StartCharIndex = 0,
-                        },
-                    ],
-                },
+                new BetaMcpToolResultContentParam(
+                    new BetaTextBlockParam()
+                    {
+                        Text = "x",
+                        CacheControl = new() { Ttl = Ttl.Ttl5m },
+                        Citations =
+                        [
+                            new BetaCitationCharLocationParam()
+                            {
+                                CitedText = "The grass is green. The sky is blue.",
+                                DocumentIndex = 0,
+                                DocumentTitle = "x",
+                                EndCharIndex = 0,
+                                StartCharIndex = 0,
+                            },
+                        ],
+                    }
+                ),
             ]
         );
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);

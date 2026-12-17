@@ -735,6 +735,8 @@ src/Anthropic.Tests/Models/Beta/Messages/BetaInputTransformationTest.cs
 src/Anthropic.Tests/Models/Beta/Messages/BetaMcpToolTest.cs
 src/Anthropic.Tests/Models/Beta/Messages/BetaMcpToolListingBlockTest.cs
 src/Anthropic.Tests/Models/Beta/Messages/BetaMcpToolResultBlockTest.cs
+src/Anthropic.Tests/Models/Beta/Messages/BetaMcpToolResultContentTest.cs
+src/Anthropic.Tests/Models/Beta/Messages/BetaMcpToolResultImageBlockTest.cs
 src/Anthropic.Tests/Models/Beta/Messages/BetaMcpToolUseBlockTest.cs
 src/Anthropic.Tests/Models/Beta/Messages/BetaMemoryTool20250818CommandTest.cs
 src/Anthropic.Tests/Models/Beta/Messages/BetaMemoryTool20250818CreateCommandTest.cs

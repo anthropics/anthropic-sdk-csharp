@@ -129,7 +129,7 @@ public record class BetaMcpToolResultBlockContent : ModelBase
     }
 
     public BetaMcpToolResultBlockContent(
-        IReadOnlyList<BetaTextBlock> value,
+        IReadOnlyList<BetaMcpToolResultContent> value,
         JsonElement? element = null
     )
     {
@@ -165,24 +165,24 @@ public record class BetaMcpToolResultBlockContent : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="List{T}"/> where <c>T</c> is a <c>BetaTextBlock</c>.
+    /// type <see cref="List{T}"/> where <c>T</c> is a <c>BetaMcpToolResultContent</c>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
     /// if (instance.TryPickBetaMcpToolResultBlock(out var value)) {
-    ///     // `value` is of type `IReadOnlyList&lt;BetaTextBlock&gt;`
+    ///     // `value` is of type `IReadOnlyList&lt;BetaMcpToolResultContent&gt;`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
     public bool TryPickBetaMcpToolResultBlock(
-        [NotNullWhen(true)] out IReadOnlyList<BetaTextBlock>? value
+        [NotNullWhen(true)] out IReadOnlyList<BetaMcpToolResultContent>? value
     )
     {
-        value = this.Value as IReadOnlyList<BetaTextBlock>;
+        value = this.Value as IReadOnlyList<BetaMcpToolResultContent>;
         return value != null;
     }
 
@@ -201,14 +201,14 @@ public record class BetaMcpToolResultBlockContent : ModelBase
     /// <code>
     /// instance.Switch(
     ///     (string value) =&gt; {...},
-    ///     (IReadOnlyList&lt;BetaTextBlock&gt; value) =&gt; {...}
+    ///     (IReadOnlyList&lt;BetaMcpToolResultContent&gt; value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
     public void Switch(
         System::Action<string> @string,
-        System::Action<IReadOnlyList<BetaTextBlock>> betaMcpToolResultBlockContent
+        System::Action<IReadOnlyList<BetaMcpToolResultContent>> betaMcpToolResultBlockContent
     )
     {
         switch (this.Value)
@@ -216,7 +216,7 @@ public record class BetaMcpToolResultBlockContent : ModelBase
             case string value:
                 @string(value);
                 break;
-            case IReadOnlyList<BetaTextBlock> value:
+            case IReadOnlyList<BetaMcpToolResultContent> value:
                 betaMcpToolResultBlockContent(value);
                 break;
             default:
@@ -242,20 +242,20 @@ public record class BetaMcpToolResultBlockContent : ModelBase
     /// <code>
     /// var result = instance.Match(
     ///     (string value) =&gt; {...},
-    ///     (IReadOnlyList&lt;BetaTextBlock&gt; value) =&gt; {...}
+    ///     (IReadOnlyList&lt;BetaMcpToolResultContent&gt; value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
     public T Match<T>(
         System::Func<string, T> @string,
-        System::Func<IReadOnlyList<BetaTextBlock>, T> betaMcpToolResultBlockContent
+        System::Func<IReadOnlyList<BetaMcpToolResultContent>, T> betaMcpToolResultBlockContent
     )
     {
         return this.Value switch
         {
             string value => @string(value),
-            IReadOnlyList<BetaTextBlock> value => betaMcpToolResultBlockContent(value),
+            IReadOnlyList<BetaMcpToolResultContent> value => betaMcpToolResultBlockContent(value),
             _ => throw new AnthropicInvalidDataException(
                 "Data did not match any variant of BetaMcpToolResultBlockContent"
             ),
@@ -264,8 +264,9 @@ public record class BetaMcpToolResultBlockContent : ModelBase
 
     public static implicit operator BetaMcpToolResultBlockContent(string value) => new(value);
 
-    public static implicit operator BetaMcpToolResultBlockContent(List<BetaTextBlock> value) =>
-        new((IReadOnlyList<BetaTextBlock>)value);
+    public static implicit operator BetaMcpToolResultBlockContent(
+        List<BetaMcpToolResultContent> value
+    ) => new((IReadOnlyList<BetaMcpToolResultContent>)value);
 
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
@@ -323,7 +324,7 @@ public record class BetaMcpToolResultBlockContent : ModelBase
         return this.Value switch
         {
             string _ => 0,
-            IReadOnlyList<BetaTextBlock> _ => 1,
+            IReadOnlyList<BetaMcpToolResultContent> _ => 1,
             _ => -1,
         };
     }
@@ -353,13 +354,12 @@ sealed class BetaMcpToolResultBlockContentConverter : JsonConverter<BetaMcpToolR
 
         try
         {
-            var deserialized = JsonSerializer.Deserialize<List<BetaTextBlock>>(element, options);
+            var deserialized = JsonSerializer.Deserialize<List<BetaMcpToolResultContent>>(
+                element,
+                options
+            );
             if (deserialized != null)
             {
-                foreach (var item in deserialized)
-                {
-                    item.Validate();
-                }
                 return new(deserialized, element);
             }
         }
