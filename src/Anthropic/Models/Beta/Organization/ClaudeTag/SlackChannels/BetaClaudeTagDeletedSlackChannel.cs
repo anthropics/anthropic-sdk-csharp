@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -22,6 +23,7 @@ public sealed record class BetaClaudeTagDeletedSlackChannel : JsonModel
     /// <summary>
     /// The removed channel's identifier.
     /// </summary>
+    [Obsolete("Use `slack_channel_id` instead. It always has the same value as `id`.")]
     public required string ID
     {
         get
@@ -30,6 +32,19 @@ public sealed record class BetaClaudeTagDeletedSlackChannel : JsonModel
             return this._rawData.GetNotNullClass<string>("id");
         }
         init { this._rawData.Set("id", value); }
+    }
+
+    /// <summary>
+    /// The removed channel's identifier, starting with `slch_`.
+    /// </summary>
+    public required string SlackChannelID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("slack_channel_id");
+        }
+        init { this._rawData.Set("slack_channel_id", value); }
     }
 
     public JsonElement Type
@@ -46,6 +61,7 @@ public sealed record class BetaClaudeTagDeletedSlackChannel : JsonModel
     public override void Validate()
     {
         _ = this.ID;
+        _ = this.SlackChannelID;
         if (
             !JsonElement.DeepEquals(
                 this.Type,
@@ -57,6 +73,7 @@ public sealed record class BetaClaudeTagDeletedSlackChannel : JsonModel
         }
     }
 
+    [Obsolete("Required properties are deprecated: id")]
     public BetaClaudeTagDeletedSlackChannel()
     {
         this.Type = JsonSerializer.SerializeToElement("slack_channel_deleted");
@@ -64,12 +81,14 @@ public sealed record class BetaClaudeTagDeletedSlackChannel : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
+    [Obsolete("Required properties are deprecated: id")]
     public BetaClaudeTagDeletedSlackChannel(
         BetaClaudeTagDeletedSlackChannel betaClaudeTagDeletedSlackChannel
     )
         : base(betaClaudeTagDeletedSlackChannel) { }
 #pragma warning restore CS8618
 
+    [Obsolete("Required properties are deprecated: id")]
     public BetaClaudeTagDeletedSlackChannel(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
@@ -78,6 +97,7 @@ public sealed record class BetaClaudeTagDeletedSlackChannel : JsonModel
     }
 
 #pragma warning disable CS8618
+    [Obsolete("Required properties are deprecated: id")]
     [SetsRequiredMembers]
     BetaClaudeTagDeletedSlackChannel(FrozenDictionary<string, JsonElement> rawData)
     {
@@ -91,13 +111,6 @@ public sealed record class BetaClaudeTagDeletedSlackChannel : JsonModel
     )
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
-
-    [SetsRequiredMembers]
-    public BetaClaudeTagDeletedSlackChannel(string id)
-        : this()
-    {
-        this.ID = id;
     }
 }
 

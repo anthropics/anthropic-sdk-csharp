@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -22,6 +23,7 @@ public sealed record class BetaClaudeTagDeletedBundleTarget : JsonModel
     /// <summary>
     /// The identifier the Bundle Target had.
     /// </summary>
+    [Obsolete("Use `bundle_target_id` instead. It always has the same value as `id`.")]
     public required string ID
     {
         get
@@ -30,6 +32,19 @@ public sealed record class BetaClaudeTagDeletedBundleTarget : JsonModel
             return this._rawData.GetNotNullClass<string>("id");
         }
         init { this._rawData.Set("id", value); }
+    }
+
+    /// <summary>
+    /// The identifier the Bundle Target had.
+    /// </summary>
+    public required string BundleTargetID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("bundle_target_id");
+        }
+        init { this._rawData.Set("bundle_target_id", value); }
     }
 
     public JsonElement Type
@@ -46,6 +61,7 @@ public sealed record class BetaClaudeTagDeletedBundleTarget : JsonModel
     public override void Validate()
     {
         _ = this.ID;
+        _ = this.BundleTargetID;
         if (
             !JsonElement.DeepEquals(
                 this.Type,
@@ -57,6 +73,7 @@ public sealed record class BetaClaudeTagDeletedBundleTarget : JsonModel
         }
     }
 
+    [Obsolete("Required properties are deprecated: id")]
     public BetaClaudeTagDeletedBundleTarget()
     {
         this.Type = JsonSerializer.SerializeToElement("bundle_target_deleted");
@@ -64,12 +81,14 @@ public sealed record class BetaClaudeTagDeletedBundleTarget : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
+    [Obsolete("Required properties are deprecated: id")]
     public BetaClaudeTagDeletedBundleTarget(
         BetaClaudeTagDeletedBundleTarget betaClaudeTagDeletedBundleTarget
     )
         : base(betaClaudeTagDeletedBundleTarget) { }
 #pragma warning restore CS8618
 
+    [Obsolete("Required properties are deprecated: id")]
     public BetaClaudeTagDeletedBundleTarget(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
@@ -78,6 +97,7 @@ public sealed record class BetaClaudeTagDeletedBundleTarget : JsonModel
     }
 
 #pragma warning disable CS8618
+    [Obsolete("Required properties are deprecated: id")]
     [SetsRequiredMembers]
     BetaClaudeTagDeletedBundleTarget(FrozenDictionary<string, JsonElement> rawData)
     {
@@ -91,13 +111,6 @@ public sealed record class BetaClaudeTagDeletedBundleTarget : JsonModel
     )
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
-
-    [SetsRequiredMembers]
-    public BetaClaudeTagDeletedBundleTarget(string id)
-        : this()
-    {
-        this.ID = id;
     }
 }
 
