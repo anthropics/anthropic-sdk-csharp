@@ -88,6 +88,7 @@ public interface IMessageService
     /// <exception cref="AnthropicContractSpendLimitReachedException"/>
     /// <exception cref="AnthropicEnforcedSpendLimitReachedException"/>
     /// <exception cref="AnthropicRampLimitExceededException"/>
+    /// <exception cref="AnthropicSchemaCompilationRateLimitExceededException"/>
     /// <exception cref="AnthropicCmekKeyUnreachableException"/>
     /// <exception cref="AnthropicStorageNotReadyException"/>
     /// <exception cref="AnthropicCompactionUnavailableException"/>
@@ -149,6 +150,7 @@ public interface IMessageService
     /// <exception cref="AnthropicContractSpendLimitReachedException"/>
     /// <exception cref="AnthropicEnforcedSpendLimitReachedException"/>
     /// <exception cref="AnthropicRampLimitExceededException"/>
+    /// <exception cref="AnthropicSchemaCompilationRateLimitExceededException"/>
     /// <exception cref="AnthropicCmekKeyUnreachableException"/>
     /// <exception cref="AnthropicStorageNotReadyException"/>
     /// <exception cref="AnthropicCompactionUnavailableException"/>

@@ -335,6 +335,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void SchemaCompilationRateLimitExceededValidationWorks()
+    {
+        ErrorDetails value = new SchemaCompilationRateLimitExceededErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
     public void CmekKeyUnreachableValidationWorks()
     {
         ErrorDetails value = new CmekKeyUnreachableErrorDetails();
@@ -1971,6 +1978,19 @@ public class ErrorDetailsTest : TestBase
     public void RampLimitExceededSerializationRoundtripWorks()
     {
         ErrorDetails value = new RampLimitExceededErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void SchemaCompilationRateLimitExceededSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new SchemaCompilationRateLimitExceededErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -4349,6 +4369,16 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void SchemaCompilationRateLimitExceededErrorCodeWorks()
+    {
+        ErrorDetails value = new SchemaCompilationRateLimitExceededErrorDetails();
+        Assert.Equal(
+            ErrorDetailsErrorCode.SchemaCompilationRateLimitExceeded,
+            value.ErrorCode.Value()
+        );
+    }
+
+    [Fact]
     public void CmekKeyUnreachableErrorCodeWorks()
     {
         ErrorDetails value = new CmekKeyUnreachableErrorDetails();
@@ -5626,6 +5656,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.ContractSpendLimitReached)]
     [InlineData(ErrorDetailsErrorCode.EnforcedSpendLimitReached)]
     [InlineData(ErrorDetailsErrorCode.RampLimitExceeded)]
+    [InlineData(ErrorDetailsErrorCode.SchemaCompilationRateLimitExceeded)]
     [InlineData(ErrorDetailsErrorCode.CmekKeyUnreachable)]
     [InlineData(ErrorDetailsErrorCode.StorageNotReady)]
     [InlineData(ErrorDetailsErrorCode.CompactionUnavailable)]
@@ -5913,6 +5944,11 @@ public class ErrorDetailsErrorCodeTest : TestBase
         "enforced_spend_limit_reached"
     )]
     [InlineData(ErrorDetailsErrorCode.RampLimitExceeded, 32, "ramp_limit_exceeded")]
+    [InlineData(
+        ErrorDetailsErrorCode.SchemaCompilationRateLimitExceeded,
+        1923338202,
+        "schema_compilation_rate_limit_exceeded"
+    )]
     [InlineData(ErrorDetailsErrorCode.CmekKeyUnreachable, 33, "cmek_key_unreachable")]
     [InlineData(ErrorDetailsErrorCode.StorageNotReady, 534107173, "storage_not_ready")]
     [InlineData(ErrorDetailsErrorCode.CompactionUnavailable, 34, "compaction_unavailable")]

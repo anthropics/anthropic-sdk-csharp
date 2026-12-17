@@ -1693,6 +1693,15 @@ public class AnthropicExceptionFactory
                 WorkspaceID = response?.WorkspaceID,
                 RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
+        [(429, "schema_compilation_rate_limit_exceeded")] = (statusCode, responseBody, response) =>
+            new AnthropicSchemaCompilationRateLimitExceededException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
         [(503, "authorization_check_unavailable")] = (statusCode, responseBody, response) =>
             new AnthropicBetaAuthorizationCheckUnavailableException()
             {
