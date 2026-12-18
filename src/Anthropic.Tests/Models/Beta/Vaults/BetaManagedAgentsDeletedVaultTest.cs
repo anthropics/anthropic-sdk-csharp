@@ -9,19 +9,29 @@ public class BetaManagedAgentsDeletedVaultTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new BetaManagedAgentsDeletedVault { ID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
+        var model = new BetaManagedAgentsDeletedVault
+        {
+            ID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+            VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+        };
 
         string expectedID = "vlt_011CZkZDLs7fYzm1hXNPeRjv";
         JsonElement expectedType = JsonSerializer.SerializeToElement("vault_deleted");
+        string expectedVaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv";
 
         Assert.Equal(expectedID, model.ID);
         Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
+        Assert.Equal(expectedVaultID, model.VaultID);
     }
 
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new BetaManagedAgentsDeletedVault { ID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
+        var model = new BetaManagedAgentsDeletedVault
+        {
+            ID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+            VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+        };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<BetaManagedAgentsDeletedVault>(
@@ -35,7 +45,11 @@ public class BetaManagedAgentsDeletedVaultTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new BetaManagedAgentsDeletedVault { ID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
+        var model = new BetaManagedAgentsDeletedVault
+        {
+            ID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+            VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+        };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<BetaManagedAgentsDeletedVault>(
@@ -46,15 +60,21 @@ public class BetaManagedAgentsDeletedVaultTest : TestBase
 
         string expectedID = "vlt_011CZkZDLs7fYzm1hXNPeRjv";
         JsonElement expectedType = JsonSerializer.SerializeToElement("vault_deleted");
+        string expectedVaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv";
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));
+        Assert.Equal(expectedVaultID, deserialized.VaultID);
     }
 
     [Fact]
     public void Validation_Works()
     {
-        var model = new BetaManagedAgentsDeletedVault { ID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
+        var model = new BetaManagedAgentsDeletedVault
+        {
+            ID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+            VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+        };
 
         model.Validate();
     }
@@ -62,7 +82,11 @@ public class BetaManagedAgentsDeletedVaultTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new BetaManagedAgentsDeletedVault { ID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
+        var model = new BetaManagedAgentsDeletedVault
+        {
+            ID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+            VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+        };
 
         BetaManagedAgentsDeletedVault copied = new(model);
 

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -19,6 +20,7 @@ namespace Anthropic.Models.Beta.Sessions.Resources;
 )]
 public sealed record class BetaManagedAgentsDeleteSessionResource : JsonModel
 {
+    [Obsolete("Use `session_resource_id` instead; `id` always has the same value.")]
     public required string ID
     {
         get
@@ -27,6 +29,19 @@ public sealed record class BetaManagedAgentsDeleteSessionResource : JsonModel
             return this._rawData.GetNotNullClass<string>("id");
         }
         init { this._rawData.Set("id", value); }
+    }
+
+    /// <summary>
+    /// ID of the deleted session resource.
+    /// </summary>
+    public required string SessionResourceID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("session_resource_id");
+        }
+        init { this._rawData.Set("session_resource_id", value); }
     }
 
     public JsonElement Type
@@ -43,6 +58,7 @@ public sealed record class BetaManagedAgentsDeleteSessionResource : JsonModel
     public override void Validate()
     {
         _ = this.ID;
+        _ = this.SessionResourceID;
         if (
             !JsonElement.DeepEquals(
                 this.Type,
@@ -54,6 +70,7 @@ public sealed record class BetaManagedAgentsDeleteSessionResource : JsonModel
         }
     }
 
+    [Obsolete("Required properties are deprecated: id")]
     public BetaManagedAgentsDeleteSessionResource()
     {
         this.Type = JsonSerializer.SerializeToElement("session_resource_deleted");
@@ -61,12 +78,14 @@ public sealed record class BetaManagedAgentsDeleteSessionResource : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
+    [Obsolete("Required properties are deprecated: id")]
     public BetaManagedAgentsDeleteSessionResource(
         BetaManagedAgentsDeleteSessionResource betaManagedAgentsDeleteSessionResource
     )
         : base(betaManagedAgentsDeleteSessionResource) { }
 #pragma warning restore CS8618
 
+    [Obsolete("Required properties are deprecated: id")]
     public BetaManagedAgentsDeleteSessionResource(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
@@ -75,6 +94,7 @@ public sealed record class BetaManagedAgentsDeleteSessionResource : JsonModel
     }
 
 #pragma warning disable CS8618
+    [Obsolete("Required properties are deprecated: id")]
     [SetsRequiredMembers]
     BetaManagedAgentsDeleteSessionResource(FrozenDictionary<string, JsonElement> rawData)
     {
@@ -88,13 +108,6 @@ public sealed record class BetaManagedAgentsDeleteSessionResource : JsonModel
     )
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
-
-    [SetsRequiredMembers]
-    public BetaManagedAgentsDeleteSessionResource(string id)
-        : this()
-    {
-        this.ID = id;
     }
 }
 

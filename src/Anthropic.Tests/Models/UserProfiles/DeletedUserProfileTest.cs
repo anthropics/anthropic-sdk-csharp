@@ -9,19 +9,29 @@ public class DeletedUserProfileTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new DeletedUserProfile { ID = "uprof_011CZkZCu8hGbp5mYRQgUmz9" };
+        var model = new DeletedUserProfile
+        {
+            ID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+            UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+        };
 
         string expectedID = "uprof_011CZkZCu8hGbp5mYRQgUmz9";
         JsonElement expectedType = JsonSerializer.SerializeToElement("user_profile_deleted");
+        string expectedUserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9";
 
         Assert.Equal(expectedID, model.ID);
         Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
+        Assert.Equal(expectedUserProfileID, model.UserProfileID);
     }
 
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new DeletedUserProfile { ID = "uprof_011CZkZCu8hGbp5mYRQgUmz9" };
+        var model = new DeletedUserProfile
+        {
+            ID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+            UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+        };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<DeletedUserProfile>(
@@ -35,7 +45,11 @@ public class DeletedUserProfileTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new DeletedUserProfile { ID = "uprof_011CZkZCu8hGbp5mYRQgUmz9" };
+        var model = new DeletedUserProfile
+        {
+            ID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+            UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+        };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<DeletedUserProfile>(
@@ -46,15 +60,21 @@ public class DeletedUserProfileTest : TestBase
 
         string expectedID = "uprof_011CZkZCu8hGbp5mYRQgUmz9";
         JsonElement expectedType = JsonSerializer.SerializeToElement("user_profile_deleted");
+        string expectedUserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9";
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));
+        Assert.Equal(expectedUserProfileID, deserialized.UserProfileID);
     }
 
     [Fact]
     public void Validation_Works()
     {
-        var model = new DeletedUserProfile { ID = "uprof_011CZkZCu8hGbp5mYRQgUmz9" };
+        var model = new DeletedUserProfile
+        {
+            ID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+            UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+        };
 
         model.Validate();
     }
@@ -62,7 +82,11 @@ public class DeletedUserProfileTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new DeletedUserProfile { ID = "uprof_011CZkZCu8hGbp5mYRQgUmz9" };
+        var model = new DeletedUserProfile
+        {
+            ID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+            UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+        };
 
         DeletedUserProfile copied = new(model);
 

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -14,6 +15,7 @@ public sealed record class DeletedUserProfile : JsonModel
     /// <summary>
     /// Identifier of the deleted user profile, prefixed `uprof_`.
     /// </summary>
+    [Obsolete("Use `user_profile_id` instead; `id` always has the same value.")]
     public required string ID
     {
         get
@@ -37,6 +39,19 @@ public sealed record class DeletedUserProfile : JsonModel
         init { this._rawData.Set("type", value); }
     }
 
+    /// <summary>
+    /// Identifier of the deleted user profile, prefixed `uprof_`.
+    /// </summary>
+    public required string UserProfileID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("user_profile_id");
+        }
+        init { this._rawData.Set("user_profile_id", value); }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -50,8 +65,10 @@ public sealed record class DeletedUserProfile : JsonModel
         {
             throw new AnthropicInvalidDataException("Invalid value given for constant");
         }
+        _ = this.UserProfileID;
     }
 
+    [Obsolete("Required properties are deprecated: id")]
     public DeletedUserProfile()
     {
         this.Type = JsonSerializer.SerializeToElement("user_profile_deleted");
@@ -59,10 +76,12 @@ public sealed record class DeletedUserProfile : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
+    [Obsolete("Required properties are deprecated: id")]
     public DeletedUserProfile(DeletedUserProfile deletedUserProfile)
         : base(deletedUserProfile) { }
 #pragma warning restore CS8618
 
+    [Obsolete("Required properties are deprecated: id")]
     public DeletedUserProfile(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
@@ -71,6 +90,7 @@ public sealed record class DeletedUserProfile : JsonModel
     }
 
 #pragma warning disable CS8618
+    [Obsolete("Required properties are deprecated: id")]
     [SetsRequiredMembers]
     DeletedUserProfile(FrozenDictionary<string, JsonElement> rawData)
     {
@@ -84,13 +104,6 @@ public sealed record class DeletedUserProfile : JsonModel
     )
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
-
-    [SetsRequiredMembers]
-    public DeletedUserProfile(string id)
-        : this()
-    {
-        this.ID = id;
     }
 }
 
