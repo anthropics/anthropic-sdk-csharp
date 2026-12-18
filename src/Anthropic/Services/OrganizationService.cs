@@ -50,6 +50,7 @@ public sealed class OrganizationService : IOrganizationService
         _plugins = new(() => new PluginService(client));
         _pluginMarketplaces = new(() => new PluginMarketplaceService(client));
         _telemetryDestinations = new(() => new TelemetryDestinationService(client));
+        _academy = new(() => new AcademyService(client));
     }
 
     readonly Lazy<IApiKeyService> _apiKeys;
@@ -148,6 +149,12 @@ public sealed class OrganizationService : IOrganizationService
         get { return _telemetryDestinations.Value; }
     }
 
+    readonly Lazy<IAcademyService> _academy;
+    public IAcademyService Academy
+    {
+        get { return _academy.Value; }
+    }
+
     /// <inheritdoc/>
     public async Task<OrganizationInfo> Retrieve(
         OrganizationRetrieveParams? parameters = null,
@@ -194,6 +201,7 @@ public sealed class OrganizationServiceWithRawResponse : IOrganizationServiceWit
         _plugins = new(() => new PluginServiceWithRawResponse(client));
         _pluginMarketplaces = new(() => new PluginMarketplaceServiceWithRawResponse(client));
         _telemetryDestinations = new(() => new TelemetryDestinationServiceWithRawResponse(client));
+        _academy = new(() => new AcademyServiceWithRawResponse(client));
     }
 
     readonly Lazy<IApiKeyServiceWithRawResponse> _apiKeys;
@@ -290,6 +298,12 @@ public sealed class OrganizationServiceWithRawResponse : IOrganizationServiceWit
     public ITelemetryDestinationServiceWithRawResponse TelemetryDestinations
     {
         get { return _telemetryDestinations.Value; }
+    }
+
+    readonly Lazy<IAcademyServiceWithRawResponse> _academy;
+    public IAcademyServiceWithRawResponse Academy
+    {
+        get { return _academy.Value; }
     }
 
     /// <inheritdoc/>

@@ -14,6 +14,7 @@ using Anthropic.Models.Beta.Environments.Work;
 using Anthropic.Models.Beta.MemoryStores.Memories;
 using Anthropic.Models.Beta.MemoryStores.MemoryVersions;
 using Anthropic.Models.Beta.Organization;
+using Anthropic.Models.Beta.Organization.Academy.Enrollments;
 using Anthropic.Models.Beta.Organization.Analytics.Cost;
 using Anthropic.Models.Beta.Organization.Analytics.Usage;
 using Anthropic.Models.Beta.Organization.ClaudeCode.ManagedSettings.Configuration;
@@ -37,6 +38,7 @@ using Anthropic.Models.Beta.Webhooks;
 using Anthropic.Models.Messages;
 using Anthropic.Models.Models;
 using Anthropic.Models.Organization;
+using Anthropic.Models.Organization.Academy.Enrollments;
 using Anthropic.Models.Organization.Analytics;
 using Anthropic.Models.Organization.ComplianceSettings;
 using Anthropic.Models.Organization.Federation.Issuers;
@@ -328,6 +330,10 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, TelemetryDestinationTestResultType>(),
             new ApiEnumConverter<string, TelemetryDestinationWorkspacesType>(),
             new ApiEnumConverter<string, TelemetryDestinationWorkspacesParamsType>(),
+            new ApiEnumConverter<string, AcademyEnrollmentActorType>(),
+            new ApiEnumConverter<string, AcademyEnrollmentStatusType>(),
+            new ApiEnumConverter<string, AcademyEnrollmentListOrder>(),
+            new ApiEnumConverter<string, AcademyEnrollmentListOrderBy>(),
             new ApiEnumConverter<string, AnthropicBeta>(),
             new ApiEnumConverter<string, BetaCurrency>(),
             new ApiEnumConverter<string, BetaErrorType>(),
@@ -1112,6 +1118,10 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Shares::TargetType>(),
             new ApiEnumConverter<string, SyncStatus>(),
             new ApiEnumConverter<string, BetaPluginMarketplaceSource>(),
+            new ApiEnumConverter<string, BetaAcademyEnrollmentActorType>(),
+            new ApiEnumConverter<string, BetaAcademyEnrollmentStatusType>(),
+            new ApiEnumConverter<string, BetaAcademyEnrollmentListOrder>(),
+            new ApiEnumConverter<string, BetaAcademyEnrollmentListOrderBy>(),
             new ApiEnumConverter<string, CreatedByType>(),
             new ApiEnumConverter<string, BetaConnectorInstallationSource>(),
             new ApiEnumConverter<string, UpdatedByType>(),

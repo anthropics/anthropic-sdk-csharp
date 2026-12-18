@@ -63,6 +63,8 @@ public interface IOrganizationService
 
     Organization::IPluginMarketplaceService PluginMarketplaces { get; }
 
+    Organization::IAcademyService Academy { get; }
+
     Organization::IConnectorService Connectors { get; }
 
     Organization::IConnectorRequestService ConnectorRequests { get; }
@@ -137,6 +139,8 @@ public interface IOrganizationServiceWithRawResponse
     Organization::IPluginServiceWithRawResponse Plugins { get; }
 
     Organization::IPluginMarketplaceServiceWithRawResponse PluginMarketplaces { get; }
+
+    Organization::IAcademyServiceWithRawResponse Academy { get; }
 
     Organization::IConnectorServiceWithRawResponse Connectors { get; }
 

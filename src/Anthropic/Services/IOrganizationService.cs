@@ -59,6 +59,8 @@ public interface IOrganizationService
 
     ITelemetryDestinationService TelemetryDestinations { get; }
 
+    IAcademyService Academy { get; }
+
     /// <summary>
     /// Retrieve information about the organization associated with the authenticated
     /// API key.
@@ -113,6 +115,8 @@ public interface IOrganizationServiceWithRawResponse
     IPluginMarketplaceServiceWithRawResponse PluginMarketplaces { get; }
 
     ITelemetryDestinationServiceWithRawResponse TelemetryDestinations { get; }
+
+    IAcademyServiceWithRawResponse Academy { get; }
 
     /// <summary>
     /// Returns a raw HTTP response for <c>get /v1/organizations/me</c>, but is otherwise the

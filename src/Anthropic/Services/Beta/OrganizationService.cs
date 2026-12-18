@@ -53,6 +53,7 @@ public sealed class OrganizationService : IOrganizationService
         _rbacRoles = new(() => new Organization::RbacRoleService(client));
         _plugins = new(() => new Organization::PluginService(client));
         _pluginMarketplaces = new(() => new Organization::PluginMarketplaceService(client));
+        _academy = new(() => new Organization::AcademyService(client));
         _connectors = new(() => new Organization::ConnectorService(client));
         _connectorRequests = new(() => new Organization::ConnectorRequestService(client));
         _connectorRequestBlocks = new(() => new Organization::ConnectorRequestBlockService(client));
@@ -171,6 +172,12 @@ public sealed class OrganizationService : IOrganizationService
         get { return _pluginMarketplaces.Value; }
     }
 
+    readonly Lazy<Organization::IAcademyService> _academy;
+    public Organization::IAcademyService Academy
+    {
+        get { return _academy.Value; }
+    }
+
     readonly Lazy<Organization::IConnectorService> _connectors;
     public Organization::IConnectorService Connectors
     {
@@ -275,6 +282,7 @@ public sealed class OrganizationServiceWithRawResponse : IOrganizationServiceWit
         _pluginMarketplaces = new(() =>
             new Organization::PluginMarketplaceServiceWithRawResponse(client)
         );
+        _academy = new(() => new Organization::AcademyServiceWithRawResponse(client));
         _connectors = new(() => new Organization::ConnectorServiceWithRawResponse(client));
         _connectorRequests = new(() =>
             new Organization::ConnectorRequestServiceWithRawResponse(client)
@@ -397,6 +405,12 @@ public sealed class OrganizationServiceWithRawResponse : IOrganizationServiceWit
     public Organization::IPluginMarketplaceServiceWithRawResponse PluginMarketplaces
     {
         get { return _pluginMarketplaces.Value; }
+    }
+
+    readonly Lazy<Organization::IAcademyServiceWithRawResponse> _academy;
+    public Organization::IAcademyServiceWithRawResponse Academy
+    {
+        get { return _academy.Value; }
     }
 
     readonly Lazy<Organization::IConnectorServiceWithRawResponse> _connectors;
