@@ -254,6 +254,21 @@ public class VertexAdaptationUrlTests
         };
 
     [Fact]
+    public async Task AdaptRequest_BatchById_ThrowsWithTheEndpointsName()
+    {
+        var client = ClientThatMustNotSend();
+
+        var exception = await Assert.ThrowsAsync<AnthropicInvalidDataException>(() =>
+            client.Messages.Batches.Retrieve(
+                "msgbatch_123",
+                cancellationToken: TestContext.Current.CancellationToken
+            )
+        );
+
+        Assert.Contains("'batches'", exception.Message);
+    }
+
+    [Fact]
     public async Task AdaptRequest_OrganizationGet_Throws()
     {
         var client = ClientThatMustNotSend();
