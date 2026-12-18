@@ -1357,6 +1357,24 @@ public class AnthropicExceptionFactory
                 WorkspaceID = response?.WorkspaceID,
                 RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
+        [(403, "organization_mcp_servers_disabled")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaOrganizationMcpServersDisabledException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(403, "organization_media_urls_disabled")] = (statusCode, responseBody, response) =>
+            new AnthropicOrganizationMediaUrlsDisabledException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
         [(403, "remote_sessions_not_enabled")] = (statusCode, responseBody, response) =>
             new AnthropicBetaRemoteSessionsNotEnabledException()
             {
@@ -1668,6 +1686,15 @@ public class AnthropicExceptionFactory
             },
         [(429, "ramp_limit_exceeded")] = (statusCode, responseBody, response) =>
             new AnthropicRampLimitExceededException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(429, "schema_compilation_rate_limit_exceeded")] = (statusCode, responseBody, response) =>
+            new AnthropicSchemaCompilationRateLimitExceededException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,

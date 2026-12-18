@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
+using Anthropic.Core.SecureFileSystem;
 
 namespace Anthropic.Credentials;
 
@@ -18,9 +19,20 @@ public sealed class FileIdentityTokenProvider : IIdentityTokenProvider
         _filePath = filePath ?? throw new ArgumentNullException(nameof(filePath));
     }
 
-    public Task<string> GetIdentityTokenAsync(CancellationToken cancellationToken = default)
+    public async Task<string> GetIdentityTokenAsync(CancellationToken cancellationToken = default)
     {
-        if (!File.Exists(_filePath))
+        byte[]? bytes;
+        try
+        {
+            bytes = await SecureFs
+                .ReadUncheckedFileAsync(TrustedPath.Trust(_filePath))
+                .ConfigureAwait(false);
+        }
+        catch (SecureFsException ex)
+        {
+            throw SecurityHelpers.ReadFailure("identity token file", ex);
+        }
+        if (bytes == null)
         {
             throw new FileNotFoundException(
                 $"Identity token file not found: {_filePath}",
@@ -28,7 +40,6 @@ public sealed class FileIdentityTokenProvider : IIdentityTokenProvider
             );
         }
 
-        var token = File.ReadAllText(_filePath).Trim();
-        return Task.FromResult(token);
+        return SecurityHelpers.Decode(bytes).Trim();
     }
 }

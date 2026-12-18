@@ -32,6 +32,7 @@ public class UserListPageResponseTest : TestBase
                         SharedConversationsViewedCount = 0,
                         ThinkingMessageCount = 0,
                     },
+                    ClaudeAppsTaggedRequestCount = 0,
                     ClaudeCodeMetrics = new()
                     {
                         CoreMetrics = new()
@@ -50,6 +51,8 @@ public class UserListPageResponseTest : TestBase
                             WriteTool = new() { AcceptedCount = 0, RejectedCount = 0 },
                         },
                     },
+                    ConnectorFileDownloadCount = 0,
+                    ConnectorFileUploadCount = 0,
                     CoworkMetrics = new()
                     {
                         ActionCount = 0,
@@ -193,6 +196,7 @@ public class UserListPageResponseTest : TestBase
                     SharedConversationsViewedCount = 0,
                     ThinkingMessageCount = 0,
                 },
+                ClaudeAppsTaggedRequestCount = 0,
                 ClaudeCodeMetrics = new()
                 {
                     CoreMetrics = new()
@@ -211,6 +215,8 @@ public class UserListPageResponseTest : TestBase
                         WriteTool = new() { AcceptedCount = 0, RejectedCount = 0 },
                     },
                 },
+                ConnectorFileDownloadCount = 0,
+                ConnectorFileUploadCount = 0,
                 CoworkMetrics = new()
                 {
                     ActionCount = 0,
@@ -366,6 +372,7 @@ public class UserListPageResponseTest : TestBase
                         SharedConversationsViewedCount = 0,
                         ThinkingMessageCount = 0,
                     },
+                    ClaudeAppsTaggedRequestCount = 0,
                     ClaudeCodeMetrics = new()
                     {
                         CoreMetrics = new()
@@ -384,6 +391,8 @@ public class UserListPageResponseTest : TestBase
                             WriteTool = new() { AcceptedCount = 0, RejectedCount = 0 },
                         },
                     },
+                    ConnectorFileDownloadCount = 0,
+                    ConnectorFileUploadCount = 0,
                     CoworkMetrics = new()
                     {
                         ActionCount = 0,
@@ -541,6 +550,7 @@ public class UserListPageResponseTest : TestBase
                         SharedConversationsViewedCount = 0,
                         ThinkingMessageCount = 0,
                     },
+                    ClaudeAppsTaggedRequestCount = 0,
                     ClaudeCodeMetrics = new()
                     {
                         CoreMetrics = new()
@@ -559,6 +569,8 @@ public class UserListPageResponseTest : TestBase
                             WriteTool = new() { AcceptedCount = 0, RejectedCount = 0 },
                         },
                     },
+                    ConnectorFileDownloadCount = 0,
+                    ConnectorFileUploadCount = 0,
                     CoworkMetrics = new()
                     {
                         ActionCount = 0,
@@ -709,6 +721,7 @@ public class UserListPageResponseTest : TestBase
                     SharedConversationsViewedCount = 0,
                     ThinkingMessageCount = 0,
                 },
+                ClaudeAppsTaggedRequestCount = 0,
                 ClaudeCodeMetrics = new()
                 {
                     CoreMetrics = new()
@@ -727,6 +740,8 @@ public class UserListPageResponseTest : TestBase
                         WriteTool = new() { AcceptedCount = 0, RejectedCount = 0 },
                     },
                 },
+                ConnectorFileDownloadCount = 0,
+                ConnectorFileUploadCount = 0,
                 CoworkMetrics = new()
                 {
                     ActionCount = 0,
@@ -882,6 +897,7 @@ public class UserListPageResponseTest : TestBase
                         SharedConversationsViewedCount = 0,
                         ThinkingMessageCount = 0,
                     },
+                    ClaudeAppsTaggedRequestCount = 0,
                     ClaudeCodeMetrics = new()
                     {
                         CoreMetrics = new()
@@ -900,6 +916,8 @@ public class UserListPageResponseTest : TestBase
                             WriteTool = new() { AcceptedCount = 0, RejectedCount = 0 },
                         },
                     },
+                    ConnectorFileDownloadCount = 0,
+                    ConnectorFileUploadCount = 0,
                     CoworkMetrics = new()
                     {
                         ActionCount = 0,
@@ -1051,6 +1069,7 @@ public class UserListPageResponseTest : TestBase
                         SharedConversationsViewedCount = 0,
                         ThinkingMessageCount = 0,
                     },
+                    ClaudeAppsTaggedRequestCount = 0,
                     ClaudeCodeMetrics = new()
                     {
                         CoreMetrics = new()
@@ -1069,6 +1088,8 @@ public class UserListPageResponseTest : TestBase
                             WriteTool = new() { AcceptedCount = 0, RejectedCount = 0 },
                         },
                     },
+                    ConnectorFileDownloadCount = 0,
+                    ConnectorFileUploadCount = 0,
                     CoworkMetrics = new()
                     {
                         ActionCount = 0,

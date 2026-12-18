@@ -9,6 +9,7 @@ using Anthropic.Exceptions;
 
 namespace Anthropic.Models.Beta.Webhooks;
 
+[Obsolete("This event is never sent, and nothing replaces it.")]
 [JsonConverter(
     typeof(JsonModelConverter<
         BetaWebhookSessionCreatedEventData,
@@ -91,7 +92,6 @@ public sealed record class BetaWebhookSessionCreatedEventData : JsonModel
         _ = this.WorkspaceID;
     }
 
-    [Obsolete("Required properties are deprecated: id")]
     public BetaWebhookSessionCreatedEventData()
     {
         this.Type = JsonSerializer.SerializeToElement("session.created");
@@ -99,14 +99,12 @@ public sealed record class BetaWebhookSessionCreatedEventData : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    [Obsolete("Required properties are deprecated: id")]
     public BetaWebhookSessionCreatedEventData(
         BetaWebhookSessionCreatedEventData betaWebhookSessionCreatedEventData
     )
         : base(betaWebhookSessionCreatedEventData) { }
 #pragma warning restore CS8618
 
-    [Obsolete("Required properties are deprecated: id")]
     public BetaWebhookSessionCreatedEventData(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
@@ -115,7 +113,6 @@ public sealed record class BetaWebhookSessionCreatedEventData : JsonModel
     }
 
 #pragma warning disable CS8618
-    [Obsolete("Required properties are deprecated: id")]
     [SetsRequiredMembers]
     BetaWebhookSessionCreatedEventData(FrozenDictionary<string, JsonElement> rawData)
     {

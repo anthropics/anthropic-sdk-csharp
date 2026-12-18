@@ -9,6 +9,7 @@ using Anthropic.Exceptions;
 
 namespace Anthropic.Models.Beta.Webhooks;
 
+[Obsolete("This event is never sent. Use `session.status_idled` instead.")]
 [JsonConverter(
     typeof(JsonModelConverter<
         BetaWebhookSessionIdledEventData,
@@ -89,7 +90,6 @@ public sealed record class BetaWebhookSessionIdledEventData : JsonModel
         _ = this.WorkspaceID;
     }
 
-    [Obsolete("Required properties are deprecated: id")]
     public BetaWebhookSessionIdledEventData()
     {
         this.Type = JsonSerializer.SerializeToElement("session.idled");
@@ -97,14 +97,12 @@ public sealed record class BetaWebhookSessionIdledEventData : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    [Obsolete("Required properties are deprecated: id")]
     public BetaWebhookSessionIdledEventData(
         BetaWebhookSessionIdledEventData betaWebhookSessionIdledEventData
     )
         : base(betaWebhookSessionIdledEventData) { }
 #pragma warning restore CS8618
 
-    [Obsolete("Required properties are deprecated: id")]
     public BetaWebhookSessionIdledEventData(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
@@ -113,7 +111,6 @@ public sealed record class BetaWebhookSessionIdledEventData : JsonModel
     }
 
 #pragma warning disable CS8618
-    [Obsolete("Required properties are deprecated: id")]
     [SetsRequiredMembers]
     BetaWebhookSessionIdledEventData(FrozenDictionary<string, JsonElement> rawData)
     {

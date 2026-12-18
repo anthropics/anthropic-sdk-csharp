@@ -54,22 +54,13 @@ public class AnthropicBetaTest : TestBase
     [InlineData(AnthropicBeta.MessageThreads2026_08_12)]
     [InlineData(AnthropicBeta.AnalyticsUsageCost2026_08_24)]
     [InlineData(AnthropicBeta.ExperimentalClaudeTag2026_10_21)]
-    [InlineData(AnthropicBeta.MessageBatches2024_09_24)]
-    [InlineData(AnthropicBeta.PromptCaching2024_07_31)]
-    [InlineData(AnthropicBeta.Pdfs2024_09_25)]
-    [InlineData(AnthropicBeta.TokenCounting2024_11_01)]
-    [InlineData(AnthropicBeta.TokenEfficientTools2025_02_19)]
-    [InlineData(AnthropicBeta.FilesApi2025_04_14)]
-    [InlineData(AnthropicBeta.ExtendedCacheTtl2025_04_11)]
-    [InlineData(AnthropicBeta.Skills2025_10_02)]
-    [InlineData(AnthropicBeta.CacheDiagnosis2026_04_07)]
-    [InlineData(AnthropicBeta.CEUserManagement2026_07_13)]
     [InlineData(AnthropicBeta.AdminIPAllowlist2026_10_22)]
     [InlineData(AnthropicBeta.CEClaudeCodeManagedSettings2026_10_06)]
     [InlineData(AnthropicBeta.CEConnectors2026_09_16)]
     [InlineData(AnthropicBeta.CEProjectTags2026_10_09)]
     [InlineData(AnthropicBeta.Efs2026_10_01)]
     [InlineData(AnthropicBeta.GoogleManagedDataControls2026_09_01)]
+    [InlineData(AnthropicBeta.McpClient2026_11_21)]
     [InlineData(AnthropicBeta.PlatformEfsAttestation2026_11_05)]
     [InlineData(AnthropicBeta.UserProfilesBilling2026_10_01)]
     public void Validation_Works(AnthropicBeta rawValue)
@@ -170,20 +161,6 @@ public class AnthropicBetaTest : TestBase
         45,
         "experimental-claude-tag-2026-10-21"
     )]
-    [InlineData(AnthropicBeta.MessageBatches2024_09_24, 46, "message-batches-2024-09-24")]
-    [InlineData(AnthropicBeta.PromptCaching2024_07_31, 47, "prompt-caching-2024-07-31")]
-    [InlineData(AnthropicBeta.Pdfs2024_09_25, 48, "pdfs-2024-09-25")]
-    [InlineData(AnthropicBeta.TokenCounting2024_11_01, 49, "token-counting-2024-11-01")]
-    [InlineData(
-        AnthropicBeta.TokenEfficientTools2025_02_19,
-        50,
-        "token-efficient-tools-2025-02-19"
-    )]
-    [InlineData(AnthropicBeta.FilesApi2025_04_14, 51, "files-api-2025-04-14")]
-    [InlineData(AnthropicBeta.ExtendedCacheTtl2025_04_11, 52, "extended-cache-ttl-2025-04-11")]
-    [InlineData(AnthropicBeta.Skills2025_10_02, 53, "skills-2025-10-02")]
-    [InlineData(AnthropicBeta.CacheDiagnosis2026_04_07, 54, "cache-diagnosis-2026-04-07")]
-    [InlineData(AnthropicBeta.CEUserManagement2026_07_13, 55, "ce-user-management-2026-07-13")]
     [InlineData(
         AnthropicBeta.AdminIPAllowlist2026_10_22,
         849924627,
@@ -202,6 +179,7 @@ public class AnthropicBetaTest : TestBase
         106673710,
         "google-managed-data-controls-2026-09-01"
     )]
+    [InlineData(AnthropicBeta.McpClient2026_11_21, 900026013, "mcp-client-2026-11-21")]
     [InlineData(
         AnthropicBeta.PlatformEfsAttestation2026_11_05,
         937348647,

@@ -1,8 +1,10 @@
 #pragma warning disable xUnit1051
 using System;
 using System.IO;
+using System.Text;
 using System.Threading.Tasks;
 using Anthropic.Credentials;
+using Anthropic.Exceptions;
 
 namespace Anthropic.Tests.Credentials;
 
@@ -67,6 +69,62 @@ public class IdentityTokenProviderTests : IDisposable
         var token = await provider.GetIdentityTokenAsync();
         Assert.Equal("jwt-with-spaces", token);
     }
+
+    [Fact]
+    public async Task FileProvider_SkipsByteOrderMark()
+    {
+        var path = Path.Combine(_tempDir, "jwt.txt");
+        File.WriteAllText(path, "file-jwt-token", Encoding.UTF8);
+
+        var provider = new FileIdentityTokenProvider(path);
+        var token = await provider.GetIdentityTokenAsync(TestContext.Current.CancellationToken);
+        Assert.Equal("file-jwt-token", token);
+    }
+
+    [Fact]
+    public async Task FileProvider_ThrowsOnDirectory()
+    {
+        var provider = new FileIdentityTokenProvider(_tempDir);
+        await Assert.ThrowsAsync<WorkloadIdentityException>(() =>
+            provider.GetIdentityTokenAsync(TestContext.Current.CancellationToken)
+        );
+    }
+
+#if NET
+    [Fact]
+    public async Task FileProvider_ThrowsOnUnreadableFile()
+    {
+        if (OperatingSystem.IsWindows() || Environment.IsPrivilegedProcess)
+        {
+            return;
+        }
+
+        var path = Path.Combine(_tempDir, "jwt.txt");
+        File.WriteAllText(path, "file-jwt-token");
+        File.SetUnixFileMode(path, UnixFileMode.None);
+
+        var provider = new FileIdentityTokenProvider(path);
+        var exception = await Assert.ThrowsAsync<WorkloadIdentityException>(() =>
+            provider.GetIdentityTokenAsync(TestContext.Current.CancellationToken)
+        );
+        Assert.Contains("EACCES", exception.Message);
+    }
+
+    [Fact]
+    public async Task FileProvider_ThrowsRetryableExceptionOnIOError()
+    {
+        if (!OperatingSystem.IsLinux())
+        {
+            return;
+        }
+
+        // A file whose first byte can't be read.
+        var provider = new FileIdentityTokenProvider("/proc/self/mem");
+        await Assert.ThrowsAsync<AnthropicIOException>(() =>
+            provider.GetIdentityTokenAsync(TestContext.Current.CancellationToken)
+        );
+    }
+#endif
 
     [Fact]
     public async Task FileProvider_ThrowsOnMissingFile()

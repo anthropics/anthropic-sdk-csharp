@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Net.Http;
 using System.Text.Json;
 using Anthropic.Core;
+using Anthropic.Core.SecureFileSystem;
 
 namespace Anthropic.Credentials;
 
@@ -118,10 +118,12 @@ public static class AnthropicCredentials
             {
                 // Auto-discovered config: swallow errors and fall through, but
                 // surface a hint so users notice a corrupt default profile.
-                // Type-only — ex.Message could leak file contents.
+                // Type-only, unless the file was not read — ex.Message could leak file contents.
+                var hint = ex is WorkloadIdentityException { InnerException: SecureFsException }
+                    ? ex.Message
+                    : ex.GetType().Name;
                 Console.Error.WriteLine(
-                    "anthropic: ignoring auto-discovered profile due to load error "
-                        + $"({ex.GetType().Name})"
+                    $"anthropic: ignoring auto-discovered profile due to load error ({hint})"
                 );
             }
         }
@@ -137,18 +139,18 @@ public static class AnthropicCredentials
     )
     {
         var configPath = ConfigPaths.GetConfigFilePath(profile);
-        if (!File.Exists(configPath))
+        var configJson = ConfigPaths.ReadConfigFile(configPath);
+        if (configJson == null)
         {
             if (explicitProfile)
             {
                 throw new WorkloadIdentityException(
-                    $"Profile '{profile}' not found at {configPath}."
+                    $"Profile '{profile}' not found at {configPath.Value}."
                 );
             }
             return null;
         }
 
-        var configJson = File.ReadAllText(configPath);
         var config = JsonSerializer.Deserialize<ConfigFile>(configJson, ConfigFile.JsonOptions);
         if (config?.Authentication == null)
         {
@@ -216,7 +218,7 @@ public static class AnthropicCredentials
             }
 
             var credentialsPath =
-                auth.CredentialsPath ?? ConfigPaths.GetCredentialsFilePath(profile);
+                auth.CredentialsPath ?? ConfigPaths.GetCredentialsFilePath(profile).Value;
             var creds = new CredentialsFileProvider(
                 credentialsPath,
                 effectiveBaseUrl,

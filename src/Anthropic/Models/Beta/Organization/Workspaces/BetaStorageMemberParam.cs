@@ -27,6 +27,7 @@ public record class BetaStorageMemberParam : ModelBase
             {
                 BetaInternalStorageParam _ => BetaStorageMemberParamType.Internal,
                 BetaExternalStorageMemberParam _ => BetaStorageMemberParamType.External,
+                BetaNoStorageParam _ => BetaStorageMemberParamType.None,
                 _ => WrappedJsonSerializer.GetNotNullClassProperty<
                     ApiEnum<string, BetaStorageMemberParamType>
                 >(this.Json, "type"),
@@ -41,6 +42,12 @@ public record class BetaStorageMemberParam : ModelBase
     }
 
     public BetaStorageMemberParam(BetaExternalStorageMemberParam value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public BetaStorageMemberParam(BetaNoStorageParam value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -94,6 +101,27 @@ public record class BetaStorageMemberParam : ModelBase
     }
 
     /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaNoStorageParam"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickNoStorage(out var value)) {
+    ///     // `value` is of type `BetaNoStorageParam`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickNoStorage([NotNullWhen(true)] out BetaNoStorageParam? value)
+    {
+        value = this.Value as BetaNoStorageParam;
+        return value != null;
+    }
+
+    /// <summary>
     /// Calls the function parameter corresponding to the variant the instance was constructed with.
     ///
     /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
@@ -108,14 +136,16 @@ public record class BetaStorageMemberParam : ModelBase
     /// <code>
     /// instance.Switch(
     ///     (BetaInternalStorageParam value) =&gt; {...},
-    ///     (BetaExternalStorageMemberParam value) =&gt; {...}
+    ///     (BetaExternalStorageMemberParam value) =&gt; {...},
+    ///     (BetaNoStorageParam value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
     public void Switch(
         System::Action<BetaInternalStorageParam> internalStorage,
-        System::Action<BetaExternalStorageMemberParam> external
+        System::Action<BetaExternalStorageMemberParam> external,
+        System::Action<BetaNoStorageParam> noStorage
     )
     {
         switch (this.Value)
@@ -125,6 +155,9 @@ public record class BetaStorageMemberParam : ModelBase
                 break;
             case BetaExternalStorageMemberParam value:
                 external(value);
+                break;
+            case BetaNoStorageParam value:
+                noStorage(value);
                 break;
             default:
                 throw new AnthropicInvalidDataException(
@@ -149,20 +182,23 @@ public record class BetaStorageMemberParam : ModelBase
     /// <code>
     /// var result = instance.Match(
     ///     (BetaInternalStorageParam value) =&gt; {...},
-    ///     (BetaExternalStorageMemberParam value) =&gt; {...}
+    ///     (BetaExternalStorageMemberParam value) =&gt; {...},
+    ///     (BetaNoStorageParam value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
     /// </summary>
     public T Match<T>(
         System::Func<BetaInternalStorageParam, T> internalStorage,
-        System::Func<BetaExternalStorageMemberParam, T> external
+        System::Func<BetaExternalStorageMemberParam, T> external,
+        System::Func<BetaNoStorageParam, T> noStorage
     )
     {
         return this.Value switch
         {
             BetaInternalStorageParam value => internalStorage(value),
             BetaExternalStorageMemberParam value => external(value),
+            BetaNoStorageParam value => noStorage(value),
             _ => throw new AnthropicInvalidDataException(
                 "Data did not match any variant of BetaStorageMemberParam"
             ),
@@ -174,6 +210,8 @@ public record class BetaStorageMemberParam : ModelBase
 
     public static implicit operator BetaStorageMemberParam(BetaExternalStorageMemberParam value) =>
         new(value);
+
+    public static implicit operator BetaStorageMemberParam(BetaNoStorageParam value) => new(value);
 
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
@@ -195,7 +233,8 @@ public record class BetaStorageMemberParam : ModelBase
         }
         this.Switch(
             (internalStorage) => internalStorage.Validate(),
-            (external) => external.Validate()
+            (external) => external.Validate(),
+            (noStorage) => noStorage.Validate()
         );
     }
 
@@ -226,6 +265,7 @@ public record class BetaStorageMemberParam : ModelBase
         {
             BetaInternalStorageParam _ => 0,
             BetaExternalStorageMemberParam _ => 1,
+            BetaNoStorageParam _ => 2,
             _ => -1,
         };
     }
@@ -292,6 +332,26 @@ sealed class BetaStorageMemberParamConverter : JsonConverter<BetaStorageMemberPa
 
                 return new(element);
             }
+            case "none":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<BetaNoStorageParam>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
             default:
             {
                 return new BetaStorageMemberParam(element);
@@ -314,6 +374,7 @@ public enum BetaStorageMemberParamType
 {
     Internal = 1356166642,
     External = 1996752248,
+    None = 407914789,
 }
 
 sealed class BetaStorageMemberParamTypeConverter : JsonConverter<BetaStorageMemberParamType>
@@ -328,6 +389,7 @@ sealed class BetaStorageMemberParamTypeConverter : JsonConverter<BetaStorageMemb
         {
             "internal" => BetaStorageMemberParamType.Internal,
             "external" => BetaStorageMemberParamType.External,
+            "none" => BetaStorageMemberParamType.None,
             _ => (BetaStorageMemberParamType)(-1),
         };
     }
@@ -344,6 +406,7 @@ sealed class BetaStorageMemberParamTypeConverter : JsonConverter<BetaStorageMemb
             {
                 BetaStorageMemberParamType.Internal => "internal",
                 BetaStorageMemberParamType.External => "external",
+                BetaStorageMemberParamType.None => "none",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

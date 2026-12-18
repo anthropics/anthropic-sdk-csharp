@@ -11,7 +11,8 @@ using Anthropic.Services.Beta.Bedrock.Sessions.Threads;
 namespace Anthropic.Models.Beta.Bedrock.Sessions.Threads.Events;
 
 /// <summary>
-/// List Session Thread Events
+/// Lists the thread's events. The result of a built-in tool call can be a `user.tool_result`
+/// event or an `agent.tool_result` event, so handle both.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that

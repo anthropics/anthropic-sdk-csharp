@@ -1,16 +1,15 @@
 using System;
-using System.IO;
+using Anthropic.Core.SecureFileSystem;
 
 namespace Anthropic.Credentials;
 
 internal static class ConfigPaths
 {
-    internal static string GetConfigDirectory()
+    internal static TrustedPath GetConfigDirectory()
     {
-        var envDir = Environment.GetEnvironmentVariable(CredentialsConstants.EnvConfigDir);
-        if (!string.IsNullOrEmpty(envDir))
+        if (TrustedPath.FromEnv(CredentialsConstants.EnvConfigDir) is { } configDir)
         {
-            return envDir;
+            return configDir;
         }
 
 #if NET
@@ -20,18 +19,23 @@ internal static class ConfigPaths
 #endif
         {
             var appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-            return Path.Combine(appData, "Anthropic");
+            return TrustedPath.Trust(appData).Child("Anthropic");
         }
 
         // Linux/macOS: use XDG_CONFIG_HOME or ~/.config
-        var xdgConfig = Environment.GetEnvironmentVariable("XDG_CONFIG_HOME");
-        if (!string.IsNullOrEmpty(xdgConfig))
+        try
         {
-            return Path.Combine(xdgConfig, "anthropic");
+            var config =
+                TrustedPath.FromEnv("XDG_CONFIG_HOME") ?? TrustedPath.Home().Child(".config");
+            return config.Child("anthropic");
         }
-
-        var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
-        return Path.Combine(home, ".config", "anthropic");
+        catch (SecureFsException ex)
+        {
+            throw new WorkloadIdentityException(
+                $"Failed to find the config directory: {ex.Message}",
+                ex
+            );
+        }
     }
 
     internal static string GetActiveProfile()
@@ -39,33 +43,76 @@ internal static class ConfigPaths
         var envProfile = Environment.GetEnvironmentVariable(CredentialsConstants.EnvProfile);
         if (!string.IsNullOrEmpty(envProfile))
         {
-            SecurityHelpers.ValidateProfileName(envProfile);
             return envProfile;
         }
 
-        var activeConfigPath = Path.Combine(GetConfigDirectory(), "active_config");
-        if (File.Exists(activeConfigPath))
+        return
+            ReadConfigFile(GetConfigDirectory().Child("active_config"))?.Trim()
+                is { Length: > 0 } profile
+            ? profile
+            : "default";
+    }
+
+    internal static TrustedPath GetConfigFilePath(string profile) =>
+        GetProfileFilePath("configs", profile);
+
+    internal static TrustedPath GetCredentialsFilePath(string profile) =>
+        GetProfileFilePath("credentials", profile);
+
+    /// <summary>The text of the file, or <c>null</c> if there is none.</summary>
+    internal static string? ReadConfigFile(TrustedPath path)
+    {
+        try
         {
-            var profile = File.ReadAllText(activeConfigPath).Trim();
-            if (!string.IsNullOrEmpty(profile))
-            {
-                SecurityHelpers.ValidateProfileName(profile);
-                return profile;
-            }
+            return SecureFs.ReadConfigFile(path) is { } bytes
+                ? SecurityHelpers.Decode(bytes)
+                : null;
+        }
+        catch (SecureFsException ex) when (ex.Errno == "EACCES" && !CanReach(path))
+        {
+            return null;
+        }
+        catch (SecureFsException ex)
+        {
+            throw new WorkloadIdentityException($"Failed to read config file: {ex.Message}", ex);
+        }
+    }
+
+    private static TrustedPath GetProfileFilePath(string directory, string profile)
+    {
+        if (profile.Length == 0)
+        {
+            throw new ArgumentException("Profile name cannot be empty.", nameof(profile));
         }
 
-        return "default";
+        var parent = GetConfigDirectory().Child(directory);
+        try
+        {
+            return parent.Child(profile + ".json");
+        }
+        catch (SecureFsException ex)
+        {
+            throw new ArgumentException(
+                "Profile name contains invalid characters.",
+                nameof(profile),
+                ex
+            );
+        }
     }
 
-    internal static string GetConfigFilePath(string profile)
+    /// <summary>
+    /// Whether every directory on the way to a file can be entered. Then a path below the file is
+    /// not found. Otherwise access to that path is denied too.
+    /// </summary>
+    private static bool CanReach(TrustedPath file)
     {
-        SecurityHelpers.ValidateProfileName(profile);
-        return Path.Combine(GetConfigDirectory(), "configs", profile + ".json");
-    }
-
-    internal static string GetCredentialsFilePath(string profile)
-    {
-        SecurityHelpers.ValidateProfileName(profile);
-        return Path.Combine(GetConfigDirectory(), "credentials", profile + ".json");
+        try
+        {
+            return SecureFs.ReadConfigFile(file.Child("_")) == null;
+        }
+        catch (SecureFsException)
+        {
+            return false;
+        }
     }
 }

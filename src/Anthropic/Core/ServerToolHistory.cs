@@ -296,12 +296,18 @@ internal static class ServerToolHistory
     internal static string? GetRequiredBeta(JsonElement block) =>
         GetString(block, "type") switch
         {
+            "mcp_tool_result" when HasImage(block) => "mcp-client-2026-11-21",
             "mcp_tool_use" or "mcp_tool_result" => "mcp-client-2025-11-20",
             "advisor_tool_result" => "advisor-tool-2026-03-01",
             "server_tool_use" when GetString(block, "name") == "advisor" =>
                 "advisor-tool-2026-03-01",
             _ => null,
         };
+
+    static bool HasImage(JsonElement result) =>
+        result.TryGetProperty("content", out JsonElement content)
+        && content.ValueKind == JsonValueKind.Array
+        && content.EnumerateArray().Any(item => GetString(item, "type") == "image");
 
     static bool IsText(AIContent content) =>
         content is TextContent text && !string.IsNullOrWhiteSpace(text.Text);

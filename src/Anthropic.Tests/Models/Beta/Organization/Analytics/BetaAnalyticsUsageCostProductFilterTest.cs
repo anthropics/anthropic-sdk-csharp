@@ -21,6 +21,7 @@ public class BetaAnalyticsUsageCostProductFilterTest : TestBase
     [InlineData(BetaAnalyticsUsageCostProductFilter.MessageBatchesApi)]
     [InlineData(BetaAnalyticsUsageCostProductFilter.MessagesApi)]
     [InlineData(BetaAnalyticsUsageCostProductFilter.OfficeAgent)]
+    [InlineData(BetaAnalyticsUsageCostProductFilter.Science)]
     public void Validation_Works(BetaAnalyticsUsageCostProductFilter rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -53,6 +54,7 @@ public class BetaAnalyticsUsageCostProductFilterTest : TestBase
     [InlineData(BetaAnalyticsUsageCostProductFilter.MessageBatchesApi, 9, "message_batches_api")]
     [InlineData(BetaAnalyticsUsageCostProductFilter.MessagesApi, 10, "messages_api")]
     [InlineData(BetaAnalyticsUsageCostProductFilter.OfficeAgent, 11, "office_agent")]
+    [InlineData(BetaAnalyticsUsageCostProductFilter.Science, 123710389, "science")]
     public void EnumMemberSerializationRoundtrip_Works(
         BetaAnalyticsUsageCostProductFilter rawValue,
         int number,

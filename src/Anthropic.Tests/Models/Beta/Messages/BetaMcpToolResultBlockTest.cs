@@ -117,22 +117,24 @@ public class BetaMcpToolResultBlockContentTest : TestBase
     {
         BetaMcpToolResultBlockContent value = new(
             [
-                new BetaTextBlock()
-                {
-                    Citations =
-                    [
-                        new BetaCitationCharLocation()
-                        {
-                            CitedText = "The grass is green. The sky is blue.",
-                            DocumentIndex = 0,
-                            DocumentTitle = "My Document",
-                            EndCharIndex = 36,
-                            FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
-                            StartCharIndex = 0,
-                        },
-                    ],
-                    Text = "text",
-                },
+                new BetaMcpToolResultContent(
+                    new BetaTextBlock()
+                    {
+                        Citations =
+                        [
+                            new BetaCitationCharLocation()
+                            {
+                                CitedText = "The grass is green. The sky is blue.",
+                                DocumentIndex = 0,
+                                DocumentTitle = "My Document",
+                                EndCharIndex = 36,
+                                FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
+                                StartCharIndex = 0,
+                            },
+                        ],
+                        Text = "text",
+                    }
+                ),
             ]
         );
         value.Validate();
@@ -156,22 +158,24 @@ public class BetaMcpToolResultBlockContentTest : TestBase
     {
         BetaMcpToolResultBlockContent value = new(
             [
-                new BetaTextBlock()
-                {
-                    Citations =
-                    [
-                        new BetaCitationCharLocation()
-                        {
-                            CitedText = "The grass is green. The sky is blue.",
-                            DocumentIndex = 0,
-                            DocumentTitle = "My Document",
-                            EndCharIndex = 36,
-                            FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
-                            StartCharIndex = 0,
-                        },
-                    ],
-                    Text = "text",
-                },
+                new BetaMcpToolResultContent(
+                    new BetaTextBlock()
+                    {
+                        Citations =
+                        [
+                            new BetaCitationCharLocation()
+                            {
+                                CitedText = "The grass is green. The sky is blue.",
+                                DocumentIndex = 0,
+                                DocumentTitle = "My Document",
+                                EndCharIndex = 36,
+                                FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
+                                StartCharIndex = 0,
+                            },
+                        ],
+                        Text = "text",
+                    }
+                ),
             ]
         );
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);

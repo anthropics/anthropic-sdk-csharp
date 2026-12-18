@@ -29,7 +29,8 @@ public interface IBedrockEventService
     IBedrockEventService WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     /// <summary>
-    /// List Session Thread Events
+    /// Lists the thread's events. The result of a built-in tool call can be a
+    /// `user.tool_result` event or an `agent.tool_result` event, so handle both.
     /// </summary>
     Task<BedrockEventListPage> List(
         BedrockEventListParams parameters,
@@ -44,7 +45,8 @@ public interface IBedrockEventService
     );
 
     /// <summary>
-    /// Stream Session Thread Events
+    /// Streams the thread's events. The result of a built-in tool call can be a
+    /// `user.tool_result` event or an `agent.tool_result` event, so handle both.
     /// </summary>
     IAsyncEnumerable<BetaManagedAgentsStreamBedrockSessionThreadEvents> StreamStreaming(
         BedrockEventStreamParams parameters,

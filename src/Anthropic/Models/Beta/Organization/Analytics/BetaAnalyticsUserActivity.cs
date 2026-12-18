@@ -29,6 +29,24 @@ public sealed record class BetaAnalyticsUserActivity : JsonModel
     }
 
     /// <summary>
+    /// Number of the user's requests to Claude models that ran under a tag, across
+    /// all products. A request in a project counts if the project has a tag. Any
+    /// other request counts if its chat or session has one. A recent day's count
+    /// can still grow. Null if tags aren't available to the organization, the date
+    /// range is over 31 days, rows are grouped, the request filters by `rbac_group_id`
+    /// or `project_id`, or the counts can't be read.
+    /// </summary>
+    public required long? ClaudeAppsTaggedRequestCount
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<long>("claude_apps_tagged_request_count");
+        }
+        init { this._rawData.Set("claude_apps_tagged_request_count", value); }
+    }
+
+    /// <summary>
     /// Claude Code activity metrics for a single user on a given day.
     /// </summary>
     public required BetaAnalyticsClaudeCodeMetrics ClaudeCodeMetrics
@@ -41,6 +59,46 @@ public sealed record class BetaAnalyticsUserActivity : JsonModel
             );
         }
         init { this._rawData.Set("claude_code_metrics", value); }
+    }
+
+    /// <summary>
+    /// Number of completed connector file downloads by the user, into any product.
+    /// File content that a connector takes or returns inside a tool call does not
+    /// count, which leaves out the Google Drive, Gmail and Microsoft 365 connectors.
+    /// A transfer on a day when the user had no other activity is not reported. Null
+    /// if the organization has a customer-managed encryption key, on a row filtered
+    /// by project, when no covered day was measured, and when the value cannot be
+    /// read for the request. Counted from 2026-12-14; a date range that starts earlier
+    /// covers only the days since.
+    /// </summary>
+    public required long? ConnectorFileDownloadCount
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<long>("connector_file_download_count");
+        }
+        init { this._rawData.Set("connector_file_download_count", value); }
+    }
+
+    /// <summary>
+    /// Number of completed connector file uploads by the user, from any product.
+    /// File content that a connector takes or returns inside a tool call does not
+    /// count, which leaves out the Google Drive, Gmail and Microsoft 365 connectors.
+    /// A transfer on a day when the user had no other activity is not reported. Null
+    /// if the organization has a customer-managed encryption key, on a row filtered
+    /// by project, when no covered day was measured, and when the value cannot be
+    /// read for the request. Counted from 2026-12-14; a date range that starts earlier
+    /// covers only the days since.
+    /// </summary>
+    public required long? ConnectorFileUploadCount
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<long>("connector_file_upload_count");
+        }
+        init { this._rawData.Set("connector_file_upload_count", value); }
     }
 
     /// <summary>
@@ -229,7 +287,10 @@ public sealed record class BetaAnalyticsUserActivity : JsonModel
     public override void Validate()
     {
         this.ChatMetrics.Validate();
+        _ = this.ClaudeAppsTaggedRequestCount;
         this.ClaudeCodeMetrics.Validate();
+        _ = this.ConnectorFileDownloadCount;
+        _ = this.ConnectorFileUploadCount;
         this.CoworkMetrics.Validate();
         this.DesignMetrics.Validate();
         _ = this.DistinctUserCount;

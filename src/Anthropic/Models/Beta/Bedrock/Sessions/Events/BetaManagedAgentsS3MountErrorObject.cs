@@ -55,7 +55,8 @@ public sealed record class BetaManagedAgentsS3MountErrorObject : JsonModel
     /// reason `retries_exhausted`. To retry, send a new message, which tries the
     /// mounts and copies again. Messages the session already accepted are kept,
     /// so do not send them again. If the session is already idle, it keeps its stop
-    /// reason, and no `session.status_idle` event follows.
+    /// reason, and no `session.status_idle` event follows. If the sandbox stopped
+    /// while a tool call was running and the retry fails too, create a new session.
     /// </summary>
     public required BetaManagedAgentsS3MountErrorObjectRetryStatus RetryStatus
     {
@@ -142,7 +143,8 @@ class BetaManagedAgentsS3MountErrorObjectFromRaw : IFromRawJson<BetaManagedAgent
 /// `retries_exhausted`. To retry, send a new message, which tries the mounts and
 /// copies again. Messages the session already accepted are kept, so do not send
 /// them again. If the session is already idle, it keeps its stop reason, and no `session.status_idle`
-/// event follows.
+/// event follows. If the sandbox stopped while a tool call was running and the retry
+/// fails too, create a new session.
 /// </summary>
 [JsonConverter(typeof(BetaManagedAgentsS3MountErrorObjectRetryStatusConverter))]
 public record class BetaManagedAgentsS3MountErrorObjectRetryStatus : ModelBase

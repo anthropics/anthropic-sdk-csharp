@@ -36,6 +36,7 @@ public class BedrockAdaptationUrlTests
     private record class JsonBodyParams : ParamsBase
     {
         public string Model { get; set; } = "claude-sonnet-4-5";
+        public string Path { get; set; } = "/v1/messages";
 
         internal override void AddHeadersToRequest(
             HttpRequestMessage _request,
@@ -45,7 +46,7 @@ public class BedrockAdaptationUrlTests
             // Skip default headers so ambient ANTHROPIC_* env vars can't interfere.
         }
 
-        public override Uri Url(ClientOptions options) => new($"{options.BaseUrl}/v1/messages");
+        public override Uri Url(ClientOptions options) => new($"{options.BaseUrl}{Path}");
 
         internal override HttpContent? BodyContent() =>
             new StringContent($"{{\"model\":\"{Model}\",\"max_tokens\":1024}}");
@@ -152,6 +153,25 @@ public class BedrockAdaptationUrlTests
         {
             HttpClient = new HttpClient(new Mock<HttpMessageHandler>(MockBehavior.Strict).Object),
         };
+
+    [Fact]
+    public async Task AdaptRequest_OtherMessagesEndpoint_Throws()
+    {
+        var client = ClientThatMustNotSend();
+
+        var exception = await Assert.ThrowsAsync<AnthropicInvalidDataException>(() =>
+            client.WithRawResponse.Execute(
+                new HttpRequest<JsonBodyParams>
+                {
+                    Method = HttpMethod.Post,
+                    Params = new() { Path = "/v1/messages/new_endpoint" },
+                },
+                TestContext.Current.CancellationToken
+            )
+        );
+
+        Assert.Contains("new_endpoint", exception.Message);
+    }
 
     [Fact]
     public async Task AdaptRequest_OrganizationGet_Throws()

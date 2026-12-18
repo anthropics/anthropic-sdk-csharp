@@ -9,6 +9,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Anthropic.Credentials;
+using Anthropic.Tests.Helpers;
 
 namespace Anthropic.Tests.Credentials;
 
@@ -187,9 +188,8 @@ public class AnthropicCredentialsResolveTests : IDisposable
         // Regression: a leftover active_config pointer (e.g. from a past
         // `ant auth login`) must NOT preempt env-var WIF. A machine with
         // WIF env vars wired up should use WIF regardless of on-disk state.
-        Directory.CreateDirectory(Path.Combine(_tempConfigDir, "configs"));
-        File.WriteAllText(Path.Combine(_tempConfigDir, "active_config"), "myprofile");
-        File.WriteAllText(
+        OwnerOnlyFile.Write(Path.Combine(_tempConfigDir, "active_config"), "myprofile");
+        OwnerOnlyFile.Write(
             Path.Combine(_tempConfigDir, "configs", "myprofile.json"),
             "{\"authentication\":{\"type\":\"user_oauth\"}}"
         );
@@ -217,14 +217,12 @@ public class AnthropicCredentialsResolveTests : IDisposable
     {
         // Confirms the common `ant auth login` flow still resolves through
         // the fallback path once WIF env vars aren't set.
-        Directory.CreateDirectory(Path.Combine(_tempConfigDir, "configs"));
-        Directory.CreateDirectory(Path.Combine(_tempConfigDir, "credentials"));
-        File.WriteAllText(Path.Combine(_tempConfigDir, "active_config"), "myprofile");
-        File.WriteAllText(
+        OwnerOnlyFile.Write(Path.Combine(_tempConfigDir, "active_config"), "myprofile");
+        OwnerOnlyFile.Write(
             Path.Combine(_tempConfigDir, "configs", "myprofile.json"),
             "{\"authentication\":{\"type\":\"user_oauth\"}}"
         );
-        File.WriteAllText(
+        OwnerOnlyFile.Write(
             Path.Combine(_tempConfigDir, "credentials", "myprofile.json"),
             "{\"access_token\":\"pointer-token\",\"expires_at\":9999999999}"
         );
@@ -242,16 +240,105 @@ public class AnthropicCredentialsResolveTests : IDisposable
         Assert.NotNull(result);
     }
 
+#if NET
+    [Theory]
+    [InlineData("active_config", UnixFileMode.UserRead | UnixFileMode.GroupWrite, "chmod go-w")]
+    [InlineData(
+        "configs/myprofile.json",
+        UnixFileMode.UserRead | UnixFileMode.GroupWrite,
+        "chmod go-w"
+    )]
+    [InlineData("active_config", UnixFileMode.None, "EACCES")]
+    [InlineData("configs/myprofile.json", UnixFileMode.None, "EACCES")]
+    public async Task FileWithWrongMode_IsRefused(string file, UnixFileMode mode, string error)
+    {
+        if (
+            OperatingSystem.IsWindows()
+            || (mode == UnixFileMode.None && Environment.IsPrivilegedProcess)
+        )
+        {
+            return;
+        }
+
+        var configDir = WriteMyProfile();
+        File.SetUnixFileMode(Path.Combine(configDir, file), mode);
+
+        SetEnv(CredentialsConstants.EnvConfigDir, configDir);
+        var ex = Assert.Throws<WorkloadIdentityException>(() => AnthropicCredentials.Resolve());
+        Assert.Contains(error, ex.Message);
+
+        // A profile that nothing in the environment points to is passed over with a hint.
+        SetEnv(CredentialsConstants.EnvConfigDir, null);
+        Assert.Contains(error, await StderrOfResolvingNothing());
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("configs")]
+    public async Task DirectoryThatCannotBeEntered_HoldsNoProfile(string directory)
+    {
+        if (OperatingSystem.IsWindows() || Environment.IsPrivilegedProcess)
+        {
+            return;
+        }
+
+        var configDir = WriteMyProfile();
+        var path = Path.Combine(configDir, directory);
+        File.SetUnixFileMode(path, UnixFileMode.None);
+        try
+        {
+            SetEnv(CredentialsConstants.EnvConfigDir, null);
+            Assert.Empty(await StderrOfResolvingNothing());
+
+            SetEnv(CredentialsConstants.EnvConfigDir, configDir);
+            Assert.Empty(await StderrOfResolvingNothing());
+
+            SetEnv(CredentialsConstants.EnvProfile, "myprofile");
+            var ex = Assert.Throws<WorkloadIdentityException>(() => AnthropicCredentials.Resolve());
+            Assert.Contains("not found", ex.Message);
+        }
+        finally
+        {
+            File.SetUnixFileMode(
+                path,
+                UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute
+            );
+        }
+    }
+
+    private string WriteMyProfile()
+    {
+        SetEnv(CredentialsConstants.EnvApiKey, null);
+        SetEnv(CredentialsConstants.EnvAuthToken, null);
+        SetEnv(CredentialsConstants.EnvProfile, null);
+        SetEnv(CredentialsConstants.EnvFederationRuleId, null);
+        SetEnv("XDG_CONFIG_HOME", _tempConfigDir);
+
+        var configDir = Path.Combine(_tempConfigDir, "anthropic");
+        OwnerOnlyFile.Write(Path.Combine(configDir, "active_config"), "myprofile");
+        OwnerOnlyFile.Write(
+            Path.Combine(configDir, "configs", "myprofile.json"),
+            "{\"authentication\":{\"type\":\"user_oauth\"}}"
+        );
+        return configDir;
+    }
+
+    private static Task<string> StderrOfResolvingNothing() =>
+        FallbackTestSupport.CaptureStderr(() =>
+        {
+            Assert.Null(AnthropicCredentials.Resolve());
+            return Task.CompletedTask;
+        });
+#endif
+
     [Fact]
     public void Resolve_UserOAuth_SetsWorkspaceIdHeader()
     {
-        Directory.CreateDirectory(Path.Combine(_tempConfigDir, "configs"));
-        Directory.CreateDirectory(Path.Combine(_tempConfigDir, "credentials"));
-        File.WriteAllText(
+        OwnerOnlyFile.Write(
             Path.Combine(_tempConfigDir, "configs", "ws.json"),
             "{\"workspace_id\":\"wrkspc_abc\",\"authentication\":{\"type\":\"user_oauth\"}}"
         );
-        File.WriteAllText(
+        OwnerOnlyFile.Write(
             Path.Combine(_tempConfigDir, "credentials", "ws.json"),
             "{\"type\":\"oauth_token\",\"access_token\":\"tok\",\"expires_at\":9999999999}"
         );
@@ -275,23 +362,14 @@ public class AnthropicCredentialsResolveTests : IDisposable
     [Fact]
     public async Task Resolve_ProfileArgument_IgnoresApiKeyAndAuthTokenEnvVars()
     {
-        Directory.CreateDirectory(Path.Combine(_tempConfigDir, "configs"));
-        Directory.CreateDirectory(Path.Combine(_tempConfigDir, "credentials"));
-        File.WriteAllText(
+        OwnerOnlyFile.Write(
             Path.Combine(_tempConfigDir, "configs", "named.json"),
             "{\"authentication\":{\"type\":\"user_oauth\"}}"
         );
-        var credentialsPath = Path.Combine(_tempConfigDir, "credentials", "named.json");
-        File.WriteAllText(
-            credentialsPath,
+        OwnerOnlyFile.Write(
+            Path.Combine(_tempConfigDir, "credentials", "named.json"),
             "{\"type\":\"oauth_token\",\"access_token\":\"named-tok\",\"expires_at\":9999999999}"
         );
-#if NET
-        if (OperatingSystem.IsLinux() || OperatingSystem.IsMacOS())
-        {
-            File.SetUnixFileMode(credentialsPath, UnixFileMode.UserRead | UnixFileMode.UserWrite);
-        }
-#endif
 
         SetEnv(CredentialsConstants.EnvApiKey, "sk-env");
         SetEnv(CredentialsConstants.EnvAuthToken, "env-token");
@@ -311,10 +389,9 @@ public class AnthropicCredentialsResolveTests : IDisposable
     [Fact]
     public async Task Resolve_OidcFederation_DoesNotSetWorkspaceIdHeader()
     {
-        Directory.CreateDirectory(Path.Combine(_tempConfigDir, "configs"));
         var jwtPath = Path.Combine(_tempConfigDir, "jwt");
         File.WriteAllText(jwtPath, "the-jwt");
-        File.WriteAllText(
+        OwnerOnlyFile.Write(
             Path.Combine(_tempConfigDir, "configs", "wif.json"),
             "{\"workspace_id\":\"wrkspc_abc\",\"authentication\":{"
                 + "\"type\":\"oidc_federation\",\"federation_rule_id\":\"fdrl_01x\","

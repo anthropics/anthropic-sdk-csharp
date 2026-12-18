@@ -23,6 +23,14 @@ namespace System.Runtime.CompilerServices
 
     // Allow `init` to compile when targeting .NET Standard 2.0.
     internal static class IsExternalInit { }
+
+    // Allow `[InterpolatedStringHandler]` to compile when targeting .NET Standard 2.0.
+    [AttributeUsage(
+        AttributeTargets.Class | AttributeTargets.Struct,
+        AllowMultiple = false,
+        Inherited = false
+    )]
+    internal sealed class InterpolatedStringHandlerAttribute : Attribute { }
 }
 
 namespace System.Diagnostics.CodeAnalysis
@@ -55,5 +63,9 @@ namespace System.Diagnostics.CodeAnalysis
     {
         public NotNullWhenAttribute(bool returnValue) { }
     }
+
+    // Allow `[ConstantExpected]` to compile when targeting .NET Standard 2.0.
+    [AttributeUsage(AttributeTargets.Parameter, Inherited = false)]
+    internal sealed class ConstantExpectedAttribute : Attribute { }
 }
 #endif

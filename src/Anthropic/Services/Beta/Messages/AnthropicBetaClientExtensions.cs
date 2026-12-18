@@ -1363,7 +1363,8 @@ public static class AnthropicBetaClientExtensions
 
             // The API refuses some of the history's blocks without their beta. Add it unless the
             // caller already asked for that beta with another date, such as mcp-client-2025-04-04.
-            foreach (string beta in historyBetas)
+            var newestFirst = historyBetas.OrderByDescending(b => b, StringComparer.Ordinal);
+            foreach (string beta in newestFirst)
             {
                 string anyVersion = beta.Substring(0, beta.Length - "yyyy-mm-dd".Length);
 
@@ -1551,7 +1552,10 @@ public static class AnthropicBetaClientExtensions
                                 break;
 
                             case HostedMcpServerTool mcp:
-                                (betaHeaders ??= []).Add("mcp-client-2025-11-20");
+                                if (betaHeaders?.Contains("mcp-client-2026-11-21") is not true)
+                                {
+                                    (betaHeaders ??= []).Add("mcp-client-2025-11-20");
+                                }
 
                                 ownToolsetServers ??=
                                 [
@@ -1993,6 +1997,23 @@ public static class AnthropicBetaClientExtensions
                 return tc;
             }
 
+            static AIContent FromMcpResultContent(BetaMcpToolResultContent block) =>
+                block.Value switch
+                {
+                    BetaTextBlock text => FromBetaTextBlock(text),
+                    BetaMcpToolResultImageBlock
+                    {
+                        Source.Value: BetaBase64ImageSource source
+                    } image => new DataContent(
+                        Convert.FromBase64String(source.Data),
+                        source.MediaType.Raw()
+                    )
+                    {
+                        RawRepresentation = image,
+                    },
+                    _ => new AIContent { RawRepresentation = block },
+                };
+
             switch (blockValue)
             {
                 case BetaTextBlock text:
@@ -2055,10 +2076,14 @@ public static class AnthropicBetaClientExtensions
                                     mcpToolResult.Content.Value switch
                                     {
                                         string s => s,
-                                        IReadOnlyList<BetaTextBlock> texts => string.Join(
-                                            "\n",
-                                            texts.Select(text => text.Text)
-                                        ),
+                                        IReadOnlyList<BetaMcpToolResultContent> blocks =>
+                                            string.Join(
+                                                "\n",
+                                                blocks
+                                                    .Select(block => block.Value)
+                                                    .OfType<BetaTextBlock>()
+                                                    .Select(text => text.Text)
+                                            ),
                                         _ => null,
                                     }
                                 ),
@@ -2066,8 +2091,8 @@ public static class AnthropicBetaClientExtensions
                             : mcpToolResult.Content.Value switch
                             {
                                 string s => [new TextContent(s)],
-                                IReadOnlyList<BetaTextBlock> texts => texts
-                                    .Select(FromBetaTextBlock)
+                                IReadOnlyList<BetaMcpToolResultContent> blocks => blocks
+                                    .Select(FromMcpResultContent)
                                     .ToList(),
                                 _ => null,
                             },

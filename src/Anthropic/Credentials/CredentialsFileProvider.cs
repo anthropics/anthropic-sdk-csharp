@@ -8,10 +8,8 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Anthropic.Core;
+using Anthropic.Core.SecureFileSystem;
 using Anthropic.Exceptions;
-#if !NET
-using System.Runtime.InteropServices;
-#endif
 
 namespace Anthropic.Credentials;
 
@@ -19,19 +17,13 @@ namespace Anthropic.Credentials;
 /// Reads cached OAuth tokens from a credentials file on disk and handles refresh_token
 /// exchanges when the access token has expired.
 ///
-/// <para>On netstandard2.0 there is no API to set Unix file permissions, so the
-/// refreshed file is written with umask defaults (typically 0644 on Linux/macOS).
-/// Target .NET 8+ or chmod the file out-of-band to enforce 0600.</para>
+/// <para>On Linux and macOS, a file that other users can access is refused.</para>
 /// </summary>
 public sealed class CredentialsFileProvider : IAccessTokenProvider
 {
     // Per-file lock prevents concurrent refresh races when multiple CredentialsFileProvider
     // instances (or callers) target the same credentials file within one process.
     private static readonly ConcurrentDictionary<string, SemaphoreSlim> s_fileLocks = new();
-
-#if !NET
-    private static int s_netstandardPermWarningEmitted;
-#endif
 
     private readonly string _credentialsFilePath;
     private readonly string _tokenEndpointUrl;
@@ -82,7 +74,7 @@ public sealed class CredentialsFileProvider : IAccessTokenProvider
         CancellationToken cancellationToken
     )
     {
-        var data = ReadCredentialsFile();
+        var data = await ReadCredentialsFileAsync().ConfigureAwait(false);
 
         if (data.AccessToken == null)
         {
@@ -118,7 +110,7 @@ public sealed class CredentialsFileProvider : IAccessTokenProvider
         try
         {
             // Re-read: another caller may have already refreshed the token while we waited.
-            data = ReadCredentialsFile();
+            data = await ReadCredentialsFileAsync().ConfigureAwait(false);
             if (data.AccessToken != rejectedToken && data.AccessToken != null)
             {
                 var remaining = data.ExpiresAt - DateTimeOffset.UtcNow.ToUnixTimeSeconds();
@@ -149,9 +141,20 @@ public sealed class CredentialsFileProvider : IAccessTokenProvider
         return new AccessToken(accessToken, expiresAt);
     }
 
-    private CredentialsFileData ReadCredentialsFile()
+    private async Task<CredentialsFileData> ReadCredentialsFileAsync()
     {
-        if (!File.Exists(_credentialsFilePath))
+        byte[]? bytes;
+        try
+        {
+            bytes = await SecureFs
+                .ReadSecretFileAsync(TrustedPath.Trust(_credentialsFilePath))
+                .ConfigureAwait(false);
+        }
+        catch (SecureFsException ex)
+        {
+            throw SecurityHelpers.ReadFailure("credentials file", ex);
+        }
+        if (bytes == null)
         {
             throw new FileNotFoundException(
                 $"Credentials file not found: {_credentialsFilePath}",
@@ -159,14 +162,11 @@ public sealed class CredentialsFileProvider : IAccessTokenProvider
             );
         }
 
-        SecurityHelpers.CheckFilePermissions(_credentialsFilePath);
-
-        var json = File.ReadAllText(_credentialsFilePath);
         CredentialsFileData? data;
         try
         {
             data = JsonSerializer.Deserialize<CredentialsFileData>(
-                json,
+                SecurityHelpers.Decode(bytes),
                 CredentialsFileData.JsonOptions
             );
         }
@@ -270,14 +270,18 @@ public sealed class CredentialsFileProvider : IAccessTokenProvider
             // the just-obtained token — warn and serve it from memory.
             try
             {
-                WriteRefreshedCredentials(data, tokenResponse, newRefreshToken ?? refreshToken);
+                await WriteRefreshedCredentialsAsync(
+                        data,
+                        tokenResponse,
+                        newRefreshToken ?? refreshToken
+                    )
+                    .ConfigureAwait(false);
                 _lastServedToken = tokenResponse.Token;
             }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            catch (SecureFsException ex)
             {
                 Console.Error.WriteLine(
-                    $"anthropic: failed to persist refreshed credentials to "
-                        + $"{_credentialsFilePath}: {ex.GetType().Name}. "
+                    $"anthropic: failed to persist refreshed credentials: {ex.Message}. "
                         + "Token will be used in-memory only."
                 );
             }
@@ -325,7 +329,7 @@ public sealed class CredentialsFileProvider : IAccessTokenProvider
         return new AccessToken(accessToken, expiresAt);
     }
 
-    private void WriteRefreshedCredentials(
+    private async Task WriteRefreshedCredentialsAsync(
         CredentialsFileData existing,
         AccessToken token,
         string refreshToken
@@ -337,81 +341,10 @@ public sealed class CredentialsFileProvider : IAccessTokenProvider
         existing.ExpiresAt = token.ExpiresAt;
         existing.RefreshToken = refreshToken;
 
-        var json = JsonSerializer.Serialize(existing, CredentialsFileData.JsonOptions);
-
-        // Atomic write: serialize to a temp file then move into place, so a crash
-        // mid-write never leaves a truncated/corrupt credentials file.
-        var tempPath = _credentialsFilePath + ".tmp." + Guid.NewGuid().ToString("N");
-        try
-        {
-#if NET
-            // Create the file with 0600 permissions atomically — the open() syscall
-            // applies the mode at creation time, so credentials are never world-readable.
-            if (OperatingSystem.IsLinux() || OperatingSystem.IsMacOS())
-            {
-                var fs = new FileStream(
-                    tempPath,
-                    new FileStreamOptions
-                    {
-                        Mode = FileMode.CreateNew,
-                        Access = FileAccess.Write,
-                        UnixCreateMode = UnixFileMode.UserRead | UnixFileMode.UserWrite,
-                    }
-                );
-                // StreamWriter owns and disposes the FileStream.
-                using var writer = new StreamWriter(fs);
-                writer.Write(json);
-            }
-            else
-            {
-                File.WriteAllText(tempPath, json);
-            }
-
-            File.Move(tempPath, _credentialsFilePath, overwrite: true);
-#else
-            // netstandard2.0 has no UnixCreateMode/SetUnixFileMode API. The temp file is
-            // created with umask defaults (typically 0644 on POSIX), and rename preserves
-            // that mode. On Linux/macOS this means the credentials file may be group/world-
-            // readable after the first refresh. Consumers on netstandard2.0 + POSIX should
-            // either chmod 0600 the file out-of-band or target .NET 8+. See the one-time
-            // warning below.
-            if (
-                RuntimeInformation.IsOSPlatform(OSPlatform.Linux)
-                || RuntimeInformation.IsOSPlatform(OSPlatform.OSX)
-            )
-            {
-                if (Interlocked.CompareExchange(ref s_netstandardPermWarningEmitted, 1, 0) == 0)
-                {
-                    Console.Error.WriteLine(
-                        "anthropic: warning: writing credentials file on netstandard2.0; "
-                            + "cannot set 0600 permissions. Run `chmod 600 "
-                            + _credentialsFilePath
-                            + "` or target .NET 8+ to enforce restrictive permissions."
-                    );
-                }
-            }
-
-            File.WriteAllText(tempPath, json);
-
-            if (File.Exists(_credentialsFilePath))
-                File.Replace(tempPath, _credentialsFilePath, null);
-            else
-                File.Move(tempPath, _credentialsFilePath);
-#endif
-        }
-        finally
-        {
-            // Clean up the temp file if the move/replace failed or was skipped.
-            // Guarded so a cleanup failure can't mask the real error.
-            try
-            {
-                if (File.Exists(tempPath))
-                {
-                    File.Delete(tempPath);
-                }
-            }
-            catch (IOException) { }
-        }
+        var json = JsonSerializer.SerializeToUtf8Bytes(existing, CredentialsFileData.JsonOptions);
+        await SecureFs
+            .WriteSecretFileAsync(TrustedPath.Trust(_credentialsFilePath), json)
+            .ConfigureAwait(false);
     }
 
     public void Dispose()

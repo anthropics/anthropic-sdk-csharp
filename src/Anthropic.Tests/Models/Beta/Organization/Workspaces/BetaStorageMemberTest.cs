@@ -22,6 +22,13 @@ public class BetaStorageMemberTest : TestBase
     }
 
     [Fact]
+    public void NoStorageValidationWorks()
+    {
+        BetaStorageMember value = new BetaNoStorage();
+        value.Validate();
+    }
+
+    [Fact]
     public void InternalStorageSerializationRoundtripWorks()
     {
         BetaStorageMember value = new BetaInternalStorage();
@@ -48,6 +55,19 @@ public class BetaStorageMemberTest : TestBase
     }
 
     [Fact]
+    public void NoStorageSerializationRoundtripWorks()
+    {
+        BetaStorageMember value = new BetaNoStorage();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<BetaStorageMember>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
     public void InternalStorageTypeWorks()
     {
         BetaStorageMember value = new BetaInternalStorage();
@@ -59,6 +79,13 @@ public class BetaStorageMemberTest : TestBase
     {
         BetaStorageMember value = new BetaExternalStorageMember("external_storage_id");
         Assert.Equal(BetaStorageMemberType.External, value.Type.Value());
+    }
+
+    [Fact]
+    public void NoStorageTypeWorks()
+    {
+        BetaStorageMember value = new BetaNoStorage();
+        Assert.Equal(BetaStorageMemberType.None, value.Type.Value());
     }
 
     [Fact]
@@ -90,6 +117,7 @@ public class BetaStorageMemberTypeTest : TestBase
     [Theory]
     [InlineData(BetaStorageMemberType.Internal)]
     [InlineData(BetaStorageMemberType.External)]
+    [InlineData(BetaStorageMemberType.None)]
     public void Validation_Works(BetaStorageMemberType rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -112,6 +140,7 @@ public class BetaStorageMemberTypeTest : TestBase
     [Theory]
     [InlineData(BetaStorageMemberType.Internal, 1356166642, "internal")]
     [InlineData(BetaStorageMemberType.External, 1996752248, "external")]
+    [InlineData(BetaStorageMemberType.None, 407914789, "none")]
     public void EnumMemberSerializationRoundtrip_Works(
         BetaStorageMemberType rawValue,
         int number,

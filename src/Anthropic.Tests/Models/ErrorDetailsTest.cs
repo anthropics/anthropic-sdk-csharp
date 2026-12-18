@@ -272,6 +272,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void OrganizationMediaUrlsDisabledValidationWorks()
+    {
+        ErrorDetails value = new OrganizationMediaUrlsDisabledErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
     public void UserProfileBillingNotAuthorizedValidationWorks()
     {
         ErrorDetails value = new UserProfileBillingNotAuthorizedErrorDetails();
@@ -324,6 +331,13 @@ public class ErrorDetailsTest : TestBase
     public void RampLimitExceededValidationWorks()
     {
         ErrorDetails value = new RampLimitExceededErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void SchemaCompilationRateLimitExceededValidationWorks()
+    {
+        ErrorDetails value = new SchemaCompilationRateLimitExceededErrorDetails();
         value.Validate();
     }
 
@@ -661,6 +675,13 @@ public class ErrorDetailsTest : TestBase
     public void BetaMcpServerNameInvalidValidationWorks()
     {
         ErrorDetails value = new BetaMcpServerNameInvalidErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaOrganizationMcpServersDisabledValidationWorks()
+    {
+        ErrorDetails value = new BetaOrganizationMcpServersDisabledErrorDetails();
         value.Validate();
     }
 
@@ -1850,6 +1871,19 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void OrganizationMediaUrlsDisabledSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new OrganizationMediaUrlsDisabledErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
     public void UserProfileBillingNotAuthorizedSerializationRoundtripWorks()
     {
         ErrorDetails value = new UserProfileBillingNotAuthorizedErrorDetails();
@@ -1944,6 +1978,19 @@ public class ErrorDetailsTest : TestBase
     public void RampLimitExceededSerializationRoundtripWorks()
     {
         ErrorDetails value = new RampLimitExceededErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void SchemaCompilationRateLimitExceededSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new SchemaCompilationRateLimitExceededErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -2563,6 +2610,19 @@ public class ErrorDetailsTest : TestBase
     public void BetaMcpServerNameInvalidSerializationRoundtripWorks()
     {
         ErrorDetails value = new BetaMcpServerNameInvalidErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaOrganizationMcpServersDisabledSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaOrganizationMcpServersDisabledErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -4240,6 +4300,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void OrganizationMediaUrlsDisabledErrorCodeWorks()
+    {
+        ErrorDetails value = new OrganizationMediaUrlsDisabledErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.OrganizationMediaUrlsDisabled, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void UserProfileBillingNotAuthorizedErrorCodeWorks()
     {
         ErrorDetails value = new UserProfileBillingNotAuthorizedErrorDetails();
@@ -4299,6 +4366,16 @@ public class ErrorDetailsTest : TestBase
     {
         ErrorDetails value = new RampLimitExceededErrorDetails();
         Assert.Equal(ErrorDetailsErrorCode.RampLimitExceeded, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void SchemaCompilationRateLimitExceededErrorCodeWorks()
+    {
+        ErrorDetails value = new SchemaCompilationRateLimitExceededErrorDetails();
+        Assert.Equal(
+            ErrorDetailsErrorCode.SchemaCompilationRateLimitExceeded,
+            value.ErrorCode.Value()
+        );
     }
 
     [Fact]
@@ -4642,6 +4719,13 @@ public class ErrorDetailsTest : TestBase
     {
         ErrorDetails value = new BetaMcpServerNameInvalidErrorDetails();
         Assert.Equal(ErrorDetailsErrorCode.McpServerNameInvalid, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaOrganizationMcpServersDisabledErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaOrganizationMcpServersDisabledErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.OrganizationMcpServersDisabled, value.ErrorCode.Value());
     }
 
     [Fact]
@@ -5563,6 +5647,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.LinkedOrganizationBillingUnavailable)]
     [InlineData(ErrorDetailsErrorCode.LinkedOrganizationSpendLimitReached)]
     [InlineData(ErrorDetailsErrorCode.LinkedBillingRequired)]
+    [InlineData(ErrorDetailsErrorCode.OrganizationMediaUrlsDisabled)]
     [InlineData(ErrorDetailsErrorCode.UserProfileBillingNotAuthorized)]
     [InlineData(ErrorDetailsErrorCode.UserProfileNotBillable)]
     [InlineData(ErrorDetailsErrorCode.ThreadNotFound)]
@@ -5571,6 +5656,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.ContractSpendLimitReached)]
     [InlineData(ErrorDetailsErrorCode.EnforcedSpendLimitReached)]
     [InlineData(ErrorDetailsErrorCode.RampLimitExceeded)]
+    [InlineData(ErrorDetailsErrorCode.SchemaCompilationRateLimitExceeded)]
     [InlineData(ErrorDetailsErrorCode.CmekKeyUnreachable)]
     [InlineData(ErrorDetailsErrorCode.StorageNotReady)]
     [InlineData(ErrorDetailsErrorCode.CompactionUnavailable)]
@@ -5618,6 +5704,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.ScanFailed)]
     [InlineData(ErrorDetailsErrorCode.ScanPending)]
     [InlineData(ErrorDetailsErrorCode.McpServerNameInvalid)]
+    [InlineData(ErrorDetailsErrorCode.OrganizationMcpServersDisabled)]
     [InlineData(ErrorDetailsErrorCode.EnvironmentCreateDisabled)]
     [InlineData(ErrorDetailsErrorCode.EnvironmentArchived)]
     [InlineData(ErrorDetailsErrorCode.InvalidConfigTypeChange)]
@@ -5825,6 +5912,11 @@ public class ErrorDetailsErrorCodeTest : TestBase
     )]
     [InlineData(ErrorDetailsErrorCode.LinkedBillingRequired, 1904427794, "linked_billing_required")]
     [InlineData(
+        ErrorDetailsErrorCode.OrganizationMediaUrlsDisabled,
+        1075490380,
+        "organization_media_urls_disabled"
+    )]
+    [InlineData(
         ErrorDetailsErrorCode.UserProfileBillingNotAuthorized,
         25,
         "user_profile_billing_not_authorized"
@@ -5852,6 +5944,11 @@ public class ErrorDetailsErrorCodeTest : TestBase
         "enforced_spend_limit_reached"
     )]
     [InlineData(ErrorDetailsErrorCode.RampLimitExceeded, 32, "ramp_limit_exceeded")]
+    [InlineData(
+        ErrorDetailsErrorCode.SchemaCompilationRateLimitExceeded,
+        1923338202,
+        "schema_compilation_rate_limit_exceeded"
+    )]
     [InlineData(ErrorDetailsErrorCode.CmekKeyUnreachable, 33, "cmek_key_unreachable")]
     [InlineData(ErrorDetailsErrorCode.StorageNotReady, 534107173, "storage_not_ready")]
     [InlineData(ErrorDetailsErrorCode.CompactionUnavailable, 34, "compaction_unavailable")]
@@ -5971,6 +6068,11 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.ScanFailed, 80, "scan_failed")]
     [InlineData(ErrorDetailsErrorCode.ScanPending, 81, "scan_pending")]
     [InlineData(ErrorDetailsErrorCode.McpServerNameInvalid, 1186859428, "mcp_server_name_invalid")]
+    [InlineData(
+        ErrorDetailsErrorCode.OrganizationMcpServersDisabled,
+        2119587580,
+        "organization_mcp_servers_disabled"
+    )]
     [InlineData(ErrorDetailsErrorCode.EnvironmentCreateDisabled, 62, "environment_create_disabled")]
     [InlineData(ErrorDetailsErrorCode.EnvironmentArchived, 63, "environment_archived")]
     [InlineData(ErrorDetailsErrorCode.InvalidConfigTypeChange, 64, "invalid_config_type_change")]

@@ -34,7 +34,7 @@ public class ConfigPathsTests : IDisposable
         SetEnv("ANTHROPIC_CONFIG_DIR", "/custom/config");
 
         var dir = ConfigPaths.GetConfigDirectory();
-        Assert.Equal("/custom/config", dir);
+        Assert.Equal(Path.GetFullPath("/custom/config"), dir.Value);
     }
 
     [Fact]
@@ -42,10 +42,27 @@ public class ConfigPathsTests : IDisposable
     {
         SetEnv("ANTHROPIC_CONFIG_DIR", null);
 
-        var dir = ConfigPaths.GetConfigDirectory();
+        var dir = ConfigPaths.GetConfigDirectory().Value;
         Assert.NotEmpty(dir);
         Assert.Contains("anthropic", dir, StringComparison.OrdinalIgnoreCase);
     }
+
+#if NET
+    [Fact]
+    public void GetConfigDirectory_ThrowsWithoutHomeDirectory()
+    {
+        if (!OperatingSystem.IsLinux() && !OperatingSystem.IsMacOS())
+        {
+            return;
+        }
+
+        SetEnv("ANTHROPIC_CONFIG_DIR", null);
+        SetEnv("XDG_CONFIG_HOME", null);
+        SetEnv("HOME", "relative");
+
+        Assert.Throws<WorkloadIdentityException>(() => ConfigPaths.GetConfigDirectory());
+    }
+#endif
 
     [Fact]
     public void GetActiveProfile_RespectsEnvOverride()
@@ -67,14 +84,16 @@ public class ConfigPathsTests : IDisposable
         Assert.Equal("default", profile);
     }
 
-    [Fact]
-    public void GetConfigFilePath_ReturnsCorrectPath()
+    [Theory]
+    [InlineData("myprofile")]
+    [InlineData(".my..profile")]
+    public void GetConfigFilePath_ReturnsCorrectPath(string profile)
     {
         SetEnv("ANTHROPIC_CONFIG_DIR", "/custom/config");
 
-        var path = ConfigPaths.GetConfigFilePath("myprofile");
-        Assert.EndsWith(Path.Combine("configs", "myprofile.json"), path);
-        Assert.StartsWith("/custom/config", path);
+        var path = ConfigPaths.GetConfigFilePath(profile).Value;
+        Assert.EndsWith(Path.Combine("configs", profile + ".json"), path);
+        Assert.StartsWith(Path.GetFullPath("/custom/config"), path);
     }
 
     [Fact]
@@ -82,21 +101,19 @@ public class ConfigPathsTests : IDisposable
     {
         SetEnv("ANTHROPIC_CONFIG_DIR", "/custom/config");
 
-        var path = ConfigPaths.GetCredentialsFilePath("myprofile");
+        var path = ConfigPaths.GetCredentialsFilePath("myprofile").Value;
         Assert.EndsWith(Path.Combine("credentials", "myprofile.json"), path);
-        Assert.StartsWith("/custom/config", path);
+        Assert.StartsWith(Path.GetFullPath("/custom/config"), path);
     }
 
-    [Fact]
-    public void GetActiveProfile_RejectsInvalidProfileName()
+    [Theory]
+    [InlineData("")]
+    [InlineData("../escape")]
+    public void GetConfigFilePath_RejectsInvalidProfileName(string profile)
     {
-        SetEnv("ANTHROPIC_PROFILE", "../escape");
-        Assert.ThrowsAny<ArgumentException>(() => ConfigPaths.GetActiveProfile());
-    }
-
-    [Fact]
-    public void GetConfigFilePath_RejectsInvalidProfileName()
-    {
-        Assert.ThrowsAny<ArgumentException>(() => ConfigPaths.GetConfigFilePath("../escape"));
+        Assert.Throws<ArgumentException>(
+            nameof(profile),
+            () => ConfigPaths.GetConfigFilePath(profile)
+        );
     }
 }

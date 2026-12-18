@@ -979,6 +979,9 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
                     "content": [{
                         "type": "text",
                         "text": "Result from MCP tool"
+                    }, {
+                        "type": "image",
+                        "source": { "type": "base64", "media_type": "image/png", "data": "AQID" }
                     }]
                 }],
                 "stop_reason": "end_turn",
@@ -1003,8 +1006,11 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
         Assert.NotNull(mcpResult);
         Assert.Equal("mcp_call_456", mcpResult.CallId);
         Assert.NotNull(mcpResult.Outputs);
-        Assert.Single(mcpResult.Outputs);
+        Assert.Equal(2, mcpResult.Outputs.Count);
         Assert.Equal("Result from MCP tool", ((TextContent)mcpResult.Outputs[0]).Text);
+        DataContent image = Assert.IsType<DataContent>(mcpResult.Outputs[1]);
+        Assert.Equal("image/png", image.MediaType);
+        Assert.Equal(new byte[] { 1, 2, 3 }, image.Data.ToArray());
         Assert.NotNull(mcpResult.RawRepresentation);
         Assert.IsType<BetaMcpToolResultBlock>(mcpResult.RawRepresentation);
     }
@@ -2320,6 +2326,84 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
         string[] betas = [.. capturedBetaHeaders.SelectMany(h => h.Split(','))];
         Assert.Contains("code-execution-2025-08-25", betas);
         Assert.Contains("mcp-client-2025-11-20", betas);
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_WithHostedMcpServerAndImagesBeta_SendsOneMcpBeta()
+    {
+        IEnumerable<string>? betas = null;
+        VerbatimHttpHandler handler = new(
+            expectedRequest: "",
+            actualResponse: """
+            {
+                "id": "msg_01",
+                "type": "message",
+                "role": "assistant",
+                "model": "claude-haiku-4-5",
+                "content": [],
+                "stop_reason": "end_turn",
+                "usage": { "input_tokens": 1, "output_tokens": 1 }
+            }
+            """
+        )
+        {
+            OnRequestHeaders = headers => headers.TryGetValues("anthropic-beta", out betas),
+        };
+        ChatOptions options = new()
+        {
+            Tools = [new HostedMcpServerTool("charts", new Uri("https://mcp.example.com"))],
+            RawRepresentationFactory = _ => new MessageCreateParams
+            {
+                MaxTokens = 1024,
+                Model = "claude-haiku-4-5",
+                Messages = [],
+                Betas = ["mcp-client-2026-11-21"],
+            },
+        };
+
+        await CreateChatClient(handler, "claude-haiku-4-5")
+            .GetResponseAsync("Draw", options, TestContext.Current.CancellationToken);
+
+        Assert.Equal(["mcp-client-2026-11-21"], betas);
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_WithMcpImageInHistory_SendsImagesBeta()
+    {
+        IEnumerable<string>? betas = null;
+        VerbatimHttpHandler handler = new(
+            expectedRequest: "",
+            actualResponse: """
+            {
+                "id": "msg_01",
+                "type": "message",
+                "role": "assistant",
+                "model": "claude-haiku-4-5",
+                "content": [
+                    { "type": "mcp_tool_use", "id": "mcptoolu_01", "name": "draw", "server_name": "charts", "input": {} },
+                    { "type": "mcp_tool_result", "tool_use_id": "mcptoolu_01", "is_error": false, "content": [
+                        { "type": "image", "source": { "type": "base64", "media_type": "image/png", "data": "AQID" } }
+                    ] }
+                ],
+                "stop_reason": "end_turn",
+                "usage": { "input_tokens": 1, "output_tokens": 1 }
+            }
+            """
+        )
+        {
+            OnRequestHeaders = headers => headers.TryGetValues("anthropic-beta", out betas),
+        };
+        IChatClient client = CreateChatClient(handler, "claude-haiku-4-5");
+        var token = TestContext.Current.CancellationToken;
+        ChatResponse first = await client.GetResponseAsync("Draw", new(), token);
+
+        await client.GetResponseAsync(
+            [new(ChatRole.User, "Draw"), .. first.Messages, new(ChatRole.User, "Summarize")],
+            new(),
+            token
+        );
+
+        Assert.Equal(["mcp-client-2026-11-21"], betas);
     }
 
     [Fact]
