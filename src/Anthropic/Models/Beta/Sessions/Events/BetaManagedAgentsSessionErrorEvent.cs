@@ -161,7 +161,6 @@ public record class Error : ModelBase
                 BetaManagedAgentsImageDimensionsTooLargeError x => x.Message,
                 BetaManagedAgentsFileNotFoundError x => x.Message,
                 BetaManagedAgentsMediaRejectedError x => x.Message,
-                BetaManagedAgentsMcpSkillsSkippedError x => x.Message,
                 _ => WrappedJsonSerializer.GetNotNullClassProperty<string>(this.Json, "message"),
             };
         }
@@ -199,7 +198,6 @@ public record class Error : ModelBase
                     ErrorType.ImageDimensionsTooLargeError,
                 BetaManagedAgentsFileNotFoundError _ => ErrorType.FileNotFoundError,
                 BetaManagedAgentsMediaRejectedError _ => ErrorType.MediaRejectedError,
-                BetaManagedAgentsMcpSkillsSkippedError _ => ErrorType.McpSkillsSkippedError,
                 _ => WrappedJsonSerializer.GetNotNullClassProperty<ApiEnum<string, ErrorType>>(
                     this.Json,
                     "type"
@@ -234,7 +232,6 @@ public record class Error : ModelBase
                 BetaManagedAgentsImageDimensionsTooLargeError _ => null,
                 BetaManagedAgentsFileNotFoundError _ => null,
                 BetaManagedAgentsMediaRejectedError _ => null,
-                BetaManagedAgentsMcpSkillsSkippedError x => x.McpServerName,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<string>(
                     this.Json,
                     "mcp_server_name"
@@ -269,7 +266,6 @@ public record class Error : ModelBase
                 BetaManagedAgentsImageDimensionsTooLargeError _ => null,
                 BetaManagedAgentsFileNotFoundError _ => null,
                 BetaManagedAgentsMediaRejectedError _ => null,
-                BetaManagedAgentsMcpSkillsSkippedError _ => null,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<string>(
                     this.Json,
                     "repository_url"
@@ -304,7 +300,6 @@ public record class Error : ModelBase
                 BetaManagedAgentsImageDimensionsTooLargeError x => x.ContentIndex,
                 BetaManagedAgentsFileNotFoundError x => x.ContentIndex,
                 BetaManagedAgentsMediaRejectedError x => x.ContentIndex,
-                BetaManagedAgentsMcpSkillsSkippedError _ => null,
                 _ => WrappedJsonSerializer.GetNullableStructProperty<int>(
                     this.Json,
                     "content_index"
@@ -339,7 +334,6 @@ public record class Error : ModelBase
                 BetaManagedAgentsImageDimensionsTooLargeError x => x.EventID,
                 BetaManagedAgentsFileNotFoundError x => x.EventID,
                 BetaManagedAgentsMediaRejectedError x => x.EventID,
-                BetaManagedAgentsMcpSkillsSkippedError _ => null,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<string>(this.Json, "event_id"),
             };
         }
@@ -460,12 +454,6 @@ public record class Error : ModelBase
     }
 
     public Error(BetaManagedAgentsMediaRejectedError value, JsonElement? element = null)
-    {
-        this.Value = value;
-        this._element = element;
-    }
-
-    public Error(BetaManagedAgentsMcpSkillsSkippedError value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -937,29 +925,6 @@ public record class Error : ModelBase
     }
 
     /// <summary>
-    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="BetaManagedAgentsMcpSkillsSkippedError"/>.
-    ///
-    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
-    ///
-    /// <example>
-    /// <code>
-    /// if (instance.TryPickBetaManagedAgentsMcpSkillsSkipped(out var value)) {
-    ///     // `value` is of type `BetaManagedAgentsMcpSkillsSkippedError`
-    ///     Console.WriteLine(value);
-    /// }
-    /// </code>
-    /// </example>
-    /// </summary>
-    public bool TryPickBetaManagedAgentsMcpSkillsSkipped(
-        [NotNullWhen(true)] out BetaManagedAgentsMcpSkillsSkippedError? value
-    )
-    {
-        value = this.Value as BetaManagedAgentsMcpSkillsSkippedError;
-        return value != null;
-    }
-
-    /// <summary>
     /// Calls the function parameter corresponding to the variant the instance was constructed with.
     ///
     /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
@@ -992,8 +957,7 @@ public record class Error : ModelBase
     ///     (BetaManagedAgentsMediaProcessingFailedError value) =&gt; {...},
     ///     (BetaManagedAgentsImageDimensionsTooLargeError value) =&gt; {...},
     ///     (BetaManagedAgentsFileNotFoundError value) =&gt; {...},
-    ///     (BetaManagedAgentsMediaRejectedError value) =&gt; {...},
-    ///     (BetaManagedAgentsMcpSkillsSkippedError value) =&gt; {...}
+    ///     (BetaManagedAgentsMediaRejectedError value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -1018,8 +982,7 @@ public record class Error : ModelBase
         Action<BetaManagedAgentsMediaProcessingFailedError> betaManagedAgentsMediaProcessingFailed,
         Action<BetaManagedAgentsImageDimensionsTooLargeError> betaManagedAgentsImageDimensionsTooLarge,
         Action<BetaManagedAgentsFileNotFoundError> betaManagedAgentsFileNotFound,
-        Action<BetaManagedAgentsMediaRejectedError> betaManagedAgentsMediaRejected,
-        Action<BetaManagedAgentsMcpSkillsSkippedError> betaManagedAgentsMcpSkillsSkipped
+        Action<BetaManagedAgentsMediaRejectedError> betaManagedAgentsMediaRejected
     )
     {
         switch (this.Value)
@@ -1084,9 +1047,6 @@ public record class Error : ModelBase
             case BetaManagedAgentsMediaRejectedError value:
                 betaManagedAgentsMediaRejected(value);
                 break;
-            case BetaManagedAgentsMcpSkillsSkippedError value:
-                betaManagedAgentsMcpSkillsSkipped(value);
-                break;
             default:
                 throw new AnthropicInvalidDataException("Data did not match any variant of Error");
         }
@@ -1126,8 +1086,7 @@ public record class Error : ModelBase
     ///     (BetaManagedAgentsMediaProcessingFailedError value) =&gt; {...},
     ///     (BetaManagedAgentsImageDimensionsTooLargeError value) =&gt; {...},
     ///     (BetaManagedAgentsFileNotFoundError value) =&gt; {...},
-    ///     (BetaManagedAgentsMediaRejectedError value) =&gt; {...},
-    ///     (BetaManagedAgentsMcpSkillsSkippedError value) =&gt; {...}
+    ///     (BetaManagedAgentsMediaRejectedError value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -1167,8 +1126,7 @@ public record class Error : ModelBase
             T
         > betaManagedAgentsImageDimensionsTooLarge,
         Func<BetaManagedAgentsFileNotFoundError, T> betaManagedAgentsFileNotFound,
-        Func<BetaManagedAgentsMediaRejectedError, T> betaManagedAgentsMediaRejected,
-        Func<BetaManagedAgentsMcpSkillsSkippedError, T> betaManagedAgentsMcpSkillsSkipped
+        Func<BetaManagedAgentsMediaRejectedError, T> betaManagedAgentsMediaRejected
     )
     {
         return this.Value switch
@@ -1215,9 +1173,6 @@ public record class Error : ModelBase
                 betaManagedAgentsImageDimensionsTooLarge(value),
             BetaManagedAgentsFileNotFoundError value => betaManagedAgentsFileNotFound(value),
             BetaManagedAgentsMediaRejectedError value => betaManagedAgentsMediaRejected(value),
-            BetaManagedAgentsMcpSkillsSkippedError value => betaManagedAgentsMcpSkillsSkipped(
-                value
-            ),
             _ => throw new AnthropicInvalidDataException("Data did not match any variant of Error"),
         };
     }
@@ -1278,9 +1233,6 @@ public record class Error : ModelBase
 
     public static implicit operator Error(BetaManagedAgentsMediaRejectedError value) => new(value);
 
-    public static implicit operator Error(BetaManagedAgentsMcpSkillsSkippedError value) =>
-        new(value);
-
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
     /// (based on its own <c>Validate</c> method).
@@ -1327,8 +1279,7 @@ public record class Error : ModelBase
             (betaManagedAgentsImageDimensionsTooLarge) =>
                 betaManagedAgentsImageDimensionsTooLarge.Validate(),
             (betaManagedAgentsFileNotFound) => betaManagedAgentsFileNotFound.Validate(),
-            (betaManagedAgentsMediaRejected) => betaManagedAgentsMediaRejected.Validate(),
-            (betaManagedAgentsMcpSkillsSkipped) => betaManagedAgentsMcpSkillsSkipped.Validate()
+            (betaManagedAgentsMediaRejected) => betaManagedAgentsMediaRejected.Validate()
         );
     }
 
@@ -1377,7 +1328,6 @@ public record class Error : ModelBase
             BetaManagedAgentsImageDimensionsTooLargeError _ => 17,
             BetaManagedAgentsFileNotFoundError _ => 18,
             BetaManagedAgentsMediaRejectedError _ => 19,
-            BetaManagedAgentsMcpSkillsSkippedError _ => 20,
             _ => -1,
         };
     }
@@ -1822,27 +1772,6 @@ sealed class ErrorConverter : JsonConverter<Error>
 
                 return new(element);
             }
-            case "mcp_skills_skipped_error":
-            {
-                try
-                {
-                    var deserialized =
-                        JsonSerializer.Deserialize<BetaManagedAgentsMcpSkillsSkippedError>(
-                            element,
-                            options
-                        );
-                    if (deserialized != null)
-                    {
-                        return new(deserialized, element);
-                    }
-                }
-                catch (JsonException)
-                {
-                    // ignore
-                }
-
-                return new(element);
-            }
             default:
             {
                 return new Error(element);
@@ -1879,7 +1808,6 @@ public enum ErrorType
     ImageDimensionsTooLargeError = 698863716,
     FileNotFoundError = 65662917,
     MediaRejectedError = 1615579847,
-    McpSkillsSkippedError = 48956828,
 }
 
 sealed class ErrorTypeConverter : JsonConverter<ErrorType>
@@ -1912,7 +1840,6 @@ sealed class ErrorTypeConverter : JsonConverter<ErrorType>
             "image_dimensions_too_large_error" => ErrorType.ImageDimensionsTooLargeError,
             "file_not_found_error" => ErrorType.FileNotFoundError,
             "media_rejected_error" => ErrorType.MediaRejectedError,
-            "mcp_skills_skipped_error" => ErrorType.McpSkillsSkippedError,
             _ => (ErrorType)(-1),
         };
     }
@@ -1947,7 +1874,6 @@ sealed class ErrorTypeConverter : JsonConverter<ErrorType>
                 ErrorType.ImageDimensionsTooLargeError => "image_dimensions_too_large_error",
                 ErrorType.FileNotFoundError => "file_not_found_error",
                 ErrorType.MediaRejectedError => "media_rejected_error",
-                ErrorType.McpSkillsSkippedError => "mcp_skills_skipped_error",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

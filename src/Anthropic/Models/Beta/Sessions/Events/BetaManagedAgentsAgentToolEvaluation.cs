@@ -35,10 +35,6 @@ public record class BetaManagedAgentsAgentToolEvaluation : ModelBase
                     BetaManagedAgentsAgentToolEvaluationType.AlwaysAsk,
                 BetaManagedAgentsAgentToolEvaluationAuto _ =>
                     BetaManagedAgentsAgentToolEvaluationType.Auto,
-                BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed _ =>
-                    BetaManagedAgentsAgentToolEvaluationType.PreviouslyConfirmed,
-                BetaManagedAgentsAgentToolEvaluationAskOnce _ =>
-                    BetaManagedAgentsAgentToolEvaluationType.AskOnce,
                 _ => WrappedJsonSerializer.GetNotNullClassProperty<
                     ApiEnum<string, BetaManagedAgentsAgentToolEvaluationType>
                 >(this.Json, "type"),
@@ -66,24 +62,6 @@ public record class BetaManagedAgentsAgentToolEvaluation : ModelBase
 
     public BetaManagedAgentsAgentToolEvaluation(
         BetaManagedAgentsAgentToolEvaluationAuto value,
-        JsonElement? element = null
-    )
-    {
-        this.Value = value;
-        this._element = element;
-    }
-
-    public BetaManagedAgentsAgentToolEvaluation(
-        BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed value,
-        JsonElement? element = null
-    )
-    {
-        this.Value = value;
-        this._element = element;
-    }
-
-    public BetaManagedAgentsAgentToolEvaluation(
-        BetaManagedAgentsAgentToolEvaluationAskOnce value,
         JsonElement? element = null
     )
     {
@@ -164,52 +142,6 @@ public record class BetaManagedAgentsAgentToolEvaluation : ModelBase
     }
 
     /// <summary>
-    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed"/>.
-    ///
-    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
-    ///
-    /// <example>
-    /// <code>
-    /// if (instance.TryPickPreviouslyConfirmed(out var value)) {
-    ///     // `value` is of type `BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed`
-    ///     Console.WriteLine(value);
-    /// }
-    /// </code>
-    /// </example>
-    /// </summary>
-    public bool TryPickPreviouslyConfirmed(
-        [NotNullWhen(true)] out BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed? value
-    )
-    {
-        value = this.Value as BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed;
-        return value != null;
-    }
-
-    /// <summary>
-    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="BetaManagedAgentsAgentToolEvaluationAskOnce"/>.
-    ///
-    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
-    ///
-    /// <example>
-    /// <code>
-    /// if (instance.TryPickAskOnce(out var value)) {
-    ///     // `value` is of type `BetaManagedAgentsAgentToolEvaluationAskOnce`
-    ///     Console.WriteLine(value);
-    /// }
-    /// </code>
-    /// </example>
-    /// </summary>
-    public bool TryPickAskOnce(
-        [NotNullWhen(true)] out BetaManagedAgentsAgentToolEvaluationAskOnce? value
-    )
-    {
-        value = this.Value as BetaManagedAgentsAgentToolEvaluationAskOnce;
-        return value != null;
-    }
-
-    /// <summary>
     /// Calls the function parameter corresponding to the variant the instance was constructed with.
     ///
     /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
@@ -225,9 +157,7 @@ public record class BetaManagedAgentsAgentToolEvaluation : ModelBase
     /// instance.Switch(
     ///     (BetaManagedAgentsAgentToolEvaluationAlwaysAllow value) =&gt; {...},
     ///     (BetaManagedAgentsAgentToolEvaluationAlwaysAsk value) =&gt; {...},
-    ///     (BetaManagedAgentsAgentToolEvaluationAuto value) =&gt; {...},
-    ///     (BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed value) =&gt; {...},
-    ///     (BetaManagedAgentsAgentToolEvaluationAskOnce value) =&gt; {...}
+    ///     (BetaManagedAgentsAgentToolEvaluationAuto value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -235,9 +165,7 @@ public record class BetaManagedAgentsAgentToolEvaluation : ModelBase
     public void Switch(
         Action<BetaManagedAgentsAgentToolEvaluationAlwaysAllow> alwaysAllow,
         Action<BetaManagedAgentsAgentToolEvaluationAlwaysAsk> alwaysAsk,
-        Action<BetaManagedAgentsAgentToolEvaluationAuto> auto,
-        Action<BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed> previouslyConfirmed,
-        Action<BetaManagedAgentsAgentToolEvaluationAskOnce> askOnce
+        Action<BetaManagedAgentsAgentToolEvaluationAuto> auto
     )
     {
         switch (this.Value)
@@ -250,12 +178,6 @@ public record class BetaManagedAgentsAgentToolEvaluation : ModelBase
                 break;
             case BetaManagedAgentsAgentToolEvaluationAuto value:
                 auto(value);
-                break;
-            case BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed value:
-                previouslyConfirmed(value);
-                break;
-            case BetaManagedAgentsAgentToolEvaluationAskOnce value:
-                askOnce(value);
                 break;
             default:
                 throw new AnthropicInvalidDataException(
@@ -281,9 +203,7 @@ public record class BetaManagedAgentsAgentToolEvaluation : ModelBase
     /// var result = instance.Match(
     ///     (BetaManagedAgentsAgentToolEvaluationAlwaysAllow value) =&gt; {...},
     ///     (BetaManagedAgentsAgentToolEvaluationAlwaysAsk value) =&gt; {...},
-    ///     (BetaManagedAgentsAgentToolEvaluationAuto value) =&gt; {...},
-    ///     (BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed value) =&gt; {...},
-    ///     (BetaManagedAgentsAgentToolEvaluationAskOnce value) =&gt; {...}
+    ///     (BetaManagedAgentsAgentToolEvaluationAuto value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -291,9 +211,7 @@ public record class BetaManagedAgentsAgentToolEvaluation : ModelBase
     public T Match<T>(
         Func<BetaManagedAgentsAgentToolEvaluationAlwaysAllow, T> alwaysAllow,
         Func<BetaManagedAgentsAgentToolEvaluationAlwaysAsk, T> alwaysAsk,
-        Func<BetaManagedAgentsAgentToolEvaluationAuto, T> auto,
-        Func<BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed, T> previouslyConfirmed,
-        Func<BetaManagedAgentsAgentToolEvaluationAskOnce, T> askOnce
+        Func<BetaManagedAgentsAgentToolEvaluationAuto, T> auto
     )
     {
         return this.Value switch
@@ -301,10 +219,6 @@ public record class BetaManagedAgentsAgentToolEvaluation : ModelBase
             BetaManagedAgentsAgentToolEvaluationAlwaysAllow value => alwaysAllow(value),
             BetaManagedAgentsAgentToolEvaluationAlwaysAsk value => alwaysAsk(value),
             BetaManagedAgentsAgentToolEvaluationAuto value => auto(value),
-            BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed value => previouslyConfirmed(
-                value
-            ),
-            BetaManagedAgentsAgentToolEvaluationAskOnce value => askOnce(value),
             _ => throw new AnthropicInvalidDataException(
                 "Data did not match any variant of BetaManagedAgentsAgentToolEvaluation"
             ),
@@ -321,14 +235,6 @@ public record class BetaManagedAgentsAgentToolEvaluation : ModelBase
 
     public static implicit operator BetaManagedAgentsAgentToolEvaluation(
         BetaManagedAgentsAgentToolEvaluationAuto value
-    ) => new(value);
-
-    public static implicit operator BetaManagedAgentsAgentToolEvaluation(
-        BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed value
-    ) => new(value);
-
-    public static implicit operator BetaManagedAgentsAgentToolEvaluation(
-        BetaManagedAgentsAgentToolEvaluationAskOnce value
     ) => new(value);
 
     /// <summary>
@@ -352,9 +258,7 @@ public record class BetaManagedAgentsAgentToolEvaluation : ModelBase
         this.Switch(
             (alwaysAllow) => alwaysAllow.Validate(),
             (alwaysAsk) => alwaysAsk.Validate(),
-            (auto) => auto.Validate(),
-            (previouslyConfirmed) => previouslyConfirmed.Validate(),
-            (askOnce) => askOnce.Validate()
+            (auto) => auto.Validate()
         );
     }
 
@@ -386,8 +290,6 @@ public record class BetaManagedAgentsAgentToolEvaluation : ModelBase
             BetaManagedAgentsAgentToolEvaluationAlwaysAllow _ => 0,
             BetaManagedAgentsAgentToolEvaluationAlwaysAsk _ => 1,
             BetaManagedAgentsAgentToolEvaluationAuto _ => 2,
-            BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed _ => 3,
-            BetaManagedAgentsAgentToolEvaluationAskOnce _ => 4,
             _ => -1,
         };
     }
@@ -478,48 +380,6 @@ sealed class BetaManagedAgentsAgentToolEvaluationConverter
 
                 return new(element);
             }
-            case "previously_confirmed":
-            {
-                try
-                {
-                    var deserialized =
-                        JsonSerializer.Deserialize<BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed>(
-                            element,
-                            options
-                        );
-                    if (deserialized != null)
-                    {
-                        return new(deserialized, element);
-                    }
-                }
-                catch (JsonException)
-                {
-                    // ignore
-                }
-
-                return new(element);
-            }
-            case "ask_once":
-            {
-                try
-                {
-                    var deserialized =
-                        JsonSerializer.Deserialize<BetaManagedAgentsAgentToolEvaluationAskOnce>(
-                            element,
-                            options
-                        );
-                    if (deserialized != null)
-                    {
-                        return new(deserialized, element);
-                    }
-                }
-                catch (JsonException)
-                {
-                    // ignore
-                }
-
-                return new(element);
-            }
             default:
             {
                 return new BetaManagedAgentsAgentToolEvaluation(element);
@@ -543,8 +403,6 @@ public enum BetaManagedAgentsAgentToolEvaluationType
     AlwaysAllow = 0,
     AlwaysAsk = 1,
     Auto = 2,
-    PreviouslyConfirmed = 1446883774,
-    AskOnce = 1276676502,
 }
 
 sealed class BetaManagedAgentsAgentToolEvaluationTypeConverter
@@ -561,8 +419,6 @@ sealed class BetaManagedAgentsAgentToolEvaluationTypeConverter
             "always_allow" => BetaManagedAgentsAgentToolEvaluationType.AlwaysAllow,
             "always_ask" => BetaManagedAgentsAgentToolEvaluationType.AlwaysAsk,
             "auto" => BetaManagedAgentsAgentToolEvaluationType.Auto,
-            "previously_confirmed" => BetaManagedAgentsAgentToolEvaluationType.PreviouslyConfirmed,
-            "ask_once" => BetaManagedAgentsAgentToolEvaluationType.AskOnce,
             _ => (BetaManagedAgentsAgentToolEvaluationType)(-1),
         };
     }
@@ -580,9 +436,6 @@ sealed class BetaManagedAgentsAgentToolEvaluationTypeConverter
                 BetaManagedAgentsAgentToolEvaluationType.AlwaysAllow => "always_allow",
                 BetaManagedAgentsAgentToolEvaluationType.AlwaysAsk => "always_ask",
                 BetaManagedAgentsAgentToolEvaluationType.Auto => "auto",
-                BetaManagedAgentsAgentToolEvaluationType.PreviouslyConfirmed =>
-                    "previously_confirmed",
-                BetaManagedAgentsAgentToolEvaluationType.AskOnce => "ask_once",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

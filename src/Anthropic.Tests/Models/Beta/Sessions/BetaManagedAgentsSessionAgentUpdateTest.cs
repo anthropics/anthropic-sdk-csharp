@@ -20,13 +20,6 @@ public class BetaManagedAgentsSessionAgentUpdateTest : TestBase
                 {
                     Name = "example-mcp",
                     Url = "https://example-server.modelcontextprotocol.io/sse",
-                    Skills = new BetaManagedAgentsMcpSkillsEnabledParams()
-                    {
-                        DefaultConfig = new()
-                        {
-                            PermissionPolicy = new BetaManagedAgentsAlwaysAllowPolicy(),
-                        },
-                    },
                 },
             ],
             Tools =
@@ -57,13 +50,6 @@ public class BetaManagedAgentsSessionAgentUpdateTest : TestBase
             {
                 Name = "example-mcp",
                 Url = "https://example-server.modelcontextprotocol.io/sse",
-                Skills = new BetaManagedAgentsMcpSkillsEnabledParams()
-                {
-                    DefaultConfig = new()
-                    {
-                        PermissionPolicy = new BetaManagedAgentsAlwaysAllowPolicy(),
-                    },
-                },
             },
         ];
         List<BetaManagedAgentsSessionAgentUpdateTool> expectedTools =
@@ -112,13 +98,6 @@ public class BetaManagedAgentsSessionAgentUpdateTest : TestBase
                 {
                     Name = "example-mcp",
                     Url = "https://example-server.modelcontextprotocol.io/sse",
-                    Skills = new BetaManagedAgentsMcpSkillsEnabledParams()
-                    {
-                        DefaultConfig = new()
-                        {
-                            PermissionPolicy = new BetaManagedAgentsAlwaysAllowPolicy(),
-                        },
-                    },
                 },
             ],
             Tools =
@@ -163,13 +142,6 @@ public class BetaManagedAgentsSessionAgentUpdateTest : TestBase
                 {
                     Name = "example-mcp",
                     Url = "https://example-server.modelcontextprotocol.io/sse",
-                    Skills = new BetaManagedAgentsMcpSkillsEnabledParams()
-                    {
-                        DefaultConfig = new()
-                        {
-                            PermissionPolicy = new BetaManagedAgentsAlwaysAllowPolicy(),
-                        },
-                    },
                 },
             ],
             Tools =
@@ -207,13 +179,6 @@ public class BetaManagedAgentsSessionAgentUpdateTest : TestBase
             {
                 Name = "example-mcp",
                 Url = "https://example-server.modelcontextprotocol.io/sse",
-                Skills = new BetaManagedAgentsMcpSkillsEnabledParams()
-                {
-                    DefaultConfig = new()
-                    {
-                        PermissionPolicy = new BetaManagedAgentsAlwaysAllowPolicy(),
-                    },
-                },
             },
         ];
         List<BetaManagedAgentsSessionAgentUpdateTool> expectedTools =
@@ -262,13 +227,6 @@ public class BetaManagedAgentsSessionAgentUpdateTest : TestBase
                 {
                     Name = "example-mcp",
                     Url = "https://example-server.modelcontextprotocol.io/sse",
-                    Skills = new BetaManagedAgentsMcpSkillsEnabledParams()
-                    {
-                        DefaultConfig = new()
-                        {
-                            PermissionPolicy = new BetaManagedAgentsAlwaysAllowPolicy(),
-                        },
-                    },
                 },
             ],
             Tools =
@@ -342,13 +300,6 @@ public class BetaManagedAgentsSessionAgentUpdateTest : TestBase
                 {
                     Name = "example-mcp",
                     Url = "https://example-server.modelcontextprotocol.io/sse",
-                    Skills = new BetaManagedAgentsMcpSkillsEnabledParams()
-                    {
-                        DefaultConfig = new()
-                        {
-                            PermissionPolicy = new BetaManagedAgentsAlwaysAllowPolicy(),
-                        },
-                    },
                 },
             ],
             Tools =
@@ -408,13 +359,6 @@ public class BetaManagedAgentsSessionAgentUpdateTest : TestBase
                 {
                     Name = "example-mcp",
                     Url = "https://example-server.modelcontextprotocol.io/sse",
-                    Skills = new BetaManagedAgentsMcpSkillsEnabledParams()
-                    {
-                        DefaultConfig = new()
-                        {
-                            PermissionPolicy = new BetaManagedAgentsAlwaysAllowPolicy(),
-                        },
-                    },
                 },
             ],
             Tools =

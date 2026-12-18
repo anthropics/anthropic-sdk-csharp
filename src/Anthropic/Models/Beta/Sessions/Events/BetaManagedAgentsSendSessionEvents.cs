@@ -123,7 +123,6 @@ public record class Data : ModelBase
                 BetaManagedAgentsUserDefineOutcomeEvent x => x.ID,
                 BetaManagedAgentsUserToolResultEvent x => x.ID,
                 BetaManagedAgentsSystemMessageEvent x => x.ID,
-                BetaManagedAgentsUserMcpSkillConfirmationEvent x => x.ID,
                 _ => WrappedJsonSerializer.GetNotNullClassProperty<string>(this.Json, "id"),
             };
         }
@@ -142,8 +141,6 @@ public record class Data : ModelBase
                 BetaManagedAgentsUserDefineOutcomeEvent _ => DataType.UserDefineOutcome,
                 BetaManagedAgentsUserToolResultEvent _ => DataType.UserToolResult,
                 BetaManagedAgentsSystemMessageEvent _ => DataType.SystemMessage,
-                BetaManagedAgentsUserMcpSkillConfirmationEvent _ =>
-                    DataType.UserMcpSkillConfirmation,
                 _ => WrappedJsonSerializer.GetNotNullClassProperty<ApiEnum<string, DataType>>(
                     this.Json,
                     "type"
@@ -165,7 +162,6 @@ public record class Data : ModelBase
                 BetaManagedAgentsUserDefineOutcomeEvent x => x.ProcessedAt,
                 BetaManagedAgentsUserToolResultEvent x => x.ProcessedAt,
                 BetaManagedAgentsSystemMessageEvent x => x.ProcessedAt,
-                BetaManagedAgentsUserMcpSkillConfirmationEvent x => x.ProcessedAt,
                 _ => WrappedJsonSerializer.GetNullableStructProperty<DateTimeOffset>(
                     this.Json,
                     "processed_at"
@@ -187,7 +183,6 @@ public record class Data : ModelBase
                 BetaManagedAgentsUserDefineOutcomeEvent _ => null,
                 BetaManagedAgentsUserToolResultEvent x => x.SessionThreadID,
                 BetaManagedAgentsSystemMessageEvent _ => null,
-                BetaManagedAgentsUserMcpSkillConfirmationEvent x => x.SessionThreadID,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<string>(
                     this.Json,
                     "session_thread_id"
@@ -209,7 +204,6 @@ public record class Data : ModelBase
                 BetaManagedAgentsUserDefineOutcomeEvent _ => null,
                 BetaManagedAgentsUserToolResultEvent x => x.ToolUseID,
                 BetaManagedAgentsSystemMessageEvent _ => null,
-                BetaManagedAgentsUserMcpSkillConfirmationEvent _ => null,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<string>(
                     this.Json,
                     "tool_use_id"
@@ -231,7 +225,6 @@ public record class Data : ModelBase
                 BetaManagedAgentsUserDefineOutcomeEvent _ => null,
                 BetaManagedAgentsUserToolResultEvent x => x.IsError,
                 BetaManagedAgentsSystemMessageEvent _ => null,
-                BetaManagedAgentsUserMcpSkillConfirmationEvent _ => null,
                 _ => WrappedJsonSerializer.GetNullableStructProperty<bool>(this.Json, "is_error"),
             };
         }
@@ -274,12 +267,6 @@ public record class Data : ModelBase
     }
 
     public Data(BetaManagedAgentsSystemMessageEvent value, JsonElement? element = null)
-    {
-        this.Value = value;
-        this._element = element;
-    }
-
-    public Data(BetaManagedAgentsUserMcpSkillConfirmationEvent value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -452,29 +439,6 @@ public record class Data : ModelBase
     }
 
     /// <summary>
-    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="BetaManagedAgentsUserMcpSkillConfirmationEvent"/>.
-    ///
-    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
-    ///
-    /// <example>
-    /// <code>
-    /// if (instance.TryPickBetaManagedAgentsUserMcpSkillConfirmationEvent(out var value)) {
-    ///     // `value` is of type `BetaManagedAgentsUserMcpSkillConfirmationEvent`
-    ///     Console.WriteLine(value);
-    /// }
-    /// </code>
-    /// </example>
-    /// </summary>
-    public bool TryPickBetaManagedAgentsUserMcpSkillConfirmationEvent(
-        [NotNullWhen(true)] out BetaManagedAgentsUserMcpSkillConfirmationEvent? value
-    )
-    {
-        value = this.Value as BetaManagedAgentsUserMcpSkillConfirmationEvent;
-        return value != null;
-    }
-
-    /// <summary>
     /// Calls the function parameter corresponding to the variant the instance was constructed with.
     ///
     /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
@@ -494,8 +458,7 @@ public record class Data : ModelBase
     ///     (BetaManagedAgentsUserCustomToolResultEvent value) =&gt; {...},
     ///     (BetaManagedAgentsUserDefineOutcomeEvent value) =&gt; {...},
     ///     (BetaManagedAgentsUserToolResultEvent value) =&gt; {...},
-    ///     (BetaManagedAgentsSystemMessageEvent value) =&gt; {...},
-    ///     (BetaManagedAgentsUserMcpSkillConfirmationEvent value) =&gt; {...}
+    ///     (BetaManagedAgentsSystemMessageEvent value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -507,8 +470,7 @@ public record class Data : ModelBase
         Action<BetaManagedAgentsUserCustomToolResultEvent> betaManagedAgentsUserCustomToolResultEvent,
         Action<BetaManagedAgentsUserDefineOutcomeEvent> betaManagedAgentsUserDefineOutcomeEvent,
         Action<BetaManagedAgentsUserToolResultEvent> betaManagedAgentsUserToolResultEvent,
-        Action<BetaManagedAgentsSystemMessageEvent> betaManagedAgentsSystemMessageEvent,
-        Action<BetaManagedAgentsUserMcpSkillConfirmationEvent> betaManagedAgentsUserMcpSkillConfirmationEvent
+        Action<BetaManagedAgentsSystemMessageEvent> betaManagedAgentsSystemMessageEvent
     )
     {
         switch (this.Value)
@@ -533,9 +495,6 @@ public record class Data : ModelBase
                 break;
             case BetaManagedAgentsSystemMessageEvent value:
                 betaManagedAgentsSystemMessageEvent(value);
-                break;
-            case BetaManagedAgentsUserMcpSkillConfirmationEvent value:
-                betaManagedAgentsUserMcpSkillConfirmationEvent(value);
                 break;
             default:
                 throw new AnthropicInvalidDataException("Data did not match any variant of Data");
@@ -563,8 +522,7 @@ public record class Data : ModelBase
     ///     (BetaManagedAgentsUserCustomToolResultEvent value) =&gt; {...},
     ///     (BetaManagedAgentsUserDefineOutcomeEvent value) =&gt; {...},
     ///     (BetaManagedAgentsUserToolResultEvent value) =&gt; {...},
-    ///     (BetaManagedAgentsSystemMessageEvent value) =&gt; {...},
-    ///     (BetaManagedAgentsUserMcpSkillConfirmationEvent value) =&gt; {...}
+    ///     (BetaManagedAgentsSystemMessageEvent value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -582,11 +540,7 @@ public record class Data : ModelBase
         > betaManagedAgentsUserCustomToolResultEvent,
         Func<BetaManagedAgentsUserDefineOutcomeEvent, T> betaManagedAgentsUserDefineOutcomeEvent,
         Func<BetaManagedAgentsUserToolResultEvent, T> betaManagedAgentsUserToolResultEvent,
-        Func<BetaManagedAgentsSystemMessageEvent, T> betaManagedAgentsSystemMessageEvent,
-        Func<
-            BetaManagedAgentsUserMcpSkillConfirmationEvent,
-            T
-        > betaManagedAgentsUserMcpSkillConfirmationEvent
+        Func<BetaManagedAgentsSystemMessageEvent, T> betaManagedAgentsSystemMessageEvent
     )
     {
         return this.Value switch
@@ -603,8 +557,6 @@ public record class Data : ModelBase
                 value
             ),
             BetaManagedAgentsSystemMessageEvent value => betaManagedAgentsSystemMessageEvent(value),
-            BetaManagedAgentsUserMcpSkillConfirmationEvent value =>
-                betaManagedAgentsUserMcpSkillConfirmationEvent(value),
             _ => throw new AnthropicInvalidDataException("Data did not match any variant of Data"),
         };
     }
@@ -625,9 +577,6 @@ public record class Data : ModelBase
     public static implicit operator Data(BetaManagedAgentsUserToolResultEvent value) => new(value);
 
     public static implicit operator Data(BetaManagedAgentsSystemMessageEvent value) => new(value);
-
-    public static implicit operator Data(BetaManagedAgentsUserMcpSkillConfirmationEvent value) =>
-        new(value);
 
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
@@ -656,9 +605,7 @@ public record class Data : ModelBase
                 betaManagedAgentsUserDefineOutcomeEvent.Validate(),
             (betaManagedAgentsUserToolResultEvent) =>
                 betaManagedAgentsUserToolResultEvent.Validate(),
-            (betaManagedAgentsSystemMessageEvent) => betaManagedAgentsSystemMessageEvent.Validate(),
-            (betaManagedAgentsUserMcpSkillConfirmationEvent) =>
-                betaManagedAgentsUserMcpSkillConfirmationEvent.Validate()
+            (betaManagedAgentsSystemMessageEvent) => betaManagedAgentsSystemMessageEvent.Validate()
         );
     }
 
@@ -694,7 +641,6 @@ public record class Data : ModelBase
             BetaManagedAgentsUserDefineOutcomeEvent _ => 4,
             BetaManagedAgentsUserToolResultEvent _ => 5,
             BetaManagedAgentsSystemMessageEvent _ => 6,
-            BetaManagedAgentsUserMcpSkillConfirmationEvent _ => 7,
             _ => -1,
         };
     }
@@ -868,27 +814,6 @@ sealed class DataConverter : JsonConverter<Data>
 
                 return new(element);
             }
-            case "user.mcp_skill_confirmation":
-            {
-                try
-                {
-                    var deserialized =
-                        JsonSerializer.Deserialize<BetaManagedAgentsUserMcpSkillConfirmationEvent>(
-                            element,
-                            options
-                        );
-                    if (deserialized != null)
-                    {
-                        return new(deserialized, element);
-                    }
-                }
-                catch (JsonException)
-                {
-                    // ignore
-                }
-
-                return new(element);
-            }
             default:
             {
                 return new Data(element);
@@ -912,7 +837,6 @@ public enum DataType
     UserDefineOutcome = 4,
     UserToolResult = 5,
     SystemMessage = 6,
-    UserMcpSkillConfirmation = 1217274032,
 }
 
 sealed class DataTypeConverter : JsonConverter<DataType>
@@ -932,7 +856,6 @@ sealed class DataTypeConverter : JsonConverter<DataType>
             "user.define_outcome" => DataType.UserDefineOutcome,
             "user.tool_result" => DataType.UserToolResult,
             "system.message" => DataType.SystemMessage,
-            "user.mcp_skill_confirmation" => DataType.UserMcpSkillConfirmation,
             _ => (DataType)(-1),
         };
     }
@@ -950,7 +873,6 @@ sealed class DataTypeConverter : JsonConverter<DataType>
                 DataType.UserDefineOutcome => "user.define_outcome",
                 DataType.UserToolResult => "user.tool_result",
                 DataType.SystemMessage => "system.message",
-                DataType.UserMcpSkillConfirmation => "user.mcp_skill_confirmation",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

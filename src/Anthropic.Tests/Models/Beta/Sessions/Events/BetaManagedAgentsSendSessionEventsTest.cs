@@ -318,20 +318,6 @@ public class DataTest : TestBase
     }
 
     [Fact]
-    public void BetaManagedAgentsUserMcpSkillConfirmationEventValidationWorks()
-    {
-        Data value = new BetaManagedAgentsUserMcpSkillConfirmationEvent()
-        {
-            ID = "id",
-            Decision = new BetaManagedAgentsMcpSkillDecisionAllow(),
-            McpSkillReadID = "mcp_skill_read_id",
-            ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            SessionThreadID = "session_thread_id",
-        };
-        value.Validate();
-    }
-
-    [Fact]
     public void BetaManagedAgentsUserMessageEventSerializationRoundtripWorks()
     {
         Data value = new BetaManagedAgentsUserMessageEvent()
@@ -451,23 +437,6 @@ public class DataTest : TestBase
     }
 
     [Fact]
-    public void BetaManagedAgentsUserMcpSkillConfirmationEventSerializationRoundtripWorks()
-    {
-        Data value = new BetaManagedAgentsUserMcpSkillConfirmationEvent()
-        {
-            ID = "id",
-            Decision = new BetaManagedAgentsMcpSkillDecisionAllow(),
-            McpSkillReadID = "mcp_skill_read_id",
-            ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            SessionThreadID = "session_thread_id",
-        };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
     public void BetaManagedAgentsUserMessageEventTypeWorks()
     {
         Data value = new BetaManagedAgentsUserMessageEvent()
@@ -566,20 +535,6 @@ public class DataTest : TestBase
     }
 
     [Fact]
-    public void BetaManagedAgentsUserMcpSkillConfirmationEventTypeWorks()
-    {
-        Data value = new BetaManagedAgentsUserMcpSkillConfirmationEvent()
-        {
-            ID = "id",
-            Decision = new BetaManagedAgentsMcpSkillDecisionAllow(),
-            McpSkillReadID = "mcp_skill_read_id",
-            ProcessedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            SessionThreadID = "session_thread_id",
-        };
-        Assert.Equal(DataType.UserMcpSkillConfirmation, value.Type.Value());
-    }
-
-    [Fact]
     public void UnknownVariantCommonProperties_Works()
     {
         Data value = new(
@@ -663,7 +618,6 @@ public class DataTypeTest : TestBase
     [InlineData(DataType.UserDefineOutcome)]
     [InlineData(DataType.UserToolResult)]
     [InlineData(DataType.SystemMessage)]
-    [InlineData(DataType.UserMcpSkillConfirmation)]
     public void Validation_Works(DataType rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -691,7 +645,6 @@ public class DataTypeTest : TestBase
     [InlineData(DataType.UserDefineOutcome, 4, "user.define_outcome")]
     [InlineData(DataType.UserToolResult, 5, "user.tool_result")]
     [InlineData(DataType.SystemMessage, 6, "system.message")]
-    [InlineData(DataType.UserMcpSkillConfirmation, 1217274032, "user.mcp_skill_confirmation")]
     public void EnumMemberSerializationRoundtrip_Works(
         DataType rawValue,
         int number,

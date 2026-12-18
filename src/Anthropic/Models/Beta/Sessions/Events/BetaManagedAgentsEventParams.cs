@@ -42,8 +42,6 @@ public record class BetaManagedAgentsEventParams : ModelBase
                     BetaManagedAgentsEventParamsType.UserToolResult,
                 BetaManagedAgentsSystemMessageEventParams _ =>
                     BetaManagedAgentsEventParamsType.SystemMessage,
-                BetaManagedAgentsUserMcpSkillConfirmationEventParams _ =>
-                    BetaManagedAgentsEventParamsType.UserMcpSkillConfirmation,
                 _ => WrappedJsonSerializer.GetNotNullClassProperty<
                     ApiEnum<string, BetaManagedAgentsEventParamsType>
                 >(this.Json, "type"),
@@ -64,7 +62,6 @@ public record class BetaManagedAgentsEventParams : ModelBase
                 BetaManagedAgentsUserDefineOutcomeEventParams _ => null,
                 BetaManagedAgentsUserToolResultEventParams x => x.ToolUseID,
                 BetaManagedAgentsSystemMessageEventParams _ => null,
-                BetaManagedAgentsUserMcpSkillConfirmationEventParams _ => null,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<string>(
                     this.Json,
                     "tool_use_id"
@@ -86,7 +83,6 @@ public record class BetaManagedAgentsEventParams : ModelBase
                 BetaManagedAgentsUserDefineOutcomeEventParams _ => null,
                 BetaManagedAgentsUserToolResultEventParams x => x.IsError,
                 BetaManagedAgentsSystemMessageEventParams _ => null,
-                BetaManagedAgentsUserMcpSkillConfirmationEventParams _ => null,
                 _ => WrappedJsonSerializer.GetNullableStructProperty<bool>(this.Json, "is_error"),
             };
         }
@@ -148,15 +144,6 @@ public record class BetaManagedAgentsEventParams : ModelBase
 
     public BetaManagedAgentsEventParams(
         BetaManagedAgentsSystemMessageEventParams value,
-        JsonElement? element = null
-    )
-    {
-        this.Value = value;
-        this._element = element;
-    }
-
-    public BetaManagedAgentsEventParams(
-        BetaManagedAgentsUserMcpSkillConfirmationEventParams value,
         JsonElement? element = null
     )
     {
@@ -331,29 +318,6 @@ public record class BetaManagedAgentsEventParams : ModelBase
     }
 
     /// <summary>
-    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="BetaManagedAgentsUserMcpSkillConfirmationEventParams"/>.
-    ///
-    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
-    ///
-    /// <example>
-    /// <code>
-    /// if (instance.TryPickUserMcpSkillConfirmation(out var value)) {
-    ///     // `value` is of type `BetaManagedAgentsUserMcpSkillConfirmationEventParams`
-    ///     Console.WriteLine(value);
-    /// }
-    /// </code>
-    /// </example>
-    /// </summary>
-    public bool TryPickUserMcpSkillConfirmation(
-        [NotNullWhen(true)] out BetaManagedAgentsUserMcpSkillConfirmationEventParams? value
-    )
-    {
-        value = this.Value as BetaManagedAgentsUserMcpSkillConfirmationEventParams;
-        return value != null;
-    }
-
-    /// <summary>
     /// Calls the function parameter corresponding to the variant the instance was constructed with.
     ///
     /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
@@ -373,8 +337,7 @@ public record class BetaManagedAgentsEventParams : ModelBase
     ///     (BetaManagedAgentsUserCustomToolResultEventParams value) =&gt; {...},
     ///     (BetaManagedAgentsUserDefineOutcomeEventParams value) =&gt; {...},
     ///     (BetaManagedAgentsUserToolResultEventParams value) =&gt; {...},
-    ///     (BetaManagedAgentsSystemMessageEventParams value) =&gt; {...},
-    ///     (BetaManagedAgentsUserMcpSkillConfirmationEventParams value) =&gt; {...}
+    ///     (BetaManagedAgentsSystemMessageEventParams value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -386,8 +349,7 @@ public record class BetaManagedAgentsEventParams : ModelBase
         Action<BetaManagedAgentsUserCustomToolResultEventParams> userCustomToolResult,
         Action<BetaManagedAgentsUserDefineOutcomeEventParams> userDefineOutcome,
         Action<BetaManagedAgentsUserToolResultEventParams> userToolResult,
-        Action<BetaManagedAgentsSystemMessageEventParams> systemMessage,
-        Action<BetaManagedAgentsUserMcpSkillConfirmationEventParams> userMcpSkillConfirmation
+        Action<BetaManagedAgentsSystemMessageEventParams> systemMessage
     )
     {
         switch (this.Value)
@@ -412,9 +374,6 @@ public record class BetaManagedAgentsEventParams : ModelBase
                 break;
             case BetaManagedAgentsSystemMessageEventParams value:
                 systemMessage(value);
-                break;
-            case BetaManagedAgentsUserMcpSkillConfirmationEventParams value:
-                userMcpSkillConfirmation(value);
                 break;
             default:
                 throw new AnthropicInvalidDataException(
@@ -444,8 +403,7 @@ public record class BetaManagedAgentsEventParams : ModelBase
     ///     (BetaManagedAgentsUserCustomToolResultEventParams value) =&gt; {...},
     ///     (BetaManagedAgentsUserDefineOutcomeEventParams value) =&gt; {...},
     ///     (BetaManagedAgentsUserToolResultEventParams value) =&gt; {...},
-    ///     (BetaManagedAgentsSystemMessageEventParams value) =&gt; {...},
-    ///     (BetaManagedAgentsUserMcpSkillConfirmationEventParams value) =&gt; {...}
+    ///     (BetaManagedAgentsSystemMessageEventParams value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -457,8 +415,7 @@ public record class BetaManagedAgentsEventParams : ModelBase
         Func<BetaManagedAgentsUserCustomToolResultEventParams, T> userCustomToolResult,
         Func<BetaManagedAgentsUserDefineOutcomeEventParams, T> userDefineOutcome,
         Func<BetaManagedAgentsUserToolResultEventParams, T> userToolResult,
-        Func<BetaManagedAgentsSystemMessageEventParams, T> systemMessage,
-        Func<BetaManagedAgentsUserMcpSkillConfirmationEventParams, T> userMcpSkillConfirmation
+        Func<BetaManagedAgentsSystemMessageEventParams, T> systemMessage
     )
     {
         return this.Value switch
@@ -470,9 +427,6 @@ public record class BetaManagedAgentsEventParams : ModelBase
             BetaManagedAgentsUserDefineOutcomeEventParams value => userDefineOutcome(value),
             BetaManagedAgentsUserToolResultEventParams value => userToolResult(value),
             BetaManagedAgentsSystemMessageEventParams value => systemMessage(value),
-            BetaManagedAgentsUserMcpSkillConfirmationEventParams value => userMcpSkillConfirmation(
-                value
-            ),
             _ => throw new AnthropicInvalidDataException(
                 "Data did not match any variant of BetaManagedAgentsEventParams"
             ),
@@ -507,10 +461,6 @@ public record class BetaManagedAgentsEventParams : ModelBase
         BetaManagedAgentsSystemMessageEventParams value
     ) => new(value);
 
-    public static implicit operator BetaManagedAgentsEventParams(
-        BetaManagedAgentsUserMcpSkillConfirmationEventParams value
-    ) => new(value);
-
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
     /// (based on its own <c>Validate</c> method).
@@ -536,8 +486,7 @@ public record class BetaManagedAgentsEventParams : ModelBase
             (userCustomToolResult) => userCustomToolResult.Validate(),
             (userDefineOutcome) => userDefineOutcome.Validate(),
             (userToolResult) => userToolResult.Validate(),
-            (systemMessage) => systemMessage.Validate(),
-            (userMcpSkillConfirmation) => userMcpSkillConfirmation.Validate()
+            (systemMessage) => systemMessage.Validate()
         );
     }
 
@@ -573,7 +522,6 @@ public record class BetaManagedAgentsEventParams : ModelBase
             BetaManagedAgentsUserDefineOutcomeEventParams _ => 4,
             BetaManagedAgentsUserToolResultEventParams _ => 5,
             BetaManagedAgentsSystemMessageEventParams _ => 6,
-            BetaManagedAgentsUserMcpSkillConfirmationEventParams _ => 7,
             _ => -1,
         };
     }
@@ -747,27 +695,6 @@ sealed class BetaManagedAgentsEventParamsConverter : JsonConverter<BetaManagedAg
 
                 return new(element);
             }
-            case "user.mcp_skill_confirmation":
-            {
-                try
-                {
-                    var deserialized =
-                        JsonSerializer.Deserialize<BetaManagedAgentsUserMcpSkillConfirmationEventParams>(
-                            element,
-                            options
-                        );
-                    if (deserialized != null)
-                    {
-                        return new(deserialized, element);
-                    }
-                }
-                catch (JsonException)
-                {
-                    // ignore
-                }
-
-                return new(element);
-            }
             default:
             {
                 return new BetaManagedAgentsEventParams(element);
@@ -795,7 +722,6 @@ public enum BetaManagedAgentsEventParamsType
     UserDefineOutcome = 4,
     UserToolResult = 5,
     SystemMessage = 6,
-    UserMcpSkillConfirmation = 1217274032,
 }
 
 sealed class BetaManagedAgentsEventParamsTypeConverter
@@ -816,8 +742,6 @@ sealed class BetaManagedAgentsEventParamsTypeConverter
             "user.define_outcome" => BetaManagedAgentsEventParamsType.UserDefineOutcome,
             "user.tool_result" => BetaManagedAgentsEventParamsType.UserToolResult,
             "system.message" => BetaManagedAgentsEventParamsType.SystemMessage,
-            "user.mcp_skill_confirmation" =>
-                BetaManagedAgentsEventParamsType.UserMcpSkillConfirmation,
             _ => (BetaManagedAgentsEventParamsType)(-1),
         };
     }
@@ -839,8 +763,6 @@ sealed class BetaManagedAgentsEventParamsTypeConverter
                 BetaManagedAgentsEventParamsType.UserDefineOutcome => "user.define_outcome",
                 BetaManagedAgentsEventParamsType.UserToolResult => "user.tool_result",
                 BetaManagedAgentsEventParamsType.SystemMessage => "system.message",
-                BetaManagedAgentsEventParamsType.UserMcpSkillConfirmation =>
-                    "user.mcp_skill_confirmation",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

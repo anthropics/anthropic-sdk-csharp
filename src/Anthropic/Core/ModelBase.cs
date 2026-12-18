@@ -535,9 +535,6 @@ public abstract record class ModelBase
                 Agents::BetaManagedAgentsGrepToolConfigParamsPermissionPolicyType
             >(),
             new ApiEnumConverter<string, Agents::BetaManagedAgentsGrepToolConfigParamsType>(),
-            new ApiEnumConverter<string, Agents::BetaManagedAgentsMcpSkillPermissionPolicyType>(),
-            new ApiEnumConverter<string, Agents::BetaManagedAgentsMcpSkillsType>(),
-            new ApiEnumConverter<string, Agents::BetaManagedAgentsMcpSkillsParamsType>(),
             new ApiEnumConverter<
                 string,
                 Agents::BetaManagedAgentsMcpToolConfigPermissionPolicyType
@@ -709,13 +706,6 @@ public abstract record class ModelBase
             new ApiEnumConverter<
                 string,
                 Events::BetaManagedAgentsMcpConnectionFailedErrorRetryStatusType
-            >(),
-            new ApiEnumConverter<string, Events::BetaManagedAgentsMcpSkillDecisionType>(),
-            new ApiEnumConverter<string, Events::BetaManagedAgentsMcpSkillDecisionParamsType>(),
-            new ApiEnumConverter<string, Events::BetaManagedAgentsMcpSkillReadContentType>(),
-            new ApiEnumConverter<
-                string,
-                Events::BetaManagedAgentsMcpSkillsSkippedErrorRetryStatusType
             >(),
             new ApiEnumConverter<
                 string,

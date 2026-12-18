@@ -832,10 +832,6 @@ src/Anthropic.Tests/Models/Beta/Agents/BetaManagedAgentsExecutionIdentityTest.cs
 src/Anthropic.Tests/Models/Beta/Agents/BetaManagedAgentsGlobToolConfigTest.cs
 src/Anthropic.Tests/Models/Beta/Agents/BetaManagedAgentsGrepToolConfigTest.cs
 src/Anthropic.Tests/Models/Beta/Agents/BetaManagedAgentsMcpServerUrlDefinitionTest.cs
-src/Anthropic.Tests/Models/Beta/Agents/BetaManagedAgentsMcpSkillsTest.cs
-src/Anthropic.Tests/Models/Beta/Agents/BetaManagedAgentsMcpSkillsDefaultConfigTest.cs
-src/Anthropic.Tests/Models/Beta/Agents/BetaManagedAgentsMcpSkillsDisabledTest.cs
-src/Anthropic.Tests/Models/Beta/Agents/BetaManagedAgentsMcpSkillsEnabledTest.cs
 src/Anthropic.Tests/Models/Beta/Agents/BetaManagedAgentsMcpToolConfigTest.cs
 src/Anthropic.Tests/Models/Beta/Agents/BetaManagedAgentsMcpToolsetTest.cs
 src/Anthropic.Tests/Models/Beta/Agents/BetaManagedAgentsMcpToolsetDefaultConfigTest.cs
@@ -919,8 +915,6 @@ src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsAgentAutoEvalua
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsAgentAutoEvaluatedPermissionDenyTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsAgentCustomToolUseEventTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsAgentEvaluatedPermissionTest.cs
-src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsAgentMcpSkillReadEventTest.cs
-src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsAgentMcpSkillReadResultEventTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsAgentMcpToolResultEventTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsAgentMcpToolUseEventTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsAgentMessageEventTest.cs
@@ -931,9 +925,7 @@ src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsAgentThreadMess
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsAgentToolEvaluationTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsAgentToolEvaluationAlwaysAllowTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsAgentToolEvaluationAlwaysAskTest.cs
-src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsAgentToolEvaluationAskOnceTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsAgentToolEvaluationAutoTest.cs
-src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmedTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsAgentToolResultEventTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsAgentToolUseEventTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsBillingErrorTest.cs
@@ -945,11 +937,6 @@ src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsImageDimensions
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsMaxWorkflowRunsWorkflowRunErrorTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsMcpAuthenticationFailedErrorTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsMcpConnectionFailedErrorTest.cs
-src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsMcpSkillDecisionTest.cs
-src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsMcpSkillDecisionAllowTest.cs
-src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsMcpSkillDecisionDenyTest.cs
-src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsMcpSkillReadContentTest.cs
-src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsMcpSkillsSkippedErrorTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsMediaDownloadFailedErrorTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsMediaProcessingFailedErrorTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsMediaRejectedErrorTest.cs
@@ -1001,7 +988,6 @@ src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsUnknownWorkflow
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsUserCustomToolResultEventTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsUserDefineOutcomeEventTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsUserInterruptEventTest.cs
-src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsUserMcpSkillConfirmationEventTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsUserMessageEventTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsUserToolConfirmationEventTest.cs
 src/Anthropic.Tests/Models/Beta/Sessions/Events/BetaManagedAgentsWorkflowRunCreatedEventTest.cs

@@ -86,18 +86,6 @@ public class BetaManagedAgentsEventParamsTest : TestBase
     }
 
     [Fact]
-    public void UserMcpSkillConfirmationValidationWorks()
-    {
-        BetaManagedAgentsEventParams value =
-            new BetaManagedAgentsUserMcpSkillConfirmationEventParams()
-            {
-                Decision = new BetaManagedAgentsMcpSkillDecisionAllowParams(),
-                McpSkillReadID = "x",
-            };
-        value.Validate();
-    }
-
-    [Fact]
     public void UserMessageSerializationRoundtripWorks()
     {
         BetaManagedAgentsEventParams value = new BetaManagedAgentsUserMessageEventParams(
@@ -218,24 +206,6 @@ public class BetaManagedAgentsEventParamsTest : TestBase
     }
 
     [Fact]
-    public void UserMcpSkillConfirmationSerializationRoundtripWorks()
-    {
-        BetaManagedAgentsEventParams value =
-            new BetaManagedAgentsUserMcpSkillConfirmationEventParams()
-            {
-                Decision = new BetaManagedAgentsMcpSkillDecisionAllowParams(),
-                McpSkillReadID = "x",
-            };
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BetaManagedAgentsEventParams>(
-            element,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
     public void UserMessageTypeWorks()
     {
         BetaManagedAgentsEventParams value = new BetaManagedAgentsUserMessageEventParams(
@@ -314,18 +284,6 @@ public class BetaManagedAgentsEventParamsTest : TestBase
     }
 
     [Fact]
-    public void UserMcpSkillConfirmationTypeWorks()
-    {
-        BetaManagedAgentsEventParams value =
-            new BetaManagedAgentsUserMcpSkillConfirmationEventParams()
-            {
-                Decision = new BetaManagedAgentsMcpSkillDecisionAllowParams(),
-                McpSkillReadID = "x",
-            };
-        Assert.Equal(BetaManagedAgentsEventParamsType.UserMcpSkillConfirmation, value.Type.Value());
-    }
-
-    [Fact]
     public void UnknownVariantCommonProperties_Works()
     {
         BetaManagedAgentsEventParams value = new(
@@ -388,7 +346,6 @@ public class BetaManagedAgentsEventParamsTypeTest : TestBase
     [InlineData(BetaManagedAgentsEventParamsType.UserDefineOutcome)]
     [InlineData(BetaManagedAgentsEventParamsType.UserToolResult)]
     [InlineData(BetaManagedAgentsEventParamsType.SystemMessage)]
-    [InlineData(BetaManagedAgentsEventParamsType.UserMcpSkillConfirmation)]
     public void Validation_Works(BetaManagedAgentsEventParamsType rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -420,11 +377,6 @@ public class BetaManagedAgentsEventParamsTypeTest : TestBase
     [InlineData(BetaManagedAgentsEventParamsType.UserDefineOutcome, 4, "user.define_outcome")]
     [InlineData(BetaManagedAgentsEventParamsType.UserToolResult, 5, "user.tool_result")]
     [InlineData(BetaManagedAgentsEventParamsType.SystemMessage, 6, "system.message")]
-    [InlineData(
-        BetaManagedAgentsEventParamsType.UserMcpSkillConfirmation,
-        1217274032,
-        "user.mcp_skill_confirmation"
-    )]
     public void EnumMemberSerializationRoundtrip_Works(
         BetaManagedAgentsEventParamsType rawValue,
         int number,
