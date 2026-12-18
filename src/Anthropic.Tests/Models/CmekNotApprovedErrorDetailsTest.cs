@@ -1,15 +1,15 @@
 using System.Text.Json;
 using Anthropic.Core;
-using Anthropic.Models.Beta;
+using Anthropic.Models;
 
-namespace Anthropic.Tests.Models.Beta;
+namespace Anthropic.Tests.Models;
 
-public class BetaCmekNotApprovedErrorDetailsTest : TestBase
+public class CmekNotApprovedErrorDetailsTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new BetaCmekNotApprovedErrorDetails { };
+        var model = new CmekNotApprovedErrorDetails { };
 
         JsonElement expectedErrorCode = JsonSerializer.SerializeToElement("cmek_not_approved");
 
@@ -19,10 +19,10 @@ public class BetaCmekNotApprovedErrorDetailsTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new BetaCmekNotApprovedErrorDetails { };
+        var model = new CmekNotApprovedErrorDetails { };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BetaCmekNotApprovedErrorDetails>(
+        var deserialized = JsonSerializer.Deserialize<CmekNotApprovedErrorDetails>(
             json,
             ModelBase.SerializerOptions
         );
@@ -33,10 +33,10 @@ public class BetaCmekNotApprovedErrorDetailsTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new BetaCmekNotApprovedErrorDetails { };
+        var model = new CmekNotApprovedErrorDetails { };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<BetaCmekNotApprovedErrorDetails>(
+        var deserialized = JsonSerializer.Deserialize<CmekNotApprovedErrorDetails>(
             element,
             ModelBase.SerializerOptions
         );
@@ -50,7 +50,7 @@ public class BetaCmekNotApprovedErrorDetailsTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new BetaCmekNotApprovedErrorDetails { };
+        var model = new CmekNotApprovedErrorDetails { };
 
         model.Validate();
     }
@@ -58,9 +58,9 @@ public class BetaCmekNotApprovedErrorDetailsTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new BetaCmekNotApprovedErrorDetails { };
+        var model = new CmekNotApprovedErrorDetails { };
 
-        BetaCmekNotApprovedErrorDetails copied = new(model);
+        CmekNotApprovedErrorDetails copied = new(model);
 
         Assert.Equal(model, copied);
     }

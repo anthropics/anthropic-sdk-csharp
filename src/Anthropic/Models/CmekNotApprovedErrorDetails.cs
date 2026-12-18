@@ -6,7 +6,7 @@ using System.Text.Json.Serialization;
 using Anthropic.Core;
 using Anthropic.Exceptions;
 
-namespace Anthropic.Models.Beta;
+namespace Anthropic.Models;
 
 /// <summary>
 /// Anthropic has not approved customer-managed encryption keys for the organization,
@@ -14,12 +14,9 @@ namespace Anthropic.Models.Beta;
 /// approval. If you did not expect this, contact Anthropic.
 /// </summary>
 [JsonConverter(
-    typeof(JsonModelConverter<
-        BetaCmekNotApprovedErrorDetails,
-        BetaCmekNotApprovedErrorDetailsFromRaw
-    >)
+    typeof(JsonModelConverter<CmekNotApprovedErrorDetails, CmekNotApprovedErrorDetailsFromRaw>)
 )]
-public sealed record class BetaCmekNotApprovedErrorDetails : JsonModel
+public sealed record class CmekNotApprovedErrorDetails : JsonModel
 {
     public JsonElement ErrorCode
     {
@@ -45,20 +42,18 @@ public sealed record class BetaCmekNotApprovedErrorDetails : JsonModel
         }
     }
 
-    public BetaCmekNotApprovedErrorDetails()
+    public CmekNotApprovedErrorDetails()
     {
         this.ErrorCode = JsonSerializer.SerializeToElement("cmek_not_approved");
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public BetaCmekNotApprovedErrorDetails(
-        BetaCmekNotApprovedErrorDetails betaCmekNotApprovedErrorDetails
-    )
-        : base(betaCmekNotApprovedErrorDetails) { }
+    public CmekNotApprovedErrorDetails(CmekNotApprovedErrorDetails cmekNotApprovedErrorDetails)
+        : base(cmekNotApprovedErrorDetails) { }
 #pragma warning restore CS8618
 
-    public BetaCmekNotApprovedErrorDetails(IReadOnlyDictionary<string, JsonElement> rawData)
+    public CmekNotApprovedErrorDetails(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
 
@@ -67,14 +62,14 @@ public sealed record class BetaCmekNotApprovedErrorDetails : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    BetaCmekNotApprovedErrorDetails(FrozenDictionary<string, JsonElement> rawData)
+    CmekNotApprovedErrorDetails(FrozenDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="BetaCmekNotApprovedErrorDetailsFromRaw.FromRawUnchecked"/>
-    public static BetaCmekNotApprovedErrorDetails FromRawUnchecked(
+    /// <inheritdoc cref="CmekNotApprovedErrorDetailsFromRaw.FromRawUnchecked"/>
+    public static CmekNotApprovedErrorDetails FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -82,10 +77,10 @@ public sealed record class BetaCmekNotApprovedErrorDetails : JsonModel
     }
 }
 
-class BetaCmekNotApprovedErrorDetailsFromRaw : IFromRawJson<BetaCmekNotApprovedErrorDetails>
+class CmekNotApprovedErrorDetailsFromRaw : IFromRawJson<CmekNotApprovedErrorDetails>
 {
     /// <inheritdoc/>
-    public BetaCmekNotApprovedErrorDetails FromRawUnchecked(
+    public CmekNotApprovedErrorDetails FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => BetaCmekNotApprovedErrorDetails.FromRawUnchecked(rawData);
+    ) => CmekNotApprovedErrorDetails.FromRawUnchecked(rawData);
 }

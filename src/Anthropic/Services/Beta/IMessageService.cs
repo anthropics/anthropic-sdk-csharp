@@ -50,6 +50,7 @@ public interface IMessageService
     /// <exception cref="AnthropicClaudeCodeVersionTooOldException"/>
     /// <exception cref="AnthropicCmekKeyDisabledException"/>
     /// <exception cref="AnthropicCmekKeyNetworkBlockedException"/>
+    /// <exception cref="AnthropicCmekNotApprovedException"/>
     /// <exception cref="AnthropicCompactionBlockAmbiguousException"/>
     /// <exception cref="AnthropicCompactionBlockMisplacedException"/>
     /// <exception cref="AnthropicCompactionContentMismatchException"/>
@@ -112,6 +113,7 @@ public interface IMessageService
     /// <exception cref="AnthropicClaudeCodeVersionTooOldException"/>
     /// <exception cref="AnthropicCmekKeyDisabledException"/>
     /// <exception cref="AnthropicCmekKeyNetworkBlockedException"/>
+    /// <exception cref="AnthropicCmekNotApprovedException"/>
     /// <exception cref="AnthropicCompactionBlockAmbiguousException"/>
     /// <exception cref="AnthropicCompactionBlockMisplacedException"/>
     /// <exception cref="AnthropicCompactionContentMismatchException"/>

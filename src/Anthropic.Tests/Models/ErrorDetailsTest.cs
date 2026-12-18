@@ -76,6 +76,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void CmekNotApprovedValidationWorks()
+    {
+        ErrorDetails value = new CmekNotApprovedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
     public void CompactionBlockAmbiguousValidationWorks()
     {
         ErrorDetails value = new CompactionBlockAmbiguousErrorDetails();
@@ -833,13 +840,6 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
-    public void BetaCmekNotApprovedValidationWorks()
-    {
-        ErrorDetails value = new BetaCmekNotApprovedErrorDetails();
-        value.Validate();
-    }
-
-    [Fact]
     public void BetaExternalKeyNotFoundValidationWorks()
     {
         ErrorDetails value = new BetaExternalKeyNotFoundErrorDetails();
@@ -1503,6 +1503,19 @@ public class ErrorDetailsTest : TestBase
     public void CmekKeyNetworkBlockedSerializationRoundtripWorks()
     {
         ErrorDetails value = new CmekKeyNetworkBlockedErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void CmekNotApprovedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new CmekNotApprovedErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -2888,19 +2901,6 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
-    public void BetaCmekNotApprovedSerializationRoundtripWorks()
-    {
-        ErrorDetails value = new BetaCmekNotApprovedErrorDetails();
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
-            element,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
     public void BetaExternalKeyNotFoundSerializationRoundtripWorks()
     {
         ErrorDetails value = new BetaExternalKeyNotFoundErrorDetails();
@@ -4095,6 +4095,13 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void CmekNotApprovedErrorCodeWorks()
+    {
+        ErrorDetails value = new CmekNotApprovedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.CmekNotApproved, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void CompactionBlockAmbiguousErrorCodeWorks()
     {
         ErrorDetails value = new CompactionBlockAmbiguousErrorDetails();
@@ -4879,13 +4886,6 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
-    public void BetaCmekNotApprovedErrorCodeWorks()
-    {
-        ErrorDetails value = new BetaCmekNotApprovedErrorDetails();
-        Assert.Equal(ErrorDetailsErrorCode.CmekNotApproved, value.ErrorCode.Value());
-    }
-
-    [Fact]
     public void BetaExternalKeyNotFoundErrorCodeWorks()
     {
         ErrorDetails value = new BetaExternalKeyNotFoundErrorDetails();
@@ -5620,6 +5620,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.ClaudeCodeVersionTooOld)]
     [InlineData(ErrorDetailsErrorCode.CmekKeyDisabled)]
     [InlineData(ErrorDetailsErrorCode.CmekKeyNetworkBlocked)]
+    [InlineData(ErrorDetailsErrorCode.CmekNotApproved)]
     [InlineData(ErrorDetailsErrorCode.CompactionBlockAmbiguous)]
     [InlineData(ErrorDetailsErrorCode.CompactionBlockMisplaced)]
     [InlineData(ErrorDetailsErrorCode.CompactionContentMismatch)]
@@ -5723,7 +5724,6 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.ExternalStorageInUse)]
     [InlineData(ErrorDetailsErrorCode.ExternalStorageInWorkspacePolicy)]
     [InlineData(ErrorDetailsErrorCode.StorageVerificationFailed)]
-    [InlineData(ErrorDetailsErrorCode.CmekNotApproved)]
     [InlineData(ErrorDetailsErrorCode.ExternalKeyNotFound)]
     [InlineData(ErrorDetailsErrorCode.ExternalKeyProviderMismatch)]
     [InlineData(ErrorDetailsErrorCode.GcpProjectNotVerified)]
@@ -5840,6 +5840,7 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.ClaudeCodeVersionTooOld, 2, "claude_code_version_too_old")]
     [InlineData(ErrorDetailsErrorCode.CmekKeyDisabled, 3, "cmek_key_disabled")]
     [InlineData(ErrorDetailsErrorCode.CmekKeyNetworkBlocked, 4, "cmek_key_network_blocked")]
+    [InlineData(ErrorDetailsErrorCode.CmekNotApproved, 1038548484, "cmek_not_approved")]
     [InlineData(ErrorDetailsErrorCode.CompactionBlockAmbiguous, 5, "compaction_block_ambiguous")]
     [InlineData(ErrorDetailsErrorCode.CompactionBlockMisplaced, 6, "compaction_block_misplaced")]
     [InlineData(ErrorDetailsErrorCode.CompactionContentMismatch, 7, "compaction_content_mismatch")]
@@ -6123,7 +6124,6 @@ public class ErrorDetailsErrorCodeTest : TestBase
         2088159786,
         "storage_verification_failed"
     )]
-    [InlineData(ErrorDetailsErrorCode.CmekNotApproved, 1038548484, "cmek_not_approved")]
     [InlineData(ErrorDetailsErrorCode.ExternalKeyNotFound, 1658390889, "external_key_not_found")]
     [InlineData(
         ErrorDetailsErrorCode.ExternalKeyProviderMismatch,

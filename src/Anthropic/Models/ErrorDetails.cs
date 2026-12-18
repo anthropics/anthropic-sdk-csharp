@@ -64,6 +64,7 @@ public record class ErrorDetails : ModelBase
                     ErrorDetailsErrorCode.ClaudeCodeVersionTooOld,
                 CmekKeyDisabledErrorDetails _ => ErrorDetailsErrorCode.CmekKeyDisabled,
                 CmekKeyNetworkBlockedErrorDetails _ => ErrorDetailsErrorCode.CmekKeyNetworkBlocked,
+                CmekNotApprovedErrorDetails _ => ErrorDetailsErrorCode.CmekNotApproved,
                 Messages::CompactionBlockAmbiguousErrorDetails _ =>
                     ErrorDetailsErrorCode.CompactionBlockAmbiguous,
                 Messages::CompactionBlockMisplacedErrorDetails _ =>
@@ -240,7 +241,6 @@ public record class ErrorDetails : ModelBase
                     ErrorDetailsErrorCode.ExternalStorageInWorkspacePolicy,
                 BetaStorageVerificationFailedErrorDetails _ =>
                     ErrorDetailsErrorCode.StorageVerificationFailed,
-                BetaCmekNotApprovedErrorDetails _ => ErrorDetailsErrorCode.CmekNotApproved,
                 BetaExternalKeyNotFoundErrorDetails _ => ErrorDetailsErrorCode.ExternalKeyNotFound,
                 BetaExternalKeyProviderMismatchErrorDetails _ =>
                     ErrorDetailsErrorCode.ExternalKeyProviderMismatch,
@@ -395,6 +395,7 @@ public record class ErrorDetails : ModelBase
                 ClaudeCodeVersionTooOldErrorDetails _ => null,
                 CmekKeyDisabledErrorDetails _ => null,
                 CmekKeyNetworkBlockedErrorDetails _ => null,
+                CmekNotApprovedErrorDetails _ => null,
                 Messages::CompactionBlockAmbiguousErrorDetails _ => null,
                 Messages::CompactionBlockMisplacedErrorDetails _ => null,
                 Messages::CompactionContentMismatchErrorDetails _ => null,
@@ -498,7 +499,6 @@ public record class ErrorDetails : ModelBase
                 BetaExternalStorageInUseErrorDetails _ => null,
                 BetaExternalStorageInWorkspacePolicyErrorDetails _ => null,
                 BetaStorageVerificationFailedErrorDetails _ => null,
-                BetaCmekNotApprovedErrorDetails _ => null,
                 BetaExternalKeyNotFoundErrorDetails _ => null,
                 BetaExternalKeyProviderMismatchErrorDetails _ => null,
                 BetaGcpProjectNotVerifiedErrorDetails _ => null,
@@ -601,6 +601,7 @@ public record class ErrorDetails : ModelBase
                 ClaudeCodeVersionTooOldErrorDetails _ => null,
                 CmekKeyDisabledErrorDetails _ => null,
                 CmekKeyNetworkBlockedErrorDetails _ => null,
+                CmekNotApprovedErrorDetails _ => null,
                 Messages::CompactionBlockAmbiguousErrorDetails _ => null,
                 Messages::CompactionBlockMisplacedErrorDetails _ => null,
                 Messages::CompactionContentMismatchErrorDetails _ => null,
@@ -704,7 +705,6 @@ public record class ErrorDetails : ModelBase
                 BetaExternalStorageInUseErrorDetails _ => null,
                 BetaExternalStorageInWorkspacePolicyErrorDetails _ => null,
                 BetaStorageVerificationFailedErrorDetails _ => null,
-                BetaCmekNotApprovedErrorDetails _ => null,
                 BetaExternalKeyNotFoundErrorDetails _ => null,
                 BetaExternalKeyProviderMismatchErrorDetails _ => null,
                 BetaGcpProjectNotVerifiedErrorDetails _ => null,
@@ -804,6 +804,7 @@ public record class ErrorDetails : ModelBase
                 ClaudeCodeVersionTooOldErrorDetails _ => null,
                 CmekKeyDisabledErrorDetails _ => null,
                 CmekKeyNetworkBlockedErrorDetails _ => null,
+                CmekNotApprovedErrorDetails _ => null,
                 Messages::CompactionBlockAmbiguousErrorDetails _ => null,
                 Messages::CompactionBlockMisplacedErrorDetails _ => null,
                 Messages::CompactionContentMismatchErrorDetails _ => null,
@@ -907,7 +908,6 @@ public record class ErrorDetails : ModelBase
                 BetaExternalStorageInUseErrorDetails _ => null,
                 BetaExternalStorageInWorkspacePolicyErrorDetails _ => null,
                 BetaStorageVerificationFailedErrorDetails _ => null,
-                BetaCmekNotApprovedErrorDetails _ => null,
                 BetaExternalKeyNotFoundErrorDetails _ => null,
                 BetaExternalKeyProviderMismatchErrorDetails _ => null,
                 BetaGcpProjectNotVerifiedErrorDetails _ => null,
@@ -1010,6 +1010,7 @@ public record class ErrorDetails : ModelBase
                 ClaudeCodeVersionTooOldErrorDetails _ => null,
                 CmekKeyDisabledErrorDetails _ => null,
                 CmekKeyNetworkBlockedErrorDetails _ => null,
+                CmekNotApprovedErrorDetails _ => null,
                 Messages::CompactionBlockAmbiguousErrorDetails _ => null,
                 Messages::CompactionBlockMisplacedErrorDetails _ => null,
                 Messages::CompactionContentMismatchErrorDetails _ => null,
@@ -1113,7 +1114,6 @@ public record class ErrorDetails : ModelBase
                 BetaExternalStorageInUseErrorDetails _ => null,
                 BetaExternalStorageInWorkspacePolicyErrorDetails _ => null,
                 BetaStorageVerificationFailedErrorDetails _ => null,
-                BetaCmekNotApprovedErrorDetails _ => null,
                 BetaExternalKeyNotFoundErrorDetails _ => null,
                 BetaExternalKeyProviderMismatchErrorDetails _ => null,
                 BetaGcpProjectNotVerifiedErrorDetails _ => null,
@@ -1213,6 +1213,7 @@ public record class ErrorDetails : ModelBase
                 ClaudeCodeVersionTooOldErrorDetails _ => null,
                 CmekKeyDisabledErrorDetails _ => null,
                 CmekKeyNetworkBlockedErrorDetails _ => null,
+                CmekNotApprovedErrorDetails _ => null,
                 Messages::CompactionBlockAmbiguousErrorDetails _ => null,
                 Messages::CompactionBlockMisplacedErrorDetails _ => null,
                 Messages::CompactionContentMismatchErrorDetails _ => null,
@@ -1316,7 +1317,6 @@ public record class ErrorDetails : ModelBase
                 BetaExternalStorageInUseErrorDetails _ => null,
                 BetaExternalStorageInWorkspacePolicyErrorDetails _ => null,
                 BetaStorageVerificationFailedErrorDetails _ => null,
-                BetaCmekNotApprovedErrorDetails _ => null,
                 BetaExternalKeyNotFoundErrorDetails _ => null,
                 BetaExternalKeyProviderMismatchErrorDetails _ => null,
                 BetaGcpProjectNotVerifiedErrorDetails _ => null,
@@ -1419,6 +1419,7 @@ public record class ErrorDetails : ModelBase
                 ClaudeCodeVersionTooOldErrorDetails _ => null,
                 CmekKeyDisabledErrorDetails _ => null,
                 CmekKeyNetworkBlockedErrorDetails _ => null,
+                CmekNotApprovedErrorDetails _ => null,
                 Messages::CompactionBlockAmbiguousErrorDetails _ => null,
                 Messages::CompactionBlockMisplacedErrorDetails _ => null,
                 Messages::CompactionContentMismatchErrorDetails _ => null,
@@ -1522,7 +1523,6 @@ public record class ErrorDetails : ModelBase
                 BetaExternalStorageInUseErrorDetails _ => null,
                 BetaExternalStorageInWorkspacePolicyErrorDetails _ => null,
                 BetaStorageVerificationFailedErrorDetails _ => null,
-                BetaCmekNotApprovedErrorDetails _ => null,
                 BetaExternalKeyNotFoundErrorDetails _ => null,
                 BetaExternalKeyProviderMismatchErrorDetails _ => null,
                 BetaGcpProjectNotVerifiedErrorDetails _ => null,
@@ -1645,6 +1645,12 @@ public record class ErrorDetails : ModelBase
     }
 
     public ErrorDetails(CmekKeyNetworkBlockedErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(CmekNotApprovedErrorDetails value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -2397,12 +2403,6 @@ public record class ErrorDetails : ModelBase
         this._element = element;
     }
 
-    public ErrorDetails(BetaCmekNotApprovedErrorDetails value, JsonElement? element = null)
-    {
-        this.Value = value;
-        this._element = element;
-    }
-
     public ErrorDetails(BetaExternalKeyNotFoundErrorDetails value, JsonElement? element = null)
     {
         this.Value = value;
@@ -3115,6 +3115,27 @@ public record class ErrorDetails : ModelBase
     )
     {
         value = this.Value as CmekKeyNetworkBlockedErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="CmekNotApprovedErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickCmekNotApproved(out var value)) {
+    ///     // `value` is of type `CmekNotApprovedErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickCmekNotApproved([NotNullWhen(true)] out CmekNotApprovedErrorDetails? value)
+    {
+        value = this.Value as CmekNotApprovedErrorDetails;
         return value != null;
     }
 
@@ -5473,29 +5494,6 @@ public record class ErrorDetails : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="BetaCmekNotApprovedErrorDetails"/>.
-    ///
-    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
-    ///
-    /// <example>
-    /// <code>
-    /// if (instance.TryPickBetaCmekNotApproved(out var value)) {
-    ///     // `value` is of type `BetaCmekNotApprovedErrorDetails`
-    ///     Console.WriteLine(value);
-    /// }
-    /// </code>
-    /// </example>
-    /// </summary>
-    public bool TryPickBetaCmekNotApproved(
-        [NotNullWhen(true)] out BetaCmekNotApprovedErrorDetails? value
-    )
-    {
-        value = this.Value as BetaCmekNotApprovedErrorDetails;
-        return value != null;
-    }
-
-    /// <summary>
-    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
     /// type <see cref="BetaExternalKeyNotFoundErrorDetails"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
@@ -7418,6 +7416,7 @@ public record class ErrorDetails : ModelBase
     ///     (ClaudeCodeVersionTooOldErrorDetails value) =&gt; {...},
     ///     (CmekKeyDisabledErrorDetails value) =&gt; {...},
     ///     (CmekKeyNetworkBlockedErrorDetails value) =&gt; {...},
+    ///     (CmekNotApprovedErrorDetails value) =&gt; {...},
     ///     (Messages::CompactionBlockAmbiguousErrorDetails value) =&gt; {...},
     ///     (Messages::CompactionBlockMisplacedErrorDetails value) =&gt; {...},
     ///     (Messages::CompactionContentMismatchErrorDetails value) =&gt; {...},
@@ -7521,7 +7520,6 @@ public record class ErrorDetails : ModelBase
     ///     (BetaExternalStorageInUseErrorDetails value) =&gt; {...},
     ///     (BetaExternalStorageInWorkspacePolicyErrorDetails value) =&gt; {...},
     ///     (BetaStorageVerificationFailedErrorDetails value) =&gt; {...},
-    ///     (BetaCmekNotApprovedErrorDetails value) =&gt; {...},
     ///     (BetaExternalKeyNotFoundErrorDetails value) =&gt; {...},
     ///     (BetaExternalKeyProviderMismatchErrorDetails value) =&gt; {...},
     ///     (BetaGcpProjectNotVerifiedErrorDetails value) =&gt; {...},
@@ -7615,6 +7613,7 @@ public record class ErrorDetails : ModelBase
         Action<ClaudeCodeVersionTooOldErrorDetails> claudeCodeVersionTooOld,
         Action<CmekKeyDisabledErrorDetails> cmekKeyDisabled,
         Action<CmekKeyNetworkBlockedErrorDetails> cmekKeyNetworkBlocked,
+        Action<CmekNotApprovedErrorDetails> cmekNotApproved,
         Action<Messages::CompactionBlockAmbiguousErrorDetails> compactionBlockAmbiguous,
         Action<Messages::CompactionBlockMisplacedErrorDetails> compactionBlockMisplaced,
         Action<Messages::CompactionContentMismatchErrorDetails> compactionContentMismatch,
@@ -7718,7 +7717,6 @@ public record class ErrorDetails : ModelBase
         Action<BetaExternalStorageInUseErrorDetails> betaExternalStorageInUse,
         Action<BetaExternalStorageInWorkspacePolicyErrorDetails> betaExternalStorageInWorkspacePolicy,
         Action<BetaStorageVerificationFailedErrorDetails> betaStorageVerificationFailed,
-        Action<BetaCmekNotApprovedErrorDetails> betaCmekNotApproved,
         Action<BetaExternalKeyNotFoundErrorDetails> betaExternalKeyNotFound,
         Action<BetaExternalKeyProviderMismatchErrorDetails> betaExternalKeyProviderMismatch,
         Action<BetaGcpProjectNotVerifiedErrorDetails> betaGcpProjectNotVerified,
@@ -7820,6 +7818,9 @@ public record class ErrorDetails : ModelBase
                 break;
             case CmekKeyNetworkBlockedErrorDetails value:
                 cmekKeyNetworkBlocked(value);
+                break;
+            case CmekNotApprovedErrorDetails value:
+                cmekNotApproved(value);
                 break;
             case Messages::CompactionBlockAmbiguousErrorDetails value:
                 compactionBlockAmbiguous(value);
@@ -8130,9 +8131,6 @@ public record class ErrorDetails : ModelBase
             case BetaStorageVerificationFailedErrorDetails value:
                 betaStorageVerificationFailed(value);
                 break;
-            case BetaCmekNotApprovedErrorDetails value:
-                betaCmekNotApproved(value);
-                break;
             case BetaExternalKeyNotFoundErrorDetails value:
                 betaExternalKeyNotFound(value);
                 break;
@@ -8409,6 +8407,7 @@ public record class ErrorDetails : ModelBase
     ///     (ClaudeCodeVersionTooOldErrorDetails value) =&gt; {...},
     ///     (CmekKeyDisabledErrorDetails value) =&gt; {...},
     ///     (CmekKeyNetworkBlockedErrorDetails value) =&gt; {...},
+    ///     (CmekNotApprovedErrorDetails value) =&gt; {...},
     ///     (Messages::CompactionBlockAmbiguousErrorDetails value) =&gt; {...},
     ///     (Messages::CompactionBlockMisplacedErrorDetails value) =&gt; {...},
     ///     (Messages::CompactionContentMismatchErrorDetails value) =&gt; {...},
@@ -8512,7 +8511,6 @@ public record class ErrorDetails : ModelBase
     ///     (BetaExternalStorageInUseErrorDetails value) =&gt; {...},
     ///     (BetaExternalStorageInWorkspacePolicyErrorDetails value) =&gt; {...},
     ///     (BetaStorageVerificationFailedErrorDetails value) =&gt; {...},
-    ///     (BetaCmekNotApprovedErrorDetails value) =&gt; {...},
     ///     (BetaExternalKeyNotFoundErrorDetails value) =&gt; {...},
     ///     (BetaExternalKeyProviderMismatchErrorDetails value) =&gt; {...},
     ///     (BetaGcpProjectNotVerifiedErrorDetails value) =&gt; {...},
@@ -8606,6 +8604,7 @@ public record class ErrorDetails : ModelBase
         Func<ClaudeCodeVersionTooOldErrorDetails, T> claudeCodeVersionTooOld,
         Func<CmekKeyDisabledErrorDetails, T> cmekKeyDisabled,
         Func<CmekKeyNetworkBlockedErrorDetails, T> cmekKeyNetworkBlocked,
+        Func<CmekNotApprovedErrorDetails, T> cmekNotApproved,
         Func<Messages::CompactionBlockAmbiguousErrorDetails, T> compactionBlockAmbiguous,
         Func<Messages::CompactionBlockMisplacedErrorDetails, T> compactionBlockMisplaced,
         Func<Messages::CompactionContentMismatchErrorDetails, T> compactionContentMismatch,
@@ -8733,7 +8732,6 @@ public record class ErrorDetails : ModelBase
             T
         > betaExternalStorageInWorkspacePolicy,
         Func<BetaStorageVerificationFailedErrorDetails, T> betaStorageVerificationFailed,
-        Func<BetaCmekNotApprovedErrorDetails, T> betaCmekNotApproved,
         Func<BetaExternalKeyNotFoundErrorDetails, T> betaExternalKeyNotFound,
         Func<BetaExternalKeyProviderMismatchErrorDetails, T> betaExternalKeyProviderMismatch,
         Func<BetaGcpProjectNotVerifiedErrorDetails, T> betaGcpProjectNotVerified,
@@ -8864,6 +8862,7 @@ public record class ErrorDetails : ModelBase
             ClaudeCodeVersionTooOldErrorDetails value => claudeCodeVersionTooOld(value),
             CmekKeyDisabledErrorDetails value => cmekKeyDisabled(value),
             CmekKeyNetworkBlockedErrorDetails value => cmekKeyNetworkBlocked(value),
+            CmekNotApprovedErrorDetails value => cmekNotApproved(value),
             Messages::CompactionBlockAmbiguousErrorDetails value => compactionBlockAmbiguous(value),
             Messages::CompactionBlockMisplacedErrorDetails value => compactionBlockMisplaced(value),
             Messages::CompactionContentMismatchErrorDetails value => compactionContentMismatch(
@@ -9007,7 +9006,6 @@ public record class ErrorDetails : ModelBase
             BetaExternalStorageInWorkspacePolicyErrorDetails value =>
                 betaExternalStorageInWorkspacePolicy(value),
             BetaStorageVerificationFailedErrorDetails value => betaStorageVerificationFailed(value),
-            BetaCmekNotApprovedErrorDetails value => betaCmekNotApproved(value),
             BetaExternalKeyNotFoundErrorDetails value => betaExternalKeyNotFound(value),
             BetaExternalKeyProviderMismatchErrorDetails value => betaExternalKeyProviderMismatch(
                 value
@@ -9152,6 +9150,8 @@ public record class ErrorDetails : ModelBase
 
     public static implicit operator ErrorDetails(CmekKeyNetworkBlockedErrorDetails value) =>
         new(value);
+
+    public static implicit operator ErrorDetails(CmekNotApprovedErrorDetails value) => new(value);
 
     public static implicit operator ErrorDetails(
         Messages::CompactionBlockAmbiguousErrorDetails value
@@ -9492,9 +9492,6 @@ public record class ErrorDetails : ModelBase
     public static implicit operator ErrorDetails(BetaStorageVerificationFailedErrorDetails value) =>
         new(value);
 
-    public static implicit operator ErrorDetails(BetaCmekNotApprovedErrorDetails value) =>
-        new(value);
-
     public static implicit operator ErrorDetails(BetaExternalKeyNotFoundErrorDetails value) =>
         new(value);
 
@@ -9792,6 +9789,7 @@ public record class ErrorDetails : ModelBase
             (claudeCodeVersionTooOld) => claudeCodeVersionTooOld.Validate(),
             (cmekKeyDisabled) => cmekKeyDisabled.Validate(),
             (cmekKeyNetworkBlocked) => cmekKeyNetworkBlocked.Validate(),
+            (cmekNotApproved) => cmekNotApproved.Validate(),
             (compactionBlockAmbiguous) => compactionBlockAmbiguous.Validate(),
             (compactionBlockMisplaced) => compactionBlockMisplaced.Validate(),
             (compactionContentMismatch) => compactionContentMismatch.Validate(),
@@ -9898,7 +9896,6 @@ public record class ErrorDetails : ModelBase
             (betaExternalStorageInWorkspacePolicy) =>
                 betaExternalStorageInWorkspacePolicy.Validate(),
             (betaStorageVerificationFailed) => betaStorageVerificationFailed.Validate(),
-            (betaCmekNotApproved) => betaCmekNotApproved.Validate(),
             (betaExternalKeyNotFound) => betaExternalKeyNotFound.Validate(),
             (betaExternalKeyProviderMismatch) => betaExternalKeyProviderMismatch.Validate(),
             (betaGcpProjectNotVerified) => betaGcpProjectNotVerified.Validate(),
@@ -10025,110 +10022,110 @@ public record class ErrorDetails : ModelBase
             ClaudeCodeVersionTooOldErrorDetails _ => 2,
             CmekKeyDisabledErrorDetails _ => 3,
             CmekKeyNetworkBlockedErrorDetails _ => 4,
-            Messages::CompactionBlockAmbiguousErrorDetails _ => 5,
-            Messages::CompactionBlockMisplacedErrorDetails _ => 6,
-            Messages::CompactionContentMismatchErrorDetails _ => 7,
-            Messages::CompactionIncompleteTurnErrorDetails _ => 8,
-            Messages::CompactionNothingToSummarizeErrorDetails _ => 9,
-            Messages::CompactionSignatureInvalidErrorDetails _ => 10,
-            Messages::CompactionTooManyToolReferencesErrorDetails _ => 11,
-            Messages::CompactionToolChangesMismatchErrorDetails _ => 12,
-            Messages::ImageDimensionsTooLargeErrorDetails _ => 13,
-            InferenceGeoRequiredErrorDetails _ => 14,
-            Messages::MediaDownloadFailedErrorDetails _ => 15,
-            Messages::MediaProcessingFailedErrorDetails _ => 16,
-            OrganizationOnHoldErrorDetails _ => 17,
-            OrganizationUrlFetchDisabledErrorDetails _ => 18,
-            RequestBodyEncodingInvalidErrorDetails _ => 19,
-            RequestBodyEncodingUnsupportedErrorDetails _ => 20,
-            RequestJsonValuesLimitExceededErrorDetails _ => 21,
-            Messages::ThreadAlreadyContinuedErrorDetails _ => 22,
-            Messages::ThreadContinueInFlightErrorDetails _ => 23,
-            Messages::ThreadFingerprintMismatchErrorDetails _ => 24,
-            Messages::ThreadUnsupportedRequestErrorDetails _ => 25,
-            Messages::ToolNameConflictErrorDetails _ => 26,
-            Messages::ToolReferenceUnresolvedErrorDetails _ => 27,
-            UserProfileRequiredErrorDetails _ => 28,
-            LinkedOrganizationBillingUnavailableErrorDetails _ => 29,
-            LinkedOrganizationSpendLimitReachedErrorDetails _ => 30,
-            LinkedBillingRequiredErrorDetails _ => 31,
-            OrganizationMediaUrlsDisabledErrorDetails _ => 32,
-            UserProfileBillingNotAuthorizedErrorDetails _ => 33,
-            UserProfileNotBillableErrorDetails _ => 34,
-            Messages::ThreadNotFoundErrorDetails _ => 35,
-            Skills::SkillReadBlockedUndecryptableErrorDetails _ => 36,
-            RequestBodyTooLargeAfterDecodingErrorDetails _ => 37,
-            ContractSpendLimitReachedErrorDetails _ => 38,
-            EnforcedSpendLimitReachedErrorDetails _ => 39,
-            RampLimitExceededErrorDetails _ => 40,
-            Messages::SchemaCompilationRateLimitExceededErrorDetails _ => 41,
-            CmekKeyUnreachableErrorDetails _ => 42,
-            StorageNotReadyErrorDetails _ => 43,
-            Messages::CompactionUnavailableErrorDetails _ => 44,
-            Messages::DocumentTextLimitExceededErrorDetails _ => 45,
-            WorkspaceHumanReviewDisabledErrorDetails _ => 46,
-            Files::StorageQuotaExceededErrorDetails _ => 47,
-            Files::FileNotDownloadableErrorDetails _ => 48,
-            Files::FileExpiredErrorDetails _ => 49,
-            CmekContextUnavailableErrorDetails _ => 50,
-            ApiKeys::OrgApiKeyLimitExceededErrorDetails _ => 51,
-            ApiKeys::WorkspaceApiKeyLimitExceededErrorDetails _ => 52,
-            ApiKeyRequesterUnconfirmedErrorDetails _ => 53,
-            SandboxEgressRestrictedErrorDetails _ => 54,
-            UserProfileNotFoundErrorDetails _ => 55,
-            ExternalKeyInWorkspacePolicyErrorDetails _ => 56,
-            AlreadyMemberErrorDetails _ => 57,
-            CannotInviteEmailsWithUnverifiedDomainsErrorDetails _ => 58,
-            EmailDomainNotAllowedErrorDetails _ => 59,
-            InviteAlreadyExistsErrorDetails _ => 60,
-            OrgMemberLimitExceededErrorDetails _ => 61,
-            RbacGroupGrantsOwnerAccessErrorDetails _ => 62,
-            RbacGroupOwnerAccessUnconfirmedErrorDetails _ => 63,
-            CannotRemoveLastMemberErrorDetails _ => 64,
-            ConcurrentMembershipChangeErrorDetails _ => 65,
-            ExternalKeyValidationFailedErrorDetails _ => 66,
-            ExternalKeyValidationTimedOutErrorDetails _ => 67,
-            KeyProfileMismatchErrorDetails _ => 68,
-            WorkspacePolicyViolationErrorDetails _ => 69,
-            ExternalKeyChangedErrorDetails _ => 70,
-            WorkspaceCreatedIncompleteErrorDetails _ => 71,
-            BaaConfirmationRequiredErrorDetails _ => 72,
-            StorageProfileMismatchErrorDetails _ => 73,
-            UserProfileClearedErrorDetails _ => 74,
-            ChangeOutcomeUnknownErrorDetails _ => 75,
-            StorageAttachedDuringArchiveErrorDetails _ => 76,
-            WorkspaceMemberLimitExceededErrorDetails _ => 77,
-            ComplianceApiInUseErrorDetails _ => 78,
-            OrganizationTypeNotSupportedErrorDetails _ => 79,
-            ParentOrganizationRequiredErrorDetails _ => 80,
-            RbacRoleNotFoundErrorDetails _ => 81,
-            UnsupportedCharsetErrorDetails _ => 82,
-            PluginNameTakenErrorDetails _ => 83,
-            SkillNameTakenErrorDetails _ => 84,
-            RegistrationPendingErrorDetails _ => 85,
-            ScanFailedErrorDetails _ => 86,
-            ScanPendingErrorDetails _ => 87,
-            BetaMcpServerNameInvalidErrorDetails _ => 88,
-            BetaOrganizationMcpServersDisabledErrorDetails _ => 89,
-            Environments::BetaEnvironmentCreateDisabledErrorDetails _ => 90,
-            Environments::BetaEnvironmentArchivedErrorDetails _ => 91,
-            Environments::BetaInvalidConfigTypeChangeErrorDetails _ => 92,
-            Environments::BetaEnvironmentUpdateDisabledErrorDetails _ => 93,
-            BetaHeartbeatPreconditionFailedErrorDetails _ => 94,
-            Environments::BetaInvalidMetadataErrorDetails _ => 95,
-            BetaAuthorizationCheckUnavailableErrorDetails _ => 96,
-            BetaEligibilityListNotFoundErrorDetails _ => 97,
-            BetaEligibilityListFileRetiredErrorDetails _ => 98,
-            BetaGrantRequiredErrorDetails _ => 99,
-            BetaOrganizationNotEligibleErrorDetails _ => 100,
-            BetaProviderNotAllowedErrorDetails _ => 101,
-            BetaUnsupportedRegionErrorDetails _ => 102,
-            BetaStorageAlreadyRegisteredErrorDetails _ => 103,
-            BetaInvalidStorageArnErrorDetails _ => 104,
-            BetaExternalStorageInUseErrorDetails _ => 105,
-            BetaExternalStorageInWorkspacePolicyErrorDetails _ => 106,
-            BetaStorageVerificationFailedErrorDetails _ => 107,
-            BetaCmekNotApprovedErrorDetails _ => 108,
+            CmekNotApprovedErrorDetails _ => 5,
+            Messages::CompactionBlockAmbiguousErrorDetails _ => 6,
+            Messages::CompactionBlockMisplacedErrorDetails _ => 7,
+            Messages::CompactionContentMismatchErrorDetails _ => 8,
+            Messages::CompactionIncompleteTurnErrorDetails _ => 9,
+            Messages::CompactionNothingToSummarizeErrorDetails _ => 10,
+            Messages::CompactionSignatureInvalidErrorDetails _ => 11,
+            Messages::CompactionTooManyToolReferencesErrorDetails _ => 12,
+            Messages::CompactionToolChangesMismatchErrorDetails _ => 13,
+            Messages::ImageDimensionsTooLargeErrorDetails _ => 14,
+            InferenceGeoRequiredErrorDetails _ => 15,
+            Messages::MediaDownloadFailedErrorDetails _ => 16,
+            Messages::MediaProcessingFailedErrorDetails _ => 17,
+            OrganizationOnHoldErrorDetails _ => 18,
+            OrganizationUrlFetchDisabledErrorDetails _ => 19,
+            RequestBodyEncodingInvalidErrorDetails _ => 20,
+            RequestBodyEncodingUnsupportedErrorDetails _ => 21,
+            RequestJsonValuesLimitExceededErrorDetails _ => 22,
+            Messages::ThreadAlreadyContinuedErrorDetails _ => 23,
+            Messages::ThreadContinueInFlightErrorDetails _ => 24,
+            Messages::ThreadFingerprintMismatchErrorDetails _ => 25,
+            Messages::ThreadUnsupportedRequestErrorDetails _ => 26,
+            Messages::ToolNameConflictErrorDetails _ => 27,
+            Messages::ToolReferenceUnresolvedErrorDetails _ => 28,
+            UserProfileRequiredErrorDetails _ => 29,
+            LinkedOrganizationBillingUnavailableErrorDetails _ => 30,
+            LinkedOrganizationSpendLimitReachedErrorDetails _ => 31,
+            LinkedBillingRequiredErrorDetails _ => 32,
+            OrganizationMediaUrlsDisabledErrorDetails _ => 33,
+            UserProfileBillingNotAuthorizedErrorDetails _ => 34,
+            UserProfileNotBillableErrorDetails _ => 35,
+            Messages::ThreadNotFoundErrorDetails _ => 36,
+            Skills::SkillReadBlockedUndecryptableErrorDetails _ => 37,
+            RequestBodyTooLargeAfterDecodingErrorDetails _ => 38,
+            ContractSpendLimitReachedErrorDetails _ => 39,
+            EnforcedSpendLimitReachedErrorDetails _ => 40,
+            RampLimitExceededErrorDetails _ => 41,
+            Messages::SchemaCompilationRateLimitExceededErrorDetails _ => 42,
+            CmekKeyUnreachableErrorDetails _ => 43,
+            StorageNotReadyErrorDetails _ => 44,
+            Messages::CompactionUnavailableErrorDetails _ => 45,
+            Messages::DocumentTextLimitExceededErrorDetails _ => 46,
+            WorkspaceHumanReviewDisabledErrorDetails _ => 47,
+            Files::StorageQuotaExceededErrorDetails _ => 48,
+            Files::FileNotDownloadableErrorDetails _ => 49,
+            Files::FileExpiredErrorDetails _ => 50,
+            CmekContextUnavailableErrorDetails _ => 51,
+            ApiKeys::OrgApiKeyLimitExceededErrorDetails _ => 52,
+            ApiKeys::WorkspaceApiKeyLimitExceededErrorDetails _ => 53,
+            ApiKeyRequesterUnconfirmedErrorDetails _ => 54,
+            SandboxEgressRestrictedErrorDetails _ => 55,
+            UserProfileNotFoundErrorDetails _ => 56,
+            ExternalKeyInWorkspacePolicyErrorDetails _ => 57,
+            AlreadyMemberErrorDetails _ => 58,
+            CannotInviteEmailsWithUnverifiedDomainsErrorDetails _ => 59,
+            EmailDomainNotAllowedErrorDetails _ => 60,
+            InviteAlreadyExistsErrorDetails _ => 61,
+            OrgMemberLimitExceededErrorDetails _ => 62,
+            RbacGroupGrantsOwnerAccessErrorDetails _ => 63,
+            RbacGroupOwnerAccessUnconfirmedErrorDetails _ => 64,
+            CannotRemoveLastMemberErrorDetails _ => 65,
+            ConcurrentMembershipChangeErrorDetails _ => 66,
+            ExternalKeyValidationFailedErrorDetails _ => 67,
+            ExternalKeyValidationTimedOutErrorDetails _ => 68,
+            KeyProfileMismatchErrorDetails _ => 69,
+            WorkspacePolicyViolationErrorDetails _ => 70,
+            ExternalKeyChangedErrorDetails _ => 71,
+            WorkspaceCreatedIncompleteErrorDetails _ => 72,
+            BaaConfirmationRequiredErrorDetails _ => 73,
+            StorageProfileMismatchErrorDetails _ => 74,
+            UserProfileClearedErrorDetails _ => 75,
+            ChangeOutcomeUnknownErrorDetails _ => 76,
+            StorageAttachedDuringArchiveErrorDetails _ => 77,
+            WorkspaceMemberLimitExceededErrorDetails _ => 78,
+            ComplianceApiInUseErrorDetails _ => 79,
+            OrganizationTypeNotSupportedErrorDetails _ => 80,
+            ParentOrganizationRequiredErrorDetails _ => 81,
+            RbacRoleNotFoundErrorDetails _ => 82,
+            UnsupportedCharsetErrorDetails _ => 83,
+            PluginNameTakenErrorDetails _ => 84,
+            SkillNameTakenErrorDetails _ => 85,
+            RegistrationPendingErrorDetails _ => 86,
+            ScanFailedErrorDetails _ => 87,
+            ScanPendingErrorDetails _ => 88,
+            BetaMcpServerNameInvalidErrorDetails _ => 89,
+            BetaOrganizationMcpServersDisabledErrorDetails _ => 90,
+            Environments::BetaEnvironmentCreateDisabledErrorDetails _ => 91,
+            Environments::BetaEnvironmentArchivedErrorDetails _ => 92,
+            Environments::BetaInvalidConfigTypeChangeErrorDetails _ => 93,
+            Environments::BetaEnvironmentUpdateDisabledErrorDetails _ => 94,
+            BetaHeartbeatPreconditionFailedErrorDetails _ => 95,
+            Environments::BetaInvalidMetadataErrorDetails _ => 96,
+            BetaAuthorizationCheckUnavailableErrorDetails _ => 97,
+            BetaEligibilityListNotFoundErrorDetails _ => 98,
+            BetaEligibilityListFileRetiredErrorDetails _ => 99,
+            BetaGrantRequiredErrorDetails _ => 100,
+            BetaOrganizationNotEligibleErrorDetails _ => 101,
+            BetaProviderNotAllowedErrorDetails _ => 102,
+            BetaUnsupportedRegionErrorDetails _ => 103,
+            BetaStorageAlreadyRegisteredErrorDetails _ => 104,
+            BetaInvalidStorageArnErrorDetails _ => 105,
+            BetaExternalStorageInUseErrorDetails _ => 106,
+            BetaExternalStorageInWorkspacePolicyErrorDetails _ => 107,
+            BetaStorageVerificationFailedErrorDetails _ => 108,
             BetaExternalKeyNotFoundErrorDetails _ => 109,
             BetaExternalKeyProviderMismatchErrorDetails _ => 110,
             BetaGcpProjectNotVerifiedErrorDetails _ => 111,
@@ -10330,6 +10327,26 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
                             element,
                             options
                         );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "cmek_not_approved":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<CmekNotApprovedErrorDetails>(
+                        element,
+                        options
+                    );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -12482,26 +12499,6 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
 
                 return new(element);
             }
-            case "cmek_not_approved":
-            {
-                try
-                {
-                    var deserialized = JsonSerializer.Deserialize<BetaCmekNotApprovedErrorDetails>(
-                        element,
-                        options
-                    );
-                    if (deserialized != null)
-                    {
-                        return new(deserialized, element);
-                    }
-                }
-                catch (JsonException)
-                {
-                    // ignore
-                }
-
-                return new(element);
-            }
             case "external_key_not_found":
             {
                 try
@@ -14258,6 +14255,7 @@ public enum ErrorDetailsErrorCode
     ClaudeCodeVersionTooOld = 2,
     CmekKeyDisabled = 3,
     CmekKeyNetworkBlocked = 4,
+    CmekNotApproved = 1038548484,
     CompactionBlockAmbiguous = 5,
     CompactionBlockMisplaced = 6,
     CompactionContentMismatch = 7,
@@ -14361,7 +14359,6 @@ public enum ErrorDetailsErrorCode
     ExternalStorageInUse = 1557296840,
     ExternalStorageInWorkspacePolicy = 1392417940,
     StorageVerificationFailed = 2088159786,
-    CmekNotApproved = 1038548484,
     ExternalKeyNotFound = 1658390889,
     ExternalKeyProviderMismatch = 1506305217,
     GcpProjectNotVerified = 320507479,
@@ -14463,6 +14460,7 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
             "claude_code_version_too_old" => ErrorDetailsErrorCode.ClaudeCodeVersionTooOld,
             "cmek_key_disabled" => ErrorDetailsErrorCode.CmekKeyDisabled,
             "cmek_key_network_blocked" => ErrorDetailsErrorCode.CmekKeyNetworkBlocked,
+            "cmek_not_approved" => ErrorDetailsErrorCode.CmekNotApproved,
             "compaction_block_ambiguous" => ErrorDetailsErrorCode.CompactionBlockAmbiguous,
             "compaction_block_misplaced" => ErrorDetailsErrorCode.CompactionBlockMisplaced,
             "compaction_content_mismatch" => ErrorDetailsErrorCode.CompactionContentMismatch,
@@ -14585,7 +14583,6 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
             "external_storage_in_workspace_policy" =>
                 ErrorDetailsErrorCode.ExternalStorageInWorkspacePolicy,
             "storage_verification_failed" => ErrorDetailsErrorCode.StorageVerificationFailed,
-            "cmek_not_approved" => ErrorDetailsErrorCode.CmekNotApproved,
             "external_key_not_found" => ErrorDetailsErrorCode.ExternalKeyNotFound,
             "external_key_provider_mismatch" => ErrorDetailsErrorCode.ExternalKeyProviderMismatch,
             "gcp_project_not_verified" => ErrorDetailsErrorCode.GcpProjectNotVerified,
@@ -14704,6 +14701,7 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                 ErrorDetailsErrorCode.ClaudeCodeVersionTooOld => "claude_code_version_too_old",
                 ErrorDetailsErrorCode.CmekKeyDisabled => "cmek_key_disabled",
                 ErrorDetailsErrorCode.CmekKeyNetworkBlocked => "cmek_key_network_blocked",
+                ErrorDetailsErrorCode.CmekNotApproved => "cmek_not_approved",
                 ErrorDetailsErrorCode.CompactionBlockAmbiguous => "compaction_block_ambiguous",
                 ErrorDetailsErrorCode.CompactionBlockMisplaced => "compaction_block_misplaced",
                 ErrorDetailsErrorCode.CompactionContentMismatch => "compaction_content_mismatch",
@@ -14835,7 +14833,6 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                 ErrorDetailsErrorCode.ExternalStorageInWorkspacePolicy =>
                     "external_storage_in_workspace_policy",
                 ErrorDetailsErrorCode.StorageVerificationFailed => "storage_verification_failed",
-                ErrorDetailsErrorCode.CmekNotApproved => "cmek_not_approved",
                 ErrorDetailsErrorCode.ExternalKeyNotFound => "external_key_not_found",
                 ErrorDetailsErrorCode.ExternalKeyProviderMismatch =>
                     "external_key_provider_mismatch",
