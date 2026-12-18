@@ -1,9 +1,5 @@
 using System.Text;
-using Amazon.Runtime;
-using Amazon.Runtime.CredentialManagement;
-using Amazon.Runtime.Credentials;
 using Anthropic.Core;
-using Anthropic.Core.Telemetry;
 using Anthropic.Exceptions;
 
 namespace Anthropic.Bedrock;
@@ -15,19 +11,22 @@ namespace Anthropic.Bedrock;
 /// <para>Attached as the innermost handler so user handlers observe Anthropic-shaped
 /// requests, and any mutation they perform is covered by the request signature.</para>
 /// </summary>
-/// <remarks>
-/// This is a self-contained copy of the handler used by the AWS client,
-/// duplicated to keep the Anthropic.Bedrock package independently publishable.
-/// </remarks>
 internal sealed class MantleAwsAdaptationHandler : DelegatingHandler
 {
     private const string HeaderUserProfileID = "anthropic-user-profile-id";
 
     private readonly MantleAwsClientOptions _awsOptions;
+    private readonly AwsKeySource _awsKeys;
 
     public MantleAwsAdaptationHandler(MantleAwsClientOptions awsOptions)
     {
         _awsOptions = awsOptions;
+        _awsKeys = new(
+            awsOptions.AwsAccessKey,
+            awsOptions.AwsSecretAccessKey,
+            awsOptions.AwsSessionToken,
+            awsOptions.AwsProfile
+        );
     }
 
     protected override async Task<HttpResponseMessage> SendAsync(
@@ -105,14 +104,11 @@ internal sealed class MantleAwsAdaptationHandler : DelegatingHandler
                 )
                 : Task.FromResult("");
 
-        var credentialsTask = ResolveCredentialsAsync(cancellationToken);
+        var keysTask = _awsKeys.GetKeysAsync();
 
-        await Task.WhenAll(bodyTask, credentialsTask).ConfigureAwait(false);
+        await Task.WhenAll(bodyTask, keysTask).ConfigureAwait(false);
 
-        var body = bodyTask.Result;
-        var (accessKey, secretKey, sessionToken) = credentialsTask.Result;
-
-        var bodyBytes = Encoding.UTF8.GetBytes(body);
+        var bodyBytes = Encoding.UTF8.GetBytes(bodyTask.Result);
 
         // .NET Framework refuses to send a GET that has content, even empty content. Other methods
         // get empty content, because .NET resends a request without content if the server closes
@@ -125,52 +121,13 @@ internal sealed class MantleAwsAdaptationHandler : DelegatingHandler
                 new System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
         }
 
-        var payloadHash = MantleAwsSigner.CalculateHash(body);
-
-        requestMessage.Headers.TryAddWithoutValidation("Host", requestMessage.RequestUri!.Host);
-        // content-type is added to request headers (in addition to content headers) for SigV4 signing
-        requestMessage.Headers.TryAddWithoutValidation("content-type", "application/json");
-        requestMessage.Headers.TryAddWithoutValidation(
-            "content-length",
-            bodyBytes.Length.ToString()
+        SigV4Signer.Sign(
+            requestMessage,
+            bodyBytes,
+            keysTask.Result,
+            _awsOptions.ServiceName,
+            _awsOptions.AwsRegion
         );
-
-        var now = DateTime.UtcNow;
-        var amzDate = MantleAwsSigner.ToAmzDate(now);
-        requestMessage.Headers.TryAddWithoutValidation("x-amz-date", amzDate);
-        requestMessage.Headers.TryAddWithoutValidation("x-amz-content-sha256", payloadHash);
-
-        if (sessionToken != null)
-        {
-            requestMessage.Headers.TryAddWithoutValidation("x-amz-security-token", sessionToken);
-        }
-
-        var authHeader = MantleAwsSigner.GetAuthorizationHeader(
-            new MantleSigningRequest
-            {
-                Service = _awsOptions.ServiceName,
-                Region = _awsOptions.AwsRegion,
-                HttpMethod = requestMessage.Method.ToString(),
-                Uri = requestMessage.RequestUri!,
-                Now = now,
-                // The trace-context headers stay unsigned: an HTTP instrumentation may
-                // replace them after signing.
-                Headers = TraceContextHeaders
-                    .Signed(requestMessage.Headers)
-                    // User-Agent stays unsigned: .NET joins its values with a space, not ", ".
-                    .Where(e => !e.Key.Equals("User-Agent", StringComparison.OrdinalIgnoreCase))
-                    .ToDictionary(
-                        e => e.Key,
-                        e => string.Join(", ", e.Value),
-                        StringComparer.InvariantCultureIgnoreCase
-                    ),
-                PayloadHash = payloadHash,
-                AwsAccessKey = accessKey,
-                AwsSecretKey = secretKey,
-            }
-        );
-
-        requestMessage.Headers.TryAddWithoutValidation("Authorization", authHeader);
     }
 
     // Mantle doesn't pass custom request headers through, so the user profile ID goes in the
@@ -216,54 +173,5 @@ internal sealed class MantleAwsAdaptationHandler : DelegatingHandler
             );
         }
         requestMessage.Headers.Remove(HeaderUserProfileID);
-    }
-
-    private async Task<(
-        string accessKey,
-        string secretKey,
-        string? sessionToken
-    )> ResolveCredentialsAsync(CancellationToken cancellationToken)
-    {
-        var awsOptions = _awsOptions;
-        if (awsOptions.AwsAccessKey != null)
-        {
-            return (
-                awsOptions.AwsAccessKey,
-                awsOptions.AwsSecretAccessKey!,
-                awsOptions.AwsSessionToken
-            );
-        }
-
-        ImmutableCredentials? creds;
-
-        if (awsOptions.AwsProfile != null)
-        {
-            var chain = new CredentialProfileStoreChain();
-            if (!chain.TryGetAWSCredentials(awsOptions.AwsProfile, out var profileCreds))
-            {
-                throw new AnthropicInvalidDataException(
-                    $"AWS profile '{awsOptions.AwsProfile}' was not found. "
-                        + "Verify your AWS credentials and config files."
-                );
-            }
-            creds = await profileCreds.GetCredentialsAsync().ConfigureAwait(false);
-        }
-        else
-        {
-            var identity =
-                DefaultAWSCredentialsIdentityResolver.GetCredentials()
-                ?? throw new AnthropicInvalidDataException(
-                    "No AWS credentials could be found. Provide awsAccessKey and awsSecretAccessKey, "
-                        + "set awsProfile, configure AWS_PROFILE, or set up the default credential chain."
-                );
-            creds = await identity.GetCredentialsAsync().ConfigureAwait(false);
-        }
-
-        if (creds == null)
-        {
-            throw new AnthropicInvalidDataException("Failed to resolve AWS credentials.");
-        }
-
-        return (creds.AccessKey, creds.SecretKey, creds.UseToken ? creds.Token : null);
     }
 }

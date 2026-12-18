@@ -5,7 +5,7 @@ using Anthropic.Bedrock;
 
 namespace Anthropic.Tests.Bedrock;
 
-public class MantleAwsSignerTests
+public class SigV4SignerTests
 {
     [Fact]
     public void GetAuthorizationHeader_NonGregorianCulture_SignsGregorianDate()
@@ -16,8 +16,8 @@ public class MantleAwsSignerTests
         {
             var now = new DateTime(2026, 1, 2, 3, 4, 5, DateTimeKind.Utc);
 
-            var amzDate = MantleAwsSigner.ToAmzDate(now);
-            var authorization = MantleAwsSigner.GetAuthorizationHeader(
+            var amzDate = SigV4Signer.ToAmzDate(now);
+            var authorization = SigV4Signer.GetAuthorizationHeader(
                 new()
                 {
                     Service = "bedrock-mantle",
@@ -26,7 +26,7 @@ public class MantleAwsSignerTests
                     Uri = new Uri("https://bedrock-mantle.us-east-1.api.aws/anthropic/v1/messages"),
                     Now = now,
                     Headers = new Dictionary<string, string> { ["x-amz-date"] = amzDate },
-                    PayloadHash = MantleAwsSigner.CalculateHash("{}"),
+                    PayloadHash = SigV4Signer.CalculateHash("{}"),
                     AwsAccessKey = "AKIAIOSFODNN7EXAMPLE",
                     AwsSecretKey = "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
                 }

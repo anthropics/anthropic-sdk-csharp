@@ -1,14 +1,8 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using Amazon.Runtime;
-using Amazon.Runtime.CredentialManagement;
-using Amazon.Runtime.Credentials;
-using Anthropic.Core.Telemetry;
 using Anthropic.Exceptions;
 
 namespace Anthropic.Aws;
@@ -23,10 +17,17 @@ namespace Anthropic.Aws;
 internal sealed class AwsAdaptationHandler : DelegatingHandler
 {
     private readonly AwsClientOptions _awsConfig;
+    private readonly AwsKeySource _awsKeys;
 
     public AwsAdaptationHandler(AwsClientOptions awsConfig)
     {
         _awsConfig = awsConfig;
+        _awsKeys = new(
+            awsConfig.AwsAccessKey,
+            awsConfig.AwsSecretAccessKey,
+            awsConfig.AwsSessionToken,
+            awsConfig.AwsProfile
+        );
     }
 
     protected override async Task<HttpResponseMessage> SendAsync(
@@ -119,104 +120,14 @@ internal sealed class AwsAdaptationHandler : DelegatingHandler
             requestMessage.Content = newContent;
         }
 
-        var payloadHash = AwsSigner.CalculateHash(bodyBytes);
-
-        // Add headers required for SigV4 signing. These will be included in the
-        // signed-headers list and must be present on the actual request.
-        requestMessage.Headers.TryAddWithoutValidation("Host", requestMessage.RequestUri!.Host);
-
-        var now = DateTime.UtcNow;
-        var amzDate = AwsSigner.ToAmzDate(now);
-        requestMessage.Headers.TryAddWithoutValidation("x-amz-date", amzDate);
-        requestMessage.Headers.TryAddWithoutValidation("x-amz-content-sha256", payloadHash);
-
-        var (accessKey, secretKey, sessionToken) = await ResolveCredentialsAsync(cancellationToken)
-            .ConfigureAwait(false);
-
-        if (sessionToken != null)
-        {
-            requestMessage.Headers.TryAddWithoutValidation("x-amz-security-token", sessionToken);
-        }
-
-        var authHeader = AwsSigner.GetAuthorizationHeader(
-            new SigningRequest
-            {
-                Service = _awsConfig.ServiceName,
-                Region = _awsConfig.AwsRegion,
-                HttpMethod = requestMessage.Method.ToString(),
-                Uri = requestMessage.RequestUri!,
-                Now = now,
-                // Sign both request headers and content headers (Content-Type,
-                // Content-Length) so the canonical request matches the bytes on the wire.
-                // The trace-context headers stay unsigned: an HTTP instrumentation may
-                // replace them after signing.
-                Headers = TraceContextHeaders
-                    .Signed(
-                        requestMessage.Headers.Concat(
-                            requestMessage.Content?.Headers.AsEnumerable() ?? []
-                        )
-                    )
-                    // User-Agent stays unsigned: .NET joins its values with a space, not ", ".
-                    .Where(e => !e.Key.Equals("User-Agent", StringComparison.OrdinalIgnoreCase))
-                    .ToDictionary(
-                        e => e.Key,
-                        e => string.Join(", ", e.Value),
-                        StringComparer.InvariantCultureIgnoreCase
-                    ),
-                PayloadHash = payloadHash,
-                AwsAccessKey = accessKey,
-                AwsSecretKey = secretKey,
-            }
+        SigV4Signer.Sign(
+            requestMessage,
+            bodyBytes,
+            await _awsKeys.GetKeysAsync().ConfigureAwait(false),
+            _awsConfig.ServiceName,
+            _awsConfig.AwsRegion,
+            // Content-Type and Content-Length are signed too.
+            requestMessage.Content?.Headers
         );
-
-        requestMessage.Headers.TryAddWithoutValidation("Authorization", authHeader);
-    }
-
-    private async Task<(
-        string accessKey,
-        string secretKey,
-        string? sessionToken
-    )> ResolveCredentialsAsync(CancellationToken cancellationToken)
-    {
-        if (_awsConfig.AwsAccessKey != null)
-        {
-            return (
-                _awsConfig.AwsAccessKey,
-                _awsConfig.AwsSecretAccessKey!,
-                _awsConfig.AwsSessionToken
-            );
-        }
-
-        ImmutableCredentials? creds;
-
-        if (_awsConfig.AwsProfile != null)
-        {
-            var chain = new CredentialProfileStoreChain();
-            if (!chain.TryGetAWSCredentials(_awsConfig.AwsProfile, out var profileCreds))
-            {
-                throw new AnthropicException(
-                    $"AWS profile '{_awsConfig.AwsProfile}' was not found. "
-                        + "Verify your AWS credentials and config files."
-                );
-            }
-            creds = await profileCreds.GetCredentialsAsync().ConfigureAwait(false);
-        }
-        else
-        {
-            var identity =
-                DefaultAWSCredentialsIdentityResolver.GetCredentials()
-                ?? throw new AnthropicException(
-                    "No AWS credentials could be found. Provide awsAccessKey and awsSecretAccessKey, "
-                        + "set awsProfile, configure AWS_PROFILE, or set up the default credential chain."
-                );
-            creds = await identity.GetCredentialsAsync().ConfigureAwait(false);
-        }
-
-        if (creds == null)
-        {
-            throw new AnthropicException("Failed to resolve AWS credentials.");
-        }
-
-        return (creds.AccessKey, creds.SecretKey, creds.UseToken ? creds.Token : null);
     }
 }

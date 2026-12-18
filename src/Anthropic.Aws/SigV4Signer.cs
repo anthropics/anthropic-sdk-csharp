@@ -2,12 +2,15 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Security.Cryptography;
 using System.Text;
+using Anthropic.Core.Telemetry;
 
-namespace Anthropic.Bedrock;
+namespace Anthropic.Aws;
 
-internal struct MantleSigningRequest
+internal struct SigningRequest
 {
     public required string Service;
     public required string Region;
@@ -21,7 +24,7 @@ internal struct MantleSigningRequest
 }
 
 /// <summary>
-/// AWS Signature Version 4 signing helper for the Bedrock Mantle client.
+/// AWS Signature Version 4 signing helper.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -38,12 +41,68 @@ internal struct MantleSigningRequest
 /// See: https://docs.aws.amazon.com/general/latest/gr/sigv4-create-canonical-request.html
 /// </para>
 /// </remarks>
-internal static class MantleAwsSigner
+internal static class SigV4Signer
 {
+    /// <summary>
+    /// Adds to a request the headers that sign it for AWS.
+    /// </summary>
+    /// <param name="request">The request, with every other header that it is sent with.</param>
+    /// <param name="body">The body of the request.</param>
+    /// <param name="keys">The keys to sign with.</param>
+    /// <param name="service">The name of the AWS service that gets the request.</param>
+    /// <param name="region">The AWS region of the service.</param>
+    /// <param name="contentHeaders">The headers of the request's content, if the signature covers them.</param>
+    public static void Sign(
+        HttpRequestMessage request,
+        byte[] body,
+        AwsKeys keys,
+        string service,
+        string region,
+        HttpContentHeaders? contentHeaders = null
+    )
+    {
+        var now = DateTime.UtcNow;
+        var payloadHash = CalculateHash(body);
+
+        request.Headers.TryAddWithoutValidation("Host", request.RequestUri!.Host);
+        request.Headers.TryAddWithoutValidation("x-amz-date", ToAmzDate(now));
+        request.Headers.TryAddWithoutValidation("x-amz-content-sha256", payloadHash);
+        if (keys.SessionToken != null)
+        {
+            request.Headers.TryAddWithoutValidation("x-amz-security-token", keys.SessionToken);
+        }
+
+        var authHeader = GetAuthorizationHeader(
+            new SigningRequest
+            {
+                Service = service,
+                Region = region,
+                HttpMethod = request.Method.ToString(),
+                Uri = request.RequestUri!,
+                Now = now,
+                // The trace-context headers stay unsigned: an HTTP instrumentation may
+                // replace them after signing.
+                Headers = TraceContextHeaders
+                    .Signed(request.Headers.Concat(contentHeaders?.AsEnumerable() ?? []))
+                    // User-Agent stays unsigned: .NET joins its values with a space, not ", ".
+                    .Where(e => !e.Key.Equals("User-Agent", StringComparison.OrdinalIgnoreCase))
+                    .ToDictionary(
+                        e => e.Key,
+                        e => string.Join(", ", e.Value),
+                        StringComparer.InvariantCultureIgnoreCase
+                    ),
+                PayloadHash = payloadHash,
+                AwsAccessKey = keys.AccessKey,
+                AwsSecretKey = keys.SecretKey,
+            }
+        );
+        request.Headers.TryAddWithoutValidation("Authorization", authHeader);
+    }
+
     /// <summary>
     /// Computes the AWS SigV4 Authorization header value.
     /// </summary>
-    public static string GetAuthorizationHeader(MantleSigningRequest request)
+    public static string GetAuthorizationHeader(SigningRequest request)
     {
         const string Algorithm = "AWS4-HMAC-SHA256";
 
@@ -226,16 +285,18 @@ internal static class MantleAwsSigner
         return hmac.ComputeHash(Encoding.UTF8.GetBytes(data));
     }
 
-    public static string CalculateHash(string data)
+    public static string CalculateHash(string data) => CalculateHash(Encoding.UTF8.GetBytes(data));
+
+    static string CalculateHash(byte[] data)
     {
 #if NET9_0_OR_GREATER
-        return Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(data)));
+        return Convert.ToHexStringLower(SHA256.HashData(data));
 #elif NET
-        var hash = SHA256.HashData(Encoding.UTF8.GetBytes(data));
+        var hash = SHA256.HashData(data);
         return BitConverter.ToString(hash).Replace("-", "").ToLowerInvariant();
 #else
         using SHA256 sha256 = SHA256.Create();
-        var hash = sha256.ComputeHash(Encoding.UTF8.GetBytes(data));
+        var hash = sha256.ComputeHash(data);
         return BitConverter.ToString(hash).Replace("-", "").ToLowerInvariant();
 #endif
     }
