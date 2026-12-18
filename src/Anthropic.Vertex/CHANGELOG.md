@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.0](https://github.com/anthropics/anthropic-sdk-csharp/compare/Vertex-v1.0.7...Vertex-v1.1.0) (2026-12-18)
+
+### Features
+
+* **vertex:** support token counting on the Vertex AI client
+
 ## [1.0.7](https://github.com/anthropics/anthropic-sdk-csharp/compare/Vertex-v1.0.6...Vertex-v1.0.7) (2026-12-10)
 
 ### Bug Fixes

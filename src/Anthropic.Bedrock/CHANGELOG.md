@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.1](https://github.com/anthropics/anthropic-sdk-csharp/compare/Bedrock-v1.2.0...Bedrock-v1.2.1) (2026-12-18)
+
+### Chores
+
+* **internal:** refuse unknown message endpoints on cloud platform clients
+
 ## [1.2.0](https://github.com/anthropics/anthropic-sdk-csharp/compare/Bedrock-v1.1.4...Bedrock-v1.2.0) (2026-12-16)
 
 ### Features

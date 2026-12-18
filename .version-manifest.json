@@ -1,8 +1,8 @@
 {
-  "src/Anthropic": "13.22.0",
+  "src/Anthropic": "13.23.0",
   "src/Anthropic.Foundry": "1.0.2",
-  "src/Anthropic.Bedrock": "1.2.0",
-  "src/Anthropic.Vertex": "1.0.7",
+  "src/Anthropic.Bedrock": "1.2.1",
+  "src/Anthropic.Vertex": "1.1.0",
   "src/Anthropic.Aws": "1.0.5",
   "src/Anthropic.GoogleCloud": "1.0.6",
   "src/Anthropic.Mcp": "1.0.2"
