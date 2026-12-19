@@ -3,6 +3,7 @@ using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -176,9 +177,11 @@ public static class MultipartJsonSerializer
         }
     }
 
+#pragma warning disable IDE0028 // The collection expression it asks for does not compile on netstandard2.0.
     static readonly ThreadLocal<
-        Dictionary<JsonSerializerOptions, JsonSerializerOptions>
-    > MultipartSerializerOptionsCache = new(() => []);
+        ConditionalWeakTable<JsonSerializerOptions, JsonSerializerOptions>
+    > MultipartSerializerOptionsCache = new(() => new());
+#pragma warning restore IDE0028
 
     static readonly JsonSerializerOptions DefaultMultipartSerializerOptions =
         MultipartSerializerOptions(new());
@@ -195,7 +198,7 @@ public static class MultipartJsonSerializer
             multipartOptions = new(options);
             multipartOptions.Converters.Add(new BinaryContentConverter());
             multipartOptions.Converters.Add(new MultipartJsonElementConverter());
-            MultipartSerializerOptionsCache.Value![options] = multipartOptions;
+            MultipartSerializerOptionsCache.Value!.Add(options, multipartOptions);
         }
 
         return multipartOptions;
