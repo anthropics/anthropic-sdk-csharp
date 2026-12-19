@@ -131,6 +131,7 @@ public enum Category
 
     /// <summary>
     /// The request may involve work that could speed up frontier AI development.
+    /// Adjacent AI research work can also trigger this category.
     /// </summary>
     FrontierLlm = 2,
 
