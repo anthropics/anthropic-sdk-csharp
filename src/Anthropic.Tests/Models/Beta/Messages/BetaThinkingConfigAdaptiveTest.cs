@@ -160,6 +160,7 @@ public class DisplayTest : TestBase
     [InlineData(Display.Summarized)]
     [InlineData(Display.Omitted)]
     [InlineData(Display.Updates)]
+    [InlineData(Display.Titles)]
     public void Validation_Works(Display rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -183,6 +184,7 @@ public class DisplayTest : TestBase
     [InlineData(Display.Summarized, 0, "summarized")]
     [InlineData(Display.Omitted, 1, "omitted")]
     [InlineData(Display.Updates, 2, "updates")]
+    [InlineData(Display.Titles, 1591118090, "titles")]
     public void EnumMemberSerializationRoundtrip_Works(
         Display rawValue,
         int number,

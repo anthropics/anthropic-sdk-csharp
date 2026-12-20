@@ -24,7 +24,7 @@ public class BetaManagedAgentsBedrockSessionThreadTest : TestBase
                 McpServers = [],
                 Model = new()
                 {
-                    ID = BetaManagedAgentsModel.ClaudeFable5_2,
+                    ID = BetaManagedAgentsModel.ClaudeOpus5_6,
                     Effort = new BetaManagedAgentsEffortLow(),
                     InferenceGeo = "inference_geo",
                     Speed = Speed.Standard,
@@ -80,7 +80,7 @@ public class BetaManagedAgentsBedrockSessionThreadTest : TestBase
                 McpServers = [],
                 Model = new()
                 {
-                    ID = BetaManagedAgentsModel.ClaudeFable5_2,
+                    ID = BetaManagedAgentsModel.ClaudeOpus5_6,
                     Effort = new BetaManagedAgentsEffortLow(),
                     InferenceGeo = "inference_geo",
                     Speed = Speed.Standard,
@@ -152,7 +152,7 @@ public class BetaManagedAgentsBedrockSessionThreadTest : TestBase
                 McpServers = [],
                 Model = new()
                 {
-                    ID = BetaManagedAgentsModel.ClaudeFable5_2,
+                    ID = BetaManagedAgentsModel.ClaudeOpus5_6,
                     Effort = new BetaManagedAgentsEffortLow(),
                     InferenceGeo = "inference_geo",
                     Speed = Speed.Standard,
@@ -221,7 +221,7 @@ public class BetaManagedAgentsBedrockSessionThreadTest : TestBase
                 McpServers = [],
                 Model = new()
                 {
-                    ID = BetaManagedAgentsModel.ClaudeFable5_2,
+                    ID = BetaManagedAgentsModel.ClaudeOpus5_6,
                     Effort = new BetaManagedAgentsEffortLow(),
                     InferenceGeo = "inference_geo",
                     Speed = Speed.Standard,
@@ -284,7 +284,7 @@ public class BetaManagedAgentsBedrockSessionThreadTest : TestBase
                 McpServers = [],
                 Model = new()
                 {
-                    ID = BetaManagedAgentsModel.ClaudeFable5_2,
+                    ID = BetaManagedAgentsModel.ClaudeOpus5_6,
                     Effort = new BetaManagedAgentsEffortLow(),
                     InferenceGeo = "inference_geo",
                     Speed = Speed.Standard,
@@ -356,7 +356,7 @@ public class BetaManagedAgentsBedrockSessionThreadTest : TestBase
                 McpServers = [],
                 Model = new()
                 {
-                    ID = BetaManagedAgentsModel.ClaudeFable5_2,
+                    ID = BetaManagedAgentsModel.ClaudeOpus5_6,
                     Effort = new BetaManagedAgentsEffortLow(),
                     InferenceGeo = "inference_geo",
                     Speed = Speed.Standard,
@@ -419,7 +419,7 @@ public class BetaManagedAgentsBedrockSessionThreadTest : TestBase
                 McpServers = [],
                 Model = new()
                 {
-                    ID = BetaManagedAgentsModel.ClaudeFable5_2,
+                    ID = BetaManagedAgentsModel.ClaudeOpus5_6,
                     Effort = new BetaManagedAgentsEffortLow(),
                     InferenceGeo = "inference_geo",
                     Speed = Speed.Standard,

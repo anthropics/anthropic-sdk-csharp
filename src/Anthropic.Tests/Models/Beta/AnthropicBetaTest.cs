@@ -62,6 +62,7 @@ public class AnthropicBetaTest : TestBase
     [InlineData(AnthropicBeta.GoogleManagedDataControls2026_09_01)]
     [InlineData(AnthropicBeta.McpClient2026_11_21)]
     [InlineData(AnthropicBeta.PlatformEfsAttestation2026_11_05)]
+    [InlineData(AnthropicBeta.ThinkingDisplayTitles2026_12_01)]
     [InlineData(AnthropicBeta.UserProfilesBilling2026_10_01)]
     public void Validation_Works(AnthropicBeta rawValue)
     {
@@ -184,6 +185,11 @@ public class AnthropicBetaTest : TestBase
         AnthropicBeta.PlatformEfsAttestation2026_11_05,
         937348647,
         "platform-efs-attestation-2026-11-05"
+    )]
+    [InlineData(
+        AnthropicBeta.ThinkingDisplayTitles2026_12_01,
+        624280058,
+        "thinking-display-titles-2026-12-01"
     )]
     [InlineData(
         AnthropicBeta.UserProfilesBilling2026_10_01,

@@ -12,13 +12,13 @@ public class BetaFallbackBlockParamTest : TestBase
     {
         var model = new BetaFallbackBlockParam
         {
-            From = new(Model.ClaudeFable5_2),
-            To = new(Model.ClaudeFable5_2),
+            From = new(Model.ClaudeOpus5_6),
+            To = new(Model.ClaudeOpus5_6),
             Trigger = JsonSerializer.Deserialize<JsonElement>("{}"),
         };
 
-        BetaFallbackInfoParam expectedFrom = new(Model.ClaudeFable5_2);
-        BetaFallbackInfoParam expectedTo = new(Model.ClaudeFable5_2);
+        BetaFallbackInfoParam expectedFrom = new(Model.ClaudeOpus5_6);
+        BetaFallbackInfoParam expectedTo = new(Model.ClaudeOpus5_6);
         JsonElement expectedType = JsonSerializer.SerializeToElement("fallback");
         JsonElement expectedTrigger = JsonSerializer.Deserialize<JsonElement>("{}");
 
@@ -34,8 +34,8 @@ public class BetaFallbackBlockParamTest : TestBase
     {
         var model = new BetaFallbackBlockParam
         {
-            From = new(Model.ClaudeFable5_2),
-            To = new(Model.ClaudeFable5_2),
+            From = new(Model.ClaudeOpus5_6),
+            To = new(Model.ClaudeOpus5_6),
             Trigger = JsonSerializer.Deserialize<JsonElement>("{}"),
         };
 
@@ -53,8 +53,8 @@ public class BetaFallbackBlockParamTest : TestBase
     {
         var model = new BetaFallbackBlockParam
         {
-            From = new(Model.ClaudeFable5_2),
-            To = new(Model.ClaudeFable5_2),
+            From = new(Model.ClaudeOpus5_6),
+            To = new(Model.ClaudeOpus5_6),
             Trigger = JsonSerializer.Deserialize<JsonElement>("{}"),
         };
 
@@ -65,8 +65,8 @@ public class BetaFallbackBlockParamTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        BetaFallbackInfoParam expectedFrom = new(Model.ClaudeFable5_2);
-        BetaFallbackInfoParam expectedTo = new(Model.ClaudeFable5_2);
+        BetaFallbackInfoParam expectedFrom = new(Model.ClaudeOpus5_6);
+        BetaFallbackInfoParam expectedTo = new(Model.ClaudeOpus5_6);
         JsonElement expectedType = JsonSerializer.SerializeToElement("fallback");
         JsonElement expectedTrigger = JsonSerializer.Deserialize<JsonElement>("{}");
 
@@ -82,8 +82,8 @@ public class BetaFallbackBlockParamTest : TestBase
     {
         var model = new BetaFallbackBlockParam
         {
-            From = new(Model.ClaudeFable5_2),
-            To = new(Model.ClaudeFable5_2),
+            From = new(Model.ClaudeOpus5_6),
+            To = new(Model.ClaudeOpus5_6),
             Trigger = JsonSerializer.Deserialize<JsonElement>("{}"),
         };
 
@@ -95,8 +95,8 @@ public class BetaFallbackBlockParamTest : TestBase
     {
         var model = new BetaFallbackBlockParam
         {
-            From = new(Model.ClaudeFable5_2),
-            To = new(Model.ClaudeFable5_2),
+            From = new(Model.ClaudeOpus5_6),
+            To = new(Model.ClaudeOpus5_6),
         };
 
         Assert.Null(model.Trigger);
@@ -108,8 +108,8 @@ public class BetaFallbackBlockParamTest : TestBase
     {
         var model = new BetaFallbackBlockParam
         {
-            From = new(Model.ClaudeFable5_2),
-            To = new(Model.ClaudeFable5_2),
+            From = new(Model.ClaudeOpus5_6),
+            To = new(Model.ClaudeOpus5_6),
         };
 
         model.Validate();
@@ -120,8 +120,8 @@ public class BetaFallbackBlockParamTest : TestBase
     {
         var model = new BetaFallbackBlockParam
         {
-            From = new(Model.ClaudeFable5_2),
-            To = new(Model.ClaudeFable5_2),
+            From = new(Model.ClaudeOpus5_6),
+            To = new(Model.ClaudeOpus5_6),
 
             // Null should be interpreted as omitted for these properties
             Trigger = null,
@@ -136,8 +136,8 @@ public class BetaFallbackBlockParamTest : TestBase
     {
         var model = new BetaFallbackBlockParam
         {
-            From = new(Model.ClaudeFable5_2),
-            To = new(Model.ClaudeFable5_2),
+            From = new(Model.ClaudeOpus5_6),
+            To = new(Model.ClaudeOpus5_6),
             Trigger = JsonSerializer.Deserialize<JsonElement>("{}"),
         } with
         {
@@ -154,8 +154,8 @@ public class BetaFallbackBlockParamTest : TestBase
     {
         var model = new BetaFallbackBlockParam
         {
-            From = new(Model.ClaudeFable5_2),
-            To = new(Model.ClaudeFable5_2),
+            From = new(Model.ClaudeOpus5_6),
+            To = new(Model.ClaudeOpus5_6),
 
             // Null should be interpreted as omitted for these properties
             Trigger = null,
@@ -169,8 +169,8 @@ public class BetaFallbackBlockParamTest : TestBase
     {
         var model = new BetaFallbackBlockParam
         {
-            From = new(Model.ClaudeFable5_2),
-            To = new(Model.ClaudeFable5_2),
+            From = new(Model.ClaudeOpus5_6),
+            To = new(Model.ClaudeOpus5_6),
             Trigger = JsonSerializer.Deserialize<JsonElement>("{}"),
         };
 

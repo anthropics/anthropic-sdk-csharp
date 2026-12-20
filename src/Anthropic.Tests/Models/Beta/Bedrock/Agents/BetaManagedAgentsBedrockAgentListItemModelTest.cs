@@ -12,10 +12,10 @@ public class BetaManagedAgentsBedrockAgentListItemModelTest : TestBase
     {
         var model = new BetaManagedAgentsBedrockAgentListItemModel
         {
-            ID = BetaManagedAgentsModel.ClaudeFable5_2,
+            ID = BetaManagedAgentsModel.ClaudeOpus5_6,
         };
 
-        ApiEnum<string, BetaManagedAgentsModel> expectedID = BetaManagedAgentsModel.ClaudeFable5_2;
+        ApiEnum<string, BetaManagedAgentsModel> expectedID = BetaManagedAgentsModel.ClaudeOpus5_6;
 
         Assert.Equal(expectedID, model.ID);
     }
@@ -25,7 +25,7 @@ public class BetaManagedAgentsBedrockAgentListItemModelTest : TestBase
     {
         var model = new BetaManagedAgentsBedrockAgentListItemModel
         {
-            ID = BetaManagedAgentsModel.ClaudeFable5_2,
+            ID = BetaManagedAgentsModel.ClaudeOpus5_6,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -42,7 +42,7 @@ public class BetaManagedAgentsBedrockAgentListItemModelTest : TestBase
     {
         var model = new BetaManagedAgentsBedrockAgentListItemModel
         {
-            ID = BetaManagedAgentsModel.ClaudeFable5_2,
+            ID = BetaManagedAgentsModel.ClaudeOpus5_6,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -52,7 +52,7 @@ public class BetaManagedAgentsBedrockAgentListItemModelTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        ApiEnum<string, BetaManagedAgentsModel> expectedID = BetaManagedAgentsModel.ClaudeFable5_2;
+        ApiEnum<string, BetaManagedAgentsModel> expectedID = BetaManagedAgentsModel.ClaudeOpus5_6;
 
         Assert.Equal(expectedID, deserialized.ID);
     }
@@ -62,7 +62,7 @@ public class BetaManagedAgentsBedrockAgentListItemModelTest : TestBase
     {
         var model = new BetaManagedAgentsBedrockAgentListItemModel
         {
-            ID = BetaManagedAgentsModel.ClaudeFable5_2,
+            ID = BetaManagedAgentsModel.ClaudeOpus5_6,
         };
 
         model.Validate();
@@ -73,7 +73,7 @@ public class BetaManagedAgentsBedrockAgentListItemModelTest : TestBase
     {
         var model = new BetaManagedAgentsBedrockAgentListItemModel
         {
-            ID = BetaManagedAgentsModel.ClaudeFable5_2,
+            ID = BetaManagedAgentsModel.ClaudeOpus5_6,
         };
 
         BetaManagedAgentsBedrockAgentListItemModel copied = new(model);

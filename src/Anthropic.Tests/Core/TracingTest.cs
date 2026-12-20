@@ -215,7 +215,7 @@ public sealed class TracingTest : IDisposable
                 {
                     MaxTokens = 1024,
                     Messages = [new UserMessageParam("Hello, Claude")],
-                    Model = Model.ClaudeOpus5_5,
+                    Model = Model.ClaudeOpus5_6,
                 },
                 TestContext.Current.CancellationToken
             )

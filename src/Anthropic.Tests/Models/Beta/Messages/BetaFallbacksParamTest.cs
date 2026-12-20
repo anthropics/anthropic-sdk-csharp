@@ -16,7 +16,7 @@ public class BetaFallbacksParamTest : TestBase
             [
                 new BetaFallbackParam()
                 {
-                    Model = Messages::Model.ClaudeFable5_2,
+                    Model = Messages::Model.ClaudeOpus5_6,
                     MaxTokens = 0,
                     OutputConfig = new()
                     {
@@ -60,7 +60,7 @@ public class BetaFallbacksParamTest : TestBase
             [
                 new BetaFallbackParam()
                 {
-                    Model = Messages::Model.ClaudeFable5_2,
+                    Model = Messages::Model.ClaudeOpus5_6,
                     MaxTokens = 0,
                     OutputConfig = new()
                     {

@@ -15,6 +15,7 @@ public class StopReasonTest : TestBase
     [InlineData(StopReason.PauseTurn)]
     [InlineData(StopReason.Refusal)]
     [InlineData(StopReason.ModelContextWindowExceeded)]
+    [InlineData(StopReason.SchemaEnforcementFailed)]
     public void Validation_Works(StopReason rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -42,6 +43,7 @@ public class StopReasonTest : TestBase
     [InlineData(StopReason.PauseTurn, 4, "pause_turn")]
     [InlineData(StopReason.Refusal, 5, "refusal")]
     [InlineData(StopReason.ModelContextWindowExceeded, 6, "model_context_window_exceeded")]
+    [InlineData(StopReason.SchemaEnforcementFailed, 938449583, "schema_enforcement_failed")]
     public void EnumMemberSerializationRoundtrip_Works(
         StopReason rawValue,
         int number,

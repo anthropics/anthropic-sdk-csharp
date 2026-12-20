@@ -1245,7 +1245,7 @@ public class RetriesTest : TestBase
             {
                 MaxTokens = 1024,
                 Messages = [new UserMessageParam("Hello, Claude")],
-                Model = Model.ClaudeOpus5_5,
+                Model = Model.ClaudeOpus5_6,
             },
             TestContext.Current.CancellationToken
         );
@@ -1293,7 +1293,7 @@ public class RetriesTest : TestBase
                 {
                     MaxTokens = 1024,
                     Messages = [new UserMessageParam("Hello, Claude")],
-                    Model = Model.ClaudeOpus5_5,
+                    Model = Model.ClaudeOpus5_6,
                 },
                 TestContext.Current.CancellationToken
             )
@@ -1335,7 +1335,7 @@ public class RetriesTest : TestBase
                 {
                     MaxTokens = 1024,
                     Messages = [new UserMessageParam("Hello, Claude")],
-                    Model = Model.ClaudeOpus5_5,
+                    Model = Model.ClaudeOpus5_6,
                 },
                 TestContext.Current.CancellationToken
             )
@@ -1374,7 +1374,7 @@ public class RetriesTest : TestBase
                 {
                     MaxTokens = 1024,
                     Messages = [new UserMessageParam("Hello, Claude")],
-                    Model = Model.ClaudeOpus5_5,
+                    Model = Model.ClaudeOpus5_6,
                 },
                 TestContext.Current.CancellationToken
             )
@@ -1422,7 +1422,7 @@ public class RetriesTest : TestBase
                 {
                     MaxTokens = 1024,
                     Messages = [new UserMessageParam("Hello, Claude")],
-                    Model = Model.ClaudeOpus5_5,
+                    Model = Model.ClaudeOpus5_6,
                 },
                 cts.Token
             )
@@ -1462,7 +1462,7 @@ public class RetriesTest : TestBase
                 {
                     MaxTokens = 1024,
                     Messages = [new UserMessageParam("Hello, Claude")],
-                    Model = Model.ClaudeOpus5_5,
+                    Model = Model.ClaudeOpus5_6,
                 },
                 TestContext.Current.CancellationToken
             )
@@ -1496,7 +1496,7 @@ public class RetriesTest : TestBase
                 {
                     MaxTokens = 1024,
                     Messages = [new UserMessageParam("Hello, Claude")],
-                    Model = Model.ClaudeOpus5_5,
+                    Model = Model.ClaudeOpus5_6,
                 },
                 TestContext.Current.CancellationToken
             )
@@ -1535,7 +1535,7 @@ public class RetriesTest : TestBase
             {
                 MaxTokens = 1024,
                 Messages = [new UserMessageParam("Hello, Claude")],
-                Model = Model.ClaudeOpus5_5,
+                Model = Model.ClaudeOpus5_6,
             },
             TestContext.Current.CancellationToken
         );
@@ -1656,7 +1656,7 @@ public class RetriesTest : TestBase
                     {
                         MaxTokens = 1024,
                         Messages = [new UserMessageParam("Hello, Claude")],
-                        Model = Model.ClaudeOpus5_5,
+                        Model = Model.ClaudeOpus5_6,
                     },
                     TestContext.Current.CancellationToken
                 )

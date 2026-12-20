@@ -30,7 +30,7 @@ MessageCreateParams parameters = new()
 {
     MaxTokens = 1024,
     Messages = [new UserMessageParam("Hello, Claude")],
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
 };
 
 var message = await client.Messages.Create(parameters);

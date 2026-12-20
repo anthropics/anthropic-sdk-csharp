@@ -16,6 +16,7 @@ public enum BetaStopReason
     Compaction = 5,
     Refusal = 6,
     ModelContextWindowExceeded = 7,
+    SchemaEnforcementFailed = 938449583,
 }
 
 sealed class BetaStopReasonConverter : JsonConverter<BetaStopReason>
@@ -36,6 +37,7 @@ sealed class BetaStopReasonConverter : JsonConverter<BetaStopReason>
             "compaction" => BetaStopReason.Compaction,
             "refusal" => BetaStopReason.Refusal,
             "model_context_window_exceeded" => BetaStopReason.ModelContextWindowExceeded,
+            "schema_enforcement_failed" => BetaStopReason.SchemaEnforcementFailed,
             _ => (BetaStopReason)(-1),
         };
     }
@@ -58,6 +60,7 @@ sealed class BetaStopReasonConverter : JsonConverter<BetaStopReason>
                 BetaStopReason.Compaction => "compaction",
                 BetaStopReason.Refusal => "refusal",
                 BetaStopReason.ModelContextWindowExceeded => "model_context_window_exceeded",
+                BetaStopReason.SchemaEnforcementFailed => "schema_enforcement_failed",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

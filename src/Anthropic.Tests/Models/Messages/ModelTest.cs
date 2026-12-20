@@ -8,6 +8,8 @@ namespace Anthropic.Tests.Models.Messages;
 public class ModelTest : TestBase
 {
     [Theory]
+    [InlineData(Model.ClaudeOpus5_6)]
+    [InlineData(Model.ClaudeSonnet5_6)]
     [InlineData(Model.ClaudeFable5_2)]
     [InlineData(Model.ClaudeMythos5_2)]
     [InlineData(Model.ClaudeHaiku5_5)]
@@ -47,6 +49,8 @@ public class ModelTest : TestBase
     }
 
     [Theory]
+    [InlineData(Model.ClaudeOpus5_6, 1180143807, "claude-opus-5-6")]
+    [InlineData(Model.ClaudeSonnet5_6, 780274411, "claude-sonnet-5-6")]
     [InlineData(Model.ClaudeFable5_2, 0, "claude-fable-5-2")]
     [InlineData(Model.ClaudeMythos5_2, 1, "claude-mythos-5-2")]
     [InlineData(Model.ClaudeHaiku5_5, 2, "claude-haiku-5-5")]
