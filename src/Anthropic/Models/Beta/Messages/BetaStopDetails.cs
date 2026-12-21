@@ -35,6 +35,8 @@ public record class BetaStopDetails : ModelBase
                 BetaCompactionStopDetails _ => BetaStopDetailsType.Compaction,
                 BetaModelContextWindowExceededStopDetails _ =>
                     BetaStopDetailsType.ModelContextWindowExceeded,
+                BetaSchemaEnforcementFailedStopDetails _ =>
+                    BetaStopDetailsType.SchemaEnforcementFailed,
                 _ => WrappedJsonSerializer.GetNotNullClassProperty<
                     ApiEnum<string, BetaStopDetailsType>
                 >(this.Json, "type"),
@@ -92,6 +94,15 @@ public record class BetaStopDetails : ModelBase
 
     public BetaStopDetails(
         BetaModelContextWindowExceededStopDetails value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public BetaStopDetails(
+        BetaSchemaEnforcementFailedStopDetails value,
         JsonElement? element = null
     )
     {
@@ -296,6 +307,29 @@ public record class BetaStopDetails : ModelBase
     }
 
     /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaSchemaEnforcementFailedStopDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickSchemaEnforcementFailed(out var value)) {
+    ///     // `value` is of type `BetaSchemaEnforcementFailedStopDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickSchemaEnforcementFailed(
+        [NotNullWhen(true)] out BetaSchemaEnforcementFailedStopDetails? value
+    )
+    {
+        value = this.Value as BetaSchemaEnforcementFailedStopDetails;
+        return value != null;
+    }
+
+    /// <summary>
     /// Calls the function parameter corresponding to the variant the instance was constructed with.
     ///
     /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
@@ -317,7 +351,8 @@ public record class BetaStopDetails : ModelBase
     ///     (BetaToolUseStopDetails value) =&gt; {...},
     ///     (BetaStopSequenceStopDetails value) =&gt; {...},
     ///     (BetaCompactionStopDetails value) =&gt; {...},
-    ///     (BetaModelContextWindowExceededStopDetails value) =&gt; {...}
+    ///     (BetaModelContextWindowExceededStopDetails value) =&gt; {...},
+    ///     (BetaSchemaEnforcementFailedStopDetails value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -331,7 +366,8 @@ public record class BetaStopDetails : ModelBase
         System::Action<BetaToolUseStopDetails> toolUse,
         System::Action<BetaStopSequenceStopDetails> sequence,
         System::Action<BetaCompactionStopDetails> compaction,
-        System::Action<BetaModelContextWindowExceededStopDetails> modelContextWindowExceeded
+        System::Action<BetaModelContextWindowExceededStopDetails> modelContextWindowExceeded,
+        System::Action<BetaSchemaEnforcementFailedStopDetails> schemaEnforcementFailed
     )
     {
         switch (this.Value)
@@ -363,6 +399,9 @@ public record class BetaStopDetails : ModelBase
             case BetaModelContextWindowExceededStopDetails value:
                 modelContextWindowExceeded(value);
                 break;
+            case BetaSchemaEnforcementFailedStopDetails value:
+                schemaEnforcementFailed(value);
+                break;
             default:
                 throw new AnthropicInvalidDataException(
                     "Data did not match any variant of BetaStopDetails"
@@ -393,7 +432,8 @@ public record class BetaStopDetails : ModelBase
     ///     (BetaToolUseStopDetails value) =&gt; {...},
     ///     (BetaStopSequenceStopDetails value) =&gt; {...},
     ///     (BetaCompactionStopDetails value) =&gt; {...},
-    ///     (BetaModelContextWindowExceededStopDetails value) =&gt; {...}
+    ///     (BetaModelContextWindowExceededStopDetails value) =&gt; {...},
+    ///     (BetaSchemaEnforcementFailedStopDetails value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -407,7 +447,8 @@ public record class BetaStopDetails : ModelBase
         System::Func<BetaToolUseStopDetails, T> toolUse,
         System::Func<BetaStopSequenceStopDetails, T> sequence,
         System::Func<BetaCompactionStopDetails, T> compaction,
-        System::Func<BetaModelContextWindowExceededStopDetails, T> modelContextWindowExceeded
+        System::Func<BetaModelContextWindowExceededStopDetails, T> modelContextWindowExceeded,
+        System::Func<BetaSchemaEnforcementFailedStopDetails, T> schemaEnforcementFailed
     )
     {
         return this.Value switch
@@ -421,6 +462,7 @@ public record class BetaStopDetails : ModelBase
             BetaStopSequenceStopDetails value => sequence(value),
             BetaCompactionStopDetails value => compaction(value),
             BetaModelContextWindowExceededStopDetails value => modelContextWindowExceeded(value),
+            BetaSchemaEnforcementFailedStopDetails value => schemaEnforcementFailed(value),
             _ => throw new AnthropicInvalidDataException(
                 "Data did not match any variant of BetaStopDetails"
             ),
@@ -449,6 +491,9 @@ public record class BetaStopDetails : ModelBase
         BetaModelContextWindowExceededStopDetails value
     ) => new(value);
 
+    public static implicit operator BetaStopDetails(BetaSchemaEnforcementFailedStopDetails value) =>
+        new(value);
+
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
     /// (based on its own <c>Validate</c> method).
@@ -476,7 +521,8 @@ public record class BetaStopDetails : ModelBase
             (toolUse) => toolUse.Validate(),
             (sequence) => sequence.Validate(),
             (compaction) => compaction.Validate(),
-            (modelContextWindowExceeded) => modelContextWindowExceeded.Validate()
+            (modelContextWindowExceeded) => modelContextWindowExceeded.Validate(),
+            (schemaEnforcementFailed) => schemaEnforcementFailed.Validate()
         );
     }
 
@@ -514,6 +560,7 @@ public record class BetaStopDetails : ModelBase
             BetaStopSequenceStopDetails _ => 6,
             BetaCompactionStopDetails _ => 7,
             BetaModelContextWindowExceededStopDetails _ => 8,
+            BetaSchemaEnforcementFailedStopDetails _ => 9,
             _ => -1,
         };
     }
@@ -721,6 +768,27 @@ sealed class BetaStopDetailsConverter : JsonConverter<BetaStopDetails>
 
                 return new(element);
             }
+            case "schema_enforcement_failed":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaSchemaEnforcementFailedStopDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
             default:
             {
                 return new BetaStopDetails(element);
@@ -750,6 +818,7 @@ public enum BetaStopDetailsType
     StopSequence = 2038714588,
     Compaction = 1303449302,
     ModelContextWindowExceeded = 1850872432,
+    SchemaEnforcementFailed = 938449583,
 }
 
 sealed class BetaStopDetailsTypeConverter : JsonConverter<BetaStopDetailsType>
@@ -771,6 +840,7 @@ sealed class BetaStopDetailsTypeConverter : JsonConverter<BetaStopDetailsType>
             "stop_sequence" => BetaStopDetailsType.StopSequence,
             "compaction" => BetaStopDetailsType.Compaction,
             "model_context_window_exceeded" => BetaStopDetailsType.ModelContextWindowExceeded,
+            "schema_enforcement_failed" => BetaStopDetailsType.SchemaEnforcementFailed,
             _ => (BetaStopDetailsType)(-1),
         };
     }
@@ -794,6 +864,7 @@ sealed class BetaStopDetailsTypeConverter : JsonConverter<BetaStopDetailsType>
                 BetaStopDetailsType.StopSequence => "stop_sequence",
                 BetaStopDetailsType.Compaction => "compaction",
                 BetaStopDetailsType.ModelContextWindowExceeded => "model_context_window_exceeded",
+                BetaStopDetailsType.SchemaEnforcementFailed => "schema_enforcement_failed",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

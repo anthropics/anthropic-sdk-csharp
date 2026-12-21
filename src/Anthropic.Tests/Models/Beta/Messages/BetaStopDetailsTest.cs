@@ -82,6 +82,13 @@ public class BetaStopDetailsTest : TestBase
     }
 
     [Fact]
+    public void SchemaEnforcementFailedValidationWorks()
+    {
+        BetaStopDetails value = new BetaSchemaEnforcementFailedStopDetails();
+        value.Validate();
+    }
+
+    [Fact]
     public void RefusalSerializationRoundtripWorks()
     {
         BetaStopDetails value = new BetaRefusalStopDetails()
@@ -210,6 +217,19 @@ public class BetaStopDetailsTest : TestBase
     }
 
     [Fact]
+    public void SchemaEnforcementFailedSerializationRoundtripWorks()
+    {
+        BetaStopDetails value = new BetaSchemaEnforcementFailedStopDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<BetaStopDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
     public void RefusalTypeWorks()
     {
         BetaStopDetails value = new BetaRefusalStopDetails()
@@ -284,6 +304,13 @@ public class BetaStopDetailsTest : TestBase
     }
 
     [Fact]
+    public void SchemaEnforcementFailedTypeWorks()
+    {
+        BetaStopDetails value = new BetaSchemaEnforcementFailedStopDetails();
+        Assert.Equal(BetaStopDetailsType.SchemaEnforcementFailed, value.Type.Value());
+    }
+
+    [Fact]
     public void UnknownVariantCommonProperties_Works()
     {
         BetaStopDetails value = new(
@@ -319,6 +346,7 @@ public class BetaStopDetailsTypeTest : TestBase
     [InlineData(BetaStopDetailsType.StopSequence)]
     [InlineData(BetaStopDetailsType.Compaction)]
     [InlineData(BetaStopDetailsType.ModelContextWindowExceeded)]
+    [InlineData(BetaStopDetailsType.SchemaEnforcementFailed)]
     public void Validation_Works(BetaStopDetailsType rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -351,6 +379,11 @@ public class BetaStopDetailsTypeTest : TestBase
         BetaStopDetailsType.ModelContextWindowExceeded,
         1850872432,
         "model_context_window_exceeded"
+    )]
+    [InlineData(
+        BetaStopDetailsType.SchemaEnforcementFailed,
+        938449583,
+        "schema_enforcement_failed"
     )]
     public void EnumMemberSerializationRoundtrip_Works(
         BetaStopDetailsType rawValue,

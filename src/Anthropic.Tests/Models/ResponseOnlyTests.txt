@@ -803,6 +803,7 @@ src/Anthropic.Tests/Models/Beta/Messages/BetaResumptionTokenInvalidErrorDetailsT
 src/Anthropic.Tests/Models/Beta/Messages/BetaResumptionTokenRequiredErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Messages/BetaResumptionTokenUnusableErrorDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Messages/BetaResumptionUnavailableTest.cs
+src/Anthropic.Tests/Models/Beta/Messages/BetaSchemaEnforcementFailedStopDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Messages/BetaServerTimeoutStopDetailsTest.cs
 src/Anthropic.Tests/Models/Beta/Messages/BetaServerToolUsageTest.cs
 src/Anthropic.Tests/Models/Beta/Messages/BetaServerToolUseBlockTest.cs
