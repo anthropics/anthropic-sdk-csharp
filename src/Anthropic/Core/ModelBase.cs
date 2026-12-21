@@ -20,6 +20,8 @@ using Anthropic.Models.Beta.Organization.Analytics.Usage;
 using Anthropic.Models.Beta.Organization.ClaudeCode.ManagedSettings.Configuration;
 using Anthropic.Models.Beta.Organization.ClaudeCode.ManagedSettings.RbacGroups;
 using Anthropic.Models.Beta.Organization.ClaudeTag;
+using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles.Credentials;
+using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles.Domains;
 using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles.Targets;
 using Anthropic.Models.Beta.Organization.ConnectorRequests;
 using Anthropic.Models.Beta.Organization.ConnectorRequests.Requesters;
@@ -1156,6 +1158,11 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, BetaClaudeTagGuestPolicyType>(),
             new ApiEnumConverter<string, BetaClaudeTagReplyModeType>(),
             new ApiEnumConverter<string, BetaClaudeTagSettingSourceType>(),
+            new ApiEnumConverter<string, BetaClaudeTagBundleCredentialAuthType>(),
+            new ApiEnumConverter<string, BetaClaudeTagBundleCredentialAuthParamType>(),
+            new ApiEnumConverter<string, BetaClaudeTagBundleCredentialAuthUpdateType>(),
+            new ApiEnumConverter<string, BetaClaudeTagBundleDomainActionType>(),
+            new ApiEnumConverter<string, BetaClaudeTagBundleDomainMethod>(),
             new ApiEnumConverter<string, BetaClaudeTagBundleTargetType>(),
             new ApiEnumConverter<string, BetaClaudeTagBundleTargetCreateType>(),
             new ApiEnumConverter<string, BedrockAgents::BetaManagedAgentsBedrockAgentToolType>(),

@@ -33,6 +33,10 @@ public interface IBundleService
 
     Bundles::IRepositoryService Repositories { get; }
 
+    Bundles::ICredentialService Credentials { get; }
+
+    Bundles::IDomainService Domains { get; }
+
     Bundles::ITargetService Targets { get; }
 
     /// <summary>
@@ -56,8 +60,9 @@ public interface IBundleService
     );
 
     /// <summary>
-    /// Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and
-    /// Get Bundle Repositories return its Plugins and repositories.
+    /// Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins, Get
+    /// Bundle Repositories, List Bundle Credentials, and List Bundle Domains return its
+    /// Plugins, repositories, credentials (without any secret), and domains.
     /// </summary>
     /// <exception cref="AnthropicBetaApiKeyScopeMissingException"/>
     /// <exception cref="AnthropicBetaClaudeTagWritesNotEnabledException"/>
@@ -135,6 +140,10 @@ public interface IBundleServiceWithRawResponse
     Bundles::IPluginServiceWithRawResponse Plugins { get; }
 
     Bundles::IRepositoryServiceWithRawResponse Repositories { get; }
+
+    Bundles::ICredentialServiceWithRawResponse Credentials { get; }
+
+    Bundles::IDomainServiceWithRawResponse Domains { get; }
 
     Bundles::ITargetServiceWithRawResponse Targets { get; }
 
