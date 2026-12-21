@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.1](https://github.com/anthropics/anthropic-sdk-csharp/compare/Vertex-v1.1.0...Vertex-v1.1.1) (2026-12-21)
+
+### Bug Fixes
+
+* **vertex:** name the unsupported endpoint in the error
+
 ## [1.1.0](https://github.com/anthropics/anthropic-sdk-csharp/compare/Vertex-v1.0.7...Vertex-v1.1.0) (2026-12-18)
 
 ### Features

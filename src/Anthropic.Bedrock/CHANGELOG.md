@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.2](https://github.com/anthropics/anthropic-sdk-csharp/compare/Bedrock-v1.2.1...Bedrock-v1.2.2) (2026-12-21)
+
+### Chores
+
+* **internal:** share the AWS sign-in code between the AWS and Bedrock Mantle clients
+
 ## [1.2.1](https://github.com/anthropics/anthropic-sdk-csharp/compare/Bedrock-v1.2.0...Bedrock-v1.2.1) (2026-12-18)
 
 ### Chores
