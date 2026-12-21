@@ -1362,16 +1362,9 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
-    public void BetaBundleAttachmentNotSupportedValidationWorks()
+    public void BetaBundleLimitExceededValidationWorks()
     {
-        ErrorDetails value = new BetaBundleAttachmentNotSupportedErrorDetails();
-        value.Validate();
-    }
-
-    [Fact]
-    public void BetaBundleOnCallValidationWorks()
-    {
-        ErrorDetails value = new BetaBundleOnCallErrorDetails();
+        ErrorDetails value = new BetaBundleLimitExceededErrorDetails();
         value.Validate();
     }
 
@@ -1390,6 +1383,27 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaRemoteSessionsNotEnabledValidationWorks()
+    {
+        ErrorDetails value = new BetaRemoteSessionsNotEnabledErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaBundleAttachmentNotSupportedValidationWorks()
+    {
+        ErrorDetails value = new BetaBundleAttachmentNotSupportedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaBundleOnCallValidationWorks()
+    {
+        ErrorDetails value = new BetaBundleOnCallErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
     public void BetaPluginLimitExceededValidationWorks()
     {
         ErrorDetails value = new BetaPluginLimitExceededErrorDetails();
@@ -1400,13 +1414,6 @@ public class ErrorDetailsTest : TestBase
     public void BetaPluginNotAvailableValidationWorks()
     {
         ErrorDetails value = new BetaPluginNotAvailableErrorDetails(["string"]);
-        value.Validate();
-    }
-
-    [Fact]
-    public void BetaRemoteSessionsNotEnabledValidationWorks()
-    {
-        ErrorDetails value = new BetaRemoteSessionsNotEnabledErrorDetails();
         value.Validate();
     }
 
@@ -3849,22 +3856,9 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
-    public void BetaBundleAttachmentNotSupportedSerializationRoundtripWorks()
+    public void BetaBundleLimitExceededSerializationRoundtripWorks()
     {
-        ErrorDetails value = new BetaBundleAttachmentNotSupportedErrorDetails();
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
-            element,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void BetaBundleOnCallSerializationRoundtripWorks()
-    {
-        ErrorDetails value = new BetaBundleOnCallErrorDetails();
+        ErrorDetails value = new BetaBundleLimitExceededErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -3901,6 +3895,45 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaRemoteSessionsNotEnabledSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaRemoteSessionsNotEnabledErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaBundleAttachmentNotSupportedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaBundleAttachmentNotSupportedErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaBundleOnCallSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaBundleOnCallErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
     public void BetaPluginLimitExceededSerializationRoundtripWorks()
     {
         ErrorDetails value = new BetaPluginLimitExceededErrorDetails();
@@ -3917,19 +3950,6 @@ public class ErrorDetailsTest : TestBase
     public void BetaPluginNotAvailableSerializationRoundtripWorks()
     {
         ErrorDetails value = new BetaPluginNotAvailableErrorDetails(["string"]);
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
-            element,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void BetaRemoteSessionsNotEnabledSerializationRoundtripWorks()
-    {
-        ErrorDetails value = new BetaRemoteSessionsNotEnabledErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -5438,17 +5458,10 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
-    public void BetaBundleAttachmentNotSupportedErrorCodeWorks()
+    public void BetaBundleLimitExceededErrorCodeWorks()
     {
-        ErrorDetails value = new BetaBundleAttachmentNotSupportedErrorDetails();
-        Assert.Equal(ErrorDetailsErrorCode.BundleAttachmentNotSupported, value.ErrorCode.Value());
-    }
-
-    [Fact]
-    public void BetaBundleOnCallErrorCodeWorks()
-    {
-        ErrorDetails value = new BetaBundleOnCallErrorDetails();
-        Assert.Equal(ErrorDetailsErrorCode.BundleOnCall, value.ErrorCode.Value());
+        ErrorDetails value = new BetaBundleLimitExceededErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.BundleLimitExceeded, value.ErrorCode.Value());
     }
 
     [Fact]
@@ -5466,6 +5479,27 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaRemoteSessionsNotEnabledErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaRemoteSessionsNotEnabledErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.RemoteSessionsNotEnabled, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaBundleAttachmentNotSupportedErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaBundleAttachmentNotSupportedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.BundleAttachmentNotSupported, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaBundleOnCallErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaBundleOnCallErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.BundleOnCall, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void BetaPluginLimitExceededErrorCodeWorks()
     {
         ErrorDetails value = new BetaPluginLimitExceededErrorDetails();
@@ -5477,13 +5511,6 @@ public class ErrorDetailsTest : TestBase
     {
         ErrorDetails value = new BetaPluginNotAvailableErrorDetails(["string"]);
         Assert.Equal(ErrorDetailsErrorCode.PluginNotAvailable, value.ErrorCode.Value());
-    }
-
-    [Fact]
-    public void BetaRemoteSessionsNotEnabledErrorCodeWorks()
-    {
-        ErrorDetails value = new BetaRemoteSessionsNotEnabledErrorDetails();
-        Assert.Equal(ErrorDetailsErrorCode.RemoteSessionsNotEnabled, value.ErrorCode.Value());
     }
 
     [Fact]
@@ -5795,13 +5822,14 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.EnvironmentNotFound)]
     [InlineData(ErrorDetailsErrorCode.SlackChannelSetUpEnvironmentNotFound)]
     [InlineData(ErrorDetailsErrorCode.SlackChannelSetUpSettingsConflict)]
-    [InlineData(ErrorDetailsErrorCode.BundleAttachmentNotSupported)]
-    [InlineData(ErrorDetailsErrorCode.BundleOnCall)]
+    [InlineData(ErrorDetailsErrorCode.BundleLimitExceeded)]
     [InlineData(ErrorDetailsErrorCode.CmekNotRuledOut)]
     [InlineData(ErrorDetailsErrorCode.CmekOperationUnsupported)]
+    [InlineData(ErrorDetailsErrorCode.RemoteSessionsNotEnabled)]
+    [InlineData(ErrorDetailsErrorCode.BundleAttachmentNotSupported)]
+    [InlineData(ErrorDetailsErrorCode.BundleOnCall)]
     [InlineData(ErrorDetailsErrorCode.PluginLimitExceeded)]
     [InlineData(ErrorDetailsErrorCode.PluginNotAvailable)]
-    [InlineData(ErrorDetailsErrorCode.RemoteSessionsNotEnabled)]
     [InlineData(ErrorDetailsErrorCode.RepositoryLimitExceeded)]
     [InlineData(ErrorDetailsErrorCode.RepositoryNotAvailable)]
     [InlineData(ErrorDetailsErrorCode.RepositoryReadOnly)]
@@ -6367,25 +6395,26 @@ public class ErrorDetailsErrorCodeTest : TestBase
         96,
         "slack_channel_set_up_settings_conflict"
     )]
-    [InlineData(
-        ErrorDetailsErrorCode.BundleAttachmentNotSupported,
-        97,
-        "bundle_attachment_not_supported"
-    )]
-    [InlineData(ErrorDetailsErrorCode.BundleOnCall, 98, "bundle_on_call")]
+    [InlineData(ErrorDetailsErrorCode.BundleLimitExceeded, 204297133, "bundle_limit_exceeded")]
     [InlineData(ErrorDetailsErrorCode.CmekNotRuledOut, 2079387732, "cmek_not_ruled_out")]
     [InlineData(
         ErrorDetailsErrorCode.CmekOperationUnsupported,
         621016883,
         "cmek_operation_unsupported"
     )]
-    [InlineData(ErrorDetailsErrorCode.PluginLimitExceeded, 1734397026, "plugin_limit_exceeded")]
-    [InlineData(ErrorDetailsErrorCode.PluginNotAvailable, 544599364, "plugin_not_available")]
     [InlineData(
         ErrorDetailsErrorCode.RemoteSessionsNotEnabled,
         1707623115,
         "remote_sessions_not_enabled"
     )]
+    [InlineData(
+        ErrorDetailsErrorCode.BundleAttachmentNotSupported,
+        97,
+        "bundle_attachment_not_supported"
+    )]
+    [InlineData(ErrorDetailsErrorCode.BundleOnCall, 98, "bundle_on_call")]
+    [InlineData(ErrorDetailsErrorCode.PluginLimitExceeded, 1734397026, "plugin_limit_exceeded")]
+    [InlineData(ErrorDetailsErrorCode.PluginNotAvailable, 544599364, "plugin_not_available")]
     [InlineData(
         ErrorDetailsErrorCode.RepositoryLimitExceeded,
         1155042771,

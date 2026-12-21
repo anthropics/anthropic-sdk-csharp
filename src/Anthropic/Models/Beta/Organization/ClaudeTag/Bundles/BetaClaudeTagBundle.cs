@@ -11,8 +11,9 @@ namespace Anthropic.Models.Beta.Organization.ClaudeTag.Bundles;
 
 /// <summary>
 /// A named set of access that Claude can use in a Slack channel or a Slack workspace:
-/// connectors, Plugins, repositories and credentials. Created and edited in claude.ai;
-/// this API also changes its instructions, Plugins and repositories.
+/// connectors, Plugins, repositories, credentials, and domains. You can create and
+/// edit a Bundle in claude.ai or through this API. You can change its connectors
+/// or delete the Bundle only in claude.ai.
 /// </summary>
 [JsonConverter(typeof(JsonModelConverter<BetaClaudeTagBundle, BetaClaudeTagBundleFromRaw>))]
 public sealed record class BetaClaudeTagBundle : JsonModel
@@ -44,7 +45,7 @@ public sealed record class BetaClaudeTagBundle : JsonModel
     }
 
     /// <summary>
-    /// What the Bundle is for. Null when it has none. Read-only.
+    /// What the Bundle is for. Null when it has none.
     /// </summary>
     public required string? Description
     {
@@ -57,7 +58,7 @@ public sealed record class BetaClaudeTagBundle : JsonModel
     }
 
     /// <summary>
-    /// The Bundle's name. Always set. Read-only.
+    /// The Bundle's name. Always set.
     /// </summary>
     public required string DisplayName
     {

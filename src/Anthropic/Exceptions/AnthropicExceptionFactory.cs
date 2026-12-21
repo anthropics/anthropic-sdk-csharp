@@ -89,6 +89,15 @@ public class AnthropicExceptionFactory
                 WorkspaceID = response?.WorkspaceID,
                 RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
+        [(400, "bundle_limit_exceeded")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaBundleLimitExceededException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
         [(400, "bundle_on_call")] = (statusCode, responseBody, response) =>
             new AnthropicBetaBundleOnCallException()
             {

@@ -360,16 +360,17 @@ public record class ErrorDetails : ModelBase
                     ErrorDetailsErrorCode.SlackChannelSetUpEnvironmentNotFound,
                 BetaSlackChannelSetUpSettingsConflictErrorDetails _ =>
                     ErrorDetailsErrorCode.SlackChannelSetUpSettingsConflict,
-                BetaBundleAttachmentNotSupportedErrorDetails _ =>
-                    ErrorDetailsErrorCode.BundleAttachmentNotSupported,
-                BetaBundleOnCallErrorDetails _ => ErrorDetailsErrorCode.BundleOnCall,
+                BetaBundleLimitExceededErrorDetails _ => ErrorDetailsErrorCode.BundleLimitExceeded,
                 BetaCmekNotRuledOutErrorDetails _ => ErrorDetailsErrorCode.CmekNotRuledOut,
                 BetaCmekOperationUnsupportedErrorDetails _ =>
                     ErrorDetailsErrorCode.CmekOperationUnsupported,
-                BetaPluginLimitExceededErrorDetails _ => ErrorDetailsErrorCode.PluginLimitExceeded,
-                BetaPluginNotAvailableErrorDetails _ => ErrorDetailsErrorCode.PluginNotAvailable,
                 BetaRemoteSessionsNotEnabledErrorDetails _ =>
                     ErrorDetailsErrorCode.RemoteSessionsNotEnabled,
+                BetaBundleAttachmentNotSupportedErrorDetails _ =>
+                    ErrorDetailsErrorCode.BundleAttachmentNotSupported,
+                BetaBundleOnCallErrorDetails _ => ErrorDetailsErrorCode.BundleOnCall,
+                BetaPluginLimitExceededErrorDetails _ => ErrorDetailsErrorCode.PluginLimitExceeded,
+                BetaPluginNotAvailableErrorDetails _ => ErrorDetailsErrorCode.PluginNotAvailable,
                 BetaRepositoryLimitExceededErrorDetails _ =>
                     ErrorDetailsErrorCode.RepositoryLimitExceeded,
                 BetaRepositoryNotAvailableErrorDetails _ =>
@@ -570,13 +571,14 @@ public record class ErrorDetails : ModelBase
                 Environments::BetaEnvironmentNotFoundErrorDetails _ => null,
                 BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => null,
                 BetaSlackChannelSetUpSettingsConflictErrorDetails _ => null,
-                BetaBundleAttachmentNotSupportedErrorDetails _ => null,
-                BetaBundleOnCallErrorDetails _ => null,
+                BetaBundleLimitExceededErrorDetails _ => null,
                 BetaCmekNotRuledOutErrorDetails _ => null,
                 BetaCmekOperationUnsupportedErrorDetails _ => null,
+                BetaRemoteSessionsNotEnabledErrorDetails _ => null,
+                BetaBundleAttachmentNotSupportedErrorDetails _ => null,
+                BetaBundleOnCallErrorDetails _ => null,
                 BetaPluginLimitExceededErrorDetails _ => null,
                 BetaPluginNotAvailableErrorDetails _ => null,
-                BetaRemoteSessionsNotEnabledErrorDetails _ => null,
                 BetaRepositoryLimitExceededErrorDetails _ => null,
                 BetaRepositoryNotAvailableErrorDetails _ => null,
                 BetaRepositoryReadOnlyErrorDetails _ => null,
@@ -776,13 +778,14 @@ public record class ErrorDetails : ModelBase
                 Environments::BetaEnvironmentNotFoundErrorDetails _ => null,
                 BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => null,
                 BetaSlackChannelSetUpSettingsConflictErrorDetails _ => null,
-                BetaBundleAttachmentNotSupportedErrorDetails _ => null,
-                BetaBundleOnCallErrorDetails _ => null,
+                BetaBundleLimitExceededErrorDetails _ => null,
                 BetaCmekNotRuledOutErrorDetails _ => null,
                 BetaCmekOperationUnsupportedErrorDetails _ => null,
+                BetaRemoteSessionsNotEnabledErrorDetails _ => null,
+                BetaBundleAttachmentNotSupportedErrorDetails _ => null,
+                BetaBundleOnCallErrorDetails _ => null,
                 BetaPluginLimitExceededErrorDetails _ => null,
                 BetaPluginNotAvailableErrorDetails _ => null,
-                BetaRemoteSessionsNotEnabledErrorDetails _ => null,
                 BetaRepositoryLimitExceededErrorDetails _ => null,
                 BetaRepositoryNotAvailableErrorDetails _ => null,
                 BetaRepositoryReadOnlyErrorDetails _ => null,
@@ -979,13 +982,14 @@ public record class ErrorDetails : ModelBase
                 Environments::BetaEnvironmentNotFoundErrorDetails _ => null,
                 BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => null,
                 BetaSlackChannelSetUpSettingsConflictErrorDetails _ => null,
-                BetaBundleAttachmentNotSupportedErrorDetails _ => null,
-                BetaBundleOnCallErrorDetails _ => null,
+                BetaBundleLimitExceededErrorDetails _ => null,
                 BetaCmekNotRuledOutErrorDetails _ => null,
                 BetaCmekOperationUnsupportedErrorDetails _ => null,
+                BetaRemoteSessionsNotEnabledErrorDetails _ => null,
+                BetaBundleAttachmentNotSupportedErrorDetails _ => null,
+                BetaBundleOnCallErrorDetails _ => null,
                 BetaPluginLimitExceededErrorDetails _ => null,
                 BetaPluginNotAvailableErrorDetails _ => null,
-                BetaRemoteSessionsNotEnabledErrorDetails _ => null,
                 BetaRepositoryLimitExceededErrorDetails _ => null,
                 BetaRepositoryNotAvailableErrorDetails _ => null,
                 BetaRepositoryReadOnlyErrorDetails _ => null,
@@ -1185,13 +1189,14 @@ public record class ErrorDetails : ModelBase
                 Environments::BetaEnvironmentNotFoundErrorDetails _ => null,
                 BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => null,
                 BetaSlackChannelSetUpSettingsConflictErrorDetails _ => null,
-                BetaBundleAttachmentNotSupportedErrorDetails _ => null,
-                BetaBundleOnCallErrorDetails _ => null,
+                BetaBundleLimitExceededErrorDetails _ => null,
                 BetaCmekNotRuledOutErrorDetails _ => null,
                 BetaCmekOperationUnsupportedErrorDetails _ => null,
+                BetaRemoteSessionsNotEnabledErrorDetails _ => null,
+                BetaBundleAttachmentNotSupportedErrorDetails _ => null,
+                BetaBundleOnCallErrorDetails _ => null,
                 BetaPluginLimitExceededErrorDetails _ => null,
                 BetaPluginNotAvailableErrorDetails _ => null,
-                BetaRemoteSessionsNotEnabledErrorDetails _ => null,
                 BetaRepositoryLimitExceededErrorDetails _ => null,
                 BetaRepositoryNotAvailableErrorDetails _ => null,
                 BetaRepositoryReadOnlyErrorDetails _ => null,
@@ -1388,13 +1393,14 @@ public record class ErrorDetails : ModelBase
                 Environments::BetaEnvironmentNotFoundErrorDetails _ => null,
                 BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails x => x.SlackChannelID,
                 BetaSlackChannelSetUpSettingsConflictErrorDetails x => x.SlackChannelID,
-                BetaBundleAttachmentNotSupportedErrorDetails _ => null,
-                BetaBundleOnCallErrorDetails _ => null,
+                BetaBundleLimitExceededErrorDetails _ => null,
                 BetaCmekNotRuledOutErrorDetails _ => null,
                 BetaCmekOperationUnsupportedErrorDetails _ => null,
+                BetaRemoteSessionsNotEnabledErrorDetails _ => null,
+                BetaBundleAttachmentNotSupportedErrorDetails _ => null,
+                BetaBundleOnCallErrorDetails _ => null,
                 BetaPluginLimitExceededErrorDetails _ => null,
                 BetaPluginNotAvailableErrorDetails _ => null,
-                BetaRemoteSessionsNotEnabledErrorDetails _ => null,
                 BetaRepositoryLimitExceededErrorDetails _ => null,
                 BetaRepositoryNotAvailableErrorDetails _ => null,
                 BetaRepositoryReadOnlyErrorDetails _ => null,
@@ -1594,13 +1600,14 @@ public record class ErrorDetails : ModelBase
                 Environments::BetaEnvironmentNotFoundErrorDetails _ => null,
                 BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => null,
                 BetaSlackChannelSetUpSettingsConflictErrorDetails _ => null,
-                BetaBundleAttachmentNotSupportedErrorDetails _ => null,
-                BetaBundleOnCallErrorDetails _ => null,
+                BetaBundleLimitExceededErrorDetails _ => null,
                 BetaCmekNotRuledOutErrorDetails _ => null,
                 BetaCmekOperationUnsupportedErrorDetails _ => null,
+                BetaRemoteSessionsNotEnabledErrorDetails _ => null,
+                BetaBundleAttachmentNotSupportedErrorDetails _ => null,
+                BetaBundleOnCallErrorDetails _ => null,
                 BetaPluginLimitExceededErrorDetails _ => null,
                 BetaPluginNotAvailableErrorDetails _ => null,
-                BetaRemoteSessionsNotEnabledErrorDetails _ => null,
                 BetaRepositoryLimitExceededErrorDetails _ => null,
                 BetaRepositoryNotAvailableErrorDetails x => x.Repositories,
                 BetaRepositoryReadOnlyErrorDetails x => x.Repositories,
@@ -2925,16 +2932,7 @@ public record class ErrorDetails : ModelBase
         this._element = element;
     }
 
-    public ErrorDetails(
-        BetaBundleAttachmentNotSupportedErrorDetails value,
-        JsonElement? element = null
-    )
-    {
-        this.Value = value;
-        this._element = element;
-    }
-
-    public ErrorDetails(BetaBundleOnCallErrorDetails value, JsonElement? element = null)
+    public ErrorDetails(BetaBundleLimitExceededErrorDetails value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -2952,6 +2950,27 @@ public record class ErrorDetails : ModelBase
         this._element = element;
     }
 
+    public ErrorDetails(BetaRemoteSessionsNotEnabledErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(
+        BetaBundleAttachmentNotSupportedErrorDetails value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaBundleOnCallErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
     public ErrorDetails(BetaPluginLimitExceededErrorDetails value, JsonElement? element = null)
     {
         this.Value = value;
@@ -2959,12 +2978,6 @@ public record class ErrorDetails : ModelBase
     }
 
     public ErrorDetails(BetaPluginNotAvailableErrorDetails value, JsonElement? element = null)
-    {
-        this.Value = value;
-        this._element = element;
-    }
-
-    public ErrorDetails(BetaRemoteSessionsNotEnabledErrorDetails value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -7125,45 +7138,24 @@ public record class ErrorDetails : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="BetaBundleAttachmentNotSupportedErrorDetails"/>.
+    /// type <see cref="BetaBundleLimitExceededErrorDetails"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
-    /// if (instance.TryPickBetaBundleAttachmentNotSupported(out var value)) {
-    ///     // `value` is of type `BetaBundleAttachmentNotSupportedErrorDetails`
+    /// if (instance.TryPickBetaBundleLimitExceeded(out var value)) {
+    ///     // `value` is of type `BetaBundleLimitExceededErrorDetails`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
-    public bool TryPickBetaBundleAttachmentNotSupported(
-        [NotNullWhen(true)] out BetaBundleAttachmentNotSupportedErrorDetails? value
+    public bool TryPickBetaBundleLimitExceeded(
+        [NotNullWhen(true)] out BetaBundleLimitExceededErrorDetails? value
     )
     {
-        value = this.Value as BetaBundleAttachmentNotSupportedErrorDetails;
-        return value != null;
-    }
-
-    /// <summary>
-    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="BetaBundleOnCallErrorDetails"/>.
-    ///
-    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
-    ///
-    /// <example>
-    /// <code>
-    /// if (instance.TryPickBetaBundleOnCall(out var value)) {
-    ///     // `value` is of type `BetaBundleOnCallErrorDetails`
-    ///     Console.WriteLine(value);
-    /// }
-    /// </code>
-    /// </example>
-    /// </summary>
-    public bool TryPickBetaBundleOnCall([NotNullWhen(true)] out BetaBundleOnCallErrorDetails? value)
-    {
-        value = this.Value as BetaBundleOnCallErrorDetails;
+        value = this.Value as BetaBundleLimitExceededErrorDetails;
         return value != null;
     }
 
@@ -7215,6 +7207,73 @@ public record class ErrorDetails : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaRemoteSessionsNotEnabledErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaRemoteSessionsNotEnabled(out var value)) {
+    ///     // `value` is of type `BetaRemoteSessionsNotEnabledErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaRemoteSessionsNotEnabled(
+        [NotNullWhen(true)] out BetaRemoteSessionsNotEnabledErrorDetails? value
+    )
+    {
+        value = this.Value as BetaRemoteSessionsNotEnabledErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaBundleAttachmentNotSupportedErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaBundleAttachmentNotSupported(out var value)) {
+    ///     // `value` is of type `BetaBundleAttachmentNotSupportedErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaBundleAttachmentNotSupported(
+        [NotNullWhen(true)] out BetaBundleAttachmentNotSupportedErrorDetails? value
+    )
+    {
+        value = this.Value as BetaBundleAttachmentNotSupportedErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaBundleOnCallErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaBundleOnCall(out var value)) {
+    ///     // `value` is of type `BetaBundleOnCallErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaBundleOnCall([NotNullWhen(true)] out BetaBundleOnCallErrorDetails? value)
+    {
+        value = this.Value as BetaBundleOnCallErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
     /// type <see cref="BetaPluginLimitExceededErrorDetails"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
@@ -7256,29 +7315,6 @@ public record class ErrorDetails : ModelBase
     )
     {
         value = this.Value as BetaPluginNotAvailableErrorDetails;
-        return value != null;
-    }
-
-    /// <summary>
-    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="BetaRemoteSessionsNotEnabledErrorDetails"/>.
-    ///
-    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
-    ///
-    /// <example>
-    /// <code>
-    /// if (instance.TryPickBetaRemoteSessionsNotEnabled(out var value)) {
-    ///     // `value` is of type `BetaRemoteSessionsNotEnabledErrorDetails`
-    ///     Console.WriteLine(value);
-    /// }
-    /// </code>
-    /// </example>
-    /// </summary>
-    public bool TryPickBetaRemoteSessionsNotEnabled(
-        [NotNullWhen(true)] out BetaRemoteSessionsNotEnabledErrorDetails? value
-    )
-    {
-        value = this.Value as BetaRemoteSessionsNotEnabledErrorDetails;
         return value != null;
     }
 
@@ -7591,13 +7627,14 @@ public record class ErrorDetails : ModelBase
     ///     (Environments::BetaEnvironmentNotFoundErrorDetails value) =&gt; {...},
     ///     (BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails value) =&gt; {...},
     ///     (BetaSlackChannelSetUpSettingsConflictErrorDetails value) =&gt; {...},
-    ///     (BetaBundleAttachmentNotSupportedErrorDetails value) =&gt; {...},
-    ///     (BetaBundleOnCallErrorDetails value) =&gt; {...},
+    ///     (BetaBundleLimitExceededErrorDetails value) =&gt; {...},
     ///     (BetaCmekNotRuledOutErrorDetails value) =&gt; {...},
     ///     (BetaCmekOperationUnsupportedErrorDetails value) =&gt; {...},
+    ///     (BetaRemoteSessionsNotEnabledErrorDetails value) =&gt; {...},
+    ///     (BetaBundleAttachmentNotSupportedErrorDetails value) =&gt; {...},
+    ///     (BetaBundleOnCallErrorDetails value) =&gt; {...},
     ///     (BetaPluginLimitExceededErrorDetails value) =&gt; {...},
     ///     (BetaPluginNotAvailableErrorDetails value) =&gt; {...},
-    ///     (BetaRemoteSessionsNotEnabledErrorDetails value) =&gt; {...},
     ///     (BetaRepositoryLimitExceededErrorDetails value) =&gt; {...},
     ///     (BetaRepositoryNotAvailableErrorDetails value) =&gt; {...},
     ///     (BetaRepositoryReadOnlyErrorDetails value) =&gt; {...},
@@ -7788,13 +7825,14 @@ public record class ErrorDetails : ModelBase
         Action<Environments::BetaEnvironmentNotFoundErrorDetails> betaEnvironmentNotFound,
         Action<BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails> betaSlackChannelSetUpEnvironmentNotFound,
         Action<BetaSlackChannelSetUpSettingsConflictErrorDetails> betaSlackChannelSetUpSettingsConflict,
-        Action<BetaBundleAttachmentNotSupportedErrorDetails> betaBundleAttachmentNotSupported,
-        Action<BetaBundleOnCallErrorDetails> betaBundleOnCall,
+        Action<BetaBundleLimitExceededErrorDetails> betaBundleLimitExceeded,
         Action<BetaCmekNotRuledOutErrorDetails> betaCmekNotRuledOut,
         Action<BetaCmekOperationUnsupportedErrorDetails> betaCmekOperationUnsupported,
+        Action<BetaRemoteSessionsNotEnabledErrorDetails> betaRemoteSessionsNotEnabled,
+        Action<BetaBundleAttachmentNotSupportedErrorDetails> betaBundleAttachmentNotSupported,
+        Action<BetaBundleOnCallErrorDetails> betaBundleOnCall,
         Action<BetaPluginLimitExceededErrorDetails> betaPluginLimitExceeded,
         Action<BetaPluginNotAvailableErrorDetails> betaPluginNotAvailable,
-        Action<BetaRemoteSessionsNotEnabledErrorDetails> betaRemoteSessionsNotEnabled,
         Action<BetaRepositoryLimitExceededErrorDetails> betaRepositoryLimitExceeded,
         Action<BetaRepositoryNotAvailableErrorDetails> betaRepositoryNotAvailable,
         Action<BetaRepositoryReadOnlyErrorDetails> betaRepositoryReadOnly,
@@ -8344,11 +8382,8 @@ public record class ErrorDetails : ModelBase
             case BetaSlackChannelSetUpSettingsConflictErrorDetails value:
                 betaSlackChannelSetUpSettingsConflict(value);
                 break;
-            case BetaBundleAttachmentNotSupportedErrorDetails value:
-                betaBundleAttachmentNotSupported(value);
-                break;
-            case BetaBundleOnCallErrorDetails value:
-                betaBundleOnCall(value);
+            case BetaBundleLimitExceededErrorDetails value:
+                betaBundleLimitExceeded(value);
                 break;
             case BetaCmekNotRuledOutErrorDetails value:
                 betaCmekNotRuledOut(value);
@@ -8356,14 +8391,20 @@ public record class ErrorDetails : ModelBase
             case BetaCmekOperationUnsupportedErrorDetails value:
                 betaCmekOperationUnsupported(value);
                 break;
+            case BetaRemoteSessionsNotEnabledErrorDetails value:
+                betaRemoteSessionsNotEnabled(value);
+                break;
+            case BetaBundleAttachmentNotSupportedErrorDetails value:
+                betaBundleAttachmentNotSupported(value);
+                break;
+            case BetaBundleOnCallErrorDetails value:
+                betaBundleOnCall(value);
+                break;
             case BetaPluginLimitExceededErrorDetails value:
                 betaPluginLimitExceeded(value);
                 break;
             case BetaPluginNotAvailableErrorDetails value:
                 betaPluginNotAvailable(value);
-                break;
-            case BetaRemoteSessionsNotEnabledErrorDetails value:
-                betaRemoteSessionsNotEnabled(value);
                 break;
             case BetaRepositoryLimitExceededErrorDetails value:
                 betaRepositoryLimitExceeded(value);
@@ -8582,13 +8623,14 @@ public record class ErrorDetails : ModelBase
     ///     (Environments::BetaEnvironmentNotFoundErrorDetails value) =&gt; {...},
     ///     (BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails value) =&gt; {...},
     ///     (BetaSlackChannelSetUpSettingsConflictErrorDetails value) =&gt; {...},
-    ///     (BetaBundleAttachmentNotSupportedErrorDetails value) =&gt; {...},
-    ///     (BetaBundleOnCallErrorDetails value) =&gt; {...},
+    ///     (BetaBundleLimitExceededErrorDetails value) =&gt; {...},
     ///     (BetaCmekNotRuledOutErrorDetails value) =&gt; {...},
     ///     (BetaCmekOperationUnsupportedErrorDetails value) =&gt; {...},
+    ///     (BetaRemoteSessionsNotEnabledErrorDetails value) =&gt; {...},
+    ///     (BetaBundleAttachmentNotSupportedErrorDetails value) =&gt; {...},
+    ///     (BetaBundleOnCallErrorDetails value) =&gt; {...},
     ///     (BetaPluginLimitExceededErrorDetails value) =&gt; {...},
     ///     (BetaPluginNotAvailableErrorDetails value) =&gt; {...},
-    ///     (BetaRemoteSessionsNotEnabledErrorDetails value) =&gt; {...},
     ///     (BetaRepositoryLimitExceededErrorDetails value) =&gt; {...},
     ///     (BetaRepositoryNotAvailableErrorDetails value) =&gt; {...},
     ///     (BetaRepositoryReadOnlyErrorDetails value) =&gt; {...},
@@ -8839,13 +8881,14 @@ public record class ErrorDetails : ModelBase
             BetaSlackChannelSetUpSettingsConflictErrorDetails,
             T
         > betaSlackChannelSetUpSettingsConflict,
-        Func<BetaBundleAttachmentNotSupportedErrorDetails, T> betaBundleAttachmentNotSupported,
-        Func<BetaBundleOnCallErrorDetails, T> betaBundleOnCall,
+        Func<BetaBundleLimitExceededErrorDetails, T> betaBundleLimitExceeded,
         Func<BetaCmekNotRuledOutErrorDetails, T> betaCmekNotRuledOut,
         Func<BetaCmekOperationUnsupportedErrorDetails, T> betaCmekOperationUnsupported,
+        Func<BetaRemoteSessionsNotEnabledErrorDetails, T> betaRemoteSessionsNotEnabled,
+        Func<BetaBundleAttachmentNotSupportedErrorDetails, T> betaBundleAttachmentNotSupported,
+        Func<BetaBundleOnCallErrorDetails, T> betaBundleOnCall,
         Func<BetaPluginLimitExceededErrorDetails, T> betaPluginLimitExceeded,
         Func<BetaPluginNotAvailableErrorDetails, T> betaPluginNotAvailable,
-        Func<BetaRemoteSessionsNotEnabledErrorDetails, T> betaRemoteSessionsNotEnabled,
         Func<BetaRepositoryLimitExceededErrorDetails, T> betaRepositoryLimitExceeded,
         Func<BetaRepositoryNotAvailableErrorDetails, T> betaRepositoryNotAvailable,
         Func<BetaRepositoryReadOnlyErrorDetails, T> betaRepositoryReadOnly,
@@ -9116,15 +9159,16 @@ public record class ErrorDetails : ModelBase
                 betaSlackChannelSetUpEnvironmentNotFound(value),
             BetaSlackChannelSetUpSettingsConflictErrorDetails value =>
                 betaSlackChannelSetUpSettingsConflict(value),
+            BetaBundleLimitExceededErrorDetails value => betaBundleLimitExceeded(value),
+            BetaCmekNotRuledOutErrorDetails value => betaCmekNotRuledOut(value),
+            BetaCmekOperationUnsupportedErrorDetails value => betaCmekOperationUnsupported(value),
+            BetaRemoteSessionsNotEnabledErrorDetails value => betaRemoteSessionsNotEnabled(value),
             BetaBundleAttachmentNotSupportedErrorDetails value => betaBundleAttachmentNotSupported(
                 value
             ),
             BetaBundleOnCallErrorDetails value => betaBundleOnCall(value),
-            BetaCmekNotRuledOutErrorDetails value => betaCmekNotRuledOut(value),
-            BetaCmekOperationUnsupportedErrorDetails value => betaCmekOperationUnsupported(value),
             BetaPluginLimitExceededErrorDetails value => betaPluginLimitExceeded(value),
             BetaPluginNotAvailableErrorDetails value => betaPluginNotAvailable(value),
-            BetaRemoteSessionsNotEnabledErrorDetails value => betaRemoteSessionsNotEnabled(value),
             BetaRepositoryLimitExceededErrorDetails value => betaRepositoryLimitExceeded(value),
             BetaRepositoryNotAvailableErrorDetails value => betaRepositoryNotAvailable(value),
             BetaRepositoryReadOnlyErrorDetails value => betaRepositoryReadOnly(value),
@@ -9729,11 +9773,8 @@ public record class ErrorDetails : ModelBase
         BetaSlackChannelSetUpSettingsConflictErrorDetails value
     ) => new(value);
 
-    public static implicit operator ErrorDetails(
-        BetaBundleAttachmentNotSupportedErrorDetails value
-    ) => new(value);
-
-    public static implicit operator ErrorDetails(BetaBundleOnCallErrorDetails value) => new(value);
+    public static implicit operator ErrorDetails(BetaBundleLimitExceededErrorDetails value) =>
+        new(value);
 
     public static implicit operator ErrorDetails(BetaCmekNotRuledOutErrorDetails value) =>
         new(value);
@@ -9741,13 +9782,19 @@ public record class ErrorDetails : ModelBase
     public static implicit operator ErrorDetails(BetaCmekOperationUnsupportedErrorDetails value) =>
         new(value);
 
+    public static implicit operator ErrorDetails(BetaRemoteSessionsNotEnabledErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(
+        BetaBundleAttachmentNotSupportedErrorDetails value
+    ) => new(value);
+
+    public static implicit operator ErrorDetails(BetaBundleOnCallErrorDetails value) => new(value);
+
     public static implicit operator ErrorDetails(BetaPluginLimitExceededErrorDetails value) =>
         new(value);
 
     public static implicit operator ErrorDetails(BetaPluginNotAvailableErrorDetails value) =>
-        new(value);
-
-    public static implicit operator ErrorDetails(BetaRemoteSessionsNotEnabledErrorDetails value) =>
         new(value);
 
     public static implicit operator ErrorDetails(BetaRepositoryLimitExceededErrorDetails value) =>
@@ -9977,13 +10024,14 @@ public record class ErrorDetails : ModelBase
                 betaSlackChannelSetUpEnvironmentNotFound.Validate(),
             (betaSlackChannelSetUpSettingsConflict) =>
                 betaSlackChannelSetUpSettingsConflict.Validate(),
-            (betaBundleAttachmentNotSupported) => betaBundleAttachmentNotSupported.Validate(),
-            (betaBundleOnCall) => betaBundleOnCall.Validate(),
+            (betaBundleLimitExceeded) => betaBundleLimitExceeded.Validate(),
             (betaCmekNotRuledOut) => betaCmekNotRuledOut.Validate(),
             (betaCmekOperationUnsupported) => betaCmekOperationUnsupported.Validate(),
+            (betaRemoteSessionsNotEnabled) => betaRemoteSessionsNotEnabled.Validate(),
+            (betaBundleAttachmentNotSupported) => betaBundleAttachmentNotSupported.Validate(),
+            (betaBundleOnCall) => betaBundleOnCall.Validate(),
             (betaPluginLimitExceeded) => betaPluginLimitExceeded.Validate(),
             (betaPluginNotAvailable) => betaPluginNotAvailable.Validate(),
-            (betaRemoteSessionsNotEnabled) => betaRemoteSessionsNotEnabled.Validate(),
             (betaRepositoryLimitExceeded) => betaRepositoryLimitExceeded.Validate(),
             (betaRepositoryNotAvailable) => betaRepositoryNotAvailable.Validate(),
             (betaRepositoryReadOnly) => betaRepositoryReadOnly.Validate(),
@@ -10197,18 +10245,19 @@ public record class ErrorDetails : ModelBase
             Environments::BetaEnvironmentNotFoundErrorDetails _ => 177,
             BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 178,
             BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 179,
-            BetaBundleAttachmentNotSupportedErrorDetails _ => 180,
-            BetaBundleOnCallErrorDetails _ => 181,
-            BetaCmekNotRuledOutErrorDetails _ => 182,
-            BetaCmekOperationUnsupportedErrorDetails _ => 183,
-            BetaPluginLimitExceededErrorDetails _ => 184,
-            BetaPluginNotAvailableErrorDetails _ => 185,
-            BetaRemoteSessionsNotEnabledErrorDetails _ => 186,
-            BetaRepositoryLimitExceededErrorDetails _ => 187,
-            BetaRepositoryNotAvailableErrorDetails _ => 188,
-            BetaRepositoryReadOnlyErrorDetails _ => 189,
-            BetaRepositoryRenamedErrorDetails _ => 190,
-            BetaRepositoryWritableErrorDetails _ => 191,
+            BetaBundleLimitExceededErrorDetails _ => 180,
+            BetaCmekNotRuledOutErrorDetails _ => 181,
+            BetaCmekOperationUnsupportedErrorDetails _ => 182,
+            BetaRemoteSessionsNotEnabledErrorDetails _ => 183,
+            BetaBundleAttachmentNotSupportedErrorDetails _ => 184,
+            BetaBundleOnCallErrorDetails _ => 185,
+            BetaPluginLimitExceededErrorDetails _ => 186,
+            BetaPluginNotAvailableErrorDetails _ => 187,
+            BetaRepositoryLimitExceededErrorDetails _ => 188,
+            BetaRepositoryNotAvailableErrorDetails _ => 189,
+            BetaRepositoryReadOnlyErrorDetails _ => 190,
+            BetaRepositoryRenamedErrorDetails _ => 191,
+            BetaRepositoryWritableErrorDetails _ => 192,
             _ => -1,
         };
     }
@@ -13980,35 +14029,15 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
 
                 return new(element);
             }
-            case "bundle_attachment_not_supported":
+            case "bundle_limit_exceeded":
             {
                 try
                 {
                     var deserialized =
-                        JsonSerializer.Deserialize<BetaBundleAttachmentNotSupportedErrorDetails>(
+                        JsonSerializer.Deserialize<BetaBundleLimitExceededErrorDetails>(
                             element,
                             options
                         );
-                    if (deserialized != null)
-                    {
-                        return new(deserialized, element);
-                    }
-                }
-                catch (JsonException)
-                {
-                    // ignore
-                }
-
-                return new(element);
-            }
-            case "bundle_on_call":
-            {
-                try
-                {
-                    var deserialized = JsonSerializer.Deserialize<BetaBundleOnCallErrorDetails>(
-                        element,
-                        options
-                    );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -14062,6 +14091,68 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
 
                 return new(element);
             }
+            case "remote_sessions_not_enabled":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaRemoteSessionsNotEnabledErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "bundle_attachment_not_supported":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaBundleAttachmentNotSupportedErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "bundle_on_call":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<BetaBundleOnCallErrorDetails>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
             case "plugin_limit_exceeded":
             {
                 try
@@ -14089,27 +14180,6 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
                 {
                     var deserialized =
                         JsonSerializer.Deserialize<BetaPluginNotAvailableErrorDetails>(
-                            element,
-                            options
-                        );
-                    if (deserialized != null)
-                    {
-                        return new(deserialized, element);
-                    }
-                }
-                catch (JsonException)
-                {
-                    // ignore
-                }
-
-                return new(element);
-            }
-            case "remote_sessions_not_enabled":
-            {
-                try
-                {
-                    var deserialized =
-                        JsonSerializer.Deserialize<BetaRemoteSessionsNotEnabledErrorDetails>(
                             element,
                             options
                         );
@@ -14430,13 +14500,14 @@ public enum ErrorDetailsErrorCode
     EnvironmentNotFound = 94,
     SlackChannelSetUpEnvironmentNotFound = 95,
     SlackChannelSetUpSettingsConflict = 96,
-    BundleAttachmentNotSupported = 97,
-    BundleOnCall = 98,
+    BundleLimitExceeded = 204297133,
     CmekNotRuledOut = 2079387732,
     CmekOperationUnsupported = 621016883,
+    RemoteSessionsNotEnabled = 1707623115,
+    BundleAttachmentNotSupported = 97,
+    BundleOnCall = 98,
     PluginLimitExceeded = 1734397026,
     PluginNotAvailable = 544599364,
-    RemoteSessionsNotEnabled = 1707623115,
     RepositoryLimitExceeded = 1155042771,
     RepositoryNotAvailable = 406078499,
     RepositoryReadOnly = 12211854,
@@ -14668,13 +14739,14 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                 ErrorDetailsErrorCode.SlackChannelSetUpEnvironmentNotFound,
             "slack_channel_set_up_settings_conflict" =>
                 ErrorDetailsErrorCode.SlackChannelSetUpSettingsConflict,
-            "bundle_attachment_not_supported" => ErrorDetailsErrorCode.BundleAttachmentNotSupported,
-            "bundle_on_call" => ErrorDetailsErrorCode.BundleOnCall,
+            "bundle_limit_exceeded" => ErrorDetailsErrorCode.BundleLimitExceeded,
             "cmek_not_ruled_out" => ErrorDetailsErrorCode.CmekNotRuledOut,
             "cmek_operation_unsupported" => ErrorDetailsErrorCode.CmekOperationUnsupported,
+            "remote_sessions_not_enabled" => ErrorDetailsErrorCode.RemoteSessionsNotEnabled,
+            "bundle_attachment_not_supported" => ErrorDetailsErrorCode.BundleAttachmentNotSupported,
+            "bundle_on_call" => ErrorDetailsErrorCode.BundleOnCall,
             "plugin_limit_exceeded" => ErrorDetailsErrorCode.PluginLimitExceeded,
             "plugin_not_available" => ErrorDetailsErrorCode.PluginNotAvailable,
-            "remote_sessions_not_enabled" => ErrorDetailsErrorCode.RemoteSessionsNotEnabled,
             "repository_limit_exceeded" => ErrorDetailsErrorCode.RepositoryLimitExceeded,
             "repository_not_available" => ErrorDetailsErrorCode.RepositoryNotAvailable,
             "repository_read_only" => ErrorDetailsErrorCode.RepositoryReadOnly,
@@ -14925,14 +14997,15 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                     "slack_channel_set_up_environment_not_found",
                 ErrorDetailsErrorCode.SlackChannelSetUpSettingsConflict =>
                     "slack_channel_set_up_settings_conflict",
+                ErrorDetailsErrorCode.BundleLimitExceeded => "bundle_limit_exceeded",
+                ErrorDetailsErrorCode.CmekNotRuledOut => "cmek_not_ruled_out",
+                ErrorDetailsErrorCode.CmekOperationUnsupported => "cmek_operation_unsupported",
+                ErrorDetailsErrorCode.RemoteSessionsNotEnabled => "remote_sessions_not_enabled",
                 ErrorDetailsErrorCode.BundleAttachmentNotSupported =>
                     "bundle_attachment_not_supported",
                 ErrorDetailsErrorCode.BundleOnCall => "bundle_on_call",
-                ErrorDetailsErrorCode.CmekNotRuledOut => "cmek_not_ruled_out",
-                ErrorDetailsErrorCode.CmekOperationUnsupported => "cmek_operation_unsupported",
                 ErrorDetailsErrorCode.PluginLimitExceeded => "plugin_limit_exceeded",
                 ErrorDetailsErrorCode.PluginNotAvailable => "plugin_not_available",
-                ErrorDetailsErrorCode.RemoteSessionsNotEnabled => "remote_sessions_not_enabled",
                 ErrorDetailsErrorCode.RepositoryLimitExceeded => "repository_limit_exceeded",
                 ErrorDetailsErrorCode.RepositoryNotAvailable => "repository_not_available",
                 ErrorDetailsErrorCode.RepositoryReadOnly => "repository_read_only",

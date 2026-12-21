@@ -5,6 +5,18 @@ namespace Anthropic.Tests.Services.Beta.Organization.ClaudeTag;
 public class BundleServiceTest : TestBase
 {
     [Fact]
+    public async Task Create_Works()
+    {
+        var betaClaudeTagBundle = await this
+            .client.WithQuery("beta=true")
+            .Beta.Organization.ClaudeTag.Bundles.Create(
+                new() { DisplayName = "display_name" },
+                TestContext.Current.CancellationToken
+            );
+        betaClaudeTagBundle.Validate();
+    }
+
+    [Fact]
     public async Task Retrieve_Works()
     {
         var betaClaudeTagBundle = await this
