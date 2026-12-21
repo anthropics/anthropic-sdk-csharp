@@ -122,6 +122,21 @@ public sealed record class BetaRefusalStopDetails : JsonModel
         init { this._rawData.Set("recommended_model", value); }
     }
 
+    /// <summary>
+    /// Whether another model can take over the turn with a token. `null` when the
+    /// request does not enable `resumption`. When it is set, `fallback_credit_token`
+    /// and `fallback_has_prefill_claim` are `null`.
+    /// </summary>
+    public required BetaRefusalStopDetailsResumption? Resumption
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<BetaRefusalStopDetailsResumption>("resumption");
+        }
+        init { this._rawData.Set("resumption", value); }
+    }
+
     public JsonElement Type
     {
         get
@@ -140,6 +155,7 @@ public sealed record class BetaRefusalStopDetails : JsonModel
         _ = this.FallbackCreditToken;
         _ = this.FallbackHasPrefillClaim;
         _ = this.RecommendedModel;
+        this.Resumption?.Validate();
         if (!JsonElement.DeepEquals(this.Type, JsonSerializer.SerializeToElement("refusal")))
         {
             throw new AnthropicInvalidDataException("Invalid value given for constant");

@@ -331,16 +331,36 @@ public static class AnthropicBetaClientExtensions
                 .Create(createParams, cancellationToken)
                 .ConfigureAwait(false);
 
+            var lastFallback = createResult.IncompleteContent is null
+                ? -1
+                : createResult.Content.ToList().FindLastIndex(b => b.Value is BetaFallbackBlock);
             ChatMessage m = new(ChatRole.Assistant, [])
             {
                 CreatedAt = DateTimeOffset.UtcNow,
                 MessageId = createResult.ID,
             };
 
-            foreach (var block in createResult.Content)
+            foreach (var (block, index) in createResult.Content.Select((b, index) => (b, index)))
             {
                 keeper.Start(block.Json);
-                m.Contents.Add(keeper.Keep(ContentBlockValueToAIContent(block.Value), block.Json));
+                if (
+                    index > lastFallback
+                    || block.Value
+                        is not (BetaToolUseBlock or BetaThinkingBlock or BetaRedactedThinkingBlock)
+                )
+                {
+                    m.Contents.Add(
+                        keeper.Keep(ContentBlockValueToAIContent(block.Value), block.Json)
+                    );
+                }
+            }
+
+            foreach (var block in createResult.IncompleteContent ?? [])
+            {
+                if (block.Value is BetaIncompleteTextBlock text)
+                {
+                    m.Contents.Add(new TextContent(text.Text) { RawRepresentation = text });
+                }
             }
             inputs.KeepOn(m.Contents);
 
@@ -403,6 +423,9 @@ public static class AnthropicBetaClientExtensions
             ChatFinishReason? finishReason = null;
             bool afterTextBlock = false;
             Dictionary<long, StreamingFunctionData>? streamingFunctions = null;
+            HashSet<long> openThinkingBlocks = [];
+            var holdsCalls = false;
+            List<AIContent> held = [];
 
             await foreach (
                 var createResult in _betaService
@@ -416,6 +439,10 @@ public static class AnthropicBetaClientExtensions
                 switch (createResult.Value)
                 {
                     case BetaRawMessageStartEvent rawMessageStart:
+                        holdsCalls =
+                            createParams.Fallbacks is not null
+                            && rawMessageStart.Message.IncompleteContent is not null;
+
                         if (string.IsNullOrWhiteSpace(messageId))
                         {
                             messageId = rawMessageStart.Message.ID;
@@ -490,6 +517,7 @@ public static class AnthropicBetaClientExtensions
                                 break;
 
                             case BetaThinkingBlock thinking:
+                                openThinkingBlocks.Add(contentBlockStart.Index);
                                 contents.Add(
                                     new TextReasoningContent(thinking.Thinking)
                                     {
@@ -618,6 +646,19 @@ public static class AnthropicBetaClientExtensions
 
                     case BetaRawContentBlockStopEvent contentBlockStop:
                         if (
+                            openThinkingBlocks.Remove(contentBlockStop.Index)
+                            && contentBlockStop.Incomplete == true
+                        )
+                        {
+                            contents.Add(
+                                new TextReasoningContent(null)
+                                {
+                                    ProtectedData = IncompleteThinkingMarker.ProtectedData,
+                                }
+                            );
+                        }
+
+                        if (
                             streamingFunctions is not null
                             && streamingFunctions.TryGetValue(
                                 contentBlockStop.Index,
@@ -625,7 +666,10 @@ public static class AnthropicBetaClientExtensions
                             )
                         )
                         {
-                            contents.Add(CreateStreamingToolCallContent(completedFunction));
+                            if (contentBlockStop.Incomplete != true)
+                            {
+                                contents.Add(CreateStreamingToolCallContent(completedFunction));
+                            }
                             streamingFunctions.Remove(contentBlockStop.Index);
                         }
                         break;
@@ -633,6 +677,28 @@ public static class AnthropicBetaClientExtensions
                 toolResults.KeepOn(contents);
 
                 inputs.KeepOn(contents);
+                if (holdsCalls)
+                {
+                    held.AddRange(contents);
+                    contents = [];
+                    if (
+                        createResult.Value is BetaRawContentBlockStartEvent
+                        {
+                            ContentBlock.Value: BetaFallbackBlock
+                        }
+                    )
+                    {
+                        held.RemoveAll(c => c is FunctionCallContent);
+                    }
+                    if (
+                        createResult.Value is BetaRawMessageStopEvent
+                        || !held.Any(c => c is FunctionCallContent)
+                    )
+                    {
+                        (contents, held) = (held, []);
+                    }
+                }
+
                 yield return new(ChatRole.Assistant, contents)
                 {
                     CreatedAt = DateTimeOffset.UtcNow,
@@ -644,9 +710,10 @@ public static class AnthropicBetaClientExtensions
                 };
             }
 
+            held.RemoveAll(c => c is FunctionCallContent);
             if (usageDetails is not null)
             {
-                yield return new(ChatRole.Assistant, [new UsageContent(usageDetails)])
+                yield return new(ChatRole.Assistant, [.. held, new UsageContent(usageDetails)])
                 {
                     CreatedAt = DateTimeOffset.UtcNow,
                     FinishReason = finishReason,
@@ -847,6 +914,12 @@ public static class AnthropicBetaClientExtensions
                                     )
                                 );
                             }
+                            break;
+
+                        case TextReasoningContent
+                        {
+                            ProtectedData: IncompleteThinkingMarker.ProtectedData
+                        }:
                             break;
 
                         // redacted_thinking carries opaque data; a thinking block carries text plus a
@@ -2534,6 +2607,16 @@ public static class AnthropicBetaClientExtensions
                     ContentBlockValueToAIContent(serverToolCall.Value),
                     serverToolCall.Json
                 );
+            }
+
+            if (
+                arguments.Length == 0
+                && functionData.RawRepresentation is BetaToolUseBlock toolUse
+                && toolUse.RawData.TryGetValue("input", out JsonElement input)
+                && input.GetRawText() != "{}"
+            )
+            {
+                arguments = input.GetRawText();
             }
 
             var fcc = FunctionCallContent.CreateFromParsedArguments(

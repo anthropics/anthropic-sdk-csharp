@@ -1,5 +1,6 @@
 using System;
 using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -16,6 +17,8 @@ internal sealed class ApiCall
 
     internal required Action RestartTimeout { get; init; }
 
+    internal AuthenticationHeaderValue? Authorization { private get; set; }
+
     internal required Action StopRetries { get; init; }
 
     internal required Func<NextHandler, CancellationToken, Task<HttpResponse>> Execute
@@ -23,6 +26,9 @@ internal sealed class ApiCall
         private get;
         init;
     }
+
+    /// <summary>The innermost handler that resumes this call.</summary>
+    internal DelegatingHandler? ResumedBy { get; set; }
 
     internal static ApiCall? From(HttpRequestMessage request)
     {
@@ -54,6 +60,10 @@ internal sealed class ApiCall
                 var request = createRequest();
                 request.Headers.Remove(RetryCount);
                 request.Headers.Add(RetryCount, attempt.Headers.GetValues(RetryCount));
+                if (Authorization != null && Authorization.Equals(request.Headers.Authorization))
+                {
+                    request.Headers.Authorization = attempt.Headers.Authorization;
+                }
                 From(attempt)?.Attach(request);
                 return next(request, token);
             },

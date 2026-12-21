@@ -31,12 +31,19 @@ internal sealed class LazySseBody : HttpContent
         void Close();
     }
 
+    public interface ITimedSource : ISource
+    {
+        TimeSpan? IdleTimeout { set; }
+    }
+
     readonly ISource _source;
 
     public LazySseBody(ISource source)
     {
         _source = source;
     }
+
+    public ISource Source => _source;
 
     protected override Task<Stream> CreateContentReadStreamAsync() =>
         Task.FromResult<Stream>(new ChunkStream(_source));

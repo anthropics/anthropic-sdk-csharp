@@ -69,6 +69,10 @@ public interface IMessageService
     /// <exception cref="AnthropicRequestBodyEncodingInvalidException"/>
     /// <exception cref="AnthropicRequestBodyEncodingUnsupportedException"/>
     /// <exception cref="AnthropicRequestJsonValuesLimitExceededException"/>
+    /// <exception cref="Messages::AnthropicBetaResumptionRequestChangedException"/>
+    /// <exception cref="Messages::AnthropicBetaResumptionTokenInvalidException"/>
+    /// <exception cref="Messages::AnthropicBetaResumptionTokenRequiredException"/>
+    /// <exception cref="Messages::AnthropicBetaResumptionTokenUnusableException"/>
     /// <exception cref="AnthropicThreadAlreadyContinuedException"/>
     /// <exception cref="AnthropicThreadContinueInFlightException"/>
     /// <exception cref="AnthropicThreadFingerprintMismatchException"/>
@@ -93,6 +97,7 @@ public interface IMessageService
     /// <exception cref="AnthropicCmekKeyUnreachableException"/>
     /// <exception cref="AnthropicStorageNotReadyException"/>
     /// <exception cref="AnthropicCompactionUnavailableException"/>
+    /// <exception cref="Messages::AnthropicBetaResumptionTokenCheckUnavailableException"/>
     Task<Messages::BetaMessage> Create(
         Messages::MessageCreateParams parameters,
         CancellationToken cancellationToken = default
@@ -132,6 +137,10 @@ public interface IMessageService
     /// <exception cref="AnthropicRequestBodyEncodingInvalidException"/>
     /// <exception cref="AnthropicRequestBodyEncodingUnsupportedException"/>
     /// <exception cref="AnthropicRequestJsonValuesLimitExceededException"/>
+    /// <exception cref="Messages::AnthropicBetaResumptionRequestChangedException"/>
+    /// <exception cref="Messages::AnthropicBetaResumptionTokenInvalidException"/>
+    /// <exception cref="Messages::AnthropicBetaResumptionTokenRequiredException"/>
+    /// <exception cref="Messages::AnthropicBetaResumptionTokenUnusableException"/>
     /// <exception cref="AnthropicThreadAlreadyContinuedException"/>
     /// <exception cref="AnthropicThreadContinueInFlightException"/>
     /// <exception cref="AnthropicThreadFingerprintMismatchException"/>
@@ -156,6 +165,7 @@ public interface IMessageService
     /// <exception cref="AnthropicCmekKeyUnreachableException"/>
     /// <exception cref="AnthropicStorageNotReadyException"/>
     /// <exception cref="AnthropicCompactionUnavailableException"/>
+    /// <exception cref="Messages::AnthropicBetaResumptionTokenCheckUnavailableException"/>
     IAsyncEnumerable<Messages::BetaRawMessageStreamEvent> CreateStreaming(
         Messages::MessageCreateParams parameters,
         CancellationToken cancellationToken = default
@@ -186,6 +196,10 @@ public interface IMessageService
     /// <exception cref="AnthropicRequestBodyEncodingInvalidException"/>
     /// <exception cref="AnthropicRequestBodyEncodingUnsupportedException"/>
     /// <exception cref="AnthropicRequestJsonValuesLimitExceededException"/>
+    /// <exception cref="Messages::AnthropicBetaResumptionRequestChangedException"/>
+    /// <exception cref="Messages::AnthropicBetaResumptionTokenInvalidException"/>
+    /// <exception cref="Messages::AnthropicBetaResumptionTokenRequiredException"/>
+    /// <exception cref="Messages::AnthropicBetaResumptionTokenUnusableException"/>
     /// <exception cref="AnthropicToolNameConflictException"/>
     /// <exception cref="AnthropicToolReferenceUnresolvedException"/>
     /// <exception cref="AnthropicBetaOrganizationMcpServersDisabledException"/>
@@ -193,6 +207,7 @@ public interface IMessageService
     /// <exception cref="AnthropicRequestBodyTooLargeAfterDecodingException"/>
     /// <exception cref="AnthropicEnforcedSpendLimitReachedException"/>
     /// <exception cref="AnthropicCompactionUnavailableException"/>
+    /// <exception cref="Messages::AnthropicBetaResumptionTokenCheckUnavailableException"/>
     Task<Messages::BetaMessageTokensCount> CountTokens(
         Messages::MessageCountTokensParams parameters,
         CancellationToken cancellationToken = default

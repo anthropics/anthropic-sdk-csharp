@@ -13,6 +13,7 @@ using System.Threading.Tasks;
 using Anthropic;
 using Anthropic.Core;
 using Anthropic.Models.Messages;
+using Anthropic.Tests.TestHelpers;
 
 #pragma warning disable MEAI001 // [Experimental] APIs in Microsoft.Extensions.AI
 #pragma warning disable IDE0130 // Namespace does not match folder structure
@@ -7488,6 +7489,54 @@ public abstract class AnthropicClientExtensionsTestsBase
             TestContext.Current.CancellationToken
         );
         Assert.NotNull(response);
+    }
+
+    [Fact]
+    public async Task GetStreamingResponseAsync_SkipsIncompleteReasoningInHistory()
+    {
+        var sse = ResumptionStream.Sse(
+            ResumptionStream.Events(
+                "max_tokens",
+                ResumptionStream.SignedThinking("kept", "sig"),
+                ResumptionStream.Text("Hi."),
+                ResumptionStream.Thinking("c", "ut").Cut()
+            )
+        );
+        List<ChatMessage> history = [new(ChatRole.User, "Question")];
+        await history.AddMessagesAsync(
+            CreateAnthropicClient(new("", sse))
+                .Beta.AsIChatClient("claude-haiku-4-5")
+                .GetStreamingResponseAsync(history, new(), TestContext.Current.CancellationToken),
+            TestContext.Current.CancellationToken
+        );
+        history.Add(new(ChatRole.User, "Follow up"));
+        VerbatimHttpHandler handler = new(
+            """
+            {
+                "max_tokens": 1024,
+                "model": "claude-haiku-4-5",
+                "messages": [
+                    {"role":"user","content":[{"type":"text","text":"Question"}]},
+                    {"role":"assistant","content":[{"type":"thinking","thinking":"kept","signature":"sig"},{"type":"text","text":"Hi."}]},
+                    {"role":"user","content":[{"type":"text","text":"Follow up"}]}
+                ],
+                "stream": true
+            }
+            """,
+            ResumptionStream.Sse(ResumptionStream.Events("end_turn"))
+        );
+
+        await CreateChatClient(handler, "claude-haiku-4-5")
+            .GetStreamingResponseAsync(history, new(), TestContext.Current.CancellationToken)
+            .ToChatResponseAsync(TestContext.Current.CancellationToken);
+
+        Assert.Equal(
+            "cut",
+            history[1]
+                .Contents.OfType<TextReasoningContent>()
+                .Single(reasoning => reasoning.ProtectedData == "anthropic:incomplete")
+                .Text
+        );
     }
 
     [Fact]

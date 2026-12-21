@@ -84,6 +84,8 @@ public class MessageCreateParamsTest : TestBase
                     { "foo", JsonSerializer.SerializeToElement("bar") },
                 },
             },
+            Resumption = new BetaResumptionEnabled() { Token = "token" },
+            ServerTimeoutMinutes = 15,
             ServiceTier = ServiceTier.Auto,
             Speed = Speed.Standard,
             StopSequences = ["string"],
@@ -242,6 +244,8 @@ public class MessageCreateParamsTest : TestBase
                 { "foo", JsonSerializer.SerializeToElement("bar") },
             },
         };
+        BetaResumptionParam expectedResumption = new BetaResumptionEnabled() { Token = "token" };
+        long expectedServerTimeoutMinutes = 15;
         ApiEnum<string, ServiceTier> expectedServiceTier = ServiceTier.Auto;
         ApiEnum<string, Speed> expectedSpeed = Speed.Standard;
         List<string> expectedStopSequences = ["string"];
@@ -357,6 +361,8 @@ public class MessageCreateParamsTest : TestBase
         Assert.Equal(expectedMetadata, parameters.Metadata);
         Assert.Equal(expectedOutputConfig, parameters.OutputConfig);
         Assert.Equal(expectedOutputFormat, parameters.OutputFormat);
+        Assert.Equal(expectedResumption, parameters.Resumption);
+        Assert.Equal(expectedServerTimeoutMinutes, parameters.ServerTimeoutMinutes);
         Assert.Equal(expectedServiceTier, parameters.ServiceTier);
         Assert.Equal(expectedSpeed, parameters.Speed);
         Assert.NotNull(parameters.StopSequences);
@@ -434,6 +440,8 @@ public class MessageCreateParamsTest : TestBase
                     { "foo", JsonSerializer.SerializeToElement("bar") },
                 },
             },
+            Resumption = new BetaResumptionEnabled() { Token = "token" },
+            ServerTimeoutMinutes = 15,
             Speed = Speed.Standard,
             Thread = new BetaThreadCreateParams(),
         };
@@ -513,6 +521,8 @@ public class MessageCreateParamsTest : TestBase
                     { "foo", JsonSerializer.SerializeToElement("bar") },
                 },
             },
+            Resumption = new BetaResumptionEnabled() { Token = "token" },
+            ServerTimeoutMinutes = 15,
             Speed = Speed.Standard,
             Thread = new BetaThreadCreateParams(),
 
@@ -629,6 +639,8 @@ public class MessageCreateParamsTest : TestBase
                     { "foo", JsonSerializer.SerializeToElement("bar") },
                 },
             },
+            Resumption = new BetaResumptionEnabled() { Token = "token" },
+            ServerTimeoutMinutes = 15,
             ServiceTier = ServiceTier.Auto,
             Speed = Speed.Standard,
             StopSequences = ["string"],
@@ -895,6 +907,10 @@ public class MessageCreateParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("inference_geo"));
         Assert.Null(parameters.OutputFormat);
         Assert.False(parameters.RawBodyData.ContainsKey("output_format"));
+        Assert.Null(parameters.Resumption);
+        Assert.False(parameters.RawBodyData.ContainsKey("resumption"));
+        Assert.Null(parameters.ServerTimeoutMinutes);
+        Assert.False(parameters.RawBodyData.ContainsKey("server_timeout_minutes"));
         Assert.Null(parameters.Speed);
         Assert.False(parameters.RawBodyData.ContainsKey("speed"));
         Assert.Null(parameters.Thread);
@@ -1027,6 +1043,8 @@ public class MessageCreateParamsTest : TestBase
             Fallbacks = null,
             InferenceGeo = null,
             OutputFormat = null,
+            Resumption = null,
+            ServerTimeoutMinutes = null,
             Speed = null,
             Thread = null,
         };
@@ -1051,6 +1069,10 @@ public class MessageCreateParamsTest : TestBase
         Assert.True(parameters.RawBodyData.ContainsKey("inference_geo"));
         Assert.Null(parameters.OutputFormat);
         Assert.True(parameters.RawBodyData.ContainsKey("output_format"));
+        Assert.Null(parameters.Resumption);
+        Assert.True(parameters.RawBodyData.ContainsKey("resumption"));
+        Assert.Null(parameters.ServerTimeoutMinutes);
+        Assert.True(parameters.RawBodyData.ContainsKey("server_timeout_minutes"));
         Assert.Null(parameters.Speed);
         Assert.True(parameters.RawBodyData.ContainsKey("speed"));
         Assert.Null(parameters.Thread);
@@ -1174,6 +1196,8 @@ public class MessageCreateParamsTest : TestBase
                     { "foo", JsonSerializer.SerializeToElement("bar") },
                 },
             },
+            Resumption = new BetaResumptionEnabled() { Token = "token" },
+            ServerTimeoutMinutes = 15,
             ServiceTier = ServiceTier.Auto,
             Speed = Speed.Standard,
             StopSequences = ["string"],

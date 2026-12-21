@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
-using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Threading;
@@ -15,58 +14,16 @@ namespace Anthropic.Helpers.Fallbacks;
 /// <summary>
 /// A snapshot of a beta <c>/v1/messages</c> request, held for retrying it through the fallback
 /// chain.
-///
-/// <para>The original <see cref="HttpRequestMessage"/> can't serve the retries itself: requests
-/// are single-send, and the caller disposes the request (and its content) as soon as response
-/// headers arrive: before a buffered retry, and long before the hop requests a spliced stream
-/// issues while its body is being read. So everything needed is captured eagerly, and each
-/// retry is minted as a fresh request from the captured pieces.</para>
 /// </summary>
-internal sealed class RequestSnapshot
+internal sealed class RequestSnapshot(Uri uri, HttpRequestMessage request)
+    : RequestTemplate(uri, request)
 {
-    // A hop nests streamed blocks inside the body, which can pass the default limit of 64 levels.
-    static readonly JsonSerializerOptions _bodyOptions = new()
-    {
-        Encoder = ModelBase.SerializerOptions.Encoder,
-        MaxDepth = 1000,
-    };
-
-    readonly Uri _uri;
-    readonly Version _version;
-#if NET
-    // Options replaced Properties in net5.0; snapshot whichever this TFM has, so hop requests
-    // carry the caller's per-request options (resilience settings, custom middleware keys, ...).
-    readonly HttpVersionPolicy _versionPolicy;
-    readonly IReadOnlyList<KeyValuePair<string, object?>> _options;
-#else
-    readonly IReadOnlyList<KeyValuePair<string, object>> _properties;
-#endif
-
     /// <summary>The entry whose request was resent without <c>speed</c>, if any.</summary>
     int? _indexResentWithoutSpeed;
-
-    /// <param name="uri">The request URI, already null-checked by the caller's gate.</param>
-    /// <param name="request">Read here and released, since the caller disposes it once
-    /// response headers arrive.</param>
-    public RequestSnapshot(Uri uri, HttpRequestMessage request)
-    {
-        _uri = uri;
-        _version = request.Version;
-#if NET
-        _versionPolicy = request.VersionPolicy;
-        _options = [.. request.Options];
-#else
-        _properties = [.. request.Properties];
-#endif
-    }
 
     public required IReadOnlyList<BetaFallbackParam> Entries { get; init; }
 
     public required FallbackDiagnostics Diagnostics { get; init; }
-
-    public required IReadOnlyList<KeyValuePair<string, string[]>> Headers { get; init; }
-
-    public required IReadOnlyList<KeyValuePair<string, string[]>> ContentHeaders { get; init; }
 
     public required byte[] BodyBytes { get; init; }
 
@@ -277,8 +234,7 @@ internal sealed class RequestSnapshot
         body.Remove("speed");
         return await SendBody().ConfigureAwait(false);
 
-        Task<HttpResponseMessage> SendBody() =>
-            send(Build(Encoding.UTF8.GetBytes(body.ToJsonString(_bodyOptions))), cancellationToken);
+        Task<HttpResponseMessage> SendBody() => send(Build(body), cancellationToken);
     }
 
     /// <summary>
@@ -301,33 +257,5 @@ internal sealed class RequestSnapshot
         {
             Diagnostics.WarnMissingStateOnce();
         }
-    }
-
-    HttpRequestMessage Build(byte[] bodyBytes)
-    {
-        HttpRequestMessage request = new(HttpMethod.Post, _uri) { Version = _version };
-#if NET
-        request.VersionPolicy = _versionPolicy;
-        foreach (var option in _options)
-        {
-            ((IDictionary<string, object?>)request.Options)[option.Key] = option.Value;
-        }
-#else
-        foreach (var property in _properties)
-        {
-            request.Properties[property.Key] = property.Value;
-        }
-#endif
-        foreach (var header in Headers)
-        {
-            request.Headers.TryAddWithoutValidation(header.Key, header.Value);
-        }
-        ByteArrayContent content = new(bodyBytes);
-        foreach (var header in ContentHeaders)
-        {
-            content.Headers.TryAddWithoutValidation(header.Key, header.Value);
-        }
-        request.Content = content;
-        return request;
     }
 }

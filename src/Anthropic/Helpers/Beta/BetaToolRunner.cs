@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 using Anthropic.Core;
 using Anthropic.Core.Telemetry;
 using Anthropic.Exceptions;
+using Anthropic.Helpers.Resumption;
 using Anthropic.Helpers.Threads;
 using Anthropic.Models.Beta.Messages;
 using Anthropic.Services.Beta;
@@ -34,6 +35,7 @@ public class BetaToolRunner : IAsyncEnumerable<BetaMessage>
     private readonly IReadOnlyList<BetaToolUnion> _allToolDefinitions;
     private readonly int? _maxIterations;
     private readonly MessageThreadState? _thread;
+    private readonly MessageCreateParams? _inheritedParams;
 
     // The options of the SDK client behind _service, which the runner's spans follow, or null
     // when the service is not the SDK's own and the runner emits none.
@@ -44,6 +46,7 @@ public class BetaToolRunner : IAsyncEnumerable<BetaMessage>
     private int _consumed;
 
     private MessageCreateParams _currentParams;
+    private MessageCreateParams? _previousParams;
     private bool _paramsMutated;
 
     private BetaCompactionConfig? _pendingCompaction;
@@ -114,6 +117,7 @@ public class BetaToolRunner : IAsyncEnumerable<BetaMessage>
         : this(thread.Service, thread.Params, tools, maxIterations, thread: false)
     {
         _thread = thread;
+        _inheritedParams = thread.Params;
     }
 
     /// <summary>
@@ -346,8 +350,12 @@ public class BetaToolRunner : IAsyncEnumerable<BetaMessage>
                     {
                         _thread?.ReplaceMessages(parameters.Messages);
                         var message = await (
-                            _thread?.Send(null, _ => parameters, ct)
-                            ?? _service.Create(parameters, ct)
+                            _thread?.Send(
+                                null,
+                                _thread.ChangesTo(parameters, _previousParams),
+                                ct,
+                                _inheritedParams
+                            ) ?? _service.Create(parameters, ct)
                         ).ConfigureAwait(false);
                         return (message, () => message);
                     },
@@ -380,8 +388,12 @@ public class BetaToolRunner : IAsyncEnumerable<BetaMessage>
                     var aggregator = new BetaMessageContentAggregator();
                     var stream = InToolRunnerSpan(
                         aggregator.CollectAsync(
-                            _thread?.Stream(null, _ => parameters, ct)
-                                ?? _service.CreateStreaming(parameters, ct)
+                            _thread?.Stream(
+                                null,
+                                _thread.ChangesTo(parameters, _previousParams),
+                                ct,
+                                _inheritedParams
+                            ) ?? _service.CreateStreaming(parameters, ct)
                         ),
                         ct
                     );
@@ -411,10 +423,27 @@ public class BetaToolRunner : IAsyncEnumerable<BetaMessage>
         [EnumeratorCancellation] CancellationToken cancellationToken = default
     )
     {
+        DropReplyCutOffWithResumption();
         var messages = new List<BetaMessageParam>(History);
         var iterations = 0;
-        var turnPaused = false;
-        var resumingPausedTurn = false;
+        var lastReply =
+            _thread?.LastReply is { } reply && MessageThreadState.EndIn(messages, reply.Message)
+                ? reply
+                : null;
+        var pausedReply = lastReply is { Whole: false }
+            ? _thread?.ReplyToContinue
+            : lastReply?.Message;
+        _currentParams =
+            _thread?.WithoutStaleToken(_currentParams, messages.Count) ?? _currentParams;
+        var turnPaused =
+            pausedReply?.StopReason?.Value() == BetaStopReason.PauseTurn
+            || ResumptionToken.IsSentBy(ResumptionToken.Continue(_currentParams, pausedReply));
+        var resumingPausedTurn = turnPaused;
+        if (turnPaused && lastReply is { Whole: false })
+        {
+            _thread?.DropPartialReply();
+            messages.RemoveAt(messages.Count - 1);
+        }
 
         while (true)
         {
@@ -422,6 +451,16 @@ public class BetaToolRunner : IAsyncEnumerable<BetaMessage>
                 yield break;
 
             _paramsMutated = false;
+
+            if (resumingPausedTurn && _thread?.LastReply is { Whole: false, ResumesTurn: true })
+            {
+                // A pushed paused reply only matches the thread once the partial one is gone.
+                if (pausedReply != null)
+                    _thread.DropPartialReply();
+                _thread.ReplaceMessages(messages);
+                _thread.DropPartialReply();
+                messages = [.. _thread.Messages];
+            }
 
             SendPendingToolChanges(messages, resumingPausedTurn);
 
@@ -439,13 +478,22 @@ public class BetaToolRunner : IAsyncEnumerable<BetaMessage>
                 continue;
             }
 
-            var (item, message) = await send(BuildRequestParams(messages), cancellationToken)
-                .ConfigureAwait(false);
+            var given = BuildRequestParams(messages);
+            var parameters = given;
+            if (_thread == null)
+            {
+                parameters = ResumptionToken.JoinUnfinishedTurn(
+                    ResumptionToken.Continue(parameters, pausedReply, _previousParams?.Container)
+                );
+            }
+            _currentParams = ResumptionToken.Drop(_currentParams);
+            var (item, message) = await send(parameters, cancellationToken).ConfigureAwait(false);
             iterations++;
 
             yield return item;
 
             var response = message();
+            _previousParams = MessageThreadState.WithContainerOf(given, response);
             _currentParams = MessageThreadState.WithContainerOf(_currentParams, response);
 
             var nextStep = DetermineNextStepFromStopReason(response);
@@ -453,15 +501,29 @@ public class BetaToolRunner : IAsyncEnumerable<BetaMessage>
             resumingPausedTurn = response.StopReason?.Value() == BetaStopReason.PauseTurn;
             if (turnPaused)
             {
-                _thread?.ThrowIfCreateOnlyChanged(BuildRequestParams(messages));
                 messages = HistoryAfter(response, messages);
+                pausedReply = MessageThreadState.EndIn(messages, response) ? response : null;
+                if (
+                    ResumptionToken.Of(pausedReply) != null
+                    && BetaAutoResumeHandler.Of(_service) != null
+                )
+                {
+                    yield break;
+                }
+                _thread?.ThrowIfCreateOnlyChanged(BuildRequestParams(messages));
                 continue;
             }
+            pausedReply = null;
 
-            var toolUseBlocks = nextStep == NextStep.RunTools ? CollectToolUses(response) : [];
+            var resumesTurn =
+                _thread?.LastReply?.ResumesTurn ?? ResumptionToken.IsSentBy(parameters);
+            var toolUseBlocks =
+                nextStep == NextStep.RunTools
+                    ? CollectToolUses(resumesTurn ? messages : [], response)
+                    : [];
             if (toolUseBlocks.Count == 0)
             {
-                if (PrepareFinalCompaction(response, messages) is { } last)
+                if (PrepareFinalCompaction(response, messages, resumesTurn) is { } last)
                 {
                     await foreach (
                         var compacted in CompactAsync(send, last, messages, cancellationToken)
@@ -506,6 +568,28 @@ public class BetaToolRunner : IAsyncEnumerable<BetaMessage>
 
             // The run can end here, and the thread goes on from the results.
             _thread?.ReplaceMessages(messages);
+        }
+    }
+
+    private void DropReplyCutOffWithResumption()
+    {
+        if (
+            _maxIterations <= 0
+            || _thread?.LastReply is not { CutOffWithResumption: true } reply
+            || !MessageThreadState.EndIn(History, reply.Message)
+        )
+        {
+            return;
+        }
+
+        _thread.DropPartialReply();
+        var messages = _currentParams.Messages;
+        if (MessageThreadState.EndIn(messages, reply.Message))
+        {
+            _currentParams = _currentParams with
+            {
+                Messages = [.. messages.Take(messages.Count - 1)],
+            };
         }
     }
 
@@ -675,7 +759,8 @@ public class BetaToolRunner : IAsyncEnumerable<BetaMessage>
     /// </summary>
     private BetaCompactionConfig? PrepareFinalCompaction(
         BetaMessage response,
-        List<BetaMessageParam> messages
+        List<BetaMessageParam> messages,
+        bool resumesTurn
     )
     {
         if (_pendingCompaction == null)
@@ -688,16 +773,15 @@ public class BetaToolRunner : IAsyncEnumerable<BetaMessage>
             messages.Clear();
             messages.AddRange(_currentParams.Messages);
         }
-        else if (response.Content.Any(block => block.TryPickToolUse(out _)))
+        else if (
+            response.Content.Any(block => block.TryPickToolUse(out _))
+            || (resumesTurn && CollectToolUses(messages, response).Count > 0)
+        )
         {
             // A turn that was cut short can end with tool calls that are never run, and the API
             // can't compact a conversation whose last turn has an unanswered tool call.
-            Warn(
-                "the pending compaction was skipped because the last turn ended with tool calls "
-                    + $"that were not run (stop_reason: {response.StopReason?.Raw()}). Call "
-                    + "`CompactBeforeNextTurn()` again if you continue the conversation."
-            );
-            _pendingCompaction = null;
+            SkipCompaction("ended with tool calls that were not run", response);
+            return null;
         }
         else if (_thread != null)
         {
@@ -709,7 +793,31 @@ public class BetaToolRunner : IAsyncEnumerable<BetaMessage>
             messages.Add(MessageThreadState.ToAssistantParam(response));
         }
 
+        if (response.IncompleteContent != null && EndsInThinkingOrAServerTool(messages))
+        {
+            SkipCompaction("was cut short", response);
+        }
+
         return _pendingCompaction;
+    }
+
+    private static bool EndsInThinkingOrAServerTool(IReadOnlyList<BetaMessageParam> messages) =>
+        ResumptionToken.UnfinishedTurn(messages) is { Count: > 0 } turn
+        && turn[turn.Count - 1].GetProperty("type").GetString() is { } type
+        && (
+            type.EndsWith("thinking", StringComparison.Ordinal)
+            || type.EndsWith("_tool_use", StringComparison.Ordinal)
+            || type.EndsWith("_tool_result", StringComparison.Ordinal)
+        );
+
+    private void SkipCompaction(string reason, BetaMessage response)
+    {
+        Warn(
+            $"the pending compaction was skipped because the last turn {reason} "
+                + $"(stop_reason: {response.StopReason?.Raw()}). Call "
+                + "`CompactBeforeNextTurn()` again if you continue the conversation."
+        );
+        _pendingCompaction = null;
     }
 
     private static void Warn(string message) =>
@@ -871,6 +979,7 @@ public class BetaToolRunner : IAsyncEnumerable<BetaMessage>
             BetaStopReason.EndTurn
             or BetaStopReason.StopSequence
             or BetaStopReason.MaxTokens
+            or BetaStopReason.ServerTimeout
             or BetaStopReason.ModelContextWindowExceeded
             or BetaStopReason.SchemaEnforcementFailed
             or BetaStopReason.Refusal => NextStep.Stop,
@@ -883,11 +992,21 @@ public class BetaToolRunner : IAsyncEnumerable<BetaMessage>
     /// the fallback handler trims them from replayed history, so answering them would
     /// orphan their <c>tool_results</c>.
     /// </summary>
-    private static List<BetaToolUseBlock> CollectToolUses(BetaMessage response)
+    private static List<BetaToolUseBlock> CollectToolUses(
+        IReadOnlyList<BetaMessageParam> resumed,
+        BetaMessage response
+    )
     {
+        BetaContentBlock[] content =
+        [
+            .. ResumptionToken
+                .UnfinishedTurn(resumed)
+                .Select(block => block.Deserialize<BetaContentBlock>(ModelBase.SerializerOptions)!),
+            .. response.Content,
+        ];
         var seam = -1;
         var index = 0;
-        foreach (var block in response.Content)
+        foreach (var block in content)
         {
             if (block.TryPickFallback(out _))
             {
@@ -898,7 +1017,7 @@ public class BetaToolRunner : IAsyncEnumerable<BetaMessage>
 
         var toolUseBlocks = new List<BetaToolUseBlock>();
         index = 0;
-        foreach (var block in response.Content)
+        foreach (var block in content)
         {
             if (index > seam && block.TryPickToolUse(out var toolUse))
             {

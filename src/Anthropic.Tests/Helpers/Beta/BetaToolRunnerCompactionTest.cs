@@ -473,6 +473,34 @@ public class BetaToolRunnerCompactionTest
         AssertJson(CompactionBlockAlone, runner.Params.RawBodyData["messages"]);
     }
 
+    [Theory]
+    [InlineData("thinking", true)]
+    [InlineData("server_tool_use", true)]
+    [InlineData("web_search_tool_result", true)]
+    [InlineData("text", false)]
+    public async Task CompactBeforeNextTurn_CutFinalTurn_SkipsUnlessItEndsInText(
+        string lastBlockType,
+        bool skips
+    )
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var block = Block($$"""{"type":"{{lastBlockType}}"}""");
+        var cut = MakeMessage([block], BetaStopReason.MaxTokens) with { IncompleteContent = [] };
+        var script = new Script(cut, CompactedResponse());
+        var runner = WeatherRunner(script);
+
+        var stderr = await FallbackTestSupport.CaptureStderr(async () =>
+        {
+            await foreach (var _ in runner.WithCancellation(ct))
+            {
+                runner.CompactBeforeNextTurn();
+            }
+        });
+
+        Assert.Equal(skips ? 1 : 2, script.Requests.Count);
+        Assert.Equal(skips, stderr.Contains("the last turn was cut short"));
+    }
+
     [Fact]
     public async Task CompactBeforeNextTurn_FinalTurnWithUnrunToolCalls_SkipsAndWarns()
     {

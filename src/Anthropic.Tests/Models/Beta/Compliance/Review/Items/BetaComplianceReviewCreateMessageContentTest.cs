@@ -92,6 +92,25 @@ public class BetaComplianceReviewCreateMessageContentTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
+                IncompleteContent =
+                [
+                    new Messages::BetaIncompleteTextBlock()
+                    {
+                        Citations =
+                        [
+                            new Messages::BetaCitationCharLocation()
+                            {
+                                CitedText = "The grass is green. The sky is blue.",
+                                DocumentIndex = 0,
+                                DocumentTitle = "My Document",
+                                EndCharIndex = 36,
+                                FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
+                                StartCharIndex = 0,
+                            },
+                        ],
+                        Text = "text",
+                    },
+                ],
                 InputTransformations = [],
             },
         };
@@ -165,6 +184,25 @@ public class BetaComplianceReviewCreateMessageContentTest : TestBase
                 ServiceTier = Messages::BetaUsageServiceTier.Standard,
                 Speed = Messages::BetaUsageSpeed.Standard,
             },
+            IncompleteContent =
+            [
+                new Messages::BetaIncompleteTextBlock()
+                {
+                    Citations =
+                    [
+                        new Messages::BetaCitationCharLocation()
+                        {
+                            CitedText = "The grass is green. The sky is blue.",
+                            DocumentIndex = 0,
+                            DocumentTitle = "My Document",
+                            EndCharIndex = 36,
+                            FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
+                            StartCharIndex = 0,
+                        },
+                    ],
+                    Text = "text",
+                },
+            ],
             InputTransformations = [],
         };
         JsonElement expectedType = JsonSerializer.SerializeToElement("create_message");
@@ -262,6 +300,25 @@ public class BetaComplianceReviewCreateMessageContentTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
+                IncompleteContent =
+                [
+                    new Messages::BetaIncompleteTextBlock()
+                    {
+                        Citations =
+                        [
+                            new Messages::BetaCitationCharLocation()
+                            {
+                                CitedText = "The grass is green. The sky is blue.",
+                                DocumentIndex = 0,
+                                DocumentTitle = "My Document",
+                                EndCharIndex = 36,
+                                FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
+                                StartCharIndex = 0,
+                            },
+                        ],
+                        Text = "text",
+                    },
+                ],
                 InputTransformations = [],
             },
         };
@@ -357,6 +414,25 @@ public class BetaComplianceReviewCreateMessageContentTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
+                IncompleteContent =
+                [
+                    new Messages::BetaIncompleteTextBlock()
+                    {
+                        Citations =
+                        [
+                            new Messages::BetaCitationCharLocation()
+                            {
+                                CitedText = "The grass is green. The sky is blue.",
+                                DocumentIndex = 0,
+                                DocumentTitle = "My Document",
+                                EndCharIndex = 36,
+                                FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
+                                StartCharIndex = 0,
+                            },
+                        ],
+                        Text = "text",
+                    },
+                ],
                 InputTransformations = [],
             },
         };
@@ -437,6 +513,25 @@ public class BetaComplianceReviewCreateMessageContentTest : TestBase
                 ServiceTier = Messages::BetaUsageServiceTier.Standard,
                 Speed = Messages::BetaUsageSpeed.Standard,
             },
+            IncompleteContent =
+            [
+                new Messages::BetaIncompleteTextBlock()
+                {
+                    Citations =
+                    [
+                        new Messages::BetaCitationCharLocation()
+                        {
+                            CitedText = "The grass is green. The sky is blue.",
+                            DocumentIndex = 0,
+                            DocumentTitle = "My Document",
+                            EndCharIndex = 36,
+                            FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
+                            StartCharIndex = 0,
+                        },
+                    ],
+                    Text = "text",
+                },
+            ],
             InputTransformations = [],
         };
         JsonElement expectedType = JsonSerializer.SerializeToElement("create_message");
@@ -534,6 +629,25 @@ public class BetaComplianceReviewCreateMessageContentTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
+                IncompleteContent =
+                [
+                    new Messages::BetaIncompleteTextBlock()
+                    {
+                        Citations =
+                        [
+                            new Messages::BetaCitationCharLocation()
+                            {
+                                CitedText = "The grass is green. The sky is blue.",
+                                DocumentIndex = 0,
+                                DocumentTitle = "My Document",
+                                EndCharIndex = 36,
+                                FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
+                                StartCharIndex = 0,
+                            },
+                        ],
+                        Text = "text",
+                    },
+                ],
                 InputTransformations = [],
             },
         };
@@ -623,6 +737,25 @@ public class BetaComplianceReviewCreateMessageContentTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
+                IncompleteContent =
+                [
+                    new Messages::BetaIncompleteTextBlock()
+                    {
+                        Citations =
+                        [
+                            new Messages::BetaCitationCharLocation()
+                            {
+                                CitedText = "The grass is green. The sky is blue.",
+                                DocumentIndex = 0,
+                                DocumentTitle = "My Document",
+                                EndCharIndex = 36,
+                                FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
+                                StartCharIndex = 0,
+                            },
+                        ],
+                        Text = "text",
+                    },
+                ],
                 InputTransformations = [],
             },
         };

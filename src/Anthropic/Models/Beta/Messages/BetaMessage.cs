@@ -148,12 +148,12 @@ public sealed record class BetaMessage : JsonModel
     ///
     /// <para>This is `null` when the `stop_reason` has no additional detail to report.</para>
     /// </summary>
-    public required BetaRefusalStopDetails? StopDetails
+    public required BetaStopDetails? StopDetails
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<BetaRefusalStopDetails>("stop_details");
+            return this._rawData.GetNullableClass<BetaStopDetails>("stop_details");
         }
         init { this._rawData.Set("stop_details", value); }
     }
@@ -243,6 +243,36 @@ public sealed record class BetaMessage : JsonModel
     }
 
     /// <summary>
+    /// The block that was left out of `content` because the response stopped before
+    /// the block finished. `[]` when no block was left out or the block is not shown,
+    /// and in `message_start`: a streaming client builds the list from the block
+    /// that closes with `incomplete: true`. Do not send an item back in a request.
+    /// </summary>
+    public IReadOnlyList<BetaIncompleteContentBlock>? IncompleteContent
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<ImmutableArray<BetaIncompleteContentBlock>>(
+                "incomplete_content"
+            );
+        }
+        init
+        {
+            if (value == null)
+            {
+                this._rawData.Remove("incomplete_content");
+                return;
+            }
+
+            this._rawData.Set<ImmutableArray<BetaIncompleteContentBlock>?>(
+                "incomplete_content",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
     /// Changes the API made to the request's input before showing it to the model,
     /// and blocks that failed a binding check but were left unchanged: one entry
     /// per block, in request order. Two entry types today. `thinking_dropped` —
@@ -306,6 +336,10 @@ public sealed record class BetaMessage : JsonModel
             throw new AnthropicInvalidDataException("Invalid value given for constant");
         }
         this.Usage.Validate();
+        foreach (var item in this.IncompleteContent ?? [])
+        {
+            item.Validate();
+        }
         foreach (var item in this.InputTransformations ?? [])
         {
             item.Validate();

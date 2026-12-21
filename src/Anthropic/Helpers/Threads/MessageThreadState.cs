@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
@@ -9,6 +10,7 @@ using System.Threading.Tasks;
 using Anthropic.Core;
 using Anthropic.Exceptions;
 using Anthropic.Helpers.Beta;
+using Anthropic.Helpers.Resumption;
 using Anthropic.Models.Beta;
 using Anthropic.Models.Beta.Messages;
 using Anthropic.Services.Beta;
@@ -45,7 +47,10 @@ internal abstract record ThreadAnchor
 /// <summary>
 /// A reply as the API sent it: all of it, or the part that arrived before its stream ended.
 /// </summary>
-internal sealed record ReceivedReply(BetaMessage Message, bool Whole);
+internal sealed record ReceivedReply(BetaMessage Message, bool Whole, bool ResumesTurn)
+{
+    internal bool CutOffWithResumption { get; init; }
+}
 
 /// <summary>One message of a thread's history, with the reply it records if the API sent it.</summary>
 internal sealed class ThreadEntry(BetaMessageParam param, ReceivedReply? reply = null)
@@ -102,13 +107,27 @@ internal sealed class MessageThreadState
     readonly List<ThreadEntry> _staged = [];
 
     MessageCreateParams _fields;
+    FieldChanges? _lastChanges;
+    (string Token, int MessageCount)? _cutOffResume;
     ThreadAnchor _anchor = new ThreadAnchor.Create();
     Turn? _turn;
+
+    sealed record FieldChanges(MessageCreateParams Before, MessageCreateParams After);
 
     sealed class Turn(MessageCreateParams fields, int stagedBefore)
     {
         /// <summary>What the turn's requests send beside their messages.</summary>
-        internal MessageCreateParams Fields { get; } = fields with { Messages = [] };
+        internal MessageCreateParams Fields { get; set; } = fields with { Messages = [] };
+
+        internal required FieldChanges Changes { get; set; }
+
+        internal required FieldChanges? EarlierChanges { get; init; }
+
+        internal bool ResumesTurn { get; } = ResumptionToken.IsSentBy(fields);
+
+        internal string? ThreadToken { get; set; }
+
+        internal required int StoredBefore { get; init; }
 
         /// <summary>How many messages were staged before the turn staged those it was given.</summary>
         internal int StagedBefore { get; } = stagedBefore;
@@ -161,6 +180,20 @@ internal sealed class MessageThreadState
 
     internal ReceivedReply? LastReply => _stored.LastOrDefault(entry => entry.Reply != null)?.Reply;
 
+    internal BetaMessage? ReplyToContinue =>
+        _staged.Count == 0
+            ? _stored.LastOrDefault(entry => entry.Reply is not { Whole: false })?.Reply?.Message
+            : null;
+
+    FieldChanges? ChangesToResume =>
+        ReplyToContinue is { StopDetails: not null } reply
+        && (
+            ResumptionToken.Of(reply) != null
+            || reply.StopReason?.Value() == BetaStopReason.PauseTurn
+        )
+            ? _lastChanges
+            : null;
+
     internal MessageCreateParams Params => _fields with { Messages = Messages };
 
     /// <summary>
@@ -191,6 +224,10 @@ internal sealed class MessageThreadState
             ),
         };
 
+    internal static bool EndIn(IReadOnlyList<BetaMessageParam> messages, BetaMessage reply) =>
+        messages.Count > 0
+        && JsonElement.DeepEquals(messages[messages.Count - 1].Json, ToAssistantParam(reply).Json);
+
     /// <summary>
     /// Replies as the messages to stage for them: none for the last reply, which the history
     /// already holds.
@@ -210,6 +247,39 @@ internal sealed class MessageThreadState
         }
     }
 
+    internal Func<MessageCreateParams, MessageCreateParams> ChangesTo(
+        MessageCreateParams parameters,
+        MessageCreateParams? previous
+    )
+    {
+        var before = _fields;
+        return fields =>
+            parameters.Compaction != null || ChangesToResume == null
+                ? parameters
+                : WithStoppedContainer(
+                    WithChanges(
+                        WithChanges(fields, previous ?? before, parameters),
+                        before,
+                        parameters
+                    )
+                );
+    }
+
+    MessageCreateParams WithStoppedContainer(MessageCreateParams fields) =>
+        ChangesToResume is { After.Container.Value: BetaContainerParams container } stopped
+        && stopped.After.Container != stopped.Before.Container
+        && ReplyToContinue?.Container is { ID: var id }
+        && (
+            fields.Container is not { Value: var named }
+            || Equals(named, id)
+            || Equals(named, new BetaContainerParams { ID = id })
+        )
+            ? fields with
+            {
+                Container = container with { ID = id },
+            }
+            : fields;
+
     internal void Update(Func<MessageCreateParams, MessageCreateParams> configure) =>
         _fields = Without(configure(Params), "thread");
 
@@ -226,6 +296,8 @@ internal sealed class MessageThreadState
         )
         {
             _anchor = _anchor,
+            _lastChanges = _lastChanges,
+            _cutOffResume = _cutOffResume,
         };
         fork._stored.AddRange(_stored);
         fork._staged.AddRange(_staged);
@@ -269,23 +341,32 @@ internal sealed class MessageThreadState
     internal async Task<BetaMessage> Send(
         IEnumerable<BetaMessageParam>? messages,
         Func<MessageCreateParams, MessageCreateParams>? configure,
-        CancellationToken cancellationToken
+        CancellationToken cancellationToken,
+        MessageCreateParams? inherited = null
     )
     {
-        var turn = StartTurn(messages, configure);
+        var turn = StartTurn(messages, configure, inherited);
         try
         {
-            while (true)
+            var resumed = BetaAutoResumeHandler.Of(Service)?.StartTurn(Request(turn));
+            try
             {
-                try
-                {
-                    var reply = await Service
-                        .Create(Request(turn), cancellationToken)
+                var reply = resumed is not null
+                    ? await ResumedReply(resumed, turn, cancellationToken).ConfigureAwait(false)
+                    : await Create(turn, request => Service.Create(request, cancellationToken))
                         .ConfigureAwait(false);
-                    RecordReply(turn, reply);
-                    return reply;
+                RecordReply(turn, reply);
+                return reply;
+            }
+            catch when (resumed is { Resumed: true })
+            {
+                TakeBackStop(turn);
+                if (_staged.Count == turn.StagedBefore)
+                {
+                    RestoreThreadToken(turn);
                 }
-                catch (AnthropicApiException e) when (RecoversFrom(turn, e)) { }
+                StartNewThread();
+                throw;
             }
         }
         finally
@@ -294,25 +375,115 @@ internal sealed class MessageThreadState
         }
     }
 
+    async Task<T> Create<T>(Turn turn, Func<MessageCreateParams, Task<T>> create)
+    {
+        while (true)
+        {
+            try
+            {
+                return await create(Request(turn)).ConfigureAwait(false);
+            }
+            catch (AnthropicApiException e) when (RecoversFrom(turn, e)) { }
+        }
+    }
+
+    async Task<BetaMessage> ResumedReply(
+        ResumedTurn resumed,
+        Turn turn,
+        CancellationToken cancellationToken
+    )
+    {
+        while (true)
+        {
+            using var response = await Create(
+                    turn,
+                    request => Service.WithRawResponse.Create(request, cancellationToken)
+                )
+                .ConfigureAwait(false);
+            var message = await response.Deserialize(cancellationToken).ConfigureAwait(false);
+            var joined = resumed.Join(JsonNodes.ToObject(message));
+            if (!resumed.StartResume(joined, response.RequestID))
+            {
+                return resumed.Resumed
+                    ? joined.Deserialize<BetaMessage>(ModelBase.SerializerOptions)!
+                    : message;
+            }
+            ResumeFrom(turn, resumed.LastStop!);
+        }
+    }
+
+    async IAsyncEnumerable<BetaRawMessageStreamEvent> ResumedEvents(
+        ResumedTurn resumed,
+        Turn turn,
+        [EnumeratorCancellation] CancellationToken cancellationToken
+    )
+    {
+        var first = await Open().ConfigureAwait(false);
+        await foreach (var streamEvent in first.ResumeWith(resumed, Next).ConfigureAwait(false))
+        {
+            yield return streamEvent.Deserialize<BetaRawMessageStreamEvent>(
+                ModelBase.SerializerOptions
+            )!;
+        }
+
+        async Task<StreamedResponse?> Next()
+        {
+            ResumeFrom(turn, resumed.LastStop!);
+            return await Open().ConfigureAwait(false);
+        }
+
+        async Task<StreamedResponse> Open()
+        {
+            var response = await Create(
+                    turn,
+                    request => Service.WithRawResponse.CreateStreaming(request, cancellationToken)
+                )
+                .ConfigureAwait(false);
+            return new(response.RequestID, Read(response, cancellationToken));
+        }
+
+        static async IAsyncEnumerable<JsonObject> Read(
+            StreamingHttpResponse<BetaRawMessageStreamEvent> response,
+            [EnumeratorCancellation] CancellationToken token
+        )
+        {
+            using (response)
+            {
+                await foreach (var streamEvent in response.Enumerate(token).ConfigureAwait(false))
+                {
+                    if (streamEvent.Value is BetaRawMessageStopEvent)
+                    {
+                        response.Span?.SetStatus(ActivityStatusCode.Ok);
+                    }
+                    yield return JsonNodes.ToObject(streamEvent);
+                }
+            }
+        }
+    }
+
     /// <summary>One streamed turn, which starts when the result is first read.</summary>
     internal async IAsyncEnumerable<BetaRawMessageStreamEvent> Stream(
         IEnumerable<BetaMessageParam>? messages,
         Func<MessageCreateParams, MessageCreateParams>? configure,
-        [EnumeratorCancellation] CancellationToken cancellationToken
+        [EnumeratorCancellation] CancellationToken cancellationToken,
+        MessageCreateParams? inherited = null
     )
     {
         // Null once the turn has ended.
-        Turn? turn = StartTurn(messages, configure);
+        Turn? turn = StartTurn(messages, configure, inherited);
         StreamedReply? reply = null;
         IAsyncEnumerator<BetaRawMessageStreamEvent>? events = null;
         try
         {
+            var resumed = BetaAutoResumeHandler.Of(Service)?.StartTurn(Request(turn));
             bool more;
             while (true)
             {
-                events = Service
-                    .CreateStreaming(Request(turn), cancellationToken)
-                    .GetAsyncEnumerator(cancellationToken);
+                events = (
+                    resumed == null
+                        ? Service.CreateStreaming(Request(turn), cancellationToken)
+                        : ResumedEvents(resumed, turn, cancellationToken)
+                ).GetAsyncEnumerator(cancellationToken);
                 try
                 {
                     more = await events.MoveNextAsync().ConfigureAwait(false);
@@ -334,7 +505,7 @@ internal sealed class MessageThreadState
                 }
                 else if (turn != null && reply?.Add(streamEvent) is { } whole)
                 {
-                    RecordReply(turn, whole);
+                    RecordReply(turn, whole with { ID = resumed?.LastMessageID ?? whole.ID });
                     EndTurn(turn);
                     turn = null;
                 }
@@ -350,13 +521,22 @@ internal sealed class MessageThreadState
             {
                 if (reply != null)
                 {
+                    TakeBackStop(turn);
+                    if (ThreadTokenSentBy(turn) is { } token)
+                    {
+                        _cutOffResume = (token, _stored.Count + _staged.Count);
+                    }
                     // The API holds either the whole reply or none of it. A refused turn is not
                     // recorded, whether or not all of its stream was read.
                     if (!reply.IsRefusal)
                     {
+                        RestoreThreadToken(turn);
                         Store(
                             reply.Partial() is { } part
-                                ? new ReceivedReply(part, Whole: false)
+                                ? new ReceivedReply(part, Whole: false, turn.ResumesTurn)
+                                {
+                                    CutOffWithResumption = UsesResumption(turn.Fields),
+                                }
                                 : null
                         );
                     }
@@ -425,38 +605,63 @@ internal sealed class MessageThreadState
         foreach (var entry in messages.Select(message => new ThreadEntry(message)))
         {
             // The history already holds the last reply, so a copy directly after it adds nothing.
-            if (
-                _staged.Count > 0
-                || _stored.LastOrDefault() is not { Reply: not null } last
-                || !SameMessage(last, entry)
-            )
+            if (!RepeatsLastReply(entry))
             {
                 _staged.Add(entry);
             }
         }
     }
 
-    Turn StartTurn(
-        IEnumerable<BetaMessageParam>? messages,
-        Func<MessageCreateParams, MessageCreateParams>? configure
-    )
+    bool RepeatsLastReply(ThreadEntry entry) =>
+        _staged.Count == 0
+        && _stored.LastOrDefault() is { Reply: not null } last
+        && SameMessage(last, entry);
+
+    internal void DropPartialReply()
     {
-        ThrowIfTurnInProgress();
-
-        var fields = configure?.Invoke(Params) ?? _fields;
-        ThrowIfCreateOnlyChanged(fields);
-
-        var stagedBefore = _staged.Count;
-        Stage(messages ?? []);
-
-        // With nothing new to send, a turn whose stream ended early is sent again, in place of the
-        // part of its reply that arrived.
         if (_staged.Count == 0 && _stored.LastOrDefault() is { Reply.Whole: false })
         {
             _stored.RemoveAt(_stored.Count - 1);
         }
+    }
 
-        return _turn = new Turn(fields, stagedBefore);
+    Turn StartTurn(
+        IEnumerable<BetaMessageParam>? messages,
+        Func<MessageCreateParams, MessageCreateParams>? configure,
+        MessageCreateParams? inherited
+    )
+    {
+        ThrowIfTurnInProgress();
+
+        List<BetaMessageParam> given = [.. messages ?? []];
+        var before = configure == null ? _fields : Params;
+        var fields = before;
+        if (ChangesToResume is { } stopped && given.All(message => RepeatsLastReply(new(message))))
+        {
+            fields = ResumptionToken.Drop(WithChanges(stopped.After, stopped.Before, before));
+            fields = WithStoppedContainer(fields);
+        }
+        var after = configure == null ? fields : configure(fields);
+        ThrowIfCreateOnlyChanged(after);
+
+        var stagedBefore = _staged.Count;
+        Stage(given);
+
+        // With nothing new to send, a turn whose stream ended early is sent again, in place of the
+        // part of its reply that arrived.
+        DropPartialReply();
+
+        after = WithoutStaleToken(after, _stored.Count + _staged.Count);
+        fields = ResumptionToken.Continue(after, ReplyToContinue, _lastChanges?.After.Container);
+        return _turn = new Turn(fields, stagedBefore)
+        {
+            Changes = new(
+                Without(before, "fallback_credit_token"),
+                Without(WithCredentialsUpdatedSince(inherited, after), "fallback_credit_token")
+            ),
+            EarlierChanges = _lastChanges,
+            StoredBefore = _stored.Count,
+        };
     }
 
     void EndTurn(Turn turn)
@@ -486,10 +691,11 @@ internal sealed class MessageThreadState
         {
             Messages =
             [
-                .. _anchor is ThreadAnchor.Continue ? [] : StoredToSendAgain(),
+                .. _anchor is ThreadAnchor.Continue ? [] : StoredToSendAgain(turn),
                 .. _staged.Select(entry => entry.Param),
             ],
         };
+        request = ResumptionToken.JoinUnfinishedTurn(request);
         if (_anchor is ThreadAnchor.Unthreaded)
         {
             return Without(request, "thread");
@@ -518,9 +724,13 @@ internal sealed class MessageThreadState
     /// reply go without the <c>cache_control</c> of their content blocks, each of which was set
     /// for the request that first sent it. The messages after it were never answered.
     /// </summary>
-    IEnumerable<BetaMessageParam> StoredToSendAgain()
+    IEnumerable<BetaMessageParam> StoredToSendAgain(Turn turn)
     {
-        var answered = _stored.FindLastIndex(entry => entry.Reply != null) + 1;
+        var end =
+            ResumptionToken.IsSentBy(turn.Fields) && _staged.Count == 0
+                ? _stored.FindLastIndex(entry => entry.Reply == null) + 1
+                : _stored.Count;
+        var answered = _stored.GetRange(0, end).FindLastIndex(entry => entry.Reply != null) + 1;
         return _stored.Select(
             (entry, index) => index < answered ? WithoutCacheControl(entry) : entry.Param
         );
@@ -553,8 +763,59 @@ internal sealed class MessageThreadState
         }
     }
 
+    bool UsesResumption(MessageCreateParams fields) =>
+        fields.RawBodyData.ContainsKey("resumption")
+            ? fields.Resumption?.Value is BetaResumptionEnabled
+            : BetaAutoResumeHandler.Of(Service) != null;
+
+    string? ThreadTokenSentBy(Turn turn) =>
+        ResumptionToken.SentBy(turn.Fields) is { } token && token == ResumptionToken.SentBy(_fields)
+            ? token
+            : null;
+
+    void RestoreThreadToken(Turn turn)
+    {
+        if (
+            turn.ThreadToken is { } token
+            && _fields.Resumption?.Value is BetaResumptionEnabled { Token: null }
+        )
+        {
+            _fields = _fields with { Resumption = new BetaResumptionEnabled { Token = token } };
+            _cutOffResume = (token, _stored.Count + _staged.Count);
+        }
+    }
+
+    internal MessageCreateParams WithoutStaleToken(MessageCreateParams fields, int messageCount) =>
+        _cutOffResume is { } cutOff
+        && cutOff.Token == ResumptionToken.SentBy(fields)
+        && messageCount > cutOff.MessageCount
+            ? ResumptionToken.Drop(fields)
+            : fields;
+
+    void ResumeFrom(Turn turn, BetaMessage stop)
+    {
+        turn.ThreadToken ??= ThreadTokenSentBy(turn);
+        RecordReply(turn, stop);
+        turn.Fields = ResumptionToken.Resume(turn.Fields, stop, turn.Fields.Container);
+    }
+
+    bool IsResumed(Turn turn) => _stored.Count > turn.StoredBefore;
+
+    void TakeBackStop(Turn turn)
+    {
+        if (IsResumed(turn))
+        {
+            _staged.AddRange(_stored.Skip(turn.StoredBefore));
+            _staged.RemoveAt(_staged.Count - 1);
+            _stored.RemoveRange(turn.StoredBefore, _stored.Count - turn.StoredBefore);
+            _lastChanges = turn.EarlierChanges;
+        }
+    }
+
     void RecordReply(Turn turn, BetaMessage reply)
     {
+        TakeBackStop(turn);
+        _fields = ResumptionToken.Drop(_fields);
         if (IsRefusal(reply))
         {
             // The API may hold the refused turn, and a continue cannot leave it out.
@@ -562,7 +823,11 @@ internal sealed class MessageThreadState
             return;
         }
 
-        Store(new ReceivedReply(reply, Whole: true));
+        Store(new ReceivedReply(reply, Whole: true, turn.ResumesTurn));
+        _lastChanges = turn.Changes = new(
+            WithContainerOf(turn.Changes.Before, reply),
+            WithContainerOf(turn.Changes.After, reply)
+        );
         if (_anchor is ThreadAnchor.Create)
         {
             // What creates the thread is the thread's from then on, also when it was given for
@@ -579,7 +844,7 @@ internal sealed class MessageThreadState
                 reply.ID,
                 Field(turn.Fields, "system"),
                 Field(turn.Fields, "tools"),
-                create.ReplacesThreadNotFound ? turn.Fields : null
+                create.ReplacesThreadNotFound ? Without(turn.Fields, "resumption") : null
             ),
             ThreadAnchor.Continue created => created with
             {
@@ -642,7 +907,7 @@ internal sealed class MessageThreadState
             var notFound = code == NotFoundCode;
             _anchor =
                 notFound
-                && turn.Fields.Equals(continued.ReplacedThreadNotFoundWith)
+                && Without(turn.Fields, "resumption").Equals(continued.ReplacedThreadNotFoundWith)
                 && UnsupportedRequestBehavior == BetaUnsupportedRequestBehavior.ContinueUnthreaded
                     ? new ThreadAnchor.Unthreaded()
                     : new ThreadAnchor.Create(ReplacesThreadNotFound: notFound);
@@ -690,6 +955,71 @@ internal sealed class MessageThreadState
         && !(value.ValueKind == JsonValueKind.Array && value.GetArrayLength() == 0)
             ? value
             : null;
+
+    static MessageCreateParams WithChanges(
+        MessageCreateParams fields,
+        MessageCreateParams before,
+        MessageCreateParams after
+    )
+    {
+        return MessageCreateParams.FromRawUnchecked(
+            Merge(fields.RawHeaderData, before.RawHeaderData, after.RawHeaderData),
+            Merge(fields.RawQueryData, before.RawQueryData, after.RawQueryData),
+            Merge(fields.RawBodyData, before.RawBodyData, after.RawBodyData)
+        );
+
+        static Dictionary<string, JsonElement> Merge(
+            IReadOnlyDictionary<string, JsonElement> fields,
+            IReadOnlyDictionary<string, JsonElement> before,
+            IReadOnlyDictionary<string, JsonElement> after
+        )
+        {
+            var merged = fields
+                .Where(field => after.ContainsKey(field.Key) || !before.ContainsKey(field.Key))
+                .ToDictionary(field => field.Key, field => field.Value);
+            foreach (var field in after)
+            {
+                if (!before.TryGetValue(field.Key, out var old) || WasSet(field, old))
+                {
+                    merged[field.Key] = field.Value;
+                }
+            }
+            return merged;
+        }
+
+        // Setting a field makes a new element, even for the same value. The thread and the runner
+        // set `container` and `tools` themselves, so those are compared by value.
+        static bool WasSet(KeyValuePair<string, JsonElement> field, JsonElement old) =>
+            field.Key is "container" or "tools"
+                ? !SameValue(old, field.Value)
+                : !old.Equals(field.Value);
+    }
+
+    MessageCreateParams WithCredentialsUpdatedSince(
+        MessageCreateParams? inherited,
+        MessageCreateParams fields
+    )
+    {
+        if (inherited == null)
+        {
+            return fields;
+        }
+
+        var before = Credentials(inherited);
+        var updated = WithChanges(fields, before, Credentials(_fields));
+        return WithChanges(updated, before, Credentials(fields));
+    }
+
+    static MessageCreateParams Credentials(MessageCreateParams fields) =>
+        MessageCreateParams.FromRawUnchecked(
+            fields
+                .RawHeaderData.Where(header => header.Key != "anthropic-beta")
+                .ToDictionary(header => header.Key, header => header.Value),
+            fields.RawQueryData,
+            fields
+                .RawBodyData.Where(field => field.Key is "mcp_servers" or "billing_policy")
+                .ToDictionary(field => field.Key, field => field.Value)
+        );
 
     // The keys are removed because setting a param to null would send a null.
     static MessageCreateParams Without(MessageCreateParams parameters, params string[] names) =>

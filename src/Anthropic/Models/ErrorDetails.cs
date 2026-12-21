@@ -30,6 +30,7 @@ using Anthropic.Models.Organization.Users;
 using Anthropic.Models.Organization.Workspaces;
 using Anthropic.Models.UserProfiles;
 using ApiKeys = Anthropic.Models.Organization.ApiKeys;
+using BetaMessages = Anthropic.Models.Beta.Messages;
 using Environments = Anthropic.Models.Beta.Environments;
 using Files = Anthropic.Models.Files;
 using Messages = Anthropic.Models.Messages;
@@ -207,8 +208,18 @@ public record class ErrorDetails : ModelBase
                 ScanPendingErrorDetails _ => ErrorDetailsErrorCode.ScanPending,
                 BetaMcpServerNameInvalidErrorDetails _ =>
                     ErrorDetailsErrorCode.McpServerNameInvalid,
+                BetaMessages::BetaResumptionRequestChangedErrorDetails _ =>
+                    ErrorDetailsErrorCode.ResumptionRequestChanged,
+                BetaMessages::BetaResumptionTokenInvalidErrorDetails _ =>
+                    ErrorDetailsErrorCode.ResumptionTokenInvalid,
+                BetaMessages::BetaResumptionTokenRequiredErrorDetails _ =>
+                    ErrorDetailsErrorCode.ResumptionTokenRequired,
+                BetaMessages::BetaResumptionTokenUnusableErrorDetails _ =>
+                    ErrorDetailsErrorCode.ResumptionTokenUnusable,
                 BetaOrganizationMcpServersDisabledErrorDetails _ =>
                     ErrorDetailsErrorCode.OrganizationMcpServersDisabled,
+                BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails _ =>
+                    ErrorDetailsErrorCode.ResumptionTokenCheckUnavailable,
                 Environments::BetaEnvironmentCreateDisabledErrorDetails _ =>
                     ErrorDetailsErrorCode.EnvironmentCreateDisabled,
                 Environments::BetaEnvironmentArchivedErrorDetails _ =>
@@ -498,7 +509,12 @@ public record class ErrorDetails : ModelBase
                 ScanFailedErrorDetails _ => null,
                 ScanPendingErrorDetails _ => null,
                 BetaMcpServerNameInvalidErrorDetails _ => null,
+                BetaMessages::BetaResumptionRequestChangedErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenInvalidErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenRequiredErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenUnusableErrorDetails _ => null,
                 BetaOrganizationMcpServersDisabledErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails _ => null,
                 Environments::BetaEnvironmentCreateDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentArchivedErrorDetails _ => null,
                 Environments::BetaInvalidConfigTypeChangeErrorDetails _ => null,
@@ -716,7 +732,12 @@ public record class ErrorDetails : ModelBase
                 ScanFailedErrorDetails _ => null,
                 ScanPendingErrorDetails _ => null,
                 BetaMcpServerNameInvalidErrorDetails _ => null,
+                BetaMessages::BetaResumptionRequestChangedErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenInvalidErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenRequiredErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenUnusableErrorDetails _ => null,
                 BetaOrganizationMcpServersDisabledErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails _ => null,
                 Environments::BetaEnvironmentCreateDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentArchivedErrorDetails _ => null,
                 Environments::BetaInvalidConfigTypeChangeErrorDetails _ => null,
@@ -931,7 +952,12 @@ public record class ErrorDetails : ModelBase
                 ScanFailedErrorDetails x => x.PluginVersionID,
                 ScanPendingErrorDetails x => x.PluginVersionID,
                 BetaMcpServerNameInvalidErrorDetails _ => null,
+                BetaMessages::BetaResumptionRequestChangedErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenInvalidErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenRequiredErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenUnusableErrorDetails _ => null,
                 BetaOrganizationMcpServersDisabledErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails _ => null,
                 Environments::BetaEnvironmentCreateDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentArchivedErrorDetails _ => null,
                 Environments::BetaInvalidConfigTypeChangeErrorDetails _ => null,
@@ -1149,7 +1175,12 @@ public record class ErrorDetails : ModelBase
                 ScanFailedErrorDetails _ => null,
                 ScanPendingErrorDetails _ => null,
                 BetaMcpServerNameInvalidErrorDetails _ => null,
+                BetaMessages::BetaResumptionRequestChangedErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenInvalidErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenRequiredErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenUnusableErrorDetails _ => null,
                 BetaOrganizationMcpServersDisabledErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails _ => null,
                 Environments::BetaEnvironmentCreateDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentArchivedErrorDetails _ => null,
                 Environments::BetaInvalidConfigTypeChangeErrorDetails _ => null,
@@ -1364,7 +1395,12 @@ public record class ErrorDetails : ModelBase
                 ScanFailedErrorDetails _ => null,
                 ScanPendingErrorDetails _ => null,
                 BetaMcpServerNameInvalidErrorDetails _ => null,
+                BetaMessages::BetaResumptionRequestChangedErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenInvalidErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenRequiredErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenUnusableErrorDetails _ => null,
                 BetaOrganizationMcpServersDisabledErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails _ => null,
                 Environments::BetaEnvironmentCreateDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentArchivedErrorDetails _ => null,
                 Environments::BetaInvalidConfigTypeChangeErrorDetails _ => null,
@@ -1582,7 +1618,12 @@ public record class ErrorDetails : ModelBase
                 ScanFailedErrorDetails _ => null,
                 ScanPendingErrorDetails _ => null,
                 BetaMcpServerNameInvalidErrorDetails _ => null,
+                BetaMessages::BetaResumptionRequestChangedErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenInvalidErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenRequiredErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenUnusableErrorDetails _ => null,
                 BetaOrganizationMcpServersDisabledErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails _ => null,
                 Environments::BetaEnvironmentCreateDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentArchivedErrorDetails _ => null,
                 Environments::BetaInvalidConfigTypeChangeErrorDetails _ => null,
@@ -1800,7 +1841,12 @@ public record class ErrorDetails : ModelBase
                 ScanFailedErrorDetails _ => null,
                 ScanPendingErrorDetails _ => null,
                 BetaMcpServerNameInvalidErrorDetails _ => null,
+                BetaMessages::BetaResumptionRequestChangedErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenInvalidErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenRequiredErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenUnusableErrorDetails _ => null,
                 BetaOrganizationMcpServersDisabledErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails _ => null,
                 Environments::BetaEnvironmentCreateDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentArchivedErrorDetails _ => null,
                 Environments::BetaInvalidConfigTypeChangeErrorDetails _ => null,
@@ -2565,7 +2611,52 @@ public record class ErrorDetails : ModelBase
     }
 
     public ErrorDetails(
+        BetaMessages::BetaResumptionRequestChangedErrorDetails value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(
+        BetaMessages::BetaResumptionTokenInvalidErrorDetails value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(
+        BetaMessages::BetaResumptionTokenRequiredErrorDetails value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(
+        BetaMessages::BetaResumptionTokenUnusableErrorDetails value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(
         BetaOrganizationMcpServersDisabledErrorDetails value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(
+        BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails value,
         JsonElement? element = null
     )
     {
@@ -5440,6 +5531,98 @@ public record class ErrorDetails : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaMessages::BetaResumptionRequestChangedErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaResumptionRequestChanged(out var value)) {
+    ///     // `value` is of type `BetaMessages::BetaResumptionRequestChangedErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaResumptionRequestChanged(
+        [NotNullWhen(true)] out BetaMessages::BetaResumptionRequestChangedErrorDetails? value
+    )
+    {
+        value = this.Value as BetaMessages::BetaResumptionRequestChangedErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaMessages::BetaResumptionTokenInvalidErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaResumptionTokenInvalid(out var value)) {
+    ///     // `value` is of type `BetaMessages::BetaResumptionTokenInvalidErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaResumptionTokenInvalid(
+        [NotNullWhen(true)] out BetaMessages::BetaResumptionTokenInvalidErrorDetails? value
+    )
+    {
+        value = this.Value as BetaMessages::BetaResumptionTokenInvalidErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaMessages::BetaResumptionTokenRequiredErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaResumptionTokenRequired(out var value)) {
+    ///     // `value` is of type `BetaMessages::BetaResumptionTokenRequiredErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaResumptionTokenRequired(
+        [NotNullWhen(true)] out BetaMessages::BetaResumptionTokenRequiredErrorDetails? value
+    )
+    {
+        value = this.Value as BetaMessages::BetaResumptionTokenRequiredErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaMessages::BetaResumptionTokenUnusableErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaResumptionTokenUnusable(out var value)) {
+    ///     // `value` is of type `BetaMessages::BetaResumptionTokenUnusableErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaResumptionTokenUnusable(
+        [NotNullWhen(true)] out BetaMessages::BetaResumptionTokenUnusableErrorDetails? value
+    )
+    {
+        value = this.Value as BetaMessages::BetaResumptionTokenUnusableErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
     /// type <see cref="BetaOrganizationMcpServersDisabledErrorDetails"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
@@ -5458,6 +5641,29 @@ public record class ErrorDetails : ModelBase
     )
     {
         value = this.Value as BetaOrganizationMcpServersDisabledErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaResumptionTokenCheckUnavailable(out var value)) {
+    ///     // `value` is of type `BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaResumptionTokenCheckUnavailable(
+        [NotNullWhen(true)] out BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails? value
+    )
+    {
+        value = this.Value as BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails;
         return value != null;
     }
 
@@ -8160,7 +8366,12 @@ public record class ErrorDetails : ModelBase
     ///     (ScanFailedErrorDetails value) =&gt; {...},
     ///     (ScanPendingErrorDetails value) =&gt; {...},
     ///     (BetaMcpServerNameInvalidErrorDetails value) =&gt; {...},
+    ///     (BetaMessages::BetaResumptionRequestChangedErrorDetails value) =&gt; {...},
+    ///     (BetaMessages::BetaResumptionTokenInvalidErrorDetails value) =&gt; {...},
+    ///     (BetaMessages::BetaResumptionTokenRequiredErrorDetails value) =&gt; {...},
+    ///     (BetaMessages::BetaResumptionTokenUnusableErrorDetails value) =&gt; {...},
     ///     (BetaOrganizationMcpServersDisabledErrorDetails value) =&gt; {...},
+    ///     (BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails value) =&gt; {...},
     ///     (Environments::BetaEnvironmentCreateDisabledErrorDetails value) =&gt; {...},
     ///     (Environments::BetaEnvironmentArchivedErrorDetails value) =&gt; {...},
     ///     (Environments::BetaInvalidConfigTypeChangeErrorDetails value) =&gt; {...},
@@ -8369,7 +8580,12 @@ public record class ErrorDetails : ModelBase
         Action<ScanFailedErrorDetails> scanFailed,
         Action<ScanPendingErrorDetails> scanPending,
         Action<BetaMcpServerNameInvalidErrorDetails> betaMcpServerNameInvalid,
+        Action<BetaMessages::BetaResumptionRequestChangedErrorDetails> betaResumptionRequestChanged,
+        Action<BetaMessages::BetaResumptionTokenInvalidErrorDetails> betaResumptionTokenInvalid,
+        Action<BetaMessages::BetaResumptionTokenRequiredErrorDetails> betaResumptionTokenRequired,
+        Action<BetaMessages::BetaResumptionTokenUnusableErrorDetails> betaResumptionTokenUnusable,
         Action<BetaOrganizationMcpServersDisabledErrorDetails> betaOrganizationMcpServersDisabled,
+        Action<BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails> betaResumptionTokenCheckUnavailable,
         Action<Environments::BetaEnvironmentCreateDisabledErrorDetails> betaEnvironmentCreateDisabled,
         Action<Environments::BetaEnvironmentArchivedErrorDetails> betaEnvironmentArchived,
         Action<Environments::BetaInvalidConfigTypeChangeErrorDetails> betaInvalidConfigTypeChange,
@@ -8757,8 +8973,23 @@ public record class ErrorDetails : ModelBase
             case BetaMcpServerNameInvalidErrorDetails value:
                 betaMcpServerNameInvalid(value);
                 break;
+            case BetaMessages::BetaResumptionRequestChangedErrorDetails value:
+                betaResumptionRequestChanged(value);
+                break;
+            case BetaMessages::BetaResumptionTokenInvalidErrorDetails value:
+                betaResumptionTokenInvalid(value);
+                break;
+            case BetaMessages::BetaResumptionTokenRequiredErrorDetails value:
+                betaResumptionTokenRequired(value);
+                break;
+            case BetaMessages::BetaResumptionTokenUnusableErrorDetails value:
+                betaResumptionTokenUnusable(value);
+                break;
             case BetaOrganizationMcpServersDisabledErrorDetails value:
                 betaOrganizationMcpServersDisabled(value);
+                break;
+            case BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails value:
+                betaResumptionTokenCheckUnavailable(value);
                 break;
             case Environments::BetaEnvironmentCreateDisabledErrorDetails value:
                 betaEnvironmentCreateDisabled(value);
@@ -9211,7 +9442,12 @@ public record class ErrorDetails : ModelBase
     ///     (ScanFailedErrorDetails value) =&gt; {...},
     ///     (ScanPendingErrorDetails value) =&gt; {...},
     ///     (BetaMcpServerNameInvalidErrorDetails value) =&gt; {...},
+    ///     (BetaMessages::BetaResumptionRequestChangedErrorDetails value) =&gt; {...},
+    ///     (BetaMessages::BetaResumptionTokenInvalidErrorDetails value) =&gt; {...},
+    ///     (BetaMessages::BetaResumptionTokenRequiredErrorDetails value) =&gt; {...},
+    ///     (BetaMessages::BetaResumptionTokenUnusableErrorDetails value) =&gt; {...},
     ///     (BetaOrganizationMcpServersDisabledErrorDetails value) =&gt; {...},
+    ///     (BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails value) =&gt; {...},
     ///     (Environments::BetaEnvironmentCreateDisabledErrorDetails value) =&gt; {...},
     ///     (Environments::BetaEnvironmentArchivedErrorDetails value) =&gt; {...},
     ///     (Environments::BetaInvalidConfigTypeChangeErrorDetails value) =&gt; {...},
@@ -9435,7 +9671,18 @@ public record class ErrorDetails : ModelBase
         Func<ScanFailedErrorDetails, T> scanFailed,
         Func<ScanPendingErrorDetails, T> scanPending,
         Func<BetaMcpServerNameInvalidErrorDetails, T> betaMcpServerNameInvalid,
+        Func<
+            BetaMessages::BetaResumptionRequestChangedErrorDetails,
+            T
+        > betaResumptionRequestChanged,
+        Func<BetaMessages::BetaResumptionTokenInvalidErrorDetails, T> betaResumptionTokenInvalid,
+        Func<BetaMessages::BetaResumptionTokenRequiredErrorDetails, T> betaResumptionTokenRequired,
+        Func<BetaMessages::BetaResumptionTokenUnusableErrorDetails, T> betaResumptionTokenUnusable,
         Func<BetaOrganizationMcpServersDisabledErrorDetails, T> betaOrganizationMcpServersDisabled,
+        Func<
+            BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails,
+            T
+        > betaResumptionTokenCheckUnavailable,
         Func<
             Environments::BetaEnvironmentCreateDisabledErrorDetails,
             T
@@ -9718,8 +9965,18 @@ public record class ErrorDetails : ModelBase
             ScanFailedErrorDetails value => scanFailed(value),
             ScanPendingErrorDetails value => scanPending(value),
             BetaMcpServerNameInvalidErrorDetails value => betaMcpServerNameInvalid(value),
+            BetaMessages::BetaResumptionRequestChangedErrorDetails value =>
+                betaResumptionRequestChanged(value),
+            BetaMessages::BetaResumptionTokenInvalidErrorDetails value =>
+                betaResumptionTokenInvalid(value),
+            BetaMessages::BetaResumptionTokenRequiredErrorDetails value =>
+                betaResumptionTokenRequired(value),
+            BetaMessages::BetaResumptionTokenUnusableErrorDetails value =>
+                betaResumptionTokenUnusable(value),
             BetaOrganizationMcpServersDisabledErrorDetails value =>
                 betaOrganizationMcpServersDisabled(value),
+            BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails value =>
+                betaResumptionTokenCheckUnavailable(value),
             Environments::BetaEnvironmentCreateDisabledErrorDetails value =>
                 betaEnvironmentCreateDisabled(value),
             Environments::BetaEnvironmentArchivedErrorDetails value => betaEnvironmentArchived(
@@ -10183,7 +10440,27 @@ public record class ErrorDetails : ModelBase
         new(value);
 
     public static implicit operator ErrorDetails(
+        BetaMessages::BetaResumptionRequestChangedErrorDetails value
+    ) => new(value);
+
+    public static implicit operator ErrorDetails(
+        BetaMessages::BetaResumptionTokenInvalidErrorDetails value
+    ) => new(value);
+
+    public static implicit operator ErrorDetails(
+        BetaMessages::BetaResumptionTokenRequiredErrorDetails value
+    ) => new(value);
+
+    public static implicit operator ErrorDetails(
+        BetaMessages::BetaResumptionTokenUnusableErrorDetails value
+    ) => new(value);
+
+    public static implicit operator ErrorDetails(
         BetaOrganizationMcpServersDisabledErrorDetails value
+    ) => new(value);
+
+    public static implicit operator ErrorDetails(
+        BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails value
     ) => new(value);
 
     public static implicit operator ErrorDetails(
@@ -10669,7 +10946,12 @@ public record class ErrorDetails : ModelBase
             (scanFailed) => scanFailed.Validate(),
             (scanPending) => scanPending.Validate(),
             (betaMcpServerNameInvalid) => betaMcpServerNameInvalid.Validate(),
+            (betaResumptionRequestChanged) => betaResumptionRequestChanged.Validate(),
+            (betaResumptionTokenInvalid) => betaResumptionTokenInvalid.Validate(),
+            (betaResumptionTokenRequired) => betaResumptionTokenRequired.Validate(),
+            (betaResumptionTokenUnusable) => betaResumptionTokenUnusable.Validate(),
             (betaOrganizationMcpServersDisabled) => betaOrganizationMcpServersDisabled.Validate(),
+            (betaResumptionTokenCheckUnavailable) => betaResumptionTokenCheckUnavailable.Validate(),
             (betaEnvironmentCreateDisabled) => betaEnvironmentCreateDisabled.Validate(),
             (betaEnvironmentArchived) => betaEnvironmentArchived.Validate(),
             (betaInvalidConfigTypeChange) => betaInvalidConfigTypeChange.Validate(),
@@ -10912,120 +11194,125 @@ public record class ErrorDetails : ModelBase
             ScanFailedErrorDetails _ => 87,
             ScanPendingErrorDetails _ => 88,
             BetaMcpServerNameInvalidErrorDetails _ => 89,
-            BetaOrganizationMcpServersDisabledErrorDetails _ => 90,
-            Environments::BetaEnvironmentCreateDisabledErrorDetails _ => 91,
-            Environments::BetaEnvironmentArchivedErrorDetails _ => 92,
-            Environments::BetaInvalidConfigTypeChangeErrorDetails _ => 93,
-            Environments::BetaEnvironmentUpdateDisabledErrorDetails _ => 94,
-            BetaHeartbeatPreconditionFailedErrorDetails _ => 95,
-            Environments::BetaInvalidMetadataErrorDetails _ => 96,
-            BetaAuthorizationCheckUnavailableErrorDetails _ => 97,
-            BetaEligibilityListNotFoundErrorDetails _ => 98,
-            BetaEligibilityListFileRetiredErrorDetails _ => 99,
-            BetaGrantRequiredErrorDetails _ => 100,
-            BetaOrganizationNotEligibleErrorDetails _ => 101,
-            BetaProviderNotAllowedErrorDetails _ => 102,
-            BetaUnsupportedRegionErrorDetails _ => 103,
-            BetaStorageAlreadyRegisteredErrorDetails _ => 104,
-            BetaInvalidStorageArnErrorDetails _ => 105,
-            BetaExternalStorageInUseErrorDetails _ => 106,
-            BetaExternalStorageInWorkspacePolicyErrorDetails _ => 107,
-            BetaStorageVerificationFailedErrorDetails _ => 108,
-            BetaExternalKeyNotFoundErrorDetails _ => 109,
-            BetaExternalKeyProviderMismatchErrorDetails _ => 110,
-            BetaGcpProjectNotVerifiedErrorDetails _ => 111,
-            BetaRegionNotSupportedErrorDetails _ => 112,
-            BetaStorageNotApprovedErrorDetails _ => 113,
-            BetaGcpProjectControlledByAnotherOrganizationErrorDetails _ => 114,
-            BetaStorageInUseErrorDetails _ => 115,
-            BetaCannotSignOutPrimaryOwnerErrorDetails _ => 116,
-            BetaCannotSignOutSelfErrorDetails _ => 117,
-            BetaOrganizationNotEnrolledInBetaErrorDetails _ => 118,
-            BetaCannotSignOutManagedMemberErrorDetails _ => 119,
-            BetaCannotSignOutMembershipAdminErrorDetails _ => 120,
-            BetaCannotSignOutOwnerErrorDetails _ => 121,
-            BetaCannotSignOutPrivilegedMemberErrorDetails _ => 122,
-            BetaApprovalRequiredErrorDetails _ => 123,
-            BetaExternalStorageNotAvailableErrorDetails _ => 124,
-            BetaHumanReviewNotAvailableErrorDetails _ => 125,
-            Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => 126,
-            BetaStorageCapacityReachedErrorDetails _ => 127,
-            BetaStorageNotAttachableErrorDetails _ => 128,
-            Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => 129,
-            BetaStorageAttachLimitReachedErrorDetails _ => 130,
-            BetaStorageProfileStillRequiredErrorDetails _ => 131,
-            BetaStorageChangedConcurrentlyErrorDetails _ => 132,
-            Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => 133,
-            BetaIPNotInAllowedRangeErrorDetails _ => 134,
-            BetaIPAllowlistCannotRemoveLastRangeErrorDetails _ => 135,
-            BetaIPAllowlistDuplicateRangeErrorDetails _ => 136,
-            BetaIPAllowlistRangeTooBroadErrorDetails _ => 137,
-            BetaIPAllowlistTooManyChangesErrorDetails _ => 138,
-            BetaIPAllowlistTooManyRangesErrorDetails _ => 139,
-            BetaIPAllowlistWouldLockOutErrorDetails _ => 140,
-            BetaIPAllowlistChangesDisabledErrorDetails _ => 141,
-            BetaIPAllowlistBusyErrorDetails _ => 142,
-            BetaIPAllowlistVersionMismatchErrorDetails _ => 143,
-            BetaReportPageTooLargeErrorDetails _ => 144,
-            BetaTooManyReportGroupsErrorDetails _ => 145,
-            BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => 146,
-            BetaTooManyConnectorsErrorDetails _ => 147,
-            BetaTooManyConnectorRequestsErrorDetails _ => 148,
-            BetaConnectorPreviouslyRemovedErrorDetails _ => 149,
-            BetaConnectorRequestDeniedErrorDetails _ => 150,
-            BetaConnectorRequiresSetupErrorDetails _ => 151,
-            BetaConnectorUnavailableErrorDetails _ => 152,
-            BetaLegalAttestationRequiredErrorDetails _ => 153,
-            BetaBlockNotRemovedErrorDetails _ => 154,
-            BetaConnectorRequestApprovedErrorDetails _ => 155,
-            BetaBlockNotRecordedErrorDetails _ => 156,
-            BetaTagKeyNotListErrorDetails _ => 157,
-            BetaInvalidTagValueErrorDetails _ => 158,
-            BetaTagKeyArchivedErrorDetails _ => 159,
-            BetaTooManyListedTagValuesErrorDetails _ => 160,
-            BetaTagValueArchivedErrorDetails _ => 161,
-            BetaTagValueNotOnListErrorDetails _ => 162,
-            BetaTooManyUnlistedTagValuesErrorDetails _ => 163,
-            BetaUnknownTagKeyErrorDetails _ => 164,
-            BetaRequestBodyTimeoutErrorDetails _ => 165,
-            BetaSettingsDocumentLimitExceededErrorDetails _ => 166,
-            BetaSettingsHistoryLimitExceededErrorDetails _ => 167,
-            BetaCmekFeatureUnsupportedErrorDetails _ => 168,
-            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 169,
-            BetaRbacGroupOrderLimitExceededErrorDetails _ => 170,
-            BetaRbacGroupNotFoundErrorDetails _ => 171,
-            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 172,
-            BetaApiKeyScopeMissingErrorDetails _ => 173,
-            BetaClaudeTagWritesNotEnabledErrorDetails _ => 174,
-            BetaComplianceConfigurationRestrictedErrorDetails _ => 175,
-            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 176,
-            Environments::BetaEnvironmentNotFoundErrorDetails _ => 177,
-            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 178,
-            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 179,
-            BetaBundleLimitExceededErrorDetails _ => 180,
-            BetaCmekNotRuledOutErrorDetails _ => 181,
-            BetaCmekOperationUnsupportedErrorDetails _ => 182,
-            BetaRemoteSessionsNotEnabledErrorDetails _ => 183,
-            BetaBundleAttachmentNotSupportedErrorDetails _ => 184,
-            BetaBundleOnCallErrorDetails _ => 185,
-            BetaPluginLimitExceededErrorDetails _ => 186,
-            BetaPluginNotAvailableErrorDetails _ => 187,
-            BetaRepositoryLimitExceededErrorDetails _ => 188,
-            BetaRepositoryNotAvailableErrorDetails _ => 189,
-            BetaRepositoryReadOnlyErrorDetails _ => 190,
-            BetaRepositoryRenamedErrorDetails _ => 191,
-            BetaRepositoryWritableErrorDetails _ => 192,
-            BetaCredentialAuthRequiredErrorDetails _ => 193,
-            BetaCredentialHostNotAllowedErrorDetails _ => 194,
-            BetaCredentialHostRestrictedErrorDetails _ => 195,
-            BetaCredentialLimitExceededErrorDetails _ => 196,
-            BetaCredentialAlreadyExistsErrorDetails _ => 197,
-            BetaCredentialHostInUseErrorDetails _ => 198,
-            BetaCredentialReadOnlyErrorDetails _ => 199,
-            BetaClaudeTagCredentialsNotEnabledErrorDetails _ => 200,
-            BetaDomainLimitExceededErrorDetails _ => 201,
-            BetaDomainAlreadyExistsErrorDetails _ => 202,
-            BetaDomainReadOnlyErrorDetails _ => 203,
+            BetaMessages::BetaResumptionRequestChangedErrorDetails _ => 90,
+            BetaMessages::BetaResumptionTokenInvalidErrorDetails _ => 91,
+            BetaMessages::BetaResumptionTokenRequiredErrorDetails _ => 92,
+            BetaMessages::BetaResumptionTokenUnusableErrorDetails _ => 93,
+            BetaOrganizationMcpServersDisabledErrorDetails _ => 94,
+            BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails _ => 95,
+            Environments::BetaEnvironmentCreateDisabledErrorDetails _ => 96,
+            Environments::BetaEnvironmentArchivedErrorDetails _ => 97,
+            Environments::BetaInvalidConfigTypeChangeErrorDetails _ => 98,
+            Environments::BetaEnvironmentUpdateDisabledErrorDetails _ => 99,
+            BetaHeartbeatPreconditionFailedErrorDetails _ => 100,
+            Environments::BetaInvalidMetadataErrorDetails _ => 101,
+            BetaAuthorizationCheckUnavailableErrorDetails _ => 102,
+            BetaEligibilityListNotFoundErrorDetails _ => 103,
+            BetaEligibilityListFileRetiredErrorDetails _ => 104,
+            BetaGrantRequiredErrorDetails _ => 105,
+            BetaOrganizationNotEligibleErrorDetails _ => 106,
+            BetaProviderNotAllowedErrorDetails _ => 107,
+            BetaUnsupportedRegionErrorDetails _ => 108,
+            BetaStorageAlreadyRegisteredErrorDetails _ => 109,
+            BetaInvalidStorageArnErrorDetails _ => 110,
+            BetaExternalStorageInUseErrorDetails _ => 111,
+            BetaExternalStorageInWorkspacePolicyErrorDetails _ => 112,
+            BetaStorageVerificationFailedErrorDetails _ => 113,
+            BetaExternalKeyNotFoundErrorDetails _ => 114,
+            BetaExternalKeyProviderMismatchErrorDetails _ => 115,
+            BetaGcpProjectNotVerifiedErrorDetails _ => 116,
+            BetaRegionNotSupportedErrorDetails _ => 117,
+            BetaStorageNotApprovedErrorDetails _ => 118,
+            BetaGcpProjectControlledByAnotherOrganizationErrorDetails _ => 119,
+            BetaStorageInUseErrorDetails _ => 120,
+            BetaCannotSignOutPrimaryOwnerErrorDetails _ => 121,
+            BetaCannotSignOutSelfErrorDetails _ => 122,
+            BetaOrganizationNotEnrolledInBetaErrorDetails _ => 123,
+            BetaCannotSignOutManagedMemberErrorDetails _ => 124,
+            BetaCannotSignOutMembershipAdminErrorDetails _ => 125,
+            BetaCannotSignOutOwnerErrorDetails _ => 126,
+            BetaCannotSignOutPrivilegedMemberErrorDetails _ => 127,
+            BetaApprovalRequiredErrorDetails _ => 128,
+            BetaExternalStorageNotAvailableErrorDetails _ => 129,
+            BetaHumanReviewNotAvailableErrorDetails _ => 130,
+            Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => 131,
+            BetaStorageCapacityReachedErrorDetails _ => 132,
+            BetaStorageNotAttachableErrorDetails _ => 133,
+            Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => 134,
+            BetaStorageAttachLimitReachedErrorDetails _ => 135,
+            BetaStorageProfileStillRequiredErrorDetails _ => 136,
+            BetaStorageChangedConcurrentlyErrorDetails _ => 137,
+            Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => 138,
+            BetaIPNotInAllowedRangeErrorDetails _ => 139,
+            BetaIPAllowlistCannotRemoveLastRangeErrorDetails _ => 140,
+            BetaIPAllowlistDuplicateRangeErrorDetails _ => 141,
+            BetaIPAllowlistRangeTooBroadErrorDetails _ => 142,
+            BetaIPAllowlistTooManyChangesErrorDetails _ => 143,
+            BetaIPAllowlistTooManyRangesErrorDetails _ => 144,
+            BetaIPAllowlistWouldLockOutErrorDetails _ => 145,
+            BetaIPAllowlistChangesDisabledErrorDetails _ => 146,
+            BetaIPAllowlistBusyErrorDetails _ => 147,
+            BetaIPAllowlistVersionMismatchErrorDetails _ => 148,
+            BetaReportPageTooLargeErrorDetails _ => 149,
+            BetaTooManyReportGroupsErrorDetails _ => 150,
+            BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => 151,
+            BetaTooManyConnectorsErrorDetails _ => 152,
+            BetaTooManyConnectorRequestsErrorDetails _ => 153,
+            BetaConnectorPreviouslyRemovedErrorDetails _ => 154,
+            BetaConnectorRequestDeniedErrorDetails _ => 155,
+            BetaConnectorRequiresSetupErrorDetails _ => 156,
+            BetaConnectorUnavailableErrorDetails _ => 157,
+            BetaLegalAttestationRequiredErrorDetails _ => 158,
+            BetaBlockNotRemovedErrorDetails _ => 159,
+            BetaConnectorRequestApprovedErrorDetails _ => 160,
+            BetaBlockNotRecordedErrorDetails _ => 161,
+            BetaTagKeyNotListErrorDetails _ => 162,
+            BetaInvalidTagValueErrorDetails _ => 163,
+            BetaTagKeyArchivedErrorDetails _ => 164,
+            BetaTooManyListedTagValuesErrorDetails _ => 165,
+            BetaTagValueArchivedErrorDetails _ => 166,
+            BetaTagValueNotOnListErrorDetails _ => 167,
+            BetaTooManyUnlistedTagValuesErrorDetails _ => 168,
+            BetaUnknownTagKeyErrorDetails _ => 169,
+            BetaRequestBodyTimeoutErrorDetails _ => 170,
+            BetaSettingsDocumentLimitExceededErrorDetails _ => 171,
+            BetaSettingsHistoryLimitExceededErrorDetails _ => 172,
+            BetaCmekFeatureUnsupportedErrorDetails _ => 173,
+            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 174,
+            BetaRbacGroupOrderLimitExceededErrorDetails _ => 175,
+            BetaRbacGroupNotFoundErrorDetails _ => 176,
+            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 177,
+            BetaApiKeyScopeMissingErrorDetails _ => 178,
+            BetaClaudeTagWritesNotEnabledErrorDetails _ => 179,
+            BetaComplianceConfigurationRestrictedErrorDetails _ => 180,
+            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 181,
+            Environments::BetaEnvironmentNotFoundErrorDetails _ => 182,
+            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 183,
+            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 184,
+            BetaBundleLimitExceededErrorDetails _ => 185,
+            BetaCmekNotRuledOutErrorDetails _ => 186,
+            BetaCmekOperationUnsupportedErrorDetails _ => 187,
+            BetaRemoteSessionsNotEnabledErrorDetails _ => 188,
+            BetaBundleAttachmentNotSupportedErrorDetails _ => 189,
+            BetaBundleOnCallErrorDetails _ => 190,
+            BetaPluginLimitExceededErrorDetails _ => 191,
+            BetaPluginNotAvailableErrorDetails _ => 192,
+            BetaRepositoryLimitExceededErrorDetails _ => 193,
+            BetaRepositoryNotAvailableErrorDetails _ => 194,
+            BetaRepositoryReadOnlyErrorDetails _ => 195,
+            BetaRepositoryRenamedErrorDetails _ => 196,
+            BetaRepositoryWritableErrorDetails _ => 197,
+            BetaCredentialAuthRequiredErrorDetails _ => 198,
+            BetaCredentialHostNotAllowedErrorDetails _ => 199,
+            BetaCredentialHostRestrictedErrorDetails _ => 200,
+            BetaCredentialLimitExceededErrorDetails _ => 201,
+            BetaCredentialAlreadyExistsErrorDetails _ => 202,
+            BetaCredentialHostInUseErrorDetails _ => 203,
+            BetaCredentialReadOnlyErrorDetails _ => 204,
+            BetaClaudeTagCredentialsNotEnabledErrorDetails _ => 205,
+            BetaDomainLimitExceededErrorDetails _ => 206,
+            BetaDomainAlreadyExistsErrorDetails _ => 207,
+            BetaDomainReadOnlyErrorDetails _ => 208,
             _ => -1,
         };
     }
@@ -12918,12 +13205,117 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
 
                 return new(element);
             }
+            case "resumption_request_changed":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaMessages::BetaResumptionRequestChangedErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "resumption_token_invalid":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaMessages::BetaResumptionTokenInvalidErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "resumption_token_required":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaMessages::BetaResumptionTokenRequiredErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "resumption_token_unusable":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaMessages::BetaResumptionTokenUnusableErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
             case "organization_mcp_servers_disabled":
             {
                 try
                 {
                     var deserialized =
                         JsonSerializer.Deserialize<BetaOrganizationMcpServersDisabledErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "resumption_token_check_unavailable":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails>(
                             element,
                             options
                         );
@@ -15408,7 +15800,12 @@ public enum ErrorDetailsErrorCode
     ScanFailed = 80,
     ScanPending = 81,
     McpServerNameInvalid = 1186859428,
+    ResumptionRequestChanged = 759023239,
+    ResumptionTokenInvalid = 277451311,
+    ResumptionTokenRequired = 2075776301,
+    ResumptionTokenUnusable = 2125359790,
     OrganizationMcpServersDisabled = 2119587580,
+    ResumptionTokenCheckUnavailable = 1700468013,
     EnvironmentCreateDisabled = 62,
     EnvironmentArchived = 63,
     InvalidConfigTypeChange = 64,
@@ -15641,8 +16038,14 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
             "scan_failed" => ErrorDetailsErrorCode.ScanFailed,
             "scan_pending" => ErrorDetailsErrorCode.ScanPending,
             "mcp_server_name_invalid" => ErrorDetailsErrorCode.McpServerNameInvalid,
+            "resumption_request_changed" => ErrorDetailsErrorCode.ResumptionRequestChanged,
+            "resumption_token_invalid" => ErrorDetailsErrorCode.ResumptionTokenInvalid,
+            "resumption_token_required" => ErrorDetailsErrorCode.ResumptionTokenRequired,
+            "resumption_token_unusable" => ErrorDetailsErrorCode.ResumptionTokenUnusable,
             "organization_mcp_servers_disabled" =>
                 ErrorDetailsErrorCode.OrganizationMcpServersDisabled,
+            "resumption_token_check_unavailable" =>
+                ErrorDetailsErrorCode.ResumptionTokenCheckUnavailable,
             "environment_create_disabled" => ErrorDetailsErrorCode.EnvironmentCreateDisabled,
             "environment_archived" => ErrorDetailsErrorCode.EnvironmentArchived,
             "invalid_config_type_change" => ErrorDetailsErrorCode.InvalidConfigTypeChange,
@@ -15903,8 +16306,14 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                 ErrorDetailsErrorCode.ScanFailed => "scan_failed",
                 ErrorDetailsErrorCode.ScanPending => "scan_pending",
                 ErrorDetailsErrorCode.McpServerNameInvalid => "mcp_server_name_invalid",
+                ErrorDetailsErrorCode.ResumptionRequestChanged => "resumption_request_changed",
+                ErrorDetailsErrorCode.ResumptionTokenInvalid => "resumption_token_invalid",
+                ErrorDetailsErrorCode.ResumptionTokenRequired => "resumption_token_required",
+                ErrorDetailsErrorCode.ResumptionTokenUnusable => "resumption_token_unusable",
                 ErrorDetailsErrorCode.OrganizationMcpServersDisabled =>
                     "organization_mcp_servers_disabled",
+                ErrorDetailsErrorCode.ResumptionTokenCheckUnavailable =>
+                    "resumption_token_check_unavailable",
                 ErrorDetailsErrorCode.EnvironmentCreateDisabled => "environment_create_disabled",
                 ErrorDetailsErrorCode.EnvironmentArchived => "environment_archived",
                 ErrorDetailsErrorCode.InvalidConfigTypeChange => "invalid_config_type_change",

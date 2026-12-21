@@ -18,6 +18,28 @@ namespace Anthropic.Helpers.Beta;
 /// takes what <c>Create</c> takes and sends nothing until the first turn.
 /// <see cref="ToolRunner"/> runs the tool loop over this thread. For replies parsed into a type,
 /// see <see cref="BetaMessageThread{T}"/>.</para>
+///
+/// <para>If <c>Send</c> or <c>SendStreaming</c> fails and <see cref="Messages"/> is longer than
+/// before the call, the thread kept your message. Call <c>Send</c> with no message to try again,
+/// because sending the message again would repeat it. Otherwise, make the same call again. After
+/// an automatic resume fails or you leave its stream, trying again starts the call over, so output
+/// is billed again and tools can run again. The thread keeps that call's container, and its
+/// <c>System</c> and <c>Tools</c> if it created the thread. Pass <c>configure</c> again, and assign
+/// those two instead of adding to them. If the call started that container, use
+/// <see cref="Update"/> before you try again to set <c>Container</c> to <c>null</c>, or to just its
+/// <c>Skills</c> if it has any. If you set a resumption token on the thread and it did not keep
+/// your messages, pass the token with them.</para>
+///
+/// <para>If you use a tool runner or might resume by hand, set credentials and MCP servers on the
+/// thread, not per call. Use a separate thread for each user. With resumption enabled, a
+/// resume reuses the fields, raw headers and raw query of the call that stopped, credentials
+/// included, for that request only. Pass per-call values again after any failed call or broken
+/// stream.</para>
+///
+/// <para><c>FallbackCreditToken</c> is not reused. Each other field is replaced separately, by
+/// assigning it in the callback of <c>Send</c>, <see cref="Update"/> or <c>SetParams</c>. A runner
+/// sends tool results with its own fields, which it copies from the thread when it is created, so
+/// it doesn't get an earlier runner's or a later <see cref="Update"/>.</para>
 /// </summary>
 public sealed class BetaMessageThread
 {
@@ -133,7 +155,8 @@ public sealed class BetaMessageThread
     /// </summary>
     /// <param name="messages">The messages of this turn, in order. They are not merged.</param>
     /// <param name="configure">
-    /// Changes the request fields for this turn only. It receives the thread's fields.
+    /// Changes the request fields for this turn only. It receives the thread's fields, with those
+    /// that carry over if the call resumes a stopped turn, so don't add those to a list again.
     /// </param>
     /// <param name="cancellationToken">Cancels the request.</param>
     public Task<BetaMessage> Send(
@@ -211,7 +234,7 @@ public sealed class BetaMessageThread
     /// <see cref="SendStreaming(CancellationToken)"/>.
     /// </summary>
     /// <param name="messages">The messages of this turn, in order. They are not merged.</param>
-    /// <param name="configure">Changes the request fields for this turn only.</param>
+    /// <param name="configure">Changes the request fields for this turn only, as in <c>Send</c>.</param>
     /// <param name="cancellationToken">Cancels the request and the stream.</param>
     public IAsyncEnumerable<BetaRawMessageStreamEvent> SendStreaming(
         IEnumerable<BetaMessageParam> messages,
@@ -254,7 +277,13 @@ public sealed class BetaMessageThread
 
     /// <summary>
     /// Creates a tool runner whose turns are turns of this thread, and sends no request. After the
-    /// run the thread holds the whole history.
+    /// run the thread holds the whole history. If the runner stopped at a turn that can be resumed,
+    /// create another one to resume it.
+    ///
+    /// <para>A tool runner that resumes a turn also runs the turn's earlier tool calls, which are
+    /// not in the message it yields, even ones an earlier runner stopped at with <c>break</c>. To
+    /// choose which calls run, finish the turn with <c>Send</c> instead, then answer its calls in
+    /// <see cref="Messages"/> yourself.</para>
     /// </summary>
     /// <param name="tools">The runnable tools that the runner can execute locally.</param>
     /// <param name="maxIterations">

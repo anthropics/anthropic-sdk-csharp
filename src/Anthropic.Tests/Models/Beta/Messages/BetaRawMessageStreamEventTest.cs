@@ -86,6 +86,25 @@ public class BetaRawMessageStreamEventTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
+                IncompleteContent =
+                [
+                    new Messages::BetaIncompleteTextBlock()
+                    {
+                        Citations =
+                        [
+                            new Messages::BetaCitationCharLocation()
+                            {
+                                CitedText = "The grass is green. The sky is blue.",
+                                DocumentIndex = 0,
+                                DocumentTitle = "My Document",
+                                EndCharIndex = 36,
+                                FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
+                                StartCharIndex = 0,
+                            },
+                        ],
+                        Text = "text",
+                    },
+                ],
                 InputTransformations = [],
             }
         );
@@ -122,7 +141,7 @@ public class BetaRawMessageStreamEventTest : TestBase
                         },
                     ],
                 },
-                StopDetails = new()
+                StopDetails = new Messages::BetaRefusalStopDetails()
                 {
                     Category = Messages::Category.Cyber,
                     Explanation =
@@ -130,6 +149,7 @@ public class BetaRawMessageStreamEventTest : TestBase
                     FallbackCreditToken = "QW50aHJvcGljL0NsYXVkZQ==",
                     FallbackHasPrefillClaim = true,
                     RecommendedModel = "claude-opus-4-8",
+                    Resumption = new Messages::BetaResumptionAvailableOnOtherModel("token"),
                 },
                 StopReason = Messages::BetaStopReason.EndTurn,
                 StopSequence = "stop_sequence",
@@ -213,6 +233,7 @@ public class BetaRawMessageStreamEventTest : TestBase
         {
             Delta = new Messages::BetaTextDelta("text"),
             Index = 0,
+            Replayed = true,
         };
         value.Validate();
     }
@@ -220,7 +241,11 @@ public class BetaRawMessageStreamEventTest : TestBase
     [Fact]
     public void ContentBlockStopValidationWorks()
     {
-        Messages::BetaRawMessageStreamEvent value = new Messages::BetaRawContentBlockStopEvent(0);
+        Messages::BetaRawMessageStreamEvent value = new Messages::BetaRawContentBlockStopEvent()
+        {
+            Index = 0,
+            Incomplete = true,
+        };
         value.Validate();
     }
 
@@ -301,6 +326,25 @@ public class BetaRawMessageStreamEventTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
+                IncompleteContent =
+                [
+                    new Messages::BetaIncompleteTextBlock()
+                    {
+                        Citations =
+                        [
+                            new Messages::BetaCitationCharLocation()
+                            {
+                                CitedText = "The grass is green. The sky is blue.",
+                                DocumentIndex = 0,
+                                DocumentTitle = "My Document",
+                                EndCharIndex = 36,
+                                FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
+                                StartCharIndex = 0,
+                            },
+                        ],
+                        Text = "text",
+                    },
+                ],
                 InputTransformations = [],
             }
         );
@@ -343,7 +387,7 @@ public class BetaRawMessageStreamEventTest : TestBase
                         },
                     ],
                 },
-                StopDetails = new()
+                StopDetails = new Messages::BetaRefusalStopDetails()
                 {
                     Category = Messages::Category.Cyber,
                     Explanation =
@@ -351,6 +395,7 @@ public class BetaRawMessageStreamEventTest : TestBase
                     FallbackCreditToken = "QW50aHJvcGljL0NsYXVkZQ==",
                     FallbackHasPrefillClaim = true,
                     RecommendedModel = "claude-opus-4-8",
+                    Resumption = new Messages::BetaResumptionAvailableOnOtherModel("token"),
                 },
                 StopReason = Messages::BetaStopReason.EndTurn,
                 StopSequence = "stop_sequence",
@@ -452,6 +497,7 @@ public class BetaRawMessageStreamEventTest : TestBase
         {
             Delta = new Messages::BetaTextDelta("text"),
             Index = 0,
+            Replayed = true,
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<Messages::BetaRawMessageStreamEvent>(
@@ -465,7 +511,11 @@ public class BetaRawMessageStreamEventTest : TestBase
     [Fact]
     public void ContentBlockStopSerializationRoundtripWorks()
     {
-        Messages::BetaRawMessageStreamEvent value = new Messages::BetaRawContentBlockStopEvent(0);
+        Messages::BetaRawMessageStreamEvent value = new Messages::BetaRawContentBlockStopEvent()
+        {
+            Index = 0,
+            Incomplete = true,
+        };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<Messages::BetaRawMessageStreamEvent>(
             element,
@@ -552,6 +602,25 @@ public class BetaRawMessageStreamEventTest : TestBase
                     ServiceTier = Messages::BetaUsageServiceTier.Standard,
                     Speed = Messages::BetaUsageSpeed.Standard,
                 },
+                IncompleteContent =
+                [
+                    new Messages::BetaIncompleteTextBlock()
+                    {
+                        Citations =
+                        [
+                            new Messages::BetaCitationCharLocation()
+                            {
+                                CitedText = "The grass is green. The sky is blue.",
+                                DocumentIndex = 0,
+                                DocumentTitle = "My Document",
+                                EndCharIndex = 36,
+                                FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
+                                StartCharIndex = 0,
+                            },
+                        ],
+                        Text = "text",
+                    },
+                ],
                 InputTransformations = [],
             }
         );
@@ -588,7 +657,7 @@ public class BetaRawMessageStreamEventTest : TestBase
                         },
                     ],
                 },
-                StopDetails = new()
+                StopDetails = new Messages::BetaRefusalStopDetails()
                 {
                     Category = Messages::Category.Cyber,
                     Explanation =
@@ -596,6 +665,7 @@ public class BetaRawMessageStreamEventTest : TestBase
                     FallbackCreditToken = "QW50aHJvcGljL0NsYXVkZQ==",
                     FallbackHasPrefillClaim = true,
                     RecommendedModel = "claude-opus-4-8",
+                    Resumption = new Messages::BetaResumptionAvailableOnOtherModel("token"),
                 },
                 StopReason = Messages::BetaStopReason.EndTurn,
                 StopSequence = "stop_sequence",
@@ -679,6 +749,7 @@ public class BetaRawMessageStreamEventTest : TestBase
         {
             Delta = new Messages::BetaTextDelta("text"),
             Index = 0,
+            Replayed = true,
         };
         Assert.Equal(Messages::BetaRawMessageStreamEventType.ContentBlockDelta, value.Type.Value());
     }
@@ -686,7 +757,11 @@ public class BetaRawMessageStreamEventTest : TestBase
     [Fact]
     public void ContentBlockStopTypeWorks()
     {
-        Messages::BetaRawMessageStreamEvent value = new Messages::BetaRawContentBlockStopEvent(0);
+        Messages::BetaRawMessageStreamEvent value = new Messages::BetaRawContentBlockStopEvent()
+        {
+            Index = 0,
+            Incomplete = true,
+        };
         Assert.Equal(Messages::BetaRawMessageStreamEventType.ContentBlockStop, value.Type.Value());
     }
 

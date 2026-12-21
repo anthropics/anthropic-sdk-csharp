@@ -113,7 +113,7 @@ public class AnthropicClientCredentialsTests
         };
     }
 
-    private class FakeCredentials : IAccessTokenProvider
+    internal class FakeCredentials : IAccessTokenProvider
     {
         private readonly Func<int, bool, AccessToken> _factory;
 

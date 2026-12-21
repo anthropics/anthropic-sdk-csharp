@@ -74,30 +74,7 @@ public sealed class MessageContentAggregator : SseAggregator<RawMessageStreamEve
                     container = delta.Delta.Container;
                 }
 
-                usage = usage with { OutputTokens = delta.Usage.OutputTokens };
-                if (delta.Usage.InputTokens != null)
-                {
-                    usage = usage with { InputTokens = delta.Usage.InputTokens.Value };
-                }
-                if (delta.Usage.CacheCreationInputTokens != null)
-                {
-                    usage = usage with
-                    {
-                        CacheCreationInputTokens = delta.Usage.CacheCreationInputTokens,
-                    };
-                }
-                if (delta.Usage.CacheReadInputTokens != null)
-                {
-                    usage = usage with { CacheReadInputTokens = delta.Usage.CacheReadInputTokens };
-                }
-                if (delta.Usage.ServerToolUse != null)
-                {
-                    usage = usage with { ServerToolUse = delta.Usage.ServerToolUse };
-                }
-                if (delta.Usage.OutputTokensDetails != null)
-                {
-                    usage = usage with { OutputTokensDetails = delta.Usage.OutputTokensDetails };
-                }
+                usage = Usage.FromRawUnchecked(StreamedFields.MergeUsage(usage, delta.Usage));
             }
         }
 
@@ -147,7 +124,9 @@ public sealed class MessageContentAggregator : SseAggregator<RawMessageStreamEve
                 Text = StringJoinHelper(start.Text, Of<TextDelta>(), e => e.Text),
             };
             var citations = Of<CitationsDelta>()
-                .Select(e => e.Citation.Match<TextCitation>(f => f, f => f, f => f, f => f, f => f))
+                .Select(e =>
+                    e.Citation.Json.Deserialize<TextCitation>(ModelBase.SerializerOptions)!
+                )
                 .ToList();
             return citations.Count == 0
                 ? merged
@@ -157,13 +136,10 @@ public sealed class MessageContentAggregator : SseAggregator<RawMessageStreamEve
                 };
         }
 
-        // Only the variants below carry deltas. Every other block type — including ones this SDK
-        // version doesn't model yet — arrives complete in its content_block_start event, so its
-        // wire JSON passes through unchanged.
         return contentBlock.Value switch
         {
             TextBlock textBlock => MergeText(textBlock),
-            ThinkingBlock thinkingBlock => new ThinkingBlock()
+            ThinkingBlock thinkingBlock => thinkingBlock with
             {
                 Signature = StringJoinHelper(
                     thinkingBlock.Signature,
@@ -186,10 +162,9 @@ public sealed class MessageContentAggregator : SseAggregator<RawMessageStreamEve
                 PartialJsons(),
                 ServerToolUseBlock.FromRawUnchecked
             ),
-            _ => JsonSerializer.Deserialize<ContentBlock>(
-                contentBlock.Json,
-                ModelBase.SerializerOptions
-            ) ?? throw new AnthropicInvalidDataException("content_block cannot be null"),
+            _ => StreamedFields
+                .MergeBlock(contentBlock.Json, blockContents.Select(e => e.Json))
+                .Deserialize<ContentBlock>(ModelBase.SerializerOptions)!,
         };
     }
 

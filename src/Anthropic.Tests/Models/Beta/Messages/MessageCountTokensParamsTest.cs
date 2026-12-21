@@ -65,6 +65,7 @@ public class MessageCountTokensParamsTest : TestBase
                     { "foo", JsonSerializer.SerializeToElement("bar") },
                 },
             },
+            Resumption = new BetaResumptionEnabled() { Token = "token" },
             Speed = MessageCountTokensParamsSpeed.Standard,
             System = new(
                 [
@@ -198,6 +199,7 @@ public class MessageCountTokensParamsTest : TestBase
                 { "foo", JsonSerializer.SerializeToElement("bar") },
             },
         };
+        BetaResumptionParam expectedResumption = new BetaResumptionEnabled() { Token = "token" };
         ApiEnum<string, MessageCountTokensParamsSpeed> expectedSpeed =
             MessageCountTokensParamsSpeed.Standard;
         MessageCountTokensParamsSystem expectedSystem = new(
@@ -304,6 +306,7 @@ public class MessageCountTokensParamsTest : TestBase
         }
         Assert.Equal(expectedOutputConfig, parameters.OutputConfig);
         Assert.Equal(expectedOutputFormat, parameters.OutputFormat);
+        Assert.Equal(expectedResumption, parameters.Resumption);
         Assert.Equal(expectedSpeed, parameters.Speed);
         Assert.Equal(expectedSystem, parameters.System);
         Assert.Equal(expectedThinking, parameters.Thinking);
@@ -355,6 +358,7 @@ public class MessageCountTokensParamsTest : TestBase
                     { "foo", JsonSerializer.SerializeToElement("bar") },
                 },
             },
+            Resumption = new BetaResumptionEnabled() { Token = "token" },
             Speed = MessageCountTokensParamsSpeed.Standard,
         };
 
@@ -409,6 +413,7 @@ public class MessageCountTokensParamsTest : TestBase
                     { "foo", JsonSerializer.SerializeToElement("bar") },
                 },
             },
+            Resumption = new BetaResumptionEnabled() { Token = "token" },
             Speed = MessageCountTokensParamsSpeed.Standard,
 
             // Null should be interpreted as omitted for these properties
@@ -496,6 +501,7 @@ public class MessageCountTokensParamsTest : TestBase
                     { "foo", JsonSerializer.SerializeToElement("bar") },
                 },
             },
+            Resumption = new BetaResumptionEnabled() { Token = "token" },
             Speed = MessageCountTokensParamsSpeed.Standard,
             System = new(
                 [
@@ -736,6 +742,8 @@ public class MessageCountTokensParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("context_management"));
         Assert.Null(parameters.OutputFormat);
         Assert.False(parameters.RawBodyData.ContainsKey("output_format"));
+        Assert.Null(parameters.Resumption);
+        Assert.False(parameters.RawBodyData.ContainsKey("resumption"));
         Assert.Null(parameters.Speed);
         Assert.False(parameters.RawBodyData.ContainsKey("speed"));
     }
@@ -857,6 +865,7 @@ public class MessageCountTokensParamsTest : TestBase
             Compaction = null,
             ContextManagement = null,
             OutputFormat = null,
+            Resumption = null,
             Speed = null,
         };
 
@@ -870,6 +879,8 @@ public class MessageCountTokensParamsTest : TestBase
         Assert.True(parameters.RawBodyData.ContainsKey("context_management"));
         Assert.Null(parameters.OutputFormat);
         Assert.True(parameters.RawBodyData.ContainsKey("output_format"));
+        Assert.Null(parameters.Resumption);
+        Assert.True(parameters.RawBodyData.ContainsKey("resumption"));
         Assert.Null(parameters.Speed);
         Assert.True(parameters.RawBodyData.ContainsKey("speed"));
     }
@@ -972,6 +983,7 @@ public class MessageCountTokensParamsTest : TestBase
                     { "foo", JsonSerializer.SerializeToElement("bar") },
                 },
             },
+            Resumption = new BetaResumptionEnabled() { Token = "token" },
             Speed = MessageCountTokensParamsSpeed.Standard,
             System = new(
                 [

@@ -96,6 +96,8 @@ public class BatchCreateParamsTest : TestBase
                                 { "foo", JsonSerializer.SerializeToElement("bar") },
                             },
                         },
+                        Resumption = new Messages::BetaResumptionEnabled() { Token = "token" },
+                        ServerTimeoutMinutes = 15,
                         ServiceTier = ServiceTier.Auto,
                         Speed = Speed.Standard,
                         StopSequences = ["string"],
@@ -266,6 +268,8 @@ public class BatchCreateParamsTest : TestBase
                             { "foo", JsonSerializer.SerializeToElement("bar") },
                         },
                     },
+                    Resumption = new Messages::BetaResumptionEnabled() { Token = "token" },
+                    ServerTimeoutMinutes = 15,
                     ServiceTier = ServiceTier.Auto,
                     Speed = Speed.Standard,
                     StopSequences = ["string"],
@@ -459,6 +463,8 @@ public class BatchCreateParamsTest : TestBase
                                 { "foo", JsonSerializer.SerializeToElement("bar") },
                             },
                         },
+                        Resumption = new Messages::BetaResumptionEnabled() { Token = "token" },
+                        ServerTimeoutMinutes = 15,
                         ServiceTier = ServiceTier.Auto,
                         Speed = Speed.Standard,
                         StopSequences = ["string"],
@@ -643,6 +649,8 @@ public class BatchCreateParamsTest : TestBase
                                 { "foo", JsonSerializer.SerializeToElement("bar") },
                             },
                         },
+                        Resumption = new Messages::BetaResumptionEnabled() { Token = "token" },
+                        ServerTimeoutMinutes = 15,
                         ServiceTier = ServiceTier.Auto,
                         Speed = Speed.Standard,
                         StopSequences = ["string"],
@@ -832,6 +840,8 @@ public class BatchCreateParamsTest : TestBase
                                 { "foo", JsonSerializer.SerializeToElement("bar") },
                             },
                         },
+                        Resumption = new Messages::BetaResumptionEnabled() { Token = "token" },
+                        ServerTimeoutMinutes = 15,
                         ServiceTier = ServiceTier.Auto,
                         Speed = Speed.Standard,
                         StopSequences = ["string"],
@@ -1025,6 +1035,8 @@ public class BatchCreateParamsTest : TestBase
                                 { "foo", JsonSerializer.SerializeToElement("bar") },
                             },
                         },
+                        Resumption = new Messages::BetaResumptionEnabled() { Token = "token" },
+                        ServerTimeoutMinutes = 15,
                         ServiceTier = ServiceTier.Auto,
                         Speed = Speed.Standard,
                         StopSequences = ["string"],
@@ -1209,6 +1221,8 @@ public class BatchCreateParamsTest : TestBase
                                 { "foo", JsonSerializer.SerializeToElement("bar") },
                             },
                         },
+                        Resumption = new Messages::BetaResumptionEnabled() { Token = "token" },
+                        ServerTimeoutMinutes = 15,
                         ServiceTier = ServiceTier.Auto,
                         Speed = Speed.Standard,
                         StopSequences = ["string"],
@@ -1404,6 +1418,8 @@ public class BatchCreateParamsTest : TestBase
                                 { "foo", JsonSerializer.SerializeToElement("bar") },
                             },
                         },
+                        Resumption = new Messages::BetaResumptionEnabled() { Token = "token" },
+                        ServerTimeoutMinutes = 15,
                         ServiceTier = ServiceTier.Auto,
                         Speed = Speed.Standard,
                         StopSequences = ["string"],
@@ -1583,6 +1599,8 @@ public class RequestTest : TestBase
                         { "foo", JsonSerializer.SerializeToElement("bar") },
                     },
                 },
+                Resumption = new Messages::BetaResumptionEnabled() { Token = "token" },
+                ServerTimeoutMinutes = 15,
                 ServiceTier = ServiceTier.Auto,
                 Speed = Speed.Standard,
                 StopSequences = ["string"],
@@ -1740,6 +1758,8 @@ public class RequestTest : TestBase
                     { "foo", JsonSerializer.SerializeToElement("bar") },
                 },
             },
+            Resumption = new Messages::BetaResumptionEnabled() { Token = "token" },
+            ServerTimeoutMinutes = 15,
             ServiceTier = ServiceTier.Auto,
             Speed = Speed.Standard,
             StopSequences = ["string"],
@@ -1905,6 +1925,8 @@ public class RequestTest : TestBase
                         { "foo", JsonSerializer.SerializeToElement("bar") },
                     },
                 },
+                Resumption = new Messages::BetaResumptionEnabled() { Token = "token" },
+                ServerTimeoutMinutes = 15,
                 ServiceTier = ServiceTier.Auto,
                 Speed = Speed.Standard,
                 StopSequences = ["string"],
@@ -2073,6 +2095,8 @@ public class RequestTest : TestBase
                         { "foo", JsonSerializer.SerializeToElement("bar") },
                     },
                 },
+                Resumption = new Messages::BetaResumptionEnabled() { Token = "token" },
+                ServerTimeoutMinutes = 15,
                 ServiceTier = ServiceTier.Auto,
                 Speed = Speed.Standard,
                 StopSequences = ["string"],
@@ -2237,6 +2261,8 @@ public class RequestTest : TestBase
                     { "foo", JsonSerializer.SerializeToElement("bar") },
                 },
             },
+            Resumption = new Messages::BetaResumptionEnabled() { Token = "token" },
+            ServerTimeoutMinutes = 15,
             ServiceTier = ServiceTier.Auto,
             Speed = Speed.Standard,
             StopSequences = ["string"],
@@ -2402,6 +2428,8 @@ public class RequestTest : TestBase
                         { "foo", JsonSerializer.SerializeToElement("bar") },
                     },
                 },
+                Resumption = new Messages::BetaResumptionEnabled() { Token = "token" },
+                ServerTimeoutMinutes = 15,
                 ServiceTier = ServiceTier.Auto,
                 Speed = Speed.Standard,
                 StopSequences = ["string"],
@@ -2567,6 +2595,8 @@ public class RequestTest : TestBase
                         { "foo", JsonSerializer.SerializeToElement("bar") },
                     },
                 },
+                Resumption = new Messages::BetaResumptionEnabled() { Token = "token" },
+                ServerTimeoutMinutes = 15,
                 ServiceTier = ServiceTier.Auto,
                 Speed = Speed.Standard,
                 StopSequences = ["string"],
@@ -2734,6 +2764,8 @@ public class ParamsTest : TestBase
                     { "foo", JsonSerializer.SerializeToElement("bar") },
                 },
             },
+            Resumption = new Messages::BetaResumptionEnabled() { Token = "token" },
+            ServerTimeoutMinutes = 15,
             ServiceTier = ServiceTier.Auto,
             Speed = Speed.Standard,
             StopSequences = ["string"],
@@ -2902,6 +2934,11 @@ public class ParamsTest : TestBase
                 { "foo", JsonSerializer.SerializeToElement("bar") },
             },
         };
+        Messages::BetaResumptionParam expectedResumption = new Messages::BetaResumptionEnabled()
+        {
+            Token = "token",
+        };
+        long expectedServerTimeoutMinutes = 15;
         ApiEnum<string, ServiceTier> expectedServiceTier = ServiceTier.Auto;
         ApiEnum<string, Speed> expectedSpeed = Speed.Standard;
         List<string> expectedStopSequences = ["string"];
@@ -3016,6 +3053,8 @@ public class ParamsTest : TestBase
         Assert.Equal(expectedMetadata, model.Metadata);
         Assert.Equal(expectedOutputConfig, model.OutputConfig);
         Assert.Equal(expectedOutputFormat, model.OutputFormat);
+        Assert.Equal(expectedResumption, model.Resumption);
+        Assert.Equal(expectedServerTimeoutMinutes, model.ServerTimeoutMinutes);
         Assert.Equal(expectedServiceTier, model.ServiceTier);
         Assert.Equal(expectedSpeed, model.Speed);
         Assert.NotNull(model.StopSequences);
@@ -3109,6 +3148,8 @@ public class ParamsTest : TestBase
                     { "foo", JsonSerializer.SerializeToElement("bar") },
                 },
             },
+            Resumption = new Messages::BetaResumptionEnabled() { Token = "token" },
+            ServerTimeoutMinutes = 15,
             ServiceTier = ServiceTier.Auto,
             Speed = Speed.Standard,
             StopSequences = ["string"],
@@ -3273,6 +3314,8 @@ public class ParamsTest : TestBase
                     { "foo", JsonSerializer.SerializeToElement("bar") },
                 },
             },
+            Resumption = new Messages::BetaResumptionEnabled() { Token = "token" },
+            ServerTimeoutMinutes = 15,
             ServiceTier = ServiceTier.Auto,
             Speed = Speed.Standard,
             StopSequences = ["string"],
@@ -3445,6 +3488,11 @@ public class ParamsTest : TestBase
                 { "foo", JsonSerializer.SerializeToElement("bar") },
             },
         };
+        Messages::BetaResumptionParam expectedResumption = new Messages::BetaResumptionEnabled()
+        {
+            Token = "token",
+        };
+        long expectedServerTimeoutMinutes = 15;
         ApiEnum<string, ServiceTier> expectedServiceTier = ServiceTier.Auto;
         ApiEnum<string, Speed> expectedSpeed = Speed.Standard;
         List<string> expectedStopSequences = ["string"];
@@ -3559,6 +3607,8 @@ public class ParamsTest : TestBase
         Assert.Equal(expectedMetadata, deserialized.Metadata);
         Assert.Equal(expectedOutputConfig, deserialized.OutputConfig);
         Assert.Equal(expectedOutputFormat, deserialized.OutputFormat);
+        Assert.Equal(expectedResumption, deserialized.Resumption);
+        Assert.Equal(expectedServerTimeoutMinutes, deserialized.ServerTimeoutMinutes);
         Assert.Equal(expectedServiceTier, deserialized.ServiceTier);
         Assert.Equal(expectedSpeed, deserialized.Speed);
         Assert.NotNull(deserialized.StopSequences);
@@ -3652,6 +3702,8 @@ public class ParamsTest : TestBase
                     { "foo", JsonSerializer.SerializeToElement("bar") },
                 },
             },
+            Resumption = new Messages::BetaResumptionEnabled() { Token = "token" },
+            ServerTimeoutMinutes = 15,
             ServiceTier = ServiceTier.Auto,
             Speed = Speed.Standard,
             StopSequences = ["string"],
@@ -3790,6 +3842,8 @@ public class ParamsTest : TestBase
                     { "foo", JsonSerializer.SerializeToElement("bar") },
                 },
             },
+            Resumption = new Messages::BetaResumptionEnabled() { Token = "token" },
+            ServerTimeoutMinutes = 15,
             Speed = Speed.Standard,
             Thread = new Messages::BetaThreadCreateParams(),
         };
@@ -3865,6 +3919,8 @@ public class ParamsTest : TestBase
                     { "foo", JsonSerializer.SerializeToElement("bar") },
                 },
             },
+            Resumption = new Messages::BetaResumptionEnabled() { Token = "token" },
+            ServerTimeoutMinutes = 15,
             Speed = Speed.Standard,
             Thread = new Messages::BetaThreadCreateParams(),
         };
@@ -3921,6 +3977,8 @@ public class ParamsTest : TestBase
                     { "foo", JsonSerializer.SerializeToElement("bar") },
                 },
             },
+            Resumption = new Messages::BetaResumptionEnabled() { Token = "token" },
+            ServerTimeoutMinutes = 15,
             Speed = Speed.Standard,
             Thread = new Messages::BetaThreadCreateParams(),
 
@@ -4031,6 +4089,8 @@ public class ParamsTest : TestBase
                     { "foo", JsonSerializer.SerializeToElement("bar") },
                 },
             },
+            Resumption = new Messages::BetaResumptionEnabled() { Token = "token" },
+            ServerTimeoutMinutes = 15,
             ServiceTier = ServiceTier.Auto,
             Speed = Speed.Standard,
             StopSequences = ["string"],
@@ -4201,6 +4261,8 @@ public class ParamsTest : TestBase
                     { "foo", JsonSerializer.SerializeToElement("bar") },
                 },
             },
+            Resumption = new Messages::BetaResumptionEnabled() { Token = "token" },
+            ServerTimeoutMinutes = 15,
             Speed = Speed.Standard,
             Thread = new Messages::BetaThreadCreateParams(),
 
@@ -4355,6 +4417,10 @@ public class ParamsTest : TestBase
         Assert.False(model.RawData.ContainsKey("inference_geo"));
         Assert.Null(model.OutputFormat);
         Assert.False(model.RawData.ContainsKey("output_format"));
+        Assert.Null(model.Resumption);
+        Assert.False(model.RawData.ContainsKey("resumption"));
+        Assert.Null(model.ServerTimeoutMinutes);
+        Assert.False(model.RawData.ContainsKey("server_timeout_minutes"));
         Assert.Null(model.Speed);
         Assert.False(model.RawData.ContainsKey("speed"));
         Assert.Null(model.Thread);
@@ -4603,6 +4669,8 @@ public class ParamsTest : TestBase
             Fallbacks = null,
             InferenceGeo = null,
             OutputFormat = null,
+            Resumption = null,
+            ServerTimeoutMinutes = null,
             Speed = null,
             Thread = null,
         };
@@ -4627,6 +4695,10 @@ public class ParamsTest : TestBase
         Assert.True(model.RawData.ContainsKey("inference_geo"));
         Assert.Null(model.OutputFormat);
         Assert.True(model.RawData.ContainsKey("output_format"));
+        Assert.Null(model.Resumption);
+        Assert.True(model.RawData.ContainsKey("resumption"));
+        Assert.Null(model.ServerTimeoutMinutes);
+        Assert.True(model.RawData.ContainsKey("server_timeout_minutes"));
         Assert.Null(model.Speed);
         Assert.True(model.RawData.ContainsKey("speed"));
         Assert.Null(model.Thread);
@@ -4757,6 +4829,8 @@ public class ParamsTest : TestBase
             Fallbacks = null,
             InferenceGeo = null,
             OutputFormat = null,
+            Resumption = null,
+            ServerTimeoutMinutes = null,
             Speed = null,
             Thread = null,
         };
@@ -4836,6 +4910,8 @@ public class ParamsTest : TestBase
                     { "foo", JsonSerializer.SerializeToElement("bar") },
                 },
             },
+            Resumption = new Messages::BetaResumptionEnabled() { Token = "token" },
+            ServerTimeoutMinutes = 15,
             ServiceTier = ServiceTier.Auto,
             Speed = Speed.Standard,
             StopSequences = ["string"],

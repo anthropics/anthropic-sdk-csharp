@@ -1182,6 +1182,12 @@ public static class AnthropicClientExtensions
                             }
                             break;
 
+                        case TextReasoningContent
+                        {
+                            ProtectedData: IncompleteThinkingMarker.ProtectedData
+                        }:
+                            break;
+
                         // redacted_thinking carries opaque data; a thinking block carries text plus a
                         // signature, and its text is empty whenever display was omitted, so empty text
                         // alone can't tell the two apart. Only content that came back as redacted is

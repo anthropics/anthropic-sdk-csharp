@@ -8,6 +8,7 @@ using Anthropic.Models;
 using Anthropic.Models.Beta;
 using Anthropic.Models.Beta.Environments;
 using Anthropic.Models.Beta.Environments.Work;
+using Anthropic.Models.Beta.Messages;
 using Anthropic.Models.Beta.Organization;
 using Anthropic.Models.Beta.Organization.Apps.ProjectTagKeys;
 using Anthropic.Models.Beta.Organization.ClaudeCode.ManagedSettings;
@@ -686,9 +687,44 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaResumptionRequestChangedValidationWorks()
+    {
+        ErrorDetails value = new BetaResumptionRequestChangedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaResumptionTokenInvalidValidationWorks()
+    {
+        ErrorDetails value = new BetaResumptionTokenInvalidErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaResumptionTokenRequiredValidationWorks()
+    {
+        ErrorDetails value = new BetaResumptionTokenRequiredErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaResumptionTokenUnusableValidationWorks()
+    {
+        ErrorDetails value = new BetaResumptionTokenUnusableErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
     public void BetaOrganizationMcpServersDisabledValidationWorks()
     {
         ErrorDetails value = new BetaOrganizationMcpServersDisabledErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaResumptionTokenCheckUnavailableValidationWorks()
+    {
+        ErrorDetails value = new BetaResumptionTokenCheckUnavailableErrorDetails();
         value.Validate();
     }
 
@@ -2717,9 +2753,74 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaResumptionRequestChangedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaResumptionRequestChangedErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaResumptionTokenInvalidSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaResumptionTokenInvalidErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaResumptionTokenRequiredSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaResumptionTokenRequiredErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaResumptionTokenUnusableSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaResumptionTokenUnusableErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
     public void BetaOrganizationMcpServersDisabledSerializationRoundtripWorks()
     {
         ErrorDetails value = new BetaOrganizationMcpServersDisabledErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaResumptionTokenCheckUnavailableSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaResumptionTokenCheckUnavailableErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -4969,10 +5070,48 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaResumptionRequestChangedErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaResumptionRequestChangedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.ResumptionRequestChanged, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaResumptionTokenInvalidErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaResumptionTokenInvalidErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.ResumptionTokenInvalid, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaResumptionTokenRequiredErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaResumptionTokenRequiredErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.ResumptionTokenRequired, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaResumptionTokenUnusableErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaResumptionTokenUnusableErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.ResumptionTokenUnusable, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void BetaOrganizationMcpServersDisabledErrorCodeWorks()
     {
         ErrorDetails value = new BetaOrganizationMcpServersDisabledErrorDetails();
         Assert.Equal(ErrorDetailsErrorCode.OrganizationMcpServersDisabled, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaResumptionTokenCheckUnavailableErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaResumptionTokenCheckUnavailableErrorDetails();
+        Assert.Equal(
+            ErrorDetailsErrorCode.ResumptionTokenCheckUnavailable,
+            value.ErrorCode.Value()
+        );
     }
 
     [Fact]
@@ -6037,7 +6176,12 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.ScanFailed)]
     [InlineData(ErrorDetailsErrorCode.ScanPending)]
     [InlineData(ErrorDetailsErrorCode.McpServerNameInvalid)]
+    [InlineData(ErrorDetailsErrorCode.ResumptionRequestChanged)]
+    [InlineData(ErrorDetailsErrorCode.ResumptionTokenInvalid)]
+    [InlineData(ErrorDetailsErrorCode.ResumptionTokenRequired)]
+    [InlineData(ErrorDetailsErrorCode.ResumptionTokenUnusable)]
     [InlineData(ErrorDetailsErrorCode.OrganizationMcpServersDisabled)]
+    [InlineData(ErrorDetailsErrorCode.ResumptionTokenCheckUnavailable)]
     [InlineData(ErrorDetailsErrorCode.EnvironmentCreateDisabled)]
     [InlineData(ErrorDetailsErrorCode.EnvironmentArchived)]
     [InlineData(ErrorDetailsErrorCode.InvalidConfigTypeChange)]
@@ -6414,9 +6558,34 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.ScanPending, 81, "scan_pending")]
     [InlineData(ErrorDetailsErrorCode.McpServerNameInvalid, 1186859428, "mcp_server_name_invalid")]
     [InlineData(
+        ErrorDetailsErrorCode.ResumptionRequestChanged,
+        759023239,
+        "resumption_request_changed"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.ResumptionTokenInvalid,
+        277451311,
+        "resumption_token_invalid"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.ResumptionTokenRequired,
+        2075776301,
+        "resumption_token_required"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.ResumptionTokenUnusable,
+        2125359790,
+        "resumption_token_unusable"
+    )]
+    [InlineData(
         ErrorDetailsErrorCode.OrganizationMcpServersDisabled,
         2119587580,
         "organization_mcp_servers_disabled"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.ResumptionTokenCheckUnavailable,
+        1700468013,
+        "resumption_token_check_unavailable"
     )]
     [InlineData(ErrorDetailsErrorCode.EnvironmentCreateDisabled, 62, "environment_create_disabled")]
     [InlineData(ErrorDetailsErrorCode.EnvironmentArchived, 63, "environment_archived")]

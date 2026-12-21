@@ -10,6 +10,7 @@ using Anthropic.Core;
 using Anthropic.Exceptions;
 using Anthropic.Models.Beta.Messages;
 using Anthropic.Services;
+using Anthropic.Tests.TestHelpers;
 
 #pragma warning disable MEAI001 // [Experimental] APIs in Microsoft.Extensions.AI
 #pragma warning disable IDE0130 // Namespace does not match folder structure
@@ -2857,6 +2858,86 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
         Assert.NotNull(capturedUserAgentValues);
         Assert.Contains(capturedUserAgentValues, v => v.Contains("MEAI"));
         Assert.Contains(capturedUserAgentValues, v => v.Contains("AnthropicClient"));
+    }
+
+    [Fact]
+    public async Task GetStreamingResponseAsync_LeavesOutIncompleteToolCalls()
+    {
+        var events = ResumptionStream.Events("tool_use", ResumptionStream.CallsAfterFallback);
+        VerbatimHttpHandler handler = new("", ResumptionStream.Sse(events));
+
+        var response = await CreateChatClient(handler, "claude-haiku-4-5")
+            .GetStreamingResponseAsync("Hi", new(), TestContext.Current.CancellationToken)
+            .ToChatResponseAsync(TestContext.Current.CancellationToken);
+
+        Assert.Equal(
+            ["toolu_a Paris", "toolu_b Rome"],
+            response
+                .Messages.SelectMany(message => message.Contents)
+                .OfType<FunctionCallContent>()
+                .Select(call => $"{call.CallId} {call.Arguments!["location"]}")
+        );
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_KeepsIncompleteText()
+    {
+        VerbatimHttpHandler handler = new(
+            "",
+            """{"id":"m","model":"m","content":[],"incomplete_content":[{"type":"incomplete_text","text":"Take thr","citations":null}],"stop_reason":"max_tokens","usage":{"input_tokens":1,"output_tokens":1}}"""
+        );
+
+        var response = await CreateChatClient(handler, "claude-haiku-4-5")
+            .GetResponseAsync("Hi", new(), TestContext.Current.CancellationToken);
+
+        Assert.Equal("Take thr", response.Text);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task LeavesOutToolCallsBeforeAFallback(bool streams)
+    {
+        VerbatimHttpHandler handler = new(
+            "",
+            streams
+                ? ResumptionStream.Sse(
+                    ResumptionStream.Events(
+                        "tool_use",
+                        [
+                            ResumptionStream.Call("toolu_refused"),
+                            .. ResumptionStream.CallsAfterFallback,
+                        ]
+                    )
+                )
+                : """{"id":"m","model":"m","content":[{"type":"thinking","thinking":"","signature":"s"},{"type":"text","text":"Hi."},{"type":"tool_use","id":"toolu_refused","name":"f","input":{}},{"type":"fallback"},{"type":"tool_use","id":"toolu_a","name":"f","input":{}},{"type":"tool_use","id":"toolu_b","name":"f","input":{}}],"incomplete_content":[],"stop_reason":"tool_use","usage":{"input_tokens":1,"output_tokens":1}}"""
+        );
+        var client = CreateChatClient(handler, "model-a");
+        ChatOptions options = new()
+        {
+            RawRepresentationFactory = _ => new MessageCreateParams
+            {
+                Model = "model-a",
+                MaxTokens = 1024,
+                Messages = [],
+                Fallbacks = new List<BetaFallbackParam> { new("model-b") },
+            },
+        };
+        var token = TestContext.Current.CancellationToken;
+
+        var response = await (
+            streams
+                ? client.GetStreamingResponseAsync("Hi", options, token).ToChatResponseAsync(token)
+                : client.GetResponseAsync("Hi", options, token)
+        );
+
+        var contents = response.Messages.Single().Contents;
+        Assert.Equal("Hi.", response.Text);
+        Assert.Equal(
+            ["toolu_a", "toolu_b"],
+            contents.OfType<FunctionCallContent>().Select(call => call.CallId)
+        );
+        Assert.Empty(contents.OfType<TextReasoningContent>());
     }
 
     [Fact]

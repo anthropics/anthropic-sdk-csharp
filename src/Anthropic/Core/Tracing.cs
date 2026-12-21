@@ -726,6 +726,11 @@ static class Tracing
         {
             return;
         }
+        if (span.Kind == ActivityKind.Client && error is AnthropicApiException failed)
+        {
+            span.SetTag(AttributeHttpResponseStatusCode, (int)failed.StatusCode);
+            span.SetTag("anthropic.request.id", failed.RequestID);
+        }
         SetErrorStatus(span, ErrorType(error));
     }
 

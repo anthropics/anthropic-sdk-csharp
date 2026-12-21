@@ -43,6 +43,28 @@ public sealed record class BetaRawContentBlockDeltaEvent : JsonModel
         init { this._rawData.Set("type", value); }
     }
 
+    /// <summary>
+    /// `true` when the response that returned the token already showed this output.
+    /// </summary>
+    public bool? Replayed
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<bool>("replayed");
+        }
+        init
+        {
+            if (value == null)
+            {
+                this._rawData.Remove("replayed");
+                return;
+            }
+
+            this._rawData.Set("replayed", value);
+        }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -57,6 +79,7 @@ public sealed record class BetaRawContentBlockDeltaEvent : JsonModel
         {
             throw new AnthropicInvalidDataException("Invalid value given for constant");
         }
+        _ = this.Replayed;
     }
 
     public BetaRawContentBlockDeltaEvent()

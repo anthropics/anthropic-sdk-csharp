@@ -7,6 +7,7 @@ using Anthropic.Models;
 using Anthropic.Models.Beta;
 using Anthropic.Models.Beta.Environments;
 using Anthropic.Models.Beta.Environments.Work;
+using Anthropic.Models.Beta.Messages;
 using Anthropic.Models.Beta.Organization;
 using Anthropic.Models.Beta.Organization.Apps.ProjectTagKeys;
 using Anthropic.Models.Beta.Organization.ClaudeCode.ManagedSettings;
@@ -932,6 +933,42 @@ public class AnthropicExceptionFactory
             },
         [(400, "request_json_values_limit_exceeded")] = (statusCode, responseBody, response) =>
             new AnthropicRequestJsonValuesLimitExceededException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "resumption_request_changed")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaResumptionRequestChangedException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "resumption_token_invalid")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaResumptionTokenInvalidException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "resumption_token_required")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaResumptionTokenRequiredException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "resumption_token_unusable")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaResumptionTokenUnusableException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,
@@ -1893,6 +1930,15 @@ public class AnthropicExceptionFactory
             },
         [(529, "compaction_unavailable")] = (statusCode, responseBody, response) =>
             new AnthropicCompactionUnavailableException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(529, "resumption_token_check_unavailable")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaResumptionTokenCheckUnavailableException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,
