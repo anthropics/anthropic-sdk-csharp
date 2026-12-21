@@ -10118,6 +10118,76 @@ public abstract class AnthropicClientExtensionsTestsBase
         Assert.NotNull(response);
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task HostedCodeInterpreterTool_UploadsInputFiles(bool streaming)
+    {
+        VerbatimHttpHandler handler = new(
+            expectedRequest: $$"""
+            {
+                "max_tokens": 1024,
+                "model": "claude-haiku-4-5",
+                {{(streaming ? "\"stream\": true," : "")}}
+                "messages": [
+                    { "role": "user", "content": [{ "type": "text", "text": "Sum them" }] },
+                    { "role": "user", "content": [
+                        { "type": "container_upload", "file_id": "file_a" },
+                        { "type": "container_upload", "file_id": "file_b", "cache_control": { "type": "ephemeral", "ttl": "1h" } }
+                    ] }
+                ],
+                "tools": [{ "type": "code_execution_20250825", "name": "code_execution" }]
+            }
+            """,
+            actualResponse: streaming
+                ? ""
+                : """
+                {
+                    "id": "msg_01",
+                    "type": "message",
+                    "role": "assistant",
+                    "model": "claude-haiku-4-5",
+                    "content": [{ "type": "text", "text": "3" }],
+                    "stop_reason": "end_turn",
+                    "usage": { "input_tokens": 15, "output_tokens": 6 }
+                }
+                """
+        );
+        string betas = "";
+        handler.OnRequestHeaders = headers =>
+            betas = headers.TryGetValues("anthropic-beta", out var values)
+                ? string.Join(",", values)
+                : "";
+        IChatClient chatClient = CreateChatClient(handler, "claude-haiku-4-5");
+        ChatOptions options = new()
+        {
+            Tools =
+            [
+                new HostedCodeInterpreterTool
+                {
+                    Inputs =
+                    [
+                        new HostedFileContent("file_a"),
+                        new TextContent("unsupported"),
+                        new HostedFileContent("file_b").WithCacheControl(Ttl.Ttl1h),
+                    ],
+                },
+            ],
+        };
+        CancellationToken token = TestContext.Current.CancellationToken;
+
+        await (
+            streaming
+                ? chatClient
+                    .GetStreamingResponseAsync("Sum them", options, token)
+                    .ToChatResponseAsync(token)
+                : chatClient.GetResponseAsync("Sum them", options, token)
+        );
+
+        bool isBeta = ContentBlockUnion != typeof(ContentBlock);
+        Assert.Equal(isBeta, betas.Contains("files-api-2025-04-14"));
+    }
+
     [Fact]
     public async Task GetResponseAsync_CodeExecutionToolResult_WithError()
     {

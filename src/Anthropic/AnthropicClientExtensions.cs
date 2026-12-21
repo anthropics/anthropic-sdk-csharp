@@ -658,6 +658,9 @@ public static class AnthropicClientExtensions
                 throw new ArgumentNullException(nameof(messages));
             }
 
+            CodeInterpreterInputs inputs = new();
+            (messages, options) = inputs.AddTo(messages, options, this);
+
             List<MessageParam> messageParams = CreateMessageParams(
                 messages,
                 options,
@@ -706,6 +709,7 @@ public static class AnthropicClientExtensions
                 keeper.Start(block.Json);
                 m.Contents.Add(keeper.Keep(ContentBlockValueToAIContent(block.Value), block.Json));
             }
+            inputs.KeepOn(m.Contents);
 
             toolResults.KeepOn(m.Contents);
             keeper.Stop(createResult.StopReason?.Raw());
@@ -732,6 +736,9 @@ public static class AnthropicClientExtensions
             {
                 throw new ArgumentNullException(nameof(messages));
             }
+
+            CodeInterpreterInputs inputs = new();
+            (messages, options) = inputs.AddTo(messages, options, this);
 
             List<MessageParam> messageParams = CreateMessageParams(
                 messages,
@@ -975,6 +982,7 @@ public static class AnthropicClientExtensions
                         }
                         break;
                 }
+                inputs.KeepOn(contents);
 
                 toolResults.KeepOn(contents);
 
@@ -1298,6 +1306,15 @@ public static class AnthropicClientExtensions
                             );
                             break;
 
+                        case CodeInterpreterInputs.Upload { File: var file }:
+                            contents.Add(
+                                WithCacheControlFrom(
+                                    new ContainerUploadBlockParam(file.FileId),
+                                    file
+                                )
+                            );
+                            break;
+
                         case HostedFileContent fc when fc.HasTopLevelMediaType("image"):
                             contents.Add(
                                 new ImageBlockParam()
@@ -1569,6 +1586,8 @@ public static class AnthropicClientExtensions
                 TextBlockParam tb => (tb with { CacheControl = cacheControl }) as T ?? block,
                 ImageBlockParam ib => (ib with { CacheControl = cacheControl }) as T ?? block,
                 DocumentBlockParam db => (db with { CacheControl = cacheControl }) as T ?? block,
+                ContainerUploadBlockParam cub => (cub with { CacheControl = cacheControl }) as T
+                    ?? block,
                 ToolUseBlockParam tub => (tub with { CacheControl = cacheControl }) as T ?? block,
                 ToolResultBlockParam trb => (trb with { CacheControl = cacheControl }) as T
                     ?? block,

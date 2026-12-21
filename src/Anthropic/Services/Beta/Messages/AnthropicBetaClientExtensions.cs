@@ -282,6 +282,9 @@ public static class AnthropicBetaClientExtensions
                 throw new ArgumentNullException(nameof(messages));
             }
 
+            CodeInterpreterInputs inputs = new();
+            (messages, options) = inputs.AddTo(messages, options, this);
+
             List<BetaMessageParam> messageParams = CreateMessageParams(
                 messages,
                 options,
@@ -339,6 +342,7 @@ public static class AnthropicBetaClientExtensions
                 keeper.Start(block.Json);
                 m.Contents.Add(keeper.Keep(ContentBlockValueToAIContent(block.Value), block.Json));
             }
+            inputs.KeepOn(m.Contents);
 
             toolResults.KeepOn(m.Contents);
             keeper.Stop(createResult.StopReason?.Raw());
@@ -365,6 +369,9 @@ public static class AnthropicBetaClientExtensions
             {
                 throw new ArgumentNullException(nameof(messages));
             }
+
+            CodeInterpreterInputs inputs = new();
+            (messages, options) = inputs.AddTo(messages, options, this);
 
             List<BetaMessageParam> messageParams = CreateMessageParams(
                 messages,
@@ -625,6 +632,7 @@ public static class AnthropicBetaClientExtensions
                 }
                 toolResults.KeepOn(contents);
 
+                inputs.KeepOn(contents);
                 yield return new(ChatRole.Assistant, contents)
                 {
                     CreatedAt = DateTimeOffset.UtcNow,
@@ -969,6 +977,16 @@ public static class AnthropicBetaClientExtensions
                             );
                             break;
 
+                        case CodeInterpreterInputs.Upload { File: var file }:
+                            hasHostedFiles = true;
+                            contents.Add(
+                                WithCacheControlFrom(
+                                    new BetaContainerUploadBlockParam(file.FileId),
+                                    file
+                                )
+                            );
+                            break;
+
                         case HostedFileContent fc when fc.HasTopLevelMediaType("image"):
                             hasHostedFiles = true;
                             contents.Add(
@@ -1289,6 +1307,9 @@ public static class AnthropicBetaClientExtensions
                 BetaImageBlockParam ib => (ib with { CacheControl = betaCacheControl }) as T
                     ?? block,
                 BetaRequestDocumentBlock db => (db with { CacheControl = betaCacheControl }) as T
+                    ?? block,
+                BetaContainerUploadBlockParam cub => (cub with { CacheControl = betaCacheControl })
+                    as T
                     ?? block,
                 BetaToolUseBlockParam tub => (tub with { CacheControl = betaCacheControl }) as T
                     ?? block,
@@ -1620,21 +1641,26 @@ public static class AnthropicBetaClientExtensions
 
                     if (skills?.Count > 0)
                     {
-                        // Merge with any existing skills in the container
-                        if (
-                            createParams.Container is { } existingContainer
-                            && existingContainer.TryPickBetaContainerParams(
-                                out var existingContainerParams
-                            )
-                            && existingContainerParams.Skills is { Count: > 0 } existingSkills
-                        )
-                        {
-                            skills.InsertRange(0, existingSkills);
-                        }
+                        // Read the request body, not Container: its Value is null when it was given as
+                        // a JsonElement or parsed with a skill type this version doesn't know, and the
+                        // caller may have disposed that element's document. The body has its own copy.
+                        createParams.RawBodyData.TryGetValue("container", out JsonElement existing);
+                        BetaContainerParams container =
+                            existing.ValueKind switch
+                            {
+                                JsonValueKind.Object => existing.Deserialize<BetaContainerParams>(
+                                    ModelBase.SerializerOptions
+                                ),
+                                JsonValueKind.String => new() { ID = existing.GetString() },
+                                _ => null,
+                            } ?? new();
 
                         createParams = createParams with
                         {
-                            Container = new BetaContainerParams() { Skills = skills },
+                            Container = container with
+                            {
+                                Skills = [.. container.Skills ?? [], .. skills],
+                            },
                         };
 
                         // Ensure code execution tool is present
