@@ -48,7 +48,6 @@ public class AnthropicVertexClient : AnthropicClient
         : base(clientOptions)
     {
         _vertexCredentials = vertexCredentials;
-        BaseUrl = ComputeBaseUrl(vertexCredentials);
         // The options normally carry the backend adaptation handler from the original
         // construction; restore it if a WithOptions modifier returned fresh options.
         BackendAdaptationHandler ??= () => new VertexAdaptationHandler(vertexCredentials);
