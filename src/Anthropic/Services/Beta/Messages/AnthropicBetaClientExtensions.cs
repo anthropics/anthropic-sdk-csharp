@@ -288,7 +288,8 @@ public static class AnthropicBetaClientExtensions
                 out List<BetaTextBlockParam>? systemMessages,
                 out bool hasHostedFiles,
                 out HashSet<string> historyBetas,
-                out ServerToolHistory.Keeper keeper
+                out ServerToolHistory.Keeper keeper,
+                out ToolResultHistory toolResults
             );
             MessageCreateParams createParams = GetMessageCreateParams(
                 messageParams,
@@ -323,7 +324,9 @@ public static class AnthropicBetaClientExtensions
                 );
             }
 
-            var createResult = await messageService.Create(createParams, cancellationToken);
+            var createResult = await messageService
+                .Create(createParams, cancellationToken)
+                .ConfigureAwait(false);
 
             ChatMessage m = new(ChatRole.Assistant, [])
             {
@@ -337,6 +340,7 @@ public static class AnthropicBetaClientExtensions
                 m.Contents.Add(keeper.Keep(ContentBlockValueToAIContent(block.Value), block.Json));
             }
 
+            toolResults.KeepOn(m.Contents);
             keeper.Stop(createResult.StopReason?.Raw());
 
             return new(m)
@@ -368,7 +372,8 @@ public static class AnthropicBetaClientExtensions
                 out List<BetaTextBlockParam>? systemMessages,
                 out bool hasHostedFiles,
                 out HashSet<string> historyBetas,
-                out ServerToolHistory.Keeper keeper
+                out ServerToolHistory.Keeper keeper,
+                out ToolResultHistory toolResults
             );
             MessageCreateParams createParams = GetMessageCreateParams(
                 messageParams,
@@ -396,6 +401,7 @@ public static class AnthropicBetaClientExtensions
                 var createResult in _betaService
                     .Messages.CreateStreaming(createParams, cancellationToken)
                     .WithCancellation(cancellationToken)
+                    .ConfigureAwait(false)
             )
             {
                 List<AIContent> contents = [];
@@ -617,6 +623,7 @@ public static class AnthropicBetaClientExtensions
                         }
                         break;
                 }
+                toolResults.KeepOn(contents);
 
                 yield return new(ChatRole.Assistant, contents)
                 {
@@ -686,7 +693,8 @@ public static class AnthropicBetaClientExtensions
             out List<BetaTextBlockParam>? systemMessages,
             out bool hasHostedFiles,
             out HashSet<string> historyBetas,
-            out ServerToolHistory.Keeper keeper
+            out ServerToolHistory.Keeper keeper,
+            out ToolResultHistory toolResults
         )
         {
             List<BetaMessageParam> messageParams = [];
@@ -702,6 +710,7 @@ public static class AnthropicBetaClientExtensions
                 canAddBetas: true
             );
             keeper = new(serverToolBlocks.Keys);
+            toolResults = new(history);
 
             foreach (ChatMessage message in history)
             {
@@ -1021,7 +1030,8 @@ public static class AnthropicBetaClientExtensions
                             break;
 
                         case FunctionResultContent frc:
-                            BetaToolResultBlockParamContent result = frc.Result switch
+                            object? toolOutput = toolResults.GetResult(frc);
+                            BetaToolResultBlockParamContent result = toolOutput switch
                             {
                                 BetaToolResultBlockParamContent btrbpc => btrbpc,
 
@@ -1218,7 +1228,7 @@ public static class AnthropicBetaClientExtensions
                             BetaToolResultBlockParam toolResult = new()
                             {
                                 ToolUseID = frc.CallId,
-                                IsError = frc.Exception is not null,
+                                IsError = toolResults.IsError(frc),
                                 Content = result,
                             };
 

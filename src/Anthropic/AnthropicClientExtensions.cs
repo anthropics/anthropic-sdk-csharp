@@ -662,7 +662,8 @@ public static class AnthropicClientExtensions
                 messages,
                 options,
                 out List<TextBlockParam>? systemMessages,
-                out ServerToolHistory.Keeper keeper
+                out ServerToolHistory.Keeper keeper,
+                out ToolResultHistory toolResults
             );
             MessageCreateParams createParams = GetMessageCreateParams(
                 messageParams,
@@ -690,7 +691,9 @@ public static class AnthropicClientExtensions
                 );
             }
 
-            var createResult = await messageService.Create(createParams, cancellationToken);
+            var createResult = await messageService
+                .Create(createParams, cancellationToken)
+                .ConfigureAwait(false);
 
             ChatMessage m = new(ChatRole.Assistant, [])
             {
@@ -704,6 +707,7 @@ public static class AnthropicClientExtensions
                 m.Contents.Add(keeper.Keep(ContentBlockValueToAIContent(block.Value), block.Json));
             }
 
+            toolResults.KeepOn(m.Contents);
             keeper.Stop(createResult.StopReason?.Raw());
 
             return new(m)
@@ -733,7 +737,8 @@ public static class AnthropicClientExtensions
                 messages,
                 options,
                 out List<TextBlockParam>? systemMessages,
-                out ServerToolHistory.Keeper keeper
+                out ServerToolHistory.Keeper keeper,
+                out ToolResultHistory toolResults
             );
             MessageCreateParams createParams = GetMessageCreateParams(
                 messageParams,
@@ -759,6 +764,7 @@ public static class AnthropicClientExtensions
                 var createResult in _anthropicClient
                     .Messages.CreateStreaming(createParams, cancellationToken)
                     .WithCancellation(cancellationToken)
+                    .ConfigureAwait(false)
             )
             {
                 List<AIContent> contents = [];
@@ -970,6 +976,8 @@ public static class AnthropicClientExtensions
                         break;
                 }
 
+                toolResults.KeepOn(contents);
+
                 yield return new(ChatRole.Assistant, contents)
                 {
                     CreatedAt = DateTimeOffset.UtcNow,
@@ -1036,7 +1044,8 @@ public static class AnthropicClientExtensions
             IEnumerable<ChatMessage> messages,
             ChatOptions? options,
             out List<TextBlockParam>? systemMessages,
-            out ServerToolHistory.Keeper keeper
+            out ServerToolHistory.Keeper keeper,
+            out ToolResultHistory toolResults
         )
         {
             List<MessageParam> messageParams = [];
@@ -1050,6 +1059,7 @@ public static class AnthropicClientExtensions
                 canAddBetas: false
             );
             keeper = new(serverToolBlocks.Keys);
+            toolResults = new(history);
 
             foreach (ChatMessage message in history)
             {
@@ -1347,7 +1357,8 @@ public static class AnthropicClientExtensions
                             break;
 
                         case FunctionResultContent frc:
-                            ToolResultBlockParamContent result = frc.Result switch
+                            object? toolOutput = toolResults.GetResult(frc);
+                            ToolResultBlockParamContent result = toolOutput switch
                             {
                                 ToolResultBlockParamContent trbpc => trbpc,
 
@@ -1503,7 +1514,7 @@ public static class AnthropicClientExtensions
                             ToolResultBlockParam toolResult = new()
                             {
                                 ToolUseID = frc.CallId,
-                                IsError = frc.Exception is not null,
+                                IsError = toolResults.IsError(frc),
                                 Content = result,
                             };
 
