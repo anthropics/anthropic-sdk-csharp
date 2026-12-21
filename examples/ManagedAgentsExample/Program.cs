@@ -29,6 +29,10 @@ var session = await client.Beta.Sessions.Create(
 );
 Console.WriteLine($"Created session: {session.ID}");
 
+// Open the stream first: it only delivers events emitted after it opens.
+Console.WriteLine("Streaming events:");
+using var stream = await client.Beta.Sessions.Events.WithRawResponse.StreamStreaming(session.ID);
+
 // Send a user message
 await client.Beta.Sessions.Events.Send(
     session.ID,
@@ -44,9 +48,7 @@ await client.Beta.Sessions.Events.Send(
     }
 );
 
-// Stream events until the session goes idle
-Console.WriteLine("Streaming events:");
-await foreach (var streamEvent in client.Beta.Sessions.Events.StreamStreaming(session.ID))
+await foreach (var streamEvent in stream.Enumerate())
 {
     Console.WriteLine(streamEvent);
     if (streamEvent.TryPickSessionStatusIdleEvent(out var _))
