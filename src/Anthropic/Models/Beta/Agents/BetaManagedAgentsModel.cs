@@ -15,6 +15,16 @@ namespace Anthropic.Models.Beta.Agents;
 public enum BetaManagedAgentsModel
 {
     /// <summary>
+    /// Powerful intelligence for coding, knowledge work, and long-running agents
+    /// </summary>
+    ClaudeOpus5_6 = 1180143807,
+
+    /// <summary>
+    /// Efficient model for coding and agents
+    /// </summary>
+    ClaudeSonnet5_6 = 780274411,
+
+    /// <summary>
     /// Built for the most ambitious work in coding, enterprise workflows, and the sciences
     /// </summary>
     ClaudeFable5_2 = 0,
@@ -104,6 +114,8 @@ sealed class BetaManagedAgentsModelConverter : JsonConverter<BetaManagedAgentsMo
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
+            "claude-opus-5-6" => BetaManagedAgentsModel.ClaudeOpus5_6,
+            "claude-sonnet-5-6" => BetaManagedAgentsModel.ClaudeSonnet5_6,
             "claude-fable-5-2" => BetaManagedAgentsModel.ClaudeFable5_2,
             "claude-haiku-5-5" => BetaManagedAgentsModel.ClaudeHaiku5_5,
             "claude-sonnet-5-5" => BetaManagedAgentsModel.ClaudeSonnet5_5,
@@ -134,6 +146,8 @@ sealed class BetaManagedAgentsModelConverter : JsonConverter<BetaManagedAgentsMo
             writer,
             value switch
             {
+                BetaManagedAgentsModel.ClaudeOpus5_6 => "claude-opus-5-6",
+                BetaManagedAgentsModel.ClaudeSonnet5_6 => "claude-sonnet-5-6",
                 BetaManagedAgentsModel.ClaudeFable5_2 => "claude-fable-5-2",
                 BetaManagedAgentsModel.ClaudeHaiku5_5 => "claude-haiku-5-5",
                 BetaManagedAgentsModel.ClaudeSonnet5_5 => "claude-sonnet-5-5",

@@ -151,6 +151,7 @@ public enum BetaThinkingConfigEnabledDisplay
     Summarized = 0,
     Omitted = 1,
     Updates = 2,
+    Titles = 1591118090,
 }
 
 sealed class BetaThinkingConfigEnabledDisplayConverter
@@ -167,6 +168,7 @@ sealed class BetaThinkingConfigEnabledDisplayConverter
             "summarized" => BetaThinkingConfigEnabledDisplay.Summarized,
             "omitted" => BetaThinkingConfigEnabledDisplay.Omitted,
             "updates" => BetaThinkingConfigEnabledDisplay.Updates,
+            "titles" => BetaThinkingConfigEnabledDisplay.Titles,
             _ => (BetaThinkingConfigEnabledDisplay)(-1),
         };
     }
@@ -184,6 +186,7 @@ sealed class BetaThinkingConfigEnabledDisplayConverter
                 BetaThinkingConfigEnabledDisplay.Summarized => "summarized",
                 BetaThinkingConfigEnabledDisplay.Omitted => "omitted",
                 BetaThinkingConfigEnabledDisplay.Updates => "updates",
+                BetaThinkingConfigEnabledDisplay.Titles => "titles",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

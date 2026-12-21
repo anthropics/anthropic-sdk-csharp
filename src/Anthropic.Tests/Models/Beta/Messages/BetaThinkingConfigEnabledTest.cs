@@ -183,6 +183,7 @@ public class BetaThinkingConfigEnabledDisplayTest : TestBase
     [InlineData(BetaThinkingConfigEnabledDisplay.Summarized)]
     [InlineData(BetaThinkingConfigEnabledDisplay.Omitted)]
     [InlineData(BetaThinkingConfigEnabledDisplay.Updates)]
+    [InlineData(BetaThinkingConfigEnabledDisplay.Titles)]
     public void Validation_Works(BetaThinkingConfigEnabledDisplay rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -206,6 +207,7 @@ public class BetaThinkingConfigEnabledDisplayTest : TestBase
     [InlineData(BetaThinkingConfigEnabledDisplay.Summarized, 0, "summarized")]
     [InlineData(BetaThinkingConfigEnabledDisplay.Omitted, 1, "omitted")]
     [InlineData(BetaThinkingConfigEnabledDisplay.Updates, 2, "updates")]
+    [InlineData(BetaThinkingConfigEnabledDisplay.Titles, 1591118090, "titles")]
     public void EnumMemberSerializationRoundtrip_Works(
         BetaThinkingConfigEnabledDisplay rawValue,
         int number,

@@ -68,6 +68,7 @@ public enum AnthropicBeta
     GoogleManagedDataControls2026_09_01 = 106673710,
     McpClient2026_11_21 = 900026013,
     PlatformEfsAttestation2026_11_05 = 937348647,
+    ThinkingDisplayTitles2026_12_01 = 624280058,
     UserProfilesBilling2026_10_01 = 57,
 }
 
@@ -142,6 +143,7 @@ sealed class AnthropicBetaConverter : JsonConverter<AnthropicBeta>
                 AnthropicBeta.GoogleManagedDataControls2026_09_01,
             "mcp-client-2026-11-21" => AnthropicBeta.McpClient2026_11_21,
             "platform-efs-attestation-2026-11-05" => AnthropicBeta.PlatformEfsAttestation2026_11_05,
+            "thinking-display-titles-2026-12-01" => AnthropicBeta.ThinkingDisplayTitles2026_12_01,
             "user-profiles-billing-2026-10-01" => AnthropicBeta.UserProfilesBilling2026_10_01,
             _ => (AnthropicBeta)(-1),
         };
@@ -222,6 +224,8 @@ sealed class AnthropicBetaConverter : JsonConverter<AnthropicBeta>
                 AnthropicBeta.McpClient2026_11_21 => "mcp-client-2026-11-21",
                 AnthropicBeta.PlatformEfsAttestation2026_11_05 =>
                     "platform-efs-attestation-2026-11-05",
+                AnthropicBeta.ThinkingDisplayTitles2026_12_01 =>
+                    "thinking-display-titles-2026-12-01",
                 AnthropicBeta.UserProfilesBilling2026_10_01 => "user-profiles-billing-2026-10-01",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))

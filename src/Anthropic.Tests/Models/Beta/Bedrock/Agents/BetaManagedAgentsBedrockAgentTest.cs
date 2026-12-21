@@ -35,7 +35,7 @@ public class BetaManagedAgentsBedrockAgentTest : TestBase
             Metadata = new Dictionary<string, string>() { { "foo", "bar" } },
             Model = new()
             {
-                ID = BetaManagedAgentsModel.ClaudeFable5_2,
+                ID = BetaManagedAgentsModel.ClaudeOpus5_6,
                 Effort = new BetaManagedAgentsEffortLow(),
                 InferenceGeo = "inference_geo",
                 Speed = Speed.Standard,
@@ -95,7 +95,7 @@ public class BetaManagedAgentsBedrockAgentTest : TestBase
         Dictionary<string, string> expectedMetadata = new() { { "foo", "bar" } };
         BetaManagedAgentsModelConfig expectedModel = new()
         {
-            ID = BetaManagedAgentsModel.ClaudeFable5_2,
+            ID = BetaManagedAgentsModel.ClaudeOpus5_6,
             Effort = new BetaManagedAgentsEffortLow(),
             InferenceGeo = "inference_geo",
             Speed = Speed.Standard,
@@ -201,7 +201,7 @@ public class BetaManagedAgentsBedrockAgentTest : TestBase
             Metadata = new Dictionary<string, string>() { { "foo", "bar" } },
             Model = new()
             {
-                ID = BetaManagedAgentsModel.ClaudeFable5_2,
+                ID = BetaManagedAgentsModel.ClaudeOpus5_6,
                 Effort = new BetaManagedAgentsEffortLow(),
                 InferenceGeo = "inference_geo",
                 Speed = Speed.Standard,
@@ -276,7 +276,7 @@ public class BetaManagedAgentsBedrockAgentTest : TestBase
             Metadata = new Dictionary<string, string>() { { "foo", "bar" } },
             Model = new()
             {
-                ID = BetaManagedAgentsModel.ClaudeFable5_2,
+                ID = BetaManagedAgentsModel.ClaudeOpus5_6,
                 Effort = new BetaManagedAgentsEffortLow(),
                 InferenceGeo = "inference_geo",
                 Speed = Speed.Standard,
@@ -343,7 +343,7 @@ public class BetaManagedAgentsBedrockAgentTest : TestBase
         Dictionary<string, string> expectedMetadata = new() { { "foo", "bar" } };
         BetaManagedAgentsModelConfig expectedModel = new()
         {
-            ID = BetaManagedAgentsModel.ClaudeFable5_2,
+            ID = BetaManagedAgentsModel.ClaudeOpus5_6,
             Effort = new BetaManagedAgentsEffortLow(),
             InferenceGeo = "inference_geo",
             Speed = Speed.Standard,
@@ -449,7 +449,7 @@ public class BetaManagedAgentsBedrockAgentTest : TestBase
             Metadata = new Dictionary<string, string>() { { "foo", "bar" } },
             Model = new()
             {
-                ID = BetaManagedAgentsModel.ClaudeFable5_2,
+                ID = BetaManagedAgentsModel.ClaudeOpus5_6,
                 Effort = new BetaManagedAgentsEffortLow(),
                 InferenceGeo = "inference_geo",
                 Speed = Speed.Standard,
@@ -518,7 +518,7 @@ public class BetaManagedAgentsBedrockAgentTest : TestBase
             Metadata = new Dictionary<string, string>() { { "foo", "bar" } },
             Model = new()
             {
-                ID = BetaManagedAgentsModel.ClaudeFable5_2,
+                ID = BetaManagedAgentsModel.ClaudeOpus5_6,
                 Effort = new BetaManagedAgentsEffortLow(),
                 InferenceGeo = "inference_geo",
                 Speed = Speed.Standard,
@@ -585,7 +585,7 @@ public class BetaManagedAgentsBedrockAgentTest : TestBase
             Metadata = new Dictionary<string, string>() { { "foo", "bar" } },
             Model = new()
             {
-                ID = BetaManagedAgentsModel.ClaudeFable5_2,
+                ID = BetaManagedAgentsModel.ClaudeOpus5_6,
                 Effort = new BetaManagedAgentsEffortLow(),
                 InferenceGeo = "inference_geo",
                 Speed = Speed.Standard,
@@ -651,7 +651,7 @@ public class BetaManagedAgentsBedrockAgentTest : TestBase
             Metadata = new Dictionary<string, string>() { { "foo", "bar" } },
             Model = new()
             {
-                ID = BetaManagedAgentsModel.ClaudeFable5_2,
+                ID = BetaManagedAgentsModel.ClaudeOpus5_6,
                 Effort = new BetaManagedAgentsEffortLow(),
                 InferenceGeo = "inference_geo",
                 Speed = Speed.Standard,
@@ -720,7 +720,7 @@ public class BetaManagedAgentsBedrockAgentTest : TestBase
             Metadata = new Dictionary<string, string>() { { "foo", "bar" } },
             Model = new()
             {
-                ID = BetaManagedAgentsModel.ClaudeFable5_2,
+                ID = BetaManagedAgentsModel.ClaudeOpus5_6,
                 Effort = new BetaManagedAgentsEffortLow(),
                 InferenceGeo = "inference_geo",
                 Speed = Speed.Standard,
@@ -788,7 +788,7 @@ public class BetaManagedAgentsBedrockAgentTest : TestBase
             Metadata = new Dictionary<string, string>() { { "foo", "bar" } },
             Model = new()
             {
-                ID = BetaManagedAgentsModel.ClaudeFable5_2,
+                ID = BetaManagedAgentsModel.ClaudeOpus5_6,
                 Effort = new BetaManagedAgentsEffortLow(),
                 InferenceGeo = "inference_geo",
                 Speed = Speed.Standard,

@@ -15,6 +15,16 @@ namespace Anthropic.Models.Messages;
 public enum Model
 {
     /// <summary>
+    /// Powerful intelligence for coding, knowledge work, and long-running agents
+    /// </summary>
+    ClaudeOpus5_6 = 1180143807,
+
+    /// <summary>
+    /// Efficient model for coding and agents
+    /// </summary>
+    ClaudeSonnet5_6 = 780274411,
+
+    /// <summary>
     /// Built for the most ambitious work in coding, enterprise workflows, and the sciences
     /// </summary>
     ClaudeFable5_2 = 0,
@@ -121,6 +131,8 @@ sealed class ModelConverter : JsonConverter<Model>
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
+            "claude-opus-5-6" => Model.ClaudeOpus5_6,
+            "claude-sonnet-5-6" => Model.ClaudeSonnet5_6,
             "claude-fable-5-2" => Model.ClaudeFable5_2,
             "claude-mythos-5-2" => Model.ClaudeMythos5_2,
             "claude-haiku-5-5" => Model.ClaudeHaiku5_5,
@@ -150,6 +162,8 @@ sealed class ModelConverter : JsonConverter<Model>
             writer,
             value switch
             {
+                Model.ClaudeOpus5_6 => "claude-opus-5-6",
+                Model.ClaudeSonnet5_6 => "claude-sonnet-5-6",
                 Model.ClaudeFable5_2 => "claude-fable-5-2",
                 Model.ClaudeMythos5_2 => "claude-mythos-5-2",
                 Model.ClaudeHaiku5_5 => "claude-haiku-5-5",

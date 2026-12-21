@@ -2499,6 +2499,7 @@ public class BetaToolRunnerTest
             [BetaStopReason.Compaction] = "Resume",
             [BetaStopReason.Refusal] = "Stop",
             [BetaStopReason.ModelContextWindowExceeded] = "Stop",
+            [BetaStopReason.SchemaEnforcementFailed] = "Stop",
         };
         var determineNextStep = typeof(BetaToolRunner).GetMethod(
             "DetermineNextStepFromStopReason",

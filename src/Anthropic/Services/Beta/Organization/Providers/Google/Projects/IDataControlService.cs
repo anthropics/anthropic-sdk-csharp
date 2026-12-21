@@ -61,7 +61,7 @@ public interface IDataControlService
     /// these controls. The `admin`, `owner` and `primary_owner` roles can. An Admin API
     /// key gets a `403` error.</para>
     /// </summary>
-    /// <exception cref="AnthropicBetaCmekNotApprovedException"/>
+    /// <exception cref="AnthropicCmekNotApprovedException"/>
     /// <exception cref="AnthropicBetaExternalKeyNotFoundException"/>
     /// <exception cref="AnthropicBetaExternalKeyProviderMismatchException"/>
     /// <exception cref="AnthropicBetaGcpProjectNotVerifiedException"/>

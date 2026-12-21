@@ -264,8 +264,8 @@ public class BetaContentBlockTest : TestBase
     {
         BetaContentBlock value = new BetaFallbackBlock()
         {
-            From = new(Messages::Model.ClaudeFable5_2),
-            To = new(Messages::Model.ClaudeFable5_2),
+            From = new(Messages::Model.ClaudeOpus5_6),
+            To = new(Messages::Model.ClaudeOpus5_6),
             Trigger = new(BetaFallbackRefusalTriggerCategory.Cyber),
         };
         value.Validate();
@@ -644,8 +644,8 @@ public class BetaContentBlockTest : TestBase
     {
         BetaContentBlock value = new BetaFallbackBlock()
         {
-            From = new(Messages::Model.ClaudeFable5_2),
-            To = new(Messages::Model.ClaudeFable5_2),
+            From = new(Messages::Model.ClaudeOpus5_6),
+            To = new(Messages::Model.ClaudeOpus5_6),
             Trigger = new(BetaFallbackRefusalTriggerCategory.Cyber),
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -940,8 +940,8 @@ public class BetaContentBlockTest : TestBase
     {
         BetaContentBlock value = new BetaFallbackBlock()
         {
-            From = new(Messages::Model.ClaudeFable5_2),
-            To = new(Messages::Model.ClaudeFable5_2),
+            From = new(Messages::Model.ClaudeOpus5_6),
+            To = new(Messages::Model.ClaudeOpus5_6),
             Trigger = new(BetaFallbackRefusalTriggerCategory.Cyber),
         };
         Assert.Equal(BetaContentBlockType.Fallback, value.Type.Value());

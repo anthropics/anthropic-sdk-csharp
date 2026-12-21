@@ -872,6 +872,7 @@ public class BetaToolRunner : IAsyncEnumerable<BetaMessage>
             or BetaStopReason.StopSequence
             or BetaStopReason.MaxTokens
             or BetaStopReason.ModelContextWindowExceeded
+            or BetaStopReason.SchemaEnforcementFailed
             or BetaStopReason.Refusal => NextStep.Stop,
             _ => NextStep.Stop,
         };

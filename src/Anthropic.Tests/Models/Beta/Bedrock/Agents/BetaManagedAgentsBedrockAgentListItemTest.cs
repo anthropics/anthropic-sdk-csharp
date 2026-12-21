@@ -16,7 +16,7 @@ public class BetaManagedAgentsBedrockAgentListItemTest : TestBase
             ID = "agent_011CZkYpogX7uDKUyvBTophP",
             ArchivedAt = null,
             CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
-            Model = new(BetaManagedAgentsModel.ClaudeFable5_2),
+            Model = new(BetaManagedAgentsModel.ClaudeOpus5_6),
             Name = "My First Agent",
             ResourceArn = null,
             UpdatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
@@ -26,7 +26,7 @@ public class BetaManagedAgentsBedrockAgentListItemTest : TestBase
         string expectedID = "agent_011CZkYpogX7uDKUyvBTophP";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z");
         BetaManagedAgentsBedrockAgentListItemModel expectedModel = new(
-            BetaManagedAgentsModel.ClaudeFable5_2
+            BetaManagedAgentsModel.ClaudeOpus5_6
         );
         string expectedName = "My First Agent";
         JsonElement expectedType = JsonSerializer.SerializeToElement("agent");
@@ -52,7 +52,7 @@ public class BetaManagedAgentsBedrockAgentListItemTest : TestBase
             ID = "agent_011CZkYpogX7uDKUyvBTophP",
             ArchivedAt = null,
             CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
-            Model = new(BetaManagedAgentsModel.ClaudeFable5_2),
+            Model = new(BetaManagedAgentsModel.ClaudeOpus5_6),
             Name = "My First Agent",
             ResourceArn = null,
             UpdatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
@@ -76,7 +76,7 @@ public class BetaManagedAgentsBedrockAgentListItemTest : TestBase
             ID = "agent_011CZkYpogX7uDKUyvBTophP",
             ArchivedAt = null,
             CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
-            Model = new(BetaManagedAgentsModel.ClaudeFable5_2),
+            Model = new(BetaManagedAgentsModel.ClaudeOpus5_6),
             Name = "My First Agent",
             ResourceArn = null,
             UpdatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
@@ -93,7 +93,7 @@ public class BetaManagedAgentsBedrockAgentListItemTest : TestBase
         string expectedID = "agent_011CZkYpogX7uDKUyvBTophP";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z");
         BetaManagedAgentsBedrockAgentListItemModel expectedModel = new(
-            BetaManagedAgentsModel.ClaudeFable5_2
+            BetaManagedAgentsModel.ClaudeOpus5_6
         );
         string expectedName = "My First Agent";
         JsonElement expectedType = JsonSerializer.SerializeToElement("agent");
@@ -119,7 +119,7 @@ public class BetaManagedAgentsBedrockAgentListItemTest : TestBase
             ID = "agent_011CZkYpogX7uDKUyvBTophP",
             ArchivedAt = null,
             CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
-            Model = new(BetaManagedAgentsModel.ClaudeFable5_2),
+            Model = new(BetaManagedAgentsModel.ClaudeOpus5_6),
             Name = "My First Agent",
             ResourceArn = null,
             UpdatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
@@ -137,7 +137,7 @@ public class BetaManagedAgentsBedrockAgentListItemTest : TestBase
             ID = "agent_011CZkYpogX7uDKUyvBTophP",
             ArchivedAt = null,
             CreatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),
-            Model = new(BetaManagedAgentsModel.ClaudeFable5_2),
+            Model = new(BetaManagedAgentsModel.ClaudeOpus5_6),
             Name = "My First Agent",
             ResourceArn = null,
             UpdatedAt = DateTimeOffset.Parse("2026-03-15T10:00:00Z"),

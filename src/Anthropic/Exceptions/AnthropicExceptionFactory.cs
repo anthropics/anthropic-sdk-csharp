@@ -184,7 +184,7 @@ public class AnthropicExceptionFactory
                 RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
         [(400, "cmek_not_approved")] = (statusCode, responseBody, response) =>
-            new AnthropicBetaCmekNotApprovedException()
+            new AnthropicCmekNotApprovedException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,

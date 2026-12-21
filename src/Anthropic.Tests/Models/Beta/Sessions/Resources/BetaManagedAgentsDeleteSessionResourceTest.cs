@@ -12,12 +12,15 @@ public class BetaManagedAgentsDeleteSessionResourceTest : TestBase
         var model = new BetaManagedAgentsDeleteSessionResource
         {
             ID = "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+            SessionResourceID = "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
         };
 
         string expectedID = "sesrsc_011CZkZBJq5dWxk9fVLNcPht";
+        string expectedSessionResourceID = "sesrsc_011CZkZBJq5dWxk9fVLNcPht";
         JsonElement expectedType = JsonSerializer.SerializeToElement("session_resource_deleted");
 
         Assert.Equal(expectedID, model.ID);
+        Assert.Equal(expectedSessionResourceID, model.SessionResourceID);
         Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
     }
 
@@ -27,6 +30,7 @@ public class BetaManagedAgentsDeleteSessionResourceTest : TestBase
         var model = new BetaManagedAgentsDeleteSessionResource
         {
             ID = "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+            SessionResourceID = "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -44,6 +48,7 @@ public class BetaManagedAgentsDeleteSessionResourceTest : TestBase
         var model = new BetaManagedAgentsDeleteSessionResource
         {
             ID = "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+            SessionResourceID = "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -54,9 +59,11 @@ public class BetaManagedAgentsDeleteSessionResourceTest : TestBase
         Assert.NotNull(deserialized);
 
         string expectedID = "sesrsc_011CZkZBJq5dWxk9fVLNcPht";
+        string expectedSessionResourceID = "sesrsc_011CZkZBJq5dWxk9fVLNcPht";
         JsonElement expectedType = JsonSerializer.SerializeToElement("session_resource_deleted");
 
         Assert.Equal(expectedID, deserialized.ID);
+        Assert.Equal(expectedSessionResourceID, deserialized.SessionResourceID);
         Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));
     }
 
@@ -66,6 +73,7 @@ public class BetaManagedAgentsDeleteSessionResourceTest : TestBase
         var model = new BetaManagedAgentsDeleteSessionResource
         {
             ID = "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+            SessionResourceID = "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
         };
 
         model.Validate();
@@ -77,6 +85,7 @@ public class BetaManagedAgentsDeleteSessionResourceTest : TestBase
         var model = new BetaManagedAgentsDeleteSessionResource
         {
             ID = "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+            SessionResourceID = "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
         };
 
         BetaManagedAgentsDeleteSessionResource copied = new(model);

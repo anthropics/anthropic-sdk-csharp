@@ -385,8 +385,8 @@ public class BetaContentBlockParamTest : TestBase
     {
         BetaContentBlockParam value = new BetaFallbackBlockParam()
         {
-            From = new(Messages::Model.ClaudeFable5_2),
-            To = new(Messages::Model.ClaudeFable5_2),
+            From = new(Messages::Model.ClaudeOpus5_6),
+            To = new(Messages::Model.ClaudeOpus5_6),
             Trigger = JsonSerializer.Deserialize<JsonElement>("{}"),
         };
         value.Validate();
@@ -906,8 +906,8 @@ public class BetaContentBlockParamTest : TestBase
     {
         BetaContentBlockParam value = new BetaFallbackBlockParam()
         {
-            From = new(Messages::Model.ClaudeFable5_2),
-            To = new(Messages::Model.ClaudeFable5_2),
+            From = new(Messages::Model.ClaudeOpus5_6),
+            To = new(Messages::Model.ClaudeOpus5_6),
             Trigger = JsonSerializer.Deserialize<JsonElement>("{}"),
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -1298,8 +1298,8 @@ public class BetaContentBlockParamTest : TestBase
     {
         BetaContentBlockParam value = new BetaFallbackBlockParam()
         {
-            From = new(Messages::Model.ClaudeFable5_2),
-            To = new(Messages::Model.ClaudeFable5_2),
+            From = new(Messages::Model.ClaudeOpus5_6),
+            To = new(Messages::Model.ClaudeOpus5_6),
             Trigger = JsonSerializer.Deserialize<JsonElement>("{}"),
         };
         Assert.Equal(BetaContentBlockParamType.Fallback, value.Type.Value());

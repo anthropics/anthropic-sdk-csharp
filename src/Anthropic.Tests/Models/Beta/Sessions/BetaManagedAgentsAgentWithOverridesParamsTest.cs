@@ -813,7 +813,7 @@ public class ModelTest : TestBase
     [Fact]
     public void BetaManagedAgentsValidationWorks()
     {
-        Model value = Agents::BetaManagedAgentsModel.ClaudeFable5_2;
+        Model value = Agents::BetaManagedAgentsModel.ClaudeOpus5_6;
         value.Validate();
     }
 
@@ -833,7 +833,7 @@ public class ModelTest : TestBase
     [Fact]
     public void BetaManagedAgentsSerializationRoundtripWorks()
     {
-        Model value = Agents::BetaManagedAgentsModel.ClaudeFable5_2;
+        Model value = Agents::BetaManagedAgentsModel.ClaudeOpus5_6;
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<Model>(element, ModelBase.SerializerOptions);
 

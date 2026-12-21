@@ -121,6 +121,7 @@ public enum Display
     Summarized = 0,
     Omitted = 1,
     Updates = 2,
+    Titles = 1591118090,
 }
 
 sealed class DisplayConverter : JsonConverter<Display>
@@ -136,6 +137,7 @@ sealed class DisplayConverter : JsonConverter<Display>
             "summarized" => Display.Summarized,
             "omitted" => Display.Omitted,
             "updates" => Display.Updates,
+            "titles" => Display.Titles,
             _ => (Display)(-1),
         };
     }
@@ -149,6 +151,7 @@ sealed class DisplayConverter : JsonConverter<Display>
                 Display.Summarized => "summarized",
                 Display.Omitted => "omitted",
                 Display.Updates => "updates",
+                Display.Titles => "titles",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

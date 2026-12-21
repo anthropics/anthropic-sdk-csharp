@@ -8,6 +8,8 @@ namespace Anthropic.Tests.Models.Beta.Agents;
 public class BetaManagedAgentsModelTest : TestBase
 {
     [Theory]
+    [InlineData(BetaManagedAgentsModel.ClaudeOpus5_6)]
+    [InlineData(BetaManagedAgentsModel.ClaudeSonnet5_6)]
     [InlineData(BetaManagedAgentsModel.ClaudeFable5_2)]
     [InlineData(BetaManagedAgentsModel.ClaudeHaiku5_5)]
     [InlineData(BetaManagedAgentsModel.ClaudeSonnet5_5)]
@@ -44,6 +46,8 @@ public class BetaManagedAgentsModelTest : TestBase
     }
 
     [Theory]
+    [InlineData(BetaManagedAgentsModel.ClaudeOpus5_6, 1180143807, "claude-opus-5-6")]
+    [InlineData(BetaManagedAgentsModel.ClaudeSonnet5_6, 780274411, "claude-sonnet-5-6")]
     [InlineData(BetaManagedAgentsModel.ClaudeFable5_2, 0, "claude-fable-5-2")]
     [InlineData(BetaManagedAgentsModel.ClaudeHaiku5_5, 1, "claude-haiku-5-5")]
     [InlineData(BetaManagedAgentsModel.ClaudeSonnet5_5, 2, "claude-sonnet-5-5")]

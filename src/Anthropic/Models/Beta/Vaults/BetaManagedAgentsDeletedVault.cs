@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -19,6 +20,7 @@ public sealed record class BetaManagedAgentsDeletedVault : JsonModel
     /// <summary>
     /// The unique ID of the deleted vault (`vlt_...`).
     /// </summary>
+    [Obsolete("Use `vault_id` instead; `id` always has the same value.")]
     public required string ID
     {
         get
@@ -39,6 +41,19 @@ public sealed record class BetaManagedAgentsDeletedVault : JsonModel
         init { this._rawData.Set("type", value); }
     }
 
+    /// <summary>
+    /// The unique ID of the deleted vault (`vlt_...`).
+    /// </summary>
+    public required string VaultID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("vault_id");
+        }
+        init { this._rawData.Set("vault_id", value); }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -47,8 +62,10 @@ public sealed record class BetaManagedAgentsDeletedVault : JsonModel
         {
             throw new AnthropicInvalidDataException("Invalid value given for constant");
         }
+        _ = this.VaultID;
     }
 
+    [Obsolete("Required properties are deprecated: id")]
     public BetaManagedAgentsDeletedVault()
     {
         this.Type = JsonSerializer.SerializeToElement("vault_deleted");
@@ -56,12 +73,14 @@ public sealed record class BetaManagedAgentsDeletedVault : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
+    [Obsolete("Required properties are deprecated: id")]
     public BetaManagedAgentsDeletedVault(
         BetaManagedAgentsDeletedVault betaManagedAgentsDeletedVault
     )
         : base(betaManagedAgentsDeletedVault) { }
 #pragma warning restore CS8618
 
+    [Obsolete("Required properties are deprecated: id")]
     public BetaManagedAgentsDeletedVault(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
@@ -70,6 +89,7 @@ public sealed record class BetaManagedAgentsDeletedVault : JsonModel
     }
 
 #pragma warning disable CS8618
+    [Obsolete("Required properties are deprecated: id")]
     [SetsRequiredMembers]
     BetaManagedAgentsDeletedVault(FrozenDictionary<string, JsonElement> rawData)
     {
@@ -83,13 +103,6 @@ public sealed record class BetaManagedAgentsDeletedVault : JsonModel
     )
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
-
-    [SetsRequiredMembers]
-    public BetaManagedAgentsDeletedVault(string id)
-        : this()
-    {
-        this.ID = id;
     }
 }
 

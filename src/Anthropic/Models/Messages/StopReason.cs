@@ -15,6 +15,7 @@ public enum StopReason
     PauseTurn = 4,
     Refusal = 5,
     ModelContextWindowExceeded = 6,
+    SchemaEnforcementFailed = 938449583,
 }
 
 sealed class StopReasonConverter : JsonConverter<StopReason>
@@ -34,6 +35,7 @@ sealed class StopReasonConverter : JsonConverter<StopReason>
             "pause_turn" => StopReason.PauseTurn,
             "refusal" => StopReason.Refusal,
             "model_context_window_exceeded" => StopReason.ModelContextWindowExceeded,
+            "schema_enforcement_failed" => StopReason.SchemaEnforcementFailed,
             _ => (StopReason)(-1),
         };
     }
@@ -55,6 +57,7 @@ sealed class StopReasonConverter : JsonConverter<StopReason>
                 StopReason.PauseTurn => "pause_turn",
                 StopReason.Refusal => "refusal",
                 StopReason.ModelContextWindowExceeded => "model_context_window_exceeded",
+                StopReason.SchemaEnforcementFailed => "schema_enforcement_failed",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

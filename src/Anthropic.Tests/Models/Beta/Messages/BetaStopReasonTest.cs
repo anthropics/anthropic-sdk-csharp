@@ -16,6 +16,7 @@ public class BetaStopReasonTest : TestBase
     [InlineData(BetaStopReason.Compaction)]
     [InlineData(BetaStopReason.Refusal)]
     [InlineData(BetaStopReason.ModelContextWindowExceeded)]
+    [InlineData(BetaStopReason.SchemaEnforcementFailed)]
     public void Validation_Works(BetaStopReason rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -44,6 +45,7 @@ public class BetaStopReasonTest : TestBase
     [InlineData(BetaStopReason.Compaction, 5, "compaction")]
     [InlineData(BetaStopReason.Refusal, 6, "refusal")]
     [InlineData(BetaStopReason.ModelContextWindowExceeded, 7, "model_context_window_exceeded")]
+    [InlineData(BetaStopReason.SchemaEnforcementFailed, 938449583, "schema_enforcement_failed")]
     public void EnumMemberSerializationRoundtrip_Works(
         BetaStopReason rawValue,
         int number,

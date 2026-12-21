@@ -155,7 +155,7 @@ internal sealed class VertexAdaptationHandler : DelegatingHandler
         )
         {
             throw new AnthropicInvalidDataException(
-                $"The requested endpoint '{requestMessage.RequestUri.Segments.Last().Trim('/')}' is not yet supported."
+                $"The requested endpoint '{requestMessage.RequestUri.Segments[3].Trim('/')}' is not yet supported."
             );
         }
 

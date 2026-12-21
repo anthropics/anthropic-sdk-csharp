@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -22,6 +23,7 @@ public sealed record class BetaManagedAgentsDeletedCredential : JsonModel
     /// <summary>
     /// The unique ID of the deleted credential (`vcrd_...`).
     /// </summary>
+    [Obsolete("Use `vault_credential_id` instead; `id` always has the same value.")]
     public required string ID
     {
         get
@@ -42,6 +44,19 @@ public sealed record class BetaManagedAgentsDeletedCredential : JsonModel
         init { this._rawData.Set("type", value); }
     }
 
+    /// <summary>
+    /// The unique ID of the deleted credential (`vcrd_...`).
+    /// </summary>
+    public required string VaultCredentialID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("vault_credential_id");
+        }
+        init { this._rawData.Set("vault_credential_id", value); }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -55,8 +70,10 @@ public sealed record class BetaManagedAgentsDeletedCredential : JsonModel
         {
             throw new AnthropicInvalidDataException("Invalid value given for constant");
         }
+        _ = this.VaultCredentialID;
     }
 
+    [Obsolete("Required properties are deprecated: id")]
     public BetaManagedAgentsDeletedCredential()
     {
         this.Type = JsonSerializer.SerializeToElement("vault_credential_deleted");
@@ -64,12 +81,14 @@ public sealed record class BetaManagedAgentsDeletedCredential : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
+    [Obsolete("Required properties are deprecated: id")]
     public BetaManagedAgentsDeletedCredential(
         BetaManagedAgentsDeletedCredential betaManagedAgentsDeletedCredential
     )
         : base(betaManagedAgentsDeletedCredential) { }
 #pragma warning restore CS8618
 
+    [Obsolete("Required properties are deprecated: id")]
     public BetaManagedAgentsDeletedCredential(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
@@ -78,6 +97,7 @@ public sealed record class BetaManagedAgentsDeletedCredential : JsonModel
     }
 
 #pragma warning disable CS8618
+    [Obsolete("Required properties are deprecated: id")]
     [SetsRequiredMembers]
     BetaManagedAgentsDeletedCredential(FrozenDictionary<string, JsonElement> rawData)
     {
@@ -91,13 +111,6 @@ public sealed record class BetaManagedAgentsDeletedCredential : JsonModel
     )
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
-
-    [SetsRequiredMembers]
-    public BetaManagedAgentsDeletedCredential(string id)
-        : this()
-    {
-        this.ID = id;
     }
 }
 
