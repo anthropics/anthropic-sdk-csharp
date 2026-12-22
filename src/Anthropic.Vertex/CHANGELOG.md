@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.2](https://github.com/anthropics/anthropic-sdk-csharp/compare/Vertex-v1.1.1...Vertex-v1.1.2) (2026-12-22)
+
+### Bug Fixes
+
+* **vertex:** keep a custom BaseUrl in clients made with WithOptions
+
 ## [1.1.1](https://github.com/anthropics/anthropic-sdk-csharp/compare/Vertex-v1.1.0...Vertex-v1.1.1) (2026-12-21)
 
 ### Bug Fixes
