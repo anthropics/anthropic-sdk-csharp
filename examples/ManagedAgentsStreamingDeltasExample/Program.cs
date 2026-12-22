@@ -34,6 +34,18 @@ var session = await client.Beta.Sessions.Create(
 );
 Console.WriteLine($"Created session: {session.ID}");
 
+// Open the stream first: it only delivers events emitted after it opens.
+// `event_deltas` makes agent.message text arrive incrementally as
+// `event_start` / `event_delta` previews before the buffered final event.
+// CollectAsync feeds each event into the aggregator while mirroring the stream
+// back to the loop.
+Console.WriteLine("Streaming:");
+var aggregator = new BetaManagedAgentsEventAggregator();
+using var stream = await client.Beta.Sessions.Events.WithRawResponse.StreamStreaming(
+    session.ID,
+    new EventStreamParams { EventDeltas = [BetaManagedAgentsDeltaType.AgentMessage] }
+);
+
 // Send a user message
 await client.Beta.Sessions.Events.Send(
     session.ID,
@@ -55,17 +67,7 @@ await client.Beta.Sessions.Events.Send(
     }
 );
 
-// Open the event stream with `event_deltas` enabled so agent.message text
-// arrives incrementally as `event_start` / `event_delta` previews before the
-// buffered final event. CollectAsync feeds each event into the aggregator
-// while mirroring the stream back to the loop.
-Console.WriteLine("Streaming:");
-var aggregator = new BetaManagedAgentsEventAggregator();
-var stream = client.Beta.Sessions.Events.StreamStreaming(
-    session.ID,
-    new EventStreamParams { EventDeltas = [BetaManagedAgentsDeltaType.AgentMessage] }
-);
-await foreach (var events in stream.CollectAsync(aggregator))
+await foreach (var events in stream.Enumerate().CollectAsync(aggregator))
 {
     if (events.TryPickDeltaEvent(out var delta))
     {
