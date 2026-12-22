@@ -6885,6 +6885,260 @@ public abstract class AnthropicClientExtensionsTestsBase
     }
 
     [Fact]
+    public async Task GetResponseAsync_HistoryWhitespace_PreservesEarlierAssistantText()
+    {
+        await AssertNextRequest(
+            [new(ChatRole.Assistant, "Answer. \n\n"), new(ChatRole.User, "Continue")],
+            """
+            { "role": "assistant", "content": [{ "type": "text", "text": "Answer. \n\n" }] },
+            { "role": "user", "content": [{ "type": "text", "text": "Continue" }] }
+            """
+        );
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_HistoryWhitespace_PreservesTextBeforeThinkingAndToolUse()
+    {
+        await AssertNextRequest(
+            [
+                new(
+                    ChatRole.Assistant,
+                    [
+                        new TextContent("Let me check:\n\n"),
+                        new TextReasoningContent("Checking") { ProtectedData = "sig_01" },
+                        new FunctionCallContent("toolu_01", "get_time"),
+                    ]
+                ),
+                new(ChatRole.Tool, [new FunctionResultContent("toolu_01", "noon")]),
+            ],
+            """
+            {
+                "role": "assistant",
+                "content": [
+                    { "type": "text", "text": "Let me check:\n\n" },
+                    { "type": "thinking", "thinking": "Checking", "signature": "sig_01" },
+                    { "type": "tool_use", "id": "toolu_01", "name": "get_time", "input": {} }
+                ]
+            },
+            {
+                "role": "user",
+                "content": [{ "type": "tool_result", "tool_use_id": "toolu_01", "content": "noon", "is_error": false }]
+            }
+            """,
+            ClientToolJson("get_time")
+        );
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task GetResponseAsync_HistoryWhitespace_PreservesPausedTurn(bool streaming)
+    {
+        const string text = """{ "type": "text", "text": "Let me check two sources:\n\n" }""";
+        const string thinking =
+            """{ "type": "thinking", "thinking": "Checking", "signature": "sig_02" }""";
+        ChatResponse paused = await GetReply(
+            [],
+            "pause_turn",
+            streaming,
+            text,
+            WebSearchCall,
+            WebSearchResult
+        );
+
+        await AssertNextRequest(
+            [.. paused.Messages],
+            $$"""
+            { "role": "assistant", "content": [{{text}}, {{WebSearchCall}}, {{WebSearchResult}}] }
+            """
+        );
+        ChatResponse continued = await GetReply(
+            paused.Messages,
+            "end_turn",
+            streaming,
+            thinking,
+            LetMeLookText
+        );
+        ChatMessage combined = new(
+            ChatRole.Assistant,
+            [.. paused.Messages[0].Contents, .. continued.Messages[0].Contents]
+        );
+        await AssertNextRequest(
+            [combined],
+            $$"""
+            {
+                "role": "assistant",
+                "content": [{{text}}, {{WebSearchCall}}, {{WebSearchResult}}, {{thinking}}, {{LetMeLookText}}]
+            }
+            """
+        );
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_HistoryWhitespace_TrimsFinalEmittedPrefill()
+    {
+        await AssertNextRequest(
+            [
+                new(
+                    ChatRole.Assistant,
+                    [new TextContent("Prefill \r\n\t"), new TextContent(" \n"), new AIContent()]
+                ),
+                new(ChatRole.User, [new TextContent(" \n")]),
+            ],
+            """{ "role": "assistant", "content": [{ "type": "text", "text": "Prefill" }] }"""
+        );
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_HistoryWhitespace_PreservesJoinedCitationBeforeThinking()
+    {
+        const string citation = """
+            {"type":"web_search_result_location","cited_text":"Acme","encrypted_index":"opaque","title":"Acme","url":"https://acme.example"}
+            """;
+        await AssertNextRequest(
+            [
+                new(
+                    ChatRole.Assistant,
+                    [
+                        new TextContent("Acme says: \n\n"),
+                        new TextContent("")
+                        {
+                            AdditionalProperties = new()
+                            {
+                                [TextBlockHistory.Key] = $"[{citation}]",
+                            },
+                        },
+                        new TextReasoningContent("Checking") { ProtectedData = "sig_03" },
+                    ]
+                ),
+                new(ChatRole.User, "Continue"),
+            ],
+            $$"""
+            {
+                "role": "assistant",
+                "content": [
+                    { "type": "text", "text": "Acme says: \n\n", "citations": [{{citation}}] },
+                    { "type": "thinking", "thinking": "Checking", "signature": "sig_03" }
+                ]
+            },
+            { "role": "user", "content": [{ "type": "text", "text": "Continue" }] }
+            """
+        );
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_HistoryWhitespace_UsesEmittedRawBlockBoundaries()
+    {
+        const string thinking =
+            """{ "type": "thinking", "thinking": "Checking", "signature": "sig_04" }""";
+        await AssertNextRequest(
+            [
+                new(
+                    ChatRole.Assistant,
+                    [
+                        new TextContent("Before raw:\n\n"),
+                        new AIContent { RawRepresentation = CreateRawBlock(thinking) },
+                    ]
+                ),
+                new(ChatRole.User, "Continue"),
+            ],
+            $$"""
+            {
+                "role": "assistant",
+                "content": [{ "type": "text", "text": "Before raw:\n\n" }, {{thinking}}]
+            },
+            { "role": "user", "content": [{ "type": "text", "text": "Continue" }] }
+            """
+        );
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_HistoryWhitespace_PreservesExplicitRawPrefill()
+    {
+        const string raw =
+            """{ "type": "text", "text": "Raw prefix \n", "cache_control": { "type": "ephemeral" } }""";
+        await AssertNextRequest(
+            [
+                new(
+                    ChatRole.Assistant,
+                    [new TextContent("Ignored") { RawRepresentation = CreateRawBlock(raw) }]
+                ),
+            ],
+            """
+            {
+                "role": "assistant",
+                "content": [{ "type": "text", "text": "Raw prefix \n", "cache_control": { "type": "ephemeral" } }]
+            }
+            """
+        );
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_HistoryWhitespace_TrimsGeneratedPrefillAfterRawBlock()
+    {
+        const string raw = """{ "type": "text", "text": "Raw prefix \n" }""";
+        await AssertNextRequest(
+            [
+                new(
+                    ChatRole.Assistant,
+                    [
+                        new TextContent("Ignored") { RawRepresentation = CreateRawBlock(raw) },
+                        new TextContent("Generated prefix \n"),
+                    ]
+                ),
+            ],
+            """
+            {
+                "role": "assistant",
+                "content": [
+                    { "type": "text", "text": "Raw prefix \n" },
+                    { "type": "text", "text": "Generated prefix" }
+                ]
+            }
+            """
+        );
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_HistoryWhitespace_LeavesMalformedRawTextForApiValidation()
+    {
+        VerbatimHttpHandler handler = new(
+            expectedRequest: """
+            {
+                "model": "claude-haiku-4-5",
+                "max_tokens": 1024,
+                "messages": [{ "role": "assistant", "content": [{ "type": "text", "text": null }] }]
+            }
+            """,
+            actualResponse: """
+            { "type": "error", "error": { "type": "invalid_request_error", "message": "Invalid text" } }
+            """
+        )
+        {
+            StatusCode = HttpStatusCode.BadRequest,
+        };
+        IChatClient client = CreateChatClient(handler, "claude-haiku-4-5");
+        await Assert.ThrowsAsync<Anthropic.Exceptions.AnthropicBadRequestException>(() =>
+            client.GetResponseAsync(
+                [
+                    new(
+                        ChatRole.Assistant,
+                        [
+                            new AIContent
+                            {
+                                RawRepresentation = CreateRawBlock(
+                                    """{"type":"text","text":null}"""
+                                ),
+                            },
+                        ]
+                    ),
+                ],
+                cancellationToken: TestContext.Current.CancellationToken
+            )
+        );
+    }
+
+    [Fact]
     public async Task GetResponseAsync_TrimsOnlyTheLastTextOfAnAssistantMessage()
     {
         await AssertNextRequest(
