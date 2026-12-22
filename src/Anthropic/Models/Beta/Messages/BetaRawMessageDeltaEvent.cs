@@ -198,12 +198,12 @@ public sealed record class Delta : JsonModel
     ///
     /// <para>This is `null` when the `stop_reason` has no additional detail to report.</para>
     /// </summary>
-    public required BetaRefusalStopDetails? StopDetails
+    public required BetaStopDetails? StopDetails
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<BetaRefusalStopDetails>("stop_details");
+            return this._rawData.GetNullableClass<BetaStopDetails>("stop_details");
         }
         init { this._rawData.Set("stop_details", value); }
     }

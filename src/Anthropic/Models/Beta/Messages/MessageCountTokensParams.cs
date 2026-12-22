@@ -253,6 +253,22 @@ public record class MessageCountTokensParams : ParamsBase
     }
 
     /// <summary>
+    /// Accepted here so that you can count the request that continues a paused turn.
+    /// The request must match the paused request in the fields that this endpoint
+    /// accepts. The block that the token stands for is counted. Counting does not
+    /// use the token up.
+    /// </summary>
+    public BetaResumptionParam? Resumption
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<BetaResumptionParam>("resumption");
+        }
+        init { this._rawBodyData.Set("resumption", value); }
+    }
+
+    /// <summary>
     /// The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
     ///
     /// <para>Some models require the `fast-mode-2026-02-01` beta header when `speed`

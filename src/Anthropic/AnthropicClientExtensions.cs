@@ -658,11 +658,15 @@ public static class AnthropicClientExtensions
                 throw new ArgumentNullException(nameof(messages));
             }
 
+            CodeInterpreterInputs inputs = new();
+            (messages, options) = inputs.AddTo(messages, options, this);
+
             List<MessageParam> messageParams = CreateMessageParams(
                 messages,
                 options,
                 out List<TextBlockParam>? systemMessages,
-                out ServerToolHistory.Keeper keeper
+                out ServerToolHistory.Keeper keeper,
+                out ToolResultHistory toolResults
             );
             MessageCreateParams createParams = GetMessageCreateParams(
                 messageParams,
@@ -690,7 +694,9 @@ public static class AnthropicClientExtensions
                 );
             }
 
-            var createResult = await messageService.Create(createParams, cancellationToken);
+            var createResult = await messageService
+                .Create(createParams, cancellationToken)
+                .ConfigureAwait(false);
 
             ChatMessage m = new(ChatRole.Assistant, [])
             {
@@ -703,7 +709,9 @@ public static class AnthropicClientExtensions
                 keeper.Start(block.Json);
                 m.Contents.Add(keeper.Keep(ContentBlockValueToAIContent(block.Value), block.Json));
             }
+            inputs.KeepOn(m.Contents);
 
+            toolResults.KeepOn(m.Contents);
             keeper.Stop(createResult.StopReason?.Raw());
 
             return new(m)
@@ -729,11 +737,15 @@ public static class AnthropicClientExtensions
                 throw new ArgumentNullException(nameof(messages));
             }
 
+            CodeInterpreterInputs inputs = new();
+            (messages, options) = inputs.AddTo(messages, options, this);
+
             List<MessageParam> messageParams = CreateMessageParams(
                 messages,
                 options,
                 out List<TextBlockParam>? systemMessages,
-                out ServerToolHistory.Keeper keeper
+                out ServerToolHistory.Keeper keeper,
+                out ToolResultHistory toolResults
             );
             MessageCreateParams createParams = GetMessageCreateParams(
                 messageParams,
@@ -759,6 +771,7 @@ public static class AnthropicClientExtensions
                 var createResult in _anthropicClient
                     .Messages.CreateStreaming(createParams, cancellationToken)
                     .WithCancellation(cancellationToken)
+                    .ConfigureAwait(false)
             )
             {
                 List<AIContent> contents = [];
@@ -969,6 +982,9 @@ public static class AnthropicClientExtensions
                         }
                         break;
                 }
+                inputs.KeepOn(contents);
+
+                toolResults.KeepOn(contents);
 
                 yield return new(ChatRole.Assistant, contents)
                 {
@@ -1036,7 +1052,8 @@ public static class AnthropicClientExtensions
             IEnumerable<ChatMessage> messages,
             ChatOptions? options,
             out List<TextBlockParam>? systemMessages,
-            out ServerToolHistory.Keeper keeper
+            out ServerToolHistory.Keeper keeper,
+            out ToolResultHistory toolResults
         )
         {
             List<MessageParam> messageParams = [];
@@ -1050,6 +1067,7 @@ public static class AnthropicClientExtensions
                 canAddBetas: false
             );
             keeper = new(serverToolBlocks.Keys);
+            toolResults = new(history);
 
             foreach (ChatMessage message in history)
             {
@@ -1162,6 +1180,12 @@ public static class AnthropicClientExtensions
                                     WithCacheControlFrom(new TextBlockParam() { Text = text }, tc)
                                 );
                             }
+                            break;
+
+                        case TextReasoningContent
+                        {
+                            ProtectedData: IncompleteThinkingMarker.ProtectedData
+                        }:
                             break;
 
                         // redacted_thinking carries opaque data; a thinking block carries text plus a
@@ -1288,6 +1312,15 @@ public static class AnthropicClientExtensions
                             );
                             break;
 
+                        case CodeInterpreterInputs.Upload { File: var file }:
+                            contents.Add(
+                                WithCacheControlFrom(
+                                    new ContainerUploadBlockParam(file.FileId),
+                                    file
+                                )
+                            );
+                            break;
+
                         case HostedFileContent fc when fc.HasTopLevelMediaType("image"):
                             contents.Add(
                                 new ImageBlockParam()
@@ -1347,7 +1380,8 @@ public static class AnthropicClientExtensions
                             break;
 
                         case FunctionResultContent frc:
-                            ToolResultBlockParamContent result = frc.Result switch
+                            object? toolOutput = toolResults.GetResult(frc);
+                            ToolResultBlockParamContent result = toolOutput switch
                             {
                                 ToolResultBlockParamContent trbpc => trbpc,
 
@@ -1503,7 +1537,7 @@ public static class AnthropicClientExtensions
                             ToolResultBlockParam toolResult = new()
                             {
                                 ToolUseID = frc.CallId,
-                                IsError = frc.Exception is not null,
+                                IsError = toolResults.IsError(frc),
                                 Content = result,
                             };
 
@@ -1558,6 +1592,8 @@ public static class AnthropicClientExtensions
                 TextBlockParam tb => (tb with { CacheControl = cacheControl }) as T ?? block,
                 ImageBlockParam ib => (ib with { CacheControl = cacheControl }) as T ?? block,
                 DocumentBlockParam db => (db with { CacheControl = cacheControl }) as T ?? block,
+                ContainerUploadBlockParam cub => (cub with { CacheControl = cacheControl }) as T
+                    ?? block,
                 ToolUseBlockParam tub => (tub with { CacheControl = cacheControl }) as T ?? block,
                 ToolResultBlockParam trb => (trb with { CacheControl = cacheControl }) as T
                     ?? block,

@@ -41,6 +41,8 @@ public sealed class BundleService : IBundleService
         _withRawResponse = new(() => new BundleServiceWithRawResponse(client.WithRawResponse));
         _plugins = new(() => new Bundles::PluginService(client));
         _repositories = new(() => new Bundles::RepositoryService(client));
+        _credentials = new(() => new Bundles::CredentialService(client));
+        _domains = new(() => new Bundles::DomainService(client));
         _targets = new(() => new Bundles::TargetService(client));
     }
 
@@ -56,10 +58,34 @@ public sealed class BundleService : IBundleService
         get { return _repositories.Value; }
     }
 
+    readonly Lazy<Bundles::ICredentialService> _credentials;
+    public Bundles::ICredentialService Credentials
+    {
+        get { return _credentials.Value; }
+    }
+
+    readonly Lazy<Bundles::IDomainService> _domains;
+    public Bundles::IDomainService Domains
+    {
+        get { return _domains.Value; }
+    }
+
     readonly Lazy<Bundles::ITargetService> _targets;
     public Bundles::ITargetService Targets
     {
         get { return _targets.Value; }
+    }
+
+    /// <inheritdoc/>
+    public async Task<BetaClaudeTagBundle> Create(
+        BundleCreateParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return await this
+            ._withRawResponse.Value.CreateCall(parameters)
+            .Read(cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -140,6 +166,8 @@ public sealed class BundleServiceWithRawResponse : IBundleServiceWithRawResponse
 
         _plugins = new(() => new Bundles::PluginServiceWithRawResponse(client));
         _repositories = new(() => new Bundles::RepositoryServiceWithRawResponse(client));
+        _credentials = new(() => new Bundles::CredentialServiceWithRawResponse(client));
+        _domains = new(() => new Bundles::DomainServiceWithRawResponse(client));
         _targets = new(() => new Bundles::TargetServiceWithRawResponse(client));
     }
 
@@ -155,10 +183,65 @@ public sealed class BundleServiceWithRawResponse : IBundleServiceWithRawResponse
         get { return _repositories.Value; }
     }
 
+    readonly Lazy<Bundles::ICredentialServiceWithRawResponse> _credentials;
+    public Bundles::ICredentialServiceWithRawResponse Credentials
+    {
+        get { return _credentials.Value; }
+    }
+
+    readonly Lazy<Bundles::IDomainServiceWithRawResponse> _domains;
+    public Bundles::IDomainServiceWithRawResponse Domains
+    {
+        get { return _domains.Value; }
+    }
+
     readonly Lazy<Bundles::ITargetServiceWithRawResponse> _targets;
     public Bundles::ITargetServiceWithRawResponse Targets
     {
         get { return _targets.Value; }
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<BetaClaudeTagBundle>> Create(
+        BundleCreateParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return await this.CreateCall(parameters).Send(cancellationToken).ConfigureAwait(false);
+    }
+
+    internal HttpCall<BundleCreateParams, BetaClaudeTagBundle> CreateCall(
+        BundleCreateParams parameters
+    )
+    {
+        HttpRequest<BundleCreateParams> request = new()
+        {
+            Method = HttpMethod.Post,
+            Params = parameters,
+            Qualifiers = new Dictionary<string, string>() { ["beta"] = "true" },
+            SpanName = "anthropic.organization.claude_tag.bundles.create",
+        };
+        return new(
+            this._client,
+            request,
+            async (response, token) =>
+            {
+                var betaClaudeTagBundle = await response
+                    .Deserialize<BetaClaudeTagBundle>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    betaClaudeTagBundle.Validate();
+                }
+                Tracing.SetCreatedId(
+                    response.Span,
+                    "anthropic.organization.claude_tag.bundle.id",
+                    betaClaudeTagBundle,
+                    static created => created.ID
+                );
+                return betaClaudeTagBundle;
+            }
+        );
     }
 
     /// <inheritdoc/>

@@ -20,7 +20,7 @@ var agent = await client.Beta.Agents.Create(
     new AgentCreateParams
     {
         Name = "files-example-agent",
-        Model = BetaManagedAgentsModel.ClaudeSonnet5_5,
+        Model = BetaManagedAgentsModel.ClaudeSonnet5_6,
         Tools =
         [
             new BetaManagedAgentsAgentToolset20260401Params

@@ -59,11 +59,11 @@ namespace Anthropic.Helpers;
 /// {
 ///     MaxTokens = 1024,
 ///     Messages = [new UserMessageParam { Content = "Give me some famous numbers" }],
-///     Model = "claude-sonnet-5-5",
+///     Model = "claude-sonnet-5-6",
 /// });
 ///
-/// // Find the first text block and access the parsed output:
-/// var output = message.Content.Select(b => b.Parsed()).FirstOrDefault(p => p != null);
+/// // Access the parsed output from the last block:
+/// var output = message.Content[^1].Parsed();
 /// foreach (var number in output.Numbers)
 /// {
 ///     Console.WriteLine($"{number.Value}: {number.Reason}");

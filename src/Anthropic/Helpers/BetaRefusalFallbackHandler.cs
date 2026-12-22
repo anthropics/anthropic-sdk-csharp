@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
-using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Threading;
@@ -58,6 +57,9 @@ namespace Anthropic.Helpers;
 /// <c>fast</c>. If that fallback request is rejected with HTTP 429 or 529, it is retried once on
 /// the same entry without <c>speed</c>, and that entry's other retries then omit it too. Set the
 /// entry's <c>speed</c> to <c>fast</c> to keep it fast-only.</para>
+///
+/// <para>This handler does not support <c>resumption</c>. A request that enables it throws an
+/// <see cref="AnthropicException"/>.</para>
 ///
 /// <para>To keep later requests on the model that accepted, wrap them in a
 /// <see cref="BetaFallbackState.Use"/> scope; requests sharing that state start directly at the
@@ -224,12 +226,16 @@ public sealed class BetaRefusalFallbackHandler : DelegatingHandler
                     + "handle fallbacks on the client side."
             );
         }
+        if (JsonNodes.GetString((body["resumption"] as JsonObject)?["type"]) == "enabled")
+        {
+            throw ResumptionNotSupported();
+        }
 
         // History replayed from an earlier fallback turn contains blocks the server rejects;
         // trim them before any request (initial, retry, or streaming hop) goes out.
         if (HistoryTrimmer.TrimFallbackTurns(body))
         {
-            bodyBytes = Encoding.UTF8.GetBytes(body.ToJsonString(ModelBase.SerializerOptions));
+            bodyBytes = RequestTemplate.Serialize(body);
         }
 
         var state = BetaFallbackState.Current;
@@ -244,35 +250,28 @@ public sealed class BetaRefusalFallbackHandler : DelegatingHandler
         }
 
         // Send the configured betas on this and every hop request derived from it.
-        var headers = WithHandlerHeaders(
-            request.Headers.Select(header => new KeyValuePair<string, string[]>(
-                header.Key,
-                [.. header.Value]
-            ))
-        );
-        var contentHeaders = requestContent
-            .Headers.Where(header =>
-                // The hop bodies differ in length; ByteArrayContent recomputes it.
-                !string.Equals(header.Key, "Content-Length", StringComparison.OrdinalIgnoreCase)
-            )
-            .Select(header => new KeyValuePair<string, string[]>(header.Key, [.. header.Value]))
-            .ToList();
+        var headers = WithHandlerHeaders(RequestTemplate.Copy(request.Headers));
 
         return new RequestSnapshot(uri, request)
         {
             Entries = Fallbacks,
             Diagnostics = _diagnostics,
             Headers = headers,
-            ContentHeaders = contentHeaders,
+            ContentHeaders = RequestTemplate.Copy(requestContent.Headers),
             BodyBytes = bodyBytes,
             State = state,
             InitialIndex = index,
-            IsStreaming =
-                body["stream"] is JsonValue stream
-                && stream.TryGetValue(out bool isStreaming)
-                && isStreaming,
+            IsStreaming = JsonNodes.GetBool(body["stream"]),
         };
     }
+
+    internal static AnthropicException ResumptionNotSupported() =>
+        new(
+            "`BetaRefusalFallbackHandler` does not support `resumption` or "
+                + "`BetaAutoResumeHandler`. Either turn resumption off, or remove "
+                + "`BetaRefusalFallbackHandler` and send the `fallbacks` request param, where "
+                + "available, to let the API handle refusals."
+        );
 
     /// <summary>
     /// Returns a copy of the headers with <see cref="Betas"/> appended to <c>anthropic-beta</c>

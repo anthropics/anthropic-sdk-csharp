@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http;
 using System.Text.Json;
 
 namespace Anthropic.Core;
@@ -20,6 +21,7 @@ internal static class StainlessHelperHeader
 
     // Closed value vocabulary. Existing values keep their original spellings — telemetry consumers
     // match on them, so renames lose history. New tags are hyphenated lowercase.
+    internal const string AutoResumeMiddleware = "auto-resume-middleware";
     internal const string BetaToolRunner = "BetaToolRunner";
     internal const string FallbackRefusalMiddleware = "fallback-refusal-middleware";
     internal const string MessageThread = "message-thread";
@@ -48,6 +50,18 @@ internal static class StainlessHelperHeader
                 .Append(value)
                 .Distinct()
         );
+
+    internal static bool Has(HttpRequestMessage request, string value) =>
+        request.Headers.TryGetValues(Name, out var tags)
+        && tags.SelectMany(existing => existing.Split(','))
+            .Any(existing => existing.Trim() == value);
+
+    internal static void Append(HttpRequestMessage request, string value)
+    {
+        var merged = MergedValue(RequestTemplate.Copy(request.Headers), value);
+        request.Headers.Remove(Name);
+        request.Headers.TryAddWithoutValidation(Name, merged);
+    }
 
     /// <summary>
     /// Returns the raw header data of request params with <paramref name="value"/> appended to

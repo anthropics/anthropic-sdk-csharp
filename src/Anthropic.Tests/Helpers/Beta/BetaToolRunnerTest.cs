@@ -2493,6 +2493,7 @@ public class BetaToolRunnerTest
         {
             [BetaStopReason.EndTurn] = "Stop",
             [BetaStopReason.MaxTokens] = "Stop",
+            [BetaStopReason.ServerTimeout] = "Stop",
             [BetaStopReason.StopSequence] = "Stop",
             [BetaStopReason.ToolUse] = "RunTools",
             [BetaStopReason.PauseTurn] = "Resume",

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using Anthropic.Core;
 using Anthropic.Exceptions;
 using Anthropic.Models.Beta.Messages;
@@ -10,6 +11,9 @@ namespace Anthropic.Helpers;
 
 /// <summary>
 /// The aggregation model for a stream of <see cref="BetaRawContentBlockDeltaEvent"/>
+///
+/// <para>A block that was cut off is not in <see cref="BetaMessage.Content"/>. It is in
+/// <see cref="BetaMessage.IncompleteContent"/> if its type has an incomplete form.</para>
 /// </summary>
 public sealed class BetaMessageContentAggregator
     : SseAggregator<BetaRawMessageStreamEvent, BetaMessage>
@@ -51,22 +55,29 @@ public sealed class BetaMessageContentAggregator
         IEnumerable<BetaRawMessageDeltaEvent> deltas
     )
     {
-        var content = contentEvents.GroupBy(e => e.Index);
+        // The block after an incomplete one reuses its index.
+        List<BetaRawMessageStreamEvent> kept = [];
+        List<BetaRawMessageStreamEvent>? incomplete = null;
+        foreach (var streamEvent in contentEvents)
+        {
+            kept.Add(streamEvent);
+            if (streamEvent.Value is BetaRawContentBlockStartEvent)
+            {
+                incomplete = null;
+            }
+            else if (streamEvent.Value is BetaRawContentBlockStopEvent { Incomplete: true } stop)
+            {
+                incomplete = kept.FindAll(e => e.Index == stop.Index);
+                kept.RemoveAll(e => e.Index == stop.Index);
+            }
+        }
+
+        var content = kept.GroupBy(e => e.Index);
         var contentBlocks = new List<BetaContentBlock>();
         var model = startMessage.Message.Model;
         foreach (var item in content)
         {
-            var startContent =
-                item.Select(e => e.Value).OfType<BetaRawContentBlockStartEvent>().FirstOrDefault()
-                ?? throw new AnthropicInvalidDataException(
-                    "start content message not yet received"
-                );
-            var blockContent = item.Select(e => e.Value)
-                .OfType<BetaRawContentBlockDeltaEvent>()
-                .ToArray();
-
-            var contentBlock = startContent.ContentBlock;
-            var mergedBlock = MergeBlock(contentBlock, blockContent.Select(e => e.Delta));
+            var mergedBlock = MergeBlock(item);
             contentBlocks.Add(mergedBlock);
 
             // The final hop's fallback block names the model that served the response —
@@ -114,58 +125,7 @@ public sealed class BetaMessageContentAggregator
                     inputTransformations = delta.InputTransformations;
                 }
 
-                usage = usage with { OutputTokens = delta.Usage.OutputTokens };
-                if (delta.Usage.InputTokens != null)
-                {
-                    usage = usage with { InputTokens = delta.Usage.InputTokens.Value };
-                }
-                if (delta.Usage.CacheCreationInputTokens != null)
-                {
-                    usage = usage with
-                    {
-                        CacheCreationInputTokens = delta.Usage.CacheCreationInputTokens,
-                    };
-                }
-                if (delta.Usage.CacheReadInputTokens != null)
-                {
-                    usage = usage with { CacheReadInputTokens = delta.Usage.CacheReadInputTokens };
-                }
-                if (delta.Usage.ServerToolUse != null)
-                {
-                    usage = usage with { ServerToolUse = delta.Usage.ServerToolUse };
-                }
-                if (delta.Usage.OutputTokensDetails != null)
-                {
-                    usage = usage with { OutputTokensDetails = delta.Usage.OutputTokensDetails };
-                }
-                if (delta.Usage.FallbackCredit != null)
-                {
-                    usage = usage with { FallbackCredit = delta.Usage.FallbackCredit };
-                }
-                // The per-hop usage chain (server-side fallbacks or the fallback handler's
-                // splice) is a cumulative ledger arriving on the terminal message_delta;
-                // the latest delta supersedes prior values.
-                if (delta.Usage.Iterations != null)
-                {
-                    usage = usage with
-                    {
-                        Iterations =
-                        [
-                            .. delta.Usage.Iterations.Select(static it =>
-                                it.Value switch
-                                {
-                                    BetaMessageIterationUsage v => new BetaUsageIteration(v),
-                                    BetaCompactionIterationUsage v => new BetaUsageIteration(v),
-                                    BetaAdvisorMessageIterationUsage v => new BetaUsageIteration(v),
-                                    BetaFallbackMessageIterationUsage v => new BetaUsageIteration(
-                                        v
-                                    ),
-                                    _ => new BetaUsageIteration(it.Json),
-                                }
-                            ),
-                        ],
-                    };
-                }
+                usage = BetaUsage.FromRawUnchecked(StreamedFields.MergeUsage(usage, delta.Usage));
             }
         }
 
@@ -176,6 +136,10 @@ public sealed class BetaMessageContentAggregator
             Content = [.. contentBlocks],
             Container = container,
             ContextManagement = contextManagement,
+            IncompleteContent =
+                incomplete == null
+                    ? startMessage.Message.IncompleteContent
+                    : ToIncompleteContent(incomplete),
             Model = model,
             StopDetails = stopDetails,
             StopReason = stopReason,
@@ -193,11 +157,58 @@ public sealed class BetaMessageContentAggregator
             };
     }
 
-    private static BetaContentBlock MergeBlock(
-        ContentBlock contentBlock,
-        IEnumerable<BetaRawContentBlockDelta> blockContents
+    private static List<BetaIncompleteContentBlock> ToIncompleteContent(
+        List<BetaRawMessageStreamEvent> events
     )
     {
+        var block = MergeBlock(events);
+        var item = JsonObject.Create(block.Json) ?? [];
+        item["type"] = $"incomplete_{block.Type.Raw()}";
+        switch (block.Value)
+        {
+            case BetaTextBlock text:
+                if (text.Citations is null or { Count: 0 })
+                {
+                    item["citations"] = null;
+                }
+                break;
+            case BetaThinkingBlock:
+                item.Remove("signature");
+                break;
+            case BetaToolUseBlock or BetaServerToolUseBlock or BetaMcpToolUseBlock:
+                item["tool_use_id"] = item["id"]?.DeepClone();
+                item["partial_json"] = string.Concat(
+                    Deltas<BetaInputJsonDelta>(events).Select(d => d.PartialJson)
+                );
+                item.Remove("id");
+                item.Remove("input");
+                break;
+            default:
+                return [];
+        }
+
+        return [item.Deserialize<BetaIncompleteContentBlock>(ModelBase.SerializerOptions)!];
+    }
+
+    private static IEnumerable<TDelta> Deltas<TDelta>(
+        IEnumerable<BetaRawMessageStreamEvent> events
+    ) =>
+        events
+            .Select(e => e.Value)
+            .OfType<BetaRawContentBlockDeltaEvent>()
+            .Select(e => e.Delta.Value)
+            .OfType<TDelta>();
+
+    private static BetaContentBlock MergeBlock(IEnumerable<BetaRawMessageStreamEvent> events)
+    {
+        var contentBlock =
+            events
+                .Select(e => e.Value)
+                .OfType<BetaRawContentBlockStartEvent>()
+                .FirstOrDefault()
+                ?.ContentBlock
+            ?? throw new AnthropicInvalidDataException("start content message not yet received");
+
         string StringJoinHelper<T>(
             string source,
             IEnumerable<T> sources,
@@ -209,7 +220,7 @@ public sealed class BetaMessageContentAggregator
 
         IEnumerable<TDelta> Of<TDelta>()
         {
-            return blockContents.Select(e => e.Value).OfType<TDelta>();
+            return Deltas<TDelta>(events);
         }
 
         IEnumerable<string> PartialJsons()
@@ -250,7 +261,7 @@ public sealed class BetaMessageContentAggregator
             };
             var citations = Of<BetaCitationsDelta>()
                 .Select(e =>
-                    e.Citation.Match<BetaTextCitation>(f => f, f => f, f => f, f => f, f => f)
+                    e.Citation.Json.Deserialize<BetaTextCitation>(ModelBase.SerializerOptions)!
                 )
                 .ToList();
             return citations.Count == 0
@@ -276,13 +287,10 @@ public sealed class BetaMessageContentAggregator
                 };
         }
 
-        // Only the variants below carry deltas. Every other block type — including ones this SDK
-        // version doesn't model yet — arrives complete in its content_block_start event, so its
-        // wire JSON passes through unchanged.
         return contentBlock.Value switch
         {
             BetaTextBlock textBlock => MergeText(textBlock),
-            BetaThinkingBlock thinkingBlock => new BetaThinkingBlock()
+            BetaThinkingBlock thinkingBlock => thinkingBlock with
             {
                 Signature = StringJoinHelper(
                     thinkingBlock.Signature,
@@ -311,10 +319,15 @@ public sealed class BetaMessageContentAggregator
                 BetaMcpToolUseBlock.FromRawUnchecked
             ),
             BetaCompactionBlock compactionBlock => MergeCompactionBlock(compactionBlock),
-            _ => JsonSerializer.Deserialize<BetaContentBlock>(
-                contentBlock.Json,
-                ModelBase.SerializerOptions
-            ) ?? throw new AnthropicInvalidDataException("content_block cannot be null"),
+            _ => StreamedFields
+                .MergeBlock(
+                    contentBlock.Json,
+                    events
+                        .Select(e => e.Value)
+                        .OfType<BetaRawContentBlockDeltaEvent>()
+                        .Select(e => e.Delta.Json)
+                )
+                .Deserialize<BetaContentBlock>(ModelBase.SerializerOptions)!,
         };
     }
 

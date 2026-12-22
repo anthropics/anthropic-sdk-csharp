@@ -48,7 +48,7 @@ public static class AnthropicBetaClientExtensions
     /// <code>
     /// var options = new ChatOptions
     /// {
-    ///     ModelId = "claude-sonnet-5-5",
+    ///     ModelId = "claude-sonnet-5-6",
     ///     MaxOutputTokens = 4096,
     ///     Tools =
     ///     [
@@ -282,13 +282,17 @@ public static class AnthropicBetaClientExtensions
                 throw new ArgumentNullException(nameof(messages));
             }
 
+            CodeInterpreterInputs inputs = new();
+            (messages, options) = inputs.AddTo(messages, options, this);
+
             List<BetaMessageParam> messageParams = CreateMessageParams(
                 messages,
                 options,
                 out List<BetaTextBlockParam>? systemMessages,
                 out bool hasHostedFiles,
                 out HashSet<string> historyBetas,
-                out ServerToolHistory.Keeper keeper
+                out ServerToolHistory.Keeper keeper,
+                out ToolResultHistory toolResults
             );
             MessageCreateParams createParams = GetMessageCreateParams(
                 messageParams,
@@ -323,20 +327,44 @@ public static class AnthropicBetaClientExtensions
                 );
             }
 
-            var createResult = await messageService.Create(createParams, cancellationToken);
+            var createResult = await messageService
+                .Create(createParams, cancellationToken)
+                .ConfigureAwait(false);
 
+            var lastFallback = createResult.IncompleteContent is null
+                ? -1
+                : createResult.Content.ToList().FindLastIndex(b => b.Value is BetaFallbackBlock);
             ChatMessage m = new(ChatRole.Assistant, [])
             {
                 CreatedAt = DateTimeOffset.UtcNow,
                 MessageId = createResult.ID,
             };
 
-            foreach (var block in createResult.Content)
+            foreach (var (block, index) in createResult.Content.Select((b, index) => (b, index)))
             {
                 keeper.Start(block.Json);
-                m.Contents.Add(keeper.Keep(ContentBlockValueToAIContent(block.Value), block.Json));
+                if (
+                    index > lastFallback
+                    || block.Value
+                        is not (BetaToolUseBlock or BetaThinkingBlock or BetaRedactedThinkingBlock)
+                )
+                {
+                    m.Contents.Add(
+                        keeper.Keep(ContentBlockValueToAIContent(block.Value), block.Json)
+                    );
+                }
             }
 
+            foreach (var block in createResult.IncompleteContent ?? [])
+            {
+                if (block.Value is BetaIncompleteTextBlock text)
+                {
+                    m.Contents.Add(new TextContent(text.Text) { RawRepresentation = text });
+                }
+            }
+            inputs.KeepOn(m.Contents);
+
+            toolResults.KeepOn(m.Contents);
             keeper.Stop(createResult.StopReason?.Raw());
 
             return new(m)
@@ -362,13 +390,17 @@ public static class AnthropicBetaClientExtensions
                 throw new ArgumentNullException(nameof(messages));
             }
 
+            CodeInterpreterInputs inputs = new();
+            (messages, options) = inputs.AddTo(messages, options, this);
+
             List<BetaMessageParam> messageParams = CreateMessageParams(
                 messages,
                 options,
                 out List<BetaTextBlockParam>? systemMessages,
                 out bool hasHostedFiles,
                 out HashSet<string> historyBetas,
-                out ServerToolHistory.Keeper keeper
+                out ServerToolHistory.Keeper keeper,
+                out ToolResultHistory toolResults
             );
             MessageCreateParams createParams = GetMessageCreateParams(
                 messageParams,
@@ -391,11 +423,15 @@ public static class AnthropicBetaClientExtensions
             ChatFinishReason? finishReason = null;
             bool afterTextBlock = false;
             Dictionary<long, StreamingFunctionData>? streamingFunctions = null;
+            HashSet<long> openThinkingBlocks = [];
+            var holdsCalls = false;
+            List<AIContent> held = [];
 
             await foreach (
                 var createResult in _betaService
                     .Messages.CreateStreaming(createParams, cancellationToken)
                     .WithCancellation(cancellationToken)
+                    .ConfigureAwait(false)
             )
             {
                 List<AIContent> contents = [];
@@ -403,6 +439,10 @@ public static class AnthropicBetaClientExtensions
                 switch (createResult.Value)
                 {
                     case BetaRawMessageStartEvent rawMessageStart:
+                        holdsCalls =
+                            createParams.Fallbacks is not null
+                            && rawMessageStart.Message.IncompleteContent is not null;
+
                         if (string.IsNullOrWhiteSpace(messageId))
                         {
                             messageId = rawMessageStart.Message.ID;
@@ -477,6 +517,7 @@ public static class AnthropicBetaClientExtensions
                                 break;
 
                             case BetaThinkingBlock thinking:
+                                openThinkingBlocks.Add(contentBlockStart.Index);
                                 contents.Add(
                                     new TextReasoningContent(thinking.Thinking)
                                     {
@@ -605,6 +646,19 @@ public static class AnthropicBetaClientExtensions
 
                     case BetaRawContentBlockStopEvent contentBlockStop:
                         if (
+                            openThinkingBlocks.Remove(contentBlockStop.Index)
+                            && contentBlockStop.Incomplete == true
+                        )
+                        {
+                            contents.Add(
+                                new TextReasoningContent(null)
+                                {
+                                    ProtectedData = IncompleteThinkingMarker.ProtectedData,
+                                }
+                            );
+                        }
+
+                        if (
                             streamingFunctions is not null
                             && streamingFunctions.TryGetValue(
                                 contentBlockStop.Index,
@@ -612,10 +666,37 @@ public static class AnthropicBetaClientExtensions
                             )
                         )
                         {
-                            contents.Add(CreateStreamingToolCallContent(completedFunction));
+                            if (contentBlockStop.Incomplete != true)
+                            {
+                                contents.Add(CreateStreamingToolCallContent(completedFunction));
+                            }
                             streamingFunctions.Remove(contentBlockStop.Index);
                         }
                         break;
+                }
+                toolResults.KeepOn(contents);
+
+                inputs.KeepOn(contents);
+                if (holdsCalls)
+                {
+                    held.AddRange(contents);
+                    contents = [];
+                    if (
+                        createResult.Value is BetaRawContentBlockStartEvent
+                        {
+                            ContentBlock.Value: BetaFallbackBlock
+                        }
+                    )
+                    {
+                        held.RemoveAll(c => c is FunctionCallContent);
+                    }
+                    if (
+                        createResult.Value is BetaRawMessageStopEvent
+                        || !held.Any(c => c is FunctionCallContent)
+                    )
+                    {
+                        (contents, held) = (held, []);
+                    }
                 }
 
                 yield return new(ChatRole.Assistant, contents)
@@ -629,9 +710,10 @@ public static class AnthropicBetaClientExtensions
                 };
             }
 
+            held.RemoveAll(c => c is FunctionCallContent);
             if (usageDetails is not null)
             {
-                yield return new(ChatRole.Assistant, [new UsageContent(usageDetails)])
+                yield return new(ChatRole.Assistant, [.. held, new UsageContent(usageDetails)])
                 {
                     CreatedAt = DateTimeOffset.UtcNow,
                     FinishReason = finishReason,
@@ -686,7 +768,8 @@ public static class AnthropicBetaClientExtensions
             out List<BetaTextBlockParam>? systemMessages,
             out bool hasHostedFiles,
             out HashSet<string> historyBetas,
-            out ServerToolHistory.Keeper keeper
+            out ServerToolHistory.Keeper keeper,
+            out ToolResultHistory toolResults
         )
         {
             List<BetaMessageParam> messageParams = [];
@@ -702,6 +785,7 @@ public static class AnthropicBetaClientExtensions
                 canAddBetas: true
             );
             keeper = new(serverToolBlocks.Keys);
+            toolResults = new(history);
 
             foreach (ChatMessage message in history)
             {
@@ -832,6 +916,12 @@ public static class AnthropicBetaClientExtensions
                             }
                             break;
 
+                        case TextReasoningContent
+                        {
+                            ProtectedData: IncompleteThinkingMarker.ProtectedData
+                        }:
+                            break;
+
                         // redacted_thinking carries opaque data; a thinking block carries text plus a
                         // signature, and its text is empty whenever display was omitted, so empty text
                         // alone can't tell the two apart. Only content that came back as redacted is
@@ -960,6 +1050,16 @@ public static class AnthropicBetaClientExtensions
                             );
                             break;
 
+                        case CodeInterpreterInputs.Upload { File: var file }:
+                            hasHostedFiles = true;
+                            contents.Add(
+                                WithCacheControlFrom(
+                                    new BetaContainerUploadBlockParam(file.FileId),
+                                    file
+                                )
+                            );
+                            break;
+
                         case HostedFileContent fc when fc.HasTopLevelMediaType("image"):
                             hasHostedFiles = true;
                             contents.Add(
@@ -1021,7 +1121,8 @@ public static class AnthropicBetaClientExtensions
                             break;
 
                         case FunctionResultContent frc:
-                            BetaToolResultBlockParamContent result = frc.Result switch
+                            object? toolOutput = toolResults.GetResult(frc);
+                            BetaToolResultBlockParamContent result = toolOutput switch
                             {
                                 BetaToolResultBlockParamContent btrbpc => btrbpc,
 
@@ -1218,7 +1319,7 @@ public static class AnthropicBetaClientExtensions
                             BetaToolResultBlockParam toolResult = new()
                             {
                                 ToolUseID = frc.CallId,
-                                IsError = frc.Exception is not null,
+                                IsError = toolResults.IsError(frc),
                                 Content = result,
                             };
 
@@ -1279,6 +1380,9 @@ public static class AnthropicBetaClientExtensions
                 BetaImageBlockParam ib => (ib with { CacheControl = betaCacheControl }) as T
                     ?? block,
                 BetaRequestDocumentBlock db => (db with { CacheControl = betaCacheControl }) as T
+                    ?? block,
+                BetaContainerUploadBlockParam cub => (cub with { CacheControl = betaCacheControl })
+                    as T
                     ?? block,
                 BetaToolUseBlockParam tub => (tub with { CacheControl = betaCacheControl }) as T
                     ?? block,
@@ -1610,21 +1714,26 @@ public static class AnthropicBetaClientExtensions
 
                     if (skills?.Count > 0)
                     {
-                        // Merge with any existing skills in the container
-                        if (
-                            createParams.Container is { } existingContainer
-                            && existingContainer.TryPickBetaContainerParams(
-                                out var existingContainerParams
-                            )
-                            && existingContainerParams.Skills is { Count: > 0 } existingSkills
-                        )
-                        {
-                            skills.InsertRange(0, existingSkills);
-                        }
+                        // Read the request body, not Container: its Value is null when it was given as
+                        // a JsonElement or parsed with a skill type this version doesn't know, and the
+                        // caller may have disposed that element's document. The body has its own copy.
+                        createParams.RawBodyData.TryGetValue("container", out JsonElement existing);
+                        BetaContainerParams container =
+                            existing.ValueKind switch
+                            {
+                                JsonValueKind.Object => existing.Deserialize<BetaContainerParams>(
+                                    ModelBase.SerializerOptions
+                                ),
+                                JsonValueKind.String => new() { ID = existing.GetString() },
+                                _ => null,
+                            } ?? new();
 
                         createParams = createParams with
                         {
-                            Container = new BetaContainerParams() { Skills = skills },
+                            Container = container with
+                            {
+                                Skills = [.. container.Skills ?? [], .. skills],
+                            },
                         };
 
                         // Ensure code execution tool is present
@@ -2498,6 +2607,16 @@ public static class AnthropicBetaClientExtensions
                     ContentBlockValueToAIContent(serverToolCall.Value),
                     serverToolCall.Json
                 );
+            }
+
+            if (
+                arguments.Length == 0
+                && functionData.RawRepresentation is BetaToolUseBlock toolUse
+                && toolUse.RawData.TryGetValue("input", out JsonElement input)
+                && input.GetRawText() != "{}"
+            )
+            {
+                arguments = input.GetRawText();
             }
 
             var fcc = FunctionCallContent.CreateFromParsedArguments(

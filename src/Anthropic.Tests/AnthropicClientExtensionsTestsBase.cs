@@ -13,6 +13,7 @@ using System.Threading.Tasks;
 using Anthropic;
 using Anthropic.Core;
 using Anthropic.Models.Messages;
+using Anthropic.Tests.TestHelpers;
 
 #pragma warning disable MEAI001 // [Experimental] APIs in Microsoft.Extensions.AI
 #pragma warning disable IDE0130 // Namespace does not match folder structure
@@ -6942,6 +6943,234 @@ public abstract class AnthropicClientExtensionsTestsBase
         );
     }
 
+    [Theory]
+    [InlineData("string", false)]
+    [InlineData("string", true)]
+    [InlineData("text", false)]
+    [InlineData("text", true)]
+    [InlineData("image", false)]
+    [InlineData("image", true)]
+    [InlineData("text and image", false)]
+    [InlineData("text and image", true)]
+    [InlineData("failure", false)]
+    [InlineData("failure", true)]
+    public async Task GetResponseAsync_SendsLoadedToolResultAsBeforeTheSave(
+        string kind,
+        bool streaming
+    )
+    {
+        (object result, string content) = kind switch
+        {
+            "text" => (new TextContent("Alice"), """[{ "type": "text", "text": "Alice" }]"""),
+            "image" => (
+                new DataContent("data:image/png;base64,AAEC"),
+                """
+                [{ "type": "image", "source": { "type": "base64", "media_type": "image/png", "data": "AAEC" } }]
+                """
+            ),
+            "text and image" => (
+                new List<AIContent>
+                {
+                    new TextContent("Alice"),
+                    new DataContent("data:image/png;base64,AAEC"),
+                },
+                """
+                [
+                    { "type": "text", "text": "Alice" },
+                    { "type": "image", "source": { "type": "base64", "media_type": "image/png", "data": "AAEC" } }
+                ]
+                """
+            ),
+            _ => ((object)"Alice", "\"Alice\""),
+        };
+        ChatMessage call = new(ChatRole.Assistant, [new FunctionCallContent("toolu_01", "lookup")]);
+        ChatMessage tool = new(
+            ChatRole.Tool,
+            [
+                new FunctionResultContent("toolu_01", result)
+                {
+                    Exception = kind == "failure" ? new InvalidOperationException() : null,
+                },
+            ]
+        );
+        const string thinking = """{ "type": "thinking", "thinking": "Hm.", "signature": "sig" }""";
+        const string text = """{ "type": "text", "text": "Alice owns it." }""";
+
+        // An application can save each message as soon as it has it, so before the result is sent.
+        ChatMessage loadedTool = SaveAndLoad(tool);
+        ChatResponse reply = await GetReply([call, tool], "end_turn", streaming, thinking, text);
+
+        string expectedMessages = $$"""
+            {
+                "role": "assistant",
+                "content": [{ "type": "tool_use", "id": "toolu_01", "name": "lookup", "input": {} }]
+            },
+            {
+                "role": "user",
+                "content": [{
+                    "type": "tool_result",
+                    "tool_use_id": "toolu_01",
+                    "is_error": {{(kind == "failure" ? "true" : "false")}},
+                    "content": {{content}}
+                }]
+            },
+            { "role": "assistant", "content": [{{thinking}}, {{text}}] },
+            { "role": "user", "content": [{ "type": "text", "text": "Thanks" }] }
+            """;
+        ChatMessage thanks = new(ChatRole.User, "Thanks");
+        await AssertNextRequest([call, tool, .. reply.Messages, thanks], expectedMessages);
+        await AssertNextRequest(
+            [SaveAndLoad(call), loadedTool, .. reply.Messages.Select(SaveAndLoad), thanks],
+            expectedMessages
+        );
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_SendsLoadedToolResultAsJsonIfNoReplyRecordsIt()
+    {
+        // A history as an earlier SDK version saved it. Later thinking can be bound to this form.
+        await AssertNextRequest(
+            [
+                new(ChatRole.Assistant, [new FunctionCallContent("toolu_01", "lookup")]),
+                SaveAndLoad(new(ChatRole.Tool, [new FunctionResultContent("toolu_01", "Alice")])),
+                new(ChatRole.Assistant, "Alice owns it."),
+            ],
+            """
+            {
+                "role": "assistant",
+                "content": [{ "type": "tool_use", "id": "toolu_01", "name": "lookup", "input": {} }]
+            },
+            {
+                "role": "user",
+                "content": [{
+                    "type": "tool_result",
+                    "tool_use_id": "toolu_01",
+                    "is_error": false,
+                    "content": "\"Alice\""
+                }]
+            },
+            { "role": "assistant", "content": [{ "type": "text", "text": "Alice owns it." }] }
+            """
+        );
+    }
+
+    [Theory]
+    [InlineData("text", true, false)]
+    [InlineData("text", true, true)]
+    [InlineData("text", false, false)]
+    [InlineData("text", false, true)]
+    [InlineData("thinking", false, false)]
+    [InlineData("thinking", false, true)]
+    public async Task GetResponseAsync_SendsLoadedToolResultAsTheLastThinkingSawIt(
+        string firstReply,
+        bool earlierVersion,
+        bool streaming
+    )
+    {
+        const string thinking = """{ "type": "thinking", "thinking": "Hm.", "signature": "sig" }""";
+        string first = firstReply == "text" ? """{ "type": "text", "text": "Alice." }""" : thinking;
+        ChatMessage call = new(ChatRole.Assistant, [new FunctionCallContent("toolu_01", "lookup")]);
+        ChatMessage tool = new(ChatRole.Tool, [new FunctionResultContent("toolu_01", "Alice")]);
+        ChatResponse reply = await GetReply([call, tool], "max_tokens", streaming, first);
+        List<ChatMessage> history =
+        [
+            call,
+            SaveAndLoad(tool),
+            .. reply.Messages.Select(SaveAndLoad),
+            new(ChatRole.User, "Sure?"),
+        ];
+
+        // An earlier SDK version sends the loaded result as JSON and writes no record.
+        IList<ChatMessage> second = earlierVersion
+            ? [new(ChatRole.Assistant, [new TextReasoningContent("Hm.") { ProtectedData = "sig" }])]
+            : (await GetReply(history, "max_tokens", streaming, thinking)).Messages;
+
+        await AssertNextRequest(
+            [.. history, .. second.Select(SaveAndLoad), new(ChatRole.User, "Thanks")],
+            $$"""
+            {
+                "role": "assistant",
+                "content": [{ "type": "tool_use", "id": "toolu_01", "name": "lookup", "input": {} }]
+            },
+            {
+                "role": "user",
+                "content": [{
+                    "type": "tool_result",
+                    "tool_use_id": "toolu_01",
+                    "is_error": false,
+                    "content": {{JsonSerializer.Serialize(earlierVersion ? "\"Alice\"" : "Alice")}}
+                }]
+            },
+            { "role": "assistant", "content": [{{first}}] },
+            { "role": "user", "content": [{ "type": "text", "text": "Sure?" }] },
+            { "role": "assistant", "content": [{{thinking}}] },
+            { "role": "user", "content": [{ "type": "text", "text": "Thanks" }] }
+            """
+        );
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task GetResponseAsync_DoesNotResumeOnTheCallersContext(bool streaming)
+    {
+        const string message = """
+            { "id": "msg_01", "type": "message", "role": "assistant", "model": "claude-haiku-4-5", "content": [], "usage": { "input_tokens": 10, "output_tokens": 5 } }
+            """;
+        string events = $$"""
+            event: message_start
+            data: { "type": "message_start", "message": {{message}} }
+
+
+            """;
+        TaskCompletionSource<bool> canSend = new(
+            TaskCreationOptions.RunContinuationsAsynchronously
+        );
+        AnthropicClient client = new()
+        {
+            HttpClient = new(new VerbatimHttpHandler("", streaming ? events : message)),
+            ApiKey = "test-key",
+            Handlers =
+            [
+                Handler.Create(
+                    async (request, next, cancellationToken) =>
+                    {
+                        await canSend.Task.ConfigureAwait(false);
+                        return await next(request, cancellationToken).ConfigureAwait(false);
+                    }
+                ),
+            ],
+        };
+        IChatClient chatClient = CreateChatClient(client, "claude-haiku-4-5");
+        List<ChatMessage> messages = [new(ChatRole.User, "Hi")];
+        CancellationToken token = TestContext.Current.CancellationToken;
+        CountingContext context = new();
+        SynchronizationContext? previous = SynchronizationContext.Current;
+
+        SynchronizationContext.SetSynchronizationContext(context);
+        Task<ChatResponse> response = streaming
+            ? chatClient
+                .GetStreamingResponseAsync(messages, new(), token)
+                .ToChatResponseAsync(token)
+            : chatClient.GetResponseAsync(messages, new(), token);
+        SynchronizationContext.SetSynchronizationContext(previous);
+        canSend.SetResult(true);
+
+        Assert.Equal("msg_01", (await response).ResponseId);
+        Assert.Equal(0, context.Posts);
+    }
+
+    sealed class CountingContext : SynchronizationContext
+    {
+        public int Posts { get; private set; }
+
+        public override void Post(SendOrPostCallback d, object? state)
+        {
+            Posts++;
+            base.Post(d, state);
+        }
+    }
+
     [Fact]
     public async Task GetResponseAsync_SendsCacheControlSetOnServerToolResult()
     {
@@ -7260,6 +7489,54 @@ public abstract class AnthropicClientExtensionsTestsBase
             TestContext.Current.CancellationToken
         );
         Assert.NotNull(response);
+    }
+
+    [Fact]
+    public async Task GetStreamingResponseAsync_SkipsIncompleteReasoningInHistory()
+    {
+        var sse = ResumptionStream.Sse(
+            ResumptionStream.Events(
+                "max_tokens",
+                ResumptionStream.SignedThinking("kept", "sig"),
+                ResumptionStream.Text("Hi."),
+                ResumptionStream.Thinking("c", "ut").Cut()
+            )
+        );
+        List<ChatMessage> history = [new(ChatRole.User, "Question")];
+        await history.AddMessagesAsync(
+            CreateAnthropicClient(new("", sse))
+                .Beta.AsIChatClient("claude-haiku-4-5")
+                .GetStreamingResponseAsync(history, new(), TestContext.Current.CancellationToken),
+            TestContext.Current.CancellationToken
+        );
+        history.Add(new(ChatRole.User, "Follow up"));
+        VerbatimHttpHandler handler = new(
+            """
+            {
+                "max_tokens": 1024,
+                "model": "claude-haiku-4-5",
+                "messages": [
+                    {"role":"user","content":[{"type":"text","text":"Question"}]},
+                    {"role":"assistant","content":[{"type":"thinking","thinking":"kept","signature":"sig"},{"type":"text","text":"Hi."}]},
+                    {"role":"user","content":[{"type":"text","text":"Follow up"}]}
+                ],
+                "stream": true
+            }
+            """,
+            ResumptionStream.Sse(ResumptionStream.Events("end_turn"))
+        );
+
+        await CreateChatClient(handler, "claude-haiku-4-5")
+            .GetStreamingResponseAsync(history, new(), TestContext.Current.CancellationToken)
+            .ToChatResponseAsync(TestContext.Current.CancellationToken);
+
+        Assert.Equal(
+            "cut",
+            history[1]
+                .Contents.OfType<TextReasoningContent>()
+                .Single(reasoning => reasoning.ProtectedData == "anthropic:incomplete")
+                .Text
+        );
     }
 
     [Fact]
@@ -9888,6 +10165,76 @@ public abstract class AnthropicClientExtensionsTestsBase
             TestContext.Current.CancellationToken
         );
         Assert.NotNull(response);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task HostedCodeInterpreterTool_UploadsInputFiles(bool streaming)
+    {
+        VerbatimHttpHandler handler = new(
+            expectedRequest: $$"""
+            {
+                "max_tokens": 1024,
+                "model": "claude-haiku-4-5",
+                {{(streaming ? "\"stream\": true," : "")}}
+                "messages": [
+                    { "role": "user", "content": [{ "type": "text", "text": "Sum them" }] },
+                    { "role": "user", "content": [
+                        { "type": "container_upload", "file_id": "file_a" },
+                        { "type": "container_upload", "file_id": "file_b", "cache_control": { "type": "ephemeral", "ttl": "1h" } }
+                    ] }
+                ],
+                "tools": [{ "type": "code_execution_20250825", "name": "code_execution" }]
+            }
+            """,
+            actualResponse: streaming
+                ? ""
+                : """
+                {
+                    "id": "msg_01",
+                    "type": "message",
+                    "role": "assistant",
+                    "model": "claude-haiku-4-5",
+                    "content": [{ "type": "text", "text": "3" }],
+                    "stop_reason": "end_turn",
+                    "usage": { "input_tokens": 15, "output_tokens": 6 }
+                }
+                """
+        );
+        string betas = "";
+        handler.OnRequestHeaders = headers =>
+            betas = headers.TryGetValues("anthropic-beta", out var values)
+                ? string.Join(",", values)
+                : "";
+        IChatClient chatClient = CreateChatClient(handler, "claude-haiku-4-5");
+        ChatOptions options = new()
+        {
+            Tools =
+            [
+                new HostedCodeInterpreterTool
+                {
+                    Inputs =
+                    [
+                        new HostedFileContent("file_a"),
+                        new TextContent("unsupported"),
+                        new HostedFileContent("file_b").WithCacheControl(Ttl.Ttl1h),
+                    ],
+                },
+            ],
+        };
+        CancellationToken token = TestContext.Current.CancellationToken;
+
+        await (
+            streaming
+                ? chatClient
+                    .GetStreamingResponseAsync("Sum them", options, token)
+                    .ToChatResponseAsync(token)
+                : chatClient.GetResponseAsync("Sum them", options, token)
+        );
+
+        bool isBeta = ContentBlockUnion != typeof(ContentBlock);
+        Assert.Equal(isBeta, betas.Contains("files-api-2025-04-14"));
     }
 
     [Fact]

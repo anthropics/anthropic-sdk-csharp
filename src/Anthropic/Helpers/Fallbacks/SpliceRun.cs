@@ -44,7 +44,7 @@ namespace Anthropic.Helpers.Fallbacks;
 /// streamed before the refusal stays in the message and is resent as-is, since the appended
 /// turn must match the partial output verbatim.</para>
 /// </summary>
-internal sealed class SpliceRun : LazySseBody.ISource
+internal sealed class SpliceRun : SplicedBody
 {
     /// <summary>The outcome of consuming one hop's stream.</summary>
     sealed class HopOutcome
@@ -112,79 +112,31 @@ internal sealed class SpliceRun : LazySseBody.ISource
     readonly ChainPolicy _policy;
     readonly Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>> _send;
 
-    /// <summary>The initial stream: the OK SSE response that may end in a refusal.</summary>
-    readonly HttpResponseMessage _initialResponse;
-
-    int _closed;
-
-    /// <summary>
-    /// The response currently being consumed, disposed when fully consumed or on close. Seeded
-    /// with the initial response so a close before the first read still releases it.
-    /// </summary>
-    HttpResponseMessage? _currentResponse;
-
     public SpliceRun(
         RequestSnapshot snapshot,
         ChainPolicy policy,
         HttpResponseMessage initialResponse,
         Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>> send
     )
+        : base(initialResponse)
     {
         _snapshot = snapshot;
         _policy = policy;
-        _initialResponse = initialResponse;
         _send = send;
-        _currentResponse = initialResponse;
     }
-
-    /// <summary>The synthetic response over the lazily spliced body.</summary>
-    public HttpResponseMessage Response()
-    {
-        HttpResponseMessage response = new(_initialResponse.StatusCode)
-        {
-            ReasonPhrase = _initialResponse.ReasonPhrase,
-            RequestMessage = _initialResponse.RequestMessage,
-            Version = _initialResponse.Version,
-        };
-        foreach (var header in _initialResponse.Headers)
-        {
-            response.Headers.TryAddWithoutValidation(header.Key, header.Value);
-        }
-        LazySseBody content = new(this);
-        foreach (var header in _initialResponse.Content.Headers)
-        {
-            // The spliced body's length isn't knowable up front.
-            if (!string.Equals(header.Key, "Content-Length", StringComparison.OrdinalIgnoreCase))
-            {
-                content.Headers.TryAddWithoutValidation(header.Key, header.Value);
-            }
-        }
-        response.Content = content;
-        return response;
-    }
-
-    public bool Closed => Volatile.Read(ref _closed) == 1;
-
-    public void Close()
-    {
-        Volatile.Write(ref _closed, 1);
-        CloseCurrentResponse();
-    }
-
-    void CloseCurrentResponse() => Interlocked.Exchange(ref _currentResponse, null)?.Dispose();
 
     /// <summary>
     /// The spliced SSE byte chunks: the initial stream passed through until a chainable refusal,
     /// then each fallback hop tried in order.
     /// </summary>
-    public async IAsyncEnumerable<byte[]> Chunks(
+    public override async IAsyncEnumerable<byte[]> Chunks(
         [EnumeratorCancellation] CancellationToken cancellationToken
     )
     {
         HopOutcome initial = new();
         await foreach (
             var chunk in ConsumeHop(
-                    _initialResponse,
+                    InitialResponse,
                     indexBase: 0,
                     splice: null,
                     initial,
@@ -265,12 +217,8 @@ internal sealed class SpliceRun : LazySseBody.ISource
             }
             var continuation = hopSend.Continuation;
 
-            Interlocked.Exchange(ref _currentResponse, hopResponse);
-            // A close between the in-flight check above and this registration finds
-            // _currentResponse empty; re-check so the hop response is still released.
-            if (Closed)
+            if (!TryRead(hopResponse))
             {
-                CloseCurrentResponse();
                 yield break;
             }
             HopOutcome outcome = new();
@@ -501,10 +449,7 @@ internal sealed class SpliceRun : LazySseBody.ISource
                             && cat.TryGetValue(out string? categoryStr)
                                 ? categoryStr
                                 : null;
-                        var prefillClaim =
-                            details?["fallback_has_prefill_claim"] is JsonValue claim
-                            && claim.TryGetValue(out bool hasClaim)
-                            && hasClaim;
+                        var prefillClaim = GetBool(details?["fallback_has_prefill_claim"]);
                         if (
                             _policy.OnRefusal(token, category, prefillClaim)
                             == ChainPolicy.Directive.SendEntry

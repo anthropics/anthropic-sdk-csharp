@@ -11,8 +11,9 @@ using Anthropic.Services.Beta.Organization.ClaudeTag;
 namespace Anthropic.Models.Beta.Organization.ClaudeTag.Bundles;
 
 /// <summary>
-/// Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and
-/// Get Bundle Repositories return its Plugins and repositories.
+/// Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins, Get
+/// Bundle Repositories, List Bundle Credentials, and List Bundle Domains return
+/// its Plugins, repositories, credentials (without any secret), and domains.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that

@@ -7,6 +7,7 @@ using Anthropic.Core;
 using Anthropic.Helpers;
 using Anthropic.Models.Beta.Messages;
 using Anthropic.Services.Beta;
+using Anthropic.Tests.TestHelpers;
 using Moq;
 using static Anthropic.Tests.TestHelpers.ReflectionTripwire;
 using Messages = Anthropic.Models.Messages;
@@ -1054,6 +1055,22 @@ public class BetaMessageStreamingAggregationTest
     }
 
     [Fact]
+    public void IncompleteContentBlockTypes_AreAllHandledByAggregator()
+    {
+        // tripwire: handle a new type in ToIncompleteContent, then list it here
+        Assert.Equal(
+            [
+                "IncompleteMcpToolUse",
+                "IncompleteServerToolUse",
+                "IncompleteText",
+                "IncompleteThinking",
+                "IncompleteToolUse",
+            ],
+            typeof(BetaIncompleteContentBlockType).GetEnumNames().OrderBy(name => name)
+        );
+    }
+
+    [Fact]
     public async Task CreateStreamingAggregation_ReassemblesServerAndMcpToolUseInputFromInputJsonDeltas()
     {
         static async IAsyncEnumerable<BetaRawMessageStreamEvent> GetTestValues()
@@ -1367,6 +1384,38 @@ public class BetaMessageStreamingAggregationTest
     }
 
     [Fact]
+    public void Aggregation_LeavesOutACutBlockOfAnUnmodelledType()
+    {
+        BetaMessageContentAggregator aggregator = new();
+        var block = new ResumptionStream.StreamedBlock("""{"type":"shiny_new_block"}""", []);
+        foreach (var streamEvent in ResumptionStream.Events("max_tokens", block.Cut()))
+        {
+            aggregator.Add(JsonSerializer.Deserialize<BetaRawMessageStreamEvent>(streamEvent)!);
+        }
+
+        var message = aggregator.Message();
+
+        Assert.Empty(message.Content);
+        Assert.Empty(message.IncompleteContent!);
+    }
+
+    [Fact]
+    public void Aggregation_MovesTheIDOfACutCallToToolUseID()
+    {
+        BetaMessageContentAggregator aggregator = new();
+        var call = ResumptionStream.Call("toolu_cut", """{"location":""");
+        foreach (var streamEvent in ResumptionStream.Events("max_tokens", call.Cut()))
+        {
+            aggregator.Add(JsonSerializer.Deserialize<BetaRawMessageStreamEvent>(streamEvent)!);
+        }
+
+        var block = Assert.Single(aggregator.Message().IncompleteContent!);
+
+        Assert.Equal("toolu_cut", block.ToolUseID);
+        Assert.False(block.Json.TryGetProperty("id", out _));
+    }
+
+    [Fact]
     public async Task CreateStreamingAggregation_TextBlockWithoutCitationDeltasKeepsWireShape()
     {
         // The wire text block carries no `citations` key; aggregation must not add one, or a
@@ -1397,6 +1446,7 @@ public class BetaMessageStreamingAggregationTest
         Assert.Equal("Hello", text.Text);
         Assert.Null(text.Citations);
         Assert.False(block.Json.TryGetProperty("citations", out _));
+        Assert.False(stream.RawData.ContainsKey("incomplete_content"));
     }
 
     [Fact]

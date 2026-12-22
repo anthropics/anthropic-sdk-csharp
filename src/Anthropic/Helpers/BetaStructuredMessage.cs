@@ -44,7 +44,7 @@ public sealed class BetaStructuredMessage<T>
     public JsonElement Role => Message.Role;
 
     /// <inheritdoc cref="BetaMessage.StopDetails"/>
-    public BetaRefusalStopDetails? StopDetails => Message.StopDetails;
+    public BetaStopDetails? StopDetails => Message.StopDetails;
 
     /// <inheritdoc cref="BetaMessage.StopReason"/>
     public ApiEnum<string, BetaStopReason>? StopReason => Message.StopReason;
@@ -57,6 +57,10 @@ public sealed class BetaStructuredMessage<T>
 
     /// <inheritdoc cref="BetaMessage.Usage"/>
     public BetaUsage Usage => Message.Usage;
+
+    /// <inheritdoc cref="BetaMessage.IncompleteContent"/>
+    public IReadOnlyList<BetaIncompleteContentBlock>? IncompleteContent =>
+        Message.IncompleteContent;
 
     /// <inheritdoc cref="BetaMessage.InputTransformations"/>
     public IReadOnlyList<BetaInputTransformation>? InputTransformations =>

@@ -2,6 +2,7 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using Anthropic.Core;
+using Anthropic.Models.Beta;
 using Anthropic.Models.Beta.Organization.ClaudeTag;
 using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles;
 using Bundles = Anthropic.Services.Beta.Organization.ClaudeTag.Bundles;
@@ -32,11 +33,36 @@ public interface IBundleService
 
     Bundles::IRepositoryService Repositories { get; }
 
+    Bundles::ICredentialService Credentials { get; }
+
+    Bundles::IDomainService Domains { get; }
+
     Bundles::ITargetService Targets { get; }
 
     /// <summary>
-    /// Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and
-    /// Get Bundle Repositories return its Plugins and repositories.
+    /// Create a Bundle. The new Bundle grants nothing and is not attached to anything.
+    /// Two Bundles can have the same `display_name`, so sending the request again
+    /// creates a second Bundle. After a timeout or a 5xx error, wait briefly, then list
+    /// the Bundles before you send the request again. The request returns 400 if the
+    /// organization already has 400 or more Bundles.
+    /// </summary>
+    /// <exception cref="AnthropicBetaBundleLimitExceededException"/>
+    /// <exception cref="AnthropicBetaCmekNotRuledOutException"/>
+    /// <exception cref="AnthropicBetaCmekOperationUnsupportedException"/>
+    /// <exception cref="AnthropicBetaApiKeyScopeMissingException"/>
+    /// <exception cref="AnthropicBetaClaudeTagWritesNotEnabledException"/>
+    /// <exception cref="AnthropicBetaComplianceConfigurationRestrictedException"/>
+    /// <exception cref="AnthropicBetaOrganizationLevelScopedApiKeyRequiredException"/>
+    /// <exception cref="AnthropicBetaRemoteSessionsNotEnabledException"/>
+    Task<BetaClaudeTagBundle> Create(
+        BundleCreateParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins, Get
+    /// Bundle Repositories, List Bundle Credentials, and List Bundle Domains return its
+    /// Plugins, repositories, credentials (without any secret), and domains.
     /// </summary>
     /// <exception cref="AnthropicBetaApiKeyScopeMissingException"/>
     /// <exception cref="AnthropicBetaClaudeTagWritesNotEnabledException"/>
@@ -55,18 +81,22 @@ public interface IBundleService
     );
 
     /// <summary>
-    /// Change a Bundle's instructions. The update is partial: a field left out is
-    /// unchanged, and `instructions` sent as null or as an empty string clears them.
-    /// The later of two updates wins. Sessions that start after the change use the new
-    /// instructions; sessions already running keep the ones they started with. Some
-    /// Bundles are managed in claude.ai, and an update of one returns 400.
+    /// Change a Bundle's name, description, or instructions. The update is partial: a
+    /// field left out is unchanged. To clear `description` or `instructions`, send null
+    /// or an empty string. The later of two updates wins. Sessions that start after the
+    /// change use the new instructions; sessions already running keep the ones they
+    /// started with. Some Bundles are managed in claude.ai, and an update of one
+    /// returns 400.
     /// </summary>
     /// <exception cref="AnthropicBetaBundleAttachmentNotSupportedException"/>
     /// <exception cref="AnthropicBetaBundleOnCallException"/>
+    /// <exception cref="AnthropicBetaCmekNotRuledOutException"/>
+    /// <exception cref="AnthropicBetaCmekOperationUnsupportedException"/>
     /// <exception cref="AnthropicBetaApiKeyScopeMissingException"/>
     /// <exception cref="AnthropicBetaClaudeTagWritesNotEnabledException"/>
     /// <exception cref="AnthropicBetaComplianceConfigurationRestrictedException"/>
     /// <exception cref="AnthropicBetaOrganizationLevelScopedApiKeyRequiredException"/>
+    /// <exception cref="AnthropicBetaRemoteSessionsNotEnabledException"/>
     /// <exception cref="AnthropicBetaSlackChannelSetUpSettingsConflictException"/>
     Task<BetaClaudeTagBundle> Update(
         BundleUpdateParams parameters,
@@ -111,7 +141,20 @@ public interface IBundleServiceWithRawResponse
 
     Bundles::IRepositoryServiceWithRawResponse Repositories { get; }
 
+    Bundles::ICredentialServiceWithRawResponse Credentials { get; }
+
+    Bundles::IDomainServiceWithRawResponse Domains { get; }
+
     Bundles::ITargetServiceWithRawResponse Targets { get; }
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>post /v1/organizations/claude_tag/bundles</c>, but is otherwise the
+    /// same as <see cref="IBundleService.Create(BundleCreateParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<BetaClaudeTagBundle>> Create(
+        BundleCreateParams parameters,
+        CancellationToken cancellationToken = default
+    );
 
     /// <summary>
     /// Returns a raw HTTP response for <c>get /v1/organizations/claude_tag/bundles/{bundle_id}</c>, but is otherwise the

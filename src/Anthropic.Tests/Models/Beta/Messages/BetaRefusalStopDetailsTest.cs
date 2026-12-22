@@ -18,6 +18,7 @@ public class BetaRefusalStopDetailsTest : TestBase
             FallbackCreditToken = "QW50aHJvcGljL0NsYXVkZQ==",
             FallbackHasPrefillClaim = true,
             RecommendedModel = "claude-opus-4-8",
+            Resumption = new BetaResumptionAvailableOnOtherModel("token"),
         };
 
         ApiEnum<string, Category> expectedCategory = Category.Cyber;
@@ -26,6 +27,8 @@ public class BetaRefusalStopDetailsTest : TestBase
         string expectedFallbackCreditToken = "QW50aHJvcGljL0NsYXVkZQ==";
         bool expectedFallbackHasPrefillClaim = true;
         string expectedRecommendedModel = "claude-opus-4-8";
+        BetaRefusalStopDetailsResumption expectedResumption =
+            new BetaResumptionAvailableOnOtherModel("token");
         JsonElement expectedType = JsonSerializer.SerializeToElement("refusal");
 
         Assert.Equal(expectedCategory, model.Category);
@@ -33,6 +36,7 @@ public class BetaRefusalStopDetailsTest : TestBase
         Assert.Equal(expectedFallbackCreditToken, model.FallbackCreditToken);
         Assert.Equal(expectedFallbackHasPrefillClaim, model.FallbackHasPrefillClaim);
         Assert.Equal(expectedRecommendedModel, model.RecommendedModel);
+        Assert.Equal(expectedResumption, model.Resumption);
         Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
     }
 
@@ -47,6 +51,7 @@ public class BetaRefusalStopDetailsTest : TestBase
             FallbackCreditToken = "QW50aHJvcGljL0NsYXVkZQ==",
             FallbackHasPrefillClaim = true,
             RecommendedModel = "claude-opus-4-8",
+            Resumption = new BetaResumptionAvailableOnOtherModel("token"),
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -69,6 +74,7 @@ public class BetaRefusalStopDetailsTest : TestBase
             FallbackCreditToken = "QW50aHJvcGljL0NsYXVkZQ==",
             FallbackHasPrefillClaim = true,
             RecommendedModel = "claude-opus-4-8",
+            Resumption = new BetaResumptionAvailableOnOtherModel("token"),
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -84,6 +90,8 @@ public class BetaRefusalStopDetailsTest : TestBase
         string expectedFallbackCreditToken = "QW50aHJvcGljL0NsYXVkZQ==";
         bool expectedFallbackHasPrefillClaim = true;
         string expectedRecommendedModel = "claude-opus-4-8";
+        BetaRefusalStopDetailsResumption expectedResumption =
+            new BetaResumptionAvailableOnOtherModel("token");
         JsonElement expectedType = JsonSerializer.SerializeToElement("refusal");
 
         Assert.Equal(expectedCategory, deserialized.Category);
@@ -91,6 +99,7 @@ public class BetaRefusalStopDetailsTest : TestBase
         Assert.Equal(expectedFallbackCreditToken, deserialized.FallbackCreditToken);
         Assert.Equal(expectedFallbackHasPrefillClaim, deserialized.FallbackHasPrefillClaim);
         Assert.Equal(expectedRecommendedModel, deserialized.RecommendedModel);
+        Assert.Equal(expectedResumption, deserialized.Resumption);
         Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));
     }
 
@@ -105,6 +114,7 @@ public class BetaRefusalStopDetailsTest : TestBase
             FallbackCreditToken = "QW50aHJvcGljL0NsYXVkZQ==",
             FallbackHasPrefillClaim = true,
             RecommendedModel = "claude-opus-4-8",
+            Resumption = new BetaResumptionAvailableOnOtherModel("token"),
         };
 
         model.Validate();
@@ -121,6 +131,7 @@ public class BetaRefusalStopDetailsTest : TestBase
             FallbackCreditToken = "QW50aHJvcGljL0NsYXVkZQ==",
             FallbackHasPrefillClaim = true,
             RecommendedModel = "claude-opus-4-8",
+            Resumption = new BetaResumptionAvailableOnOtherModel("token"),
         };
 
         BetaRefusalStopDetails copied = new(model);

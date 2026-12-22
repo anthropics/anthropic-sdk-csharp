@@ -30,6 +30,7 @@ using Anthropic.Models.Organization.Users;
 using Anthropic.Models.Organization.Workspaces;
 using Anthropic.Models.UserProfiles;
 using ApiKeys = Anthropic.Models.Organization.ApiKeys;
+using BetaMessages = Anthropic.Models.Beta.Messages;
 using Environments = Anthropic.Models.Beta.Environments;
 using Files = Anthropic.Models.Files;
 using Messages = Anthropic.Models.Messages;
@@ -207,8 +208,18 @@ public record class ErrorDetails : ModelBase
                 ScanPendingErrorDetails _ => ErrorDetailsErrorCode.ScanPending,
                 BetaMcpServerNameInvalidErrorDetails _ =>
                     ErrorDetailsErrorCode.McpServerNameInvalid,
+                BetaMessages::BetaResumptionRequestChangedErrorDetails _ =>
+                    ErrorDetailsErrorCode.ResumptionRequestChanged,
+                BetaMessages::BetaResumptionTokenInvalidErrorDetails _ =>
+                    ErrorDetailsErrorCode.ResumptionTokenInvalid,
+                BetaMessages::BetaResumptionTokenRequiredErrorDetails _ =>
+                    ErrorDetailsErrorCode.ResumptionTokenRequired,
+                BetaMessages::BetaResumptionTokenUnusableErrorDetails _ =>
+                    ErrorDetailsErrorCode.ResumptionTokenUnusable,
                 BetaOrganizationMcpServersDisabledErrorDetails _ =>
                     ErrorDetailsErrorCode.OrganizationMcpServersDisabled,
+                BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails _ =>
+                    ErrorDetailsErrorCode.ResumptionTokenCheckUnavailable,
                 Environments::BetaEnvironmentCreateDisabledErrorDetails _ =>
                     ErrorDetailsErrorCode.EnvironmentCreateDisabled,
                 Environments::BetaEnvironmentArchivedErrorDetails _ =>
@@ -360,16 +371,17 @@ public record class ErrorDetails : ModelBase
                     ErrorDetailsErrorCode.SlackChannelSetUpEnvironmentNotFound,
                 BetaSlackChannelSetUpSettingsConflictErrorDetails _ =>
                     ErrorDetailsErrorCode.SlackChannelSetUpSettingsConflict,
-                BetaBundleAttachmentNotSupportedErrorDetails _ =>
-                    ErrorDetailsErrorCode.BundleAttachmentNotSupported,
-                BetaBundleOnCallErrorDetails _ => ErrorDetailsErrorCode.BundleOnCall,
+                BetaBundleLimitExceededErrorDetails _ => ErrorDetailsErrorCode.BundleLimitExceeded,
                 BetaCmekNotRuledOutErrorDetails _ => ErrorDetailsErrorCode.CmekNotRuledOut,
                 BetaCmekOperationUnsupportedErrorDetails _ =>
                     ErrorDetailsErrorCode.CmekOperationUnsupported,
-                BetaPluginLimitExceededErrorDetails _ => ErrorDetailsErrorCode.PluginLimitExceeded,
-                BetaPluginNotAvailableErrorDetails _ => ErrorDetailsErrorCode.PluginNotAvailable,
                 BetaRemoteSessionsNotEnabledErrorDetails _ =>
                     ErrorDetailsErrorCode.RemoteSessionsNotEnabled,
+                BetaBundleAttachmentNotSupportedErrorDetails _ =>
+                    ErrorDetailsErrorCode.BundleAttachmentNotSupported,
+                BetaBundleOnCallErrorDetails _ => ErrorDetailsErrorCode.BundleOnCall,
+                BetaPluginLimitExceededErrorDetails _ => ErrorDetailsErrorCode.PluginLimitExceeded,
+                BetaPluginNotAvailableErrorDetails _ => ErrorDetailsErrorCode.PluginNotAvailable,
                 BetaRepositoryLimitExceededErrorDetails _ =>
                     ErrorDetailsErrorCode.RepositoryLimitExceeded,
                 BetaRepositoryNotAvailableErrorDetails _ =>
@@ -377,6 +389,23 @@ public record class ErrorDetails : ModelBase
                 BetaRepositoryReadOnlyErrorDetails _ => ErrorDetailsErrorCode.RepositoryReadOnly,
                 BetaRepositoryRenamedErrorDetails _ => ErrorDetailsErrorCode.RepositoryRenamed,
                 BetaRepositoryWritableErrorDetails _ => ErrorDetailsErrorCode.RepositoryWritable,
+                BetaCredentialAuthRequiredErrorDetails _ =>
+                    ErrorDetailsErrorCode.CredentialAuthRequired,
+                BetaCredentialHostNotAllowedErrorDetails _ =>
+                    ErrorDetailsErrorCode.CredentialHostNotAllowed,
+                BetaCredentialHostRestrictedErrorDetails _ =>
+                    ErrorDetailsErrorCode.CredentialHostRestricted,
+                BetaCredentialLimitExceededErrorDetails _ =>
+                    ErrorDetailsErrorCode.CredentialLimitExceeded,
+                BetaCredentialAlreadyExistsErrorDetails _ =>
+                    ErrorDetailsErrorCode.CredentialAlreadyExists,
+                BetaCredentialHostInUseErrorDetails _ => ErrorDetailsErrorCode.CredentialHostInUse,
+                BetaCredentialReadOnlyErrorDetails _ => ErrorDetailsErrorCode.CredentialReadOnly,
+                BetaClaudeTagCredentialsNotEnabledErrorDetails _ =>
+                    ErrorDetailsErrorCode.ClaudeTagCredentialsNotEnabled,
+                BetaDomainLimitExceededErrorDetails _ => ErrorDetailsErrorCode.DomainLimitExceeded,
+                BetaDomainAlreadyExistsErrorDetails _ => ErrorDetailsErrorCode.DomainAlreadyExists,
+                BetaDomainReadOnlyErrorDetails _ => ErrorDetailsErrorCode.DomainReadOnly,
                 _ => WrappedJsonSerializer.GetNotNullClassProperty<
                     ApiEnum<string, ErrorDetailsErrorCode>
                 >(this.Json, "error_code"),
@@ -480,7 +509,12 @@ public record class ErrorDetails : ModelBase
                 ScanFailedErrorDetails _ => null,
                 ScanPendingErrorDetails _ => null,
                 BetaMcpServerNameInvalidErrorDetails _ => null,
+                BetaMessages::BetaResumptionRequestChangedErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenInvalidErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenRequiredErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenUnusableErrorDetails _ => null,
                 BetaOrganizationMcpServersDisabledErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails _ => null,
                 Environments::BetaEnvironmentCreateDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentArchivedErrorDetails _ => null,
                 Environments::BetaInvalidConfigTypeChangeErrorDetails _ => null,
@@ -570,18 +604,30 @@ public record class ErrorDetails : ModelBase
                 Environments::BetaEnvironmentNotFoundErrorDetails _ => null,
                 BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => null,
                 BetaSlackChannelSetUpSettingsConflictErrorDetails _ => null,
-                BetaBundleAttachmentNotSupportedErrorDetails _ => null,
-                BetaBundleOnCallErrorDetails _ => null,
+                BetaBundleLimitExceededErrorDetails _ => null,
                 BetaCmekNotRuledOutErrorDetails _ => null,
                 BetaCmekOperationUnsupportedErrorDetails _ => null,
+                BetaRemoteSessionsNotEnabledErrorDetails _ => null,
+                BetaBundleAttachmentNotSupportedErrorDetails _ => null,
+                BetaBundleOnCallErrorDetails _ => null,
                 BetaPluginLimitExceededErrorDetails _ => null,
                 BetaPluginNotAvailableErrorDetails _ => null,
-                BetaRemoteSessionsNotEnabledErrorDetails _ => null,
                 BetaRepositoryLimitExceededErrorDetails _ => null,
                 BetaRepositoryNotAvailableErrorDetails _ => null,
                 BetaRepositoryReadOnlyErrorDetails _ => null,
                 BetaRepositoryRenamedErrorDetails _ => null,
                 BetaRepositoryWritableErrorDetails _ => null,
+                BetaCredentialAuthRequiredErrorDetails _ => null,
+                BetaCredentialHostNotAllowedErrorDetails _ => null,
+                BetaCredentialHostRestrictedErrorDetails _ => null,
+                BetaCredentialLimitExceededErrorDetails _ => null,
+                BetaCredentialAlreadyExistsErrorDetails _ => null,
+                BetaCredentialHostInUseErrorDetails _ => null,
+                BetaCredentialReadOnlyErrorDetails _ => null,
+                BetaClaudeTagCredentialsNotEnabledErrorDetails _ => null,
+                BetaDomainLimitExceededErrorDetails _ => null,
+                BetaDomainAlreadyExistsErrorDetails _ => null,
+                BetaDomainReadOnlyErrorDetails _ => null,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<IReadOnlyList<string>>(
                     this.Json,
                     "paths"
@@ -686,7 +732,12 @@ public record class ErrorDetails : ModelBase
                 ScanFailedErrorDetails _ => null,
                 ScanPendingErrorDetails _ => null,
                 BetaMcpServerNameInvalidErrorDetails _ => null,
+                BetaMessages::BetaResumptionRequestChangedErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenInvalidErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenRequiredErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenUnusableErrorDetails _ => null,
                 BetaOrganizationMcpServersDisabledErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails _ => null,
                 Environments::BetaEnvironmentCreateDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentArchivedErrorDetails _ => null,
                 Environments::BetaInvalidConfigTypeChangeErrorDetails _ => null,
@@ -776,18 +827,30 @@ public record class ErrorDetails : ModelBase
                 Environments::BetaEnvironmentNotFoundErrorDetails _ => null,
                 BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => null,
                 BetaSlackChannelSetUpSettingsConflictErrorDetails _ => null,
-                BetaBundleAttachmentNotSupportedErrorDetails _ => null,
-                BetaBundleOnCallErrorDetails _ => null,
+                BetaBundleLimitExceededErrorDetails _ => null,
                 BetaCmekNotRuledOutErrorDetails _ => null,
                 BetaCmekOperationUnsupportedErrorDetails _ => null,
+                BetaRemoteSessionsNotEnabledErrorDetails _ => null,
+                BetaBundleAttachmentNotSupportedErrorDetails _ => null,
+                BetaBundleOnCallErrorDetails _ => null,
                 BetaPluginLimitExceededErrorDetails _ => null,
                 BetaPluginNotAvailableErrorDetails _ => null,
-                BetaRemoteSessionsNotEnabledErrorDetails _ => null,
                 BetaRepositoryLimitExceededErrorDetails _ => null,
                 BetaRepositoryNotAvailableErrorDetails _ => null,
                 BetaRepositoryReadOnlyErrorDetails _ => null,
                 BetaRepositoryRenamedErrorDetails _ => null,
                 BetaRepositoryWritableErrorDetails _ => null,
+                BetaCredentialAuthRequiredErrorDetails _ => null,
+                BetaCredentialHostNotAllowedErrorDetails _ => null,
+                BetaCredentialHostRestrictedErrorDetails _ => null,
+                BetaCredentialLimitExceededErrorDetails _ => null,
+                BetaCredentialAlreadyExistsErrorDetails _ => null,
+                BetaCredentialHostInUseErrorDetails _ => null,
+                BetaCredentialReadOnlyErrorDetails _ => null,
+                BetaClaudeTagCredentialsNotEnabledErrorDetails _ => null,
+                BetaDomainLimitExceededErrorDetails _ => null,
+                BetaDomainAlreadyExistsErrorDetails _ => null,
+                BetaDomainReadOnlyErrorDetails _ => null,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<string>(this.Json, "plugin_id"),
             };
         }
@@ -889,7 +952,12 @@ public record class ErrorDetails : ModelBase
                 ScanFailedErrorDetails x => x.PluginVersionID,
                 ScanPendingErrorDetails x => x.PluginVersionID,
                 BetaMcpServerNameInvalidErrorDetails _ => null,
+                BetaMessages::BetaResumptionRequestChangedErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenInvalidErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenRequiredErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenUnusableErrorDetails _ => null,
                 BetaOrganizationMcpServersDisabledErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails _ => null,
                 Environments::BetaEnvironmentCreateDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentArchivedErrorDetails _ => null,
                 Environments::BetaInvalidConfigTypeChangeErrorDetails _ => null,
@@ -979,18 +1047,30 @@ public record class ErrorDetails : ModelBase
                 Environments::BetaEnvironmentNotFoundErrorDetails _ => null,
                 BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => null,
                 BetaSlackChannelSetUpSettingsConflictErrorDetails _ => null,
-                BetaBundleAttachmentNotSupportedErrorDetails _ => null,
-                BetaBundleOnCallErrorDetails _ => null,
+                BetaBundleLimitExceededErrorDetails _ => null,
                 BetaCmekNotRuledOutErrorDetails _ => null,
                 BetaCmekOperationUnsupportedErrorDetails _ => null,
+                BetaRemoteSessionsNotEnabledErrorDetails _ => null,
+                BetaBundleAttachmentNotSupportedErrorDetails _ => null,
+                BetaBundleOnCallErrorDetails _ => null,
                 BetaPluginLimitExceededErrorDetails _ => null,
                 BetaPluginNotAvailableErrorDetails _ => null,
-                BetaRemoteSessionsNotEnabledErrorDetails _ => null,
                 BetaRepositoryLimitExceededErrorDetails _ => null,
                 BetaRepositoryNotAvailableErrorDetails _ => null,
                 BetaRepositoryReadOnlyErrorDetails _ => null,
                 BetaRepositoryRenamedErrorDetails _ => null,
                 BetaRepositoryWritableErrorDetails _ => null,
+                BetaCredentialAuthRequiredErrorDetails _ => null,
+                BetaCredentialHostNotAllowedErrorDetails _ => null,
+                BetaCredentialHostRestrictedErrorDetails _ => null,
+                BetaCredentialLimitExceededErrorDetails _ => null,
+                BetaCredentialAlreadyExistsErrorDetails _ => null,
+                BetaCredentialHostInUseErrorDetails _ => null,
+                BetaCredentialReadOnlyErrorDetails _ => null,
+                BetaClaudeTagCredentialsNotEnabledErrorDetails _ => null,
+                BetaDomainLimitExceededErrorDetails _ => null,
+                BetaDomainAlreadyExistsErrorDetails _ => null,
+                BetaDomainReadOnlyErrorDetails _ => null,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<string>(
                     this.Json,
                     "plugin_version_id"
@@ -1095,7 +1175,12 @@ public record class ErrorDetails : ModelBase
                 ScanFailedErrorDetails _ => null,
                 ScanPendingErrorDetails _ => null,
                 BetaMcpServerNameInvalidErrorDetails _ => null,
+                BetaMessages::BetaResumptionRequestChangedErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenInvalidErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenRequiredErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenUnusableErrorDetails _ => null,
                 BetaOrganizationMcpServersDisabledErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails _ => null,
                 Environments::BetaEnvironmentCreateDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentArchivedErrorDetails _ => null,
                 Environments::BetaInvalidConfigTypeChangeErrorDetails _ => null,
@@ -1185,18 +1270,30 @@ public record class ErrorDetails : ModelBase
                 Environments::BetaEnvironmentNotFoundErrorDetails _ => null,
                 BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => null,
                 BetaSlackChannelSetUpSettingsConflictErrorDetails _ => null,
-                BetaBundleAttachmentNotSupportedErrorDetails _ => null,
-                BetaBundleOnCallErrorDetails _ => null,
+                BetaBundleLimitExceededErrorDetails _ => null,
                 BetaCmekNotRuledOutErrorDetails _ => null,
                 BetaCmekOperationUnsupportedErrorDetails _ => null,
+                BetaRemoteSessionsNotEnabledErrorDetails _ => null,
+                BetaBundleAttachmentNotSupportedErrorDetails _ => null,
+                BetaBundleOnCallErrorDetails _ => null,
                 BetaPluginLimitExceededErrorDetails _ => null,
                 BetaPluginNotAvailableErrorDetails _ => null,
-                BetaRemoteSessionsNotEnabledErrorDetails _ => null,
                 BetaRepositoryLimitExceededErrorDetails _ => null,
                 BetaRepositoryNotAvailableErrorDetails _ => null,
                 BetaRepositoryReadOnlyErrorDetails _ => null,
                 BetaRepositoryRenamedErrorDetails _ => null,
                 BetaRepositoryWritableErrorDetails _ => null,
+                BetaCredentialAuthRequiredErrorDetails _ => null,
+                BetaCredentialHostNotAllowedErrorDetails _ => null,
+                BetaCredentialHostRestrictedErrorDetails _ => null,
+                BetaCredentialLimitExceededErrorDetails _ => null,
+                BetaCredentialAlreadyExistsErrorDetails _ => null,
+                BetaCredentialHostInUseErrorDetails _ => null,
+                BetaCredentialReadOnlyErrorDetails _ => null,
+                BetaClaudeTagCredentialsNotEnabledErrorDetails _ => null,
+                BetaDomainLimitExceededErrorDetails _ => null,
+                BetaDomainAlreadyExistsErrorDetails _ => null,
+                BetaDomainReadOnlyErrorDetails _ => null,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<string>(this.Json, "ip_range"),
             };
         }
@@ -1298,7 +1395,12 @@ public record class ErrorDetails : ModelBase
                 ScanFailedErrorDetails _ => null,
                 ScanPendingErrorDetails _ => null,
                 BetaMcpServerNameInvalidErrorDetails _ => null,
+                BetaMessages::BetaResumptionRequestChangedErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenInvalidErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenRequiredErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenUnusableErrorDetails _ => null,
                 BetaOrganizationMcpServersDisabledErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails _ => null,
                 Environments::BetaEnvironmentCreateDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentArchivedErrorDetails _ => null,
                 Environments::BetaInvalidConfigTypeChangeErrorDetails _ => null,
@@ -1388,18 +1490,30 @@ public record class ErrorDetails : ModelBase
                 Environments::BetaEnvironmentNotFoundErrorDetails _ => null,
                 BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails x => x.SlackChannelID,
                 BetaSlackChannelSetUpSettingsConflictErrorDetails x => x.SlackChannelID,
-                BetaBundleAttachmentNotSupportedErrorDetails _ => null,
-                BetaBundleOnCallErrorDetails _ => null,
+                BetaBundleLimitExceededErrorDetails _ => null,
                 BetaCmekNotRuledOutErrorDetails _ => null,
                 BetaCmekOperationUnsupportedErrorDetails _ => null,
+                BetaRemoteSessionsNotEnabledErrorDetails _ => null,
+                BetaBundleAttachmentNotSupportedErrorDetails _ => null,
+                BetaBundleOnCallErrorDetails _ => null,
                 BetaPluginLimitExceededErrorDetails _ => null,
                 BetaPluginNotAvailableErrorDetails _ => null,
-                BetaRemoteSessionsNotEnabledErrorDetails _ => null,
                 BetaRepositoryLimitExceededErrorDetails _ => null,
                 BetaRepositoryNotAvailableErrorDetails _ => null,
                 BetaRepositoryReadOnlyErrorDetails _ => null,
                 BetaRepositoryRenamedErrorDetails _ => null,
                 BetaRepositoryWritableErrorDetails _ => null,
+                BetaCredentialAuthRequiredErrorDetails _ => null,
+                BetaCredentialHostNotAllowedErrorDetails _ => null,
+                BetaCredentialHostRestrictedErrorDetails _ => null,
+                BetaCredentialLimitExceededErrorDetails _ => null,
+                BetaCredentialAlreadyExistsErrorDetails _ => null,
+                BetaCredentialHostInUseErrorDetails _ => null,
+                BetaCredentialReadOnlyErrorDetails _ => null,
+                BetaClaudeTagCredentialsNotEnabledErrorDetails _ => null,
+                BetaDomainLimitExceededErrorDetails _ => null,
+                BetaDomainAlreadyExistsErrorDetails _ => null,
+                BetaDomainReadOnlyErrorDetails _ => null,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<string>(
                     this.Json,
                     "slack_channel_id"
@@ -1504,7 +1618,12 @@ public record class ErrorDetails : ModelBase
                 ScanFailedErrorDetails _ => null,
                 ScanPendingErrorDetails _ => null,
                 BetaMcpServerNameInvalidErrorDetails _ => null,
+                BetaMessages::BetaResumptionRequestChangedErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenInvalidErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenRequiredErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenUnusableErrorDetails _ => null,
                 BetaOrganizationMcpServersDisabledErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails _ => null,
                 Environments::BetaEnvironmentCreateDisabledErrorDetails _ => null,
                 Environments::BetaEnvironmentArchivedErrorDetails _ => null,
                 Environments::BetaInvalidConfigTypeChangeErrorDetails _ => null,
@@ -1594,21 +1713,256 @@ public record class ErrorDetails : ModelBase
                 Environments::BetaEnvironmentNotFoundErrorDetails _ => null,
                 BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => null,
                 BetaSlackChannelSetUpSettingsConflictErrorDetails _ => null,
-                BetaBundleAttachmentNotSupportedErrorDetails _ => null,
-                BetaBundleOnCallErrorDetails _ => null,
+                BetaBundleLimitExceededErrorDetails _ => null,
                 BetaCmekNotRuledOutErrorDetails _ => null,
                 BetaCmekOperationUnsupportedErrorDetails _ => null,
+                BetaRemoteSessionsNotEnabledErrorDetails _ => null,
+                BetaBundleAttachmentNotSupportedErrorDetails _ => null,
+                BetaBundleOnCallErrorDetails _ => null,
                 BetaPluginLimitExceededErrorDetails _ => null,
                 BetaPluginNotAvailableErrorDetails _ => null,
-                BetaRemoteSessionsNotEnabledErrorDetails _ => null,
                 BetaRepositoryLimitExceededErrorDetails _ => null,
                 BetaRepositoryNotAvailableErrorDetails x => x.Repositories,
                 BetaRepositoryReadOnlyErrorDetails x => x.Repositories,
                 BetaRepositoryRenamedErrorDetails _ => null,
                 BetaRepositoryWritableErrorDetails x => x.Repositories,
+                BetaCredentialAuthRequiredErrorDetails _ => null,
+                BetaCredentialHostNotAllowedErrorDetails _ => null,
+                BetaCredentialHostRestrictedErrorDetails _ => null,
+                BetaCredentialLimitExceededErrorDetails _ => null,
+                BetaCredentialAlreadyExistsErrorDetails _ => null,
+                BetaCredentialHostInUseErrorDetails _ => null,
+                BetaCredentialReadOnlyErrorDetails _ => null,
+                BetaClaudeTagCredentialsNotEnabledErrorDetails _ => null,
+                BetaDomainLimitExceededErrorDetails _ => null,
+                BetaDomainAlreadyExistsErrorDetails _ => null,
+                BetaDomainReadOnlyErrorDetails _ => null,
                 _ => WrappedJsonSerializer.GetNullableClassProperty<IReadOnlyList<string>>(
                     this.Json,
                     "repositories"
+                ),
+            };
+        }
+    }
+
+    public string? CredentialID
+    {
+        get
+        {
+            return this.Value switch
+            {
+                Messages::AvailableToolsLimitExceededErrorDetails _ => null,
+                ClaudeCodeKeyCreatorNotMemberErrorDetails _ => null,
+                ClaudeCodeVersionTooOldErrorDetails _ => null,
+                CmekKeyDisabledErrorDetails _ => null,
+                CmekKeyNetworkBlockedErrorDetails _ => null,
+                CmekNotApprovedErrorDetails _ => null,
+                Messages::CompactionBlockAmbiguousErrorDetails _ => null,
+                Messages::CompactionBlockMisplacedErrorDetails _ => null,
+                Messages::CompactionContentMismatchErrorDetails _ => null,
+                Messages::CompactionIncompleteTurnErrorDetails _ => null,
+                Messages::CompactionNothingToSummarizeErrorDetails _ => null,
+                Messages::CompactionSignatureInvalidErrorDetails _ => null,
+                Messages::CompactionTooManyToolReferencesErrorDetails _ => null,
+                Messages::CompactionToolChangesMismatchErrorDetails _ => null,
+                Messages::ImageDimensionsTooLargeErrorDetails _ => null,
+                InferenceGeoRequiredErrorDetails _ => null,
+                Messages::MediaDownloadFailedErrorDetails _ => null,
+                Messages::MediaProcessingFailedErrorDetails _ => null,
+                OrganizationOnHoldErrorDetails _ => null,
+                OrganizationUrlFetchDisabledErrorDetails _ => null,
+                RequestBodyEncodingInvalidErrorDetails _ => null,
+                RequestBodyEncodingUnsupportedErrorDetails _ => null,
+                RequestJsonValuesLimitExceededErrorDetails _ => null,
+                Messages::ThreadAlreadyContinuedErrorDetails _ => null,
+                Messages::ThreadContinueInFlightErrorDetails _ => null,
+                Messages::ThreadFingerprintMismatchErrorDetails _ => null,
+                Messages::ThreadUnsupportedRequestErrorDetails _ => null,
+                Messages::ToolNameConflictErrorDetails _ => null,
+                Messages::ToolReferenceUnresolvedErrorDetails _ => null,
+                UserProfileRequiredErrorDetails _ => null,
+                LinkedOrganizationBillingUnavailableErrorDetails _ => null,
+                LinkedOrganizationSpendLimitReachedErrorDetails _ => null,
+                LinkedBillingRequiredErrorDetails _ => null,
+                OrganizationMediaUrlsDisabledErrorDetails _ => null,
+                UserProfileBillingNotAuthorizedErrorDetails _ => null,
+                UserProfileNotBillableErrorDetails _ => null,
+                Messages::ThreadNotFoundErrorDetails _ => null,
+                Skills::SkillReadBlockedUndecryptableErrorDetails _ => null,
+                RequestBodyTooLargeAfterDecodingErrorDetails _ => null,
+                ContractSpendLimitReachedErrorDetails _ => null,
+                EnforcedSpendLimitReachedErrorDetails _ => null,
+                RampLimitExceededErrorDetails _ => null,
+                Messages::SchemaCompilationRateLimitExceededErrorDetails _ => null,
+                CmekKeyUnreachableErrorDetails _ => null,
+                StorageNotReadyErrorDetails _ => null,
+                Messages::CompactionUnavailableErrorDetails _ => null,
+                Messages::DocumentTextLimitExceededErrorDetails _ => null,
+                WorkspaceHumanReviewDisabledErrorDetails _ => null,
+                Files::StorageQuotaExceededErrorDetails _ => null,
+                Files::FileNotDownloadableErrorDetails _ => null,
+                Files::FileExpiredErrorDetails _ => null,
+                CmekContextUnavailableErrorDetails _ => null,
+                ApiKeys::OrgApiKeyLimitExceededErrorDetails _ => null,
+                ApiKeys::WorkspaceApiKeyLimitExceededErrorDetails _ => null,
+                ApiKeyRequesterUnconfirmedErrorDetails _ => null,
+                SandboxEgressRestrictedErrorDetails _ => null,
+                UserProfileNotFoundErrorDetails _ => null,
+                ExternalKeyInWorkspacePolicyErrorDetails _ => null,
+                AlreadyMemberErrorDetails _ => null,
+                CannotInviteEmailsWithUnverifiedDomainsErrorDetails _ => null,
+                EmailDomainNotAllowedErrorDetails _ => null,
+                InviteAlreadyExistsErrorDetails _ => null,
+                OrgMemberLimitExceededErrorDetails _ => null,
+                RbacGroupGrantsOwnerAccessErrorDetails _ => null,
+                RbacGroupOwnerAccessUnconfirmedErrorDetails _ => null,
+                CannotRemoveLastMemberErrorDetails _ => null,
+                ConcurrentMembershipChangeErrorDetails _ => null,
+                ExternalKeyValidationFailedErrorDetails _ => null,
+                ExternalKeyValidationTimedOutErrorDetails _ => null,
+                KeyProfileMismatchErrorDetails _ => null,
+                WorkspacePolicyViolationErrorDetails _ => null,
+                ExternalKeyChangedErrorDetails _ => null,
+                WorkspaceCreatedIncompleteErrorDetails _ => null,
+                BaaConfirmationRequiredErrorDetails _ => null,
+                StorageProfileMismatchErrorDetails _ => null,
+                UserProfileClearedErrorDetails _ => null,
+                ChangeOutcomeUnknownErrorDetails _ => null,
+                StorageAttachedDuringArchiveErrorDetails _ => null,
+                WorkspaceMemberLimitExceededErrorDetails _ => null,
+                ComplianceApiInUseErrorDetails _ => null,
+                OrganizationTypeNotSupportedErrorDetails _ => null,
+                ParentOrganizationRequiredErrorDetails _ => null,
+                RbacRoleNotFoundErrorDetails _ => null,
+                UnsupportedCharsetErrorDetails _ => null,
+                PluginNameTakenErrorDetails _ => null,
+                SkillNameTakenErrorDetails _ => null,
+                RegistrationPendingErrorDetails _ => null,
+                ScanFailedErrorDetails _ => null,
+                ScanPendingErrorDetails _ => null,
+                BetaMcpServerNameInvalidErrorDetails _ => null,
+                BetaMessages::BetaResumptionRequestChangedErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenInvalidErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenRequiredErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenUnusableErrorDetails _ => null,
+                BetaOrganizationMcpServersDisabledErrorDetails _ => null,
+                BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails _ => null,
+                Environments::BetaEnvironmentCreateDisabledErrorDetails _ => null,
+                Environments::BetaEnvironmentArchivedErrorDetails _ => null,
+                Environments::BetaInvalidConfigTypeChangeErrorDetails _ => null,
+                Environments::BetaEnvironmentUpdateDisabledErrorDetails _ => null,
+                BetaHeartbeatPreconditionFailedErrorDetails _ => null,
+                Environments::BetaInvalidMetadataErrorDetails _ => null,
+                BetaAuthorizationCheckUnavailableErrorDetails _ => null,
+                BetaEligibilityListNotFoundErrorDetails _ => null,
+                BetaEligibilityListFileRetiredErrorDetails _ => null,
+                BetaGrantRequiredErrorDetails _ => null,
+                BetaOrganizationNotEligibleErrorDetails _ => null,
+                BetaProviderNotAllowedErrorDetails _ => null,
+                BetaUnsupportedRegionErrorDetails _ => null,
+                BetaStorageAlreadyRegisteredErrorDetails _ => null,
+                BetaInvalidStorageArnErrorDetails _ => null,
+                BetaExternalStorageInUseErrorDetails _ => null,
+                BetaExternalStorageInWorkspacePolicyErrorDetails _ => null,
+                BetaStorageVerificationFailedErrorDetails _ => null,
+                BetaExternalKeyNotFoundErrorDetails _ => null,
+                BetaExternalKeyProviderMismatchErrorDetails _ => null,
+                BetaGcpProjectNotVerifiedErrorDetails _ => null,
+                BetaRegionNotSupportedErrorDetails _ => null,
+                BetaStorageNotApprovedErrorDetails _ => null,
+                BetaGcpProjectControlledByAnotherOrganizationErrorDetails _ => null,
+                BetaStorageInUseErrorDetails _ => null,
+                BetaCannotSignOutPrimaryOwnerErrorDetails _ => null,
+                BetaCannotSignOutSelfErrorDetails _ => null,
+                BetaOrganizationNotEnrolledInBetaErrorDetails _ => null,
+                BetaCannotSignOutManagedMemberErrorDetails _ => null,
+                BetaCannotSignOutMembershipAdminErrorDetails _ => null,
+                BetaCannotSignOutOwnerErrorDetails _ => null,
+                BetaCannotSignOutPrivilegedMemberErrorDetails _ => null,
+                BetaApprovalRequiredErrorDetails _ => null,
+                BetaExternalStorageNotAvailableErrorDetails _ => null,
+                BetaHumanReviewNotAvailableErrorDetails _ => null,
+                Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => null,
+                BetaStorageCapacityReachedErrorDetails _ => null,
+                BetaStorageNotAttachableErrorDetails _ => null,
+                Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => null,
+                BetaStorageAttachLimitReachedErrorDetails _ => null,
+                BetaStorageProfileStillRequiredErrorDetails _ => null,
+                BetaStorageChangedConcurrentlyErrorDetails _ => null,
+                Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => null,
+                BetaIPNotInAllowedRangeErrorDetails _ => null,
+                BetaIPAllowlistCannotRemoveLastRangeErrorDetails _ => null,
+                BetaIPAllowlistDuplicateRangeErrorDetails _ => null,
+                BetaIPAllowlistRangeTooBroadErrorDetails _ => null,
+                BetaIPAllowlistTooManyChangesErrorDetails _ => null,
+                BetaIPAllowlistTooManyRangesErrorDetails _ => null,
+                BetaIPAllowlistWouldLockOutErrorDetails _ => null,
+                BetaIPAllowlistChangesDisabledErrorDetails _ => null,
+                BetaIPAllowlistBusyErrorDetails _ => null,
+                BetaIPAllowlistVersionMismatchErrorDetails _ => null,
+                BetaReportPageTooLargeErrorDetails _ => null,
+                BetaTooManyReportGroupsErrorDetails _ => null,
+                BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => null,
+                BetaTooManyConnectorsErrorDetails _ => null,
+                BetaTooManyConnectorRequestsErrorDetails _ => null,
+                BetaConnectorPreviouslyRemovedErrorDetails _ => null,
+                BetaConnectorRequestDeniedErrorDetails _ => null,
+                BetaConnectorRequiresSetupErrorDetails _ => null,
+                BetaConnectorUnavailableErrorDetails _ => null,
+                BetaLegalAttestationRequiredErrorDetails _ => null,
+                BetaBlockNotRemovedErrorDetails _ => null,
+                BetaConnectorRequestApprovedErrorDetails _ => null,
+                BetaBlockNotRecordedErrorDetails _ => null,
+                BetaTagKeyNotListErrorDetails _ => null,
+                BetaInvalidTagValueErrorDetails _ => null,
+                BetaTagKeyArchivedErrorDetails _ => null,
+                BetaTooManyListedTagValuesErrorDetails _ => null,
+                BetaTagValueArchivedErrorDetails _ => null,
+                BetaTagValueNotOnListErrorDetails _ => null,
+                BetaTooManyUnlistedTagValuesErrorDetails _ => null,
+                BetaUnknownTagKeyErrorDetails _ => null,
+                BetaRequestBodyTimeoutErrorDetails _ => null,
+                BetaSettingsDocumentLimitExceededErrorDetails _ => null,
+                BetaSettingsHistoryLimitExceededErrorDetails _ => null,
+                BetaCmekFeatureUnsupportedErrorDetails _ => null,
+                BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => null,
+                BetaRbacGroupOrderLimitExceededErrorDetails _ => null,
+                BetaRbacGroupNotFoundErrorDetails _ => null,
+                BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => null,
+                BetaApiKeyScopeMissingErrorDetails _ => null,
+                BetaClaudeTagWritesNotEnabledErrorDetails _ => null,
+                BetaComplianceConfigurationRestrictedErrorDetails _ => null,
+                BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => null,
+                Environments::BetaEnvironmentNotFoundErrorDetails _ => null,
+                BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => null,
+                BetaSlackChannelSetUpSettingsConflictErrorDetails _ => null,
+                BetaBundleLimitExceededErrorDetails _ => null,
+                BetaCmekNotRuledOutErrorDetails _ => null,
+                BetaCmekOperationUnsupportedErrorDetails _ => null,
+                BetaRemoteSessionsNotEnabledErrorDetails _ => null,
+                BetaBundleAttachmentNotSupportedErrorDetails _ => null,
+                BetaBundleOnCallErrorDetails _ => null,
+                BetaPluginLimitExceededErrorDetails _ => null,
+                BetaPluginNotAvailableErrorDetails _ => null,
+                BetaRepositoryLimitExceededErrorDetails _ => null,
+                BetaRepositoryNotAvailableErrorDetails _ => null,
+                BetaRepositoryReadOnlyErrorDetails _ => null,
+                BetaRepositoryRenamedErrorDetails _ => null,
+                BetaRepositoryWritableErrorDetails _ => null,
+                BetaCredentialAuthRequiredErrorDetails _ => null,
+                BetaCredentialHostNotAllowedErrorDetails _ => null,
+                BetaCredentialHostRestrictedErrorDetails _ => null,
+                BetaCredentialLimitExceededErrorDetails _ => null,
+                BetaCredentialAlreadyExistsErrorDetails x => x.CredentialID,
+                BetaCredentialHostInUseErrorDetails x => x.CredentialID,
+                BetaCredentialReadOnlyErrorDetails _ => null,
+                BetaClaudeTagCredentialsNotEnabledErrorDetails _ => null,
+                BetaDomainLimitExceededErrorDetails _ => null,
+                BetaDomainAlreadyExistsErrorDetails _ => null,
+                BetaDomainReadOnlyErrorDetails _ => null,
+                _ => WrappedJsonSerializer.GetNullableClassProperty<string>(
+                    this.Json,
+                    "credential_id"
                 ),
             };
         }
@@ -2257,7 +2611,52 @@ public record class ErrorDetails : ModelBase
     }
 
     public ErrorDetails(
+        BetaMessages::BetaResumptionRequestChangedErrorDetails value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(
+        BetaMessages::BetaResumptionTokenInvalidErrorDetails value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(
+        BetaMessages::BetaResumptionTokenRequiredErrorDetails value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(
+        BetaMessages::BetaResumptionTokenUnusableErrorDetails value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(
         BetaOrganizationMcpServersDisabledErrorDetails value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(
+        BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails value,
         JsonElement? element = null
     )
     {
@@ -2925,16 +3324,7 @@ public record class ErrorDetails : ModelBase
         this._element = element;
     }
 
-    public ErrorDetails(
-        BetaBundleAttachmentNotSupportedErrorDetails value,
-        JsonElement? element = null
-    )
-    {
-        this.Value = value;
-        this._element = element;
-    }
-
-    public ErrorDetails(BetaBundleOnCallErrorDetails value, JsonElement? element = null)
+    public ErrorDetails(BetaBundleLimitExceededErrorDetails value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -2952,6 +3342,27 @@ public record class ErrorDetails : ModelBase
         this._element = element;
     }
 
+    public ErrorDetails(BetaRemoteSessionsNotEnabledErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(
+        BetaBundleAttachmentNotSupportedErrorDetails value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaBundleOnCallErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
     public ErrorDetails(BetaPluginLimitExceededErrorDetails value, JsonElement? element = null)
     {
         this.Value = value;
@@ -2959,12 +3370,6 @@ public record class ErrorDetails : ModelBase
     }
 
     public ErrorDetails(BetaPluginNotAvailableErrorDetails value, JsonElement? element = null)
-    {
-        this.Value = value;
-        this._element = element;
-    }
-
-    public ErrorDetails(BetaRemoteSessionsNotEnabledErrorDetails value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -2995,6 +3400,75 @@ public record class ErrorDetails : ModelBase
     }
 
     public ErrorDetails(BetaRepositoryWritableErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaCredentialAuthRequiredErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaCredentialHostNotAllowedErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaCredentialHostRestrictedErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaCredentialLimitExceededErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaCredentialAlreadyExistsErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaCredentialHostInUseErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaCredentialReadOnlyErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(
+        BetaClaudeTagCredentialsNotEnabledErrorDetails value,
+        JsonElement? element = null
+    )
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaDomainLimitExceededErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaDomainAlreadyExistsErrorDetails value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public ErrorDetails(BetaDomainReadOnlyErrorDetails value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -5057,6 +5531,98 @@ public record class ErrorDetails : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaMessages::BetaResumptionRequestChangedErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaResumptionRequestChanged(out var value)) {
+    ///     // `value` is of type `BetaMessages::BetaResumptionRequestChangedErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaResumptionRequestChanged(
+        [NotNullWhen(true)] out BetaMessages::BetaResumptionRequestChangedErrorDetails? value
+    )
+    {
+        value = this.Value as BetaMessages::BetaResumptionRequestChangedErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaMessages::BetaResumptionTokenInvalidErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaResumptionTokenInvalid(out var value)) {
+    ///     // `value` is of type `BetaMessages::BetaResumptionTokenInvalidErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaResumptionTokenInvalid(
+        [NotNullWhen(true)] out BetaMessages::BetaResumptionTokenInvalidErrorDetails? value
+    )
+    {
+        value = this.Value as BetaMessages::BetaResumptionTokenInvalidErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaMessages::BetaResumptionTokenRequiredErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaResumptionTokenRequired(out var value)) {
+    ///     // `value` is of type `BetaMessages::BetaResumptionTokenRequiredErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaResumptionTokenRequired(
+        [NotNullWhen(true)] out BetaMessages::BetaResumptionTokenRequiredErrorDetails? value
+    )
+    {
+        value = this.Value as BetaMessages::BetaResumptionTokenRequiredErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaMessages::BetaResumptionTokenUnusableErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaResumptionTokenUnusable(out var value)) {
+    ///     // `value` is of type `BetaMessages::BetaResumptionTokenUnusableErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaResumptionTokenUnusable(
+        [NotNullWhen(true)] out BetaMessages::BetaResumptionTokenUnusableErrorDetails? value
+    )
+    {
+        value = this.Value as BetaMessages::BetaResumptionTokenUnusableErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
     /// type <see cref="BetaOrganizationMcpServersDisabledErrorDetails"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
@@ -5075,6 +5641,29 @@ public record class ErrorDetails : ModelBase
     )
     {
         value = this.Value as BetaOrganizationMcpServersDisabledErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaResumptionTokenCheckUnavailable(out var value)) {
+    ///     // `value` is of type `BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaResumptionTokenCheckUnavailable(
+        [NotNullWhen(true)] out BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails? value
+    )
+    {
+        value = this.Value as BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails;
         return value != null;
     }
 
@@ -7125,45 +7714,24 @@ public record class ErrorDetails : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="BetaBundleAttachmentNotSupportedErrorDetails"/>.
+    /// type <see cref="BetaBundleLimitExceededErrorDetails"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
     ///
     /// <example>
     /// <code>
-    /// if (instance.TryPickBetaBundleAttachmentNotSupported(out var value)) {
-    ///     // `value` is of type `BetaBundleAttachmentNotSupportedErrorDetails`
+    /// if (instance.TryPickBetaBundleLimitExceeded(out var value)) {
+    ///     // `value` is of type `BetaBundleLimitExceededErrorDetails`
     ///     Console.WriteLine(value);
     /// }
     /// </code>
     /// </example>
     /// </summary>
-    public bool TryPickBetaBundleAttachmentNotSupported(
-        [NotNullWhen(true)] out BetaBundleAttachmentNotSupportedErrorDetails? value
+    public bool TryPickBetaBundleLimitExceeded(
+        [NotNullWhen(true)] out BetaBundleLimitExceededErrorDetails? value
     )
     {
-        value = this.Value as BetaBundleAttachmentNotSupportedErrorDetails;
-        return value != null;
-    }
-
-    /// <summary>
-    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="BetaBundleOnCallErrorDetails"/>.
-    ///
-    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
-    ///
-    /// <example>
-    /// <code>
-    /// if (instance.TryPickBetaBundleOnCall(out var value)) {
-    ///     // `value` is of type `BetaBundleOnCallErrorDetails`
-    ///     Console.WriteLine(value);
-    /// }
-    /// </code>
-    /// </example>
-    /// </summary>
-    public bool TryPickBetaBundleOnCall([NotNullWhen(true)] out BetaBundleOnCallErrorDetails? value)
-    {
-        value = this.Value as BetaBundleOnCallErrorDetails;
+        value = this.Value as BetaBundleLimitExceededErrorDetails;
         return value != null;
     }
 
@@ -7215,6 +7783,73 @@ public record class ErrorDetails : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaRemoteSessionsNotEnabledErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaRemoteSessionsNotEnabled(out var value)) {
+    ///     // `value` is of type `BetaRemoteSessionsNotEnabledErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaRemoteSessionsNotEnabled(
+        [NotNullWhen(true)] out BetaRemoteSessionsNotEnabledErrorDetails? value
+    )
+    {
+        value = this.Value as BetaRemoteSessionsNotEnabledErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaBundleAttachmentNotSupportedErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaBundleAttachmentNotSupported(out var value)) {
+    ///     // `value` is of type `BetaBundleAttachmentNotSupportedErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaBundleAttachmentNotSupported(
+        [NotNullWhen(true)] out BetaBundleAttachmentNotSupportedErrorDetails? value
+    )
+    {
+        value = this.Value as BetaBundleAttachmentNotSupportedErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaBundleOnCallErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaBundleOnCall(out var value)) {
+    ///     // `value` is of type `BetaBundleOnCallErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaBundleOnCall([NotNullWhen(true)] out BetaBundleOnCallErrorDetails? value)
+    {
+        value = this.Value as BetaBundleOnCallErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
     /// type <see cref="BetaPluginLimitExceededErrorDetails"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
@@ -7256,29 +7891,6 @@ public record class ErrorDetails : ModelBase
     )
     {
         value = this.Value as BetaPluginNotAvailableErrorDetails;
-        return value != null;
-    }
-
-    /// <summary>
-    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
-    /// type <see cref="BetaRemoteSessionsNotEnabledErrorDetails"/>.
-    ///
-    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
-    ///
-    /// <example>
-    /// <code>
-    /// if (instance.TryPickBetaRemoteSessionsNotEnabled(out var value)) {
-    ///     // `value` is of type `BetaRemoteSessionsNotEnabledErrorDetails`
-    ///     Console.WriteLine(value);
-    /// }
-    /// </code>
-    /// </example>
-    /// </summary>
-    public bool TryPickBetaRemoteSessionsNotEnabled(
-        [NotNullWhen(true)] out BetaRemoteSessionsNotEnabledErrorDetails? value
-    )
-    {
-        value = this.Value as BetaRemoteSessionsNotEnabledErrorDetails;
         return value != null;
     }
 
@@ -7398,6 +8010,259 @@ public record class ErrorDetails : ModelBase
     }
 
     /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaCredentialAuthRequiredErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaCredentialAuthRequired(out var value)) {
+    ///     // `value` is of type `BetaCredentialAuthRequiredErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaCredentialAuthRequired(
+        [NotNullWhen(true)] out BetaCredentialAuthRequiredErrorDetails? value
+    )
+    {
+        value = this.Value as BetaCredentialAuthRequiredErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaCredentialHostNotAllowedErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaCredentialHostNotAllowed(out var value)) {
+    ///     // `value` is of type `BetaCredentialHostNotAllowedErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaCredentialHostNotAllowed(
+        [NotNullWhen(true)] out BetaCredentialHostNotAllowedErrorDetails? value
+    )
+    {
+        value = this.Value as BetaCredentialHostNotAllowedErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaCredentialHostRestrictedErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaCredentialHostRestricted(out var value)) {
+    ///     // `value` is of type `BetaCredentialHostRestrictedErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaCredentialHostRestricted(
+        [NotNullWhen(true)] out BetaCredentialHostRestrictedErrorDetails? value
+    )
+    {
+        value = this.Value as BetaCredentialHostRestrictedErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaCredentialLimitExceededErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaCredentialLimitExceeded(out var value)) {
+    ///     // `value` is of type `BetaCredentialLimitExceededErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaCredentialLimitExceeded(
+        [NotNullWhen(true)] out BetaCredentialLimitExceededErrorDetails? value
+    )
+    {
+        value = this.Value as BetaCredentialLimitExceededErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaCredentialAlreadyExistsErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaCredentialAlreadyExists(out var value)) {
+    ///     // `value` is of type `BetaCredentialAlreadyExistsErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaCredentialAlreadyExists(
+        [NotNullWhen(true)] out BetaCredentialAlreadyExistsErrorDetails? value
+    )
+    {
+        value = this.Value as BetaCredentialAlreadyExistsErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaCredentialHostInUseErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaCredentialHostInUse(out var value)) {
+    ///     // `value` is of type `BetaCredentialHostInUseErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaCredentialHostInUse(
+        [NotNullWhen(true)] out BetaCredentialHostInUseErrorDetails? value
+    )
+    {
+        value = this.Value as BetaCredentialHostInUseErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaCredentialReadOnlyErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaCredentialReadOnly(out var value)) {
+    ///     // `value` is of type `BetaCredentialReadOnlyErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaCredentialReadOnly(
+        [NotNullWhen(true)] out BetaCredentialReadOnlyErrorDetails? value
+    )
+    {
+        value = this.Value as BetaCredentialReadOnlyErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaClaudeTagCredentialsNotEnabledErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaClaudeTagCredentialsNotEnabled(out var value)) {
+    ///     // `value` is of type `BetaClaudeTagCredentialsNotEnabledErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaClaudeTagCredentialsNotEnabled(
+        [NotNullWhen(true)] out BetaClaudeTagCredentialsNotEnabledErrorDetails? value
+    )
+    {
+        value = this.Value as BetaClaudeTagCredentialsNotEnabledErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaDomainLimitExceededErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaDomainLimitExceeded(out var value)) {
+    ///     // `value` is of type `BetaDomainLimitExceededErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaDomainLimitExceeded(
+        [NotNullWhen(true)] out BetaDomainLimitExceededErrorDetails? value
+    )
+    {
+        value = this.Value as BetaDomainLimitExceededErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaDomainAlreadyExistsErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaDomainAlreadyExists(out var value)) {
+    ///     // `value` is of type `BetaDomainAlreadyExistsErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaDomainAlreadyExists(
+        [NotNullWhen(true)] out BetaDomainAlreadyExistsErrorDetails? value
+    )
+    {
+        value = this.Value as BetaDomainAlreadyExistsErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="BetaDomainReadOnlyErrorDetails"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickBetaDomainReadOnly(out var value)) {
+    ///     // `value` is of type `BetaDomainReadOnlyErrorDetails`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickBetaDomainReadOnly(
+        [NotNullWhen(true)] out BetaDomainReadOnlyErrorDetails? value
+    )
+    {
+        value = this.Value as BetaDomainReadOnlyErrorDetails;
+        return value != null;
+    }
+
+    /// <summary>
     /// Calls the function parameter corresponding to the variant the instance was constructed with.
     ///
     /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
@@ -7501,7 +8366,12 @@ public record class ErrorDetails : ModelBase
     ///     (ScanFailedErrorDetails value) =&gt; {...},
     ///     (ScanPendingErrorDetails value) =&gt; {...},
     ///     (BetaMcpServerNameInvalidErrorDetails value) =&gt; {...},
+    ///     (BetaMessages::BetaResumptionRequestChangedErrorDetails value) =&gt; {...},
+    ///     (BetaMessages::BetaResumptionTokenInvalidErrorDetails value) =&gt; {...},
+    ///     (BetaMessages::BetaResumptionTokenRequiredErrorDetails value) =&gt; {...},
+    ///     (BetaMessages::BetaResumptionTokenUnusableErrorDetails value) =&gt; {...},
     ///     (BetaOrganizationMcpServersDisabledErrorDetails value) =&gt; {...},
+    ///     (BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails value) =&gt; {...},
     ///     (Environments::BetaEnvironmentCreateDisabledErrorDetails value) =&gt; {...},
     ///     (Environments::BetaEnvironmentArchivedErrorDetails value) =&gt; {...},
     ///     (Environments::BetaInvalidConfigTypeChangeErrorDetails value) =&gt; {...},
@@ -7591,18 +8461,30 @@ public record class ErrorDetails : ModelBase
     ///     (Environments::BetaEnvironmentNotFoundErrorDetails value) =&gt; {...},
     ///     (BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails value) =&gt; {...},
     ///     (BetaSlackChannelSetUpSettingsConflictErrorDetails value) =&gt; {...},
-    ///     (BetaBundleAttachmentNotSupportedErrorDetails value) =&gt; {...},
-    ///     (BetaBundleOnCallErrorDetails value) =&gt; {...},
+    ///     (BetaBundleLimitExceededErrorDetails value) =&gt; {...},
     ///     (BetaCmekNotRuledOutErrorDetails value) =&gt; {...},
     ///     (BetaCmekOperationUnsupportedErrorDetails value) =&gt; {...},
+    ///     (BetaRemoteSessionsNotEnabledErrorDetails value) =&gt; {...},
+    ///     (BetaBundleAttachmentNotSupportedErrorDetails value) =&gt; {...},
+    ///     (BetaBundleOnCallErrorDetails value) =&gt; {...},
     ///     (BetaPluginLimitExceededErrorDetails value) =&gt; {...},
     ///     (BetaPluginNotAvailableErrorDetails value) =&gt; {...},
-    ///     (BetaRemoteSessionsNotEnabledErrorDetails value) =&gt; {...},
     ///     (BetaRepositoryLimitExceededErrorDetails value) =&gt; {...},
     ///     (BetaRepositoryNotAvailableErrorDetails value) =&gt; {...},
     ///     (BetaRepositoryReadOnlyErrorDetails value) =&gt; {...},
     ///     (BetaRepositoryRenamedErrorDetails value) =&gt; {...},
-    ///     (BetaRepositoryWritableErrorDetails value) =&gt; {...}
+    ///     (BetaRepositoryWritableErrorDetails value) =&gt; {...},
+    ///     (BetaCredentialAuthRequiredErrorDetails value) =&gt; {...},
+    ///     (BetaCredentialHostNotAllowedErrorDetails value) =&gt; {...},
+    ///     (BetaCredentialHostRestrictedErrorDetails value) =&gt; {...},
+    ///     (BetaCredentialLimitExceededErrorDetails value) =&gt; {...},
+    ///     (BetaCredentialAlreadyExistsErrorDetails value) =&gt; {...},
+    ///     (BetaCredentialHostInUseErrorDetails value) =&gt; {...},
+    ///     (BetaCredentialReadOnlyErrorDetails value) =&gt; {...},
+    ///     (BetaClaudeTagCredentialsNotEnabledErrorDetails value) =&gt; {...},
+    ///     (BetaDomainLimitExceededErrorDetails value) =&gt; {...},
+    ///     (BetaDomainAlreadyExistsErrorDetails value) =&gt; {...},
+    ///     (BetaDomainReadOnlyErrorDetails value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -7698,7 +8580,12 @@ public record class ErrorDetails : ModelBase
         Action<ScanFailedErrorDetails> scanFailed,
         Action<ScanPendingErrorDetails> scanPending,
         Action<BetaMcpServerNameInvalidErrorDetails> betaMcpServerNameInvalid,
+        Action<BetaMessages::BetaResumptionRequestChangedErrorDetails> betaResumptionRequestChanged,
+        Action<BetaMessages::BetaResumptionTokenInvalidErrorDetails> betaResumptionTokenInvalid,
+        Action<BetaMessages::BetaResumptionTokenRequiredErrorDetails> betaResumptionTokenRequired,
+        Action<BetaMessages::BetaResumptionTokenUnusableErrorDetails> betaResumptionTokenUnusable,
         Action<BetaOrganizationMcpServersDisabledErrorDetails> betaOrganizationMcpServersDisabled,
+        Action<BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails> betaResumptionTokenCheckUnavailable,
         Action<Environments::BetaEnvironmentCreateDisabledErrorDetails> betaEnvironmentCreateDisabled,
         Action<Environments::BetaEnvironmentArchivedErrorDetails> betaEnvironmentArchived,
         Action<Environments::BetaInvalidConfigTypeChangeErrorDetails> betaInvalidConfigTypeChange,
@@ -7788,18 +8675,30 @@ public record class ErrorDetails : ModelBase
         Action<Environments::BetaEnvironmentNotFoundErrorDetails> betaEnvironmentNotFound,
         Action<BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails> betaSlackChannelSetUpEnvironmentNotFound,
         Action<BetaSlackChannelSetUpSettingsConflictErrorDetails> betaSlackChannelSetUpSettingsConflict,
-        Action<BetaBundleAttachmentNotSupportedErrorDetails> betaBundleAttachmentNotSupported,
-        Action<BetaBundleOnCallErrorDetails> betaBundleOnCall,
+        Action<BetaBundleLimitExceededErrorDetails> betaBundleLimitExceeded,
         Action<BetaCmekNotRuledOutErrorDetails> betaCmekNotRuledOut,
         Action<BetaCmekOperationUnsupportedErrorDetails> betaCmekOperationUnsupported,
+        Action<BetaRemoteSessionsNotEnabledErrorDetails> betaRemoteSessionsNotEnabled,
+        Action<BetaBundleAttachmentNotSupportedErrorDetails> betaBundleAttachmentNotSupported,
+        Action<BetaBundleOnCallErrorDetails> betaBundleOnCall,
         Action<BetaPluginLimitExceededErrorDetails> betaPluginLimitExceeded,
         Action<BetaPluginNotAvailableErrorDetails> betaPluginNotAvailable,
-        Action<BetaRemoteSessionsNotEnabledErrorDetails> betaRemoteSessionsNotEnabled,
         Action<BetaRepositoryLimitExceededErrorDetails> betaRepositoryLimitExceeded,
         Action<BetaRepositoryNotAvailableErrorDetails> betaRepositoryNotAvailable,
         Action<BetaRepositoryReadOnlyErrorDetails> betaRepositoryReadOnly,
         Action<BetaRepositoryRenamedErrorDetails> betaRepositoryRenamed,
-        Action<BetaRepositoryWritableErrorDetails> betaRepositoryWritable
+        Action<BetaRepositoryWritableErrorDetails> betaRepositoryWritable,
+        Action<BetaCredentialAuthRequiredErrorDetails> betaCredentialAuthRequired,
+        Action<BetaCredentialHostNotAllowedErrorDetails> betaCredentialHostNotAllowed,
+        Action<BetaCredentialHostRestrictedErrorDetails> betaCredentialHostRestricted,
+        Action<BetaCredentialLimitExceededErrorDetails> betaCredentialLimitExceeded,
+        Action<BetaCredentialAlreadyExistsErrorDetails> betaCredentialAlreadyExists,
+        Action<BetaCredentialHostInUseErrorDetails> betaCredentialHostInUse,
+        Action<BetaCredentialReadOnlyErrorDetails> betaCredentialReadOnly,
+        Action<BetaClaudeTagCredentialsNotEnabledErrorDetails> betaClaudeTagCredentialsNotEnabled,
+        Action<BetaDomainLimitExceededErrorDetails> betaDomainLimitExceeded,
+        Action<BetaDomainAlreadyExistsErrorDetails> betaDomainAlreadyExists,
+        Action<BetaDomainReadOnlyErrorDetails> betaDomainReadOnly
     )
     {
         switch (this.Value)
@@ -8074,8 +8973,23 @@ public record class ErrorDetails : ModelBase
             case BetaMcpServerNameInvalidErrorDetails value:
                 betaMcpServerNameInvalid(value);
                 break;
+            case BetaMessages::BetaResumptionRequestChangedErrorDetails value:
+                betaResumptionRequestChanged(value);
+                break;
+            case BetaMessages::BetaResumptionTokenInvalidErrorDetails value:
+                betaResumptionTokenInvalid(value);
+                break;
+            case BetaMessages::BetaResumptionTokenRequiredErrorDetails value:
+                betaResumptionTokenRequired(value);
+                break;
+            case BetaMessages::BetaResumptionTokenUnusableErrorDetails value:
+                betaResumptionTokenUnusable(value);
+                break;
             case BetaOrganizationMcpServersDisabledErrorDetails value:
                 betaOrganizationMcpServersDisabled(value);
+                break;
+            case BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails value:
+                betaResumptionTokenCheckUnavailable(value);
                 break;
             case Environments::BetaEnvironmentCreateDisabledErrorDetails value:
                 betaEnvironmentCreateDisabled(value);
@@ -8344,11 +9258,8 @@ public record class ErrorDetails : ModelBase
             case BetaSlackChannelSetUpSettingsConflictErrorDetails value:
                 betaSlackChannelSetUpSettingsConflict(value);
                 break;
-            case BetaBundleAttachmentNotSupportedErrorDetails value:
-                betaBundleAttachmentNotSupported(value);
-                break;
-            case BetaBundleOnCallErrorDetails value:
-                betaBundleOnCall(value);
+            case BetaBundleLimitExceededErrorDetails value:
+                betaBundleLimitExceeded(value);
                 break;
             case BetaCmekNotRuledOutErrorDetails value:
                 betaCmekNotRuledOut(value);
@@ -8356,14 +9267,20 @@ public record class ErrorDetails : ModelBase
             case BetaCmekOperationUnsupportedErrorDetails value:
                 betaCmekOperationUnsupported(value);
                 break;
+            case BetaRemoteSessionsNotEnabledErrorDetails value:
+                betaRemoteSessionsNotEnabled(value);
+                break;
+            case BetaBundleAttachmentNotSupportedErrorDetails value:
+                betaBundleAttachmentNotSupported(value);
+                break;
+            case BetaBundleOnCallErrorDetails value:
+                betaBundleOnCall(value);
+                break;
             case BetaPluginLimitExceededErrorDetails value:
                 betaPluginLimitExceeded(value);
                 break;
             case BetaPluginNotAvailableErrorDetails value:
                 betaPluginNotAvailable(value);
-                break;
-            case BetaRemoteSessionsNotEnabledErrorDetails value:
-                betaRemoteSessionsNotEnabled(value);
                 break;
             case BetaRepositoryLimitExceededErrorDetails value:
                 betaRepositoryLimitExceeded(value);
@@ -8379,6 +9296,39 @@ public record class ErrorDetails : ModelBase
                 break;
             case BetaRepositoryWritableErrorDetails value:
                 betaRepositoryWritable(value);
+                break;
+            case BetaCredentialAuthRequiredErrorDetails value:
+                betaCredentialAuthRequired(value);
+                break;
+            case BetaCredentialHostNotAllowedErrorDetails value:
+                betaCredentialHostNotAllowed(value);
+                break;
+            case BetaCredentialHostRestrictedErrorDetails value:
+                betaCredentialHostRestricted(value);
+                break;
+            case BetaCredentialLimitExceededErrorDetails value:
+                betaCredentialLimitExceeded(value);
+                break;
+            case BetaCredentialAlreadyExistsErrorDetails value:
+                betaCredentialAlreadyExists(value);
+                break;
+            case BetaCredentialHostInUseErrorDetails value:
+                betaCredentialHostInUse(value);
+                break;
+            case BetaCredentialReadOnlyErrorDetails value:
+                betaCredentialReadOnly(value);
+                break;
+            case BetaClaudeTagCredentialsNotEnabledErrorDetails value:
+                betaClaudeTagCredentialsNotEnabled(value);
+                break;
+            case BetaDomainLimitExceededErrorDetails value:
+                betaDomainLimitExceeded(value);
+                break;
+            case BetaDomainAlreadyExistsErrorDetails value:
+                betaDomainAlreadyExists(value);
+                break;
+            case BetaDomainReadOnlyErrorDetails value:
+                betaDomainReadOnly(value);
                 break;
             default:
                 throw new AnthropicInvalidDataException(
@@ -8492,7 +9442,12 @@ public record class ErrorDetails : ModelBase
     ///     (ScanFailedErrorDetails value) =&gt; {...},
     ///     (ScanPendingErrorDetails value) =&gt; {...},
     ///     (BetaMcpServerNameInvalidErrorDetails value) =&gt; {...},
+    ///     (BetaMessages::BetaResumptionRequestChangedErrorDetails value) =&gt; {...},
+    ///     (BetaMessages::BetaResumptionTokenInvalidErrorDetails value) =&gt; {...},
+    ///     (BetaMessages::BetaResumptionTokenRequiredErrorDetails value) =&gt; {...},
+    ///     (BetaMessages::BetaResumptionTokenUnusableErrorDetails value) =&gt; {...},
     ///     (BetaOrganizationMcpServersDisabledErrorDetails value) =&gt; {...},
+    ///     (BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails value) =&gt; {...},
     ///     (Environments::BetaEnvironmentCreateDisabledErrorDetails value) =&gt; {...},
     ///     (Environments::BetaEnvironmentArchivedErrorDetails value) =&gt; {...},
     ///     (Environments::BetaInvalidConfigTypeChangeErrorDetails value) =&gt; {...},
@@ -8582,18 +9537,30 @@ public record class ErrorDetails : ModelBase
     ///     (Environments::BetaEnvironmentNotFoundErrorDetails value) =&gt; {...},
     ///     (BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails value) =&gt; {...},
     ///     (BetaSlackChannelSetUpSettingsConflictErrorDetails value) =&gt; {...},
-    ///     (BetaBundleAttachmentNotSupportedErrorDetails value) =&gt; {...},
-    ///     (BetaBundleOnCallErrorDetails value) =&gt; {...},
+    ///     (BetaBundleLimitExceededErrorDetails value) =&gt; {...},
     ///     (BetaCmekNotRuledOutErrorDetails value) =&gt; {...},
     ///     (BetaCmekOperationUnsupportedErrorDetails value) =&gt; {...},
+    ///     (BetaRemoteSessionsNotEnabledErrorDetails value) =&gt; {...},
+    ///     (BetaBundleAttachmentNotSupportedErrorDetails value) =&gt; {...},
+    ///     (BetaBundleOnCallErrorDetails value) =&gt; {...},
     ///     (BetaPluginLimitExceededErrorDetails value) =&gt; {...},
     ///     (BetaPluginNotAvailableErrorDetails value) =&gt; {...},
-    ///     (BetaRemoteSessionsNotEnabledErrorDetails value) =&gt; {...},
     ///     (BetaRepositoryLimitExceededErrorDetails value) =&gt; {...},
     ///     (BetaRepositoryNotAvailableErrorDetails value) =&gt; {...},
     ///     (BetaRepositoryReadOnlyErrorDetails value) =&gt; {...},
     ///     (BetaRepositoryRenamedErrorDetails value) =&gt; {...},
-    ///     (BetaRepositoryWritableErrorDetails value) =&gt; {...}
+    ///     (BetaRepositoryWritableErrorDetails value) =&gt; {...},
+    ///     (BetaCredentialAuthRequiredErrorDetails value) =&gt; {...},
+    ///     (BetaCredentialHostNotAllowedErrorDetails value) =&gt; {...},
+    ///     (BetaCredentialHostRestrictedErrorDetails value) =&gt; {...},
+    ///     (BetaCredentialLimitExceededErrorDetails value) =&gt; {...},
+    ///     (BetaCredentialAlreadyExistsErrorDetails value) =&gt; {...},
+    ///     (BetaCredentialHostInUseErrorDetails value) =&gt; {...},
+    ///     (BetaCredentialReadOnlyErrorDetails value) =&gt; {...},
+    ///     (BetaClaudeTagCredentialsNotEnabledErrorDetails value) =&gt; {...},
+    ///     (BetaDomainLimitExceededErrorDetails value) =&gt; {...},
+    ///     (BetaDomainAlreadyExistsErrorDetails value) =&gt; {...},
+    ///     (BetaDomainReadOnlyErrorDetails value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -8704,7 +9671,18 @@ public record class ErrorDetails : ModelBase
         Func<ScanFailedErrorDetails, T> scanFailed,
         Func<ScanPendingErrorDetails, T> scanPending,
         Func<BetaMcpServerNameInvalidErrorDetails, T> betaMcpServerNameInvalid,
+        Func<
+            BetaMessages::BetaResumptionRequestChangedErrorDetails,
+            T
+        > betaResumptionRequestChanged,
+        Func<BetaMessages::BetaResumptionTokenInvalidErrorDetails, T> betaResumptionTokenInvalid,
+        Func<BetaMessages::BetaResumptionTokenRequiredErrorDetails, T> betaResumptionTokenRequired,
+        Func<BetaMessages::BetaResumptionTokenUnusableErrorDetails, T> betaResumptionTokenUnusable,
         Func<BetaOrganizationMcpServersDisabledErrorDetails, T> betaOrganizationMcpServersDisabled,
+        Func<
+            BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails,
+            T
+        > betaResumptionTokenCheckUnavailable,
         Func<
             Environments::BetaEnvironmentCreateDisabledErrorDetails,
             T
@@ -8839,18 +9817,30 @@ public record class ErrorDetails : ModelBase
             BetaSlackChannelSetUpSettingsConflictErrorDetails,
             T
         > betaSlackChannelSetUpSettingsConflict,
-        Func<BetaBundleAttachmentNotSupportedErrorDetails, T> betaBundleAttachmentNotSupported,
-        Func<BetaBundleOnCallErrorDetails, T> betaBundleOnCall,
+        Func<BetaBundleLimitExceededErrorDetails, T> betaBundleLimitExceeded,
         Func<BetaCmekNotRuledOutErrorDetails, T> betaCmekNotRuledOut,
         Func<BetaCmekOperationUnsupportedErrorDetails, T> betaCmekOperationUnsupported,
+        Func<BetaRemoteSessionsNotEnabledErrorDetails, T> betaRemoteSessionsNotEnabled,
+        Func<BetaBundleAttachmentNotSupportedErrorDetails, T> betaBundleAttachmentNotSupported,
+        Func<BetaBundleOnCallErrorDetails, T> betaBundleOnCall,
         Func<BetaPluginLimitExceededErrorDetails, T> betaPluginLimitExceeded,
         Func<BetaPluginNotAvailableErrorDetails, T> betaPluginNotAvailable,
-        Func<BetaRemoteSessionsNotEnabledErrorDetails, T> betaRemoteSessionsNotEnabled,
         Func<BetaRepositoryLimitExceededErrorDetails, T> betaRepositoryLimitExceeded,
         Func<BetaRepositoryNotAvailableErrorDetails, T> betaRepositoryNotAvailable,
         Func<BetaRepositoryReadOnlyErrorDetails, T> betaRepositoryReadOnly,
         Func<BetaRepositoryRenamedErrorDetails, T> betaRepositoryRenamed,
-        Func<BetaRepositoryWritableErrorDetails, T> betaRepositoryWritable
+        Func<BetaRepositoryWritableErrorDetails, T> betaRepositoryWritable,
+        Func<BetaCredentialAuthRequiredErrorDetails, T> betaCredentialAuthRequired,
+        Func<BetaCredentialHostNotAllowedErrorDetails, T> betaCredentialHostNotAllowed,
+        Func<BetaCredentialHostRestrictedErrorDetails, T> betaCredentialHostRestricted,
+        Func<BetaCredentialLimitExceededErrorDetails, T> betaCredentialLimitExceeded,
+        Func<BetaCredentialAlreadyExistsErrorDetails, T> betaCredentialAlreadyExists,
+        Func<BetaCredentialHostInUseErrorDetails, T> betaCredentialHostInUse,
+        Func<BetaCredentialReadOnlyErrorDetails, T> betaCredentialReadOnly,
+        Func<BetaClaudeTagCredentialsNotEnabledErrorDetails, T> betaClaudeTagCredentialsNotEnabled,
+        Func<BetaDomainLimitExceededErrorDetails, T> betaDomainLimitExceeded,
+        Func<BetaDomainAlreadyExistsErrorDetails, T> betaDomainAlreadyExists,
+        Func<BetaDomainReadOnlyErrorDetails, T> betaDomainReadOnly
     )
     {
         return this.Value switch
@@ -8975,8 +9965,18 @@ public record class ErrorDetails : ModelBase
             ScanFailedErrorDetails value => scanFailed(value),
             ScanPendingErrorDetails value => scanPending(value),
             BetaMcpServerNameInvalidErrorDetails value => betaMcpServerNameInvalid(value),
+            BetaMessages::BetaResumptionRequestChangedErrorDetails value =>
+                betaResumptionRequestChanged(value),
+            BetaMessages::BetaResumptionTokenInvalidErrorDetails value =>
+                betaResumptionTokenInvalid(value),
+            BetaMessages::BetaResumptionTokenRequiredErrorDetails value =>
+                betaResumptionTokenRequired(value),
+            BetaMessages::BetaResumptionTokenUnusableErrorDetails value =>
+                betaResumptionTokenUnusable(value),
             BetaOrganizationMcpServersDisabledErrorDetails value =>
                 betaOrganizationMcpServersDisabled(value),
+            BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails value =>
+                betaResumptionTokenCheckUnavailable(value),
             Environments::BetaEnvironmentCreateDisabledErrorDetails value =>
                 betaEnvironmentCreateDisabled(value),
             Environments::BetaEnvironmentArchivedErrorDetails value => betaEnvironmentArchived(
@@ -9116,20 +10116,33 @@ public record class ErrorDetails : ModelBase
                 betaSlackChannelSetUpEnvironmentNotFound(value),
             BetaSlackChannelSetUpSettingsConflictErrorDetails value =>
                 betaSlackChannelSetUpSettingsConflict(value),
+            BetaBundleLimitExceededErrorDetails value => betaBundleLimitExceeded(value),
+            BetaCmekNotRuledOutErrorDetails value => betaCmekNotRuledOut(value),
+            BetaCmekOperationUnsupportedErrorDetails value => betaCmekOperationUnsupported(value),
+            BetaRemoteSessionsNotEnabledErrorDetails value => betaRemoteSessionsNotEnabled(value),
             BetaBundleAttachmentNotSupportedErrorDetails value => betaBundleAttachmentNotSupported(
                 value
             ),
             BetaBundleOnCallErrorDetails value => betaBundleOnCall(value),
-            BetaCmekNotRuledOutErrorDetails value => betaCmekNotRuledOut(value),
-            BetaCmekOperationUnsupportedErrorDetails value => betaCmekOperationUnsupported(value),
             BetaPluginLimitExceededErrorDetails value => betaPluginLimitExceeded(value),
             BetaPluginNotAvailableErrorDetails value => betaPluginNotAvailable(value),
-            BetaRemoteSessionsNotEnabledErrorDetails value => betaRemoteSessionsNotEnabled(value),
             BetaRepositoryLimitExceededErrorDetails value => betaRepositoryLimitExceeded(value),
             BetaRepositoryNotAvailableErrorDetails value => betaRepositoryNotAvailable(value),
             BetaRepositoryReadOnlyErrorDetails value => betaRepositoryReadOnly(value),
             BetaRepositoryRenamedErrorDetails value => betaRepositoryRenamed(value),
             BetaRepositoryWritableErrorDetails value => betaRepositoryWritable(value),
+            BetaCredentialAuthRequiredErrorDetails value => betaCredentialAuthRequired(value),
+            BetaCredentialHostNotAllowedErrorDetails value => betaCredentialHostNotAllowed(value),
+            BetaCredentialHostRestrictedErrorDetails value => betaCredentialHostRestricted(value),
+            BetaCredentialLimitExceededErrorDetails value => betaCredentialLimitExceeded(value),
+            BetaCredentialAlreadyExistsErrorDetails value => betaCredentialAlreadyExists(value),
+            BetaCredentialHostInUseErrorDetails value => betaCredentialHostInUse(value),
+            BetaCredentialReadOnlyErrorDetails value => betaCredentialReadOnly(value),
+            BetaClaudeTagCredentialsNotEnabledErrorDetails value =>
+                betaClaudeTagCredentialsNotEnabled(value),
+            BetaDomainLimitExceededErrorDetails value => betaDomainLimitExceeded(value),
+            BetaDomainAlreadyExistsErrorDetails value => betaDomainAlreadyExists(value),
+            BetaDomainReadOnlyErrorDetails value => betaDomainReadOnly(value),
             _ => throw new AnthropicInvalidDataException(
                 "Data did not match any variant of ErrorDetails"
             ),
@@ -9427,7 +10440,27 @@ public record class ErrorDetails : ModelBase
         new(value);
 
     public static implicit operator ErrorDetails(
+        BetaMessages::BetaResumptionRequestChangedErrorDetails value
+    ) => new(value);
+
+    public static implicit operator ErrorDetails(
+        BetaMessages::BetaResumptionTokenInvalidErrorDetails value
+    ) => new(value);
+
+    public static implicit operator ErrorDetails(
+        BetaMessages::BetaResumptionTokenRequiredErrorDetails value
+    ) => new(value);
+
+    public static implicit operator ErrorDetails(
+        BetaMessages::BetaResumptionTokenUnusableErrorDetails value
+    ) => new(value);
+
+    public static implicit operator ErrorDetails(
         BetaOrganizationMcpServersDisabledErrorDetails value
+    ) => new(value);
+
+    public static implicit operator ErrorDetails(
+        BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails value
     ) => new(value);
 
     public static implicit operator ErrorDetails(
@@ -9729,11 +10762,8 @@ public record class ErrorDetails : ModelBase
         BetaSlackChannelSetUpSettingsConflictErrorDetails value
     ) => new(value);
 
-    public static implicit operator ErrorDetails(
-        BetaBundleAttachmentNotSupportedErrorDetails value
-    ) => new(value);
-
-    public static implicit operator ErrorDetails(BetaBundleOnCallErrorDetails value) => new(value);
+    public static implicit operator ErrorDetails(BetaBundleLimitExceededErrorDetails value) =>
+        new(value);
 
     public static implicit operator ErrorDetails(BetaCmekNotRuledOutErrorDetails value) =>
         new(value);
@@ -9741,13 +10771,19 @@ public record class ErrorDetails : ModelBase
     public static implicit operator ErrorDetails(BetaCmekOperationUnsupportedErrorDetails value) =>
         new(value);
 
+    public static implicit operator ErrorDetails(BetaRemoteSessionsNotEnabledErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(
+        BetaBundleAttachmentNotSupportedErrorDetails value
+    ) => new(value);
+
+    public static implicit operator ErrorDetails(BetaBundleOnCallErrorDetails value) => new(value);
+
     public static implicit operator ErrorDetails(BetaPluginLimitExceededErrorDetails value) =>
         new(value);
 
     public static implicit operator ErrorDetails(BetaPluginNotAvailableErrorDetails value) =>
-        new(value);
-
-    public static implicit operator ErrorDetails(BetaRemoteSessionsNotEnabledErrorDetails value) =>
         new(value);
 
     public static implicit operator ErrorDetails(BetaRepositoryLimitExceededErrorDetails value) =>
@@ -9763,6 +10799,40 @@ public record class ErrorDetails : ModelBase
         new(value);
 
     public static implicit operator ErrorDetails(BetaRepositoryWritableErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(BetaCredentialAuthRequiredErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(BetaCredentialHostNotAllowedErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(BetaCredentialHostRestrictedErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(BetaCredentialLimitExceededErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(BetaCredentialAlreadyExistsErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(BetaCredentialHostInUseErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(BetaCredentialReadOnlyErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(
+        BetaClaudeTagCredentialsNotEnabledErrorDetails value
+    ) => new(value);
+
+    public static implicit operator ErrorDetails(BetaDomainLimitExceededErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(BetaDomainAlreadyExistsErrorDetails value) =>
+        new(value);
+
+    public static implicit operator ErrorDetails(BetaDomainReadOnlyErrorDetails value) =>
         new(value);
 
     /// <summary>
@@ -9876,7 +10946,12 @@ public record class ErrorDetails : ModelBase
             (scanFailed) => scanFailed.Validate(),
             (scanPending) => scanPending.Validate(),
             (betaMcpServerNameInvalid) => betaMcpServerNameInvalid.Validate(),
+            (betaResumptionRequestChanged) => betaResumptionRequestChanged.Validate(),
+            (betaResumptionTokenInvalid) => betaResumptionTokenInvalid.Validate(),
+            (betaResumptionTokenRequired) => betaResumptionTokenRequired.Validate(),
+            (betaResumptionTokenUnusable) => betaResumptionTokenUnusable.Validate(),
             (betaOrganizationMcpServersDisabled) => betaOrganizationMcpServersDisabled.Validate(),
+            (betaResumptionTokenCheckUnavailable) => betaResumptionTokenCheckUnavailable.Validate(),
             (betaEnvironmentCreateDisabled) => betaEnvironmentCreateDisabled.Validate(),
             (betaEnvironmentArchived) => betaEnvironmentArchived.Validate(),
             (betaInvalidConfigTypeChange) => betaInvalidConfigTypeChange.Validate(),
@@ -9977,18 +11052,30 @@ public record class ErrorDetails : ModelBase
                 betaSlackChannelSetUpEnvironmentNotFound.Validate(),
             (betaSlackChannelSetUpSettingsConflict) =>
                 betaSlackChannelSetUpSettingsConflict.Validate(),
-            (betaBundleAttachmentNotSupported) => betaBundleAttachmentNotSupported.Validate(),
-            (betaBundleOnCall) => betaBundleOnCall.Validate(),
+            (betaBundleLimitExceeded) => betaBundleLimitExceeded.Validate(),
             (betaCmekNotRuledOut) => betaCmekNotRuledOut.Validate(),
             (betaCmekOperationUnsupported) => betaCmekOperationUnsupported.Validate(),
+            (betaRemoteSessionsNotEnabled) => betaRemoteSessionsNotEnabled.Validate(),
+            (betaBundleAttachmentNotSupported) => betaBundleAttachmentNotSupported.Validate(),
+            (betaBundleOnCall) => betaBundleOnCall.Validate(),
             (betaPluginLimitExceeded) => betaPluginLimitExceeded.Validate(),
             (betaPluginNotAvailable) => betaPluginNotAvailable.Validate(),
-            (betaRemoteSessionsNotEnabled) => betaRemoteSessionsNotEnabled.Validate(),
             (betaRepositoryLimitExceeded) => betaRepositoryLimitExceeded.Validate(),
             (betaRepositoryNotAvailable) => betaRepositoryNotAvailable.Validate(),
             (betaRepositoryReadOnly) => betaRepositoryReadOnly.Validate(),
             (betaRepositoryRenamed) => betaRepositoryRenamed.Validate(),
-            (betaRepositoryWritable) => betaRepositoryWritable.Validate()
+            (betaRepositoryWritable) => betaRepositoryWritable.Validate(),
+            (betaCredentialAuthRequired) => betaCredentialAuthRequired.Validate(),
+            (betaCredentialHostNotAllowed) => betaCredentialHostNotAllowed.Validate(),
+            (betaCredentialHostRestricted) => betaCredentialHostRestricted.Validate(),
+            (betaCredentialLimitExceeded) => betaCredentialLimitExceeded.Validate(),
+            (betaCredentialAlreadyExists) => betaCredentialAlreadyExists.Validate(),
+            (betaCredentialHostInUse) => betaCredentialHostInUse.Validate(),
+            (betaCredentialReadOnly) => betaCredentialReadOnly.Validate(),
+            (betaClaudeTagCredentialsNotEnabled) => betaClaudeTagCredentialsNotEnabled.Validate(),
+            (betaDomainLimitExceeded) => betaDomainLimitExceeded.Validate(),
+            (betaDomainAlreadyExists) => betaDomainAlreadyExists.Validate(),
+            (betaDomainReadOnly) => betaDomainReadOnly.Validate()
         );
     }
 
@@ -10107,108 +11194,125 @@ public record class ErrorDetails : ModelBase
             ScanFailedErrorDetails _ => 87,
             ScanPendingErrorDetails _ => 88,
             BetaMcpServerNameInvalidErrorDetails _ => 89,
-            BetaOrganizationMcpServersDisabledErrorDetails _ => 90,
-            Environments::BetaEnvironmentCreateDisabledErrorDetails _ => 91,
-            Environments::BetaEnvironmentArchivedErrorDetails _ => 92,
-            Environments::BetaInvalidConfigTypeChangeErrorDetails _ => 93,
-            Environments::BetaEnvironmentUpdateDisabledErrorDetails _ => 94,
-            BetaHeartbeatPreconditionFailedErrorDetails _ => 95,
-            Environments::BetaInvalidMetadataErrorDetails _ => 96,
-            BetaAuthorizationCheckUnavailableErrorDetails _ => 97,
-            BetaEligibilityListNotFoundErrorDetails _ => 98,
-            BetaEligibilityListFileRetiredErrorDetails _ => 99,
-            BetaGrantRequiredErrorDetails _ => 100,
-            BetaOrganizationNotEligibleErrorDetails _ => 101,
-            BetaProviderNotAllowedErrorDetails _ => 102,
-            BetaUnsupportedRegionErrorDetails _ => 103,
-            BetaStorageAlreadyRegisteredErrorDetails _ => 104,
-            BetaInvalidStorageArnErrorDetails _ => 105,
-            BetaExternalStorageInUseErrorDetails _ => 106,
-            BetaExternalStorageInWorkspacePolicyErrorDetails _ => 107,
-            BetaStorageVerificationFailedErrorDetails _ => 108,
-            BetaExternalKeyNotFoundErrorDetails _ => 109,
-            BetaExternalKeyProviderMismatchErrorDetails _ => 110,
-            BetaGcpProjectNotVerifiedErrorDetails _ => 111,
-            BetaRegionNotSupportedErrorDetails _ => 112,
-            BetaStorageNotApprovedErrorDetails _ => 113,
-            BetaGcpProjectControlledByAnotherOrganizationErrorDetails _ => 114,
-            BetaStorageInUseErrorDetails _ => 115,
-            BetaCannotSignOutPrimaryOwnerErrorDetails _ => 116,
-            BetaCannotSignOutSelfErrorDetails _ => 117,
-            BetaOrganizationNotEnrolledInBetaErrorDetails _ => 118,
-            BetaCannotSignOutManagedMemberErrorDetails _ => 119,
-            BetaCannotSignOutMembershipAdminErrorDetails _ => 120,
-            BetaCannotSignOutOwnerErrorDetails _ => 121,
-            BetaCannotSignOutPrivilegedMemberErrorDetails _ => 122,
-            BetaApprovalRequiredErrorDetails _ => 123,
-            BetaExternalStorageNotAvailableErrorDetails _ => 124,
-            BetaHumanReviewNotAvailableErrorDetails _ => 125,
-            Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => 126,
-            BetaStorageCapacityReachedErrorDetails _ => 127,
-            BetaStorageNotAttachableErrorDetails _ => 128,
-            Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => 129,
-            BetaStorageAttachLimitReachedErrorDetails _ => 130,
-            BetaStorageProfileStillRequiredErrorDetails _ => 131,
-            BetaStorageChangedConcurrentlyErrorDetails _ => 132,
-            Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => 133,
-            BetaIPNotInAllowedRangeErrorDetails _ => 134,
-            BetaIPAllowlistCannotRemoveLastRangeErrorDetails _ => 135,
-            BetaIPAllowlistDuplicateRangeErrorDetails _ => 136,
-            BetaIPAllowlistRangeTooBroadErrorDetails _ => 137,
-            BetaIPAllowlistTooManyChangesErrorDetails _ => 138,
-            BetaIPAllowlistTooManyRangesErrorDetails _ => 139,
-            BetaIPAllowlistWouldLockOutErrorDetails _ => 140,
-            BetaIPAllowlistChangesDisabledErrorDetails _ => 141,
-            BetaIPAllowlistBusyErrorDetails _ => 142,
-            BetaIPAllowlistVersionMismatchErrorDetails _ => 143,
-            BetaReportPageTooLargeErrorDetails _ => 144,
-            BetaTooManyReportGroupsErrorDetails _ => 145,
-            BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => 146,
-            BetaTooManyConnectorsErrorDetails _ => 147,
-            BetaTooManyConnectorRequestsErrorDetails _ => 148,
-            BetaConnectorPreviouslyRemovedErrorDetails _ => 149,
-            BetaConnectorRequestDeniedErrorDetails _ => 150,
-            BetaConnectorRequiresSetupErrorDetails _ => 151,
-            BetaConnectorUnavailableErrorDetails _ => 152,
-            BetaLegalAttestationRequiredErrorDetails _ => 153,
-            BetaBlockNotRemovedErrorDetails _ => 154,
-            BetaConnectorRequestApprovedErrorDetails _ => 155,
-            BetaBlockNotRecordedErrorDetails _ => 156,
-            BetaTagKeyNotListErrorDetails _ => 157,
-            BetaInvalidTagValueErrorDetails _ => 158,
-            BetaTagKeyArchivedErrorDetails _ => 159,
-            BetaTooManyListedTagValuesErrorDetails _ => 160,
-            BetaTagValueArchivedErrorDetails _ => 161,
-            BetaTagValueNotOnListErrorDetails _ => 162,
-            BetaTooManyUnlistedTagValuesErrorDetails _ => 163,
-            BetaUnknownTagKeyErrorDetails _ => 164,
-            BetaRequestBodyTimeoutErrorDetails _ => 165,
-            BetaSettingsDocumentLimitExceededErrorDetails _ => 166,
-            BetaSettingsHistoryLimitExceededErrorDetails _ => 167,
-            BetaCmekFeatureUnsupportedErrorDetails _ => 168,
-            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 169,
-            BetaRbacGroupOrderLimitExceededErrorDetails _ => 170,
-            BetaRbacGroupNotFoundErrorDetails _ => 171,
-            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 172,
-            BetaApiKeyScopeMissingErrorDetails _ => 173,
-            BetaClaudeTagWritesNotEnabledErrorDetails _ => 174,
-            BetaComplianceConfigurationRestrictedErrorDetails _ => 175,
-            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 176,
-            Environments::BetaEnvironmentNotFoundErrorDetails _ => 177,
-            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 178,
-            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 179,
-            BetaBundleAttachmentNotSupportedErrorDetails _ => 180,
-            BetaBundleOnCallErrorDetails _ => 181,
-            BetaCmekNotRuledOutErrorDetails _ => 182,
-            BetaCmekOperationUnsupportedErrorDetails _ => 183,
-            BetaPluginLimitExceededErrorDetails _ => 184,
-            BetaPluginNotAvailableErrorDetails _ => 185,
-            BetaRemoteSessionsNotEnabledErrorDetails _ => 186,
-            BetaRepositoryLimitExceededErrorDetails _ => 187,
-            BetaRepositoryNotAvailableErrorDetails _ => 188,
-            BetaRepositoryReadOnlyErrorDetails _ => 189,
-            BetaRepositoryRenamedErrorDetails _ => 190,
-            BetaRepositoryWritableErrorDetails _ => 191,
+            BetaMessages::BetaResumptionRequestChangedErrorDetails _ => 90,
+            BetaMessages::BetaResumptionTokenInvalidErrorDetails _ => 91,
+            BetaMessages::BetaResumptionTokenRequiredErrorDetails _ => 92,
+            BetaMessages::BetaResumptionTokenUnusableErrorDetails _ => 93,
+            BetaOrganizationMcpServersDisabledErrorDetails _ => 94,
+            BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails _ => 95,
+            Environments::BetaEnvironmentCreateDisabledErrorDetails _ => 96,
+            Environments::BetaEnvironmentArchivedErrorDetails _ => 97,
+            Environments::BetaInvalidConfigTypeChangeErrorDetails _ => 98,
+            Environments::BetaEnvironmentUpdateDisabledErrorDetails _ => 99,
+            BetaHeartbeatPreconditionFailedErrorDetails _ => 100,
+            Environments::BetaInvalidMetadataErrorDetails _ => 101,
+            BetaAuthorizationCheckUnavailableErrorDetails _ => 102,
+            BetaEligibilityListNotFoundErrorDetails _ => 103,
+            BetaEligibilityListFileRetiredErrorDetails _ => 104,
+            BetaGrantRequiredErrorDetails _ => 105,
+            BetaOrganizationNotEligibleErrorDetails _ => 106,
+            BetaProviderNotAllowedErrorDetails _ => 107,
+            BetaUnsupportedRegionErrorDetails _ => 108,
+            BetaStorageAlreadyRegisteredErrorDetails _ => 109,
+            BetaInvalidStorageArnErrorDetails _ => 110,
+            BetaExternalStorageInUseErrorDetails _ => 111,
+            BetaExternalStorageInWorkspacePolicyErrorDetails _ => 112,
+            BetaStorageVerificationFailedErrorDetails _ => 113,
+            BetaExternalKeyNotFoundErrorDetails _ => 114,
+            BetaExternalKeyProviderMismatchErrorDetails _ => 115,
+            BetaGcpProjectNotVerifiedErrorDetails _ => 116,
+            BetaRegionNotSupportedErrorDetails _ => 117,
+            BetaStorageNotApprovedErrorDetails _ => 118,
+            BetaGcpProjectControlledByAnotherOrganizationErrorDetails _ => 119,
+            BetaStorageInUseErrorDetails _ => 120,
+            BetaCannotSignOutPrimaryOwnerErrorDetails _ => 121,
+            BetaCannotSignOutSelfErrorDetails _ => 122,
+            BetaOrganizationNotEnrolledInBetaErrorDetails _ => 123,
+            BetaCannotSignOutManagedMemberErrorDetails _ => 124,
+            BetaCannotSignOutMembershipAdminErrorDetails _ => 125,
+            BetaCannotSignOutOwnerErrorDetails _ => 126,
+            BetaCannotSignOutPrivilegedMemberErrorDetails _ => 127,
+            BetaApprovalRequiredErrorDetails _ => 128,
+            BetaExternalStorageNotAvailableErrorDetails _ => 129,
+            BetaHumanReviewNotAvailableErrorDetails _ => 130,
+            Workspaces::BetaHumanReviewOnWithExternalStorageErrorDetails _ => 131,
+            BetaStorageCapacityReachedErrorDetails _ => 132,
+            BetaStorageNotAttachableErrorDetails _ => 133,
+            Workspaces::BetaTranscriptsStorageRequiredErrorDetails _ => 134,
+            BetaStorageAttachLimitReachedErrorDetails _ => 135,
+            BetaStorageProfileStillRequiredErrorDetails _ => 136,
+            BetaStorageChangedConcurrentlyErrorDetails _ => 137,
+            Workspaces::BetaWorkspaceChangedConcurrentlyErrorDetails _ => 138,
+            BetaIPNotInAllowedRangeErrorDetails _ => 139,
+            BetaIPAllowlistCannotRemoveLastRangeErrorDetails _ => 140,
+            BetaIPAllowlistDuplicateRangeErrorDetails _ => 141,
+            BetaIPAllowlistRangeTooBroadErrorDetails _ => 142,
+            BetaIPAllowlistTooManyChangesErrorDetails _ => 143,
+            BetaIPAllowlistTooManyRangesErrorDetails _ => 144,
+            BetaIPAllowlistWouldLockOutErrorDetails _ => 145,
+            BetaIPAllowlistChangesDisabledErrorDetails _ => 146,
+            BetaIPAllowlistBusyErrorDetails _ => 147,
+            BetaIPAllowlistVersionMismatchErrorDetails _ => 148,
+            BetaReportPageTooLargeErrorDetails _ => 149,
+            BetaTooManyReportGroupsErrorDetails _ => 150,
+            BetaSpendLimitsAdminApiWritesNotEnabledErrorDetails _ => 151,
+            BetaTooManyConnectorsErrorDetails _ => 152,
+            BetaTooManyConnectorRequestsErrorDetails _ => 153,
+            BetaConnectorPreviouslyRemovedErrorDetails _ => 154,
+            BetaConnectorRequestDeniedErrorDetails _ => 155,
+            BetaConnectorRequiresSetupErrorDetails _ => 156,
+            BetaConnectorUnavailableErrorDetails _ => 157,
+            BetaLegalAttestationRequiredErrorDetails _ => 158,
+            BetaBlockNotRemovedErrorDetails _ => 159,
+            BetaConnectorRequestApprovedErrorDetails _ => 160,
+            BetaBlockNotRecordedErrorDetails _ => 161,
+            BetaTagKeyNotListErrorDetails _ => 162,
+            BetaInvalidTagValueErrorDetails _ => 163,
+            BetaTagKeyArchivedErrorDetails _ => 164,
+            BetaTooManyListedTagValuesErrorDetails _ => 165,
+            BetaTagValueArchivedErrorDetails _ => 166,
+            BetaTagValueNotOnListErrorDetails _ => 167,
+            BetaTooManyUnlistedTagValuesErrorDetails _ => 168,
+            BetaUnknownTagKeyErrorDetails _ => 169,
+            BetaRequestBodyTimeoutErrorDetails _ => 170,
+            BetaSettingsDocumentLimitExceededErrorDetails _ => 171,
+            BetaSettingsHistoryLimitExceededErrorDetails _ => 172,
+            BetaCmekFeatureUnsupportedErrorDetails _ => 173,
+            BetaRbacGroupManagedSettingsNotFoundErrorDetails _ => 174,
+            BetaRbacGroupOrderLimitExceededErrorDetails _ => 175,
+            BetaRbacGroupNotFoundErrorDetails _ => 176,
+            BetaSlackChannelSetUpSettingsRefusedErrorDetails _ => 177,
+            BetaApiKeyScopeMissingErrorDetails _ => 178,
+            BetaClaudeTagWritesNotEnabledErrorDetails _ => 179,
+            BetaComplianceConfigurationRestrictedErrorDetails _ => 180,
+            BetaOrganizationLevelScopedApiKeyRequiredErrorDetails _ => 181,
+            Environments::BetaEnvironmentNotFoundErrorDetails _ => 182,
+            BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails _ => 183,
+            BetaSlackChannelSetUpSettingsConflictErrorDetails _ => 184,
+            BetaBundleLimitExceededErrorDetails _ => 185,
+            BetaCmekNotRuledOutErrorDetails _ => 186,
+            BetaCmekOperationUnsupportedErrorDetails _ => 187,
+            BetaRemoteSessionsNotEnabledErrorDetails _ => 188,
+            BetaBundleAttachmentNotSupportedErrorDetails _ => 189,
+            BetaBundleOnCallErrorDetails _ => 190,
+            BetaPluginLimitExceededErrorDetails _ => 191,
+            BetaPluginNotAvailableErrorDetails _ => 192,
+            BetaRepositoryLimitExceededErrorDetails _ => 193,
+            BetaRepositoryNotAvailableErrorDetails _ => 194,
+            BetaRepositoryReadOnlyErrorDetails _ => 195,
+            BetaRepositoryRenamedErrorDetails _ => 196,
+            BetaRepositoryWritableErrorDetails _ => 197,
+            BetaCredentialAuthRequiredErrorDetails _ => 198,
+            BetaCredentialHostNotAllowedErrorDetails _ => 199,
+            BetaCredentialHostRestrictedErrorDetails _ => 200,
+            BetaCredentialLimitExceededErrorDetails _ => 201,
+            BetaCredentialAlreadyExistsErrorDetails _ => 202,
+            BetaCredentialHostInUseErrorDetails _ => 203,
+            BetaCredentialReadOnlyErrorDetails _ => 204,
+            BetaClaudeTagCredentialsNotEnabledErrorDetails _ => 205,
+            BetaDomainLimitExceededErrorDetails _ => 206,
+            BetaDomainAlreadyExistsErrorDetails _ => 207,
+            BetaDomainReadOnlyErrorDetails _ => 208,
             _ => -1,
         };
     }
@@ -12101,12 +13205,117 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
 
                 return new(element);
             }
+            case "resumption_request_changed":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaMessages::BetaResumptionRequestChangedErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "resumption_token_invalid":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaMessages::BetaResumptionTokenInvalidErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "resumption_token_required":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaMessages::BetaResumptionTokenRequiredErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "resumption_token_unusable":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaMessages::BetaResumptionTokenUnusableErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
             case "organization_mcp_servers_disabled":
             {
                 try
                 {
                     var deserialized =
                         JsonSerializer.Deserialize<BetaOrganizationMcpServersDisabledErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "resumption_token_check_unavailable":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaMessages::BetaResumptionTokenCheckUnavailableErrorDetails>(
                             element,
                             options
                         );
@@ -13980,35 +15189,15 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
 
                 return new(element);
             }
-            case "bundle_attachment_not_supported":
+            case "bundle_limit_exceeded":
             {
                 try
                 {
                     var deserialized =
-                        JsonSerializer.Deserialize<BetaBundleAttachmentNotSupportedErrorDetails>(
+                        JsonSerializer.Deserialize<BetaBundleLimitExceededErrorDetails>(
                             element,
                             options
                         );
-                    if (deserialized != null)
-                    {
-                        return new(deserialized, element);
-                    }
-                }
-                catch (JsonException)
-                {
-                    // ignore
-                }
-
-                return new(element);
-            }
-            case "bundle_on_call":
-            {
-                try
-                {
-                    var deserialized = JsonSerializer.Deserialize<BetaBundleOnCallErrorDetails>(
-                        element,
-                        options
-                    );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -14062,6 +15251,68 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
 
                 return new(element);
             }
+            case "remote_sessions_not_enabled":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaRemoteSessionsNotEnabledErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "bundle_attachment_not_supported":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaBundleAttachmentNotSupportedErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "bundle_on_call":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<BetaBundleOnCallErrorDetails>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
             case "plugin_limit_exceeded":
             {
                 try
@@ -14089,27 +15340,6 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
                 {
                     var deserialized =
                         JsonSerializer.Deserialize<BetaPluginNotAvailableErrorDetails>(
-                            element,
-                            options
-                        );
-                    if (deserialized != null)
-                    {
-                        return new(deserialized, element);
-                    }
-                }
-                catch (JsonException)
-                {
-                    // ignore
-                }
-
-                return new(element);
-            }
-            case "remote_sessions_not_enabled":
-            {
-                try
-                {
-                    var deserialized =
-                        JsonSerializer.Deserialize<BetaRemoteSessionsNotEnabledErrorDetails>(
                             element,
                             options
                         );
@@ -14218,6 +15448,236 @@ sealed class ErrorDetailsConverter : JsonConverter<ErrorDetails>
                             element,
                             options
                         );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "credential_auth_required":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaCredentialAuthRequiredErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "credential_host_not_allowed":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaCredentialHostNotAllowedErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "credential_host_restricted":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaCredentialHostRestrictedErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "credential_limit_exceeded":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaCredentialLimitExceededErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "credential_already_exists":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaCredentialAlreadyExistsErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "credential_host_in_use":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaCredentialHostInUseErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "credential_read_only":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaCredentialReadOnlyErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "claude_tag_credentials_not_enabled":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaClaudeTagCredentialsNotEnabledErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "domain_limit_exceeded":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaDomainLimitExceededErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "domain_already_exists":
+            {
+                try
+                {
+                    var deserialized =
+                        JsonSerializer.Deserialize<BetaDomainAlreadyExistsErrorDetails>(
+                            element,
+                            options
+                        );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "domain_read_only":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<BetaDomainReadOnlyErrorDetails>(
+                        element,
+                        options
+                    );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -14340,7 +15800,12 @@ public enum ErrorDetailsErrorCode
     ScanFailed = 80,
     ScanPending = 81,
     McpServerNameInvalid = 1186859428,
+    ResumptionRequestChanged = 759023239,
+    ResumptionTokenInvalid = 277451311,
+    ResumptionTokenRequired = 2075776301,
+    ResumptionTokenUnusable = 2125359790,
     OrganizationMcpServersDisabled = 2119587580,
+    ResumptionTokenCheckUnavailable = 1700468013,
     EnvironmentCreateDisabled = 62,
     EnvironmentArchived = 63,
     InvalidConfigTypeChange = 64,
@@ -14430,18 +15895,30 @@ public enum ErrorDetailsErrorCode
     EnvironmentNotFound = 94,
     SlackChannelSetUpEnvironmentNotFound = 95,
     SlackChannelSetUpSettingsConflict = 96,
-    BundleAttachmentNotSupported = 97,
-    BundleOnCall = 98,
+    BundleLimitExceeded = 204297133,
     CmekNotRuledOut = 2079387732,
     CmekOperationUnsupported = 621016883,
+    RemoteSessionsNotEnabled = 1707623115,
+    BundleAttachmentNotSupported = 97,
+    BundleOnCall = 98,
     PluginLimitExceeded = 1734397026,
     PluginNotAvailable = 544599364,
-    RemoteSessionsNotEnabled = 1707623115,
     RepositoryLimitExceeded = 1155042771,
     RepositoryNotAvailable = 406078499,
     RepositoryReadOnly = 12211854,
     RepositoryRenamed = 455353979,
     RepositoryWritable = 1564829779,
+    CredentialAuthRequired = 1011412296,
+    CredentialHostNotAllowed = 1899529415,
+    CredentialHostRestricted = 1138061299,
+    CredentialLimitExceeded = 467701302,
+    CredentialAlreadyExists = 620682391,
+    CredentialHostInUse = 1904050639,
+    CredentialReadOnly = 2032550300,
+    ClaudeTagCredentialsNotEnabled = 37450694,
+    DomainLimitExceeded = 1597657822,
+    DomainAlreadyExists = 1912518322,
+    DomainReadOnly = 1455849651,
 }
 
 sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCode>
@@ -14561,8 +16038,14 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
             "scan_failed" => ErrorDetailsErrorCode.ScanFailed,
             "scan_pending" => ErrorDetailsErrorCode.ScanPending,
             "mcp_server_name_invalid" => ErrorDetailsErrorCode.McpServerNameInvalid,
+            "resumption_request_changed" => ErrorDetailsErrorCode.ResumptionRequestChanged,
+            "resumption_token_invalid" => ErrorDetailsErrorCode.ResumptionTokenInvalid,
+            "resumption_token_required" => ErrorDetailsErrorCode.ResumptionTokenRequired,
+            "resumption_token_unusable" => ErrorDetailsErrorCode.ResumptionTokenUnusable,
             "organization_mcp_servers_disabled" =>
                 ErrorDetailsErrorCode.OrganizationMcpServersDisabled,
+            "resumption_token_check_unavailable" =>
+                ErrorDetailsErrorCode.ResumptionTokenCheckUnavailable,
             "environment_create_disabled" => ErrorDetailsErrorCode.EnvironmentCreateDisabled,
             "environment_archived" => ErrorDetailsErrorCode.EnvironmentArchived,
             "invalid_config_type_change" => ErrorDetailsErrorCode.InvalidConfigTypeChange,
@@ -14668,18 +16151,31 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                 ErrorDetailsErrorCode.SlackChannelSetUpEnvironmentNotFound,
             "slack_channel_set_up_settings_conflict" =>
                 ErrorDetailsErrorCode.SlackChannelSetUpSettingsConflict,
-            "bundle_attachment_not_supported" => ErrorDetailsErrorCode.BundleAttachmentNotSupported,
-            "bundle_on_call" => ErrorDetailsErrorCode.BundleOnCall,
+            "bundle_limit_exceeded" => ErrorDetailsErrorCode.BundleLimitExceeded,
             "cmek_not_ruled_out" => ErrorDetailsErrorCode.CmekNotRuledOut,
             "cmek_operation_unsupported" => ErrorDetailsErrorCode.CmekOperationUnsupported,
+            "remote_sessions_not_enabled" => ErrorDetailsErrorCode.RemoteSessionsNotEnabled,
+            "bundle_attachment_not_supported" => ErrorDetailsErrorCode.BundleAttachmentNotSupported,
+            "bundle_on_call" => ErrorDetailsErrorCode.BundleOnCall,
             "plugin_limit_exceeded" => ErrorDetailsErrorCode.PluginLimitExceeded,
             "plugin_not_available" => ErrorDetailsErrorCode.PluginNotAvailable,
-            "remote_sessions_not_enabled" => ErrorDetailsErrorCode.RemoteSessionsNotEnabled,
             "repository_limit_exceeded" => ErrorDetailsErrorCode.RepositoryLimitExceeded,
             "repository_not_available" => ErrorDetailsErrorCode.RepositoryNotAvailable,
             "repository_read_only" => ErrorDetailsErrorCode.RepositoryReadOnly,
             "repository_renamed" => ErrorDetailsErrorCode.RepositoryRenamed,
             "repository_writable" => ErrorDetailsErrorCode.RepositoryWritable,
+            "credential_auth_required" => ErrorDetailsErrorCode.CredentialAuthRequired,
+            "credential_host_not_allowed" => ErrorDetailsErrorCode.CredentialHostNotAllowed,
+            "credential_host_restricted" => ErrorDetailsErrorCode.CredentialHostRestricted,
+            "credential_limit_exceeded" => ErrorDetailsErrorCode.CredentialLimitExceeded,
+            "credential_already_exists" => ErrorDetailsErrorCode.CredentialAlreadyExists,
+            "credential_host_in_use" => ErrorDetailsErrorCode.CredentialHostInUse,
+            "credential_read_only" => ErrorDetailsErrorCode.CredentialReadOnly,
+            "claude_tag_credentials_not_enabled" =>
+                ErrorDetailsErrorCode.ClaudeTagCredentialsNotEnabled,
+            "domain_limit_exceeded" => ErrorDetailsErrorCode.DomainLimitExceeded,
+            "domain_already_exists" => ErrorDetailsErrorCode.DomainAlreadyExists,
+            "domain_read_only" => ErrorDetailsErrorCode.DomainReadOnly,
             _ => (ErrorDetailsErrorCode)(-1),
         };
     }
@@ -14810,8 +16306,14 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                 ErrorDetailsErrorCode.ScanFailed => "scan_failed",
                 ErrorDetailsErrorCode.ScanPending => "scan_pending",
                 ErrorDetailsErrorCode.McpServerNameInvalid => "mcp_server_name_invalid",
+                ErrorDetailsErrorCode.ResumptionRequestChanged => "resumption_request_changed",
+                ErrorDetailsErrorCode.ResumptionTokenInvalid => "resumption_token_invalid",
+                ErrorDetailsErrorCode.ResumptionTokenRequired => "resumption_token_required",
+                ErrorDetailsErrorCode.ResumptionTokenUnusable => "resumption_token_unusable",
                 ErrorDetailsErrorCode.OrganizationMcpServersDisabled =>
                     "organization_mcp_servers_disabled",
+                ErrorDetailsErrorCode.ResumptionTokenCheckUnavailable =>
+                    "resumption_token_check_unavailable",
                 ErrorDetailsErrorCode.EnvironmentCreateDisabled => "environment_create_disabled",
                 ErrorDetailsErrorCode.EnvironmentArchived => "environment_archived",
                 ErrorDetailsErrorCode.InvalidConfigTypeChange => "invalid_config_type_change",
@@ -14925,19 +16427,32 @@ sealed class ErrorDetailsErrorCodeConverter : JsonConverter<ErrorDetailsErrorCod
                     "slack_channel_set_up_environment_not_found",
                 ErrorDetailsErrorCode.SlackChannelSetUpSettingsConflict =>
                     "slack_channel_set_up_settings_conflict",
+                ErrorDetailsErrorCode.BundleLimitExceeded => "bundle_limit_exceeded",
+                ErrorDetailsErrorCode.CmekNotRuledOut => "cmek_not_ruled_out",
+                ErrorDetailsErrorCode.CmekOperationUnsupported => "cmek_operation_unsupported",
+                ErrorDetailsErrorCode.RemoteSessionsNotEnabled => "remote_sessions_not_enabled",
                 ErrorDetailsErrorCode.BundleAttachmentNotSupported =>
                     "bundle_attachment_not_supported",
                 ErrorDetailsErrorCode.BundleOnCall => "bundle_on_call",
-                ErrorDetailsErrorCode.CmekNotRuledOut => "cmek_not_ruled_out",
-                ErrorDetailsErrorCode.CmekOperationUnsupported => "cmek_operation_unsupported",
                 ErrorDetailsErrorCode.PluginLimitExceeded => "plugin_limit_exceeded",
                 ErrorDetailsErrorCode.PluginNotAvailable => "plugin_not_available",
-                ErrorDetailsErrorCode.RemoteSessionsNotEnabled => "remote_sessions_not_enabled",
                 ErrorDetailsErrorCode.RepositoryLimitExceeded => "repository_limit_exceeded",
                 ErrorDetailsErrorCode.RepositoryNotAvailable => "repository_not_available",
                 ErrorDetailsErrorCode.RepositoryReadOnly => "repository_read_only",
                 ErrorDetailsErrorCode.RepositoryRenamed => "repository_renamed",
                 ErrorDetailsErrorCode.RepositoryWritable => "repository_writable",
+                ErrorDetailsErrorCode.CredentialAuthRequired => "credential_auth_required",
+                ErrorDetailsErrorCode.CredentialHostNotAllowed => "credential_host_not_allowed",
+                ErrorDetailsErrorCode.CredentialHostRestricted => "credential_host_restricted",
+                ErrorDetailsErrorCode.CredentialLimitExceeded => "credential_limit_exceeded",
+                ErrorDetailsErrorCode.CredentialAlreadyExists => "credential_already_exists",
+                ErrorDetailsErrorCode.CredentialHostInUse => "credential_host_in_use",
+                ErrorDetailsErrorCode.CredentialReadOnly => "credential_read_only",
+                ErrorDetailsErrorCode.ClaudeTagCredentialsNotEnabled =>
+                    "claude_tag_credentials_not_enabled",
+                ErrorDetailsErrorCode.DomainLimitExceeded => "domain_limit_exceeded",
+                ErrorDetailsErrorCode.DomainAlreadyExists => "domain_already_exists",
+                ErrorDetailsErrorCode.DomainReadOnly => "domain_read_only",
                 _ => throw new AnthropicInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

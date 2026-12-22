@@ -20,6 +20,8 @@ using Anthropic.Models.Beta.Organization.Analytics.Usage;
 using Anthropic.Models.Beta.Organization.ClaudeCode.ManagedSettings.Configuration;
 using Anthropic.Models.Beta.Organization.ClaudeCode.ManagedSettings.RbacGroups;
 using Anthropic.Models.Beta.Organization.ClaudeTag;
+using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles.Credentials;
+using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles.Domains;
 using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles.Targets;
 using Anthropic.Models.Beta.Organization.ConnectorRequests;
 using Anthropic.Models.Beta.Organization.ConnectorRequests.Requesters;
@@ -383,6 +385,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Messages::BetaFallbackRefusalTriggerCategory>(),
             new ApiEnumConverter<string, Messages::BetaImageBlockParamSourceType>(),
             new ApiEnumConverter<string, Messages::OversizedImage>(),
+            new ApiEnumConverter<string, Messages::BetaIncompleteContentBlockType>(),
             new ApiEnumConverter<string, Messages::BetaInputTransformationType>(),
             new ApiEnumConverter<string, Messages::BetaMcpToolResultContentType>(),
             new ApiEnumConverter<string, Messages::BetaMcpToolResultContentParamType>(),
@@ -398,6 +401,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Messages::ContentBlockType>(),
             new ApiEnumConverter<string, Messages::BetaRawMessageStreamEventType>(),
             new ApiEnumConverter<string, Messages::Category>(),
+            new ApiEnumConverter<string, Messages::BetaRefusalStopDetailsResumptionType>(),
             new ApiEnumConverter<string, Messages::BetaRequestDocumentBlockSourceType>(),
             new ApiEnumConverter<string, Messages::BetaRequestToolAdditionBlockToolType>(),
             new ApiEnumConverter<string, Messages::BetaRequestToolRemovalBlockToolType>(),
@@ -405,11 +409,14 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Messages::BetaResponseToolType>(),
             new ApiEnumConverter<string, Messages::BetaResponseToolAdditionBlockToolType>(),
             new ApiEnumConverter<string, Messages::BetaResponseToolRemovalBlockToolType>(),
+            new ApiEnumConverter<string, Messages::BetaResumptionParamType>(),
             new ApiEnumConverter<string, Messages::Name>(),
             new ApiEnumConverter<string, Messages::CallerType>(),
             new ApiEnumConverter<string, Messages::BetaServerToolUseBlockParamName>(),
             new ApiEnumConverter<string, Messages::BetaServerToolUseBlockParamCallerType>(),
             new ApiEnumConverter<string, Messages::BetaSkillParamsType>(),
+            new ApiEnumConverter<string, Messages::BetaStopDetailsType>(),
+            new ApiEnumConverter<string, Messages::BetaStopDetailsResumptionType>(),
             new ApiEnumConverter<string, Messages::BetaStopReason>(),
             new ApiEnumConverter<string, Messages::BetaSystemMessageOutputConfigEffort>(),
             new ApiEnumConverter<string, Messages::ClearAt>(),
@@ -1156,6 +1163,11 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, BetaClaudeTagGuestPolicyType>(),
             new ApiEnumConverter<string, BetaClaudeTagReplyModeType>(),
             new ApiEnumConverter<string, BetaClaudeTagSettingSourceType>(),
+            new ApiEnumConverter<string, BetaClaudeTagBundleCredentialAuthType>(),
+            new ApiEnumConverter<string, BetaClaudeTagBundleCredentialAuthParamType>(),
+            new ApiEnumConverter<string, BetaClaudeTagBundleCredentialAuthUpdateType>(),
+            new ApiEnumConverter<string, BetaClaudeTagBundleDomainActionType>(),
+            new ApiEnumConverter<string, BetaClaudeTagBundleDomainMethod>(),
             new ApiEnumConverter<string, BetaClaudeTagBundleTargetType>(),
             new ApiEnumConverter<string, BetaClaudeTagBundleTargetCreateType>(),
             new ApiEnumConverter<string, BedrockAgents::BetaManagedAgentsBedrockAgentToolType>(),

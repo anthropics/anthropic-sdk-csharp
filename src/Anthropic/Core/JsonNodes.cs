@@ -16,6 +16,12 @@ internal static class JsonNodes
     public static int GetInt(JsonNode? node) =>
         node is JsonValue value && value.TryGetValue(out int number) ? number : 0;
 
+    public static bool GetBool(JsonNode? node) =>
+        node is JsonValue value && value.TryGetValue(out bool flag) && flag;
+
+    public static JsonObject ToObject<T>(T model) =>
+        JsonSerializer.SerializeToNode(model, ModelBase.SerializerOptions)!.AsObject();
+
     /// <summary>Parses JSON text to an object, or <c>null</c> if it isn't valid JSON or isn't an
     /// object.</summary>
     public static JsonObject? ParseObject(string json)

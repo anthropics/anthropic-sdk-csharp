@@ -39,7 +39,7 @@ public class BetaRawMessageDeltaEventTest : TestBase
                         },
                     ],
                 },
-                StopDetails = new()
+                StopDetails = new Messages::BetaRefusalStopDetails()
                 {
                     Category = Messages::Category.Cyber,
                     Explanation =
@@ -47,6 +47,7 @@ public class BetaRawMessageDeltaEventTest : TestBase
                     FallbackCreditToken = "QW50aHJvcGljL0NsYXVkZQ==",
                     FallbackHasPrefillClaim = true,
                     RecommendedModel = "claude-opus-4-8",
+                    Resumption = new Messages::BetaResumptionAvailableOnOtherModel("token"),
                 },
                 StopReason = Messages::BetaStopReason.EndTurn,
                 StopSequence = "stop_sequence",
@@ -113,7 +114,7 @@ public class BetaRawMessageDeltaEventTest : TestBase
                     },
                 ],
             },
-            StopDetails = new()
+            StopDetails = new Messages::BetaRefusalStopDetails()
             {
                 Category = Messages::Category.Cyber,
                 Explanation =
@@ -121,6 +122,7 @@ public class BetaRawMessageDeltaEventTest : TestBase
                 FallbackCreditToken = "QW50aHJvcGljL0NsYXVkZQ==",
                 FallbackHasPrefillClaim = true,
                 RecommendedModel = "claude-opus-4-8",
+                Resumption = new Messages::BetaResumptionAvailableOnOtherModel("token"),
             },
             StopReason = Messages::BetaStopReason.EndTurn,
             StopSequence = "stop_sequence",
@@ -204,7 +206,7 @@ public class BetaRawMessageDeltaEventTest : TestBase
                         },
                     ],
                 },
-                StopDetails = new()
+                StopDetails = new Messages::BetaRefusalStopDetails()
                 {
                     Category = Messages::Category.Cyber,
                     Explanation =
@@ -212,6 +214,7 @@ public class BetaRawMessageDeltaEventTest : TestBase
                     FallbackCreditToken = "QW50aHJvcGljL0NsYXVkZQ==",
                     FallbackHasPrefillClaim = true,
                     RecommendedModel = "claude-opus-4-8",
+                    Resumption = new Messages::BetaResumptionAvailableOnOtherModel("token"),
                 },
                 StopReason = Messages::BetaStopReason.EndTurn,
                 StopSequence = "stop_sequence",
@@ -292,7 +295,7 @@ public class BetaRawMessageDeltaEventTest : TestBase
                         },
                     ],
                 },
-                StopDetails = new()
+                StopDetails = new Messages::BetaRefusalStopDetails()
                 {
                     Category = Messages::Category.Cyber,
                     Explanation =
@@ -300,6 +303,7 @@ public class BetaRawMessageDeltaEventTest : TestBase
                     FallbackCreditToken = "QW50aHJvcGljL0NsYXVkZQ==",
                     FallbackHasPrefillClaim = true,
                     RecommendedModel = "claude-opus-4-8",
+                    Resumption = new Messages::BetaResumptionAvailableOnOtherModel("token"),
                 },
                 StopReason = Messages::BetaStopReason.EndTurn,
                 StopSequence = "stop_sequence",
@@ -373,7 +377,7 @@ public class BetaRawMessageDeltaEventTest : TestBase
                     },
                 ],
             },
-            StopDetails = new()
+            StopDetails = new Messages::BetaRefusalStopDetails()
             {
                 Category = Messages::Category.Cyber,
                 Explanation =
@@ -381,6 +385,7 @@ public class BetaRawMessageDeltaEventTest : TestBase
                 FallbackCreditToken = "QW50aHJvcGljL0NsYXVkZQ==",
                 FallbackHasPrefillClaim = true,
                 RecommendedModel = "claude-opus-4-8",
+                Resumption = new Messages::BetaResumptionAvailableOnOtherModel("token"),
             },
             StopReason = Messages::BetaStopReason.EndTurn,
             StopSequence = "stop_sequence",
@@ -464,7 +469,7 @@ public class BetaRawMessageDeltaEventTest : TestBase
                         },
                     ],
                 },
-                StopDetails = new()
+                StopDetails = new Messages::BetaRefusalStopDetails()
                 {
                     Category = Messages::Category.Cyber,
                     Explanation =
@@ -472,6 +477,7 @@ public class BetaRawMessageDeltaEventTest : TestBase
                     FallbackCreditToken = "QW50aHJvcGljL0NsYXVkZQ==",
                     FallbackHasPrefillClaim = true,
                     RecommendedModel = "claude-opus-4-8",
+                    Resumption = new Messages::BetaResumptionAvailableOnOtherModel("token"),
                 },
                 StopReason = Messages::BetaStopReason.EndTurn,
                 StopSequence = "stop_sequence",
@@ -546,7 +552,7 @@ public class BetaRawMessageDeltaEventTest : TestBase
                         },
                     ],
                 },
-                StopDetails = new()
+                StopDetails = new Messages::BetaRefusalStopDetails()
                 {
                     Category = Messages::Category.Cyber,
                     Explanation =
@@ -554,6 +560,7 @@ public class BetaRawMessageDeltaEventTest : TestBase
                     FallbackCreditToken = "QW50aHJvcGljL0NsYXVkZQ==",
                     FallbackHasPrefillClaim = true,
                     RecommendedModel = "claude-opus-4-8",
+                    Resumption = new Messages::BetaResumptionAvailableOnOtherModel("token"),
                 },
                 StopReason = Messages::BetaStopReason.EndTurn,
                 StopSequence = "stop_sequence",
@@ -620,7 +627,7 @@ public class BetaRawMessageDeltaEventTest : TestBase
                         },
                     ],
                 },
-                StopDetails = new()
+                StopDetails = new Messages::BetaRefusalStopDetails()
                 {
                     Category = Messages::Category.Cyber,
                     Explanation =
@@ -628,6 +635,7 @@ public class BetaRawMessageDeltaEventTest : TestBase
                     FallbackCreditToken = "QW50aHJvcGljL0NsYXVkZQ==",
                     FallbackHasPrefillClaim = true,
                     RecommendedModel = "claude-opus-4-8",
+                    Resumption = new Messages::BetaResumptionAvailableOnOtherModel("token"),
                 },
                 StopReason = Messages::BetaStopReason.EndTurn,
                 StopSequence = "stop_sequence",
@@ -693,7 +701,7 @@ public class BetaRawMessageDeltaEventTest : TestBase
                         },
                     ],
                 },
-                StopDetails = new()
+                StopDetails = new Messages::BetaRefusalStopDetails()
                 {
                     Category = Messages::Category.Cyber,
                     Explanation =
@@ -701,6 +709,7 @@ public class BetaRawMessageDeltaEventTest : TestBase
                     FallbackCreditToken = "QW50aHJvcGljL0NsYXVkZQ==",
                     FallbackHasPrefillClaim = true,
                     RecommendedModel = "claude-opus-4-8",
+                    Resumption = new Messages::BetaResumptionAvailableOnOtherModel("token"),
                 },
                 StopReason = Messages::BetaStopReason.EndTurn,
                 StopSequence = "stop_sequence",
@@ -769,7 +778,7 @@ public class BetaRawMessageDeltaEventTest : TestBase
                         },
                     ],
                 },
-                StopDetails = new()
+                StopDetails = new Messages::BetaRefusalStopDetails()
                 {
                     Category = Messages::Category.Cyber,
                     Explanation =
@@ -777,6 +786,7 @@ public class BetaRawMessageDeltaEventTest : TestBase
                     FallbackCreditToken = "QW50aHJvcGljL0NsYXVkZQ==",
                     FallbackHasPrefillClaim = true,
                     RecommendedModel = "claude-opus-4-8",
+                    Resumption = new Messages::BetaResumptionAvailableOnOtherModel("token"),
                 },
                 StopReason = Messages::BetaStopReason.EndTurn,
                 StopSequence = "stop_sequence",
@@ -844,7 +854,7 @@ public class BetaRawMessageDeltaEventTest : TestBase
                         },
                     ],
                 },
-                StopDetails = new()
+                StopDetails = new Messages::BetaRefusalStopDetails()
                 {
                     Category = Messages::Category.Cyber,
                     Explanation =
@@ -852,6 +862,7 @@ public class BetaRawMessageDeltaEventTest : TestBase
                     FallbackCreditToken = "QW50aHJvcGljL0NsYXVkZQ==",
                     FallbackHasPrefillClaim = true,
                     RecommendedModel = "claude-opus-4-8",
+                    Resumption = new Messages::BetaResumptionAvailableOnOtherModel("token"),
                 },
                 StopReason = Messages::BetaStopReason.EndTurn,
                 StopSequence = "stop_sequence",
@@ -920,7 +931,7 @@ public class DeltaTest : TestBase
                     },
                 ],
             },
-            StopDetails = new()
+            StopDetails = new Messages::BetaRefusalStopDetails()
             {
                 Category = Messages::Category.Cyber,
                 Explanation =
@@ -928,6 +939,7 @@ public class DeltaTest : TestBase
                 FallbackCreditToken = "QW50aHJvcGljL0NsYXVkZQ==",
                 FallbackHasPrefillClaim = true,
                 RecommendedModel = "claude-opus-4-8",
+                Resumption = new Messages::BetaResumptionAvailableOnOtherModel("token"),
             },
             StopReason = Messages::BetaStopReason.EndTurn,
             StopSequence = "stop_sequence",
@@ -947,7 +959,7 @@ public class DeltaTest : TestBase
                 },
             ],
         };
-        Messages::BetaRefusalStopDetails expectedStopDetails = new()
+        Messages::BetaStopDetails expectedStopDetails = new Messages::BetaRefusalStopDetails()
         {
             Category = Messages::Category.Cyber,
             Explanation =
@@ -955,6 +967,7 @@ public class DeltaTest : TestBase
             FallbackCreditToken = "QW50aHJvcGljL0NsYXVkZQ==",
             FallbackHasPrefillClaim = true,
             RecommendedModel = "claude-opus-4-8",
+            Resumption = new Messages::BetaResumptionAvailableOnOtherModel("token"),
         };
         ApiEnum<string, Messages::BetaStopReason> expectedStopReason =
             Messages::BetaStopReason.EndTurn;
@@ -985,7 +998,7 @@ public class DeltaTest : TestBase
                     },
                 ],
             },
-            StopDetails = new()
+            StopDetails = new Messages::BetaRefusalStopDetails()
             {
                 Category = Messages::Category.Cyber,
                 Explanation =
@@ -993,6 +1006,7 @@ public class DeltaTest : TestBase
                 FallbackCreditToken = "QW50aHJvcGljL0NsYXVkZQ==",
                 FallbackHasPrefillClaim = true,
                 RecommendedModel = "claude-opus-4-8",
+                Resumption = new Messages::BetaResumptionAvailableOnOtherModel("token"),
             },
             StopReason = Messages::BetaStopReason.EndTurn,
             StopSequence = "stop_sequence",
@@ -1026,7 +1040,7 @@ public class DeltaTest : TestBase
                     },
                 ],
             },
-            StopDetails = new()
+            StopDetails = new Messages::BetaRefusalStopDetails()
             {
                 Category = Messages::Category.Cyber,
                 Explanation =
@@ -1034,6 +1048,7 @@ public class DeltaTest : TestBase
                 FallbackCreditToken = "QW50aHJvcGljL0NsYXVkZQ==",
                 FallbackHasPrefillClaim = true,
                 RecommendedModel = "claude-opus-4-8",
+                Resumption = new Messages::BetaResumptionAvailableOnOtherModel("token"),
             },
             StopReason = Messages::BetaStopReason.EndTurn,
             StopSequence = "stop_sequence",
@@ -1060,7 +1075,7 @@ public class DeltaTest : TestBase
                 },
             ],
         };
-        Messages::BetaRefusalStopDetails expectedStopDetails = new()
+        Messages::BetaStopDetails expectedStopDetails = new Messages::BetaRefusalStopDetails()
         {
             Category = Messages::Category.Cyber,
             Explanation =
@@ -1068,6 +1083,7 @@ public class DeltaTest : TestBase
             FallbackCreditToken = "QW50aHJvcGljL0NsYXVkZQ==",
             FallbackHasPrefillClaim = true,
             RecommendedModel = "claude-opus-4-8",
+            Resumption = new Messages::BetaResumptionAvailableOnOtherModel("token"),
         };
         ApiEnum<string, Messages::BetaStopReason> expectedStopReason =
             Messages::BetaStopReason.EndTurn;
@@ -1098,7 +1114,7 @@ public class DeltaTest : TestBase
                     },
                 ],
             },
-            StopDetails = new()
+            StopDetails = new Messages::BetaRefusalStopDetails()
             {
                 Category = Messages::Category.Cyber,
                 Explanation =
@@ -1106,6 +1122,7 @@ public class DeltaTest : TestBase
                 FallbackCreditToken = "QW50aHJvcGljL0NsYXVkZQ==",
                 FallbackHasPrefillClaim = true,
                 RecommendedModel = "claude-opus-4-8",
+                Resumption = new Messages::BetaResumptionAvailableOnOtherModel("token"),
             },
             StopReason = Messages::BetaStopReason.EndTurn,
             StopSequence = "stop_sequence",
@@ -1133,7 +1150,7 @@ public class DeltaTest : TestBase
                     },
                 ],
             },
-            StopDetails = new()
+            StopDetails = new Messages::BetaRefusalStopDetails()
             {
                 Category = Messages::Category.Cyber,
                 Explanation =
@@ -1141,6 +1158,7 @@ public class DeltaTest : TestBase
                 FallbackCreditToken = "QW50aHJvcGljL0NsYXVkZQ==",
                 FallbackHasPrefillClaim = true,
                 RecommendedModel = "claude-opus-4-8",
+                Resumption = new Messages::BetaResumptionAvailableOnOtherModel("token"),
             },
             StopReason = Messages::BetaStopReason.EndTurn,
             StopSequence = "stop_sequence",

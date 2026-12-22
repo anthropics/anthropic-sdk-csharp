@@ -8,7 +8,7 @@ MessageCreateParams parameters = new()
 {
     MaxTokens = 2048,
     Messages = [new UserMessageParam { Content = "Tell me a story about building the best SDK!" }],
-    Model = Model.ClaudeSonnet5_5,
+    Model = Model.ClaudeSonnet5_6,
 };
 
 IAsyncEnumerable<RawMessageStreamEvent> responseUpdates = client.Messages.CreateStreaming(

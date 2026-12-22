@@ -15,7 +15,7 @@ MessageCreateParams parameters = new()
                 "Create a haiku about Anthropic. Think carefully about syllable counts before answering.",
         },
     ],
-    Model = Model.ClaudeSonnet5_5,
+    Model = Model.ClaudeSonnet5_6,
     Thinking = new ThinkingConfigAdaptive() { Display = Display.Summarized },
     OutputConfig = new OutputConfig() { Effort = Effort.High },
 };

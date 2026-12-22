@@ -84,7 +84,12 @@ internal static class WireShape
             );
         }
 
-        ByteArrayContent rewritten = new(Encoding.UTF8.GetBytes(message.ToJsonString()));
+        ReplaceBody(response, message);
+    }
+
+    public static void ReplaceBody(HttpResponseMessage response, JsonObject body)
+    {
+        ByteArrayContent rewritten = new(Encoding.UTF8.GetBytes(body.ToJsonString()));
         foreach (var header in response.Content.Headers)
         {
             // Content-Length is recomputed for the rewritten body.

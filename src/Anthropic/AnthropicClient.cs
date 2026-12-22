@@ -554,7 +554,7 @@ public class AnthropicClientWithRawResponse : IAnthropicClientWithRawResponse
         }
     }
 
-    private static void AppendBetaHeader(HttpRequestMessage requestMessage, string value)
+    internal static void AppendBetaHeader(HttpRequestMessage requestMessage, string value)
     {
         // anthropic-beta is multi-valued; only append if not already present so service-level
         // betas (e.g., files-api-2025-04-14) and the OAuth beta coexist without duplicates.

@@ -23,6 +23,12 @@ static class Sse
         [EnumeratorCancellation] CancellationToken cancellationToken = default
     )
     {
+        if (response.Content is LazySseBody { Source: LazySseBody.ITimedSource source })
+        {
+            source.IdleTimeout = idleTimeout;
+            idleTimeout = Timeout.InfiniteTimeSpan;
+        }
+
         using var stream = await ResponseStream
             .Open(response, idleTimeout, cancellationToken)
             .ConfigureAwait(false);

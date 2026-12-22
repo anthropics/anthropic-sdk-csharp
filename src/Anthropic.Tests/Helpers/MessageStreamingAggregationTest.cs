@@ -893,6 +893,9 @@ public class MessageStreamingAggregationTest
             yield return new(
                 new RawContentBlockStartEvent() { Index = 0, ContentBlock = new(unknownBlock) }
             );
+            yield return JsonSerializer.Deserialize<RawMessageStreamEvent>(
+                """{"type":"content_block_delta","index":0,"delta":{"type":"new_delta","payload":1}}"""
+            )!;
             yield return new(new RawContentBlockStopEvent() { Index = 0 });
             yield return new(new RawMessageStopEvent());
             await Task.CompletedTask;

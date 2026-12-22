@@ -15,7 +15,7 @@ var responseUpdates = client.Beta.Messages.CreateStreaming(
         [
             new BetaUserMessageParam { Content = "Tell me a story about building the best SDK!" },
         ],
-        Model = Messages::Model.ClaudeSonnet5_5,
+        Model = Messages::Model.ClaudeSonnet5_6,
     }
 );
 

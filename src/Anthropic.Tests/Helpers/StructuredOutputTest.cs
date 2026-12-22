@@ -694,7 +694,7 @@ public class StructuredOutputTest
 
     // Minimal JSON for a refused Beta Message carrying the beta-only top-level fields
     const string BetaRefusedMessage =
-        """{"id":"msg_test","type":"message","role":"assistant","content":[],"model":"claude-opus-4-6","stop_reason":"refusal","stop_sequence":null,"stop_details":{"type":"refusal","category":"cyber","explanation":"declined","fallback_credit_token":null,"fallback_has_prefill_claim":null,"recommended_model":null},"container":null,"context_management":{"applied_edits":[]},"diagnostics":{"cache_miss_reason":null},"input_transformations":[{"type":"thinking_dropped","path":"messages.1.content.0","reason":"model_binding_mismatch"}],"usage":{"input_tokens":10,"output_tokens":20,"cache_creation_input_tokens":null,"cache_read_input_tokens":null,"server_tool_use":null,"cache_creation":null,"service_tier":null,"inference_geo":null,"iterations":null,"speed":null}}""";
+        """{"id":"msg_test","type":"message","role":"assistant","content":[],"model":"claude-opus-4-6","stop_reason":"refusal","stop_sequence":null,"stop_details":{"type":"refusal","category":"cyber","explanation":"declined","fallback_credit_token":null,"fallback_has_prefill_claim":null,"recommended_model":null},"container":null,"context_management":{"applied_edits":[]},"diagnostics":{"cache_miss_reason":null},"incomplete_content":[],"input_transformations":[{"type":"thinking_dropped","path":"messages.1.content.0","reason":"model_binding_mismatch"}],"usage":{"input_tokens":10,"output_tokens":20,"cache_creation_input_tokens":null,"cache_read_input_tokens":null,"server_tool_use":null,"cache_creation":null,"service_tier":null,"inference_geo":null,"iterations":null,"speed":null}}""";
 
     static Message MessageFromJson(string json) =>
         Message.FromRawUnchecked(
@@ -899,7 +899,8 @@ public class StructuredOutputTest
 
         var stopDetails = message.StopDetails;
         Assert.NotNull(stopDetails);
-        Assert.Equal("declined", stopDetails.Explanation);
+        Assert.True(stopDetails.TryPickRefusal(out var refusal));
+        Assert.Equal("declined", refusal.Explanation);
 
         var contextManagement = message.ContextManagement;
         Assert.NotNull(contextManagement);
@@ -908,6 +909,10 @@ public class StructuredOutputTest
         var diagnostics = message.Diagnostics;
         Assert.NotNull(diagnostics);
         Assert.Null(diagnostics.CacheMissReason);
+
+        var incompleteContent = message.IncompleteContent;
+        Assert.NotNull(incompleteContent);
+        Assert.Empty(incompleteContent);
 
         var inputTransformations = message.InputTransformations;
         Assert.NotNull(inputTransformations);

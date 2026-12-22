@@ -834,6 +834,22 @@ public class BetaRefusalFallbackHandlerTest
     }
 
     [Fact]
+    public async Task ThrowsOnRequestsThatEnableResumption()
+    {
+        var transport = new FakeTransport();
+        using var invoker = Intercepted(transport, "fallback-model");
+
+        var body = MessagesBody();
+        body["resumption"] = new JsonObject { ["type"] = "enabled" };
+        var exception = await Assert.ThrowsAsync<AnthropicException>(() =>
+            invoker.SendAsync(MessagesRequest(body), TestContext.Current.CancellationToken)
+        );
+
+        Assert.Contains("does not support `resumption`", exception.Message);
+        Assert.Equal(0, transport.RequestCount);
+    }
+
+    [Fact]
     public async Task SkipsNonMessagesRequests()
     {
         var transport = new FakeTransport().EnqueueJson(200, Refusal("primary-model"));

@@ -7,6 +7,7 @@ using Anthropic.Models;
 using Anthropic.Models.Beta;
 using Anthropic.Models.Beta.Environments;
 using Anthropic.Models.Beta.Environments.Work;
+using Anthropic.Models.Beta.Messages;
 using Anthropic.Models.Beta.Organization;
 using Anthropic.Models.Beta.Organization.Apps.ProjectTagKeys;
 using Anthropic.Models.Beta.Organization.ClaudeCode.ManagedSettings;
@@ -82,6 +83,15 @@ public class AnthropicExceptionFactory
             },
         [(400, "bundle_attachment_not_supported")] = (statusCode, responseBody, response) =>
             new AnthropicBetaBundleAttachmentNotSupportedException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "bundle_limit_exceeded")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaBundleLimitExceededException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,
@@ -336,8 +346,71 @@ public class AnthropicExceptionFactory
                 WorkspaceID = response?.WorkspaceID,
                 RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
+        [(400, "credential_auth_required")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaCredentialAuthRequiredException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "credential_host_not_allowed")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaCredentialHostNotAllowedException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "credential_host_restricted")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaCredentialHostRestrictedException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "credential_limit_exceeded")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaCredentialLimitExceededException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "credential_read_only")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaCredentialReadOnlyException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
         [(400, "document_text_limit_exceeded")] = (statusCode, responseBody, response) =>
             new AnthropicDocumentTextLimitExceededException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "domain_limit_exceeded")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaDomainLimitExceededException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "domain_read_only")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaDomainReadOnlyException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,
@@ -867,6 +940,42 @@ public class AnthropicExceptionFactory
                 WorkspaceID = response?.WorkspaceID,
                 RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
+        [(400, "resumption_request_changed")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaResumptionRequestChangedException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "resumption_token_invalid")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaResumptionTokenInvalidException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "resumption_token_required")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaResumptionTokenRequiredException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(400, "resumption_token_unusable")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaResumptionTokenUnusableException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
         [(400, "scan_failed")] = (statusCode, responseBody, response) =>
             new AnthropicScanFailedException()
             {
@@ -1281,6 +1390,15 @@ public class AnthropicExceptionFactory
                 WorkspaceID = response?.WorkspaceID,
                 RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
             },
+        [(403, "claude_tag_credentials_not_enabled")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaClaudeTagCredentialsNotEnabledException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
         [(403, "claude_tag_writes_not_enabled")] = (statusCode, responseBody, response) =>
             new AnthropicBetaClaudeTagWritesNotEnabledException()
             {
@@ -1511,6 +1629,33 @@ public class AnthropicExceptionFactory
             },
         [(409, "concurrent_membership_change")] = (statusCode, responseBody, response) =>
             new AnthropicConcurrentMembershipChangeException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(409, "credential_already_exists")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaCredentialAlreadyExistsException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(409, "credential_host_in_use")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaCredentialHostInUseException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(409, "domain_already_exists")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaDomainAlreadyExistsException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,
@@ -1785,6 +1930,15 @@ public class AnthropicExceptionFactory
             },
         [(529, "compaction_unavailable")] = (statusCode, responseBody, response) =>
             new AnthropicCompactionUnavailableException()
+            {
+                StatusCode = statusCode,
+                ResponseBody = responseBody,
+                RequestID = response?.RequestID,
+                WorkspaceID = response?.WorkspaceID,
+                RequestPath = response?.RawMessage.RequestMessage?.RequestUri?.AbsolutePath,
+            },
+        [(529, "resumption_token_check_unavailable")] = (statusCode, responseBody, response) =>
+            new AnthropicBetaResumptionTokenCheckUnavailableException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,

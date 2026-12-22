@@ -69,8 +69,8 @@ jobs:
   test:
     timeout-minutes: 15
     name: test
-    runs-on: ${{ github.repository == 'anthropics/anthropic-sdk-csharp' && 'windows-latest' || 'windows-latest-x64-16-core' }}
-    if: github.event_name == 'push' || github.event.pull_request.head.repo.fork
+    runs-on: 'windows-latest'
+    if: github.repository == 'anthropics/anthropic-sdk-csharp' && (github.event_name == 'push' || github.event.pull_request.head.repo.fork)
     steps:
       - uses: $/.github/actions/setup-tls
 

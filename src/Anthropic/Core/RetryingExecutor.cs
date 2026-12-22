@@ -253,6 +253,7 @@ internal sealed class RetryingExecutor
             await this
                 ._client.SendingRequest(request, requestMessage, cts.Token)
                 .ConfigureAwait(false);
+            call.Authorization = requestMessage.Headers.Authorization;
             sentToken = AttachedToken.Take(requestMessage);
             if (span != null)
             {

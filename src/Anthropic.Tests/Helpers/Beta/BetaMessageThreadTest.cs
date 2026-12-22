@@ -11,6 +11,7 @@ using Anthropic.Exceptions;
 using Anthropic.Helpers;
 using Anthropic.Helpers.Beta;
 using Anthropic.Models.Beta.Messages;
+using Anthropic.Tests.TestHelpers;
 using static Anthropic.Tests.Helpers.Beta.MessageThreadTestSupport;
 
 namespace Anthropic.Tests.Helpers.Beta;
@@ -755,6 +756,19 @@ public class BetaMessageThreadTest
 
         AssertContinue(transport.JsonBodies[2], "msg_a");
         Assert.Equal(["Appended"], Texts(transport.JsonBodies[2]));
+    }
+
+    [Fact]
+    public async Task ReplyWithNoContentLeavesWhatWasAppendedInTheHistory()
+    {
+        var thread = Messages(new FakeTransport().EnqueueJson(200, "{}")).Thread(Params());
+        thread.Append(User("Appended"));
+
+        await Assert.ThrowsAsync<AnthropicInvalidDataException>(() =>
+            thread.Send(TestContext.Current.CancellationToken)
+        );
+
+        Assert.Equal(["Appended"], UserTexts(thread.Messages));
     }
 
     [Fact]
@@ -2248,6 +2262,24 @@ public class BetaMessageThreadTest
         AssertCreate(transport.JsonBodies[1]);
         Assert.Equal(["user", "assistant", "user"], Roles(transport.JsonBodies[1]));
         Assert.Equal("msg_b", thread.PreviousMessageID);
+    }
+
+    [Fact]
+    public async Task PartialReplyLeavesOutACallThatStoppedAsIncomplete()
+    {
+        var events = ResumptionStream.Events("tool_use", ResumptionStream.CallsAfterFallback);
+        var untilCallB = events.TakeWhile(data => !data.Contains("Rome"));
+        var transport = new FakeTransport().EnqueueSse(ResumptionStream.Sse(untilCallB));
+        var thread = Messages(transport).Thread(Params());
+
+        await ReadUntilItEnds(
+            thread.SendStreaming(User("Hello"), TestContext.Current.CancellationToken)
+        );
+
+        Assert.Equal(
+            ["text", "fallback", "toolu_a"],
+            thread.LastMessage!.Content.Select(block => block.ID ?? block.Type.Raw())
+        );
     }
 
     [Theory]

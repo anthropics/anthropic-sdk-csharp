@@ -11,11 +11,11 @@ using Anthropic.Services.Beta.Organization.ClaudeTag;
 namespace Anthropic.Models.Beta.Organization.ClaudeTag.Bundles;
 
 /// <summary>
-/// Change a Bundle's instructions. The update is partial: a field left out is unchanged,
-/// and `instructions` sent as null or as an empty string clears them. The later
-/// of two updates wins. Sessions that start after the change use the new instructions;
-/// sessions already running keep the ones they started with. Some Bundles are managed
-/// in claude.ai, and an update of one returns 400.
+/// Change a Bundle's name, description, or instructions. The update is partial: a
+/// field left out is unchanged. To clear `description` or `instructions`, send null
+/// or an empty string. The later of two updates wins. Sessions that start after
+/// the change use the new instructions; sessions already running keep the ones they
+/// started with. Some Bundles are managed in claude.ai, and an update of one returns 400.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -30,6 +30,43 @@ public record class BundleUpdateParams : ParamsBase
     }
 
     public string? BundleID { get; init; }
+
+    /// <summary>
+    /// What the Bundle is for, up to 2,000 bytes (UTF-8). Leading and trailing white
+    /// space is removed. Null or blank clears it.
+    /// </summary>
+    public string? Description
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<string>("description");
+        }
+        init { this._rawBodyData.Set("description", value); }
+    }
+
+    /// <summary>
+    /// The Bundle's name: a single line of up to 200 bytes (UTF-8) that is not blank.
+    /// Another Bundle can have the same name.
+    /// </summary>
+    public string? DisplayName
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<string>("display_name");
+        }
+        init
+        {
+            if (value == null)
+            {
+                this._rawBodyData.Remove("display_name");
+                return;
+            }
+
+            this._rawBodyData.Set("display_name", value);
+        }
+    }
 
     /// <summary>
     /// Instructions for Claude, up to 10,000 bytes (UTF-8), added to the instructions

@@ -97,6 +97,8 @@ public class BatchServiceTest : TestBase
                                         { "foo", JsonSerializer.SerializeToElement("bar") },
                                     },
                                 },
+                                Resumption = new BetaResumptionEnabled() { Token = "token" },
+                                ServerTimeoutMinutes = 15,
                                 ServiceTier = Batches::ServiceTier.Auto,
                                 Speed = Batches::Speed.Standard,
                                 StopSequences = ["string"],

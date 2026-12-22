@@ -15,15 +15,21 @@ public class BundleUpdateParamsTest : TestBase
         var parameters = new BundleUpdateParams
         {
             BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq",
+            Description = "description",
+            DisplayName = "display_name",
             Instructions = "instructions",
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
         };
 
         string expectedBundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq";
+        string expectedDescription = "description";
+        string expectedDisplayName = "display_name";
         string expectedInstructions = "instructions";
         List<ApiEnum<string, AnthropicBeta>> expectedBetas = [AnthropicBeta.ComputerUse2024_10_22];
 
         Assert.Equal(expectedBundleID, parameters.BundleID);
+        Assert.Equal(expectedDescription, parameters.Description);
+        Assert.Equal(expectedDisplayName, parameters.DisplayName);
         Assert.Equal(expectedInstructions, parameters.Instructions);
         Assert.NotNull(parameters.Betas);
         Assert.Equal(expectedBetas.Count, parameters.Betas.Count);
@@ -39,9 +45,12 @@ public class BundleUpdateParamsTest : TestBase
         var parameters = new BundleUpdateParams
         {
             BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq",
+            Description = "description",
             Instructions = "instructions",
         };
 
+        Assert.Null(parameters.DisplayName);
+        Assert.False(parameters.RawBodyData.ContainsKey("display_name"));
         Assert.Null(parameters.Betas);
         Assert.False(parameters.RawHeaderData.ContainsKey("anthropic-beta"));
     }
@@ -52,12 +61,16 @@ public class BundleUpdateParamsTest : TestBase
         var parameters = new BundleUpdateParams
         {
             BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq",
+            Description = "description",
             Instructions = "instructions",
 
             // Null should be interpreted as omitted for these properties
+            DisplayName = null,
             Betas = null,
         };
 
+        Assert.Null(parameters.DisplayName);
+        Assert.False(parameters.RawBodyData.ContainsKey("display_name"));
         Assert.Null(parameters.Betas);
         Assert.False(parameters.RawHeaderData.ContainsKey("anthropic-beta"));
     }
@@ -68,14 +81,19 @@ public class BundleUpdateParamsTest : TestBase
         var parameters = new BundleUpdateParams
         {
             BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq",
+            Description = "description",
+            DisplayName = "display_name",
             Instructions = "instructions",
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
         } with
         {
             // Null should be interpreted as omitted for these properties
+            DisplayName = null,
             Betas = null,
         };
 
+        Assert.Null(parameters.DisplayName);
+        Assert.False(parameters.RawBodyData.ContainsKey("display_name"));
         Assert.Null(parameters.Betas);
         Assert.False(parameters.RawHeaderData.ContainsKey("anthropic-beta"));
     }
@@ -86,9 +104,12 @@ public class BundleUpdateParamsTest : TestBase
         var parameters = new BundleUpdateParams
         {
             BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq",
+            DisplayName = "display_name",
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
         };
 
+        Assert.Null(parameters.Description);
+        Assert.False(parameters.RawBodyData.ContainsKey("description"));
         Assert.Null(parameters.Instructions);
         Assert.False(parameters.RawBodyData.ContainsKey("instructions"));
     }
@@ -99,11 +120,15 @@ public class BundleUpdateParamsTest : TestBase
         var parameters = new BundleUpdateParams
         {
             BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq",
+            DisplayName = "display_name",
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
 
+            Description = null,
             Instructions = null,
         };
 
+        Assert.Null(parameters.Description);
+        Assert.True(parameters.RawBodyData.ContainsKey("description"));
         Assert.Null(parameters.Instructions);
         Assert.True(parameters.RawBodyData.ContainsKey("instructions"));
     }
@@ -149,6 +174,8 @@ public class BundleUpdateParamsTest : TestBase
         var parameters = new BundleUpdateParams
         {
             BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq",
+            Description = "description",
+            DisplayName = "display_name",
             Instructions = "instructions",
             Betas = [AnthropicBeta.ComputerUse2024_10_22],
         };

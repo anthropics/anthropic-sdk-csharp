@@ -8,6 +8,7 @@ using Anthropic.Models;
 using Anthropic.Models.Beta;
 using Anthropic.Models.Beta.Environments;
 using Anthropic.Models.Beta.Environments.Work;
+using Anthropic.Models.Beta.Messages;
 using Anthropic.Models.Beta.Organization;
 using Anthropic.Models.Beta.Organization.Apps.ProjectTagKeys;
 using Anthropic.Models.Beta.Organization.ClaudeCode.ManagedSettings;
@@ -686,9 +687,44 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaResumptionRequestChangedValidationWorks()
+    {
+        ErrorDetails value = new BetaResumptionRequestChangedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaResumptionTokenInvalidValidationWorks()
+    {
+        ErrorDetails value = new BetaResumptionTokenInvalidErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaResumptionTokenRequiredValidationWorks()
+    {
+        ErrorDetails value = new BetaResumptionTokenRequiredErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaResumptionTokenUnusableValidationWorks()
+    {
+        ErrorDetails value = new BetaResumptionTokenUnusableErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
     public void BetaOrganizationMcpServersDisabledValidationWorks()
     {
         ErrorDetails value = new BetaOrganizationMcpServersDisabledErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaResumptionTokenCheckUnavailableValidationWorks()
+    {
+        ErrorDetails value = new BetaResumptionTokenCheckUnavailableErrorDetails();
         value.Validate();
     }
 
@@ -1362,16 +1398,9 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
-    public void BetaBundleAttachmentNotSupportedValidationWorks()
+    public void BetaBundleLimitExceededValidationWorks()
     {
-        ErrorDetails value = new BetaBundleAttachmentNotSupportedErrorDetails();
-        value.Validate();
-    }
-
-    [Fact]
-    public void BetaBundleOnCallValidationWorks()
-    {
-        ErrorDetails value = new BetaBundleOnCallErrorDetails();
+        ErrorDetails value = new BetaBundleLimitExceededErrorDetails();
         value.Validate();
     }
 
@@ -1390,6 +1419,27 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaRemoteSessionsNotEnabledValidationWorks()
+    {
+        ErrorDetails value = new BetaRemoteSessionsNotEnabledErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaBundleAttachmentNotSupportedValidationWorks()
+    {
+        ErrorDetails value = new BetaBundleAttachmentNotSupportedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaBundleOnCallValidationWorks()
+    {
+        ErrorDetails value = new BetaBundleOnCallErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
     public void BetaPluginLimitExceededValidationWorks()
     {
         ErrorDetails value = new BetaPluginLimitExceededErrorDetails();
@@ -1400,13 +1450,6 @@ public class ErrorDetailsTest : TestBase
     public void BetaPluginNotAvailableValidationWorks()
     {
         ErrorDetails value = new BetaPluginNotAvailableErrorDetails(["string"]);
-        value.Validate();
-    }
-
-    [Fact]
-    public void BetaRemoteSessionsNotEnabledValidationWorks()
-    {
-        ErrorDetails value = new BetaRemoteSessionsNotEnabledErrorDetails();
         value.Validate();
     }
 
@@ -1444,6 +1487,83 @@ public class ErrorDetailsTest : TestBase
     public void BetaRepositoryWritableValidationWorks()
     {
         ErrorDetails value = new BetaRepositoryWritableErrorDetails(["string"]);
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaCredentialAuthRequiredValidationWorks()
+    {
+        ErrorDetails value = new BetaCredentialAuthRequiredErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaCredentialHostNotAllowedValidationWorks()
+    {
+        ErrorDetails value = new BetaCredentialHostNotAllowedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaCredentialHostRestrictedValidationWorks()
+    {
+        ErrorDetails value = new BetaCredentialHostRestrictedErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaCredentialLimitExceededValidationWorks()
+    {
+        ErrorDetails value = new BetaCredentialLimitExceededErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaCredentialAlreadyExistsValidationWorks()
+    {
+        ErrorDetails value = new BetaCredentialAlreadyExistsErrorDetails("credential_id");
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaCredentialHostInUseValidationWorks()
+    {
+        ErrorDetails value = new BetaCredentialHostInUseErrorDetails("credential_id");
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaCredentialReadOnlyValidationWorks()
+    {
+        ErrorDetails value = new BetaCredentialReadOnlyErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaClaudeTagCredentialsNotEnabledValidationWorks()
+    {
+        ErrorDetails value = new BetaClaudeTagCredentialsNotEnabledErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaDomainLimitExceededValidationWorks()
+    {
+        ErrorDetails value = new BetaDomainLimitExceededErrorDetails();
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaDomainAlreadyExistsValidationWorks()
+    {
+        ErrorDetails value = new BetaDomainAlreadyExistsErrorDetails("domain_id");
+        value.Validate();
+    }
+
+    [Fact]
+    public void BetaDomainReadOnlyValidationWorks()
+    {
+        ErrorDetails value = new BetaDomainReadOnlyErrorDetails();
         value.Validate();
     }
 
@@ -2633,9 +2753,74 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaResumptionRequestChangedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaResumptionRequestChangedErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaResumptionTokenInvalidSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaResumptionTokenInvalidErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaResumptionTokenRequiredSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaResumptionTokenRequiredErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaResumptionTokenUnusableSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaResumptionTokenUnusableErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
     public void BetaOrganizationMcpServersDisabledSerializationRoundtripWorks()
     {
         ErrorDetails value = new BetaOrganizationMcpServersDisabledErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaResumptionTokenCheckUnavailableSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaResumptionTokenCheckUnavailableErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -3849,22 +4034,9 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
-    public void BetaBundleAttachmentNotSupportedSerializationRoundtripWorks()
+    public void BetaBundleLimitExceededSerializationRoundtripWorks()
     {
-        ErrorDetails value = new BetaBundleAttachmentNotSupportedErrorDetails();
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
-            element,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void BetaBundleOnCallSerializationRoundtripWorks()
-    {
-        ErrorDetails value = new BetaBundleOnCallErrorDetails();
+        ErrorDetails value = new BetaBundleLimitExceededErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -3901,6 +4073,45 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaRemoteSessionsNotEnabledSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaRemoteSessionsNotEnabledErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaBundleAttachmentNotSupportedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaBundleAttachmentNotSupportedErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaBundleOnCallSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaBundleOnCallErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
     public void BetaPluginLimitExceededSerializationRoundtripWorks()
     {
         ErrorDetails value = new BetaPluginLimitExceededErrorDetails();
@@ -3917,19 +4128,6 @@ public class ErrorDetailsTest : TestBase
     public void BetaPluginNotAvailableSerializationRoundtripWorks()
     {
         ErrorDetails value = new BetaPluginNotAvailableErrorDetails(["string"]);
-        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
-            element,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void BetaRemoteSessionsNotEnabledSerializationRoundtripWorks()
-    {
-        ErrorDetails value = new BetaRemoteSessionsNotEnabledErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -3997,6 +4195,149 @@ public class ErrorDetailsTest : TestBase
     public void BetaRepositoryWritableSerializationRoundtripWorks()
     {
         ErrorDetails value = new BetaRepositoryWritableErrorDetails(["string"]);
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaCredentialAuthRequiredSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaCredentialAuthRequiredErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaCredentialHostNotAllowedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaCredentialHostNotAllowedErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaCredentialHostRestrictedSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaCredentialHostRestrictedErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaCredentialLimitExceededSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaCredentialLimitExceededErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaCredentialAlreadyExistsSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaCredentialAlreadyExistsErrorDetails("credential_id");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaCredentialHostInUseSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaCredentialHostInUseErrorDetails("credential_id");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaCredentialReadOnlySerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaCredentialReadOnlyErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaClaudeTagCredentialsNotEnabledSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaClaudeTagCredentialsNotEnabledErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaDomainLimitExceededSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaDomainLimitExceededErrorDetails();
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaDomainAlreadyExistsSerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaDomainAlreadyExistsErrorDetails("domain_id");
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
+            element,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void BetaDomainReadOnlySerializationRoundtripWorks()
+    {
+        ErrorDetails value = new BetaDomainReadOnlyErrorDetails();
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ErrorDetails>(
             element,
@@ -4729,10 +5070,48 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaResumptionRequestChangedErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaResumptionRequestChangedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.ResumptionRequestChanged, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaResumptionTokenInvalidErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaResumptionTokenInvalidErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.ResumptionTokenInvalid, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaResumptionTokenRequiredErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaResumptionTokenRequiredErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.ResumptionTokenRequired, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaResumptionTokenUnusableErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaResumptionTokenUnusableErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.ResumptionTokenUnusable, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void BetaOrganizationMcpServersDisabledErrorCodeWorks()
     {
         ErrorDetails value = new BetaOrganizationMcpServersDisabledErrorDetails();
         Assert.Equal(ErrorDetailsErrorCode.OrganizationMcpServersDisabled, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaResumptionTokenCheckUnavailableErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaResumptionTokenCheckUnavailableErrorDetails();
+        Assert.Equal(
+            ErrorDetailsErrorCode.ResumptionTokenCheckUnavailable,
+            value.ErrorCode.Value()
+        );
     }
 
     [Fact]
@@ -5438,17 +5817,10 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
-    public void BetaBundleAttachmentNotSupportedErrorCodeWorks()
+    public void BetaBundleLimitExceededErrorCodeWorks()
     {
-        ErrorDetails value = new BetaBundleAttachmentNotSupportedErrorDetails();
-        Assert.Equal(ErrorDetailsErrorCode.BundleAttachmentNotSupported, value.ErrorCode.Value());
-    }
-
-    [Fact]
-    public void BetaBundleOnCallErrorCodeWorks()
-    {
-        ErrorDetails value = new BetaBundleOnCallErrorDetails();
-        Assert.Equal(ErrorDetailsErrorCode.BundleOnCall, value.ErrorCode.Value());
+        ErrorDetails value = new BetaBundleLimitExceededErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.BundleLimitExceeded, value.ErrorCode.Value());
     }
 
     [Fact]
@@ -5466,6 +5838,27 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaRemoteSessionsNotEnabledErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaRemoteSessionsNotEnabledErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.RemoteSessionsNotEnabled, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaBundleAttachmentNotSupportedErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaBundleAttachmentNotSupportedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.BundleAttachmentNotSupported, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaBundleOnCallErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaBundleOnCallErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.BundleOnCall, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void BetaPluginLimitExceededErrorCodeWorks()
     {
         ErrorDetails value = new BetaPluginLimitExceededErrorDetails();
@@ -5477,13 +5870,6 @@ public class ErrorDetailsTest : TestBase
     {
         ErrorDetails value = new BetaPluginNotAvailableErrorDetails(["string"]);
         Assert.Equal(ErrorDetailsErrorCode.PluginNotAvailable, value.ErrorCode.Value());
-    }
-
-    [Fact]
-    public void BetaRemoteSessionsNotEnabledErrorCodeWorks()
-    {
-        ErrorDetails value = new BetaRemoteSessionsNotEnabledErrorDetails();
-        Assert.Equal(ErrorDetailsErrorCode.RemoteSessionsNotEnabled, value.ErrorCode.Value());
     }
 
     [Fact]
@@ -5524,6 +5910,83 @@ public class ErrorDetailsTest : TestBase
     }
 
     [Fact]
+    public void BetaCredentialAuthRequiredErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaCredentialAuthRequiredErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.CredentialAuthRequired, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaCredentialHostNotAllowedErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaCredentialHostNotAllowedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.CredentialHostNotAllowed, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaCredentialHostRestrictedErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaCredentialHostRestrictedErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.CredentialHostRestricted, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaCredentialLimitExceededErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaCredentialLimitExceededErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.CredentialLimitExceeded, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaCredentialAlreadyExistsErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaCredentialAlreadyExistsErrorDetails("credential_id");
+        Assert.Equal(ErrorDetailsErrorCode.CredentialAlreadyExists, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaCredentialHostInUseErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaCredentialHostInUseErrorDetails("credential_id");
+        Assert.Equal(ErrorDetailsErrorCode.CredentialHostInUse, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaCredentialReadOnlyErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaCredentialReadOnlyErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.CredentialReadOnly, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaClaudeTagCredentialsNotEnabledErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaClaudeTagCredentialsNotEnabledErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.ClaudeTagCredentialsNotEnabled, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaDomainLimitExceededErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaDomainLimitExceededErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.DomainLimitExceeded, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaDomainAlreadyExistsErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaDomainAlreadyExistsErrorDetails("domain_id");
+        Assert.Equal(ErrorDetailsErrorCode.DomainAlreadyExists, value.ErrorCode.Value());
+    }
+
+    [Fact]
+    public void BetaDomainReadOnlyErrorCodeWorks()
+    {
+        ErrorDetails value = new BetaDomainReadOnlyErrorDetails();
+        Assert.Equal(ErrorDetailsErrorCode.DomainReadOnly, value.ErrorCode.Value());
+    }
+
+    [Fact]
     public void UnknownVariantCommonProperties_Works()
     {
         ErrorDetails value = new(
@@ -5540,7 +6003,8 @@ public class ErrorDetailsTest : TestBase
                   "slack_channel_id": "slack_channel_id",
                   "repositories": [
                     "string"
-                  ]
+                  ],
+                  "credential_id": "credential_id"
                 }
                 """
             )
@@ -5555,6 +6019,7 @@ public class ErrorDetailsTest : TestBase
         string expectedIPRange = "ip_range";
         string expectedSlackChannelID = "slack_channel_id";
         List<string> expectedRepositories = ["string"];
+        string expectedCredentialID = "credential_id";
 
         Assert.Equal(expectedErrorCode, value.ErrorCode);
         Assert.NotNull(value.Paths);
@@ -5573,6 +6038,7 @@ public class ErrorDetailsTest : TestBase
         {
             Assert.Equal(expectedRepositories[i], value.Repositories[i]);
         }
+        Assert.Equal(expectedCredentialID, value.CredentialID);
 
         ErrorDetails emptyValue = new(JsonSerializer.Deserialize<JsonElement>("{}"));
 
@@ -5583,6 +6049,7 @@ public class ErrorDetailsTest : TestBase
         Assert.Null(emptyValue.IPRange);
         Assert.Null(emptyValue.SlackChannelID);
         Assert.Null(emptyValue.Repositories);
+        Assert.Null(emptyValue.CredentialID);
 
         ErrorDetails mismatchedValue = new(
             JsonSerializer.Deserialize<JsonElement>(
@@ -5599,6 +6066,9 @@ public class ErrorDetailsTest : TestBase
                   ],
                   "slack_channel_id": [
                     "invalid"
+                  ],
+                  "credential_id": [
+                    "invalid"
                   ]
                 }
                 """
@@ -5609,6 +6079,7 @@ public class ErrorDetailsTest : TestBase
         Assert.Null(mismatchedValue.PluginVersionID);
         Assert.Null(mismatchedValue.IPRange);
         Assert.Null(mismatchedValue.SlackChannelID);
+        Assert.Null(mismatchedValue.CredentialID);
     }
 }
 
@@ -5705,7 +6176,12 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.ScanFailed)]
     [InlineData(ErrorDetailsErrorCode.ScanPending)]
     [InlineData(ErrorDetailsErrorCode.McpServerNameInvalid)]
+    [InlineData(ErrorDetailsErrorCode.ResumptionRequestChanged)]
+    [InlineData(ErrorDetailsErrorCode.ResumptionTokenInvalid)]
+    [InlineData(ErrorDetailsErrorCode.ResumptionTokenRequired)]
+    [InlineData(ErrorDetailsErrorCode.ResumptionTokenUnusable)]
     [InlineData(ErrorDetailsErrorCode.OrganizationMcpServersDisabled)]
+    [InlineData(ErrorDetailsErrorCode.ResumptionTokenCheckUnavailable)]
     [InlineData(ErrorDetailsErrorCode.EnvironmentCreateDisabled)]
     [InlineData(ErrorDetailsErrorCode.EnvironmentArchived)]
     [InlineData(ErrorDetailsErrorCode.InvalidConfigTypeChange)]
@@ -5795,18 +6271,30 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.EnvironmentNotFound)]
     [InlineData(ErrorDetailsErrorCode.SlackChannelSetUpEnvironmentNotFound)]
     [InlineData(ErrorDetailsErrorCode.SlackChannelSetUpSettingsConflict)]
-    [InlineData(ErrorDetailsErrorCode.BundleAttachmentNotSupported)]
-    [InlineData(ErrorDetailsErrorCode.BundleOnCall)]
+    [InlineData(ErrorDetailsErrorCode.BundleLimitExceeded)]
     [InlineData(ErrorDetailsErrorCode.CmekNotRuledOut)]
     [InlineData(ErrorDetailsErrorCode.CmekOperationUnsupported)]
+    [InlineData(ErrorDetailsErrorCode.RemoteSessionsNotEnabled)]
+    [InlineData(ErrorDetailsErrorCode.BundleAttachmentNotSupported)]
+    [InlineData(ErrorDetailsErrorCode.BundleOnCall)]
     [InlineData(ErrorDetailsErrorCode.PluginLimitExceeded)]
     [InlineData(ErrorDetailsErrorCode.PluginNotAvailable)]
-    [InlineData(ErrorDetailsErrorCode.RemoteSessionsNotEnabled)]
     [InlineData(ErrorDetailsErrorCode.RepositoryLimitExceeded)]
     [InlineData(ErrorDetailsErrorCode.RepositoryNotAvailable)]
     [InlineData(ErrorDetailsErrorCode.RepositoryReadOnly)]
     [InlineData(ErrorDetailsErrorCode.RepositoryRenamed)]
     [InlineData(ErrorDetailsErrorCode.RepositoryWritable)]
+    [InlineData(ErrorDetailsErrorCode.CredentialAuthRequired)]
+    [InlineData(ErrorDetailsErrorCode.CredentialHostNotAllowed)]
+    [InlineData(ErrorDetailsErrorCode.CredentialHostRestricted)]
+    [InlineData(ErrorDetailsErrorCode.CredentialLimitExceeded)]
+    [InlineData(ErrorDetailsErrorCode.CredentialAlreadyExists)]
+    [InlineData(ErrorDetailsErrorCode.CredentialHostInUse)]
+    [InlineData(ErrorDetailsErrorCode.CredentialReadOnly)]
+    [InlineData(ErrorDetailsErrorCode.ClaudeTagCredentialsNotEnabled)]
+    [InlineData(ErrorDetailsErrorCode.DomainLimitExceeded)]
+    [InlineData(ErrorDetailsErrorCode.DomainAlreadyExists)]
+    [InlineData(ErrorDetailsErrorCode.DomainReadOnly)]
     public void Validation_Works(ErrorDetailsErrorCode rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -6070,9 +6558,34 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.ScanPending, 81, "scan_pending")]
     [InlineData(ErrorDetailsErrorCode.McpServerNameInvalid, 1186859428, "mcp_server_name_invalid")]
     [InlineData(
+        ErrorDetailsErrorCode.ResumptionRequestChanged,
+        759023239,
+        "resumption_request_changed"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.ResumptionTokenInvalid,
+        277451311,
+        "resumption_token_invalid"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.ResumptionTokenRequired,
+        2075776301,
+        "resumption_token_required"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.ResumptionTokenUnusable,
+        2125359790,
+        "resumption_token_unusable"
+    )]
+    [InlineData(
         ErrorDetailsErrorCode.OrganizationMcpServersDisabled,
         2119587580,
         "organization_mcp_servers_disabled"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.ResumptionTokenCheckUnavailable,
+        1700468013,
+        "resumption_token_check_unavailable"
     )]
     [InlineData(ErrorDetailsErrorCode.EnvironmentCreateDisabled, 62, "environment_create_disabled")]
     [InlineData(ErrorDetailsErrorCode.EnvironmentArchived, 63, "environment_archived")]
@@ -6367,25 +6880,26 @@ public class ErrorDetailsErrorCodeTest : TestBase
         96,
         "slack_channel_set_up_settings_conflict"
     )]
-    [InlineData(
-        ErrorDetailsErrorCode.BundleAttachmentNotSupported,
-        97,
-        "bundle_attachment_not_supported"
-    )]
-    [InlineData(ErrorDetailsErrorCode.BundleOnCall, 98, "bundle_on_call")]
+    [InlineData(ErrorDetailsErrorCode.BundleLimitExceeded, 204297133, "bundle_limit_exceeded")]
     [InlineData(ErrorDetailsErrorCode.CmekNotRuledOut, 2079387732, "cmek_not_ruled_out")]
     [InlineData(
         ErrorDetailsErrorCode.CmekOperationUnsupported,
         621016883,
         "cmek_operation_unsupported"
     )]
-    [InlineData(ErrorDetailsErrorCode.PluginLimitExceeded, 1734397026, "plugin_limit_exceeded")]
-    [InlineData(ErrorDetailsErrorCode.PluginNotAvailable, 544599364, "plugin_not_available")]
     [InlineData(
         ErrorDetailsErrorCode.RemoteSessionsNotEnabled,
         1707623115,
         "remote_sessions_not_enabled"
     )]
+    [InlineData(
+        ErrorDetailsErrorCode.BundleAttachmentNotSupported,
+        97,
+        "bundle_attachment_not_supported"
+    )]
+    [InlineData(ErrorDetailsErrorCode.BundleOnCall, 98, "bundle_on_call")]
+    [InlineData(ErrorDetailsErrorCode.PluginLimitExceeded, 1734397026, "plugin_limit_exceeded")]
+    [InlineData(ErrorDetailsErrorCode.PluginNotAvailable, 544599364, "plugin_not_available")]
     [InlineData(
         ErrorDetailsErrorCode.RepositoryLimitExceeded,
         1155042771,
@@ -6399,6 +6913,41 @@ public class ErrorDetailsErrorCodeTest : TestBase
     [InlineData(ErrorDetailsErrorCode.RepositoryReadOnly, 12211854, "repository_read_only")]
     [InlineData(ErrorDetailsErrorCode.RepositoryRenamed, 455353979, "repository_renamed")]
     [InlineData(ErrorDetailsErrorCode.RepositoryWritable, 1564829779, "repository_writable")]
+    [InlineData(
+        ErrorDetailsErrorCode.CredentialAuthRequired,
+        1011412296,
+        "credential_auth_required"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.CredentialHostNotAllowed,
+        1899529415,
+        "credential_host_not_allowed"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.CredentialHostRestricted,
+        1138061299,
+        "credential_host_restricted"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.CredentialLimitExceeded,
+        467701302,
+        "credential_limit_exceeded"
+    )]
+    [InlineData(
+        ErrorDetailsErrorCode.CredentialAlreadyExists,
+        620682391,
+        "credential_already_exists"
+    )]
+    [InlineData(ErrorDetailsErrorCode.CredentialHostInUse, 1904050639, "credential_host_in_use")]
+    [InlineData(ErrorDetailsErrorCode.CredentialReadOnly, 2032550300, "credential_read_only")]
+    [InlineData(
+        ErrorDetailsErrorCode.ClaudeTagCredentialsNotEnabled,
+        37450694,
+        "claude_tag_credentials_not_enabled"
+    )]
+    [InlineData(ErrorDetailsErrorCode.DomainLimitExceeded, 1597657822, "domain_limit_exceeded")]
+    [InlineData(ErrorDetailsErrorCode.DomainAlreadyExists, 1912518322, "domain_already_exists")]
+    [InlineData(ErrorDetailsErrorCode.DomainReadOnly, 1455849651, "domain_read_only")]
     public void EnumMemberSerializationRoundtrip_Works(
         ErrorDetailsErrorCode rawValue,
         int number,

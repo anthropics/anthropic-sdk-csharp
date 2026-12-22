@@ -10,6 +10,7 @@ using Anthropic.Core;
 using Anthropic.Exceptions;
 using Anthropic.Models.Beta.Messages;
 using Anthropic.Services;
+using Anthropic.Tests.TestHelpers;
 
 #pragma warning disable MEAI001 // [Experimental] APIs in Microsoft.Extensions.AI
 #pragma warning disable IDE0130 // Namespace does not match folder structure
@@ -2860,6 +2861,86 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
     }
 
     [Fact]
+    public async Task GetStreamingResponseAsync_LeavesOutIncompleteToolCalls()
+    {
+        var events = ResumptionStream.Events("tool_use", ResumptionStream.CallsAfterFallback);
+        VerbatimHttpHandler handler = new("", ResumptionStream.Sse(events));
+
+        var response = await CreateChatClient(handler, "claude-haiku-4-5")
+            .GetStreamingResponseAsync("Hi", new(), TestContext.Current.CancellationToken)
+            .ToChatResponseAsync(TestContext.Current.CancellationToken);
+
+        Assert.Equal(
+            ["toolu_a Paris", "toolu_b Rome"],
+            response
+                .Messages.SelectMany(message => message.Contents)
+                .OfType<FunctionCallContent>()
+                .Select(call => $"{call.CallId} {call.Arguments!["location"]}")
+        );
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_KeepsIncompleteText()
+    {
+        VerbatimHttpHandler handler = new(
+            "",
+            """{"id":"m","model":"m","content":[],"incomplete_content":[{"type":"incomplete_text","text":"Take thr","citations":null}],"stop_reason":"max_tokens","usage":{"input_tokens":1,"output_tokens":1}}"""
+        );
+
+        var response = await CreateChatClient(handler, "claude-haiku-4-5")
+            .GetResponseAsync("Hi", new(), TestContext.Current.CancellationToken);
+
+        Assert.Equal("Take thr", response.Text);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task LeavesOutToolCallsBeforeAFallback(bool streams)
+    {
+        VerbatimHttpHandler handler = new(
+            "",
+            streams
+                ? ResumptionStream.Sse(
+                    ResumptionStream.Events(
+                        "tool_use",
+                        [
+                            ResumptionStream.Call("toolu_refused"),
+                            .. ResumptionStream.CallsAfterFallback,
+                        ]
+                    )
+                )
+                : """{"id":"m","model":"m","content":[{"type":"thinking","thinking":"","signature":"s"},{"type":"text","text":"Hi."},{"type":"tool_use","id":"toolu_refused","name":"f","input":{}},{"type":"fallback"},{"type":"tool_use","id":"toolu_a","name":"f","input":{}},{"type":"tool_use","id":"toolu_b","name":"f","input":{}}],"incomplete_content":[],"stop_reason":"tool_use","usage":{"input_tokens":1,"output_tokens":1}}"""
+        );
+        var client = CreateChatClient(handler, "model-a");
+        ChatOptions options = new()
+        {
+            RawRepresentationFactory = _ => new MessageCreateParams
+            {
+                Model = "model-a",
+                MaxTokens = 1024,
+                Messages = [],
+                Fallbacks = new List<BetaFallbackParam> { new("model-b") },
+            },
+        };
+        var token = TestContext.Current.CancellationToken;
+
+        var response = await (
+            streams
+                ? client.GetStreamingResponseAsync("Hi", options, token).ToChatResponseAsync(token)
+                : client.GetResponseAsync("Hi", options, token)
+        );
+
+        var contents = response.Messages.Single().Contents;
+        Assert.Equal("Hi.", response.Text);
+        Assert.Equal(
+            ["toolu_a", "toolu_b"],
+            contents.OfType<FunctionCallContent>().Select(call => call.CallId)
+        );
+        Assert.Empty(contents.OfType<TextReasoningContent>());
+    }
+
+    [Fact]
     public async Task GetResponseAsync_MeaiUserAgentHeader_HasCorrectFormat()
     {
         string[]? capturedUserAgentValues = null;
@@ -3839,5 +3920,149 @@ public class AnthropicClientBetaExtensionsTests : AnthropicClientExtensionsTests
         Assert.NotNull(response);
         Assert.NotNull(capturedBetaHeaders);
         Assert.Contains("context-management-2025-06-27", capturedBetaHeaders);
+    }
+
+    [Fact]
+    public Task GetResponseAsync_WithSkillTool_WithoutContainer_SendsSkillsOnly() =>
+        AssertContainerSentWithSkillTool(
+            template => template,
+            """
+            { "skills": [{ "type": "anthropic", "skill_id": "pptx" }] }
+            """
+        );
+
+    [Fact]
+    public Task GetResponseAsync_WithSkillTool_KeepsContainerIdGivenAsString() =>
+        AssertContainerSentWithSkillTool(
+            template => template with { Container = "container_123" },
+            """
+            { "id": "container_123", "skills": [{ "type": "anthropic", "skill_id": "pptx" }] }
+            """
+        );
+
+    [Fact]
+    public Task GetResponseAsync_WithSkillTool_KeepsContainerIdAndSkills() =>
+        AssertContainerSentWithSkillTool(
+            template =>
+                template with
+                {
+                    Container = new BetaContainerParams()
+                    {
+                        ID = "container_123",
+                        Skills = [new() { Type = BetaSkillParamsType.Custom, SkillID = "skill_1" }],
+                    },
+                },
+            """
+            {
+                "id": "container_123",
+                "skills": [
+                    { "type": "custom", "skill_id": "skill_1" },
+                    { "type": "anthropic", "skill_id": "pptx" }
+                ]
+            }
+            """
+        );
+
+    [Fact]
+    public Task GetResponseAsync_WithSkillTool_KeepsRawContainerFields() =>
+        AssertContainerSentWithSkillTool(
+            template =>
+            {
+                // Disposed before the request is built, so only the body's own copy can be sent.
+                using JsonDocument container = JsonDocument.Parse(
+                    """
+                    {
+                        "id": "container_123",
+                        "new_field": { "a": 1 },
+                        "skills": [{ "type": "new_type", "skill_id": "skill_1", "new_field": 2 }]
+                    }
+                    """
+                );
+                return template with { Container = new(container.RootElement) };
+            },
+            """
+            {
+                "id": "container_123",
+                "new_field": { "a": 1 },
+                "skills": [
+                    { "type": "new_type", "skill_id": "skill_1", "new_field": 2 },
+                    { "type": "anthropic", "skill_id": "pptx" }
+                ]
+            }
+            """
+        );
+
+    private async Task AssertContainerSentWithSkillTool(
+        Func<MessageCreateParams, MessageCreateParams> setContainer,
+        string expectedContainer
+    )
+    {
+        VerbatimHttpHandler handler = new(
+            expectedRequest: $$"""
+            {
+                "max_tokens": 1024,
+                "model": "claude-haiku-4-5",
+                "messages": [{
+                    "role": "user",
+                    "content": [{
+                        "type": "text",
+                        "text": "Test"
+                    }]
+                }],
+                "container": {{expectedContainer}},
+                "tools": [{
+                    "name": "code_execution",
+                    "type": "code_execution_20250825"
+                }]
+            }
+            """,
+            actualResponse: """
+            {
+                "id": "msg_skill_01",
+                "type": "message",
+                "role": "assistant",
+                "model": "claude-haiku-4-5",
+                "content": [{
+                    "type": "text",
+                    "text": "Response"
+                }],
+                "stop_reason": "end_turn",
+                "usage": {
+                    "input_tokens": 15,
+                    "output_tokens": 5
+                }
+            }
+            """
+        );
+
+        IChatClient chatClient = CreateChatClient(handler, "claude-haiku-4-5");
+
+        ChatOptions options = new()
+        {
+            RawRepresentationFactory = _ =>
+                setContainer(
+                    new()
+                    {
+                        MaxTokens = 1024,
+                        Model = "claude-haiku-4-5",
+                        Messages = [],
+                    }
+                ),
+            Tools =
+            [
+                new BetaSkillParams()
+                {
+                    Type = BetaSkillParamsType.Anthropic,
+                    SkillID = "pptx",
+                }.AsAITool(),
+            ],
+        };
+
+        ChatResponse response = await chatClient.GetResponseAsync(
+            "Test",
+            options,
+            TestContext.Current.CancellationToken
+        );
+        Assert.Equal("Response", response.Text);
     }
 }

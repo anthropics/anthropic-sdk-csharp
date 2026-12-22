@@ -399,6 +399,41 @@ public record class ThreadCreateParams : ParamsBase
     }
 
     /// <summary>
+    /// With `{"type": "enabled"}`, a response that stops at `max_tokens`, the server
+    /// timeout, `pause_turn` or a refusal leaves any incomplete block out of `content`,
+    /// and `stop_details.resumption` says whether a token continues the turn. After
+    /// a refusal, the token is for another model. `{"type": "disabled"}`, the default,
+    /// returns no token.
+    /// </summary>
+    public BetaResumptionParam? Resumption
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<BetaResumptionParam>("resumption");
+        }
+        init { this._rawBodyData.Set("resumption", value); }
+    }
+
+    /// <summary>
+    /// How many minutes the server works on the request: an integer from 15 to 60.
+    /// The default is 60. The value is an upper bound and is not precise. A request
+    /// that is still running at the timeout ends in a `timeout_error`. With `resumption`
+    /// enabled, it ends with `stop_reason: "server_timeout"` instead, unless it has
+    /// no new output or the server cannot stop it cleanly. A client that enables
+    /// `resumption` can set its own timeout to the same value.
+    /// </summary>
+    public long? ServerTimeoutMinutes
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableStruct<long>("server_timeout_minutes");
+        }
+        init { this._rawBodyData.Set("server_timeout_minutes", value); }
+    }
+
+    /// <summary>
     /// Determines whether to use priority capacity (if available) or standard capacity
     /// for this request.
     ///
