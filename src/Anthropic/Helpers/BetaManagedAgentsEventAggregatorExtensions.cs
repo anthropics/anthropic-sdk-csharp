@@ -1,4 +1,7 @@
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
+using System.Threading;
+using System.Threading.Tasks;
 using Anthropic.Exceptions;
 using Anthropic.Models.Beta.Bedrock.Sessions.Events;
 using Anthropic.Models.Beta.Bedrock.Sessions.Threads;
@@ -35,17 +38,18 @@ public static class BetaManagedAgentsEventAggregatorExtensions
     /// <returns>An <see cref="IAsyncEnumerable{T}"/> that mirrors <paramref name="source"/>.</returns>
     public static async IAsyncEnumerable<BetaManagedAgentsStreamSessionEvents> CollectAsync(
         this IAsyncEnumerable<BetaManagedAgentsStreamSessionEvents> source,
-        BetaManagedAgentsEventAggregator aggregator
+        BetaManagedAgentsEventAggregator aggregator,
+        [EnumeratorCancellation] CancellationToken cancellationToken = default
     )
     {
-        await foreach (var events in source)
+        await foreach (var events in source.WithCancellation(cancellationToken))
         {
             aggregator.Aggregate(events);
             yield return events;
         }
     }
 
-    /// <inheritdoc cref="CollectAsync(IAsyncEnumerable{BetaManagedAgentsStreamSessionEvents}, BetaManagedAgentsEventAggregator)"/>
+    /// <inheritdoc cref="CollectAsync(IAsyncEnumerable{BetaManagedAgentsStreamSessionEvents}, BetaManagedAgentsEventAggregator, CancellationToken)"/>
     public static async IAsyncEnumerable<BetaManagedAgentsStreamBedrockSessionEvents> CollectAsync(
         this IAsyncEnumerable<BetaManagedAgentsStreamBedrockSessionEvents> source,
         BetaManagedAgentsEventAggregator aggregator
@@ -58,7 +62,7 @@ public static class BetaManagedAgentsEventAggregatorExtensions
         }
     }
 
-    /// <inheritdoc cref="CollectAsync(IAsyncEnumerable{BetaManagedAgentsStreamSessionEvents}, BetaManagedAgentsEventAggregator)"/>
+    /// <inheritdoc cref="CollectAsync(IAsyncEnumerable{BetaManagedAgentsStreamSessionEvents}, BetaManagedAgentsEventAggregator, CancellationToken)"/>
     public static async IAsyncEnumerable<BetaManagedAgentsStreamSessionThreadEvents> CollectAsync(
         this IAsyncEnumerable<BetaManagedAgentsStreamSessionThreadEvents> source,
         BetaManagedAgentsEventAggregator aggregator
@@ -71,7 +75,7 @@ public static class BetaManagedAgentsEventAggregatorExtensions
         }
     }
 
-    /// <inheritdoc cref="CollectAsync(IAsyncEnumerable{BetaManagedAgentsStreamSessionEvents}, BetaManagedAgentsEventAggregator)"/>
+    /// <inheritdoc cref="CollectAsync(IAsyncEnumerable{BetaManagedAgentsStreamSessionEvents}, BetaManagedAgentsEventAggregator, CancellationToken)"/>
     public static async IAsyncEnumerable<BetaManagedAgentsStreamBedrockSessionThreadEvents> CollectAsync(
         this IAsyncEnumerable<BetaManagedAgentsStreamBedrockSessionThreadEvents> source,
         BetaManagedAgentsEventAggregator aggregator
