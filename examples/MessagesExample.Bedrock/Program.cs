@@ -21,7 +21,7 @@ MessageCreateParams parameters = new()
 {
     MaxTokens = 2048,
     Messages = [new UserMessageParam { Content = "Tell me a story about building the best SDK!" }],
-    Model = "global.anthropic.claude-sonnet-5-5",
+    Model = "global.anthropic.claude-sonnet-5-6",
 };
 
 var response = await client.Messages.Create(parameters);

@@ -14,7 +14,7 @@ Console.WriteLine("--- Example 1: Extract Person Information ---\n");
 var personMessage = await client.Messages.Create<PersonInfo>(
     new MessageCreateParams
     {
-        Model = "claude-sonnet-5-5",
+        Model = "claude-sonnet-5-6",
         MaxTokens = 1024,
         Messages =
         [
@@ -27,7 +27,7 @@ var personMessage = await client.Messages.Create<PersonInfo>(
     }
 );
 
-var person = personMessage.Content[0].Parsed();
+var person = personMessage.Content[^1].Parsed();
 if (person != null)
 {
     Console.WriteLine($"Name: {person.Name}");
@@ -45,7 +45,7 @@ Console.WriteLine("--- Example 2: Extract Company Information (Nested Objects & 
 var companyMessage = await client.Messages.Create<CompanyInfo>(
     new MessageCreateParams
     {
-        Model = "claude-sonnet-5-5",
+        Model = "claude-sonnet-5-6",
         MaxTokens = 2048,
         Messages =
         [
@@ -65,7 +65,7 @@ var companyMessage = await client.Messages.Create<CompanyInfo>(
     }
 );
 
-var company = companyMessage.Content[0].Parsed();
+var company = companyMessage.Content[^1].Parsed();
 if (company != null)
 {
     Console.WriteLine($"Company: {company.Name}");
@@ -90,8 +90,8 @@ Console.WriteLine("--- Example 3: Full Message with Structured Parsing ---\n");
 var sentimentMessage = await client.Messages.Create<SentimentResult>(
     new MessageCreateParams
     {
-        Model = "claude-sonnet-5-5",
-        MaxTokens = 256,
+        Model = "claude-sonnet-5-6",
+        MaxTokens = 1024,
         Messages =
         [
             new UserMessageParam
@@ -109,7 +109,7 @@ Console.WriteLine(
     $"Tokens used : {sentimentMessage.Usage.InputTokens} in / {sentimentMessage.Usage.OutputTokens} out"
 );
 
-var sentiment = sentimentMessage.Content[0].Parsed();
+var sentiment = sentimentMessage.Content[^1].Parsed();
 if (sentiment != null)
 {
     Console.WriteLine($"Sentiment   : {sentiment.Overall}");
@@ -136,7 +136,7 @@ Console.WriteLine("--- Example 5: Plain Class (No Base Class Required) ---\n");
 var productMessage = await client.Messages.Create<Product>(
     new MessageCreateParams
     {
-        Model = "claude-sonnet-5-5",
+        Model = "claude-sonnet-5-6",
         MaxTokens = 1024,
         Messages =
         [
@@ -149,7 +149,7 @@ var productMessage = await client.Messages.Create<Product>(
     }
 );
 
-var product = productMessage.Content[0].Parsed();
+var product = productMessage.Content[^1].Parsed();
 if (product != null)
 {
     Console.WriteLine($"Product: {product.Name}");
