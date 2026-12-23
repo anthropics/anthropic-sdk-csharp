@@ -396,6 +396,56 @@ public class BetaAutoResumeHandlerTest
         Assert.Equal(3, transport.RequestCount);
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task AConnectionThatDropsBeforeMessageStopKeepsTheBufferedEvents(bool onResume)
+    {
+        var reply = Timeout("T2", Text("hello")) with { CutAfter = 3 };
+        var sse = reply.Sse(onResume ? 2 : 1);
+        var prefix = sse.Substring(0, sse.IndexOf("event: message_stop", StringComparison.Ordinal));
+        var transport = onResume ? Transport(Timeout("T1")) : new FakeTransport();
+        transport.EnqueueStreaming(new TornStream(Encoding.UTF8.GetBytes(prefix)));
+        using var client = Client(transport, new BetaAutoResumeHandler(maxResumes: 3));
+        var stream = client.Beta.Messages.CreateStreaming(
+            Params(),
+            TestContext.Current.CancellationToken
+        );
+        List<BetaRawMessageStreamEvent> tail = [];
+
+        await Assert.ThrowsAsync<AnthropicIOException>(async () =>
+        {
+            await foreach (var item in stream)
+            {
+                if (
+                    item.Value
+                    is BetaRawContentBlockStopEvent { Incomplete: true }
+                        or BetaRawMessageDeltaEvent
+                        or BetaRawMessageStopEvent
+                )
+                {
+                    tail.Add(item);
+                }
+            }
+        });
+
+        Assert.Equal(onResume ? 2 : 1, transport.RequestCount);
+        Assert.Collection(
+            tail,
+            stop =>
+                Assert.Equal(
+                    onResume ? 1 : 0,
+                    Assert.IsType<BetaRawContentBlockStopEvent>(stop.Value).Index
+                ),
+            delta =>
+            {
+                var received = Assert.IsType<BetaRawMessageDeltaEvent>(delta.Value);
+                Assert.Equal("server_timeout", received.Delta.StopReason!.Raw());
+                Assert.Equal(1, received.Usage.OutputTokens);
+            }
+        );
+    }
+
     [Fact]
     public async Task AConnectionThatDropsAfterMessageStopLosesNothing()
     {
