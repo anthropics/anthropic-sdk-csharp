@@ -1069,6 +1069,7 @@ public static class AnthropicClientExtensions
             keeper = new(serverToolBlocks.Keys);
             toolResults = new(history);
 
+            ContentBlockParam? lastRawContent = null;
             foreach (ChatMessage message in history)
             {
                 if (message.Role == ChatRole.System)
@@ -1116,15 +1117,13 @@ public static class AnthropicClientExtensions
                     message.Role == ChatRole.Assistant
                         ? [.. TextBlockHistory.JoinCitedText(message.Contents)]
                         : message.Contents;
-                AIContent? lastText = messageContents.LastOrDefault(c =>
-                    c is TextContent t && !string.IsNullOrWhiteSpace(t.Text)
-                );
 
                 foreach (AIContent content in messageContents)
                 {
                     switch (content)
                     {
                         case AIContent ac when ac.RawRepresentation is ContentBlockParam rawContent:
+                            lastRawContent = rawContent;
                             contents.Add(rawContent);
                             break;
 
@@ -1144,14 +1143,6 @@ public static class AnthropicClientExtensions
                             string text = tc.Text;
                             if (message.Role == ChatRole.Assistant)
                             {
-                                // The API refuses a final assistant message that ends in whitespace,
-                                // so each message's last text is trimmed. An earlier text's trailing
-                                // space can separate two words.
-                                if (ReferenceEquals(tc, lastText))
-                                {
-                                    text = text.TrimEnd();
-                                }
-
                                 if (!string.IsNullOrWhiteSpace(text))
                                 {
                                     TextBlockParam textBlock = new() { Text = text };
@@ -1569,6 +1560,30 @@ public static class AnthropicClientExtensions
                 );
             }
 
+            // Inspect the converted request because messages and blocks can be omitted.
+            // Explicit raw blocks are passed through unchanged.
+            int lastMessageIndex = messageParams.Count - 1;
+            if (
+                lastMessageIndex >= 0
+                && messageParams[lastMessageIndex]
+                    .TryPickAssistant(out AssistantMessageParam? assistant)
+                && assistant.Content.TryPickContentBlockParams(
+                    out IReadOnlyList<ContentBlockParam>? blocks
+                )
+                && blocks.Count > 0
+                && !ReferenceEquals(blocks[blocks.Count - 1], lastRawContent)
+                && blocks[blocks.Count - 1].TryPickText(out TextBlockParam? finalTextBlock)
+            )
+            {
+                string trimmed = finalTextBlock.Text.TrimEnd();
+                if (trimmed.Length > 0 && trimmed.Length != finalTextBlock.Text.Length)
+                {
+                    List<ContentBlockParam> updated = [.. blocks];
+                    int lastBlockIndex = blocks.Count - 1;
+                    updated[lastBlockIndex] = finalTextBlock with { Text = trimmed };
+                    messageParams[lastMessageIndex] = assistant with { Content = updated };
+                }
+            }
             return messageParams;
         }
 
