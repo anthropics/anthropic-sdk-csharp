@@ -62,9 +62,10 @@ public sealed class AnthropicBedrockClient : AnthropicClient
 
     private AnthropicBedrockClient(
         IAnthropicBedrockCredentials bedrockCredentials,
-        ClientOptions clientOptions
+        ClientOptions clientOptions,
+        ClientOptions parentOptions
     )
-        : base(clientOptions)
+        : base(clientOptions, parentOptions)
     {
         _bedrockCredentials = bedrockCredentials;
         // The options normally carry the backend adaptation handler from the original
@@ -81,7 +82,7 @@ public sealed class AnthropicBedrockClient : AnthropicClient
     }
 
     private AnthropicBedrockClient Copy(Func<ClientOptions, ClientOptions> modifier) =>
-        new(_bedrockCredentials, this._options.Apply(modifier));
+        new(_bedrockCredentials, this._options.Apply(modifier), this._options);
 
     /// <summary>
     /// Beta resources. <c>Agents</c>, <c>Sessions</c> and <c>MemoryStores</c> take and return the

@@ -43,9 +43,10 @@ public class AnthropicVertexClient : AnthropicClient
 
     private AnthropicVertexClient(
         IAnthropicVertexCredentials vertexCredentials,
-        ClientOptions clientOptions
+        ClientOptions clientOptions,
+        ClientOptions parentOptions
     )
-        : base(clientOptions)
+        : base(clientOptions, parentOptions)
     {
         _vertexCredentials = vertexCredentials;
         // The options normally carry the backend adaptation handler from the original
@@ -67,6 +68,10 @@ public class AnthropicVertexClient : AnthropicClient
     /// <inheritdoc />
     public override IAnthropicClient WithOptions(Func<ClientOptions, ClientOptions> modifier)
     {
-        return new AnthropicVertexClient(_vertexCredentials, this._options.Apply(modifier));
+        return new AnthropicVertexClient(
+            _vertexCredentials,
+            this._options.Apply(modifier),
+            this._options
+        );
     }
 }
