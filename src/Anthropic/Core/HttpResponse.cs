@@ -114,16 +114,26 @@ public class HttpResponse : IDisposable
             this.CancellationToken,
             cancellationToken
         );
-        var read = JsonSerializer.DeserializeAsync<T>(
-            await this.ReadAsStream(cts.Token).ConfigureAwait(false),
-            ModelBase.SerializerOptions,
-            cts.Token
-        );
+        try
+        {
+            var read = JsonSerializer.DeserializeAsync<T>(
+                await this.ReadAsStream(cts.Token).ConfigureAwait(false),
+                ModelBase.SerializerOptions,
+                cts.Token
+            );
 #if NET
-        return await read.ConfigureAwait(false);
+            return await read.ConfigureAwait(false);
 #else
-        return await WaitAsync(read.AsTask(), cts.Token).ConfigureAwait(false);
+            return await WaitAsync(read.AsTask(), cts.Token).ConfigureAwait(false);
 #endif
+        }
+        catch (JsonException e)
+        {
+            throw new AnthropicInvalidDataException(
+                $"Response must be of type {typeof(T).FullName}",
+                e
+            );
+        }
     }
 
     public async Task<Stream> ReadAsStream(Threading::CancellationToken cancellationToken = default)
