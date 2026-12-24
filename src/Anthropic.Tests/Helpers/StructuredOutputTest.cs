@@ -49,6 +49,18 @@ public class ModelWithEnum : StructuredOutputModel
     public string Status { get; set; } = "";
 }
 
+public enum ShippingStatus
+{
+    InTransit,
+    ReadyForPickup,
+}
+
+public sealed class Shipment : StructuredOutputModel
+{
+    public ShippingStatus CurrentStatus { get; set; }
+    public ShippingStatus[] History { get; set; } = [];
+}
+
 public class ModelWithFormat : StructuredOutputModel
 {
     [SchemaProperty("Email address", Format = StringFormat.Email)]
@@ -509,6 +521,18 @@ public class StructuredOutputTest
 
         Assert.Equal("Go", model.Skills[2].Name);
         Assert.Equal("beginner", model.Skills[2].Level);
+    }
+
+    [Fact]
+    public void ToJsonPreservesSnakeCaseEnumValues()
+    {
+        const string json = """{"currentStatus":"ready_for_pickup","history":["in_transit"]}""";
+        var shipment = StructuredOutput.Parse<Shipment>(json);
+        Assert.Equal(ShippingStatus.ReadyForPickup, shipment.CurrentStatus);
+
+        using var doc = JsonDocument.Parse(shipment.ToJson());
+        Assert.Equal("ready_for_pickup", doc.RootElement.GetProperty("currentStatus").GetString());
+        Assert.Equal("in_transit", doc.RootElement.GetProperty("history")[0].GetString());
     }
 
     [Fact]
