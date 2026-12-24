@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
@@ -9,6 +11,29 @@ namespace Anthropic.Tests.Core;
 
 public class MultipartJsonElementTest
 {
+    [Fact]
+    public void MultipartSerializerReleasesUnusedOptions()
+    {
+        var options = RoundTripWithTemporaryOptions();
+
+        GC.Collect();
+        GC.WaitForPendingFinalizers();
+        GC.Collect();
+
+        Assert.False(options.IsAlive);
+    }
+
+    // Keep the local reference off the stack when the test forces a collection.
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    static WeakReference RoundTripWithTemporaryOptions()
+    {
+        var options = new JsonSerializerOptions();
+        BinaryContent file = Encoding.UTF8.GetBytes("text");
+        var element = MultipartJsonSerializer.SerializeToElement(file, options);
+        Assert.Same(file, MultipartJsonSerializer.Deserialize<BinaryContent>(element, options));
+        return new WeakReference(options);
+    }
+
     [Fact]
     public void NumberAndNumberEqual_Works()
     {
