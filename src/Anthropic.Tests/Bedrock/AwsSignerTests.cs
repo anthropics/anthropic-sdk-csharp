@@ -92,4 +92,32 @@ public class AwsSignerTests
             CultureInfo.CurrentCulture = originalCulture;
         }
     }
+
+    [Fact]
+    public void GetAuthorizationHeader_TurkishCulture_SignsLowercaseHeaderNames()
+    {
+        var originalCulture = CultureInfo.CurrentCulture;
+        // tr-TR lowercases "I" to a dotless i (U+0131).
+        CultureInfo.CurrentCulture = new CultureInfo("tr-TR");
+        try
+        {
+            var authorization = AWSSigner.GetAuthorizationHeader(
+                "bedrock",
+                "us-east-1",
+                "POST",
+                new Uri("https://bedrock-runtime.us-east-1.amazonaws.com/model/m/invoke"),
+                new DateTime(2026, 1, 2, 3, 4, 5, DateTimeKind.Utc),
+                new Dictionary<string, string> { ["X-Request-Id"] = "req_1" },
+                AWSSigner.CalculateHash("{}"),
+                "AKIAIOSFODNN7EXAMPLE",
+                "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+            );
+
+            Assert.Contains("SignedHeaders=host;x-amz-date;x-request-id,", authorization);
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = originalCulture;
+        }
+    }
 }
