@@ -157,6 +157,13 @@ public sealed class BetaManagedAgentsEventAggregator
 
     internal void DropOpenPreviews()
     {
+        // Every finalized ID has a snapshot. Equal counts mean there is nothing
+        // to drop, so avoid rebuilding the full history at each request boundary.
+        if (this._agentMessages.Count == this._finalizedEventIDs.Count)
+        {
+            return;
+        }
+
         // The producing model request ended (possibly mid-stream); previews
         // still open will never be completed, so they're dropped. Canonical
         // agent.message snapshots survive. Rebuilding (rather than removing
