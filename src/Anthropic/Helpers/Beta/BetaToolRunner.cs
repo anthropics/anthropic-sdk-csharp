@@ -1124,6 +1124,8 @@ public class BetaToolRunner : IAsyncEnumerable<BetaMessage>
         CancellationToken cancellationToken
     )
     {
+        cancellationToken.ThrowIfCancellationRequested();
+
         // A tool_removal'ed tool is indistinguishable from one never declared: the
         // removal is only a hint to the model, which may still emit the call.
         if (

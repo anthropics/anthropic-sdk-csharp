@@ -1475,6 +1475,59 @@ public class BetaToolRunnerTest
     }
 
     [Fact]
+    public async Task Cancellation_AfterStreamedTurn_DoesNotStartTool()
+    {
+        using var cts = CancellationTokenSource.CreateLinkedTokenSource(
+            TestContext.Current.CancellationToken
+        );
+        var turns = new ScriptedTurns(
+            MakeToolUseStream("get_time"),
+            MakeStream("Done", "end_turn")
+        );
+        var calls = new List<string>();
+        var tool = MakeRecordingTool("get_time", TimeToolDefinition, calls);
+        var runner = turns.Service.ToolRunner(BaseParams, [tool], thread: false);
+
+        await using var streams = runner.Streaming(cts.Token).GetAsyncEnumerator(cts.Token);
+        Assert.True(await streams.MoveNextAsync());
+        await foreach (var _ in streams.Current.WithCancellation(cts.Token)) { }
+        cts.Cancel();
+
+        var error = await Record.ExceptionAsync(() => streams.MoveNextAsync().AsTask());
+
+        Assert.Empty(calls);
+        Assert.Single(turns.Requests);
+        Assert.IsType<OperationCanceledException>(error, exactMatch: false);
+    }
+
+    [Fact]
+    public async Task Cancellation_DuringDispatch_DoesNotStartRemainingTools()
+    {
+        using var cts = CancellationTokenSource.CreateLinkedTokenSource(
+            TestContext.Current.CancellationToken
+        );
+        var turns = new ScriptedTurns(MakeToolUseTurn("get_weather", "get_time"));
+        var calls = new List<string>();
+        var weather = MakeWeatherTool(
+            (_, token) =>
+            {
+                calls.Add("get_weather");
+                cts.Cancel();
+                return Task.FromCanceled<BetaToolResultBlockParamContent>(token);
+            }
+        );
+        var time = MakeRecordingTool("get_time", TimeToolDefinition, calls);
+        var runner = turns.Service.ToolRunner(BaseParams, [weather, time], thread: false);
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() =>
+            runner.RunUntilDoneAsync(cts.Token)
+        );
+
+        Assert.Equal(["get_weather"], calls);
+        Assert.Single(turns.Requests);
+    }
+
+    [Fact]
     public async Task CancellationToken_ForwardedToServiceAndTool()
     {
         using var cts = new CancellationTokenSource();
