@@ -1323,10 +1323,13 @@ public static class AnthropicClientExtensions
 
                         case HostedFileContent fc when fc.HasTopLevelMediaType("image"):
                             contents.Add(
-                                new ImageBlockParam()
-                                {
-                                    Source = new(new FileImageSource(fc.FileId)),
-                                }
+                                WithCacheControlFrom(
+                                    new ImageBlockParam()
+                                    {
+                                        Source = new(new FileImageSource(fc.FileId)),
+                                    },
+                                    fc
+                                )
                             );
                             break;
 
