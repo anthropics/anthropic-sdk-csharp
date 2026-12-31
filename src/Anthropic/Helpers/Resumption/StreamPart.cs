@@ -120,6 +120,16 @@ internal sealed class StreamPart(ResumedTurn turn, JsonObject? heldStop, string?
         {
             messageDelta["delta"]!["container"] = joined["container"]?.DeepClone();
             messageDelta["usage"] = joined["usage"]!.DeepClone();
+            // A resume's message_start is hidden. Forward its metadata on the final delta,
+            // using the aggregate so an explicit replacement (even []) wins.
+            if (joined["input_transformations"] is { } transformations)
+            {
+                messageDelta["input_transformations"] ??= transformations.DeepClone();
+            }
+            if (joined["context_management"] is { } context)
+            {
+                messageDelta["context_management"] ??= context.DeepClone();
+            }
         }
         return turn.StartResume(joined, requestID);
     }

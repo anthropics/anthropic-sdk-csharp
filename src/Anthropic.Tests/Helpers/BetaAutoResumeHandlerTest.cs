@@ -119,6 +119,40 @@ public class BetaAutoResumeHandlerTest
         Assert.Equal(Text("answer").ToJsonString(), message.Content.Single().Json.GetRawText());
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task KeepsInputTransformationsFromTheResumedStream(bool clearedAtEnd)
+    {
+        var events = ResumptionStream.Events("end_turn", ResumptionStream.Text("answer"));
+        var start = Json(events[0]);
+        start["message"]!["input_transformations"] = JsonNode.Parse(
+            """[{"type":"thinking_dropped","path":"messages.1.content.0","reason":"model_binding_mismatch"}]"""
+        );
+        events[0] = start.ToJsonString();
+        if (clearedAtEnd)
+        {
+            var delta = Json(events[^2]);
+            delta["input_transformations"] = new JsonArray();
+            events[^2] = delta.ToJsonString();
+        }
+        var transport = Transport(Timeout("T1")).EnqueueSse(ResumptionStream.Sse(events));
+
+        var message = await Send(transport, streaming: true);
+
+        if (clearedAtEnd)
+        {
+            Assert.Empty(message.InputTransformations!);
+        }
+        else
+        {
+            Assert.Equal(
+                "thinking_dropped",
+                Assert.Single(message.InputTransformations!).Json.GetProperty("type").GetString()
+            );
+        }
+    }
+
     static FakeTransport ResumeThatArrivesWhole()
     {
         var program = Json(
@@ -126,6 +160,8 @@ public class BetaAutoResumeHandlerTest
         );
         var call = Json("""{"type":"tool_use","id":"a","name":"f","input":{"n":1}}""");
         var whole = new Reply("tool_use", call) { Container = "c1" }.Message(2);
+        whole["context_management"] = Json("""{"applied_edits":[]}""");
+        whole["input_transformations"] = new JsonArray();
         string[] events =
         [
             $$"""{"type":"message_start","message":{{whole.ToJsonString()}}}""",
@@ -144,6 +180,8 @@ public class BetaAutoResumeHandlerTest
         Assert.Equal("""{"n":1}""", message.Content[1].Json.GetProperty("input").GetRawText());
         Assert.Equal("tool_use", message.StopReason!.Raw());
         Assert.Equal("c1", message.Container!.ID);
+        Assert.Empty(message.ContextManagement!.AppliedEdits);
+        Assert.Empty(message.InputTransformations!);
         Assert.Equal(20, message.Usage.InputTokens);
     }
 
