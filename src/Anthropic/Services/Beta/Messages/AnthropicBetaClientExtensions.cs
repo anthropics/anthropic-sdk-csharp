@@ -1063,10 +1063,13 @@ public static class AnthropicBetaClientExtensions
                         case HostedFileContent fc when fc.HasTopLevelMediaType("image"):
                             hasHostedFiles = true;
                             contents.Add(
-                                new BetaImageBlockParam()
-                                {
-                                    Source = new(new BetaFileImageSource(fc.FileId)),
-                                }
+                                WithCacheControlFrom(
+                                    new BetaImageBlockParam()
+                                    {
+                                        Source = new(new BetaFileImageSource(fc.FileId)),
+                                    },
+                                    fc
+                                )
                             );
                             break;
 
