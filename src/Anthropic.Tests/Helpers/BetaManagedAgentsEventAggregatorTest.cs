@@ -363,6 +363,21 @@ public class BetaManagedAgentsEventAggregatorTest
     }
 
     [Fact]
+    public void ModelRequestEndWithoutOpenPreviewsLeavesEnumerationIntact()
+    {
+        var aggregator = Aggregate(AgentMessage("evt_a", "first"), AgentMessage("evt_b", "second"));
+        using var messages = aggregator.AgentMessages.GetEnumerator();
+        Assert.True(messages.MoveNext());
+        Assert.Equal("evt_a", messages.Current.Key);
+
+        aggregator.Aggregate(ModelRequestEnd());
+
+        Assert.True(messages.MoveNext());
+        Assert.Equal("evt_b", messages.Current.Key);
+        Assert.False(messages.MoveNext());
+    }
+
+    [Fact]
     public void ModelRequestEndKeepsCanonicalMessages()
     {
         var aggregator = Aggregate(
