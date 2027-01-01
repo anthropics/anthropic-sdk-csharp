@@ -10,9 +10,6 @@ internal sealed class StreamedReply(BetaRawMessageStartEvent start)
     readonly List<BetaRawMessageStreamEvent> _content = [];
     readonly List<BetaRawMessageDeltaEvent> _deltas = [];
 
-    // The content block that has started and not finished.
-    BetaRawContentBlockStartEvent? _open;
-
     /// <summary>Whether the reply stopped with a refusal, which shows before <c>message_stop</c>.</summary>
     internal bool IsRefusal =>
         _deltas.Any(delta => delta.Delta.StopReason?.Value() == BetaStopReason.Refusal);
@@ -27,15 +24,9 @@ internal sealed class StreamedReply(BetaRawMessageStartEvent start)
                 break;
             case BetaRawMessageStopEvent:
                 return BetaMessageContentAggregator.Build(start, _content, _deltas);
-            case BetaRawContentBlockStartEvent blockStart:
-                _open = blockStart;
-                _content.Add(streamEvent);
-                break;
+            case BetaRawContentBlockStartEvent:
             case BetaRawContentBlockDeltaEvent:
-                _content.Add(streamEvent);
-                break;
             case BetaRawContentBlockStopEvent:
-                _open = null;
                 _content.Add(streamEvent);
                 break;
         }
@@ -50,19 +41,32 @@ internal sealed class StreamedReply(BetaRawMessageStartEvent start)
     /// </summary>
     internal BetaMessage? Partial()
     {
-        var incomplete =
-            _open?.ContentBlock.TryPickBetaText(out _) == false ? _open.Index : (long?)null;
+        // Overlapping blocks can stop in either order. Only text with content is worth
+        // replaying before its own stop. The aggregator handles stops marked incomplete.
+        HashSet<long> unfinished = [];
+        foreach (var streamEvent in _content)
+        {
+            switch (streamEvent.Value)
+            {
+                case BetaRawContentBlockStartEvent block
+                    when block.ContentBlock.Value is not BetaTextBlock { Text.Length: > 0 }:
+                    unfinished.Add(block.Index);
+                    break;
+                case BetaRawContentBlockDeltaEvent delta
+                    when delta.Delta.Value is BetaTextDelta { Text.Length: > 0 }:
+                    unfinished.Remove(delta.Index);
+                    break;
+                case BetaRawContentBlockStopEvent stop:
+                    unfinished.Remove(stop.Index);
+                    break;
+            }
+        }
+
         var reply = BetaMessageContentAggregator.Build(
             start,
-            _content.Where(streamEvent => streamEvent.Index != incomplete),
+            _content.Where(e => e.Index is long index && !unfinished.Contains(index)),
             _deltas
         );
-        var content = reply.Content.ToList();
-        var endsWithOpenText = _open != null && incomplete == null;
-        if (endsWithOpenText && content.Last().Value is BetaTextBlock { Text: "" })
-        {
-            content.RemoveAt(content.Count - 1);
-        }
-        return content.Count == 0 ? null : reply with { Content = content };
+        return reply.Content.Count == 0 ? null : reply;
     }
 }

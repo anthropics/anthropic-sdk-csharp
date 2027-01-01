@@ -2264,6 +2264,75 @@ public class BetaMessageThreadTest
         Assert.Equal("msg_b", thread.PreviousMessageID);
     }
 
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    public async Task PartialReplyReplaysOnlyTheFinishedParallelToolCall(int finished)
+    {
+        var cutOff =
+            MessageStart("msg_a")
+            + ToolUseStart(0, "toolu_0")
+            + ToolUseStart(1, "toolu_1")
+            + InputDelta(1 - finished, """{"city":"Par""")
+            + InputDelta(finished, """{"city":"Rome"}""")
+            + BlockStop(finished);
+        var transport = new FakeTransport().EnqueueSse(cutOff).EnqueueJson(200, Reply("msg_b"));
+        var thread = Messages(transport).Thread(Params() with { Tools = [WeatherTool()] });
+
+        await ReadUntilItEnds(
+            thread.SendStreaming(User("Hello"), TestContext.Current.CancellationToken)
+        );
+        var id = $"toolu_{finished}";
+        var result = new BetaUserMessageParam
+        {
+            Content = new List<BetaContentBlockParam>
+            {
+                new BetaToolResultBlockParam(id) { Content = "Sunny" },
+            },
+        };
+        await thread.Send(result, TestContext.Current.CancellationToken);
+
+        var body = transport.JsonBodies[1];
+        AssertCreate(body);
+        Assert.Equal(["user", "assistant", "user"], Roles(body));
+        var messages = body["messages"]!;
+        var call = Assert.Single(messages[1]!["content"]!.AsArray());
+        Assert.Equal(id, call!["id"]!.GetValue<string>());
+        Assert.Equal("Rome", call["input"]!["city"]!.GetValue<string>());
+        var sent = Assert.Single(messages[2]!["content"]!.AsArray());
+        Assert.Equal(id, sent!["tool_use_id"]!.GetValue<string>());
+    }
+
+    [Theory]
+    [InlineData("", new[] { "toolu_1" })]
+    [InlineData("Checking", new[] { "Checking", "toolu_1" })]
+    public async Task PartialReplyKeepsOnlyNonemptyOpenTextBeforeAFinishedTool(
+        string text,
+        string[] recorded
+    )
+    {
+        var cutOff =
+            MessageStart("msg_a")
+            + TextStart(0)
+            + TextDelta(0, text)
+            + ToolUseStart(1, "toolu_1")
+            + InputDelta(1, """{"city":"Rome"}""")
+            + BlockStop(1);
+        var transport = new FakeTransport().EnqueueSse(cutOff);
+        var thread = Messages(transport).Thread(Params() with { Tools = [WeatherTool()] });
+
+        await ReadUntilItEnds(
+            thread.SendStreaming(User("Hello"), TestContext.Current.CancellationToken)
+        );
+
+        Assert.Equal(
+            recorded,
+            thread.LastMessage!.Content.Select(block =>
+                block.ID ?? block.Json.GetProperty("text").GetString()
+            )
+        );
+    }
+
     [Fact]
     public async Task PartialReplyLeavesOutACallThatStoppedAsIncomplete()
     {
